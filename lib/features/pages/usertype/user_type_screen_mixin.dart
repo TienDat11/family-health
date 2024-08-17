@@ -1,0 +1,3 @@
+mixin UserTypeScreenMixin {
+  void onContinue();
+}
