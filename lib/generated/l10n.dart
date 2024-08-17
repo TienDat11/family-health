@@ -439,6 +439,176 @@ class S {
       args: [],
     );
   }
+
+  /// `Confirm OTP Code`
+  String get confirmOTPCode {
+    return Intl.message(
+      'Confirm OTP Code',
+      name: 'confirmOTPCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the OTP Code sent to your phone number\n****** to register.`
+  String get enterTheOTPCode {
+    return Intl.message(
+      'Enter the OTP Code sent to your phone number\n****** to register.',
+      name: 'enterTheOTPCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Didn't receive the OTP code?`
+  String get didNotReceiveTheOTPCode {
+    return Intl.message(
+      'Didn\'t receive the OTP code?',
+      name: 'didNotReceiveTheOTPCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resend code now!`
+  String get resendCodeNow {
+    return Intl.message(
+      'Resend code now!',
+      name: 'resendCodeNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm`
+  String get confirm {
+    return Intl.message(
+      'Confirm',
+      name: 'confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Success`
+  String get succeed {
+    return Intl.message(
+      'Success',
+      name: 'succeed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your application to become a technician has been submitted. We will notify you once your application is approved.`
+  String get yourApplicationHasBeenSubmitted {
+    return Intl.message(
+      'Your application to become a technician has been submitted. We will notify you once your application is approved.',
+      name: 'yourApplicationHasBeenSubmitted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forgot your password?`
+  String get forgotYourPassword {
+    return Intl.message(
+      'Forgot your password?',
+      name: 'forgotYourPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your registered phone number below to receive the OTP for password reset.`
+  String get enterYourPhoneNumberToReceiveCode {
+    return Intl.message(
+      'Enter your registered phone number below to receive the OTP for password reset.',
+      name: 'enterYourPhoneNumberToReceiveCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Submit information`
+  String get sendYourInformation {
+    return Intl.message(
+      'Submit information',
+      name: 'sendYourInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wrong OTP Code`
+  String get wrongOTPCode {
+    return Intl.message(
+      'Wrong OTP Code',
+      name: 'wrongOTPCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You entered the wrong OTP code. Please check again!`
+  String get wrongOTPCodePleaseCheckAgain {
+    return Intl.message(
+      'You entered the wrong OTP code. Please check again!',
+      name: 'wrongOTPCodePleaseCheckAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset Password`
+  String get resetPassword {
+    return Intl.message(
+      'Reset Password',
+      name: 'resetPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please re-enter the new password for your account!`
+  String get pleaseReEnterTheNewPassword {
+    return Intl.message(
+      'Please re-enter the new password for your account!',
+      name: 'pleaseReEnterTheNewPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New Password`
+  String get newPassword {
+    return Intl.message(
+      'New Password',
+      name: 'newPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have successfully changed your password!\nLog in to use the service.`
+  String get changedPasswordSucceed {
+    return Intl.message(
+      'You have successfully changed your password!\nLog in to use the service.',
+      name: 'changedPasswordSucceed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log in now`
+  String get loginNow {
+    return Intl.message(
+      'Log in now',
+      name: 'loginNow',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

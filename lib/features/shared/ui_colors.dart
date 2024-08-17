@@ -150,6 +150,7 @@ class UIColors {
   static final Color title = HexColor.fromHex("#636366");
   static final Color enableBorder = HexColor.fromHex("#EDEDF2");
   static final Color focusBorder = HexColor.fromHex("#1C77BE");
+  static final Color dialogTitle = HexColor.fromHex("#48484A");
 }
 
 extension HexColor on Color {

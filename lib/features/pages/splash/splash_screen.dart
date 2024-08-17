@@ -94,5 +94,7 @@ class _SplashScreenState extends State<SplashScreen> with SplashScreenMixin {
   }
 
   @override
-  void onRegisterPressed() {}
+  void onRegisterPressed() {
+    AutoRouter.of(context).push(const UserTypeRoute());
+  }
 }

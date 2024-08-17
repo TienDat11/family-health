@@ -1,24 +1,18 @@
-class StringUtils {
-  static bool isValidEmail(String s) {
-    RegExp emailRegex = RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$');
-    return emailRegex.hasMatch(s);
-  }
-
-  static bool isValidPassword(String s) {
-    RegExp regExp =
-        RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$&*~]).{8,}$');
-    return regExp.hasMatch(s);
-  }
-}
+import 'package:glasses/shared/utils/validation_utils.dart';
 
 extension StringExtension on String {
   bool get isValidEmail {
     if (isEmpty) return false;
-    return StringUtils.isValidEmail(this);
+    return ValidationUtils.isEmailValid(this);
   }
 
   bool get isValidPassword {
     if (isEmpty) return false;
-    return StringUtils.isValidPassword(this);
+    return ValidationUtils.isPasswordValid(this);
+  }
+
+  bool get isValidPhoneNumber {
+    if (isEmpty) return false;
+    return ValidationUtils.isPhoneValid(this);
   }
 }

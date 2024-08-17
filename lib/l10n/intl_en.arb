@@ -40,5 +40,22 @@
   "forgotPassword": "Forgot Password?",
   "dontHaveAnAccount": "Don't have an account?",
   "signUpNow": "Sign up now!",
-  "or": "Or sign in with"
+  "or": "Or sign in with",
+  "confirmOTPCode": "Confirm OTP Code",
+  "enterTheOTPCode": "Enter the OTP Code sent to your phone number\n****** to register.",
+  "didNotReceiveTheOTPCode": "Didn't receive the OTP code?",
+  "resendCodeNow": "Resend code now!",
+  "confirm": "Confirm",
+  "succeed": "Success",
+  "yourApplicationHasBeenSubmitted": "Your application to become a technician has been submitted. We will notify you once your application is approved.",
+  "forgotYourPassword": "Forgot your password?",
+  "enterYourPhoneNumberToReceiveCode": "Enter your registered phone number below to receive the OTP for password reset.",
+  "sendYourInformation": "Submit information",
+  "wrongOTPCode": "Wrong OTP Code",
+  "wrongOTPCodePleaseCheckAgain": "You entered the wrong OTP code. Please check again!",
+  "resetPassword": "Reset Password",
+  "pleaseReEnterTheNewPassword": "Please re-enter the new password for your account!",
+  "newPassword": "New Password",
+  "changedPasswordSucceed": "You have successfully changed your password!\nLog in to use the service.",
+  "loginNow": "Log in now"
 }

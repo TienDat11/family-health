@@ -25,26 +25,41 @@ class MessageLookup extends MessageLookupByLibrary {
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("アカウントをお持ちですか？"),
         "birthday": MessageLookupByLibrary.simpleMessage("生年月日"),
+        "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
+            "パスワードが正常に変更されました！\nサービスを利用するためにログインしてください。"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "市民IDカードの表と裏の画像を2枚アップロードしてください。"),
         "citizenIdImage": MessageLookupByLibrary.simpleMessage("市民ID画像"),
         "cityOfWork": MessageLookupByLibrary.simpleMessage("勤務する都市"),
         "client": MessageLookupByLibrary.simpleMessage("クライアント"),
         "collaborator": MessageLookupByLibrary.simpleMessage("協力者"),
+        "confirm": MessageLookupByLibrary.simpleMessage("確認"),
+        "confirmOTPCode": MessageLookupByLibrary.simpleMessage("OTPコードを確認"),
         "confirmPassword": MessageLookupByLibrary.simpleMessage("パスワードを確認"),
         "continuation": MessageLookupByLibrary.simpleMessage("続ける"),
         "currentAddress": MessageLookupByLibrary.simpleMessage("現在の住所"),
         "description": MessageLookupByLibrary.simpleMessage("説明"),
+        "didNotReceiveTheOTPCode":
+            MessageLookupByLibrary.simpleMessage("OTPコードを受け取りませんでしたか？"),
         "districtOfWork": MessageLookupByLibrary.simpleMessage("勤務する区"),
         "dontHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("アカウントをお持ちではありませんか？"),
         "email": MessageLookupByLibrary.simpleMessage("メール"),
+        "enterTheOTPCode": MessageLookupByLibrary.simpleMessage(
+            "登録するために、電話番号\n****** に送信されたOTPコードを入力してください。"),
+        "enterYourPhoneNumberToReceiveCode":
+            MessageLookupByLibrary.simpleMessage(
+                "パスワードリセットのOTPを受け取るために、登録済みの電話番号を入力してください。"),
         "expertise": MessageLookupByLibrary.simpleMessage("専門知識"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),
+        "forgotYourPassword":
+            MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),
         "fullName": MessageLookupByLibrary.simpleMessage("氏名"),
         "gender": MessageLookupByLibrary.simpleMessage("性別"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("おはよう!"),
         "login": MessageLookupByLibrary.simpleMessage("ログイン"),
+        "loginNow": MessageLookupByLibrary.simpleMessage("今すぐログイン"),
+        "newPassword": MessageLookupByLibrary.simpleMessage("新しいパスワード"),
         "note": MessageLookupByLibrary.simpleMessage("注意:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
@@ -57,15 +72,26 @@ class MessageLookup extends MessageLookupByLibrary {
         "personalImages": MessageLookupByLibrary.simpleMessage("個人の画像を追加"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("電話番号"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("入力してください"),
+        "pleaseReEnterTheNewPassword":
+            MessageLookupByLibrary.simpleMessage("アカウントの新しいパスワードを再入力してください！"),
         "referralCode": MessageLookupByLibrary.simpleMessage("紹介コード（あれば）"),
         "register": MessageLookupByLibrary.simpleMessage("登録"),
         "registration": MessageLookupByLibrary.simpleMessage("登録"),
+        "resendCodeNow": MessageLookupByLibrary.simpleMessage("今すぐコードを再送信！"),
+        "resetPassword": MessageLookupByLibrary.simpleMessage("パスワードをリセット"),
+        "sendYourInformation": MessageLookupByLibrary.simpleMessage("情報を送信する"),
         "signIn": MessageLookupByLibrary.simpleMessage("ログイン"),
         "signInNow": MessageLookupByLibrary.simpleMessage("今すぐログイン！"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("今すぐ登録！"),
+        "succeed": MessageLookupByLibrary.simpleMessage("成功"),
         "technician": MessageLookupByLibrary.simpleMessage("技術者"),
         "username": MessageLookupByLibrary.simpleMessage("ユーザー名"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("あなたは誰ですか？"),
+        "wrongOTPCode": MessageLookupByLibrary.simpleMessage("間違ったOTPコード"),
+        "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(
+            "間違ったOTPコードを入力しました。もう一度確認してください！"),
+        "yourApplicationHasBeenSubmitted": MessageLookupByLibrary.simpleMessage(
+            "技術者としての申請が送信されました。申請が承認され次第、通知いたします。"),
         "yourselfDescription": MessageLookupByLibrary.simpleMessage("自己紹介")
       };
 }

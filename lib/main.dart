@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:glasses/features/app_router.dart';
 import 'package:glasses/setup_locator.dart';
 import 'package:glasses/generated/l10n.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 Future<void> main() async {
   setupLocator();
@@ -26,6 +27,7 @@ class GlassesApplication extends StatelessWidget {
       splitScreenMode: true,
       enableScaleText: () => false,
       child: MaterialApp.router(
+        key: ToastUtils.navigatorKey,
         localizationsDelegates: const [
           S.delegate,
           GlobalMaterialLocalizations.delegate,

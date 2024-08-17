@@ -37,5 +37,22 @@
   "forgotPassword": "Quên mật khẩu?",
   "dontHaveAnAccount": "Bạn chưa có tài khoản?",
   "signUpNow": "Đăng ký ngay!",
-  "or": "Hoặc đăng nhập với"
+  "or": "Hoặc đăng nhập với",
+  "confirmOTPCode": "Xác nhận Mã OTP",
+  "enterTheOTPCode": "Nhập Mã OTP được gửi đến số điện thoại\n****** của bạn để đăng ký.",
+  "didNotReceiveTheOTPCode": "Bạn không nhận được mã OTP?",
+  "resendCodeNow": "Gửi lại mã ngay!",
+  "confirm": "Xác nhận",
+  "succeed": "Thành công",
+  "yourApplicationHasBeenSubmitted": "Hồ sơ đăng ký làm kỹ thuật viên của bạn đã được gửi. Chúng tôi sẽ gửi thông báo đến bạn sau khi hồ sơ được duyệt.",
+  "forgotYourPassword": "Bạn quên mật khẩu?",
+  "sendYourInformation": "Gửi thông tin",
+  "enterYourPhoneNumberToReceiveCode": "Nhập số điện thoại đã đăng ký của bạn dưới đây để nhận mã OTP đặt lại mật khẩu.",
+  "wrongOTPCode": "Sai mã OTP",
+  "wrongOTPCodePleaseCheckAgain": "Bạn đã nhập sai mã OTP. Vui lòng kiểm tra lại!",
+  "resetPassword": "Cấp lại mật khẩu",
+  "pleaseReEnterTheNewPassword": "Vui lòng nhập lại mật khẩu mới cho tài khoản\ncủa bạn!",
+  "newPassword": "Mật khẩu mới",
+  "changedPasswordSucceed": "Bạn đã đổi mật khẩu thành công!\nĐăng nhập để sử dụng dịch vụ.",
+  "loginNow": "Đăng nhập ngay"
 }

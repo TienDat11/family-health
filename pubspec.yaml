@@ -43,6 +43,10 @@ dependencies:
   flutter_bloc: ^8.1.6
   # for slider banner => https://pub.dev/packages/carousel_slider
   carousel_slider: ^4.2.1
+  # for toast notification => https://pub.dev/packages/fluttertoast
+  fluttertoast: ^8.2.8
+  # for OTP => https://pub.dev/packages/pinput
+  pinput: ^5.0.0
 
 dev_dependencies:
   flutter_test:

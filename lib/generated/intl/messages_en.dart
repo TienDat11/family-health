@@ -25,6 +25,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
         "birthday": MessageLookupByLibrary.simpleMessage("Birthday"),
+        "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
+            "You have successfully changed your password!\nLog in to use the service."),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "Please upload 2 images of the front and back of your Citizen ID card."),
         "citizenIdImage":
@@ -32,24 +34,37 @@ class MessageLookup extends MessageLookupByLibrary {
         "cityOfWork": MessageLookupByLibrary.simpleMessage("City of Work"),
         "client": MessageLookupByLibrary.simpleMessage("Client"),
         "collaborator": MessageLookupByLibrary.simpleMessage("Collaborator"),
+        "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+        "confirmOTPCode":
+            MessageLookupByLibrary.simpleMessage("Confirm OTP Code"),
         "confirmPassword":
             MessageLookupByLibrary.simpleMessage("Confirm Password"),
         "continuation": MessageLookupByLibrary.simpleMessage("Continue"),
         "currentAddress":
             MessageLookupByLibrary.simpleMessage("Current Address"),
         "description": MessageLookupByLibrary.simpleMessage("Description"),
+        "didNotReceiveTheOTPCode": MessageLookupByLibrary.simpleMessage(
+            "Didn\'t receive the OTP code?"),
         "districtOfWork":
             MessageLookupByLibrary.simpleMessage("District of Work"),
         "dontHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Don\'t have an account?"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "enterTheOTPCode": MessageLookupByLibrary.simpleMessage(
+            "Enter the OTP Code sent to your phone number\n****** to register."),
+        "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
+            "Enter your registered phone number below to receive the OTP for password reset."),
         "expertise": MessageLookupByLibrary.simpleMessage("Expertise"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+        "forgotYourPassword":
+            MessageLookupByLibrary.simpleMessage("Forgot your password?"),
         "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Hello World!"),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
+        "loginNow": MessageLookupByLibrary.simpleMessage("Log in now"),
+        "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
         "note": MessageLookupByLibrary.simpleMessage("Note:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
@@ -63,16 +78,29 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Add Personal Images"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Please enter"),
+        "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
+            "Please re-enter the new password for your account!"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Referral Code (if any)"),
         "register": MessageLookupByLibrary.simpleMessage("Register"),
         "registration": MessageLookupByLibrary.simpleMessage("REGISTRATION"),
+        "resendCodeNow":
+            MessageLookupByLibrary.simpleMessage("Resend code now!"),
+        "resetPassword": MessageLookupByLibrary.simpleMessage("Reset Password"),
+        "sendYourInformation":
+            MessageLookupByLibrary.simpleMessage("Submit information"),
         "signIn": MessageLookupByLibrary.simpleMessage("SIGN IN"),
         "signInNow": MessageLookupByLibrary.simpleMessage("Sign in now!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Sign up now!"),
+        "succeed": MessageLookupByLibrary.simpleMessage("Success"),
         "technician": MessageLookupByLibrary.simpleMessage("Technician"),
         "username": MessageLookupByLibrary.simpleMessage("Username"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
+        "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Wrong OTP Code"),
+        "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(
+            "You entered the wrong OTP code. Please check again!"),
+        "yourApplicationHasBeenSubmitted": MessageLookupByLibrary.simpleMessage(
+            "Your application to become a technician has been submitted. We will notify you once your application is approved."),
         "yourselfDescription":
             MessageLookupByLibrary.simpleMessage("Describe Yourself")
       };

@@ -25,6 +25,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Bạn đã có tài khoản?"),
         "birthday": MessageLookupByLibrary.simpleMessage("Ngày sinh"),
+        "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
+            "Bạn đã đổi mật khẩu thành công!\nĐăng nhập để sử dụng dịch vụ."),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "Vui lòng tải lên 2 hình ảnh mặt trước và sau thẻ căn cước công dân của bạn."),
         "citizenIdImage": MessageLookupByLibrary.simpleMessage("Ảnh CCCD"),
@@ -32,23 +34,36 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Thành phố làm việc"),
         "client": MessageLookupByLibrary.simpleMessage("Khách hàng"),
         "collaborator": MessageLookupByLibrary.simpleMessage("Cộng tác viên"),
+        "confirm": MessageLookupByLibrary.simpleMessage("Xác nhận"),
+        "confirmOTPCode":
+            MessageLookupByLibrary.simpleMessage("Xác nhận Mã OTP"),
         "confirmPassword":
             MessageLookupByLibrary.simpleMessage("Xác nhận mật khẩu"),
         "continuation": MessageLookupByLibrary.simpleMessage("Tiếp tục"),
         "currentAddress":
             MessageLookupByLibrary.simpleMessage("Địa chỉ hiện tại"),
         "description": MessageLookupByLibrary.simpleMessage("Mô tả"),
+        "didNotReceiveTheOTPCode":
+            MessageLookupByLibrary.simpleMessage("Bạn không nhận được mã OTP?"),
         "districtOfWork": MessageLookupByLibrary.simpleMessage("Quận làm việc"),
         "dontHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Bạn chưa có tài khoản?"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "enterTheOTPCode": MessageLookupByLibrary.simpleMessage(
+            "Nhập Mã OTP được gửi đến số điện thoại\n****** của bạn để đăng ký."),
+        "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
+            "Nhập số điện thoại đã đăng ký của bạn dưới đây để nhận mã OTP đặt lại mật khẩu."),
         "expertise": MessageLookupByLibrary.simpleMessage("Chuyên môn"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Quên mật khẩu?"),
+        "forgotYourPassword":
+            MessageLookupByLibrary.simpleMessage("Bạn quên mật khẩu?"),
         "fullName": MessageLookupByLibrary.simpleMessage("Họ & tên"),
         "gender": MessageLookupByLibrary.simpleMessage("Giới tính"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Xin chào!"),
         "login": MessageLookupByLibrary.simpleMessage("Đăng nhập"),
+        "loginNow": MessageLookupByLibrary.simpleMessage("Đăng nhập ngay"),
+        "newPassword": MessageLookupByLibrary.simpleMessage("Mật khẩu mới"),
         "note": MessageLookupByLibrary.simpleMessage("Lưu ý:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "Không đăng ảnh hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc."),
@@ -62,16 +77,30 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Thêm ảnh cá nhân"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Số điện thoại"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Vui lòng nhập"),
+        "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
+            "Vui lòng nhập lại mật khẩu mới cho tài khoản\ncủa bạn!"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Mã giới thiệu (nếu có)"),
         "register": MessageLookupByLibrary.simpleMessage("Đăng ký"),
         "registration": MessageLookupByLibrary.simpleMessage("ĐĂNG KÝ"),
+        "resendCodeNow":
+            MessageLookupByLibrary.simpleMessage("Gửi lại mã ngay!"),
+        "resetPassword":
+            MessageLookupByLibrary.simpleMessage("Cấp lại mật khẩu"),
+        "sendYourInformation":
+            MessageLookupByLibrary.simpleMessage("Gửi thông tin"),
         "signIn": MessageLookupByLibrary.simpleMessage("ĐĂNG NHẬP"),
         "signInNow": MessageLookupByLibrary.simpleMessage("Đăng nhập ngay!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Đăng ký ngay!"),
+        "succeed": MessageLookupByLibrary.simpleMessage("Thành công"),
         "technician": MessageLookupByLibrary.simpleMessage("Kỹ thuật viên"),
         "username": MessageLookupByLibrary.simpleMessage("Tên đăng nhập"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Bạn là?"),
+        "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Sai mã OTP"),
+        "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(
+            "Bạn đã nhập sai mã OTP. Vui lòng kiểm tra lại!"),
+        "yourApplicationHasBeenSubmitted": MessageLookupByLibrary.simpleMessage(
+            "Hồ sơ đăng ký làm kỹ thuật viên của bạn đã được gửi. Chúng tôi sẽ gửi thông báo đến bạn sau khi hồ sơ được duyệt."),
         "yourselfDescription":
             MessageLookupByLibrary.simpleMessage("Mô tả bản thân")
       };

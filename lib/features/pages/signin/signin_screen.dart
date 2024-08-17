@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
 import 'package:glasses/features/pages/signin/signin_screen_mixin.dart';
@@ -23,6 +24,9 @@ class SignInScreen extends StatefulWidget {
   State<SignInScreen> createState() => _SignInScreenState();
 }
 
+/// ID: LOGIN_LOGIN
+/// AUTHOR: CAML
+/// DATE: 14/08/2024
 class _SignInScreenState extends State<SignInScreen>
     with WidgetsBindingObserver, SignInScreenMixin {
   late SignInBloc _bloc;
@@ -100,7 +104,7 @@ class _SignInScreenState extends State<SignInScreen>
               padding: EdgeInsets.symmetric(vertical: UISizes.height.h8),
               child: UIText(
                 title: context.forgotPassword,
-                titleColor: UIColors.title,
+                titleColor: UIColors.primaryColor,
                 fontWeight: FontWeight.w400,
               ),
             ),
@@ -189,7 +193,7 @@ class _SignInScreenState extends State<SignInScreen>
 
   @override
   void onForgotPasswordPressed() {
-    LogUtils.methodIn();
+    context.router.push(const ForgotPasswordRoute());
   }
 
   @override

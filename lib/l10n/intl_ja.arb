@@ -37,5 +37,22 @@
   "forgotPassword": "パスワードを忘れましたか？",
   "dontHaveAnAccount": "アカウントをお持ちではありませんか？",
   "signUpNow": "今すぐ登録！",
-  "or": "または以下でログイン"
+  "or": "または以下でログイン",
+  "confirmOTPCode": "OTPコードを確認",
+  "enterTheOTPCode": "登録するために、電話番号\n****** に送信されたOTPコードを入力してください。",
+  "didNotReceiveTheOTPCode": "OTPコードを受け取りませんでしたか？",
+  "resendCodeNow": "今すぐコードを再送信！",
+  "confirm": "確認",
+  "succeed": "成功",
+  "yourApplicationHasBeenSubmitted": "技術者としての申請が送信されました。申請が承認され次第、通知いたします。",
+  "forgotYourPassword": "パスワードを忘れましたか？",
+  "enterYourPhoneNumberToReceiveCode": "パスワードリセットのOTPを受け取るために、登録済みの電話番号を入力してください。",
+  "sendYourInformation": "情報を送信する",
+  "wrongOTPCode": "間違ったOTPコード",
+  "wrongOTPCodePleaseCheckAgain": "間違ったOTPコードを入力しました。もう一度確認してください！",
+  "resetPassword": "パスワードをリセット",
+  "pleaseReEnterTheNewPassword": "アカウントの新しいパスワードを再入力してください！",
+  "newPassword": "新しいパスワード",
+  "changedPasswordSucceed": "パスワードが正常に変更されました！\nサービスを利用するためにログインしてください。",
+  "loginNow": "今すぐログイン"
 }

@@ -5,6 +5,7 @@ extension AppTexts on BuildContext {
   String get helloWorld => S.of(this).helloWorld;
   String get login => S.of(this).login;
   String get register => S.of(this).register;
+  String get registration => S.of(this).registration;
   String get whoAreYou => S.of(this).whoAreYou;
   String get client => S.of(this).client;
   String get technician => S.of(this).technician;
@@ -40,4 +41,25 @@ extension AppTexts on BuildContext {
   String get dontHaveAnAccount => S.of(this).dontHaveAnAccount;
   String get signUpNow => S.of(this).signUpNow;
   String get or => S.of(this).or;
+  String get confirmOTPCode => S.of(this).confirmOTPCode;
+  String get enterTheOTPCode => S.of(this).enterTheOTPCode;
+  String get didNotReceiveTheOTPCode => S.of(this).didNotReceiveTheOTPCode;
+  String get resendCodeNow => S.of(this).resendCodeNow;
+  String get confirm => S.of(this).confirm;
+  String get succeed => S.of(this).succeed;
+  String get yourApplicationHasBeenSubmitted =>
+      S.of(this).yourApplicationHasBeenSubmitted;
+  String get forgotYourPassword => S.of(this).forgotYourPassword;
+  String get enterYourPhoneNumberToReceiveCode =>
+      S.of(this).enterYourPhoneNumberToReceiveCode;
+  String get sendYourInformation => S.of(this).sendYourInformation;
+  String get wrongOTPCode => S.of(this).wrongOTPCode;
+  String get wrongOTPCodePleaseCheckAgain =>
+      S.of(this).wrongOTPCodePleaseCheckAgain;
+  String get resetPassword => S.of(this).resetPassword;
+  String get pleaseReEnterTheNewPassword =>
+      S.of(this).pleaseReEnterTheNewPassword;
+  String get newPassword => S.of(this).newPassword;
+  String get changedPasswordSucceed => S.of(this).changedPasswordSucceed;
+  String get loginNow => S.of(this).loginNow;
 }

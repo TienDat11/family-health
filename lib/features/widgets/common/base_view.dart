@@ -7,12 +7,14 @@ class BaseView extends StatelessWidget {
 
   /// allow check keyboard
   final bool? resizeToAvoidBottomInset;
+  final bool safeArea;
 
   const BaseView({
     super.key,
     this.header,
     required this.body,
     this.resizeToAvoidBottomInset,
+    this.safeArea = false,
   });
 
   @override
@@ -32,6 +34,9 @@ class BaseView extends StatelessWidget {
 
   Widget _getContent() {
     if (header == null) {
+      if (safeArea) {
+        return SafeArea(child: body);
+      }
       return body;
     }
 

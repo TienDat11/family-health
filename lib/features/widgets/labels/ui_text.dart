@@ -15,6 +15,8 @@ class UIText extends StatelessWidget {
 
   final FontStyle? fontStyle;
 
+  final TextAlign? textAlign;
+
   const UIText({
     super.key,
     required this.title,
@@ -22,12 +24,14 @@ class UIText extends StatelessWidget {
     this.titleSize,
     this.fontWeight,
     this.fontStyle,
+    this.textAlign,
   });
 
   @override
   Widget build(BuildContext context) {
     return Text(
       title,
+      textAlign: textAlign,
       style: TextStyle(
         fontSize: titleSize ?? UISizes.font.sp14,
         color: titleColor ?? UIColors.black,
