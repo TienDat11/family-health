@@ -5,4 +5,7 @@ mixin SignInScreenMixin {
 
   void onSignUpNowPressed();
   void onForgotPasswordPressed();
+
+  void onSignInSuccess();
+  void onSignInFailure();
 }

@@ -210,6 +210,36 @@ class S {
     );
   }
 
+  /// `Please enter {field}.`
+  String errorEmpty(String field) {
+    return Intl.message(
+      'Please enter $field.',
+      name: 'errorEmpty',
+      desc: 'Please enter',
+      args: [field],
+    );
+  }
+
+  /// `Password must be at least 8 characters, including uppercase letters, numbers and special characters.`
+  String get invalidPassword {
+    return Intl.message(
+      'Password must be at least 8 characters, including uppercase letters, numbers and special characters.',
+      name: 'invalidPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incorrect username or password.`
+  String get invalidCredentials {
+    return Intl.message(
+      'Incorrect username or password.',
+      name: 'invalidCredentials',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Already have an account?`
   String get alreadyHaveAnAccount {
     return Intl.message(

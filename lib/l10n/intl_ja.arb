@@ -15,6 +15,13 @@
   "confirmPassword": "パスワードを確認",
   "referralCode": "紹介コード（あれば）",
   "pleaseEntering": "入力してください",
+  "errorEmpty": "入力してください {field}。",
+  "@errorEmpty": {
+    "description": "入力してください",
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "invalidPassword": "パスワードには、大文字、数字、特殊文字を含む少なくとも 8 文字が必要です。",
+  "invalidCredentials": "ユーザー名またはパスワードが間違っています。",
   "alreadyHaveAnAccount": "アカウントをお持ちですか？",
   "signInNow": "今すぐログイン！",
   "currentAddress": "現在の住所",

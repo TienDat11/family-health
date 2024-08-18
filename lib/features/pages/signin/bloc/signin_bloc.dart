@@ -16,37 +16,39 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   SignInBloc({
     required this.loginUseCase,
   }) : super(SignInState.initialize()) {
-    on<SignInInitialEvent>(_onInitialEvent);
-    on<EmailChangedEvent>(_onEmailChanged);
-    on<PasswordChangedEvent>(_onPasswordChanged);
     on<LoginRequestEvent>(_onLoginRequest);
+    on<ValidateChanged>(_onValidateChanged);
+    on<FailureLoginEvent>(_onSignInFailure);
   }
 
-  FutureOr<void> _onInitialEvent(
-    SignInInitialEvent event,
-    Emitter<SignInState> emit,
-  ) {}
-
-  FutureOr<void> _onEmailChanged(
-    EmailChangedEvent event,
+  FutureOr<void> _onSignInFailure(
+    FailureLoginEvent event,
     Emitter<SignInState> emit,
   ) {
-    emit(state.copyWith(email: event.value));
+    emit(
+      state.copyWith(errorMessage: event.errorMessage),
+    );
   }
 
-  FutureOr<void> _onPasswordChanged(
-    PasswordChangedEvent event,
+  FutureOr<void> _onValidateChanged(
+    ValidateChanged event,
     Emitter<SignInState> emit,
   ) {
-    emit(state.copyWith(password: event.value));
+    emit(
+      state.copyWith(
+        isEmailValid: event.isUsernameValid,
+        isPasswordValid: event.isPasswordValid,
+        errorMessage: Constants.kEmpty,
+      ),
+    );
   }
 
   FutureOr<void> _onLoginRequest(
     LoginRequestEvent event,
     Emitter<SignInState> emit,
   ) {
-    String email = state.email;
-    String password = state.password;
+    String email = event.email;
+    String password = event.password;
     if (email.isValidEmail && password.isValidPassword) {
       loginUseCase.setParams(UserCredentials(email: email, password: password));
       loginUseCase.exec();

@@ -20,6 +20,8 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'vi';
 
+  static String m0(field) => "Vui lòng nhập ${field}.";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "alreadyHaveAnAccount":
@@ -53,6 +55,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Nhập Mã OTP được gửi đến số điện thoại\n****** của bạn để đăng ký."),
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Nhập số điện thoại đã đăng ký của bạn dưới đây để nhận mã OTP đặt lại mật khẩu."),
+        "errorEmpty": m0,
         "expertise": MessageLookupByLibrary.simpleMessage("Chuyên môn"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Quên mật khẩu?"),
@@ -61,6 +64,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "fullName": MessageLookupByLibrary.simpleMessage("Họ & tên"),
         "gender": MessageLookupByLibrary.simpleMessage("Giới tính"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Xin chào!"),
+        "invalidCredentials": MessageLookupByLibrary.simpleMessage(
+            "Tên đăng nhập hoặc mật khẩu không chính xác."),
+        "invalidPassword": MessageLookupByLibrary.simpleMessage(
+            "Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ cái in hoa, số và ký tự đặc biệt."),
         "login": MessageLookupByLibrary.simpleMessage("Đăng nhập"),
         "loginNow": MessageLookupByLibrary.simpleMessage("Đăng nhập ngay"),
         "newPassword": MessageLookupByLibrary.simpleMessage("Mật khẩu mới"),

@@ -18,6 +18,13 @@
   "confirmPassword": "Confirm Password",
   "referralCode": "Referral Code (if any)",
   "pleaseEntering": "Please enter",
+  "errorEmpty": "Please enter {field}.",
+  "@errorEmpty": {
+    "description": "Please enter",
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "invalidPassword": "Password must be at least 8 characters, including uppercase letters, numbers and special characters.",
+  "invalidCredentials": "Incorrect username or password.",
   "alreadyHaveAnAccount": "Already have an account?",
   "signInNow": "Sign in now!",
   "currentAddress": "Current Address",

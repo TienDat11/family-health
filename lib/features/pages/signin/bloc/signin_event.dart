@@ -2,16 +2,25 @@ part of 'signin_bloc.dart';
 
 sealed class SignInEvent {}
 
-class SignInInitialEvent extends SignInEvent {}
-
-class EmailChangedEvent extends SignInEvent {
-  final String value;
-  EmailChangedEvent({required this.value});
+class ValidateChanged extends SignInEvent {
+  final bool? isUsernameValid;
+  final bool? isPasswordValid;
+  ValidateChanged({
+    this.isPasswordValid,
+    this.isUsernameValid,
+  });
 }
 
-class PasswordChangedEvent extends SignInEvent {
-  final String value;
-  PasswordChangedEvent({required this.value});
+class LoginRequestEvent extends SignInEvent {
+  final String email;
+  final String password;
+  LoginRequestEvent({
+    required this.email,
+    required this.password,
+  });
 }
 
-class LoginRequestEvent extends SignInEvent {}
+class FailureLoginEvent extends SignInEvent {
+  final String errorMessage;
+  FailureLoginEvent({required this.errorMessage});
+}

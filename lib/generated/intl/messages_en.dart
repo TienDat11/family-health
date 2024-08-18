@@ -20,6 +20,8 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(field) => "Please enter ${field}.";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "alreadyHaveAnAccount":
@@ -54,6 +56,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Enter the OTP Code sent to your phone number\n****** to register."),
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Enter your registered phone number below to receive the OTP for password reset."),
+        "errorEmpty": m0,
         "expertise": MessageLookupByLibrary.simpleMessage("Expertise"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Forgot Password?"),
@@ -62,6 +65,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Hello World!"),
+        "invalidCredentials": MessageLookupByLibrary.simpleMessage(
+            "Incorrect username or password."),
+        "invalidPassword": MessageLookupByLibrary.simpleMessage(
+            "Password must be at least 8 characters, including uppercase letters, numbers and special characters."),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "loginNow": MessageLookupByLibrary.simpleMessage("Log in now"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),

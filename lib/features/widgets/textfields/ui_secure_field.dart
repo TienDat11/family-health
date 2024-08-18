@@ -2,10 +2,14 @@ part of 'textfields.dart';
 
 class UISecureField extends StatefulWidget {
   final OnTextChanged? onChanged;
+  final OnValidated? validator;
+  final TextEditingController? controller;
 
   const UISecureField({
     super.key,
     this.onChanged,
+    this.validator,
+    this.controller,
   });
 
   @override
@@ -14,65 +18,99 @@ class UISecureField extends StatefulWidget {
 
 class _UISecureFieldState extends State<UISecureField> {
   bool _isObscureText = true;
+  late TextEditingController _controller;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = widget.controller ?? TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      maxLength: 60,
-      onChanged: widget.onChanged,
-      style: TextStyle(
-        fontSize: UISizes.font.sp14,
-        color: UIColors.text,
-        fontWeight: FontWeight.w500,
-        height: UISizes.square.r24 / UISizes.font.sp14,
-      ),
-      obscureText: _isObscureText,
-      cursorColor: UIColors.focusBorder,
-      cursorHeight: UISizes.square.r24,
-      decoration: InputDecoration(
-        counterText: '',
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(UISizes.square.r12),
-          borderSide: BorderSide(color: UIColors.enableBorder, width: 1.0),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(UISizes.square.r12),
-          borderSide: BorderSide(color: UIColors.focusBorder, width: 1.0),
-        ),
-        filled: true,
-        isCollapsed: true,
-        isDense: true,
-        contentPadding: EdgeInsets.all(UISizes.square.r12),
-        fillColor: UIColors.white,
-        hintText: context.pleaseEntering,
-        hintStyle: TextStyle(
-          fontSize: UISizes.font.sp14,
-          color: UIColors.hint,
-          fontWeight: FontWeight.w400,
-          height: UISizes.square.r24 / UISizes.font.sp14,
-        ),
-        suffixIconConstraints: BoxConstraints(
-          maxHeight: UISizes.square.r48,
-          maxWidth: UISizes.square.r48,
-          minWidth: UISizes.square.r48,
-          minHeight: UISizes.square.r48,
-        ),
-        suffixIcon: GestureDetector(
-          onTap: () {
-            setState(() {
-              _isObscureText = !_isObscureText;
-            });
+    return Wrap(
+      runSpacing: UISizes.height.h4,
+      children: [
+        TextField(
+          maxLength: 60,
+          controller: _controller,
+          onChanged: (s) {
+            widget.onChanged?.call(s);
+            if (widget.validator != null) {
+              _errorMessage = widget.validator!.call(s);
+              setState(() {});
+            }
           },
-          child: Padding(
-            padding: EdgeInsets.all(UISizes.square.r12),
-            child: SvgPicture.asset(
-              _isObscureText ? UISvgs.eyeOffSvg : UISvgs.eyeOnSvg,
-              height: UISizes.square.r24,
-              width: UISizes.square.r24,
+          style: TextStyle(
+            fontSize: UISizes.font.sp14,
+            color: UIColors.text,
+            fontWeight: FontWeight.w500,
+          ),
+          obscureText: _isObscureText,
+          cursorColor: UIColors.focusBorder,
+          cursorHeight: UISizes.square.r24,
+          decoration: InputDecoration(
+            counterText: '',
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(UISizes.square.r12),
+              borderSide: BorderSide(
+                color: _errorMessage.isNullOrEmpty
+                    ? UIColors.enableBorder
+                    : UIColors.red500,
+                width: 1.0,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(UISizes.square.r12),
+              borderSide: BorderSide(color: UIColors.focusBorder, width: 1.0),
+            ),
+            filled: true,
+            contentPadding: EdgeInsets.all(UISizes.square.r12),
+            fillColor: UIColors.white,
+            hintText: context.pleaseEntering,
+            hintStyle: TextStyle(
+              fontSize: UISizes.font.sp14,
+              color: UIColors.hint,
+              fontWeight: FontWeight.w400,
+            ),
+            suffixIconConstraints: BoxConstraints(
+              maxHeight: UISizes.square.r48,
+              maxWidth: UISizes.square.r48,
+              minWidth: UISizes.square.r48,
+              minHeight: UISizes.square.r48,
+            ),
+            suffixIcon: GestureDetector(
+              onTap: () {
+                setState(() {
+                  _isObscureText = !_isObscureText;
+                });
+              },
+              child: Padding(
+                padding: EdgeInsets.all(UISizes.square.r12),
+                child: SvgPicture.asset(
+                  _isObscureText ? UISvgs.eyeOffSvg : UISvgs.eyeOnSvg,
+                  height: UISizes.square.r24,
+                  width: UISizes.square.r24,
+                ),
+              ),
             ),
           ),
         ),
-      ),
+        if (!_errorMessage.isNullOrEmpty)
+          UIText(
+            title: _errorMessage!,
+            titleSize: UISizes.font.sp12,
+            titleColor: UIColors.red500,
+            fontStyle: FontStyle.italic,
+          ),
+      ],
     );
   }
 }

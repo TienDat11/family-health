@@ -18,6 +18,9 @@ extension AppTexts on BuildContext {
   String get confirmPassword => S.of(this).confirmPassword;
   String get referralCode => S.of(this).referralCode;
   String get pleaseEntering => S.of(this).pleaseEntering;
+  String errorEmpty(String fieldName) => S.of(this).errorEmpty(fieldName);
+  String get invalidPassword => S.of(this).invalidPassword;
+  String get invalidCredentials => S.of(this).invalidCredentials;
   String get alreadyHaveAnAccount => S.of(this).alreadyHaveAnAccount;
   String get signInNow => S.of(this).signInNow;
   String get currentAddress => S.of(this).currentAddress;

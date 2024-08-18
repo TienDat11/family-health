@@ -15,6 +15,13 @@
   "confirmPassword": "Xác nhận mật khẩu",
   "referralCode": "Mã giới thiệu (nếu có)",
   "pleaseEntering": "Vui lòng nhập",
+  "errorEmpty": "Vui lòng nhập {field}.",
+  "@errorEmpty": {
+    "description": "Lỗi không nhập vào trường",
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "invalidPassword": "Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ cái in hoa, số và ký tự đặc biệt.",
+  "invalidCredentials": "Tên đăng nhập hoặc mật khẩu không chính xác.",
   "alreadyHaveAnAccount": "Bạn đã có tài khoản?",
   "signInNow": "Đăng nhập ngay!",
   "currentAddress": "Địa chỉ hiện tại",

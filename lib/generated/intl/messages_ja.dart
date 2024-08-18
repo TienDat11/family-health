@@ -20,6 +20,8 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ja';
 
+  static String m0(field) => "入力してください ${field}。";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "alreadyHaveAnAccount":
@@ -50,6 +52,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "enterYourPhoneNumberToReceiveCode":
             MessageLookupByLibrary.simpleMessage(
                 "パスワードリセットのOTPを受け取るために、登録済みの電話番号を入力してください。"),
+        "errorEmpty": m0,
         "expertise": MessageLookupByLibrary.simpleMessage("専門知識"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),
         "forgotYourPassword":
@@ -57,6 +60,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "fullName": MessageLookupByLibrary.simpleMessage("氏名"),
         "gender": MessageLookupByLibrary.simpleMessage("性別"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("おはよう!"),
+        "invalidCredentials":
+            MessageLookupByLibrary.simpleMessage("ユーザー名またはパスワードが間違っています。"),
+        "invalidPassword": MessageLookupByLibrary.simpleMessage(
+            "パスワードには、大文字、数字、特殊文字を含む少なくとも 8 文字が必要です。"),
         "login": MessageLookupByLibrary.simpleMessage("ログイン"),
         "loginNow": MessageLookupByLibrary.simpleMessage("今すぐログイン"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新しいパスワード"),

@@ -45,7 +45,6 @@ class _UIPhoneFieldState extends State<UIPhoneField> {
         fontSize: UISizes.font.sp14,
         color: UIColors.text,
         fontWeight: FontWeight.w500,
-        height: UISizes.square.r24 / UISizes.font.sp14,
       ),
       keyboardType: TextInputType.phone,
       cursorColor: UIColors.focusBorder,
@@ -60,19 +59,13 @@ class _UIPhoneFieldState extends State<UIPhoneField> {
           borderSide: BorderSide(color: UIColors.focusBorder, width: 1.0),
         ),
         filled: true,
-        isDense: true,
-        contentPadding: EdgeInsets.symmetric(
-          vertical: UISizes.square.r12,
-          horizontal: UISizes.square.r12,
-        ),
-        isCollapsed: true,
+        contentPadding: EdgeInsets.all(UISizes.square.r12),
         fillColor: UIColors.white,
         hintText: context.pleaseEntering,
         hintStyle: TextStyle(
           fontSize: UISizes.font.sp14,
           color: UIColors.hint,
           fontWeight: FontWeight.w400,
-          height: UISizes.square.r24 / UISizes.font.sp14,
         ),
         suffixIconConstraints: BoxConstraints(
           maxHeight: UISizes.square.r48,
