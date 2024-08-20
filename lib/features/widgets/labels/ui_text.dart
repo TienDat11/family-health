@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_fonts.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 
 class UIText extends StatelessWidget {
@@ -33,6 +34,7 @@ class UIText extends StatelessWidget {
       title,
       textAlign: textAlign,
       style: TextStyle(
+        fontFamily: UIFonts.gilroy,
         fontSize: titleSize ?? UISizes.font.sp14,
         color: titleColor ?? UIColors.black,
         fontWeight: fontWeight ?? FontWeight.normal,

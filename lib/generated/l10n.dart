@@ -210,6 +210,76 @@ class S {
     );
   }
 
+  /// `Please enter {field}.`
+  String errorEmpty(String field) {
+    return Intl.message(
+      'Please enter $field.',
+      name: 'errorEmpty',
+      desc: 'Please enter',
+      args: [field],
+    );
+  }
+
+  /// `Invalid phone number. Please re-enter.`
+  String get invalidPhone {
+    return Intl.message(
+      'Invalid phone number. Please re-enter.',
+      name: 'invalidPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This phone number is already in use. Please re-enter.`
+  String get usedPhone {
+    return Intl.message(
+      'This phone number is already in use. Please re-enter.',
+      name: 'usedPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid email. Please re-enter.`
+  String get invalidEmail {
+    return Intl.message(
+      'Invalid email. Please re-enter.',
+      name: 'invalidEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password must be at least 8 characters, including uppercase letters, numbers and special characters.`
+  String get invalidPassword {
+    return Intl.message(
+      'Password must be at least 8 characters, including uppercase letters, numbers and special characters.',
+      name: 'invalidPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password and confirm password do not match.`
+  String get passwordNotMatching {
+    return Intl.message(
+      'Password and confirm password do not match.',
+      name: 'passwordNotMatching',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incorrect username or password.`
+  String get invalidCredentials {
+    return Intl.message(
+      'Incorrect username or password.',
+      name: 'invalidCredentials',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Already have an account?`
   String get alreadyHaveAnAccount {
     return Intl.message(
@@ -450,13 +520,13 @@ class S {
     );
   }
 
-  /// `Enter the OTP Code sent to your phone number\n****** to register.`
-  String get enterTheOTPCode {
+  /// `Enter the OTP Code sent to your phone number\n******{tel03} to register.`
+  String enterTheOTPCode(String tel03) {
     return Intl.message(
-      'Enter the OTP Code sent to your phone number\n****** to register.',
+      'Enter the OTP Code sent to your phone number\n******$tel03 to register.',
       name: 'enterTheOTPCode',
-      desc: '',
-      args: [],
+      desc: '入力してください',
+      args: [tel03],
     );
   }
 

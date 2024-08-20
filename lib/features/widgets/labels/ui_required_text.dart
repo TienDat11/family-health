@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_fonts.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 
 class UIRequiredText extends StatelessWidget {
@@ -32,6 +33,7 @@ class UIRequiredText extends StatelessWidget {
         Text(
           title,
           style: TextStyle(
+            fontFamily: UIFonts.gilroy,
             fontSize: titleSize ?? UISizes.font.sp14,
             color: titleColor ?? UIColors.black,
             fontWeight: fontWeight ?? FontWeight.normal,
@@ -41,6 +43,7 @@ class UIRequiredText extends StatelessWidget {
         Text(
           "*",
           style: TextStyle(
+            fontFamily: UIFonts.gilroy,
             fontSize: titleSize ?? UISizes.font.sp14,
             color: UIColors.red500,
             fontWeight: fontWeight ?? FontWeight.normal,

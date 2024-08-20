@@ -14,7 +14,9 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 @RoutePage()
 class SignInScreen extends StatefulWidget {
@@ -30,14 +32,15 @@ class SignInScreen extends StatefulWidget {
 class _SignInScreenState extends State<SignInScreen>
     with WidgetsBindingObserver, SignInScreenMixin {
   late SignInBloc _bloc;
+  late TextEditingController _usernameController;
+  late TextEditingController _passwordController;
 
   @override
   void initState() {
     _bloc = featureLocator.get<SignInBloc>();
+    _usernameController = TextEditingController();
+    _passwordController = TextEditingController();
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(SignInInitialEvent());
-    });
   }
 
   @override
@@ -80,7 +83,16 @@ class _SignInScreenState extends State<SignInScreen>
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            const UITextField(),
+            BlocSelector<SignInBloc, SignInState, String?>(
+              selector: (state) => state.emailMessage,
+              builder: (_, errorMessage) {
+                return UITextField(
+                  controller: _usernameController,
+                  validator: _onUsernameValidation,
+                  errorMessage: errorMessage,
+                );
+              },
+            ),
           ],
         ),
         SizedBox(height: UISizes.height.h16),
@@ -92,8 +104,33 @@ class _SignInScreenState extends State<SignInScreen>
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            const UISecureField(),
+            BlocSelector<SignInBloc, SignInState, String?>(
+              selector: (state) => state.passwordMessage,
+              builder: (_, errorMessage) {
+                return UISecureField(
+                  controller: _passwordController,
+                  validator: _onPasswordValidation,
+                  errorMessage: errorMessage,
+                );
+              },
+            ),
           ],
+        ),
+        BlocSelector<SignInBloc, SignInState, String?>(
+          selector: (state) => state.errorMessage,
+          builder: (_, errorMessage) {
+            if (errorMessage.isNullOrEmpty) return const SizedBox.shrink();
+            return Container(
+              padding: EdgeInsets.only(top: UISizes.height.h4),
+              alignment: Alignment.centerLeft,
+              child: UIText(
+                title: errorMessage!,
+                titleSize: UISizes.font.sp12,
+                titleColor: UIColors.red500,
+                fontStyle: FontStyle.italic,
+              ),
+            );
+          },
         ),
         SizedBox(height: UISizes.height.h8),
         Container(
@@ -111,15 +148,21 @@ class _SignInScreenState extends State<SignInScreen>
           ),
         ),
         SizedBox(height: UISizes.height.h40),
-        UIFullFillButton(
-          onPressed: onSignInWithCredentials,
-          isFullWidth: true,
-          backgroundColor: UIColors.primary,
-          child: UIText(
-            title: context.login,
-            titleColor: UIColors.white,
-            fontWeight: FontWeight.w500,
-          ),
+        BlocSelector<SignInBloc, SignInState, bool>(
+          selector: (state) => state.isEnabled,
+          builder: (_, isEnabled) {
+            return UIFullFillButton(
+              onPressed: onSignInWithCredentials,
+              isFullWidth: true,
+              isEnabled: isEnabled,
+              backgroundColor: UIColors.primary,
+              child: UIText(
+                title: context.login,
+                titleColor: UIColors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            );
+          },
         ),
         SizedBox(height: UISizes.height.h4),
         Wrap(
@@ -198,24 +241,63 @@ class _SignInScreenState extends State<SignInScreen>
 
   @override
   Future<void> onSignInWithCredentials() {
-    LogUtils.methodIn();
-    throw UnimplementedError();
+    final username = _usernameController.text;
+    final password = _passwordController.text;
+    final usernameValidate = _onUsernameValidation(username);
+    final passwordValidate = _onPasswordValidation(password);
+
+    if (usernameValidate.isNullOrEmpty && passwordValidate.isNullOrEmpty) {
+      onSignInSuccess();
+    }
+
+    return Future.value();
   }
 
   @override
   Future<void> onSignInWithFacebook() {
     LogUtils.methodIn();
-    throw UnimplementedError();
+    onSignInFailure();
+    return Future.value();
   }
 
   @override
   Future<void> onSignInWithGoogle() {
     LogUtils.methodIn();
-    throw UnimplementedError();
+    return Future.value();
   }
 
   @override
   void onSignUpNowPressed() {
     LogUtils.methodIn();
+    context.router.push(const SignUpRoute());
+  }
+
+  /// - MARK: Validation
+  String? _onUsernameValidation(String s) {
+    String? errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.username.toLowerCase());
+    }
+    _bloc.add(ValidateChanged(emailMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onPasswordValidation(String s) {
+    String? errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.password.toLowerCase());
+    } else if (!s.isValidPassword) {
+      errorMessage = context.invalidPassword;
+    }
+    _bloc.add(ValidateChanged(passwordMessage: errorMessage));
+    return errorMessage;
+  }
+
+  @override
+  void onSignInSuccess() {}
+
+  @override
+  void onSignInFailure() {
+    _bloc.add(FailureLoginEvent(errorMessage: context.invalidCredentials));
   }
 }

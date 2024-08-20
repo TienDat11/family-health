@@ -58,7 +58,7 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
                   ),
                   SizedBox(height: UISizes.height.h16),
                   UIText(
-                    title: context.enterTheOTPCode,
+                    title: context.enterTheOTPCode("2721"),
                     textAlign: TextAlign.center,
                     titleColor: UIColors.title,
                     titleSize: UISizes.font.sp14,

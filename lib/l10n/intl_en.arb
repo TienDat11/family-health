@@ -18,6 +18,17 @@
   "confirmPassword": "Confirm Password",
   "referralCode": "Referral Code (if any)",
   "pleaseEntering": "Please enter",
+  "errorEmpty": "Please enter {field}.",
+  "@errorEmpty": {
+    "description": "Please enter",
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "invalidPhone": "Invalid phone number. Please re-enter.",
+  "usedPhone": "This phone number is already in use. Please re-enter.",
+  "invalidEmail": "Invalid email. Please re-enter.",
+  "invalidPassword": "Password must be at least 8 characters, including uppercase letters, numbers and special characters.",
+  "passwordNotMatching": "Password and confirm password do not match.",
+  "invalidCredentials": "Incorrect username or password.",
   "alreadyHaveAnAccount": "Already have an account?",
   "signInNow": "Sign in now!",
   "currentAddress": "Current Address",
@@ -42,7 +53,11 @@
   "signUpNow": "Sign up now!",
   "or": "Or sign in with",
   "confirmOTPCode": "Confirm OTP Code",
-  "enterTheOTPCode": "Enter the OTP Code sent to your phone number\n****** to register.",
+  "enterTheOTPCode": "Enter the OTP Code sent to your phone number\n******{tel03} to register.",
+  "@enterTheOTPCode": {
+    "description": "入力してください",
+    "placeholders": { "tel03": { "type": "String" } }
+  },
   "didNotReceiveTheOTPCode": "Didn't receive the OTP code?",
   "resendCodeNow": "Resend code now!",
   "confirm": "Confirm",

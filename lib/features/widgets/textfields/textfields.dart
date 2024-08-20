@@ -1,12 +1,12 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_fonts.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:pinput/pinput.dart';
 
@@ -20,3 +20,4 @@ typedef OnCodeChanged = void Function(bool isEnabled, String value);
 
 typedef OnPhoneChanged = void Function(bool isValid, String phoneNumber);
 typedef OnTextChanged = void Function(String s);
+typedef OnValidated = String? Function(String s);

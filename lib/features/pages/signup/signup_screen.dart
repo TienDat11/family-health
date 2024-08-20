@@ -1,9 +1,11 @@
-import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/enums/enums.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/signup/signup_screen_mixin.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -14,6 +16,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_required_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 @RoutePage()
 class SignUpScreen extends StatefulWidget {
@@ -27,23 +30,50 @@ class SignUpScreen extends StatefulWidget {
 /// AUTHOR: CAML
 /// DATE: 14/08/2024
 class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
+  late TextEditingController _fullNameController;
+  late TextEditingController _phoneController;
+  late TextEditingController _emailController;
+  late TextEditingController _passwordController;
+  late TextEditingController _passwordConfirmController;
+  late TextEditingController _referralController;
+  late SignUpBloc _bloc;
+
+  @override
+  void initState() {
+    _fullNameController = TextEditingController();
+    _phoneController = TextEditingController();
+    _emailController = TextEditingController();
+    _passwordController = TextEditingController();
+    _passwordConfirmController = TextEditingController();
+    _referralController = TextEditingController();
+    _bloc = featureLocator.get<SignUpBloc>();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
-      body: SingleChildScrollView(
-        physics: const ClampingScrollPhysics(),
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
-        child: Column(
-          children: [
-            SvgPicture.asset(
-              UISvgs.bannerHeaderSvg,
-              width: MediaQuery.of(context).size.width,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-              child: _buildSignUpForm(),
-            ),
-          ],
+    return BlocProvider.value(
+      value: _bloc,
+      child: BaseView(
+        body: SingleChildScrollView(
+          physics: const ClampingScrollPhysics(),
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).padding.bottom,
+          ),
+          child: Column(
+            children: [
+              SvgPicture.asset(
+                UISvgs.bannerHeaderSvg,
+                width: MediaQuery.of(context).size.width,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: UISizes.width.w16,
+                ),
+                child: _buildSignUpForm(),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -67,7 +97,16 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            const UITextField(),
+            BlocSelector<SignUpBloc, SignUpState, String?>(
+              selector: (state) => state.fullNameMessage,
+              builder: (_, errorMessage) {
+                return UITextField(
+                  controller: _fullNameController,
+                  validator: _onFullNameValidate,
+                  errorMessage: errorMessage,
+                );
+              },
+            ),
           ],
         ),
         SizedBox(height: UISizes.height.h16),
@@ -79,7 +118,17 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            const UITextField(),
+            BlocSelector<SignUpBloc, SignUpState, String?>(
+              selector: (state) => state.phoneMessage,
+              builder: (_, errorMessage) {
+                return UITextField(
+                  keyboardType: TextInputType.phone,
+                  controller: _phoneController,
+                  validator: _onPhoneValidate,
+                  errorMessage: errorMessage,
+                );
+              },
+            ),
           ],
         ),
         SizedBox(height: UISizes.height.h16),
@@ -91,7 +140,17 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            const UITextField(),
+            BlocSelector<SignUpBloc, SignUpState, String?>(
+              selector: (state) => state.emailMessage,
+              builder: (_, errorMessage) {
+                return UITextField(
+                  keyboardType: TextInputType.emailAddress,
+                  controller: _emailController,
+                  validator: _onEmailValidate,
+                  errorMessage: errorMessage,
+                );
+              },
+            ),
           ],
         ),
         SizedBox(height: UISizes.height.h16),
@@ -103,7 +162,16 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            const UISecureField(),
+            BlocSelector<SignUpBloc, SignUpState, String?>(
+              selector: (state) => state.passwordMessage,
+              builder: (_, errorMessage) {
+                return UISecureField(
+                  controller: _passwordController,
+                  validator: _onPasswordValidation,
+                  errorMessage: errorMessage,
+                );
+              },
+            ),
           ],
         ),
         SizedBox(height: UISizes.height.h16),
@@ -115,7 +183,16 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            const UISecureField(),
+            BlocSelector<SignUpBloc, SignUpState, String?>(
+              selector: (state) => state.confirmPasswordMessage,
+              builder: (_, errorMessage) {
+                return UISecureField(
+                  controller: _passwordConfirmController,
+                  validator: _onPasswordConfirmValidation,
+                  errorMessage: errorMessage,
+                );
+              },
+            ),
           ],
         ),
         SizedBox(height: UISizes.height.h16),
@@ -127,19 +204,34 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            const UITextField(),
+            BlocSelector<SignUpBloc, SignUpState, String?>(
+              selector: (state) => state.referralMessage,
+              builder: (_, errorMessage) {
+                return UITextField(
+                  controller: _referralController,
+                  validator: _onReferralValidation,
+                  errorMessage: errorMessage,
+                );
+              },
+            ),
           ],
         ),
         SizedBox(height: UISizes.height.h32),
-        UIFullFillButton(
-          onPressed: onRegister,
-          isFullWidth: true,
-          backgroundColor: UIColors.primary,
-          child: UIText(
-            title: context.register,
-            titleColor: UIColors.white,
-            fontWeight: FontWeight.w500,
-          ),
+        BlocSelector<SignUpBloc, SignUpState, bool>(
+          selector: (state) => state.isEnabled,
+          builder: (_, isEnabled) {
+            return UIFullFillButton(
+              onPressed: onRegister,
+              isFullWidth: true,
+              isEnabled: isEnabled,
+              backgroundColor: UIColors.primary,
+              child: UIText(
+                title: context.register,
+                titleColor: UIColors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            );
+          },
         ),
         SizedBox(height: UISizes.height.h4),
         Wrap(
@@ -170,12 +262,94 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
   @override
   Future<void> onRegister() {
-    context.replaceRoute(EnterOTPRoute(screenType: OTPScreenType.registration));
+    final fullName = _fullNameController.text;
+    final phoneNumber = _phoneController.text;
+    final emailAddress = _emailController.text;
+    final password = _passwordController.text;
+    final confirmPassword = _passwordConfirmController.text;
+    final referral = _referralController.text;
+
+    final fullNameValidate = _onFullNameValidate(fullName);
+    final phoneValidate = _onPhoneValidate(phoneNumber);
+    final emailValidate = _onEmailValidate(emailAddress);
+    final passwordValidate = _onPasswordValidation(password);
+    final confirmPassValidate = _onPasswordConfirmValidation(confirmPassword);
+    final referralValidate = _onReferralValidation(referral);
+
+    if (fullNameValidate.isNullOrEmpty &&
+        phoneValidate.isNullOrEmpty &&
+        emailValidate.isNullOrEmpty &&
+        passwordValidate.isNullOrEmpty &&
+        confirmPassValidate.isNullOrEmpty &&
+        referralValidate.isNullOrEmpty) {
+      context.replaceRoute(EnterOTPRoute(
+        screenType: OTPScreenType.registration,
+      ));
+    }
     return Future.value();
   }
 
   @override
   void onSignInNowPressed() {
     context.replaceRoute(const SignInRoute());
+  }
+
+  /// MARK: - Validation
+  String? _onFullNameValidate(String s) {
+    String? errorMessage;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.fullName.toLowerCase());
+    }
+    _bloc.add(ValidateChanged(fullNameMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onPhoneValidate(String s) {
+    String? errorMessage;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.phoneNumber.toLowerCase());
+    } else if (!s.isValidPhoneNumber) {
+      errorMessage = context.invalidPhone;
+    }
+    _bloc.add(ValidateChanged(phoneMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onEmailValidate(String s) {
+    String? errorMessage;
+    if (!s.isNullOrEmpty && !s.isValidEmail) {
+      errorMessage = context.invalidEmail;
+    }
+    _bloc.add(ValidateChanged(emailMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onPasswordValidation(String s) {
+    String? errorMessage;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.password.toLowerCase());
+    } else if (!s.isValidPassword) {
+      errorMessage = context.invalidPassword;
+    }
+    _bloc.add(ValidateChanged(passwordMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onPasswordConfirmValidation(String s) {
+    String? errorMessage;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.confirmPassword.toLowerCase());
+    } else if (!s.isValidPassword) {
+      errorMessage = context.invalidPassword;
+    } else if (s != _passwordController.text) {
+      errorMessage = context.passwordNotMatching;
+    }
+    _bloc.add(ValidateChanged(confirmPasswordMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onReferralValidation(String s) {
+    String? errorMessage;
+    return errorMessage;
   }
 }

@@ -1,52 +1,109 @@
 part of 'textfields.dart';
 
-class UITextField extends StatelessWidget {
+class UITextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final OnTextChanged? onChanged;
+  final OnValidated? validator;
+  final TextEditingController? controller;
+  final String? errorMessage;
 
   const UITextField({
     super.key,
     this.keyboardType,
     this.onChanged,
+    this.validator,
+    this.controller,
+    this.errorMessage,
   });
 
   @override
+  State<UITextField> createState() => _UITextFieldState();
+}
+
+class _UITextFieldState extends State<UITextField> {
+  late TextEditingController _controller;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = widget.controller ?? TextEditingController();
+    _errorMessage = widget.errorMessage;
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant UITextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.errorMessage != widget.errorMessage) {
+      _errorMessage = widget.errorMessage;
+      setState(() {});
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return TextField(
-      maxLength: 60,
-      onChanged: onChanged,
-      style: TextStyle(
-        fontSize: UISizes.font.sp14,
-        color: UIColors.text,
-        fontWeight: FontWeight.w500,
-        height: UISizes.square.r24 / UISizes.font.sp14,
-      ),
-      keyboardType: keyboardType,
-      cursorColor: UIColors.focusBorder,
-      cursorHeight: UISizes.square.r24,
-      decoration: InputDecoration(
-        counterText: '',
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(UISizes.square.r12),
-          borderSide: BorderSide(color: UIColors.enableBorder, width: 1.0),
+    return Wrap(
+      runSpacing: UISizes.height.h4,
+      children: [
+        TextField(
+          controller: _controller,
+          maxLength: 60,
+          onChanged: (s) {
+            widget.onChanged?.call(s);
+            if (widget.validator != null) {
+              widget.validator!.call(s);
+            }
+          },
+          style: TextStyle(
+            fontSize: UISizes.font.sp14,
+            color: UIColors.text,
+            fontWeight: FontWeight.w500,
+            fontFamily: UIFonts.gilroy,
+          ),
+          keyboardType: widget.keyboardType,
+          cursorColor: UIColors.focusBorder,
+          cursorHeight: UISizes.square.r24,
+          decoration: InputDecoration(
+            counterText: '',
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(UISizes.square.r12),
+              borderSide: BorderSide(
+                color: _errorMessage.isNullOrEmpty
+                    ? UIColors.enableBorder
+                    : UIColors.red500,
+                width: 1.0,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(UISizes.square.r12),
+              borderSide: BorderSide(color: UIColors.focusBorder, width: 1.0),
+            ),
+            filled: true,
+            contentPadding: EdgeInsets.all(UISizes.square.r12),
+            fillColor: UIColors.white,
+            hintText: context.pleaseEntering,
+            hintStyle: TextStyle(
+              fontSize: UISizes.font.sp14,
+              color: UIColors.hint,
+              fontWeight: FontWeight.w400,
+              fontFamily: UIFonts.gilroy,
+            ),
+          ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(UISizes.square.r12),
-          borderSide: BorderSide(color: UIColors.focusBorder, width: 1.0),
-        ),
-        filled: true,
-        isDense: true,
-        isCollapsed: true,
-        contentPadding: EdgeInsets.all(UISizes.square.r12),
-        fillColor: UIColors.white,
-        hintText: context.pleaseEntering,
-        hintStyle: TextStyle(
-          fontSize: UISizes.font.sp14,
-          color: UIColors.hint,
-          fontWeight: FontWeight.w400,
-          height: UISizes.square.r24 / UISizes.font.sp14,
-        ),
-      ),
+        if (!_errorMessage.isNullOrEmpty)
+          UIText(
+            title: _errorMessage!,
+            titleSize: UISizes.font.sp12,
+            titleColor: UIColors.red500,
+            fontStyle: FontStyle.italic,
+          ),
+      ],
     );
   }
 }

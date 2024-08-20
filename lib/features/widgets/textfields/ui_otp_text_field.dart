@@ -23,6 +23,7 @@ class _UiOtpTextFieldState extends State<UIOtpTextField> {
       width: UISizes.square.r56,
       height: UISizes.square.r56,
       textStyle: TextStyle(
+        fontFamily: UIFonts.gilroy,
         fontSize: UISizes.font.sp18,
         color: UIColors.text,
         fontWeight: FontWeight.w600,
@@ -37,6 +38,7 @@ class _UiOtpTextFieldState extends State<UIOtpTextField> {
       width: UISizes.square.r56,
       height: UISizes.square.r56,
       textStyle: TextStyle(
+        fontFamily: UIFonts.gilroy,
         fontSize: UISizes.font.sp18,
         color: UIColors.primary,
         fontWeight: FontWeight.w600,

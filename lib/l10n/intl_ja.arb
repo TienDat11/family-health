@@ -15,6 +15,17 @@
   "confirmPassword": "パスワードを確認",
   "referralCode": "紹介コード（あれば）",
   "pleaseEntering": "入力してください",
+  "errorEmpty": "入力してください {field}。",
+  "@errorEmpty": {
+    "description": "入力してください",
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "invalidPhone": "電話番号が無効です。再入力してください。",
+  "usedPhone": "この電話番号はすでに使用されています。再入力してください。",
+  "invalidEmail": "無効なメールです。再入力してください。",
+  "invalidPassword": "パスワードには、大文字、数字、特殊文字を含む少なくとも 8 文字が必要です。",
+  "passwordNotMatching": "パスワードと確認用パスワードが一致しません。",
+  "invalidCredentials": "ユーザー名またはパスワードが間違っています。",
   "alreadyHaveAnAccount": "アカウントをお持ちですか？",
   "signInNow": "今すぐログイン！",
   "currentAddress": "現在の住所",
@@ -39,7 +50,11 @@
   "signUpNow": "今すぐ登録！",
   "or": "または以下でログイン",
   "confirmOTPCode": "OTPコードを確認",
-  "enterTheOTPCode": "登録するために、電話番号\n****** に送信されたOTPコードを入力してください。",
+  "enterTheOTPCode": "登録するために、電話番号\n******{tel03} に送信されたOTPコードを入力してください。",
+  "@enterTheOTPCode": {
+    "description": "入力してください",
+    "placeholders": { "tel03": { "type": "String" } }
+  },
   "didNotReceiveTheOTPCode": "OTPコードを受け取りませんでしたか？",
   "resendCodeNow": "今すぐコードを再送信！",
   "confirm": "確認",

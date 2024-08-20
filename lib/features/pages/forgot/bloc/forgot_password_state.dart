@@ -1,23 +1,22 @@
 part of 'forgot_password_bloc.dart';
 
 class ForgotPasswordState extends BaseBlocState {
-  final bool isLoading;
-  final bool isEnabled;
-  final String phoneNumber;
-
+  final String? phoneMessage;
   ForgotPasswordState({
-    required this.isLoading,
-    required this.isEnabled,
-    required this.phoneNumber,
+    this.phoneMessage,
     super.errorMessage,
     super.isInitialLoading,
+    super.isLoading,
   });
+
+  bool get isEnabled {
+    return phoneMessage.isNullOrEmpty && errorMessage.isNullOrEmpty;
+  }
 
   factory ForgotPasswordState.initialize() {
     return ForgotPasswordState(
+      phoneMessage: null,
       isLoading: false,
-      isEnabled: false,
-      phoneNumber: Constants.kEmpty,
       isInitialLoading: false,
       errorMessage: Constants.kEmpty,
     );
@@ -32,16 +31,15 @@ class ForgotPasswordState extends BaseBlocState {
   }
 
   ForgotPasswordState copyWith({
-    bool? isLoading,
-    bool? isEnabled,
+    String? phoneMessage,
     String? phoneNumber,
+    bool? isLoading,
     bool? isInitialLoading,
     String? errorMessage,
   }) {
     return ForgotPasswordState(
+      phoneMessage: phoneMessage ?? this.phoneMessage,
       isLoading: isLoading ?? this.isLoading,
-      isEnabled: isEnabled ?? this.isEnabled,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
     );

@@ -1,4 +1,3 @@
-import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,6 +14,8 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 @RoutePage()
 class ForgotPasswordScreen extends StatefulWidget {
@@ -27,11 +28,13 @@ class ForgotPasswordScreen extends StatefulWidget {
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
     with ForgotPasswordInterface {
   late ForgotPasswordBloc _bloc;
+  late TextEditingController _phoneController;
 
   @override
   void initState() {
     _bloc = featureLocator.get<ForgotPasswordBloc>();
     super.initState();
+    _phoneController = TextEditingController();
   }
 
   @override
@@ -66,8 +69,16 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
                 titleSize: UISizes.font.sp14,
               ),
               SizedBox(height: UISizes.height.h8),
-              UIPhoneField(
-                onPhoneChanged: _onPhoneChanged,
+              BlocSelector<ForgotPasswordBloc, ForgotPasswordState, String?>(
+                selector: (state) => state.phoneMessage,
+                builder: (context, errorMessage) {
+                  return UIPhoneField(
+                    controller: _phoneController,
+                    onPhoneChanged: _onPhoneChanged,
+                    validator: _onPhoneValidate,
+                    errorMessage: errorMessage,
+                  );
+                },
               ),
               SizedBox(height: UISizes.height.h32),
               BlocSelector<ForgotPasswordBloc, ForgotPasswordState, bool>(
@@ -93,13 +104,26 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
     );
   }
 
-  void _onPhoneChanged(bool isValid, String phone) {
-    _bloc.add(PhoneChanged(isEnabled: isValid, phoneNumber: phone));
+  String? _onPhoneValidate(String s) {
+    String? errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.phoneNumber.toLowerCase());
+    } else if (!s.isValidPhoneNumber) {
+      errorMessage = context.invalidPhone;
+    }
+    _bloc.add(PhoneChanged(phoneMessage: errorMessage));
+    return errorMessage;
   }
+
+  void _onPhoneChanged(bool isValid, String phone) {}
 
   @override
   Future<void> onSubmit() {
-    context.router.push(EnterOTPRoute(screenType: OTPScreenType.forgot));
+    final phoneNumber = _phoneController.text;
+    final validateResult = _onPhoneValidate(phoneNumber);
+    if (validateResult.isNullOrEmpty) {
+      context.router.push(EnterOTPRoute(screenType: OTPScreenType.forgot));
+    }
     return Future.value();
   }
 }
