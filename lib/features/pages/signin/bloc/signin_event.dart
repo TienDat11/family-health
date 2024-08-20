@@ -3,11 +3,11 @@ part of 'signin_bloc.dart';
 sealed class SignInEvent {}
 
 class ValidateChanged extends SignInEvent {
-  final bool? isUsernameValid;
-  final bool? isPasswordValid;
+  final String? emailMessage;
+  final String? passwordMessage;
   ValidateChanged({
-    this.isPasswordValid,
-    this.isUsernameValid,
+    this.emailMessage,
+    this.passwordMessage,
   });
 }
 

@@ -20,6 +20,10 @@ extension AppTexts on BuildContext {
   String get pleaseEntering => S.of(this).pleaseEntering;
   String errorEmpty(String fieldName) => S.of(this).errorEmpty(fieldName);
   String get invalidPassword => S.of(this).invalidPassword;
+  String get invalidEmail => S.of(this).invalidEmail;
+  String get invalidPhone => S.of(this).invalidPhone;
+  String get usedPhone => S.of(this).usedPhone;
+  String get passwordNotMatching => S.of(this).passwordNotMatching;
   String get invalidCredentials => S.of(this).invalidCredentials;
   String get alreadyHaveAnAccount => S.of(this).alreadyHaveAnAccount;
   String get signInNow => S.of(this).signInNow;
@@ -45,7 +49,7 @@ extension AppTexts on BuildContext {
   String get signUpNow => S.of(this).signUpNow;
   String get or => S.of(this).or;
   String get confirmOTPCode => S.of(this).confirmOTPCode;
-  String get enterTheOTPCode => S.of(this).enterTheOTPCode;
+  String enterTheOTPCode(String tel03) => S.of(this).enterTheOTPCode(tel03);
   String get didNotReceiveTheOTPCode => S.of(this).didNotReceiveTheOTPCode;
   String get resendCodeNow => S.of(this).resendCodeNow;
   String get confirm => S.of(this).confirm;

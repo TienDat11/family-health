@@ -14,6 +14,7 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
@@ -82,9 +83,15 @@ class _SignInScreenState extends State<SignInScreen>
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            UITextField(
-              controller: _usernameController,
-              validator: _onUsernameValidation,
+            BlocSelector<SignInBloc, SignInState, String?>(
+              selector: (state) => state.emailMessage,
+              builder: (_, errorMessage) {
+                return UITextField(
+                  controller: _usernameController,
+                  validator: _onUsernameValidation,
+                  errorMessage: errorMessage,
+                );
+              },
             ),
           ],
         ),
@@ -97,9 +104,15 @@ class _SignInScreenState extends State<SignInScreen>
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            UISecureField(
-              controller: _passwordController,
-              validator: _onPasswordValidation,
+            BlocSelector<SignInBloc, SignInState, String?>(
+              selector: (state) => state.passwordMessage,
+              builder: (_, errorMessage) {
+                return UISecureField(
+                  controller: _passwordController,
+                  validator: _onPasswordValidation,
+                  errorMessage: errorMessage,
+                );
+              },
             ),
           ],
         ),
@@ -228,7 +241,15 @@ class _SignInScreenState extends State<SignInScreen>
 
   @override
   Future<void> onSignInWithCredentials() {
-    onSignInSuccess();
+    final username = _usernameController.text;
+    final password = _passwordController.text;
+    final usernameValidate = _onUsernameValidation(username);
+    final passwordValidate = _onPasswordValidation(password);
+
+    if (usernameValidate.isNullOrEmpty && passwordValidate.isNullOrEmpty) {
+      onSignInSuccess();
+    }
+
     return Future.value();
   }
 
@@ -253,22 +274,22 @@ class _SignInScreenState extends State<SignInScreen>
 
   /// - MARK: Validation
   String? _onUsernameValidation(String s) {
-    String? errorMessage;
+    String? errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.username.toLowerCase());
     }
-    _bloc.add(ValidateChanged(isUsernameValid: errorMessage == null));
+    _bloc.add(ValidateChanged(emailMessage: errorMessage));
     return errorMessage;
   }
 
   String? _onPasswordValidation(String s) {
-    String? errorMessage;
+    String? errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.password.toLowerCase());
     } else if (!s.isValidPassword) {
       errorMessage = context.invalidPassword;
     }
-    _bloc.add(ValidateChanged(isPasswordValid: errorMessage == null));
+    _bloc.add(ValidateChanged(passwordMessage: errorMessage));
     return errorMessage;
   }
 

@@ -5,6 +5,7 @@ class UITextField extends StatefulWidget {
   final OnTextChanged? onChanged;
   final OnValidated? validator;
   final TextEditingController? controller;
+  final String? errorMessage;
 
   const UITextField({
     super.key,
@@ -12,6 +13,7 @@ class UITextField extends StatefulWidget {
     this.onChanged,
     this.validator,
     this.controller,
+    this.errorMessage,
   });
 
   @override
@@ -26,12 +28,22 @@ class _UITextFieldState extends State<UITextField> {
   void initState() {
     super.initState();
     _controller = widget.controller ?? TextEditingController();
+    _errorMessage = widget.errorMessage;
   }
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant UITextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.errorMessage != widget.errorMessage) {
+      _errorMessage = widget.errorMessage;
+      setState(() {});
+    }
   }
 
   @override
@@ -45,14 +57,14 @@ class _UITextFieldState extends State<UITextField> {
           onChanged: (s) {
             widget.onChanged?.call(s);
             if (widget.validator != null) {
-              _errorMessage = widget.validator!.call(s);
-              setState(() {});
+              widget.validator!.call(s);
             }
           },
           style: TextStyle(
             fontSize: UISizes.font.sp14,
             color: UIColors.text,
             fontWeight: FontWeight.w500,
+            fontFamily: UIFonts.gilroy,
           ),
           keyboardType: widget.keyboardType,
           cursorColor: UIColors.focusBorder,
@@ -80,6 +92,7 @@ class _UITextFieldState extends State<UITextField> {
               fontSize: UISizes.font.sp14,
               color: UIColors.hint,
               fontWeight: FontWeight.w400,
+              fontFamily: UIFonts.gilroy,
             ),
           ),
         ),

@@ -20,7 +20,10 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(field) => "Please enter ${field}.";
+  static String m0(tel03) =>
+      "Enter the OTP Code sent to your phone number\n******${tel03} to register.";
+
+  static String m1(field) => "Please enter ${field}.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -52,11 +55,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "dontHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Don\'t have an account?"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
-        "enterTheOTPCode": MessageLookupByLibrary.simpleMessage(
-            "Enter the OTP Code sent to your phone number\n****** to register."),
+        "enterTheOTPCode": m0,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Enter your registered phone number below to receive the OTP for password reset."),
-        "errorEmpty": m0,
+        "errorEmpty": m1,
         "expertise": MessageLookupByLibrary.simpleMessage("Expertise"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Forgot Password?"),
@@ -67,8 +69,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "helloWorld": MessageLookupByLibrary.simpleMessage("Hello World!"),
         "invalidCredentials": MessageLookupByLibrary.simpleMessage(
             "Incorrect username or password."),
+        "invalidEmail": MessageLookupByLibrary.simpleMessage(
+            "Invalid email. Please re-enter."),
         "invalidPassword": MessageLookupByLibrary.simpleMessage(
             "Password must be at least 8 characters, including uppercase letters, numbers and special characters."),
+        "invalidPhone": MessageLookupByLibrary.simpleMessage(
+            "Invalid phone number. Please re-enter."),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "loginNow": MessageLookupByLibrary.simpleMessage("Log in now"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
@@ -79,6 +85,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
         "or": MessageLookupByLibrary.simpleMessage("Or sign in with"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
+        "passwordNotMatching": MessageLookupByLibrary.simpleMessage(
+            "Password and confirm password do not match."),
         "personalImageWarning": MessageLookupByLibrary.simpleMessage(
             "Please add at least 2 images"),
         "personalImages":
@@ -101,6 +109,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "signUpNow": MessageLookupByLibrary.simpleMessage("Sign up now!"),
         "succeed": MessageLookupByLibrary.simpleMessage("Success"),
         "technician": MessageLookupByLibrary.simpleMessage("Technician"),
+        "usedPhone": MessageLookupByLibrary.simpleMessage(
+            "This phone number is already in use. Please re-enter."),
         "username": MessageLookupByLibrary.simpleMessage("Username"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Wrong OTP Code"),

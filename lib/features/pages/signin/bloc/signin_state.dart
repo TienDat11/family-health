@@ -1,24 +1,26 @@
 part of 'signin_bloc.dart';
 
 class SignInState extends BaseBlocState {
-  final bool isEmailValid;
-  final bool isPasswordValid;
+  final String? emailMessage;
+  final String? passwordMessage;
 
   SignInState({
-    required this.isEmailValid,
-    required this.isPasswordValid,
+    this.emailMessage,
+    this.passwordMessage,
     super.isInitialLoading,
     super.errorMessage,
   });
 
   bool get isEnabled {
-    return isEmailValid && isPasswordValid && errorMessage.isNullOrEmpty;
+    return emailMessage.isNullOrEmpty &&
+        passwordMessage.isNullOrEmpty &&
+        errorMessage.isNullOrEmpty;
   }
 
   factory SignInState.initialize() {
     return SignInState(
-      isEmailValid: false,
-      isPasswordValid: false,
+      emailMessage: Constants.kEmpty,
+      passwordMessage: Constants.kEmpty,
       isInitialLoading: true,
       errorMessage: Constants.kEmpty,
     );
@@ -33,14 +35,14 @@ class SignInState extends BaseBlocState {
   }
 
   SignInState copyWith({
-    bool? isEmailValid,
-    bool? isPasswordValid,
+    String? emailMessage,
+    String? passwordMessage,
     bool? isInitialLoading,
     String? errorMessage,
   }) {
     return SignInState(
-      isEmailValid: isEmailValid ?? this.isEmailValid,
-      isPasswordValid: isPasswordValid ?? this.isPasswordValid,
+      emailMessage: emailMessage ?? this.emailMessage,
+      passwordMessage: passwordMessage ?? this.passwordMessage,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
     );

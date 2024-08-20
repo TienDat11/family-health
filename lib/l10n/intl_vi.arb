@@ -20,7 +20,11 @@
     "description": "Lỗi không nhập vào trường",
     "placeholders": { "field": { "type": "String" } }
   },
+  "invalidPhone": "Số điện thoại không hợp lệ. Vui lòng nhập lại.",
+  "usedPhone": "Số điện thoại này đã được sử dụng. Vui lòng nhập lại.",
+  "invalidEmail": "Email không hợp lệ. Vui lòng nhập lại.",
   "invalidPassword": "Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ cái in hoa, số và ký tự đặc biệt.",
+  "passwordNotMatching": "Mật khẩu và xác nhận mật khẩu không khớp.",
   "invalidCredentials": "Tên đăng nhập hoặc mật khẩu không chính xác.",
   "alreadyHaveAnAccount": "Bạn đã có tài khoản?",
   "signInNow": "Đăng nhập ngay!",
@@ -46,7 +50,11 @@
   "signUpNow": "Đăng ký ngay!",
   "or": "Hoặc đăng nhập với",
   "confirmOTPCode": "Xác nhận Mã OTP",
-  "enterTheOTPCode": "Nhập Mã OTP được gửi đến số điện thoại\n****** của bạn để đăng ký.",
+  "enterTheOTPCode": "Nhập Mã OTP được gửi đến số điện thoại\n******{tel03} của bạn để đăng ký.",
+  "@enterTheOTPCode": {
+    "description": "入力してください",
+    "placeholders": { "tel03": { "type": "String" } }
+  },
   "didNotReceiveTheOTPCode": "Bạn không nhận được mã OTP?",
   "resendCodeNow": "Gửi lại mã ngay!",
   "confirm": "Xác nhận",

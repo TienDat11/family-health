@@ -36,8 +36,8 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   ) {
     emit(
       state.copyWith(
-        isEmailValid: event.isUsernameValid,
-        isPasswordValid: event.isPasswordValid,
+        emailMessage: event.emailMessage,
+        passwordMessage: event.passwordMessage,
         errorMessage: Constants.kEmpty,
       ),
     );

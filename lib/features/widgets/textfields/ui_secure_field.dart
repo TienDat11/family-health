@@ -4,12 +4,14 @@ class UISecureField extends StatefulWidget {
   final OnTextChanged? onChanged;
   final OnValidated? validator;
   final TextEditingController? controller;
+  final String? errorMessage;
 
   const UISecureField({
     super.key,
     this.onChanged,
     this.validator,
     this.controller,
+    this.errorMessage,
   });
 
   @override
@@ -25,6 +27,16 @@ class _UISecureFieldState extends State<UISecureField> {
   void initState() {
     super.initState();
     _controller = widget.controller ?? TextEditingController();
+    _errorMessage = widget.errorMessage;
+  }
+
+  @override
+  void didUpdateWidget(covariant UISecureField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.errorMessage != widget.errorMessage) {
+      _errorMessage = widget.errorMessage;
+      setState(() {});
+    }
   }
 
   @override
@@ -44,11 +56,11 @@ class _UISecureFieldState extends State<UISecureField> {
           onChanged: (s) {
             widget.onChanged?.call(s);
             if (widget.validator != null) {
-              _errorMessage = widget.validator!.call(s);
-              setState(() {});
+              widget.validator!.call(s);
             }
           },
           style: TextStyle(
+            fontFamily: UIFonts.gilroy,
             fontSize: UISizes.font.sp14,
             color: UIColors.text,
             fontWeight: FontWeight.w500,
@@ -76,6 +88,7 @@ class _UISecureFieldState extends State<UISecureField> {
             fillColor: UIColors.white,
             hintText: context.pleaseEntering,
             hintStyle: TextStyle(
+              fontFamily: UIFonts.gilroy,
               fontSize: UISizes.font.sp14,
               color: UIColors.hint,
               fontWeight: FontWeight.w400,
