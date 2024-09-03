@@ -25,6 +25,10 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(field) => "Vui lòng nhập ${field}.";
 
+  static String m2(numOfItems) => "${numOfItems} đã sử dụng";
+
+  static String m3(numOfMoney) => "${numOfMoney} đ";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "alreadyHaveAnAccount":
@@ -32,6 +36,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "birthday": MessageLookupByLibrary.simpleMessage("Ngày sinh"),
         "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
             "Bạn đã đổi mật khẩu thành công!\nĐăng nhập để sử dụng dịch vụ."),
+        "chat": MessageLookupByLibrary.simpleMessage("Tin nhắn"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "Vui lòng tải lên 2 hình ảnh mặt trước và sau thẻ căn cước công dân của bạn."),
         "citizenIdImage": MessageLookupByLibrary.simpleMessage("Ảnh CCCD"),
@@ -66,6 +71,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fullName": MessageLookupByLibrary.simpleMessage("Họ & tên"),
         "gender": MessageLookupByLibrary.simpleMessage("Giới tính"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Xin chào!"),
+        "home": MessageLookupByLibrary.simpleMessage("Trang chủ"),
         "invalidCredentials": MessageLookupByLibrary.simpleMessage(
             "Tên đăng nhập hoặc mật khẩu không chính xác."),
         "invalidEmail": MessageLookupByLibrary.simpleMessage(
@@ -82,7 +88,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "Không đăng ảnh hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc."),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Không đăng ảnh hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc."),
+        "numOfItemsUsed": m2,
+        "onlyFrom": MessageLookupByLibrary.simpleMessage("Chỉ từ"),
         "or": MessageLookupByLibrary.simpleMessage("Hoặc đăng nhập với"),
+        "orders": MessageLookupByLibrary.simpleMessage("Đơn hàng"),
         "password": MessageLookupByLibrary.simpleMessage("Mật khẩu"),
         "passwordNotMatching": MessageLookupByLibrary.simpleMessage(
             "Mật khẩu và xác nhận mật khẩu không khớp."),
@@ -94,6 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Vui lòng nhập"),
         "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
             "Vui lòng nhập lại mật khẩu mới cho tài khoản\ncủa bạn!"),
+        "profile": MessageLookupByLibrary.simpleMessage("Tài khoản"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Mã giới thiệu (nếu có)"),
         "register": MessageLookupByLibrary.simpleMessage("Đăng ký"),
@@ -104,6 +114,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Cấp lại mật khẩu"),
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Gửi thông tin"),
+        "service": MessageLookupByLibrary.simpleMessage("Dịch vụ"),
+        "services": MessageLookupByLibrary.simpleMessage("Dịch vụ"),
         "signIn": MessageLookupByLibrary.simpleMessage("ĐĂNG NHẬP"),
         "signInNow": MessageLookupByLibrary.simpleMessage("Đăng nhập ngay!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Đăng ký ngay!"),
@@ -112,6 +124,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "Số điện thoại này đã được sử dụng. Vui lòng nhập lại."),
         "username": MessageLookupByLibrary.simpleMessage("Tên đăng nhập"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("Xem tất cả"),
+        "vnd": m3,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Bạn là?"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Sai mã OTP"),
         "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(

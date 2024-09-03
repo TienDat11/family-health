@@ -294,7 +294,11 @@ class _SignInScreenState extends State<SignInScreen>
   }
 
   @override
-  void onSignInSuccess() {}
+  void onSignInSuccess() {
+    context.router.replaceAll([
+      const MainRoute(),
+    ]);
+  }
 
   @override
   void onSignInFailure() {

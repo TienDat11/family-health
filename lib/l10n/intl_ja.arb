@@ -69,5 +69,23 @@
   "pleaseReEnterTheNewPassword": "アカウントの新しいパスワードを再入力してください！",
   "newPassword": "新しいパスワード",
   "changedPasswordSucceed": "パスワードが正常に変更されました！\nサービスを利用するためにログインしてください。",
-  "loginNow": "今すぐログイン"
+  "loginNow": "今すぐログイン",
+  "numOfItems Used": "{numOfItems} 個が使用されました",
+  "@numOfItems Used": {
+    "description": "項目数",
+    "placeholders": { "numOfItems": { "タイプ": "int" } }
+  },
+  "onlyFrom": "からのみ",
+  "vnd": "{numOfMoney} đ",
+  "@vnd": {
+    "description": "お金の数",
+    "placeholders": { "numOfMoney": { "type": "String" } }
+  },
+  "service": "サービス",
+  "viewAll": "すべて表示",
+  "home": "ホーム",
+  "services": "サービス",
+  "orders": "注文",
+  "chat": "チャット",
+  "profile": "プロフィール"
 }

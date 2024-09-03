@@ -4,6 +4,7 @@ import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/pages/otp/bloc/enter_otp_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
+import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
 import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
@@ -41,5 +42,9 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<ResetPasswordBloc>(
     () => ResetPasswordBloc(),
+  );
+
+  featureLocator.registerFactory<ServiceListBloc>(
+    () => ServiceListBloc(fetchServiceListUseCase: domainLocator()),
   );
 }

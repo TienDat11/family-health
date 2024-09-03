@@ -25,6 +25,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(field) => "入力してください ${field}。";
 
+  static String m3(numOfMoney) => "${numOfMoney} đ";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "alreadyHaveAnAccount":
@@ -32,6 +34,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "birthday": MessageLookupByLibrary.simpleMessage("生年月日"),
         "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
             "パスワードが正常に変更されました！\nサービスを利用するためにログインしてください。"),
+        "chat": MessageLookupByLibrary.simpleMessage("チャット"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "市民IDカードの表と裏の画像を2枚アップロードしてください。"),
         "citizenIdImage": MessageLookupByLibrary.simpleMessage("市民ID画像"),
@@ -62,6 +65,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fullName": MessageLookupByLibrary.simpleMessage("氏名"),
         "gender": MessageLookupByLibrary.simpleMessage("性別"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("おはよう!"),
+        "home": MessageLookupByLibrary.simpleMessage("ホーム"),
         "invalidCredentials":
             MessageLookupByLibrary.simpleMessage("ユーザー名またはパスワードが間違っています。"),
         "invalidEmail":
@@ -78,7 +82,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
+        "onlyFrom": MessageLookupByLibrary.simpleMessage("からのみ"),
         "or": MessageLookupByLibrary.simpleMessage("または以下でログイン"),
+        "orders": MessageLookupByLibrary.simpleMessage("注文"),
         "password": MessageLookupByLibrary.simpleMessage("パスワード"),
         "passwordNotMatching":
             MessageLookupByLibrary.simpleMessage("パスワードと確認用パスワードが一致しません。"),
@@ -89,12 +95,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("入力してください"),
         "pleaseReEnterTheNewPassword":
             MessageLookupByLibrary.simpleMessage("アカウントの新しいパスワードを再入力してください！"),
+        "profile": MessageLookupByLibrary.simpleMessage("プロフィール"),
         "referralCode": MessageLookupByLibrary.simpleMessage("紹介コード（あれば）"),
         "register": MessageLookupByLibrary.simpleMessage("登録"),
         "registration": MessageLookupByLibrary.simpleMessage("登録"),
         "resendCodeNow": MessageLookupByLibrary.simpleMessage("今すぐコードを再送信！"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("パスワードをリセット"),
         "sendYourInformation": MessageLookupByLibrary.simpleMessage("情報を送信する"),
+        "service": MessageLookupByLibrary.simpleMessage("サービス"),
+        "services": MessageLookupByLibrary.simpleMessage("サービス"),
         "signIn": MessageLookupByLibrary.simpleMessage("ログイン"),
         "signInNow": MessageLookupByLibrary.simpleMessage("今すぐログイン！"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("今すぐ登録！"),
@@ -103,6 +112,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "この電話番号はすでに使用されています。再入力してください。"),
         "username": MessageLookupByLibrary.simpleMessage("ユーザー名"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("すべて表示"),
+        "vnd": m3,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("あなたは誰ですか？"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("間違ったOTPコード"),
         "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(

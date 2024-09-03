@@ -69,5 +69,23 @@
   "pleaseReEnterTheNewPassword": "Vui lòng nhập lại mật khẩu mới cho tài khoản\ncủa bạn!",
   "newPassword": "Mật khẩu mới",
   "changedPasswordSucceed": "Bạn đã đổi mật khẩu thành công!\nĐăng nhập để sử dụng dịch vụ.",
-  "loginNow": "Đăng nhập ngay"
+  "loginNow": "Đăng nhập ngay",
+  "numOfItemsUsed": "{numOfItems} đã sử dụng",
+  "@numOfItemsUsed": {
+    "description": "numOfItems",
+    "placeholders": { "numOfItems": { "type": "int" } }
+  },
+  "onlyFrom": "Chỉ từ",
+  "vnd": "{numOfMoney} đ",
+  "@vnd": {
+    "description": "numOfMoney",
+    "placeholders": { "numOfMoney": { "type": "String" } }
+  },
+  "service": "Dịch vụ",
+  "viewAll": "Xem tất cả",
+  "home": "Trang chủ",
+  "services": "Dịch vụ",
+  "orders": "Đơn hàng",
+  "chat": "Tin nhắn",
+  "profile": "Tài khoản"
 }

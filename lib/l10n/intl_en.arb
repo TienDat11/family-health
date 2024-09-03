@@ -72,5 +72,23 @@
   "pleaseReEnterTheNewPassword": "Please re-enter the new password for your account!",
   "newPassword": "New Password",
   "changedPasswordSucceed": "You have successfully changed your password!\nLog in to use the service.",
-  "loginNow": "Log in now"
+  "loginNow": "Log in now",
+  "numOfItemsUsed": "{numOfItems} used",
+  "@numOfItemsUsed": {
+    "description": "numOfItems",
+    "placeholders": { "numOfItems": { "type": "int" } }
+  },
+  "onlyFrom": "Only from",
+  "vnd": "{numOfMoney} đ",
+  "@vnd": {
+    "description": "numOfMoney",
+    "placeholders": { "numOfMoney": { "type": "String" } }
+  },
+  "service": "Services",
+  "viewAll": "View all",
+  "home": "Home",
+  "services": "Services",
+  "orders": "Orders",
+  "chat": "Chat",
+  "profile": "Profile"
 }

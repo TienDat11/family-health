@@ -1,6 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/shared/ui_svgs.dart';
 
 @RoutePage()
 class MainScreen extends StatefulWidget {
@@ -21,40 +26,18 @@ class _MainScreenState extends State<MainScreen> {
     super.dispose();
   }
 
-  final destinations = const <NavigationDestination>[
-    NavigationDestination(
-      selectedIcon: Icon(Icons.home),
-      icon: Icon(Icons.home_outlined),
-      label: 'Home',
-    ),
-    NavigationDestination(
-      icon: Badge(child: Icon(Icons.chat)),
-      label: 'Chat',
-    ),
-    NavigationDestination(
-      icon: Badge(child: Icon(Icons.notifications_sharp)),
-      label: 'Notifications',
-    ),
-    NavigationDestination(
-      icon: Badge(
-        label: Text('2'),
-        child: Icon(Icons.messenger_sharp),
-      ),
-      label: 'Messages',
-    ),
-  ];
-
   final authRoutes = const [
     HomeRoute(),
-    ChatRoute(),
+    ServiceListRoute(),
     NotificationRoute(),
     ProfileRoute()
   ];
 
   final guestRoutes = const [
     HomeRoute(),
-    ChatRoute(),
+    ServiceListRoute(),
     NotificationRoute(),
+    SignInRoute(),
     SignInRoute()
   ];
 
@@ -63,11 +46,53 @@ class _MainScreenState extends State<MainScreen> {
     return AutoTabsScaffold(
       routes: guestRoutes,
       bottomNavigationBuilder: (context, tabRouter) {
-        return NavigationBar(
-          onDestinationSelected: tabRouter.setActiveIndex,
-          indicatorColor: Colors.amber,
-          selectedIndex: tabRouter.activeIndex,
-          destinations: destinations,
+        return BottomNavigationBar(
+          backgroundColor: UIColors.white,
+          fixedColor: UIColors.white,
+          enableFeedback: false,
+          type: BottomNavigationBarType.fixed,
+          useLegacyColorScheme: false,
+          // showUnselectedLabels: false,
+          // showSelectedLabels: false,
+          selectedLabelStyle: TextStyle(
+            fontSize: UISizes.font.sp10,
+            fontWeight: FontWeight.w500,
+            color: UIColors.primaryColor,
+          ),
+          unselectedLabelStyle: TextStyle(
+            fontSize: UISizes.font.sp10,
+            fontWeight: FontWeight.w400,
+            color: UIColors.title,
+          ),
+          onTap: tabRouter.setActiveIndex,
+          currentIndex: tabRouter.activeIndex,
+          items: <BottomNavigationBarItem>[
+            BottomNavigationBarItem(
+              activeIcon: SvgPicture.asset(UISvgs.homeOnSvg),
+              icon: SvgPicture.asset(UISvgs.homeOffSvg),
+              label: context.home,
+            ),
+            BottomNavigationBarItem(
+              activeIcon: SvgPicture.asset(UISvgs.categoryOnSvg),
+              icon: SvgPicture.asset(UISvgs.categoryOffSvg),
+              label: context.services,
+            ),
+            BottomNavigationBarItem(
+              activeIcon: SvgPicture.asset(UISvgs.bagOnSvg),
+              icon: SvgPicture.asset(UISvgs.bagOffSvg),
+              label: context.orders,
+            ),
+            BottomNavigationBarItem(
+              activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
+              icon: SvgPicture.asset(UISvgs.chatOffSvg),
+              label: context.chat,
+            ),
+            BottomNavigationBarItem(
+              activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
+              icon: SvgPicture.asset(UISvgs.profileOffSvg),
+              label: context.profile,
+            ),
+          ],
         );
       },
     );

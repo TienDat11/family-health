@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/services/services.dart';
+
+class UIServiceHalfItem extends StatelessWidget {
+  final OnServiceItemClick? onClicked;
+
+  const UIServiceHalfItem({
+    super.key,
+    this.onClicked,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        onClicked?.call();
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: UIColors.white,
+          borderRadius: BorderRadius.circular(UISizes.square.r16),
+        ),
+        padding: EdgeInsets.all(UISizes.square.r4),
+        child: Column(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(UISizes.square.r12),
+              ),
+              clipBehavior: Clip.hardEdge,
+              child: CachedNetworkImage(
+                imageUrl:
+                    "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
+                height: UISizes.height.h100,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
+            SizedBox(height: UISizes.height.h8),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  UIText(
+                    title: "GÓI VIP",
+                    titleColor: UIColors.text,
+                    titleSize: UISizes.font.sp12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  SizedBox(height: UISizes.height.h4),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: UIText(
+                          title: context.used(460),
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp10,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      SvgPicture.asset(
+                        UISvgs.starSvg,
+                        height: UISizes.square.r12,
+                        width: UISizes.square.r12,
+                      ),
+                      UIText(
+                        title: "4,8",
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp10,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: UISizes.height.h8),
+                  Row(children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          UIText(
+                            title: context.onlyFrom,
+                            titleColor: UIColors.title,
+                            titleSize: UISizes.font.sp10,
+                            fontWeight: FontWeight.w300,
+                            fontStyle: FontStyle.italic,
+                          ),
+                          UIText(
+                            title: context.vnd("500"),
+                            titleColor: UIColors.primaryColor,
+                            titleSize: UISizes.font.sp16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      width: UISizes.square.r24,
+                      height: UISizes.square.r24,
+                      decoration: BoxDecoration(
+                        color: UIColors.primary,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: UIColors.primary.withOpacity(0.3),
+                            blurRadius: UISizes.square.r12,
+                          )
+                        ],
+                      ),
+                      padding: EdgeInsets.all(UISizes.square.r4),
+                      child: SvgPicture.asset(
+                        UISvgs.arrowRightSvg,
+                        colorFilter: ColorFilter.mode(
+                          UIColors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                  ]),
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

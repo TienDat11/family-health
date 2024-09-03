@@ -25,6 +25,10 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(field) => "Please enter ${field}.";
 
+  static String m2(numOfItems) => "${numOfItems} used";
+
+  static String m3(numOfMoney) => "${numOfMoney} đ";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "alreadyHaveAnAccount":
@@ -32,6 +36,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "birthday": MessageLookupByLibrary.simpleMessage("Birthday"),
         "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
             "You have successfully changed your password!\nLog in to use the service."),
+        "chat": MessageLookupByLibrary.simpleMessage("Chat"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "Please upload 2 images of the front and back of your Citizen ID card."),
         "citizenIdImage":
@@ -67,6 +72,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Hello World!"),
+        "home": MessageLookupByLibrary.simpleMessage("Home"),
         "invalidCredentials": MessageLookupByLibrary.simpleMessage(
             "Incorrect username or password."),
         "invalidEmail": MessageLookupByLibrary.simpleMessage(
@@ -83,7 +89,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
+        "numOfItemsUsed": m2,
+        "onlyFrom": MessageLookupByLibrary.simpleMessage("Only from"),
         "or": MessageLookupByLibrary.simpleMessage("Or sign in with"),
+        "orders": MessageLookupByLibrary.simpleMessage("Orders"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "passwordNotMatching": MessageLookupByLibrary.simpleMessage(
             "Password and confirm password do not match."),
@@ -95,6 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Please enter"),
         "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
             "Please re-enter the new password for your account!"),
+        "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Referral Code (if any)"),
         "register": MessageLookupByLibrary.simpleMessage("Register"),
@@ -104,6 +114,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "resetPassword": MessageLookupByLibrary.simpleMessage("Reset Password"),
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Submit information"),
+        "service": MessageLookupByLibrary.simpleMessage("Services"),
+        "services": MessageLookupByLibrary.simpleMessage("Services"),
         "signIn": MessageLookupByLibrary.simpleMessage("SIGN IN"),
         "signInNow": MessageLookupByLibrary.simpleMessage("Sign in now!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Sign up now!"),
@@ -112,6 +124,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "This phone number is already in use. Please re-enter."),
         "username": MessageLookupByLibrary.simpleMessage("Username"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
+        "vnd": m3,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Wrong OTP Code"),
         "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(

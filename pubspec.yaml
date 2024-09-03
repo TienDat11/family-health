@@ -47,6 +47,8 @@ dependencies:
   fluttertoast: ^8.2.8
   # for OTP => https://pub.dev/packages/pinput
   pinput: ^5.0.0
+  # for dot of carousel => https://pub.dev/packages/dots_indicator
+  dots_indicator: ^2.1.1
 
 dev_dependencies:
   flutter_test:

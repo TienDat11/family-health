@@ -23,12 +23,13 @@ class AppRouter extends RootStackRouter {
         path: "/m",
         children: [
           AutoRoute(page: HomeRoute.page, path: 'home'),
-          AutoRoute(page: ChatRoute.page, path: 'chat'),
+          AutoRoute(page: ServiceListRoute.page, path: 'services'),
           AutoRoute(page: NotificationRoute.page, path: 'notifications'),
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
           AutoRoute(page: SignInRoute.page, path: 'sign-in'),
         ],
       ),
+      AutoRoute(page: ServiceDetailRoute.page, path: '/service-detail'),
     ];
   }
 

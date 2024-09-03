@@ -679,6 +679,106 @@ class S {
       args: [],
     );
   }
+
+  /// `{numOfItems} used`
+  String numOfItemsUsed(int numOfItems) {
+    return Intl.message(
+      '$numOfItems used',
+      name: 'numOfItemsUsed',
+      desc: 'numOfItems',
+      args: [numOfItems],
+    );
+  }
+
+  /// `Only from`
+  String get onlyFrom {
+    return Intl.message(
+      'Only from',
+      name: 'onlyFrom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{numOfMoney} đ`
+  String vnd(String numOfMoney) {
+    return Intl.message(
+      '$numOfMoney đ',
+      name: 'vnd',
+      desc: 'numOfMoney',
+      args: [numOfMoney],
+    );
+  }
+
+  /// `Services`
+  String get service {
+    return Intl.message(
+      'Services',
+      name: 'service',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View all`
+  String get viewAll {
+    return Intl.message(
+      'View all',
+      name: 'viewAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home`
+  String get home {
+    return Intl.message(
+      'Home',
+      name: 'home',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Services`
+  String get services {
+    return Intl.message(
+      'Services',
+      name: 'services',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Orders`
+  String get orders {
+    return Intl.message(
+      'Orders',
+      name: 'orders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chat`
+  String get chat {
+    return Intl.message(
+      'Chat',
+      name: 'chat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profile`
+  String get profile {
+    return Intl.message(
+      'Profile',
+      name: 'profile',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

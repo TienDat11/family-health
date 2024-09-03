@@ -18,7 +18,7 @@ class BackHeader extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     return Container(
       padding: EdgeInsets.only(top: statusBarHeight),
-      height: 56 + statusBarHeight,
+      height: UISizes.square.r56 + statusBarHeight,
       width: screenWidth,
       color: UIColors.background,
       child: Row(

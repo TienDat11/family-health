@@ -5,5 +5,6 @@ class ApiEndpoints {
 
   // Feature Endpoints
   static const String banners = "$api/banners";
+  static const String services = "$api/services";
   static const String trademarks = "$api/trademarks";
 }

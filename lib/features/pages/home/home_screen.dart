@@ -1,14 +1,24 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/pages/home/widgets/banner_slider.dart';
-import 'package:glasses/features/pages/home/widgets/home_trademark_list.dart';
+import 'package:glasses/features/pages/home/widgets/home_nearby_technician_list.dart';
+import 'package:glasses/features/pages/home/widgets/home_package_list.dart';
+import 'package:glasses/features/pages/home/widgets/home_promotion_list.dart';
+import 'package:glasses/features/pages/home/widgets/home_service_list.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
+import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 @RoutePage()
 class HomeScreen extends StatefulWidget {
@@ -35,20 +45,52 @@ class _HomeScreenState extends State<HomeScreen> {
     return BlocProvider.value(
       value: _bloc,
       child: BaseView(
-        body: _buildBody(),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+              child: UIText(
+                title: "Trở thành đối tác của Family Health!",
+                titleSize: UISizes.font.sp12,
+                titleColor: UIColors.primaryColor,
+              ),
+            ),
+            SizedBox(height: UISizes.height.h8),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  bottom: UISizes.height.h16,
+                  top: UISizes.height.h8,
+                ),
+                child: _buildBody(),
+              ),
+            ),
+          ],
+        ),
         header: const CommonHeader(),
       ),
     );
   }
 
   Widget _buildBody() {
-    return const SingleChildScrollView(
-      child: Column(
-        children: [
-          BannerSlider(),
-          HomeTrademarkList(),
-        ],
-      ),
+    return Wrap(
+      runSpacing: UISizes.height.h16,
+      children: [
+        UISearchBox(
+          onSearch: () {},
+          padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+        ),
+        const BannerSlider(),
+        HomeServiceList(
+          onClicked: () {
+            context.router.push(const ServiceDetailRoute());
+          },
+        ),
+        const HomeNearbyTechnicianList(),
+        const HomePackageList(),
+        const HomePromotionList(),
+      ],
     );
   }
 }

@@ -69,4 +69,14 @@ extension AppTexts on BuildContext {
   String get newPassword => S.of(this).newPassword;
   String get changedPasswordSucceed => S.of(this).changedPasswordSucceed;
   String get loginNow => S.of(this).loginNow;
+  String get service => S.of(this).service;
+  String get viewAll => S.of(this).viewAll;
+  String used(int numOfItems) => S.of(this).numOfItemsUsed(numOfItems);
+  String get onlyFrom => S.of(this).onlyFrom;
+  String vnd(String numOfMoney) => S.of(this).vnd(numOfMoney);
+  String get home => S.of(this).home;
+  String get services => S.of(this).services;
+  String get orders => S.of(this).orders;
+  String get chat => S.of(this).chat;
+  String get profile => S.of(this).profile;
 }
