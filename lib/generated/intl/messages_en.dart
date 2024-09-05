@@ -27,7 +27,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(numOfItems) => "${numOfItems} used";
 
-  static String m3(numOfMoney) => "${numOfMoney} đ";
+  static String m3(time) => "${time} minutes:";
+
+  static String m4(numOfReviews) => "${numOfReviews} reviews";
+
+  static String m5(numOfServices) => "${numOfServices} services";
+
+  static String m6(numOfMoney) => "${numOfMoney} đ";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -52,6 +58,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "continuation": MessageLookupByLibrary.simpleMessage("Continue"),
         "currentAddress":
             MessageLookupByLibrary.simpleMessage("Current Address"),
+        "customerReview":
+            MessageLookupByLibrary.simpleMessage("Customer Reviews"),
         "description": MessageLookupByLibrary.simpleMessage("Description"),
         "didNotReceiveTheOTPCode": MessageLookupByLibrary.simpleMessage(
             "Didn\'t receive the OTP code?"),
@@ -69,6 +77,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Forgot Password?"),
         "forgotYourPassword":
             MessageLookupByLibrary.simpleMessage("Forgot your password?"),
+        "friday": MessageLookupByLibrary.simpleMessage("Friday"),
         "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Hello World!"),
@@ -83,6 +92,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Invalid phone number. Please re-enter."),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "loginNow": MessageLookupByLibrary.simpleMessage("Log in now"),
+        "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("Lucky Spin"),
+        "monday": MessageLookupByLibrary.simpleMessage("Monday"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
         "note": MessageLookupByLibrary.simpleMessage("Note:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
@@ -90,6 +101,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
         "numOfItemsUsed": m2,
+        "numOfMinutes": m3,
+        "numOfReviews": m4,
+        "numOfSelectedServices": m5,
         "onlyFrom": MessageLookupByLibrary.simpleMessage("Only from"),
         "or": MessageLookupByLibrary.simpleMessage("Or sign in with"),
         "orders": MessageLookupByLibrary.simpleMessage("Orders"),
@@ -104,7 +118,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Please enter"),
         "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
             "Please re-enter the new password for your account!"),
+        "priceList": MessageLookupByLibrary.simpleMessage("Price List"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+        "promotion": MessageLookupByLibrary.simpleMessage("Promotion"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Referral Code (if any)"),
         "register": MessageLookupByLibrary.simpleMessage("Register"),
@@ -112,20 +128,31 @@ class MessageLookup extends MessageLookupByLibrary {
         "resendCodeNow":
             MessageLookupByLibrary.simpleMessage("Resend code now!"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("Reset Password"),
+        "saturday": MessageLookupByLibrary.simpleMessage("Saturday"),
+        "savingTitle":
+            MessageLookupByLibrary.simpleMessage("Small Savings Add Up"),
+        "seeMoreComments":
+            MessageLookupByLibrary.simpleMessage("See More Comments"),
+        "selected": MessageLookupByLibrary.simpleMessage("Selected"),
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Submit information"),
+        "serveTime": MessageLookupByLibrary.simpleMessage("Service Hours:"),
         "service": MessageLookupByLibrary.simpleMessage("Services"),
         "services": MessageLookupByLibrary.simpleMessage("Services"),
         "signIn": MessageLookupByLibrary.simpleMessage("SIGN IN"),
         "signInNow": MessageLookupByLibrary.simpleMessage("Sign in now!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Sign up now!"),
         "succeed": MessageLookupByLibrary.simpleMessage("Success"),
+        "sunday": MessageLookupByLibrary.simpleMessage("Sunday"),
         "technician": MessageLookupByLibrary.simpleMessage("Technician"),
+        "thursday": MessageLookupByLibrary.simpleMessage("Thursday"),
+        "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "This phone number is already in use. Please re-enter."),
         "username": MessageLookupByLibrary.simpleMessage("Username"),
         "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
-        "vnd": m3,
+        "vnd": m6,
+        "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Wrong OTP Code"),
         "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(

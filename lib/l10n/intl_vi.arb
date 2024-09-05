@@ -87,5 +87,35 @@
   "services": "Dịch vụ",
   "orders": "Đơn hàng",
   "chat": "Tin nhắn",
-  "profile": "Tài khoản"
+  "profile": "Tài khoản",
+  "monday": "Thứ 2",
+  "tuesday": "Thứ 3",
+  "wednesday": "Thứ 4",
+  "thursday": "Thứ 5",
+  "friday": "Thứ 6",
+  "saturday": "Thứ 7",
+  "sunday": "Chủ nhật",
+  "priceList": "Bảng giá",
+  "numOfMinutes": "{time} phút:",
+  "@numOfMinutes": {
+    "description": "time",
+    "placeholders": { "time": { "type": "int" } }
+  },
+  "promotion": "Khuyến mãi",
+  "savingTitle": "TÍCH TIỂU THÀNH ĐẠI",
+  "luckyDrawTitle": "VÒNG QUAY MAY MẮN",
+  "customerReview": "Đánh giá của khách hàng",
+  "numOfReviews": "{numOfReviews} đánh giá",
+  "@numOfReviews": {
+    "description": "numOfReviews",
+    "placeholders": { "numOfReviews": { "type": "int" } }
+  },
+  "seeMoreComments": "Xem thêm bình luận",
+  "selected": "Đã chọn",
+  "numOfSelectedServices": "{numOfServices} dịch vụ",
+  "@numOfSelectedServices": {
+    "description": "numOfServices",
+    "placeholders": { "numOfServices": { "type": "String" } }
+  },
+  "serveTime": "Giờ phục vụ:"
 }

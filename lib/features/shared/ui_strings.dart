@@ -79,4 +79,23 @@ extension AppTexts on BuildContext {
   String get orders => S.of(this).orders;
   String get chat => S.of(this).chat;
   String get profile => S.of(this).profile;
+  String get monday => S.of(this).monday;
+  String get tuesday => S.of(this).tuesday;
+  String get wednesday => S.of(this).wednesday;
+  String get thursday => S.of(this).thursday;
+  String get friday => S.of(this).friday;
+  String get saturday => S.of(this).saturday;
+  String get sunday => S.of(this).sunday;
+  String get priceList => S.of(this).priceList;
+  String numOfMinutes(int times) => S.of(this).numOfMinutes(times);
+  String get promotion => S.of(this).promotion;
+  String get savingTitle => S.of(this).savingTitle;
+  String get luckyDrawTitle => S.of(this).luckyDrawTitle;
+  String get customerReview => S.of(this).customerReview;
+  String numOfReviews(int times) => S.of(this).numOfReviews(times);
+  String get seeMoreComments => S.of(this).seeMoreComments;
+  String get selected => S.of(this).selected;
+  String numOfSelectedServices(String times) =>
+      S.of(this).numOfSelectedServices(times);
+  String get serveTime => S.of(this).serveTime;
 }

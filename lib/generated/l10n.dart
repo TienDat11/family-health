@@ -779,6 +779,186 @@ class S {
       args: [],
     );
   }
+
+  /// `Monday`
+  String get monday {
+    return Intl.message(
+      'Monday',
+      name: 'monday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tuesday`
+  String get tuesday {
+    return Intl.message(
+      'Tuesday',
+      name: 'tuesday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wednesday`
+  String get wednesday {
+    return Intl.message(
+      'Wednesday',
+      name: 'wednesday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thursday`
+  String get thursday {
+    return Intl.message(
+      'Thursday',
+      name: 'thursday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Friday`
+  String get friday {
+    return Intl.message(
+      'Friday',
+      name: 'friday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saturday`
+  String get saturday {
+    return Intl.message(
+      'Saturday',
+      name: 'saturday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sunday`
+  String get sunday {
+    return Intl.message(
+      'Sunday',
+      name: 'sunday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price List`
+  String get priceList {
+    return Intl.message(
+      'Price List',
+      name: 'priceList',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{time} minutes:`
+  String numOfMinutes(int time) {
+    return Intl.message(
+      '$time minutes:',
+      name: 'numOfMinutes',
+      desc: 'time',
+      args: [time],
+    );
+  }
+
+  /// `Promotion`
+  String get promotion {
+    return Intl.message(
+      'Promotion',
+      name: 'promotion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Small Savings Add Up`
+  String get savingTitle {
+    return Intl.message(
+      'Small Savings Add Up',
+      name: 'savingTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lucky Spin`
+  String get luckyDrawTitle {
+    return Intl.message(
+      'Lucky Spin',
+      name: 'luckyDrawTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customer Reviews`
+  String get customerReview {
+    return Intl.message(
+      'Customer Reviews',
+      name: 'customerReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{numOfReviews} reviews`
+  String numOfReviews(int numOfReviews) {
+    return Intl.message(
+      '$numOfReviews reviews',
+      name: 'numOfReviews',
+      desc: 'numOfReviews',
+      args: [numOfReviews],
+    );
+  }
+
+  /// `See More Comments`
+  String get seeMoreComments {
+    return Intl.message(
+      'See More Comments',
+      name: 'seeMoreComments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Selected`
+  String get selected {
+    return Intl.message(
+      'Selected',
+      name: 'selected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{numOfServices} services`
+  String numOfSelectedServices(String numOfServices) {
+    return Intl.message(
+      '$numOfServices services',
+      name: 'numOfSelectedServices',
+      desc: 'numOfServices',
+      args: [numOfServices],
+    );
+  }
+
+  /// `Service Hours:`
+  String get serveTime {
+    return Intl.message(
+      'Service Hours:',
+      name: 'serveTime',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

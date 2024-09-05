@@ -90,5 +90,35 @@
   "services": "Services",
   "orders": "Orders",
   "chat": "Chat",
-  "profile": "Profile"
+  "profile": "Profile",
+  "monday": "Monday",
+  "tuesday": "Tuesday",
+  "wednesday": "Wednesday",
+  "thursday": "Thursday",
+  "friday": "Friday",
+  "saturday": "Saturday",
+  "sunday": "Sunday",
+  "priceList": "Price List",
+  "numOfMinutes": "{time} minutes:",
+  "@numOfMinutes": {
+    "description": "time",
+    "placeholders": { "time": { "type": "int" } }
+  },
+  "promotion": "Promotion",
+  "savingTitle": "Small Savings Add Up",
+  "luckyDrawTitle": "Lucky Spin",
+  "customerReview": "Customer Reviews",
+  "numOfReviews": "{numOfReviews} reviews",
+  "@numOfReviews": {
+    "description": "numOfReviews",
+    "placeholders": { "numOfReviews": { "type": "int" } }
+  },
+  "seeMoreComments": "See More Comments",
+  "selected": "Selected",
+  "numOfSelectedServices": "{numOfServices} services",
+  "@numOfSelectedServices": {
+    "description": "numOfServices",
+    "placeholders": { "numOfServices": { "type": "String" } }
+  },
+  "serveTime": "Service Hours:"
 }

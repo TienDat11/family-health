@@ -9,6 +9,8 @@ class UIText extends StatelessWidget {
 
   final int? maxLines;
 
+  final TextOverflow? overflow;
+
   /// label color appearance
   final Color? titleColor;
 
@@ -25,16 +27,23 @@ class UIText extends StatelessWidget {
   /// Multiple decorations can be applied using [TextDecoration.combine].
   final TextDecoration? decoration;
 
+  final StrutStyle? strutStyle;
+
+  final double? lineHeight;
+
   const UIText({
     super.key,
     required this.title,
     this.maxLines,
+    this.overflow,
     this.titleColor,
     this.titleSize,
     this.fontWeight,
     this.fontStyle,
     this.textAlign,
     this.decoration,
+    this.strutStyle,
+    this.lineHeight,
   });
 
   @override
@@ -44,7 +53,7 @@ class UIText extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       style: TextStyle(
-        overflow: TextOverflow.ellipsis,
+        overflow: overflow,
         decoration: decoration,
         decorationColor: titleColor ?? UIColors.black,
         fontFamily: UIFonts.gilroy,
@@ -52,7 +61,9 @@ class UIText extends StatelessWidget {
         color: titleColor ?? UIColors.black,
         fontWeight: fontWeight ?? FontWeight.normal,
         fontStyle: fontStyle ?? FontStyle.normal,
+        height: lineHeight,
       ),
+      strutStyle: strutStyle,
     );
   }
 }

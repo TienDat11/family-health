@@ -17,6 +17,8 @@ class UIFullFillButton extends StatelessWidget {
 
   final bool isEnabled;
 
+  final ButtonStyle? style;
+
   const UIFullFillButton({
     super.key,
     this.onPressed,
@@ -24,13 +26,13 @@ class UIFullFillButton extends StatelessWidget {
     this.backgroundColor,
     this.isFullWidth = false,
     this.isEnabled = true,
+    this.style,
   });
 
   @override
   Widget build(BuildContext context) {
-    ButtonStyle style = ElevatedButton.styleFrom(
-      backgroundColor: backgroundColor,
-    );
+    ButtonStyle style = this.style ??
+        ElevatedButton.styleFrom(backgroundColor: backgroundColor);
     return FullWidthWrapper(
       isFullWidth: isFullWidth,
       child: ElevatedButton(

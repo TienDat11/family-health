@@ -155,6 +155,10 @@ class UIColors {
   static final Color discountPrice = HexColor.fromHex("#949499");
   static final Color packageTime = HexColor.fromHex("#949499");
   static final Color packageDot = HexColor.fromHex("#DDDDE5");
+  static final Color savingDot = HexColor.fromHex("#15803D");
+  static final Color savingTitle = HexColor.fromHex("#14532D");
+  static final Color luckyTitle = HexColor.fromHex("#A16207");
+  static final Color luckyDot = HexColor.fromHex("#A16207");
 }
 
 extension HexColor on Color {

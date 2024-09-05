@@ -3,4 +3,6 @@ class UIImages {
   static const String technicians = "assets/images/technician.png";
   static const String collaborators = "assets/images/collaborator.png";
   static const String serviceHeader = "assets/images/service_header.png";
+  static const String luckyBackground = "assets/images/lucky_bg.png";
+  static const String savingBackground = "assets/images/saving_bg.png";
 }

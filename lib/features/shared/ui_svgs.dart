@@ -34,4 +34,7 @@ class UISvgs {
   static const String sellSvg = "assets/svgs/sell.svg";
   static const String timerSvg = "assets/svgs/timer.svg";
   static const String plusSvg = "assets/svgs/plus.svg";
+  static const String directionRightSvg =
+      "assets/svgs/arrow_direction_right.svg";
+  static const String heartSvg = "assets/svgs/heart.svg";
 }

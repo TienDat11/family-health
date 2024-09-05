@@ -25,7 +25,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(field) => "入力してください ${field}。";
 
-  static String m3(numOfMoney) => "${numOfMoney} đ";
+  static String m3(time) => "${time} 分:";
+
+  static String m4(numOfReviews) => "${numOfReviews} 件のレビュー";
+
+  static String m5(numOfServices) => "${numOfServices} サービス";
+
+  static String m6(numOfMoney) => "${numOfMoney} đ";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -46,6 +52,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmPassword": MessageLookupByLibrary.simpleMessage("パスワードを確認"),
         "continuation": MessageLookupByLibrary.simpleMessage("続ける"),
         "currentAddress": MessageLookupByLibrary.simpleMessage("現在の住所"),
+        "customerReview": MessageLookupByLibrary.simpleMessage("顧客のレビュー"),
         "description": MessageLookupByLibrary.simpleMessage("説明"),
         "didNotReceiveTheOTPCode":
             MessageLookupByLibrary.simpleMessage("OTPコードを受け取りませんでしたか？"),
@@ -62,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "forgotPassword": MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),
         "forgotYourPassword":
             MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),
+        "friday": MessageLookupByLibrary.simpleMessage("金曜日"),
         "fullName": MessageLookupByLibrary.simpleMessage("氏名"),
         "gender": MessageLookupByLibrary.simpleMessage("性別"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("おはよう!"),
@@ -76,12 +84,17 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("電話番号が無効です。再入力してください。"),
         "login": MessageLookupByLibrary.simpleMessage("ログイン"),
         "loginNow": MessageLookupByLibrary.simpleMessage("今すぐログイン"),
+        "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("ラッキースピン"),
+        "monday": MessageLookupByLibrary.simpleMessage("月曜日"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新しいパスワード"),
         "note": MessageLookupByLibrary.simpleMessage("注意:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
+        "numOfMinutes": m3,
+        "numOfReviews": m4,
+        "numOfSelectedServices": m5,
         "onlyFrom": MessageLookupByLibrary.simpleMessage("からのみ"),
         "or": MessageLookupByLibrary.simpleMessage("または以下でログイン"),
         "orders": MessageLookupByLibrary.simpleMessage("注文"),
@@ -95,25 +108,36 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("入力してください"),
         "pleaseReEnterTheNewPassword":
             MessageLookupByLibrary.simpleMessage("アカウントの新しいパスワードを再入力してください！"),
+        "priceList": MessageLookupByLibrary.simpleMessage("料金表"),
         "profile": MessageLookupByLibrary.simpleMessage("プロフィール"),
+        "promotion": MessageLookupByLibrary.simpleMessage("プロモーション"),
         "referralCode": MessageLookupByLibrary.simpleMessage("紹介コード（あれば）"),
         "register": MessageLookupByLibrary.simpleMessage("登録"),
         "registration": MessageLookupByLibrary.simpleMessage("登録"),
         "resendCodeNow": MessageLookupByLibrary.simpleMessage("今すぐコードを再送信！"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("パスワードをリセット"),
+        "saturday": MessageLookupByLibrary.simpleMessage("土曜日"),
+        "savingTitle": MessageLookupByLibrary.simpleMessage("小さな貯金が大きくなる"),
+        "seeMoreComments": MessageLookupByLibrary.simpleMessage("コメントをもっと見る"),
+        "selected": MessageLookupByLibrary.simpleMessage("選択済み"),
         "sendYourInformation": MessageLookupByLibrary.simpleMessage("情報を送信する"),
+        "serveTime": MessageLookupByLibrary.simpleMessage("サービス時間:"),
         "service": MessageLookupByLibrary.simpleMessage("サービス"),
         "services": MessageLookupByLibrary.simpleMessage("サービス"),
         "signIn": MessageLookupByLibrary.simpleMessage("ログイン"),
         "signInNow": MessageLookupByLibrary.simpleMessage("今すぐログイン！"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("今すぐ登録！"),
         "succeed": MessageLookupByLibrary.simpleMessage("成功"),
+        "sunday": MessageLookupByLibrary.simpleMessage("日曜日"),
         "technician": MessageLookupByLibrary.simpleMessage("技術者"),
+        "thursday": MessageLookupByLibrary.simpleMessage("木曜日"),
+        "tuesday": MessageLookupByLibrary.simpleMessage("火曜日"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "この電話番号はすでに使用されています。再入力してください。"),
         "username": MessageLookupByLibrary.simpleMessage("ユーザー名"),
         "viewAll": MessageLookupByLibrary.simpleMessage("すべて表示"),
-        "vnd": m3,
+        "vnd": m6,
+        "wednesday": MessageLookupByLibrary.simpleMessage("水曜日"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("あなたは誰ですか？"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("間違ったOTPコード"),
         "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(
