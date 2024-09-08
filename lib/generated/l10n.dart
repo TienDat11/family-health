@@ -959,6 +959,356 @@ class S {
       args: [],
     );
   }
+
+  /// `Order Management`
+  String get orderManagement {
+    return Intl.message(
+      'Order Management',
+      name: 'orderManagement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Filter`
+  String get filter {
+    return Intl.message(
+      'Filter',
+      name: 'filter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear All`
+  String get clearAllFilter {
+    return Intl.message(
+      'Clear All',
+      name: 'clearAllFilter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apply`
+  String get apply {
+    return Intl.message(
+      'Apply',
+      name: 'apply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Time`
+  String get time {
+    return Intl.message(
+      'Time',
+      name: 'time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Staff`
+  String get staff {
+    return Intl.message(
+      'Staff',
+      name: 'staff',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel Order`
+  String get cancelOrder {
+    return Intl.message(
+      'Cancel Order',
+      name: 'cancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reorder`
+  String get reOrder {
+    return Intl.message(
+      'Reorder',
+      name: 'reOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leave a Review`
+  String get takeReview {
+    return Intl.message(
+      'Leave a Review',
+      name: 'takeReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Status:`
+  String get status {
+    return Intl.message(
+      'Status:',
+      name: 'status',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get all {
+    return Intl.message(
+      'All',
+      name: 'all',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Received`
+  String get received {
+    return Intl.message(
+      'Received',
+      name: 'received',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In Progress`
+  String get inProgress {
+    return Intl.message(
+      'In Progress',
+      name: 'inProgress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Completed`
+  String get completed {
+    return Intl.message(
+      'Completed',
+      name: 'completed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancelled`
+  String get cancelled {
+    return Intl.message(
+      'Cancelled',
+      name: 'cancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reviewed`
+  String get reviewed {
+    return Intl.message(
+      'Reviewed',
+      name: 'reviewed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ordered`
+  String get ordered {
+    return Intl.message(
+      'Ordered',
+      name: 'ordered',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Details`
+  String get orderDetail {
+    return Intl.message(
+      'Order Details',
+      name: 'orderDetail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Information`
+  String get orderInfo {
+    return Intl.message(
+      'Order Information',
+      name: 'orderInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Code`
+  String get orderCode {
+    return Intl.message(
+      'Order Code',
+      name: 'orderCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Time`
+  String get orderTime {
+    return Intl.message(
+      'Order Time',
+      name: 'orderTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View Order Journey`
+  String get viewOrderJourney {
+    return Intl.message(
+      'View Order Journey',
+      name: 'viewOrderJourney',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address`
+  String get address {
+    return Intl.message(
+      'Address',
+      name: 'address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment Method`
+  String get paymentMethod {
+    return Intl.message(
+      'Payment Method',
+      name: 'paymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment Details`
+  String get paymentDetail {
+    return Intl.message(
+      'Payment Details',
+      name: 'paymentDetail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Service Fees`
+  String get servicePrice {
+    return Intl.message(
+      'Total Service Fees',
+      name: 'servicePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Promotion`
+  String get promotionPrice {
+    return Intl.message(
+      'Promotion',
+      name: 'promotionPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Surcharge`
+  String get surchargePrice {
+    return Intl.message(
+      'Surcharge',
+      name: 'surchargePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Payment`
+  String get totalPrice {
+    return Intl.message(
+      'Total Payment',
+      name: 'totalPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chat with Technician`
+  String get chatWithKTV {
+    return Intl.message(
+      'Chat with Technician',
+      name: 'chatWithKTV',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Complain About This Order`
+  String get complainAboutOrder {
+    return Intl.message(
+      'Complain About This Order',
+      name: 'complainAboutOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Confirmation`
+  String get orderConfirm {
+    return Intl.message(
+      'Order Confirmation',
+      name: 'orderConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Technician Received the Order`
+  String get technicianReceived {
+    return Intl.message(
+      'Technician Received the Order',
+      name: 'technicianReceived',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Technician In Progress`
+  String get technicianInProgressed {
+    return Intl.message(
+      'Technician In Progress',
+      name: 'technicianInProgressed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Completed`
+  String get completedOrder {
+    return Intl.message(
+      'Order Completed',
+      name: 'completedOrder',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

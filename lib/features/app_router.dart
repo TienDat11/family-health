@@ -24,6 +24,7 @@ class AppRouter extends RootStackRouter {
         children: [
           AutoRoute(page: HomeRoute.page, path: 'home'),
           AutoRoute(page: ServiceListRoute.page, path: 'services'),
+          AutoRoute(page: OrderRoute.page, path: 'orders'),
           AutoRoute(page: NotificationRoute.page, path: 'notifications'),
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
           AutoRoute(page: SignInRoute.page, path: 'sign-in'),

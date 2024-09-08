@@ -37,19 +37,32 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "address": MessageLookupByLibrary.simpleMessage("Address"),
+        "all": MessageLookupByLibrary.simpleMessage("All"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
+        "apply": MessageLookupByLibrary.simpleMessage("Apply"),
         "birthday": MessageLookupByLibrary.simpleMessage("Birthday"),
+        "cancelOrder": MessageLookupByLibrary.simpleMessage("Cancel Order"),
+        "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
         "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
             "You have successfully changed your password!\nLog in to use the service."),
         "chat": MessageLookupByLibrary.simpleMessage("Chat"),
+        "chatWithKTV":
+            MessageLookupByLibrary.simpleMessage("Chat with Technician"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "Please upload 2 images of the front and back of your Citizen ID card."),
         "citizenIdImage":
             MessageLookupByLibrary.simpleMessage("Citizen ID Image"),
         "cityOfWork": MessageLookupByLibrary.simpleMessage("City of Work"),
+        "clearAllFilter": MessageLookupByLibrary.simpleMessage("Clear All"),
         "client": MessageLookupByLibrary.simpleMessage("Client"),
         "collaborator": MessageLookupByLibrary.simpleMessage("Collaborator"),
+        "complainAboutOrder":
+            MessageLookupByLibrary.simpleMessage("Complain About This Order"),
+        "completed": MessageLookupByLibrary.simpleMessage("Completed"),
+        "completedOrder":
+            MessageLookupByLibrary.simpleMessage("Order Completed"),
         "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
         "confirmOTPCode":
             MessageLookupByLibrary.simpleMessage("Confirm OTP Code"),
@@ -73,6 +86,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Enter your registered phone number below to receive the OTP for password reset."),
         "errorEmpty": m1,
         "expertise": MessageLookupByLibrary.simpleMessage("Expertise"),
+        "filter": MessageLookupByLibrary.simpleMessage("Filter"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Forgot Password?"),
         "forgotYourPassword":
@@ -82,6 +96,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Hello World!"),
         "home": MessageLookupByLibrary.simpleMessage("Home"),
+        "inProgress": MessageLookupByLibrary.simpleMessage("In Progress"),
         "invalidCredentials": MessageLookupByLibrary.simpleMessage(
             "Incorrect username or password."),
         "invalidEmail": MessageLookupByLibrary.simpleMessage(
@@ -106,10 +121,22 @@ class MessageLookup extends MessageLookupByLibrary {
         "numOfSelectedServices": m5,
         "onlyFrom": MessageLookupByLibrary.simpleMessage("Only from"),
         "or": MessageLookupByLibrary.simpleMessage("Or sign in with"),
+        "orderCode": MessageLookupByLibrary.simpleMessage("Order Code"),
+        "orderConfirm":
+            MessageLookupByLibrary.simpleMessage("Order Confirmation"),
+        "orderDetail": MessageLookupByLibrary.simpleMessage("Order Details"),
+        "orderInfo": MessageLookupByLibrary.simpleMessage("Order Information"),
+        "orderManagement":
+            MessageLookupByLibrary.simpleMessage("Order Management"),
+        "orderTime": MessageLookupByLibrary.simpleMessage("Order Time"),
+        "ordered": MessageLookupByLibrary.simpleMessage("Ordered"),
         "orders": MessageLookupByLibrary.simpleMessage("Orders"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "passwordNotMatching": MessageLookupByLibrary.simpleMessage(
             "Password and confirm password do not match."),
+        "paymentDetail":
+            MessageLookupByLibrary.simpleMessage("Payment Details"),
+        "paymentMethod": MessageLookupByLibrary.simpleMessage("Payment Method"),
         "personalImageWarning": MessageLookupByLibrary.simpleMessage(
             "Please add at least 2 images"),
         "personalImages":
@@ -121,6 +148,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "priceList": MessageLookupByLibrary.simpleMessage("Price List"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "promotion": MessageLookupByLibrary.simpleMessage("Promotion"),
+        "promotionPrice": MessageLookupByLibrary.simpleMessage("Promotion"),
+        "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
+        "received": MessageLookupByLibrary.simpleMessage("Received"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Referral Code (if any)"),
         "register": MessageLookupByLibrary.simpleMessage("Register"),
@@ -128,6 +158,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "resendCodeNow":
             MessageLookupByLibrary.simpleMessage("Resend code now!"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("Reset Password"),
+        "reviewed": MessageLookupByLibrary.simpleMessage("Reviewed"),
         "saturday": MessageLookupByLibrary.simpleMessage("Saturday"),
         "savingTitle":
             MessageLookupByLibrary.simpleMessage("Small Savings Add Up"),
@@ -138,19 +169,33 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Submit information"),
         "serveTime": MessageLookupByLibrary.simpleMessage("Service Hours:"),
         "service": MessageLookupByLibrary.simpleMessage("Services"),
+        "servicePrice":
+            MessageLookupByLibrary.simpleMessage("Total Service Fees"),
         "services": MessageLookupByLibrary.simpleMessage("Services"),
         "signIn": MessageLookupByLibrary.simpleMessage("SIGN IN"),
         "signInNow": MessageLookupByLibrary.simpleMessage("Sign in now!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Sign up now!"),
+        "staff": MessageLookupByLibrary.simpleMessage("Staff"),
+        "status": MessageLookupByLibrary.simpleMessage("Status:"),
         "succeed": MessageLookupByLibrary.simpleMessage("Success"),
         "sunday": MessageLookupByLibrary.simpleMessage("Sunday"),
+        "surchargePrice": MessageLookupByLibrary.simpleMessage("Surcharge"),
+        "takeReview": MessageLookupByLibrary.simpleMessage("Leave a Review"),
         "technician": MessageLookupByLibrary.simpleMessage("Technician"),
+        "technicianInProgressed":
+            MessageLookupByLibrary.simpleMessage("Technician In Progress"),
+        "technicianReceived": MessageLookupByLibrary.simpleMessage(
+            "Technician Received the Order"),
         "thursday": MessageLookupByLibrary.simpleMessage("Thursday"),
+        "time": MessageLookupByLibrary.simpleMessage("Time"),
+        "totalPrice": MessageLookupByLibrary.simpleMessage("Total Payment"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "This phone number is already in use. Please re-enter."),
         "username": MessageLookupByLibrary.simpleMessage("Username"),
         "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
+        "viewOrderJourney":
+            MessageLookupByLibrary.simpleMessage("View Order Journey"),
         "vnd": m6,
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),

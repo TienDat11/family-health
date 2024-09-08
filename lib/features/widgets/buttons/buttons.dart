@@ -11,3 +11,5 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 part 'ui_fullfill_button.dart';
 part 'ui_outlined_button.dart';
 part 'ui_search_box.dart';
+part 'ui_outline_search_box.dart';
+part 'ui_icon_button.dart';

@@ -37,19 +37,32 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "address": MessageLookupByLibrary.simpleMessage("Địa chỉ"),
+        "all": MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Bạn đã có tài khoản?"),
+        "apply": MessageLookupByLibrary.simpleMessage("Áp dụng"),
         "birthday": MessageLookupByLibrary.simpleMessage("Ngày sinh"),
+        "cancelOrder": MessageLookupByLibrary.simpleMessage("Hủy đơn"),
+        "cancelled": MessageLookupByLibrary.simpleMessage("Đã huỷ"),
         "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
             "Bạn đã đổi mật khẩu thành công!\nĐăng nhập để sử dụng dịch vụ."),
         "chat": MessageLookupByLibrary.simpleMessage("Tin nhắn"),
+        "chatWithKTV": MessageLookupByLibrary.simpleMessage("Chat với KTV"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "Vui lòng tải lên 2 hình ảnh mặt trước và sau thẻ căn cước công dân của bạn."),
         "citizenIdImage": MessageLookupByLibrary.simpleMessage("Ảnh CCCD"),
         "cityOfWork":
             MessageLookupByLibrary.simpleMessage("Thành phố làm việc"),
+        "clearAllFilter":
+            MessageLookupByLibrary.simpleMessage("Xoá hết bộ lọc"),
         "client": MessageLookupByLibrary.simpleMessage("Khách hàng"),
         "collaborator": MessageLookupByLibrary.simpleMessage("Cộng tác viên"),
+        "complainAboutOrder":
+            MessageLookupByLibrary.simpleMessage("Khiếu nại đơn hàng này"),
+        "completed": MessageLookupByLibrary.simpleMessage("Hoàn thành"),
+        "completedOrder":
+            MessageLookupByLibrary.simpleMessage("Hoàn thành đơn hàng"),
         "confirm": MessageLookupByLibrary.simpleMessage("Xác nhận"),
         "confirmOTPCode":
             MessageLookupByLibrary.simpleMessage("Xác nhận Mã OTP"),
@@ -72,6 +85,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Nhập số điện thoại đã đăng ký của bạn dưới đây để nhận mã OTP đặt lại mật khẩu."),
         "errorEmpty": m1,
         "expertise": MessageLookupByLibrary.simpleMessage("Chuyên môn"),
+        "filter": MessageLookupByLibrary.simpleMessage("Bộ lọc"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Quên mật khẩu?"),
         "forgotYourPassword":
@@ -81,6 +95,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "gender": MessageLookupByLibrary.simpleMessage("Giới tính"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Xin chào!"),
         "home": MessageLookupByLibrary.simpleMessage("Trang chủ"),
+        "inProgress": MessageLookupByLibrary.simpleMessage("Đang thực hiện"),
         "invalidCredentials": MessageLookupByLibrary.simpleMessage(
             "Tên đăng nhập hoặc mật khẩu không chính xác."),
         "invalidEmail": MessageLookupByLibrary.simpleMessage(
@@ -106,10 +121,24 @@ class MessageLookup extends MessageLookupByLibrary {
         "numOfSelectedServices": m5,
         "onlyFrom": MessageLookupByLibrary.simpleMessage("Chỉ từ"),
         "or": MessageLookupByLibrary.simpleMessage("Hoặc đăng nhập với"),
+        "orderCode": MessageLookupByLibrary.simpleMessage("Mã đơn hàng"),
+        "orderConfirm":
+            MessageLookupByLibrary.simpleMessage("Xác nhận đơn hàng"),
+        "orderDetail":
+            MessageLookupByLibrary.simpleMessage("Chi tiết đơn hàng"),
+        "orderInfo": MessageLookupByLibrary.simpleMessage("Thông tin đặt hàng"),
+        "orderManagement":
+            MessageLookupByLibrary.simpleMessage("Quản lý đơn hàng"),
+        "orderTime": MessageLookupByLibrary.simpleMessage("Thời gian đặt đơn"),
+        "ordered": MessageLookupByLibrary.simpleMessage("Đã đặt"),
         "orders": MessageLookupByLibrary.simpleMessage("Đơn hàng"),
         "password": MessageLookupByLibrary.simpleMessage("Mật khẩu"),
         "passwordNotMatching": MessageLookupByLibrary.simpleMessage(
             "Mật khẩu và xác nhận mật khẩu không khớp."),
+        "paymentDetail":
+            MessageLookupByLibrary.simpleMessage("Chi tiết thanh toán"),
+        "paymentMethod":
+            MessageLookupByLibrary.simpleMessage("Hình thức thanh toán"),
         "personalImageWarning":
             MessageLookupByLibrary.simpleMessage("Vui lòng thêm ít nhất 2 ảnh"),
         "personalImages":
@@ -121,6 +150,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "priceList": MessageLookupByLibrary.simpleMessage("Bảng giá"),
         "profile": MessageLookupByLibrary.simpleMessage("Tài khoản"),
         "promotion": MessageLookupByLibrary.simpleMessage("Khuyến mãi"),
+        "promotionPrice": MessageLookupByLibrary.simpleMessage("Khuyến mãi"),
+        "reOrder": MessageLookupByLibrary.simpleMessage("Đặt lại"),
+        "received": MessageLookupByLibrary.simpleMessage("Đã tiếp nhận"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Mã giới thiệu (nếu có)"),
         "register": MessageLookupByLibrary.simpleMessage("Đăng ký"),
@@ -129,6 +161,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Gửi lại mã ngay!"),
         "resetPassword":
             MessageLookupByLibrary.simpleMessage("Cấp lại mật khẩu"),
+        "reviewed": MessageLookupByLibrary.simpleMessage("Đã đánh giá"),
         "saturday": MessageLookupByLibrary.simpleMessage("Thứ 7"),
         "savingTitle":
             MessageLookupByLibrary.simpleMessage("TÍCH TIỂU THÀNH ĐẠI"),
@@ -139,19 +172,33 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Gửi thông tin"),
         "serveTime": MessageLookupByLibrary.simpleMessage("Giờ phục vụ:"),
         "service": MessageLookupByLibrary.simpleMessage("Dịch vụ"),
+        "servicePrice":
+            MessageLookupByLibrary.simpleMessage("Tổng tiền phí dịch vụ"),
         "services": MessageLookupByLibrary.simpleMessage("Dịch vụ"),
         "signIn": MessageLookupByLibrary.simpleMessage("ĐĂNG NHẬP"),
         "signInNow": MessageLookupByLibrary.simpleMessage("Đăng nhập ngay!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Đăng ký ngay!"),
+        "staff": MessageLookupByLibrary.simpleMessage("Nhân viên"),
+        "status": MessageLookupByLibrary.simpleMessage("Trạng thái:"),
         "succeed": MessageLookupByLibrary.simpleMessage("Thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("Chủ nhật"),
+        "surchargePrice": MessageLookupByLibrary.simpleMessage("Phụ thu"),
+        "takeReview": MessageLookupByLibrary.simpleMessage("Đánh giá"),
         "technician": MessageLookupByLibrary.simpleMessage("Kỹ thuật viên"),
+        "technicianInProgressed": MessageLookupByLibrary.simpleMessage(
+            "Kỹ thuật viên đang thực hiện"),
+        "technicianReceived":
+            MessageLookupByLibrary.simpleMessage("Kỹ thuật viên đã tiếp nhận"),
         "thursday": MessageLookupByLibrary.simpleMessage("Thứ 5"),
+        "time": MessageLookupByLibrary.simpleMessage("Thời gian"),
+        "totalPrice": MessageLookupByLibrary.simpleMessage("Tồng thanh toán"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Thứ 3"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "Số điện thoại này đã được sử dụng. Vui lòng nhập lại."),
         "username": MessageLookupByLibrary.simpleMessage("Tên đăng nhập"),
         "viewAll": MessageLookupByLibrary.simpleMessage("Xem tất cả"),
+        "viewOrderJourney":
+            MessageLookupByLibrary.simpleMessage("Xem hành trình đơn hàng"),
         "vnd": m6,
         "wednesday": MessageLookupByLibrary.simpleMessage("Thứ 4"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Bạn là?"),
