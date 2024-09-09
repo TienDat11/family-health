@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 
 class OrderSearchWidget extends StatelessWidget {
-  const OrderSearchWidget({super.key});
+  final VoidCallback? onFilterPressed;
+
+  const OrderSearchWidget({
+    super.key,
+    this.onFilterPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +28,10 @@ class OrderSearchWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(width: UISizes.width.w12),
-              const UIIconButton(),
+              UIIconButton(
+                onPressed: onFilterPressed,
+                child: SvgPicture.asset(UISvgs.filterSvg),
+              ),
             ],
           ),
         ],

@@ -179,7 +179,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "signInNow": MessageLookupByLibrary.simpleMessage("Đăng nhập ngay!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Đăng ký ngay!"),
         "staff": MessageLookupByLibrary.simpleMessage("Nhân viên"),
-        "status": MessageLookupByLibrary.simpleMessage("Trạng thái:"),
+        "status": MessageLookupByLibrary.simpleMessage("Trạng thái"),
         "succeed": MessageLookupByLibrary.simpleMessage("Thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("Chủ nhật"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("Phụ thu"),

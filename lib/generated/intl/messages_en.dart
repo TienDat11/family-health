@@ -176,7 +176,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "signInNow": MessageLookupByLibrary.simpleMessage("Sign in now!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Sign up now!"),
         "staff": MessageLookupByLibrary.simpleMessage("Staff"),
-        "status": MessageLookupByLibrary.simpleMessage("Status:"),
+        "status": MessageLookupByLibrary.simpleMessage("Status"),
         "succeed": MessageLookupByLibrary.simpleMessage("Success"),
         "sunday": MessageLookupByLibrary.simpleMessage("Sunday"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("Surcharge"),

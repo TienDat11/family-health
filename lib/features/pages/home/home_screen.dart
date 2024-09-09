@@ -20,6 +20,11 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
+mixin HomeScreenInterface {
+  void navigateToCartScreen();
+  void navigateToNotificationScreen();
+}
+
 @RoutePage()
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -28,7 +33,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
   late HomeBloc _bloc;
 
   @override
@@ -68,7 +73,10 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        header: const CommonHeader(),
+        header: CommonHeader(
+          onOpenCart: navigateToCartScreen,
+          onOpenNotification: navigateToNotificationScreen,
+        ),
       ),
     );
   }
@@ -93,4 +101,12 @@ class _HomeScreenState extends State<HomeScreen> {
       ],
     );
   }
+
+  @override
+  void navigateToCartScreen() {
+    context.router.push(const CartRoute());
+  }
+
+  @override
+  void navigateToNotificationScreen() {}
 }

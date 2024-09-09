@@ -16,6 +16,25 @@ class AppButtonStyle {
     );
   }
 
+  static ButtonStyle get cancelOutlineButtonStyle {
+    return OutlinedButton.styleFrom(
+      padding: EdgeInsets.symmetric(
+        horizontal: UISizes.width.w16,
+        vertical: UISizes.height.h8,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(UISizes.square.r12),
+      ),
+      elevation: 0,
+      shadowColor: Colors.transparent,
+      side: BorderSide(
+        width: 1.0,
+        color: UIColors.red500,
+      ),
+      fixedSize: Size(double.infinity, UISizes.height.h48),
+    );
+  }
+
   static ButtonStyle get outlinedButtonStyle {
     return OutlinedButton.styleFrom(
       padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),

@@ -1050,10 +1050,10 @@ class S {
     );
   }
 
-  /// `Status:`
+  /// `Status`
   String get status {
     return Intl.message(
-      'Status:',
+      'Status',
       name: 'status',
       desc: '',
       args: [],

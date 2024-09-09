@@ -2,10 +2,12 @@ part of 'buttons.dart';
 
 class UIIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
+  final Widget child;
 
   const UIIconButton({
     super.key,
     this.onPressed,
+    required this.child,
   });
 
   @override
@@ -26,7 +28,7 @@ class UIIconButton extends StatelessWidget {
           ],
         ),
         padding: EdgeInsets.all(UISizes.square.r12),
-        child: SvgPicture.asset(UISvgs.filterSvg),
+        child: child,
       ),
     );
   }

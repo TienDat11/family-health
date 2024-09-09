@@ -127,7 +127,7 @@
   "cancelOrder": "注文をキャンセル",
   "reOrder": "再注文",
   "takeReview": "レビューを書く",
-  "status": "ステータス:",
+  "status": "ステータス",
   "all": "すべて",
   "received": "受信済み",
   "inProgress": "進行中",

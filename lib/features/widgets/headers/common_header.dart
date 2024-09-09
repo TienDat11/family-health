@@ -3,10 +3,18 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class CommonHeader extends StatelessWidget {
-  const CommonHeader({super.key});
+  final VoidCallback? onOpenCart;
+  final VoidCallback? onOpenNotification;
+
+  const CommonHeader({
+    super.key,
+    this.onOpenCart,
+    this.onOpenNotification,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -64,13 +72,8 @@ class CommonHeader extends StatelessWidget {
               ),
             ),
             SizedBox(width: UISizes.width.w12),
-            Container(
-              height: UISizes.square.r44,
-              width: UISizes.square.r44,
-              decoration: BoxDecoration(
-                color: UIColors.white,
-                shape: BoxShape.circle,
-              ),
+            UIIconButton(
+              onPressed: onOpenCart,
               child: Stack(
                 children: [
                   Align(child: SvgPicture.asset(UISvgs.cartSvg)),
@@ -78,19 +81,14 @@ class CommonHeader extends StatelessWidget {
               ),
             ),
             SizedBox(width: UISizes.width.w12),
-            Container(
-              height: UISizes.square.r44,
-              width: UISizes.square.r44,
-              decoration: BoxDecoration(
-                color: UIColors.white,
-                shape: BoxShape.circle,
-              ),
+            UIIconButton(
+              onPressed: onOpenNotification,
               child: Stack(
                 children: [
                   Align(child: SvgPicture.asset(UISvgs.notificationSvg)),
                 ],
               ),
-            ),
+            )
           ],
         ),
       ),

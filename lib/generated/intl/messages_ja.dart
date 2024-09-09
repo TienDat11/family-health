@@ -155,7 +155,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "signInNow": MessageLookupByLibrary.simpleMessage("今すぐログイン！"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("今すぐ登録！"),
         "staff": MessageLookupByLibrary.simpleMessage("スタッフ"),
-        "status": MessageLookupByLibrary.simpleMessage("ステータス:"),
+        "status": MessageLookupByLibrary.simpleMessage("ステータス"),
         "succeed": MessageLookupByLibrary.simpleMessage("成功"),
         "sunday": MessageLookupByLibrary.simpleMessage("日曜日"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("追加料金"),

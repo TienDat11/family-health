@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/pages/otp/succeed_otp_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -18,6 +17,8 @@ class AppRouter extends RootStackRouter {
       AutoRoute(page: SucceedOtpRoute.page, path: '/otp-succeed'),
       AutoRoute(page: ForgotPasswordRoute.page, path: '/forgot-password'),
       AutoRoute(page: ResetPasswordRoute.page, path: '/reset-password'),
+      AutoRoute(page: CartRoute.page, path: '/cart'),
+      AutoRoute(page: OrderDetailRoute.page, path: '/order-detail'),
       AutoRoute(
         page: MainRoute.page,
         path: "/m",
