@@ -8,6 +8,7 @@ class UISvgs {
   static const String arrowRightSvg = "assets/svgs/arrow_right.svg";
   static const String otpSvg = "assets/svgs/otp.svg";
   static const String wrongSvg = "assets/svgs/wrong.svg";
+  static const String warningSvg = "assets/svgs/warning.svg";
   static const String succeedSvg = "assets/svgs/succeed.svg";
   static const String eyeOnSvg = "assets/svgs/eye_on.svg";
   static const String eyeOffSvg = "assets/svgs/eye_off.svg";
@@ -40,4 +41,10 @@ class UISvgs {
   static const String calendarSvg = "assets/svgs/calendar.svg";
   static const String filterSvg = "assets/svgs/filter.svg";
   static const String editSvg = "assets/svgs/edit.svg";
+  static const String closeSvg = "assets/svgs/x_close.svg";
+  static const String uncheckedBoxSvg = "assets/svgs/unchecked.svg";
+  static const String checkedBoxSvg = "assets/svgs/checked.svg";
+  static const String deleteSvg = "assets/svgs/delete.svg";
+  static const String fullPlusSvg = "assets/svgs/full_plus.svg";
+  static const String fullMinusSvg = "assets/svgs/minus.svg";
 }

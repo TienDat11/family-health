@@ -1,29 +1,35 @@
 part of 'technicians.dart';
 
 class UITechnicianHalfItem extends StatelessWidget {
-  const UITechnicianHalfItem({super.key});
+  final OnTechnicianDetailPressed? onDetailPressed;
+  final Border? border;
+  final Border? selectedBorder;
+  final bool isSelected;
+
+  const UITechnicianHalfItem({
+    super.key,
+    this.onDetailPressed,
+    this.border,
+    this.selectedBorder,
+    this.isSelected = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(UISizes.square.r4),
       decoration: BoxDecoration(
-        color: UIColors.white,
+        color: isSelected ? UIColors.lightBlue50 : UIColors.white,
         borderRadius: BorderRadius.circular(UISizes.square.r16),
+        border: isSelected ? selectedBorder : border,
       ),
       child: Column(children: [
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(UISizes.square.r12),
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: CachedNetworkImage(
-            imageUrl:
-                "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-            height: UISizes.height.h100,
-            width: double.infinity,
-            fit: BoxFit.cover,
-          ),
+        BorderImage.network(
+          url:
+              "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
+          heightImage: UISizes.height.h100,
+          widthImage: double.infinity,
+          borderRadius: UISizes.square.r12,
         ),
         SizedBox(height: UISizes.height.h8),
         Padding(
@@ -76,8 +82,21 @@ class UITechnicianHalfItem extends StatelessWidget {
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.text,
                   ),
+                  const Spacer(),
+                  if (onDetailPressed != null)
+                    GestureDetector(
+                      onTap: onDetailPressed,
+                      child: UIText(
+                        title: "Chi tiết",
+                        fontWeight: FontWeight.w500,
+                        titleSize: UISizes.font.sp12,
+                        titleColor: UIColors.primaryColor,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
                 ],
               ),
+              SizedBox(height: UISizes.height.h4),
             ],
           ),
         )

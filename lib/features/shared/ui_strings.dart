@@ -120,6 +120,7 @@ extension AppTexts on BuildContext {
   String get orderCode => S.of(this).orderCode;
   String get orderTime => S.of(this).orderTime;
   String get viewOrderJourney => S.of(this).viewOrderJourney;
+  String get orderJourney => S.of(this).orderJourney;
   String get address => S.of(this).address;
   String get paymentMethod => S.of(this).paymentMethod;
   String get paymentDetail => S.of(this).paymentDetail;
@@ -132,5 +133,22 @@ extension AppTexts on BuildContext {
   String get orderConfirm => S.of(this).orderConfirm;
   String get technicianReceived => S.of(this).technicianReceived;
   String get technicianInProgressed => S.of(this).technicianInProgressed;
+  String get areUSureCancelOrder => S.of(this).areUSureCancelOrder;
+  String get continueCancelOrder => S.of(this).continueCancelOrder;
+  String get comeBack => S.of(this).back;
   String get completedOrder => S.of(this).completedOrder;
+  String get backToHome => S.of(this).backToHome;
+  String get viewOrder => S.of(this).viewOrder;
+  String get cancelOrderForm => S.of(this).cancelOrderForm;
+  String get cancelOrderReason => S.of(this).cancelOrderReason;
+  String get urgent => S.of(this).urgent;
+  String get dontWannaUseService => S.of(this).dontWannaUseService;
+  String get changeCoupon => S.of(this).changeCoupon;
+  String get other => S.of(this).other;
+  String get reasonDetail => S.of(this).reasonDetail;
+  String get confirmCancelOrder => S.of(this).confirmCancelOrder;
+  String get cancelOrderSucceed => S.of(this).cancelOrderSucceed;
+  String get pay => S.of(this).pay;
+  String get totalAmount => S.of(this).totalAmount;
+  String get cart => S.of(this).cart;
 }

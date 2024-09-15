@@ -42,9 +42,21 @@ class MessageLookup extends MessageLookupByLibrary {
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Bạn đã có tài khoản?"),
         "apply": MessageLookupByLibrary.simpleMessage("Áp dụng"),
+        "areUSureCancelOrder": MessageLookupByLibrary.simpleMessage(
+            "Bạn chắc chắn muốn huỷ đơn hàng này?"),
+        "back": MessageLookupByLibrary.simpleMessage("Quay lại"),
+        "backToHome": MessageLookupByLibrary.simpleMessage("Về trang chủ"),
         "birthday": MessageLookupByLibrary.simpleMessage("Ngày sinh"),
         "cancelOrder": MessageLookupByLibrary.simpleMessage("Hủy đơn"),
+        "cancelOrderForm": MessageLookupByLibrary.simpleMessage("Huỷ đơn hàng"),
+        "cancelOrderReason":
+            MessageLookupByLibrary.simpleMessage("Lý do huỷ đơn"),
+        "cancelOrderSucceed": MessageLookupByLibrary.simpleMessage(
+            "Bạn đã huỷ đơn hàng này thành công!\nSố tiền đã thanh toán sẽ được hoàn về ví Family Health của bạn trong thời gian 24h làm việc!"),
         "cancelled": MessageLookupByLibrary.simpleMessage("Đã huỷ"),
+        "cart": MessageLookupByLibrary.simpleMessage("Giỏ hàng"),
+        "changeCoupon": MessageLookupByLibrary.simpleMessage(
+            "Cần thay đổi dịch vụ/Mã giảm giá"),
         "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
             "Bạn đã đổi mật khẩu thành công!\nĐăng nhập để sử dụng dịch vụ."),
         "chat": MessageLookupByLibrary.simpleMessage("Tin nhắn"),
@@ -64,11 +76,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "completedOrder":
             MessageLookupByLibrary.simpleMessage("Hoàn thành đơn hàng"),
         "confirm": MessageLookupByLibrary.simpleMessage("Xác nhận"),
+        "confirmCancelOrder":
+            MessageLookupByLibrary.simpleMessage("Xác nhận huỷ đơn hàng"),
         "confirmOTPCode":
             MessageLookupByLibrary.simpleMessage("Xác nhận Mã OTP"),
         "confirmPassword":
             MessageLookupByLibrary.simpleMessage("Xác nhận mật khẩu"),
         "continuation": MessageLookupByLibrary.simpleMessage("Tiếp tục"),
+        "continueCancelOrder":
+            MessageLookupByLibrary.simpleMessage("Tiếp tục huỷ"),
         "currentAddress":
             MessageLookupByLibrary.simpleMessage("Địa chỉ hiện tại"),
         "customerReview":
@@ -79,6 +95,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "districtOfWork": MessageLookupByLibrary.simpleMessage("Quận làm việc"),
         "dontHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Bạn chưa có tài khoản?"),
+        "dontWannaUseService": MessageLookupByLibrary.simpleMessage(
+            "Không muốn sử dụng dịch vụ này nữa"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "enterTheOTPCode": m0,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
@@ -127,14 +145,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "orderDetail":
             MessageLookupByLibrary.simpleMessage("Chi tiết đơn hàng"),
         "orderInfo": MessageLookupByLibrary.simpleMessage("Thông tin đặt hàng"),
+        "orderJourney":
+            MessageLookupByLibrary.simpleMessage("Hành trình đơn hàng"),
         "orderManagement":
             MessageLookupByLibrary.simpleMessage("Quản lý đơn hàng"),
         "orderTime": MessageLookupByLibrary.simpleMessage("Thời gian đặt đơn"),
         "ordered": MessageLookupByLibrary.simpleMessage("Đã đặt"),
         "orders": MessageLookupByLibrary.simpleMessage("Đơn hàng"),
+        "other": MessageLookupByLibrary.simpleMessage("Khác"),
         "password": MessageLookupByLibrary.simpleMessage("Mật khẩu"),
         "passwordNotMatching": MessageLookupByLibrary.simpleMessage(
             "Mật khẩu và xác nhận mật khẩu không khớp."),
+        "pay": MessageLookupByLibrary.simpleMessage("Thanh toán"),
         "paymentDetail":
             MessageLookupByLibrary.simpleMessage("Chi tiết thanh toán"),
         "paymentMethod":
@@ -152,6 +174,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "promotion": MessageLookupByLibrary.simpleMessage("Khuyến mãi"),
         "promotionPrice": MessageLookupByLibrary.simpleMessage("Khuyến mãi"),
         "reOrder": MessageLookupByLibrary.simpleMessage("Đặt lại"),
+        "reasonDetail":
+            MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
         "received": MessageLookupByLibrary.simpleMessage("Đã tiếp nhận"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Mã giới thiệu (nếu có)"),
@@ -181,7 +205,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "staff": MessageLookupByLibrary.simpleMessage("Nhân viên"),
         "status": MessageLookupByLibrary.simpleMessage("Trạng thái"),
         "succeed": MessageLookupByLibrary.simpleMessage("Thành công"),
-        "sunday": MessageLookupByLibrary.simpleMessage("Chủ nhật"),
+        "sunday": MessageLookupByLibrary.simpleMessage("CN"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("Phụ thu"),
         "takeReview": MessageLookupByLibrary.simpleMessage("Đánh giá"),
         "technician": MessageLookupByLibrary.simpleMessage("Kỹ thuật viên"),
@@ -191,12 +215,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Kỹ thuật viên đã tiếp nhận"),
         "thursday": MessageLookupByLibrary.simpleMessage("Thứ 5"),
         "time": MessageLookupByLibrary.simpleMessage("Thời gian"),
+        "totalAmount": MessageLookupByLibrary.simpleMessage("Thành tiền"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("Tồng thanh toán"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Thứ 3"),
+        "urgent": MessageLookupByLibrary.simpleMessage("Có việc gấp"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "Số điện thoại này đã được sử dụng. Vui lòng nhập lại."),
         "username": MessageLookupByLibrary.simpleMessage("Tên đăng nhập"),
         "viewAll": MessageLookupByLibrary.simpleMessage("Xem tất cả"),
+        "viewOrder": MessageLookupByLibrary.simpleMessage("Xem đơn hàng"),
         "viewOrderJourney":
             MessageLookupByLibrary.simpleMessage("Xem hành trình đơn hàng"),
         "vnd": m6,

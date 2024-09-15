@@ -1180,6 +1180,16 @@ class S {
     );
   }
 
+  /// `Order Journey`
+  String get orderJourney {
+    return Intl.message(
+      'Order Journey',
+      name: 'orderJourney',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Address`
   String get address {
     return Intl.message(
@@ -1300,11 +1310,181 @@ class S {
     );
   }
 
+  /// `Are you sure you want to cancel this order?`
+  String get areUSureCancelOrder {
+    return Intl.message(
+      'Are you sure you want to cancel this order?',
+      name: 'areUSureCancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue`
+  String get continueCancelOrder {
+    return Intl.message(
+      'Continue',
+      name: 'continueCancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back`
+  String get back {
+    return Intl.message(
+      'Back',
+      name: 'back',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back to Home`
+  String get backToHome {
+    return Intl.message(
+      'Back to Home',
+      name: 'backToHome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View Order`
+  String get viewOrder {
+    return Intl.message(
+      'View Order',
+      name: 'viewOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel Order`
+  String get cancelOrderForm {
+    return Intl.message(
+      'Cancel Order',
+      name: 'cancelOrderForm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reason for Cancellation`
+  String get cancelOrderReason {
+    return Intl.message(
+      'Reason for Cancellation',
+      name: 'cancelOrderReason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Urgent`
+  String get urgent {
+    return Intl.message(
+      'Urgent',
+      name: 'urgent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Don't Want to Use This Service Anymore`
+  String get dontWannaUseService {
+    return Intl.message(
+      'Don\'t Want to Use This Service Anymore',
+      name: 'dontWannaUseService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Need to Change Service/Coupon`
+  String get changeCoupon {
+    return Intl.message(
+      'Need to Change Service/Coupon',
+      name: 'changeCoupon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Other`
+  String get other {
+    return Intl.message(
+      'Other',
+      name: 'other',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Details of the Issue`
+  String get reasonDetail {
+    return Intl.message(
+      'Details of the Issue',
+      name: 'reasonDetail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm Order Cancellation`
+  String get confirmCancelOrder {
+    return Intl.message(
+      'Confirm Order Cancellation',
+      name: 'confirmCancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have successfully canceled this order!\nThe amount paid will be refunded to your Family Health wallet within 24 working hours!`
+  String get cancelOrderSucceed {
+    return Intl.message(
+      'You have successfully canceled this order!\nThe amount paid will be refunded to your Family Health wallet within 24 working hours!',
+      name: 'cancelOrderSucceed',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Order Completed`
   String get completedOrder {
     return Intl.message(
       'Order Completed',
       name: 'completedOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Amount`
+  String get totalAmount {
+    return Intl.message(
+      'Total Amount',
+      name: 'totalAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay`
+  String get pay {
+    return Intl.message(
+      'Pay',
+      name: 'pay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cart`
+  String get cart {
+    return Intl.message(
+      'Cart',
+      name: 'cart',
       desc: '',
       args: [],
     );

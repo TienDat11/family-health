@@ -22,12 +22,15 @@ class OrderDetailPackageList extends StatelessWidget {
             titleColor: UIColors.text,
           ),
           SizedBox(height: UISizes.square.r12),
-          ListView.builder(
+          ListView.separated(
             padding: EdgeInsets.zero,
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (_, __) {
               return const UIOrderPackageItem();
+            },
+            separatorBuilder: (_, __) {
+              return SizedBox(height: UISizes.square.r12);
             },
             itemCount: 3,
           ),

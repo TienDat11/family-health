@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/orders/order_status_mixin.dart';
 import 'package:glasses/features/widgets/orders/ui_order_package_item.dart';
 
 mixin OrderItemInterface {
@@ -14,7 +16,8 @@ mixin OrderItemInterface {
   Future<void> onCancelOrder();
 }
 
-class OrderItem extends StatelessWidget with OrderItemInterface {
+class OrderItem extends StatelessWidget
+    with OrderItemInterface, OrderStatusMixin {
   final VoidCallback? onItemPressed;
 
   const OrderItem({
@@ -75,7 +78,10 @@ class OrderItem extends StatelessWidget with OrderItemInterface {
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
               itemBuilder: (_, __) {
-                return const UIOrderPackageItem();
+                return Padding(
+                  padding: EdgeInsets.all(UISizes.square.r12),
+                  child: const UIOrderPackageItem(),
+                );
               },
               separatorBuilder: (_, __) {
                 return Divider(
@@ -103,7 +109,7 @@ class OrderItem extends StatelessWidget with OrderItemInterface {
                     titleSize: UISizes.font.sp12,
                   ),
                   SizedBox(width: UISizes.square.r4),
-                  _buildOrderStatus(context),
+                  getOrderStatus(context, OrderStatus.completed),
                   const Spacer(),
                   _buildActionButton(context),
                 ],
@@ -112,28 +118,6 @@ class OrderItem extends StatelessWidget with OrderItemInterface {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildOrderStatus(BuildContext context) {
-    return _buildReceivedOrderStatus(context);
-  }
-
-  Widget _buildCompletedOrderStatus(BuildContext context) {
-    return UIText(
-      title: context.completed,
-      titleColor: UIColors.green500,
-      fontWeight: FontWeight.w600,
-      titleSize: UISizes.font.sp12,
-    );
-  }
-
-  Widget _buildReceivedOrderStatus(BuildContext context) {
-    return UIText(
-      title: context.received,
-      titleColor: UIColors.yellow500,
-      fontWeight: FontWeight.w600,
-      titleSize: UISizes.font.sp12,
     );
   }
 

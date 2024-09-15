@@ -10,8 +10,14 @@ import 'package:glasses/features/pages/order-detail/widgets/order_detail_payment
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/features/widgets/dialogs/order_journey_dialog.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
-import 'package:glasses/features/widgets/headers/title_header.dart';
+
+mixin OrderDetailScreenInterface {
+  void onViewOrderJourney();
+  void openCancelOrderDialog();
+}
 
 @RoutePage()
 class OrderDetailScreen extends StatefulWidget {
@@ -21,7 +27,12 @@ class OrderDetailScreen extends StatefulWidget {
   State<OrderDetailScreen> createState() => _OrderDetailScreenState();
 }
 
-class _OrderDetailScreenState extends State<OrderDetailScreen> {
+class _OrderDetailScreenState extends State<OrderDetailScreen>
+    with
+        OrderDetailScreenInterface,
+        OrderCancelRequestDialogDelegate,
+        OrderCancelFormDialogDelegate,
+        OrderCancelCompletedDialogDelegate {
   @override
   Widget build(BuildContext context) {
     return BaseView(
@@ -30,7 +41,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
         child: Column(
           children: [
             SizedBox(height: UISizes.height.h16),
-            const OrderDetailInformationWidget(),
+            OrderDetailInformationWidget(
+              onViewOrderJourney: onViewOrderJourney,
+            ),
             SizedBox(height: UISizes.height.h16),
             const OrderDetailAddressWidget(),
             SizedBox(height: UISizes.height.h16),
@@ -42,11 +55,55 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             SizedBox(height: UISizes.height.h16),
             const OrderDetailComplainWidget(),
             SizedBox(height: UISizes.height.h16),
-            const OrderDetailActionsWidget(),
+            OrderDetailActionsWidget(
+              openCancelOrderDialog: openCancelOrderDialog,
+            ),
             SizedBox(height: UISizes.height.h16),
           ],
         ),
       ),
     );
   }
+
+  @override
+  void onViewOrderJourney() {
+    OrderJourneyDialog()
+      ..initialize(context: context)
+      // ..delegate = this
+      ..show();
+  }
+
+  @override
+  void openCancelOrderDialog() {
+    OrderCancelRequestDialog()
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  @override
+  void onCancelPressed() {
+    OrderCancelFormDialog()
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  @override
+  void onClosePressed() {}
+
+  @override
+  Future<void> onCancelOrderRequest() {
+    OrderCancelCompletedDialog()
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+    return Future.value();
+  }
+
+  @override
+  void backToHome() {}
+
+  @override
+  void openOrder() {}
 }

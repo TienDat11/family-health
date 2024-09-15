@@ -3,12 +3,10 @@ part of 'buttons.dart';
 class UIIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Widget child;
+  final Color? background;
 
-  const UIIconButton({
-    super.key,
-    this.onPressed,
-    required this.child,
-  });
+  const UIIconButton(
+      {super.key, this.onPressed, required this.child, this.background});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +16,7 @@ class UIIconButton extends StatelessWidget {
         height: UISizes.square.r48,
         width: UISizes.square.r48,
         decoration: BoxDecoration(
-          color: UIColors.white,
+          color: background ?? UIColors.white,
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(

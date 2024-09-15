@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/orders/order_status_mixin.dart';
 
-class OrderDetailInformationWidget extends StatelessWidget {
-  const OrderDetailInformationWidget({super.key});
+class OrderDetailInformationWidget extends StatelessWidget
+    with OrderStatusMixin {
+  final VoidCallback? onViewOrderJourney;
+
+  const OrderDetailInformationWidget({
+    super.key,
+    this.onViewOrderJourney,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -49,12 +57,7 @@ class OrderDetailInformationWidget extends StatelessWidget {
                   titleSize: UISizes.font.sp14,
                 ),
               ),
-              UIText(
-                title: context.received,
-                titleColor: UIColors.yellow500,
-                fontWeight: FontWeight.w500,
-                titleSize: UISizes.font.sp14,
-              ),
+              getOrderStatus(context, OrderStatus.received),
             ],
           ),
           Row(
@@ -76,7 +79,7 @@ class OrderDetailInformationWidget extends StatelessWidget {
             ],
           ),
           GestureDetector(
-            onTap: () {},
+            onTap: onViewOrderJourney,
             child: UIText(
               title: context.viewOrderJourney,
               titleColor: UIColors.yellow700,

@@ -49,6 +49,12 @@ dependencies:
   pinput: ^5.0.0
   # for dot of carousel => https://pub.dev/packages/dots_indicator
   dots_indicator: ^2.1.1
+  # for swipe to action => https://pub.dev/packages/flutter_swipe_action_cell
+  flutter_swipe_action_cell: ^3.1.4
+  # for date picker => https://pub.dev/packages/syncfusion_flutter_datepicker
+  syncfusion_flutter_datepicker: ^26.2.14
+  # for calendar => https://pub.dev/packages/table_calendar
+  table_calendar: ^3.1.2
 
 dev_dependencies:
   flutter_test:
