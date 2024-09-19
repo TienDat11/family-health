@@ -17,6 +17,7 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
+  final ignorTabIndex = 2;
   @override
   void initState() {
     super.initState();
