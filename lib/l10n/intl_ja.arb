@@ -195,5 +195,13 @@
   "cashPayment": "現金払い",
   "payAfterUsingTheService": "サービス利用後に支払う",
   "confirmPayment": "注文を確認",
-  "cart": "カート"
+  "cart": "カート",
+  "messages": "メッセージ",
+  "account": "アカウント",
+  "transactionHistory": "取引履歴",
+  "delete": "削除",
+  "search": "検索",
+  "goBack": "戻る",
+  "confirmDeleteConversationTitle": "会話を削除する",
+  "confirmDeleteConversationDescription": "この会話を削除してもよろしいですか？"
 }

@@ -37,6 +37,7 @@ class AppRouter extends RootStackRouter {
           AutoRoute(page: OrderRoute.page, path: 'orders'),
           AutoRoute(page: NotificationRoute.page, path: 'notifications'),
           AutoRoute(page: EmptyRoute.page, path: 'empty'),
+          AutoRoute(page: ChatRoute.page, path: 'chat-route'),
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
           AutoRoute(page: SignInRoute.page, path: 'sign-in'),
         ],

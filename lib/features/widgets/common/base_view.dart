@@ -4,6 +4,7 @@ import 'package:glasses/features/shared/ui_colors.dart';
 class BaseView extends StatelessWidget {
   final Widget? header;
   final Widget body;
+  final PreferredSizeWidget? appBar;
 
   /// allow check keyboard
   final bool? resizeToAvoidBottomInset;
@@ -15,6 +16,7 @@ class BaseView extends StatelessWidget {
     required this.body,
     this.resizeToAvoidBottomInset,
     this.safeArea = false,
+    this.appBar,
   });
 
   @override
@@ -22,6 +24,7 @@ class BaseView extends StatelessWidget {
     return Scaffold(
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       backgroundColor: UIColors.background,
+      appBar: appBar,
       // GestureDetector to dismiss keyboard when click outside
       body: GestureDetector(
         // [HitTestBehavior.opaque] Ensures taps are detected on the entire screen

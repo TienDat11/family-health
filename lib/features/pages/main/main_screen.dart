@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/pages/orders/order_screen.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -18,15 +17,6 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   final ignorTabIndex = 2;
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
 
   final authRoutes = const [
     HomeRoute(),
@@ -39,7 +29,7 @@ class _MainScreenState extends State<MainScreen> {
     HomeRoute(),
     ServiceListRoute(),
     OrderRoute(),
-    SignInRoute(),
+    ChatRoute(),
     SignInRoute()
   ];
 

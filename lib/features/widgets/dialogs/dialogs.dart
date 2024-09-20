@@ -32,6 +32,7 @@ part 'payment_confirm_dialog.dart';
 part 'payment_address_add_dialog.dart';
 part 'voucher_detail_dialog.dart';
 part 'payment_deposit_dialog.dart';
+part 'confirm_delete_conversation_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;
@@ -72,8 +73,8 @@ abstract class BaseDialog {
     return const SizedBox.shrink();
   }
 
-  void show() {
-    showDialog(
+  Future<dynamic> show() {
+    return showDialog(
       barrierDismissible: false,
       context: contextParent,
       builder: (context) {

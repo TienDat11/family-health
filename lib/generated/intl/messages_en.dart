@@ -43,6 +43,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "account": MessageLookupByLibrary.simpleMessage("Account"),
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("Add Payment Method"),
         "additionalChargeFree": m0,
@@ -98,6 +99,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
         "confirmCancelOrder":
             MessageLookupByLibrary.simpleMessage("Confirm Order Cancellation"),
+        "confirmDeleteConversationDescription":
+            MessageLookupByLibrary.simpleMessage(
+                "Are you sure you want to delete this conversation?"),
+        "confirmDeleteConversationTitle":
+            MessageLookupByLibrary.simpleMessage("Delete conversation"),
         "confirmOTPCode":
             MessageLookupByLibrary.simpleMessage("Confirm OTP Code"),
         "confirmPassword":
@@ -109,6 +115,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Current Address"),
         "customerReview":
             MessageLookupByLibrary.simpleMessage("Customer Reviews"),
+        "delete": MessageLookupByLibrary.simpleMessage("Delete"),
         "depositForPreOrder": m1,
         "description": MessageLookupByLibrary.simpleMessage("Description"),
         "didNotReceiveTheOTPCode": MessageLookupByLibrary.simpleMessage(
@@ -133,6 +140,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "friday": MessageLookupByLibrary.simpleMessage("Friday"),
         "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
+        "goBack": MessageLookupByLibrary.simpleMessage("Go back"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Hello World!"),
         "home": MessageLookupByLibrary.simpleMessage("Home"),
         "inProgress": MessageLookupByLibrary.simpleMessage("In Progress"),
@@ -147,6 +155,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "loginNow": MessageLookupByLibrary.simpleMessage("Log in now"),
         "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("Lucky Spin"),
+        "messages": MessageLookupByLibrary.simpleMessage("Messages"),
         "monday": MessageLookupByLibrary.simpleMessage("Monday"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
         "note": MessageLookupByLibrary.simpleMessage("Note:"),
@@ -210,6 +219,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "saturday": MessageLookupByLibrary.simpleMessage("Saturday"),
         "savingTitle":
             MessageLookupByLibrary.simpleMessage("Small Savings Add Up"),
+        "search": MessageLookupByLibrary.simpleMessage("Search"),
         "seeMoreComments":
             MessageLookupByLibrary.simpleMessage("See More Comments"),
         "selectCalendar":
@@ -244,6 +254,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "time": MessageLookupByLibrary.simpleMessage("Time"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("Total Amount"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("Total Payment"),
+        "transactionHistory":
+            MessageLookupByLibrary.simpleMessage("Transaction history"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
         "urgent": MessageLookupByLibrary.simpleMessage("Urgent"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(

@@ -195,5 +195,13 @@
   "cashPayment": "Thanh toán bằng tiền mặt",
   "payAfterUsingTheService": "Thanh toán sau khi sử dụng dịch vụ",
   "confirmPayment": "Xác nhận đặt đơn",
-  "cart": "Giỏ hàng"
+  "cart": "Giỏ hàng",
+  "messages": "Tin nhắn",
+  "account": "Tài khoản",
+  "transactionHistory": "Lịch sử giao dịch",
+  "delete": "Xoá",
+  "search": "Tìm kiếm",
+  "goBack": "Quay lại",
+  "confirmDeleteConversationTitle": "Xoá cuộc trò chuyện",
+  "confirmDeleteConversationDescription": "Bạn có chắc chắn muốn xoá cuộc trò chuyện này không?"
 }

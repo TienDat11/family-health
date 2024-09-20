@@ -172,4 +172,12 @@ extension AppTexts on BuildContext {
   String get cashPayment => S.of(this).cashPayment;
   String get payAfterUsingTheService => S.of(this).payAfterUsingTheService;
   String get confirmPayment => S.of(this).confirmPayment;
+  String get messages => S.of(this).messages;
+  String get account => S.of(this).account;
+  String get transactionHistory => S.of(this).transactionHistory;
+  String get delete => S.of(this).delete;
+  String get search => S.of(this).search;
+  String get goBack => S.of(this).goBack;
+  String get confirmDeleteConversationTitle => S.of(this).confirmDeleteConversationTitle;
+  String get confirmDeleteConversationDescription => S.of(this).confirmDeleteConversationDescription;
 }
