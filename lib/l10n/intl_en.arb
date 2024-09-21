@@ -209,5 +209,21 @@
   "search": "Search",
   "goBack": "Go back",
   "confirmDeleteConversationTitle": "Delete conversation",
-  "confirmDeleteConversationDescription": "Are you sure you want to delete this conversation?"
+  "confirmDeleteConversationDescription": "Are you sure you want to delete this conversation?",
+  "enterMessage": "Enter message",
+  "active": "Active",
+  "sentMinutesAgo": "Sent {field} minutes ago",
+  "@sentMinutesAgo": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sentHoursAgo": "Sent {field} hours ago",
+  "@sentHoursAgo": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sentDate": "Sent {field}",
+  "@sentDate": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sent": "Sent",
+  "viewed": "Viewed"
 }

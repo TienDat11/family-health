@@ -203,5 +203,21 @@
   "search": "Tìm kiếm",
   "goBack": "Quay lại",
   "confirmDeleteConversationTitle": "Xoá cuộc trò chuyện",
-  "confirmDeleteConversationDescription": "Bạn có chắc chắn muốn xoá cuộc trò chuyện này không?"
+  "confirmDeleteConversationDescription": "Bạn có chắc chắn muốn xoá cuộc trò chuyện này không?",
+  "enterMessage": "Nhập tin nhắn",
+  "active": "Đang hoạt động",
+  "sentMinutesAgo": "Đã gửi {field} phút trước",
+  "@sentMinutesAgo": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sentHoursAgo": "Đã gửi {field} giờ trước",
+  "@sentHoursAgo": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sentDate": "Đã gửi {field}",
+  "@sentDate": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sent": "Đã gửi",
+  "viewed": "Đã xem"
 }

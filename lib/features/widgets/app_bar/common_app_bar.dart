@@ -9,6 +9,7 @@ import 'package:glasses/shared/utils/string_utils.dart';
 
 class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
+  final Widget? titleWidget;
   final Widget? leading;
   final bool centerTitle;
   final Color? backgroundColor;
@@ -17,23 +18,26 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CommonAppBar({
     super.key,
     this.leading,
-    required this.title,
+    this.title,
     this.centerTitle = true,
     this.backgroundColor,
     this.actions = const [],
+    this.titleWidget,
   });
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: title.isNullOrEmpty
-          ? null
-          : UIText(
-              title: title ?? '',
-              titleSize: UISizes.font.sp16,
-              fontWeight: FontWeight.w500,
-            ),
+      title: titleWidget ??
+          (title.isNullOrEmpty
+              ? null
+              : UIText(
+                  title: title ?? '',
+                  titleSize: UISizes.font.sp16,
+                  fontWeight: FontWeight.w500,
+                )),
       centerTitle: centerTitle,
+      shadowColor: UIColors.black.withOpacity(0.18),
       surfaceTintColor: Colors.transparent,
       backgroundColor: backgroundColor ?? UIColors.white,
       leading: leading ??

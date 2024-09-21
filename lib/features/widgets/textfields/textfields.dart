@@ -19,6 +19,7 @@ part 'ui_calendar_field.dart';
 part 'ui_hour_field.dart';
 part 'ui_minute_field.dart';
 part 'ui_select_field.dart';
+part 'ui_chat_text_field.dart';
 
 typedef OnCodeEnteredCompletion = void Function(String value);
 typedef OnCodeChanged = void Function(bool isEnabled, String value);

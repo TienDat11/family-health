@@ -58,4 +58,5 @@ class UISvgs {
   static const String chatSvg = "assets/svgs/chat.svg";
   static const String chatActiveSvg = "assets/svgs/chat_active.svg";
   static const String bagSvg = "assets/svgs/bag.svg";
+  static const String sendSvg = "assets/svgs/send.svg";
 }

@@ -180,4 +180,11 @@ extension AppTexts on BuildContext {
   String get goBack => S.of(this).goBack;
   String get confirmDeleteConversationTitle => S.of(this).confirmDeleteConversationTitle;
   String get confirmDeleteConversationDescription => S.of(this).confirmDeleteConversationDescription;
+  String get enterMessage => S.of(this).enterMessage;
+  String get active => S.of(this).active;
+  String  sentMinutesAgo(String value) => S.of(this).sentMinutesAgo(value);
+  String  sentHoursAgo(String value) => S.of(this).sentHoursAgo(value);
+  String  sentDate(String value) => S.of(this).sentDate(value);
+  String get sent => S.of(this).sent;
+  String get viewed => S.of(this).viewed;
 }

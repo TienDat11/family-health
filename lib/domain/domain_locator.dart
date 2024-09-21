@@ -48,4 +48,16 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+
+  domainLocator.registerFactory<SendMessageUseCase>(() {
+    return SendMessageUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FetchConversationUseCase>(() {
+    return FetchConversationUseCase(
+      repository: dataLocator(),
+    );
+  });
 }

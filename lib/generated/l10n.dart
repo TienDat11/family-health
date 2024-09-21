@@ -1739,6 +1739,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Enter message`
+  String get enterMessage {
+    return Intl.message(
+      'Enter message',
+      name: 'enterMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Active`
+  String get active {
+    return Intl.message(
+      'Active',
+      name: 'active',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sent {field} minutes ago`
+  String sentMinutesAgo(String field) {
+    return Intl.message(
+      'Sent $field minutes ago',
+      name: 'sentMinutesAgo',
+      desc: '',
+      args: [field],
+    );
+  }
+
+  /// `Sent {field} hours ago`
+  String sentHoursAgo(String field) {
+    return Intl.message(
+      'Sent $field hours ago',
+      name: 'sentHoursAgo',
+      desc: '',
+      args: [field],
+    );
+  }
+
+  /// `Sent {field}`
+  String sentDate(String field) {
+    return Intl.message(
+      'Sent $field',
+      name: 'sentDate',
+      desc: '',
+      args: [field],
+    );
+  }
+
+  /// `Sent`
+  String get sent {
+    return Intl.message(
+      'Sent',
+      name: 'sent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Viewed`
+  String get viewed {
+    return Intl.message(
+      'Viewed',
+      name: 'viewed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

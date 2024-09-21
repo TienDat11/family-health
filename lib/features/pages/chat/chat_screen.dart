@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/chat_list_item_entity.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/chat/bloc/chat_bloc.dart';
 import 'package:glasses/features/pages/chat/chat_screen_mixin.dart';
@@ -80,5 +81,8 @@ class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
 
   @override
   void tapChatListItem(ChatListItemEntity chatListItemEntity) {
+    context.router.push(
+      ConversationRoute(chatListItemEntity: chatListItemEntity),
+    );
   }
 }

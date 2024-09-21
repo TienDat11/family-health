@@ -145,7 +145,8 @@ class _ChatListItemState extends State<ChatListItem> {
     );
   }
 
-  String formatDateTime(BuildContext context, DateTime date) {
+  String formatDateTime(BuildContext context, DateTime dateTime) {
+    final date = dateTime.toLocal();
     DateTime now = DateTime.now();
     // Get the current locale of the app
     Locale locale = Localizations.localeOf(context);

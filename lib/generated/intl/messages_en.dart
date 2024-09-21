@@ -39,11 +39,18 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m7(numOfServices) => "${numOfServices} services";
 
-  static String m8(numOfMoney) => "${numOfMoney} đ";
+  static String m8(field) => "Sent ${field}";
+
+  static String m9(field) => "Sent ${field} hours ago";
+
+  static String m10(field) => "Sent ${field} minutes ago";
+
+  static String m11(numOfMoney) => "${numOfMoney} đ";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("Account"),
+        "active": MessageLookupByLibrary.simpleMessage("Active"),
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("Add Payment Method"),
         "additionalChargeFree": m0,
@@ -127,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "dontWannaUseService": MessageLookupByLibrary.simpleMessage(
             "Don\'t Want to Use This Service Anymore"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "enterMessage": MessageLookupByLibrary.simpleMessage("Enter message"),
         "enterTheOTPCode": m2,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Enter your registered phone number below to receive the OTP for password reset."),
@@ -229,6 +237,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "selected": MessageLookupByLibrary.simpleMessage("Selected"),
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Submit information"),
+        "sent": MessageLookupByLibrary.simpleMessage("Sent"),
+        "sentDate": m8,
+        "sentHoursAgo": m9,
+        "sentMinutesAgo": m10,
         "serveTime": MessageLookupByLibrary.simpleMessage("Service Hours"),
         "service": MessageLookupByLibrary.simpleMessage("Services"),
         "servicePrice":
@@ -265,7 +277,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "viewOrder": MessageLookupByLibrary.simpleMessage("View Order"),
         "viewOrderJourney":
             MessageLookupByLibrary.simpleMessage("View Order Journey"),
-        "vnd": m8,
+        "viewed": MessageLookupByLibrary.simpleMessage("Viewed"),
+        "vnd": m11,
         "voucher": MessageLookupByLibrary.simpleMessage("Voucher"),
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),

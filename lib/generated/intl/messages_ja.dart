@@ -37,11 +37,18 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m7(numOfServices) => "${numOfServices} サービス";
 
-  static String m8(numOfMoney) => "${numOfMoney} đ";
+  static String m8(field) => "送信済み ${field}";
+
+  static String m9(field) => "${field}時間前に送";
+
+  static String m10(field) => "${field}分前に送信";
+
+  static String m11(numOfMoney) => "${numOfMoney} đ";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("アカウント"),
+        "active": MessageLookupByLibrary.simpleMessage("アクティブ"),
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("新しい支払い方法を追加"),
         "additionalChargeFree": m0,
@@ -111,6 +118,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "dontWannaUseService":
             MessageLookupByLibrary.simpleMessage("このサービスをもう使用したくない"),
         "email": MessageLookupByLibrary.simpleMessage("メール"),
+        "enterMessage": MessageLookupByLibrary.simpleMessage("メッセージを入力"),
         "enterTheOTPCode": m2,
         "enterYourPhoneNumberToReceiveCode":
             MessageLookupByLibrary.simpleMessage(
@@ -200,6 +208,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectPromotion": MessageLookupByLibrary.simpleMessage("プロモーションを選択"),
         "selected": MessageLookupByLibrary.simpleMessage("選択済み"),
         "sendYourInformation": MessageLookupByLibrary.simpleMessage("情報を送信する"),
+        "sent": MessageLookupByLibrary.simpleMessage("送信済み"),
+        "sentDate": m8,
+        "sentHoursAgo": m9,
+        "sentMinutesAgo": m10,
         "serveTime": MessageLookupByLibrary.simpleMessage("サービス時間"),
         "service": MessageLookupByLibrary.simpleMessage("サービス"),
         "servicePrice": MessageLookupByLibrary.simpleMessage("サービス料金合計"),
@@ -232,7 +244,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "viewAll": MessageLookupByLibrary.simpleMessage("すべて表示"),
         "viewOrder": MessageLookupByLibrary.simpleMessage("注文を確認"),
         "viewOrderJourney": MessageLookupByLibrary.simpleMessage("注文の進捗を見る"),
-        "vnd": m8,
+        "viewed": MessageLookupByLibrary.simpleMessage("閲覧済み"),
+        "vnd": m11,
         "voucher": MessageLookupByLibrary.simpleMessage("バウチャー"),
         "wednesday": MessageLookupByLibrary.simpleMessage("水曜日"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("あなたは誰ですか？"),

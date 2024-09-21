@@ -39,11 +39,18 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m7(numOfServices) => "${numOfServices} dịch vụ";
 
-  static String m8(numOfMoney) => "${numOfMoney} đ";
+  static String m8(field) => "Đã gửi ${field}";
+
+  static String m9(field) => "Đã gửi ${field} giờ trước";
+
+  static String m10(field) => "Đã gửi ${field} phút trước";
+
+  static String m11(numOfMoney) => "${numOfMoney} đ";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("Tài khoản"),
+        "active": MessageLookupByLibrary.simpleMessage("Đang hoạt động"),
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("Thêm hình thức thanh toán"),
         "additionalChargeFree": m0,
@@ -127,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "dontWannaUseService": MessageLookupByLibrary.simpleMessage(
             "Không muốn sử dụng dịch vụ này nữa"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "enterMessage": MessageLookupByLibrary.simpleMessage("Nhập tin nhắn"),
         "enterTheOTPCode": m2,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Nhập số điện thoại đã đăng ký của bạn dưới đây để nhận mã OTP đặt lại mật khẩu."),
@@ -233,6 +241,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "selected": MessageLookupByLibrary.simpleMessage("Đã chọn"),
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Gửi thông tin"),
+        "sent": MessageLookupByLibrary.simpleMessage("Đã gửi"),
+        "sentDate": m8,
+        "sentHoursAgo": m9,
+        "sentMinutesAgo": m10,
         "serveTime": MessageLookupByLibrary.simpleMessage("Giờ phục vụ"),
         "service": MessageLookupByLibrary.simpleMessage("Dịch vụ"),
         "servicePrice":
@@ -269,7 +281,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "viewOrder": MessageLookupByLibrary.simpleMessage("Xem đơn hàng"),
         "viewOrderJourney":
             MessageLookupByLibrary.simpleMessage("Xem hành trình đơn hàng"),
-        "vnd": m8,
+        "viewed": MessageLookupByLibrary.simpleMessage("Đã xem"),
+        "vnd": m11,
         "voucher": MessageLookupByLibrary.simpleMessage("Voucher"),
         "wednesday": MessageLookupByLibrary.simpleMessage("Thứ 4"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Bạn là?"),
