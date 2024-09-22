@@ -2,10 +2,12 @@ import 'package:get_it/get_it.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/repositories/auth_repository_impl.dart';
 import 'package:glasses/data/repositories/banner_repository_impl.dart';
+import 'package:glasses/data/repositories/service_repository_impl.dart';
 import 'package:glasses/data/repositories/storage_repository_impl.dart';
 import 'package:glasses/data/repositories/trademark_repository_impl.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/domain/repositories/banner_repository.dart';
+import 'package:glasses/domain/repositories/service_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/repositories/trademark_repository.dart';
 
@@ -25,5 +27,8 @@ void setupDataLocator() {
   });
   dataLocator.registerLazySingleton<StorageRepository>(() {
     return StorageRepositoryImpl();
+  });
+  dataLocator.registerLazySingleton<ServiceRepository>(() {
+    return ServiceRepositoryImpl(client: dataLocator());
   });
 }

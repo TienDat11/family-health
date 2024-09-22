@@ -1,0 +1,130 @@
+part of 'payment_method_item_widget.dart';
+
+class PaymentMethodWallet extends StatelessWidget {
+  final bool? isSelected;
+
+  const PaymentMethodWallet({
+    super.key,
+    this.isSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (isSelected == null) {
+      return Row(
+        children: [
+          Image.asset(UIImages.wallet),
+          SizedBox(width: UISizes.square.r12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                UIText(
+                  title: "Ví Family Health",
+                  titleColor: UIColors.text,
+                  fontWeight: FontWeight.w600,
+                  titleSize: UISizes.font.sp14,
+                ),
+                SizedBox(height: UISizes.square.r8),
+                Row(
+                  children: [
+                    UIText(
+                      title: "Số dư: ",
+                      titleColor: UIColors.text,
+                      fontWeight: FontWeight.w400,
+                      titleSize: UISizes.font.sp14,
+                    ),
+                    SizedBox(width: UISizes.square.r8),
+                    UIText(
+                      title: context.vnd("650.000"),
+                      titleColor: UIColors.green500,
+                      fontWeight: FontWeight.w600,
+                      titleSize: UISizes.font.sp14,
+                    ),
+                    SizedBox(width: UISizes.square.r8),
+                    SizedBox(
+                      height: UISizes.square.r20,
+                      width: UISizes.square.r20,
+                      child: SvgPicture.asset(UISvgs.eyeOffSvg),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          )
+        ],
+      );
+    }
+    return Container(
+      decoration: BoxDecoration(
+        color: UIColors.white,
+        border: Border(
+          bottom: BorderSide(width: 1.0, color: UIColors.enableBorder),
+        ),
+      ),
+      padding: EdgeInsets.all(UISizes.square.r16),
+      child: Row(
+        children: [
+          UIRadioButton(isSelected: isSelected!),
+          SizedBox(width: UISizes.square.r12),
+          Image.asset(UIImages.wallet),
+          SizedBox(width: UISizes.square.r12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Expanded(
+                      child: UIText(
+                        title: "Ví Family Health",
+                        titleColor: UIColors.text,
+                        fontWeight: FontWeight.w600,
+                        titleSize: UISizes.font.sp14,
+                      ),
+                    ),
+                    Container(
+                      margin: EdgeInsets.only(left: UISizes.square.r8),
+                      child: SvgPicture.asset(
+                        UISvgs.editSvg,
+                        colorFilter: ColorFilter.mode(
+                          UIColors.text,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: UISizes.square.r8),
+                Row(
+                  children: [
+                    UIText(
+                      title: "Số dư: ",
+                      titleColor: UIColors.text,
+                      fontWeight: FontWeight.w400,
+                      titleSize: UISizes.font.sp14,
+                    ),
+                    SizedBox(width: UISizes.square.r8),
+                    UIText(
+                      title: context.vnd("650.000"),
+                      titleColor: UIColors.green500,
+                      fontWeight: FontWeight.w600,
+                      titleSize: UISizes.font.sp14,
+                    ),
+                    SizedBox(width: UISizes.square.r8),
+                    SizedBox(
+                      height: UISizes.square.r20,
+                      width: UISizes.square.r20,
+                      child: SvgPicture.asset(UISvgs.eyeOffSvg),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}

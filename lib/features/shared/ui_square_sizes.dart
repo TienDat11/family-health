@@ -7,6 +7,7 @@ class UISquareSizes {
   double get r4 => 4.r;
   double get r5 => 5.r;
   double get r6 => 6.r;
+  double get r6dot5 => (6.5).r;
   double get r7 => 7.r;
   double get r8 => 8.r;
   double get r9 => 9.r;

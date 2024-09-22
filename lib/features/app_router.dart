@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/pages/otp/succeed_otp_screen.dart';
+import 'package:glasses/features/pages/payment-deposit-success/payment_deposit_success_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -18,17 +18,29 @@ class AppRouter extends RootStackRouter {
       AutoRoute(page: SucceedOtpRoute.page, path: '/otp-succeed'),
       AutoRoute(page: ForgotPasswordRoute.page, path: '/forgot-password'),
       AutoRoute(page: ResetPasswordRoute.page, path: '/reset-password'),
+      AutoRoute(page: CartRoute.page, path: '/cart'),
+      AutoRoute(page: OrderDetailRoute.page, path: '/order-detail'),
+      AutoRoute(page: PaymentRoute.page, path: '/payment'),
+      AutoRoute(page: PaymentMethodRoute.page, path: '/payment-method'),
+      AutoRoute(page: PaymentSuccessRoute.page, path: '/payment-success'),
+      AutoRoute(
+        page: PaymentDepositSuccessRoute.page,
+        path: '/payment-deposit-success',
+      ),
+      AutoRoute(page: PaymentAddressRoute.page, path: '/payment-addresses'),
       AutoRoute(
         page: MainRoute.page,
         path: "/m",
         children: [
           AutoRoute(page: HomeRoute.page, path: 'home'),
-          AutoRoute(page: ChatRoute.page, path: 'chat'),
+          AutoRoute(page: ServiceListRoute.page, path: 'services'),
+          AutoRoute(page: OrderRoute.page, path: 'orders'),
           AutoRoute(page: NotificationRoute.page, path: 'notifications'),
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
           AutoRoute(page: SignInRoute.page, path: 'sign-in'),
         ],
       ),
+      AutoRoute(page: ServiceDetailRoute.page, path: '/service-detail'),
     ];
   }
 

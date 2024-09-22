@@ -6,14 +6,19 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:pinput/pinput.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 part 'ui_text_field.dart';
 part 'ui_secure_field.dart';
 part 'ui_otp_text_field.dart';
 part 'ui_phone_field.dart';
+part 'ui_text_area.dart';
+part 'ui_calendar_field.dart';
+part 'ui_hour_field.dart';
+part 'ui_minute_field.dart';
+part 'ui_select_field.dart';
 
 typedef OnCodeEnteredCompletion = void Function(String value);
 typedef OnCodeChanged = void Function(bool isEnabled, String value);

@@ -21,6 +21,12 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> with SplashScreenMixin {
   @override
+  void initState() {
+    super.initState();
+    context.router.replaceAll([const MainRoute()]);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(

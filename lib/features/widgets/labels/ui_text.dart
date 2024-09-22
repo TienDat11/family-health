@@ -7,6 +7,10 @@ class UIText extends StatelessWidget {
   /// label title
   final String title;
 
+  final int? maxLines;
+
+  final TextOverflow? overflow;
+
   /// label color appearance
   final Color? titleColor;
 
@@ -18,14 +22,28 @@ class UIText extends StatelessWidget {
 
   final TextAlign? textAlign;
 
+  /// The decorations to paint near the text (e.g., an underline).
+  ///
+  /// Multiple decorations can be applied using [TextDecoration.combine].
+  final TextDecoration? decoration;
+
+  final StrutStyle? strutStyle;
+
+  final String? fontFamily;
+
   const UIText({
     super.key,
     required this.title,
+    this.maxLines,
+    this.overflow,
     this.titleColor,
     this.titleSize,
     this.fontWeight,
     this.fontStyle,
     this.textAlign,
+    this.decoration,
+    this.strutStyle,
+    this.fontFamily,
   });
 
   @override
@@ -33,13 +51,19 @@ class UIText extends StatelessWidget {
     return Text(
       title,
       textAlign: textAlign,
+      maxLines: maxLines,
       style: TextStyle(
-        fontFamily: UIFonts.gilroy,
+        overflow: overflow,
+        decoration: decoration,
+        decorationColor: titleColor ?? UIColors.black,
+        fontFamily: fontFamily ?? UIFonts.gilroy,
         fontSize: titleSize ?? UISizes.font.sp14,
         color: titleColor ?? UIColors.black,
         fontWeight: fontWeight ?? FontWeight.normal,
         fontStyle: fontStyle ?? FontStyle.normal,
+        height: 4 / 3,
       ),
+      strutStyle: strutStyle,
     );
   }
 }

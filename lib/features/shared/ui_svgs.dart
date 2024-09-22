@@ -5,10 +5,48 @@ class UISvgs {
   static const String fbSvg = "assets/svgs/ic_fb.svg";
   static const String ggSvg = "assets/svgs/ic_gg.svg";
   static const String arrowLeftSvg = "assets/svgs/ic_arrow_left.svg";
+  static const String arrowRightSvg = "assets/svgs/arrow_right.svg";
   static const String otpSvg = "assets/svgs/otp.svg";
   static const String wrongSvg = "assets/svgs/wrong.svg";
+  static const String warningSvg = "assets/svgs/warning.svg";
   static const String succeedSvg = "assets/svgs/succeed.svg";
   static const String eyeOnSvg = "assets/svgs/eye_on.svg";
   static const String eyeOffSvg = "assets/svgs/eye_off.svg";
   static const String checkSvg = "assets/svgs/check.svg";
+  // BottomNavigationIcon
+  static const String homeOnSvg = "assets/svgs/home_on.svg";
+  static const String homeOffSvg = "assets/svgs/home_off.svg";
+  static const String categoryOnSvg = "assets/svgs/category_on.svg";
+  static const String categoryOffSvg = "assets/svgs/category_off.svg";
+  static const String bagOnSvg = "assets/svgs/bag_on.svg";
+  static const String bagOffSvg = "assets/svgs/bag_off.svg";
+  static const String chatOnSvg = "assets/svgs/chat_on.svg";
+  static const String chatOffSvg = "assets/svgs/chat_off.svg";
+  static const String profileOnSvg = "assets/svgs/profile_on.svg";
+  static const String profileOffSvg = "assets/svgs/profile_off.svg";
+  //
+  static const String cartSvg = "assets/svgs/cart.svg";
+  static const String notificationSvg = "assets/svgs/notification.svg";
+  static const String searchSvg = "assets/svgs/search.svg";
+  static const String starSvg = "assets/svgs/star.svg";
+  static const String clipboardsSvg = "assets/svgs/clipboards.svg";
+  static const String pinSvg = "assets/svgs/pin.svg";
+  static const String hotSvg = "assets/svgs/hot.svg";
+  static const String sellSvg = "assets/svgs/sell.svg";
+  static const String timerSvg = "assets/svgs/timer.svg";
+  static const String plusSvg = "assets/svgs/plus.svg";
+  static const String directionRightSvg =
+      "assets/svgs/arrow_direction_right.svg";
+  static const String heartSvg = "assets/svgs/heart.svg";
+  static const String calendarSvg = "assets/svgs/calendar.svg";
+  static const String filterSvg = "assets/svgs/filter.svg";
+  static const String editSvg = "assets/svgs/edit.svg";
+  static const String closeSvg = "assets/svgs/x_close.svg";
+  static const String uncheckedBoxSvg = "assets/svgs/unchecked.svg";
+  static const String checkedBoxSvg = "assets/svgs/checked.svg";
+  static const String deleteSvg = "assets/svgs/delete.svg";
+  static const String fullPlusSvg = "assets/svgs/full_plus.svg";
+  static const String fullMinusSvg = "assets/svgs/minus.svg";
+  static const String filledInfoSvg = "assets/svgs/info_filled.svg";
+  static const String deleteOutlineSvg = "assets/svgs/delete_outline.svg";
 }
