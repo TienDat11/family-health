@@ -40,37 +40,39 @@ class CartServiceItemEditDialog extends BaseDialog {
 
   @override
   Widget contentBuilder(BuildContext context) {
-    return ListView(
-      children: [
-        SizedBox(height: UISizes.height.h16),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-          child: const UsingServiceTimesWidget(),
-        ),
-        SizedBox(height: UISizes.height.h16),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-          child: const UIServiceUpdateTimeWidget(),
-        ),
-        SizedBox(height: UISizes.height.h16),
-        const UIServiceUpdateTechnicianWidget(),
-        SizedBox(height: UISizes.height.h28),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-          child: UIFullFillButton(
-            onPressed: () {
-              context.router.popForced();
-            },
-            isFullWidth: true,
-            backgroundColor: UIColors.primary,
-            child: UIText(
-              title: context.confirm,
-              titleColor: UIColors.white,
-              fontWeight: FontWeight.w500,
+    return Expanded(
+      child: ListView(
+        children: [
+          SizedBox(height: UISizes.height.h16),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+            child: const UsingServiceTimesWidget(),
+          ),
+          SizedBox(height: UISizes.height.h16),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+            child: const UIServiceUpdateTimeWidget(),
+          ),
+          SizedBox(height: UISizes.height.h16),
+          const UIServiceUpdateTechnicianWidget(),
+          SizedBox(height: UISizes.height.h28),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+            child: UIFullFillButton(
+              onPressed: () {
+                context.router.popForced();
+              },
+              isFullWidth: true,
+              backgroundColor: UIColors.primary,
+              child: UIText(
+                title: context.confirm,
+                titleColor: UIColors.white,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -91,14 +93,14 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
               Row(
                 children: [
                   UIText(
-                    title: "Kỹ thuật viên",
+                    title: context.technician,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
                     titleColor: UIColors.text,
                   ),
                   const Spacer(),
                   UIText(
-                    title: "Đã chọn:",
+                    title: "${context.selected}:",
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w300,
                     titleColor: UIColors.title,
@@ -207,8 +209,7 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
           child: UIText(
-            title:
-                "Đối với những Kỹ thuật viên cách bạn trên 7km sẽ tính phí phụ thu <b>10.000</b> đ/km",
+            title: context.additionalChargeFree("7km", "100.000 đ/km"),
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,
@@ -231,7 +232,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
           children: [
             Expanded(
               child: UIText(
-                title: "Chọn lịch",
+                title: context.selectCalendar,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w600,
                 titleColor: UIColors.text,
@@ -289,7 +290,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
         ),
         SizedBox(height: UISizes.height.h12),
         UIText(
-          title: "Giờ phục vụ",
+          title: context.serveTime,
           titleSize: UISizes.font.sp14,
           fontWeight: FontWeight.w400,
           titleColor: UIColors.text,
@@ -332,7 +333,7 @@ class UsingServiceTimesWidget extends StatelessWidget {
       runSpacing: UISizes.square.r12,
       children: [
         UIText(
-          title: "Thời gian sử dụng dịch vụ",
+          title: context.serviceUsedTime,
           titleSize: UISizes.font.sp14,
           fontWeight: FontWeight.w600,
           titleColor: UIColors.text,

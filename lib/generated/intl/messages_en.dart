@@ -20,23 +20,32 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(tel03) =>
+  static String m0(distance, price) =>
+      "For technicians more than ${distance} away, an additional charge of ${price} will be applied";
+
+  static String m1(percent) =>
+      "For pre-orders (more than 3 days ahead of the current date), a deposit of ${percent} on the total payment is required.";
+
+  static String m2(tel03) =>
       "Enter the OTP Code sent to your phone number\n******${tel03} to register.";
 
-  static String m1(field) => "Please enter ${field}.";
+  static String m3(field) => "Please enter ${field}.";
 
-  static String m2(numOfItems) => "${numOfItems} used";
+  static String m4(numOfItems) => "${numOfItems} used";
 
-  static String m3(time) => "${time} minutes:";
+  static String m5(time) => "${time} minutes:";
 
-  static String m4(numOfReviews) => "${numOfReviews} reviews";
+  static String m6(numOfReviews) => "${numOfReviews} reviews";
 
-  static String m5(numOfServices) => "${numOfServices} services";
+  static String m7(numOfServices) => "${numOfServices} services";
 
-  static String m6(numOfMoney) => "${numOfMoney} đ";
+  static String m8(numOfMoney) => "${numOfMoney} đ";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "addNewPaymentMethod":
+            MessageLookupByLibrary.simpleMessage("Add Payment Method"),
+        "additionalChargeFree": m0,
         "address": MessageLookupByLibrary.simpleMessage("Address"),
         "all": MessageLookupByLibrary.simpleMessage("All"),
         "alreadyHaveAnAccount":
@@ -46,6 +55,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Are you sure you want to cancel this order?"),
         "back": MessageLookupByLibrary.simpleMessage("Back"),
         "backToHome": MessageLookupByLibrary.simpleMessage("Back to Home"),
+        "bank": MessageLookupByLibrary.simpleMessage("Bank"),
         "birthday": MessageLookupByLibrary.simpleMessage("Birthday"),
         "cancelOrder": MessageLookupByLibrary.simpleMessage("Cancel Order"),
         "cancelOrderForm": MessageLookupByLibrary.simpleMessage("Cancel Order"),
@@ -54,14 +64,24 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelOrderSucceed": MessageLookupByLibrary.simpleMessage(
             "You have successfully canceled this order!\nThe amount paid will be refunded to your Family Health wallet within 24 working hours!"),
         "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
+        "cardAccountNumber":
+            MessageLookupByLibrary.simpleMessage("Account Number"),
+        "cardholderName":
+            MessageLookupByLibrary.simpleMessage("Cardholder Name"),
         "cart": MessageLookupByLibrary.simpleMessage("Cart"),
+        "cashPayment": MessageLookupByLibrary.simpleMessage("Cash Payment"),
         "changeCoupon": MessageLookupByLibrary.simpleMessage(
             "Need to Change Service/Coupon"),
+        "changePaymentMethod":
+            MessageLookupByLibrary.simpleMessage("Change Payment Method"),
         "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
             "You have successfully changed your password!\nLog in to use the service."),
         "chat": MessageLookupByLibrary.simpleMessage("Chat"),
         "chatWithKTV":
             MessageLookupByLibrary.simpleMessage("Chat with Technician"),
+        "choose": MessageLookupByLibrary.simpleMessage("Choose"),
+        "choosePaymentMethod":
+            MessageLookupByLibrary.simpleMessage("Choose Payment Method"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "Please upload 2 images of the front and back of your Citizen ID card."),
         "citizenIdImage":
@@ -82,12 +102,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Confirm OTP Code"),
         "confirmPassword":
             MessageLookupByLibrary.simpleMessage("Confirm Password"),
+        "confirmPayment": MessageLookupByLibrary.simpleMessage("Confirm Order"),
         "continuation": MessageLookupByLibrary.simpleMessage("Continue"),
         "continueCancelOrder": MessageLookupByLibrary.simpleMessage("Continue"),
         "currentAddress":
             MessageLookupByLibrary.simpleMessage("Current Address"),
         "customerReview":
             MessageLookupByLibrary.simpleMessage("Customer Reviews"),
+        "depositForPreOrder": m1,
         "description": MessageLookupByLibrary.simpleMessage("Description"),
         "didNotReceiveTheOTPCode": MessageLookupByLibrary.simpleMessage(
             "Didn\'t receive the OTP code?"),
@@ -98,10 +120,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "dontWannaUseService": MessageLookupByLibrary.simpleMessage(
             "Don\'t Want to Use This Service Anymore"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
-        "enterTheOTPCode": m0,
+        "enterTheOTPCode": m2,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Enter your registered phone number below to receive the OTP for password reset."),
-        "errorEmpty": m1,
+        "errorEmpty": m3,
         "expertise": MessageLookupByLibrary.simpleMessage("Expertise"),
         "filter": MessageLookupByLibrary.simpleMessage("Filter"),
         "forgotPassword":
@@ -132,10 +154,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
-        "numOfItemsUsed": m2,
-        "numOfMinutes": m3,
-        "numOfReviews": m4,
-        "numOfSelectedServices": m5,
+        "numOfItemsUsed": m4,
+        "numOfMinutes": m5,
+        "numOfReviews": m6,
+        "numOfSelectedServices": m7,
         "onlyFrom": MessageLookupByLibrary.simpleMessage("Only from"),
         "or": MessageLookupByLibrary.simpleMessage("Or sign in with"),
         "orderCode": MessageLookupByLibrary.simpleMessage("Order Code"),
@@ -154,8 +176,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "passwordNotMatching": MessageLookupByLibrary.simpleMessage(
             "Password and confirm password do not match."),
         "pay": MessageLookupByLibrary.simpleMessage("Pay"),
+        "payAfterUsingTheService":
+            MessageLookupByLibrary.simpleMessage("Pay After Using the Service"),
         "paymentDetail":
             MessageLookupByLibrary.simpleMessage("Payment Details"),
+        "paymentInAdvanceRequired":
+            MessageLookupByLibrary.simpleMessage("Payment in advance required"),
         "paymentMethod": MessageLookupByLibrary.simpleMessage("Payment Method"),
         "personalImageWarning": MessageLookupByLibrary.simpleMessage(
             "Please add at least 2 images"),
@@ -186,13 +212,19 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Small Savings Add Up"),
         "seeMoreComments":
             MessageLookupByLibrary.simpleMessage("See More Comments"),
+        "selectCalendar":
+            MessageLookupByLibrary.simpleMessage("Select Calendar"),
+        "selectPromotion":
+            MessageLookupByLibrary.simpleMessage("Select Promotion"),
         "selected": MessageLookupByLibrary.simpleMessage("Selected"),
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Submit information"),
-        "serveTime": MessageLookupByLibrary.simpleMessage("Service Hours:"),
+        "serveTime": MessageLookupByLibrary.simpleMessage("Service Hours"),
         "service": MessageLookupByLibrary.simpleMessage("Services"),
         "servicePrice":
             MessageLookupByLibrary.simpleMessage("Total Service Fees"),
+        "serviceUsedTime":
+            MessageLookupByLibrary.simpleMessage("Service Used Time"),
         "services": MessageLookupByLibrary.simpleMessage("Services"),
         "signIn": MessageLookupByLibrary.simpleMessage("SIGN IN"),
         "signInNow": MessageLookupByLibrary.simpleMessage("Sign in now!"),
@@ -221,7 +253,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "viewOrder": MessageLookupByLibrary.simpleMessage("View Order"),
         "viewOrderJourney":
             MessageLookupByLibrary.simpleMessage("View Order Journey"),
-        "vnd": m6,
+        "vnd": m8,
+        "voucher": MessageLookupByLibrary.simpleMessage("Voucher"),
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Wrong OTP Code"),

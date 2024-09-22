@@ -151,4 +151,25 @@ extension AppTexts on BuildContext {
   String get pay => S.of(this).pay;
   String get totalAmount => S.of(this).totalAmount;
   String get cart => S.of(this).cart;
+  String get selectPromotion => S.of(this).selectPromotion;
+  String get changePaymentMethod => S.of(this).changePaymentMethod;
+  String depositForPreOrder(String percent) {
+    return S.of(this).depositForPreOrder(percent);
+  }
+
+  String get paymentInAdvanceRequired => S.of(this).paymentInAdvanceRequired;
+  String get voucher => S.of(this).voucher;
+  String get choose => S.of(this).choose;
+  String get addNewPaymentMethod => S.of(this).addNewPaymentMethod;
+  String get choosePaymentMethod => S.of(this).choosePaymentMethod;
+  String get bank => S.of(this).bank;
+  String get cardholderName => S.of(this).cardholderName;
+  String get cardAccountNumber => S.of(this).cardAccountNumber;
+  String get serviceUsedTime => S.of(this).serviceUsedTime;
+  String get selectCalendar => S.of(this).selectCalendar;
+  String additionalChargeFree(String distance, String feeForKm) =>
+      S.of(this).additionalChargeFree(distance, feeForKm);
+  String get cashPayment => S.of(this).cashPayment;
+  String get payAfterUsingTheService => S.of(this).payAfterUsingTheService;
+  String get confirmPayment => S.of(this).confirmPayment;
 }

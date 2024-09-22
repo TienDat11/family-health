@@ -120,7 +120,7 @@
     "description": "numOfServices",
     "placeholders": { "numOfServices": { "type": "String" } }
   },
-  "serveTime": "Service Hours:",
+  "serveTime": "Service Hours",
   "orderManagement": "Order Management",
   "filter": "Filter",
   "clearAllFilter": "Clear All",
@@ -173,5 +173,33 @@
   "completedOrder": "Order Completed",
   "totalAmount": "Total Amount",
   "pay": "Pay",
+  "selectPromotion": "Select Promotion",
+  "changePaymentMethod": "Change Payment Method",
+  "depositForPreOrder": "For pre-orders (more than 3 days ahead of the current date), a deposit of {percent} on the total payment is required.",
+  "@depositForPreOrder": {
+    "description": "% deposit",
+    "placeholders": { "percent": { "type": "String" } }
+  },
+  "paymentInAdvanceRequired": "Payment in advance required",
+  "voucher": "Voucher",
+  "choose": "Choose",
+  "addNewPaymentMethod": "Add Payment Method",
+  "choosePaymentMethod": "Choose Payment Method",
+  "bank": "Bank",
+  "cardholderName": "Cardholder Name",
+  "cardAccountNumber": "Account Number",
+  "serviceUsedTime": "Service Used Time",
+  "selectCalendar": "Select Calendar",
+  "additionalChargeFree": "For technicians more than {distance} away, an additional charge of {price} will be applied",
+  "@additionalChargeFree": {
+    "description": "% deposit",
+    "placeholders": {
+      "distance": { "type": "String" },
+      "price": { "type": "String" }
+    }
+  },
+  "cashPayment": "Cash Payment",
+  "payAfterUsingTheService": "Pay After Using the Service",
+  "confirmPayment": "Confirm Order",
   "cart": "Cart"
 }

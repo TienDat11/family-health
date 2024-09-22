@@ -950,10 +950,10 @@ class S {
     );
   }
 
-  /// `Service Hours:`
+  /// `Service Hours`
   String get serveTime {
     return Intl.message(
-      'Service Hours:',
+      'Service Hours',
       name: 'serveTime',
       desc: '',
       args: [],
@@ -1475,6 +1475,176 @@ class S {
     return Intl.message(
       'Pay',
       name: 'pay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Promotion`
+  String get selectPromotion {
+    return Intl.message(
+      'Select Promotion',
+      name: 'selectPromotion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change Payment Method`
+  String get changePaymentMethod {
+    return Intl.message(
+      'Change Payment Method',
+      name: 'changePaymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For pre-orders (more than 3 days ahead of the current date), a deposit of {percent} on the total payment is required.`
+  String depositForPreOrder(String percent) {
+    return Intl.message(
+      'For pre-orders (more than 3 days ahead of the current date), a deposit of $percent on the total payment is required.',
+      name: 'depositForPreOrder',
+      desc: '% deposit',
+      args: [percent],
+    );
+  }
+
+  /// `Payment in advance required`
+  String get paymentInAdvanceRequired {
+    return Intl.message(
+      'Payment in advance required',
+      name: 'paymentInAdvanceRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Voucher`
+  String get voucher {
+    return Intl.message(
+      'Voucher',
+      name: 'voucher',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose`
+  String get choose {
+    return Intl.message(
+      'Choose',
+      name: 'choose',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Payment Method`
+  String get addNewPaymentMethod {
+    return Intl.message(
+      'Add Payment Method',
+      name: 'addNewPaymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose Payment Method`
+  String get choosePaymentMethod {
+    return Intl.message(
+      'Choose Payment Method',
+      name: 'choosePaymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bank`
+  String get bank {
+    return Intl.message(
+      'Bank',
+      name: 'bank',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cardholder Name`
+  String get cardholderName {
+    return Intl.message(
+      'Cardholder Name',
+      name: 'cardholderName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account Number`
+  String get cardAccountNumber {
+    return Intl.message(
+      'Account Number',
+      name: 'cardAccountNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Used Time`
+  String get serviceUsedTime {
+    return Intl.message(
+      'Service Used Time',
+      name: 'serviceUsedTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Calendar`
+  String get selectCalendar {
+    return Intl.message(
+      'Select Calendar',
+      name: 'selectCalendar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For technicians more than {distance} away, an additional charge of {price} will be applied`
+  String additionalChargeFree(String distance, String price) {
+    return Intl.message(
+      'For technicians more than $distance away, an additional charge of $price will be applied',
+      name: 'additionalChargeFree',
+      desc: '% deposit',
+      args: [distance, price],
+    );
+  }
+
+  /// `Cash Payment`
+  String get cashPayment {
+    return Intl.message(
+      'Cash Payment',
+      name: 'cashPayment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay After Using the Service`
+  String get payAfterUsingTheService {
+    return Intl.message(
+      'Pay After Using the Service',
+      name: 'payAfterUsingTheService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm Order`
+  String get confirmPayment {
+    return Intl.message(
+      'Confirm Order',
+      name: 'confirmPayment',
       desc: '',
       args: [],
     );

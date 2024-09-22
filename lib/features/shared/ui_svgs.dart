@@ -47,4 +47,6 @@ class UISvgs {
   static const String deleteSvg = "assets/svgs/delete.svg";
   static const String fullPlusSvg = "assets/svgs/full_plus.svg";
   static const String fullMinusSvg = "assets/svgs/minus.svg";
+  static const String filledInfoSvg = "assets/svgs/info_filled.svg";
+  static const String deleteOutlineSvg = "assets/svgs/delete_outline.svg";
 }

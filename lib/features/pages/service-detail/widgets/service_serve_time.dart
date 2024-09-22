@@ -15,7 +15,7 @@ class ServiceServeTime extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         UIText(
-          title: context.serveTime,
+          title: "${context.serveTime}:",
           titleColor: UIColors.text,
           fontWeight: FontWeight.w700,
           titleSize: UISizes.font.sp16,

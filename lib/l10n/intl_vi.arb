@@ -117,7 +117,7 @@
     "description": "numOfServices",
     "placeholders": { "numOfServices": { "type": "String" } }
   },
-  "serveTime": "Giờ phục vụ:",
+  "serveTime": "Giờ phục vụ",
   "orderManagement": "Quản lý đơn hàng",
   "filter": "Bộ lọc",
   "clearAllFilter": "Xoá hết bộ lọc",
@@ -170,5 +170,30 @@
   "completedOrder": "Hoàn thành đơn hàng",
   "totalAmount": "Thành tiền",
   "pay": "Thanh toán",
+  "selectPromotion": "Chọn Khuyến mãi",
+  "changePaymentMethod": "Thay đổi",
+  "depositForPreOrder": "Đối với những đơn đặt hàng đặt trước (trên 3 ngày so vời ngày hiện tại). Phải cọc {percent} trên tổng thanh toán.",
+  "@depositForPreOrder": {
+    "description": "% cọc",
+    "placeholders": { "percent": { "type": "String" } }
+  },
+  "paymentInAdvanceRequired": "Cần thanh toán trước",
+  "voucher": "Voucher",
+  "choose": "Chọn",
+  "addNewPaymentMethod": "Thêm hình thức thanh toán",
+  "choosePaymentMethod": "Chọn hình thức",
+  "bank": "Ngân hàng",
+  "cardholderName": "Tên chủ thẻ",
+  "cardAccountNumber": "Số tài khoản",
+  "serviceUsedTime": "Thời gian sử dụng dịch vụ",
+  "selectCalendar": "Chọn lịch",
+  "additionalChargeFree": "Đối với những Kỹ thuật viên cách bạn trên {distance} sẽ tính phí phụ thu {price}",
+  "@additionalChargeFree": {
+    "description": "% cọc",
+    "placeholders": { "distance": { "type": "String" }, "price": { "type": "String" } }
+  },
+  "cashPayment": "Thanh toán bằng tiền mặt",
+  "payAfterUsingTheService": "Thanh toán sau khi sử dụng dịch vụ",
+  "confirmPayment": "Xác nhận đặt đơn",
   "cart": "Giỏ hàng"
 }

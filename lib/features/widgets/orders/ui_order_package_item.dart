@@ -34,7 +34,7 @@ class UIOrderPackageItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 UIText(
-                  title: "Gói Massage tháng 90Gói Massage tháng 90",
+                  title: "Gói Massage tháng 90",
                   maxLines: 2,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,

@@ -6,5 +6,15 @@ class UIImages {
   static const String luckyBackground = "assets/images/lucky_bg.png";
   static const String savingBackground = "assets/images/saving_bg.png";
   static const String credit = "assets/images/credit.png";
+  static const String cash = "assets/images/cash.png";
+  static const String wallet = "assets/images/fh_wallet.png";
+  static const String momo = "assets/images/momo.png";
+  static const String techcombank = "assets/images/techcombank.png";
   static const String timeline = "assets/images/timeline.png";
+  static const String discount = "assets/images/discount.png";
+  static const String seven = "assets/images/seven.png";
+  static const String tenPercent = "assets/images/ten_percent.png";
+  static const String facebookLogo = "assets/images/logos_facebook.png";
+  static const String tiktokLogo = "assets/images/logos_tiktok.png";
+  static const String youtubeLogo = "assets/images/logos_youtube.png";
 }

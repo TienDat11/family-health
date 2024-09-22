@@ -117,7 +117,7 @@
     "description": "numOfServices",
     "placeholders": { "numOfServices": { "type": "String" } }
   },
-  "serveTime": "サービス時間:",
+  "serveTime": "サービス時間",
   "orderManagement": "注文管理",
   "filter": "フィルター",
   "clearAllFilter": "クリア",
@@ -170,5 +170,30 @@
   "completedOrder": "注文完了",
   "totalAmount": "合計金額",
   "pay": "支払う",
+  "selectPromotion": "プロモーションを選択",
+  "changePaymentMethod": "支払い方法を変更",
+  "depositForPreOrder": "予約注文の場合（現在の日付より3日以上前に）、合計支払いの{percent}を前払いする必要があります。",
+  "@depositForPreOrder": {
+    "description": "前払いの%",
+    "placeholders": { "percent": { "type": "String" } }
+  },
+  "paymentInAdvanceRequired": "前払いが必要です",
+  "voucher": "バウチャー",
+  "choose": "選択",
+  "addNewPaymentMethod": "新しい支払い方法を追加",
+  "choosePaymentMethod": "支払い方法を選択",
+  "bank": "銀行",
+  "cardholderName": "カード名義人",
+  "cardAccountNumber": "口座番号",
+  "serviceUsedTime": "サービス利用時間",
+  "selectCalendar": "カレンダーを選択",
+  "additionalChargeFree": "{distance}以上離れた技術者には追加料金として{price}がかかります",
+  "@additionalChargeFree": {
+    "description": "％デポジット",
+    "placeholders": { "distance": { "type": "String" }, "price": { "type": "String" } }
+  },
+  "cashPayment": "現金払い",
+  "payAfterUsingTheService": "サービス利用後に支払う",
+  "confirmPayment": "注文を確認",
   "cart": "カート"
 }
