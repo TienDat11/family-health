@@ -43,6 +43,15 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "account": MessageLookupByLibrary.simpleMessage("Account"),
+        "accountSettings":
+            MessageLookupByLibrary.simpleMessage("Account Settings"),
+        "accumulatedPoints":
+            MessageLookupByLibrary.simpleMessage("Accumulated Points"),
+        "addNewAddress":
+            MessageLookupByLibrary.simpleMessage("Add New Address"),
+        "addNewConfirm":
+            MessageLookupByLibrary.simpleMessage("Confirm Addition"),
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("Add Payment Method"),
         "additionalChargeFree": m0,
@@ -90,6 +99,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "clearAllFilter": MessageLookupByLibrary.simpleMessage("Clear All"),
         "client": MessageLookupByLibrary.simpleMessage("Client"),
         "collaborator": MessageLookupByLibrary.simpleMessage("Collaborator"),
+        "commissionPolicy":
+            MessageLookupByLibrary.simpleMessage("Commission Policy"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("Complain About This Order"),
         "completed": MessageLookupByLibrary.simpleMessage("Completed"),
@@ -109,6 +120,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Current Address"),
         "customerReview":
             MessageLookupByLibrary.simpleMessage("Customer Reviews"),
+        "deleteAddress": MessageLookupByLibrary.simpleMessage("Delete Address"),
         "depositForPreOrder": m1,
         "description": MessageLookupByLibrary.simpleMessage("Description"),
         "didNotReceiveTheOTPCode": MessageLookupByLibrary.simpleMessage(
@@ -125,6 +137,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Enter your registered phone number below to receive the OTP for password reset."),
         "errorEmpty": m3,
         "expertise": MessageLookupByLibrary.simpleMessage("Expertise"),
+        "familyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("Family Health Wallet"),
         "filter": MessageLookupByLibrary.simpleMessage("Filter"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Forgot Password?"),
@@ -136,6 +150,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "helloWorld": MessageLookupByLibrary.simpleMessage("Hello World!"),
         "home": MessageLookupByLibrary.simpleMessage("Home"),
         "inProgress": MessageLookupByLibrary.simpleMessage("In Progress"),
+        "infoNContact":
+            MessageLookupByLibrary.simpleMessage("Information & Contact"),
         "invalidCredentials": MessageLookupByLibrary.simpleMessage(
             "Incorrect username or password."),
         "invalidEmail": MessageLookupByLibrary.simpleMessage(
@@ -146,9 +162,16 @@ class MessageLookup extends MessageLookupByLibrary {
             "Invalid phone number. Please re-enter."),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "loginNow": MessageLookupByLibrary.simpleMessage("Log in now"),
+        "logout": MessageLookupByLibrary.simpleMessage("Logout"),
         "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("Lucky Spin"),
+        "luckyNumberManagement":
+            MessageLookupByLibrary.simpleMessage("Lucky Number Management"),
         "monday": MessageLookupByLibrary.simpleMessage("Monday"),
+        "monthlyCombo":
+            MessageLookupByLibrary.simpleMessage("Your Monthly Combo"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
+        "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
+            "You haven\'t added any addresses.\nPlease add a new one!"),
         "note": MessageLookupByLibrary.simpleMessage("Note:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
@@ -182,11 +205,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Payment Details"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("Payment in advance required"),
+        "paymentManagement":
+            MessageLookupByLibrary.simpleMessage("Payment Management"),
         "paymentMethod": MessageLookupByLibrary.simpleMessage("Payment Method"),
         "personalImageWarning": MessageLookupByLibrary.simpleMessage(
             "Please add at least 2 images"),
         "personalImages":
             MessageLookupByLibrary.simpleMessage("Add Personal Images"),
+        "personalNSecurity":
+            MessageLookupByLibrary.simpleMessage("Personal & Security"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Please enter"),
         "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
@@ -195,6 +222,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "promotion": MessageLookupByLibrary.simpleMessage("Promotion"),
         "promotionPrice": MessageLookupByLibrary.simpleMessage("Promotion"),
+        "qrCode": MessageLookupByLibrary.simpleMessage("QR Code"),
+        "qrCodeManagement":
+            MessageLookupByLibrary.simpleMessage("Personal QR Code Management"),
         "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Details of the Issue"),
@@ -208,6 +238,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "resetPassword": MessageLookupByLibrary.simpleMessage("Reset Password"),
         "reviewed": MessageLookupByLibrary.simpleMessage("Reviewed"),
         "saturday": MessageLookupByLibrary.simpleMessage("Saturday"),
+        "save": MessageLookupByLibrary.simpleMessage("Save"),
+        "saveEdit": MessageLookupByLibrary.simpleMessage("Save Edit"),
+        "saved": MessageLookupByLibrary.simpleMessage("Saved"),
         "savingTitle":
             MessageLookupByLibrary.simpleMessage("Small Savings Add Up"),
         "seeMoreComments":
@@ -244,6 +277,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "time": MessageLookupByLibrary.simpleMessage("Time"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("Total Amount"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("Total Payment"),
+        "transactionHistories":
+            MessageLookupByLibrary.simpleMessage("Transaction Histories"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
         "urgent": MessageLookupByLibrary.simpleMessage("Urgent"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
@@ -255,6 +290,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("View Order Journey"),
         "vnd": m8,
         "voucher": MessageLookupByLibrary.simpleMessage("Voucher"),
+        "voucherManagement": MessageLookupByLibrary.simpleMessage("Voucher"),
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Wrong OTP Code"),

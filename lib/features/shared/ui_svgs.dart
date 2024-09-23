@@ -49,4 +49,17 @@ class UISvgs {
   static const String fullMinusSvg = "assets/svgs/minus.svg";
   static const String filledInfoSvg = "assets/svgs/info_filled.svg";
   static const String deleteOutlineSvg = "assets/svgs/delete_outline.svg";
+
+  // profile
+  static const String accountSettingSvg = "assets/svgs/account_settings.svg";
+  static const String comboManagementSvg = "assets/svgs/combo.svg";
+  static const String paymentManagementSvg = "assets/svgs/payment_wallet.svg";
+  static const String familyHealthWalletSvg = "assets/svgs/wallet.svg";
+  static const String savedManagementSvg = "assets/svgs/saved.svg";
+  static const String transactionHistoriesSvg = "assets/svgs/history.svg";
+  static const String accumulatedPointSvg = "assets/svgs/accumulated.svg";
+  static const String voucherManagementSvg = "assets/svgs/ticket.svg";
+  static const String luckyManagementSvg = "assets/svgs/lucky.svg";
+  static const String commissionPolicySvg = "assets/svgs/commission.svg";
+  static const String logoutSvg = "assets/svgs/logout.svg";
 }

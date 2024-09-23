@@ -172,4 +172,27 @@ extension AppTexts on BuildContext {
   String get cashPayment => S.of(this).cashPayment;
   String get payAfterUsingTheService => S.of(this).payAfterUsingTheService;
   String get confirmPayment => S.of(this).confirmPayment;
+  String get accountSettings => S.of(this).accountSettings;
+  String get monthlyCombo => S.of(this).monthlyCombo;
+  String get paymentManagement => S.of(this).paymentManagement;
+  String get familyHealthWallet => S.of(this).familyHealthWallet;
+  String get saved => S.of(this).saved;
+  String get transactionHistories => S.of(this).transactionHistories;
+  String get accumulatedPoints => S.of(this).accumulatedPoints;
+  String get voucherManagement => S.of(this).voucherManagement;
+  String get luckyNumberManagement => S.of(this).luckyNumberManagement;
+  String get commissionPolicy => S.of(this).commissionPolicy;
+  String get logout => S.of(this).logout;
+  String get personalNSecurity => S.of(this).personalNSecurity;
+  String get infoNContact => S.of(this).infoNContact;
+  String get qrCode => S.of(this).qrCode;
+  String get qrCodeManagement => S.of(this).qrCodeManagement;
+  String get save => S.of(this).save;
+  String get notHaveAddressNPleaseAddNewOne =>
+      S.of(this).notHaveAddressNPleaseAddNewOne;
+  String get addNewAddress => S.of(this).addNewAddress;
+  String get addNewConfirm => S.of(this).addNewConfirm;
+  String get deleteAddress => S.of(this).deleteAddress;
+  String get saveEdit => S.of(this).saveEdit;
+  String get account => S.of(this).account;
 }
