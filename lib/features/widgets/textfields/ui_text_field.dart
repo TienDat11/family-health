@@ -6,6 +6,7 @@ class UITextField extends StatefulWidget {
   final OnValidated? validator;
   final TextEditingController? controller;
   final String? errorMessage;
+  final bool enabled;
 
   const UITextField({
     super.key,
@@ -14,6 +15,7 @@ class UITextField extends StatefulWidget {
     this.validator,
     this.controller,
     this.errorMessage,
+    this.enabled = true,
   });
 
   @override
@@ -52,6 +54,7 @@ class _UITextFieldState extends State<UITextField> {
       runSpacing: UISizes.height.h4,
       children: [
         TextField(
+          enabled: widget.enabled,
           controller: _controller,
           maxLength: 60,
           onChanged: (s) {
@@ -80,13 +83,20 @@ class _UITextFieldState extends State<UITextField> {
                 width: 1.0,
               ),
             ),
+            disabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(UISizes.square.r12),
+              borderSide: BorderSide(
+                color: UIColors.enableBorder,
+                width: 1.0,
+              ),
+            ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(UISizes.square.r12),
               borderSide: BorderSide(color: UIColors.focusBorder, width: 1.0),
             ),
             filled: true,
             contentPadding: EdgeInsets.all(UISizes.square.r12),
-            fillColor: UIColors.white,
+            fillColor: widget.enabled ? UIColors.white : UIColors.enableBorder,
             hintText: context.pleaseEntering,
             hintStyle: TextStyle(
               fontSize: UISizes.font.sp14,

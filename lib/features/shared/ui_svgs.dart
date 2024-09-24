@@ -62,4 +62,8 @@ class UISvgs {
   static const String luckyManagementSvg = "assets/svgs/lucky.svg";
   static const String commissionPolicySvg = "assets/svgs/commission.svg";
   static const String logoutSvg = "assets/svgs/logout.svg";
+  static const String cameraSvg = "assets/svgs/camera.svg";
+  static const String mapSvg = "assets/svgs/map.svg";
+  static const String qrDownloadSvg = "assets/svgs/qr_download.svg";
+  static const String qrScanSvg = "assets/svgs/qr_scan.svg";
 }

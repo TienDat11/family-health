@@ -1,6 +1,8 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -80,7 +82,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   UINavigationLabel.navigate(
                     icon: UISvgs.accountSettingSvg,
                     title: context.accountSettings,
-                    onNavigate: () {},
+                    onNavigate: () {
+                      context.router.push(const ProfileSettingsRoute());
+                    },
                   ),
                   UINavigationLabel.navigate(
                     icon: UISvgs.comboManagementSvg,

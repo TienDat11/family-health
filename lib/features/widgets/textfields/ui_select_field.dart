@@ -21,6 +21,7 @@ class _UISelectFieldState extends State<UISelectField> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
+        color: UIColors.white,
         border: Border.all(color: UIColors.enableBorder),
         borderRadius: BorderRadius.circular(UISizes.square.r12),
       ),

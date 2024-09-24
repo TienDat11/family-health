@@ -31,6 +31,7 @@ class _UICalendarFieldState extends State<UICalendarField> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
+        color: UIColors.white,
         border: Border.all(color: UIColors.enableBorder),
         borderRadius: BorderRadius.circular(UISizes.square.r12),
       ),
@@ -41,11 +42,13 @@ class _UICalendarFieldState extends State<UICalendarField> {
       child: Row(
         children: [
           SizedBox(width: UISizes.square.r8),
-          UIText(
-            title: "Tháng 8/2024",
-            titleColor: UIColors.text,
-            fontWeight: FontWeight.w500,
-            titleSize: UISizes.font.sp16,
+          Expanded(
+            child: UIText(
+              title: "15/04/1995",
+              titleColor: UIColors.text,
+              fontWeight: FontWeight.w500,
+              titleSize: UISizes.font.sp16,
+            ),
           ),
           SizedBox(width: UISizes.square.r4),
           GestureDetector(
