@@ -46,6 +46,22 @@ class AppRouter extends RootStackRouter {
         page: ProfileQrCodeRoute.page,
         path: '/profile-qr',
       ),
+      AutoRoute(
+        page: ProfilePaymentMethodRoute.page,
+        path: '/profile-payment-method',
+      ),
+      AutoRoute(
+        page: AddCreditPaymentRoute.page,
+        path: '/add-credit-payment',
+      ),
+      AutoRoute(
+        page: AddBankPaymentRoute.page,
+        path: '/add-bank-payment',
+      ),
+      AutoRoute(
+        page: AddWalletPaymentRoute.page,
+        path: '/add-wallet-payment',
+      ),
       AutoRoute(page: PaymentAddressRoute.page, path: '/payment-addresses'),
       AutoRoute(
         page: MainRoute.page,

@@ -20,6 +20,7 @@ class _UISelectFieldState extends State<UISelectField> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: 48.0,
       decoration: BoxDecoration(
         color: UIColors.white,
         border: Border.all(color: UIColors.enableBorder),

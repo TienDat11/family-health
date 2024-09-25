@@ -17,4 +17,9 @@ class UIImages {
   static const String facebookLogo = "assets/images/logos_facebook.png";
   static const String tiktokLogo = "assets/images/logos_tiktok.png";
   static const String youtubeLogo = "assets/images/logos_youtube.png";
+  static const String visaLogo = "assets/images/visa.png";
+  static const String masterCardLogo = "assets/images/mastercard.png";
+  static const String jsbLogo = "assets/images/jcb.png";
+  static const String bankLogo = "assets/images/noto_bank.png";
+  static const String viettinLogo = "assets/images/viettinbank.png";
 }

@@ -34,7 +34,7 @@ class HomeNearbyTechnicianList extends StatelessWidget {
         ),
         SizedBox(height: UISizes.height.h12),
         SizedBox(
-          height: 190,
+          height: UISizes.height.h190,
           child: ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
             scrollDirection: Axis.horizontal,

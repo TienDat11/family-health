@@ -94,7 +94,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   UINavigationLabel.navigate(
                     icon: UISvgs.paymentManagementSvg,
                     title: context.paymentManagement,
-                    onNavigate: () {},
+                    onNavigate: () {
+                      context.router.push(const ProfilePaymentMethodRoute());
+                    },
                   ),
                   UINavigationLabel.navigate(
                     icon: UISvgs.familyHealthWalletSvg,

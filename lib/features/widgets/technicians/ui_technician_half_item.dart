@@ -17,7 +17,10 @@ class UITechnicianHalfItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(UISizes.square.r4),
+      padding: EdgeInsets.symmetric(
+        horizontal: UISizes.width.w4,
+        vertical: UISizes.height.h4,
+      ),
       decoration: BoxDecoration(
         color: isSelected ? UIColors.lightBlue50 : UIColors.white,
         borderRadius: BorderRadius.circular(UISizes.square.r16),
@@ -33,7 +36,7 @@ class UITechnicianHalfItem extends StatelessWidget {
         ),
         SizedBox(height: UISizes.height.h8),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: UISizes.square.r4),
+          padding: EdgeInsets.symmetric(horizontal: UISizes.width.w4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
