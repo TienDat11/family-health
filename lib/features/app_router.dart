@@ -62,6 +62,26 @@ class AppRouter extends RootStackRouter {
         page: AddWalletPaymentRoute.page,
         path: '/add-wallet-payment',
       ),
+      AutoRoute(
+        page: FamilyWalletRoute.page,
+        path: '/wallet',
+      ),
+      AutoRoute(
+        page: FamilyWalletDepositRoute.page,
+        path: '/wallet-deposit',
+      ),
+      AutoRoute(
+        page: FamilyWalletWithdrawRoute.page,
+        path: '/wallet-withdraw',
+      ),
+      AutoRoute(
+        page: FamilyWalletDepositSuccessRoute.page,
+        path: '/wallet-deposit-success',
+      ),
+      AutoRoute(
+        page: FamilyWalletWithdrawSuccessRoute.page,
+        path: '/wallet-withdraw-success',
+      ),
       AutoRoute(page: PaymentAddressRoute.page, path: '/payment-addresses'),
       AutoRoute(
         page: MainRoute.page,

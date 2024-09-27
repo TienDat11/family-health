@@ -101,7 +101,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   UINavigationLabel.navigate(
                     icon: UISvgs.familyHealthWalletSvg,
                     title: context.familyHealthWallet,
-                    onNavigate: () {},
+                    onNavigate: () {
+                      context.router.push(const FamilyWalletRoute());
+                    },
                   ),
                   UINavigationLabel.navigate(
                     icon: UISvgs.savedManagementSvg,

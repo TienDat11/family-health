@@ -35,6 +35,7 @@ part 'payment_deposit_dialog.dart';
 part 'address_delete_confirm_dialog.dart';
 part 'profile_edit_success_dialog.dart';
 part 'profile_change_password_failure_dialog.dart';
+part 'family_wallet_confirm_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;
