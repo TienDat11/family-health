@@ -38,6 +38,7 @@ class UISvgs {
   static const String directionRightSvg =
       "assets/svgs/arrow_direction_right.svg";
   static const String heartSvg = "assets/svgs/heart.svg";
+  static const String activeHeartSvg = "assets/svgs/active_heart.svg";
   static const String calendarSvg = "assets/svgs/calendar.svg";
   static const String filterSvg = "assets/svgs/filter.svg";
   static const String editSvg = "assets/svgs/edit.svg";

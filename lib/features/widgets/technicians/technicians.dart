@@ -11,3 +11,5 @@ part 'ui_technician_half_item.dart';
 part 'ui_technician_full_item.dart';
 
 typedef OnTechnicianDetailPressed = void Function();
+typedef OnDeleteFavoriteItemClick = void Function();
+typedef OnAddFavoriteItemClick = void Function();

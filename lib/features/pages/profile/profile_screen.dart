@@ -108,12 +108,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   UINavigationLabel.navigate(
                     icon: UISvgs.savedManagementSvg,
                     title: context.saved,
-                    onNavigate: () {},
+                    onNavigate: () {
+                      context.router.push(const FavoriteRoute());
+                    },
                   ),
                   UINavigationLabel.navigate(
                     icon: UISvgs.transactionHistoriesSvg,
                     title: context.transactionHistories,
-                    onNavigate: () {},
+                    onNavigate: () {
+                      context.router.push(const HistoriesTransactionRoute());
+                    },
                   ),
                   UINavigationLabel.navigate(
                     icon: UISvgs.accumulatedPointSvg,

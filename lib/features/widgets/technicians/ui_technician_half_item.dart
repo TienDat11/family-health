@@ -2,6 +2,8 @@ part of 'technicians.dart';
 
 class UITechnicianHalfItem extends StatelessWidget {
   final OnTechnicianDetailPressed? onDetailPressed;
+  final OnDeleteFavoriteItemClick? onDeleteFavorite;
+  final OnAddFavoriteItemClick? onAddFavorite;
   final Border? border;
   final Border? selectedBorder;
   final bool isSelected;
@@ -12,6 +14,8 @@ class UITechnicianHalfItem extends StatelessWidget {
     this.border,
     this.selectedBorder,
     this.isSelected = false,
+    this.onAddFavorite,
+    this.onDeleteFavorite,
   });
 
   @override
@@ -27,12 +31,33 @@ class UITechnicianHalfItem extends StatelessWidget {
         border: isSelected ? selectedBorder : border,
       ),
       child: Column(children: [
-        BorderImage.network(
-          url:
-              "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-          heightImage: UISizes.height.h100,
-          widthImage: double.infinity,
-          borderRadius: UISizes.square.r12,
+        Stack(
+          children: [
+            BorderImage.network(
+              url:
+                  "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
+              heightImage: UISizes.height.h100,
+              widthImage: double.infinity,
+              borderRadius: UISizes.square.r12,
+            ),
+            Positioned(
+              top: UISizes.square.r4,
+              right: UISizes.square.r4,
+              child: GestureDetector(
+                onTap: onDeleteFavorite,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: UIColors.white.withOpacity(0.56),
+                    shape: BoxShape.circle,
+                  ),
+                  height: UISizes.square.r32,
+                  width: UISizes.square.r32,
+                  padding: EdgeInsets.all(UISizes.square.r6),
+                  child: SvgPicture.asset(UISvgs.activeHeartSvg),
+                ),
+              ),
+            ),
+          ],
         ),
         SizedBox(height: UISizes.height.h8),
         Padding(
