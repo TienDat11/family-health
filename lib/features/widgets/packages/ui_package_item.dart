@@ -6,12 +6,14 @@ class UIPackageItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(UISizes.square.r4),
+      padding: EdgeInsets.symmetric(
+        horizontal: UISizes.width.w4,
+        vertical: UISizes.height.h4,
+      ),
       decoration: BoxDecoration(
         color: UIColors.white,
         borderRadius: BorderRadius.circular(UISizes.square.r16),
       ),
-      height: UISizes.height.h94,
       child: Row(
         children: [
           Container(
@@ -22,7 +24,7 @@ class UIPackageItem extends StatelessWidget {
             child: CachedNetworkImage(
               imageUrl:
                   "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-              height: double.infinity,
+              height: UISizes.height.h96,
               width: UISizes.width.w120,
               fit: BoxFit.cover,
             ),

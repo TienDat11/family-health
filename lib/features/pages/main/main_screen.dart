@@ -30,6 +30,7 @@ class _MainScreenState extends State<MainScreen> {
   final authRoutes = const [
     HomeRoute(),
     ServiceListRoute(),
+    OrderRoute(),
     NotificationRoute(),
     ProfileRoute()
   ];
@@ -39,13 +40,13 @@ class _MainScreenState extends State<MainScreen> {
     ServiceListRoute(),
     OrderRoute(),
     SignInRoute(),
-    SignInRoute()
+    ProfileRoute()
   ];
 
   @override
   Widget build(BuildContext context) {
     return AutoTabsScaffold(
-      routes: guestRoutes,
+      routes: authRoutes,
       bottomNavigationBuilder: (context, tabRouter) {
         return BottomNavigationBar(
           backgroundColor: UIColors.white,

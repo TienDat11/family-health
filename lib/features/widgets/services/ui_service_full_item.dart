@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/services/services.dart';
 
 class UIServiceFullItem extends StatelessWidget {
   final OnServiceItemClick? onClicked;
+  final OnDeleteFavoriteItemClick? onDeleteFavorite;
+  final OnAddFavoriteItemClick? onAddFavorite;
 
   const UIServiceFullItem({
     super.key,
     this.onClicked,
+    this.onAddFavorite,
+    this.onDeleteFavorite,
   });
 
   @override
@@ -37,18 +41,33 @@ class UIServiceFullItem extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(UISizes.square.r12),
-              ),
-              clipBehavior: Clip.hardEdge,
-              child: CachedNetworkImage(
-                imageUrl:
-                    "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-                height: UISizes.height.h100,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
+            Stack(
+              children: [
+                BorderImage.network(
+                  url:
+                      "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
+                  heightImage: UISizes.height.h100,
+                  widthImage: double.infinity,
+                  borderRadius: UISizes.square.r12,
+                ),
+                Positioned(
+                  top: UISizes.square.r4,
+                  right: UISizes.square.r4,
+                  child: GestureDetector(
+                    onTap: onDeleteFavorite,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: UIColors.white.withOpacity(0.56),
+                        shape: BoxShape.circle,
+                      ),
+                      height: UISizes.square.r32,
+                      width: UISizes.square.r32,
+                      padding: EdgeInsets.all(UISizes.square.r6),
+                      child: SvgPicture.asset(UISvgs.activeHeartSvg),
+                    ),
+                  ),
+                ),
+              ],
             ),
             Padding(
               padding: EdgeInsets.symmetric(

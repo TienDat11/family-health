@@ -9,34 +9,20 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class PaymentAddressItem extends StatelessWidget {
   final bool? isSelected;
+  final bool editable;
   final bool isDefault;
+  final VoidCallback? onEditPressed;
 
   const PaymentAddressItem({
     super.key,
     this.isSelected,
+    this.editable = true,
     this.isDefault = false,
+    this.onEditPressed,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (isSelected == null) {
-      return Container(
-        color: UIColors.white,
-        width: double.infinity,
-        padding: EdgeInsets.all(UISizes.square.r16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildUserName(),
-            SizedBox(height: UISizes.square.r8),
-            _buildUserPhone(),
-            SizedBox(height: UISizes.square.r8),
-            _buildUserAddress(),
-          ],
-        ),
-      );
-    }
-
     return Container(
       color: UIColors.white,
       width: double.infinity,
@@ -44,8 +30,11 @@ class PaymentAddressItem extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          UIRadioButton(isSelected: isSelected!),
-          SizedBox(width: UISizes.square.r12),
+          if (isSelected != null)
+            Container(
+              margin: EdgeInsets.only(right: UISizes.square.r12),
+              child: UIRadioButton(isSelected: isSelected!),
+            ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,12 +42,20 @@ class PaymentAddressItem extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(child: _buildUserName()),
-                    SizedBox(width: UISizes.square.r4),
-                    SvgPicture.asset(
-                      UISvgs.editSvg,
-                      colorFilter: ColorFilter.mode(
-                        UIColors.text,
-                        BlendMode.srcIn,
+                    Visibility(
+                      visible: editable,
+                      child: GestureDetector(
+                        onTap: onEditPressed,
+                        child: Container(
+                          margin: EdgeInsets.only(left: UISizes.square.r4),
+                          child: SvgPicture.asset(
+                            UISvgs.editSvg,
+                            colorFilter: ColorFilter.mode(
+                              UIColors.text,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -67,13 +64,13 @@ class PaymentAddressItem extends StatelessWidget {
                 _buildUserPhone(),
                 SizedBox(height: UISizes.square.r8),
                 _buildUserAddress(),
-                if (isDefault)
-                  Column(
-                    children: [
-                      SizedBox(height: UISizes.square.r8),
-                      const DefaultChip(),
-                    ],
+                Visibility(
+                  visible: isDefault,
+                  child: Padding(
+                    padding: EdgeInsets.only(top: UISizes.square.r8),
+                    child: const DefaultChip(),
                   ),
+                ),
               ],
             ),
           ),

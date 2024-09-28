@@ -43,6 +43,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "account": MessageLookupByLibrary.simpleMessage("Tài khoản"),
+        "accountSettings":
+            MessageLookupByLibrary.simpleMessage("Cài đặt tài khoản"),
+        "accumulatedPoints":
+            MessageLookupByLibrary.simpleMessage("Điểm tích luỹ"),
+        "addNewAddress":
+            MessageLookupByLibrary.simpleMessage("Thêm địa chỉ mới"),
+        "addNewConfirm": MessageLookupByLibrary.simpleMessage("Xác nhận thêm"),
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("Thêm hình thức thanh toán"),
         "additionalChargeFree": m0,
@@ -89,6 +97,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Xoá hết bộ lọc"),
         "client": MessageLookupByLibrary.simpleMessage("Khách hàng"),
         "collaborator": MessageLookupByLibrary.simpleMessage("Cộng tác viên"),
+        "commissionPolicy":
+            MessageLookupByLibrary.simpleMessage("Chính sách hoa hồng"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("Khiếu nại đơn hàng này"),
         "completed": MessageLookupByLibrary.simpleMessage("Hoàn thành"),
@@ -110,6 +120,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Địa chỉ hiện tại"),
         "customerReview":
             MessageLookupByLibrary.simpleMessage("Đánh giá của khách hàng"),
+        "deleteAddress": MessageLookupByLibrary.simpleMessage("Xoá địa chỉ"),
         "depositForPreOrder": m1,
         "description": MessageLookupByLibrary.simpleMessage("Mô tả"),
         "didNotReceiveTheOTPCode":
@@ -125,6 +136,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Nhập số điện thoại đã đăng ký của bạn dưới đây để nhận mã OTP đặt lại mật khẩu."),
         "errorEmpty": m3,
         "expertise": MessageLookupByLibrary.simpleMessage("Chuyên môn"),
+        "familyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("Ví Family Health"),
         "filter": MessageLookupByLibrary.simpleMessage("Bộ lọc"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Quên mật khẩu?"),
@@ -136,6 +149,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "helloWorld": MessageLookupByLibrary.simpleMessage("Xin chào!"),
         "home": MessageLookupByLibrary.simpleMessage("Trang chủ"),
         "inProgress": MessageLookupByLibrary.simpleMessage("Đang thực hiện"),
+        "infoNContact":
+            MessageLookupByLibrary.simpleMessage("Thông tin & Liên hệ"),
         "invalidCredentials": MessageLookupByLibrary.simpleMessage(
             "Tên đăng nhập hoặc mật khẩu không chính xác."),
         "invalidEmail": MessageLookupByLibrary.simpleMessage(
@@ -146,10 +161,17 @@ class MessageLookup extends MessageLookupByLibrary {
             "Số điện thoại không hợp lệ. Vui lòng nhập lại."),
         "login": MessageLookupByLibrary.simpleMessage("Đăng nhập"),
         "loginNow": MessageLookupByLibrary.simpleMessage("Đăng nhập ngay"),
+        "logout": MessageLookupByLibrary.simpleMessage("Đăng xuất"),
         "luckyDrawTitle":
             MessageLookupByLibrary.simpleMessage("VÒNG QUAY MAY MẮN"),
+        "luckyNumberManagement":
+            MessageLookupByLibrary.simpleMessage("Số may mắn"),
         "monday": MessageLookupByLibrary.simpleMessage("Thứ 2"),
+        "monthlyCombo":
+            MessageLookupByLibrary.simpleMessage("Combo tháng của bạn"),
         "newPassword": MessageLookupByLibrary.simpleMessage("Mật khẩu mới"),
+        "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
+            "Bạn chưa thêm địa chỉ nào.\nVui lòng thêm mới!"),
         "note": MessageLookupByLibrary.simpleMessage("Lưu ý:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "Không đăng ảnh hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc."),
@@ -185,12 +207,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Chi tiết thanh toán"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("Cần thanh toán trước"),
+        "paymentManagement":
+            MessageLookupByLibrary.simpleMessage("Quản lý thanh toán"),
         "paymentMethod":
             MessageLookupByLibrary.simpleMessage("Hình thức thanh toán"),
         "personalImageWarning":
             MessageLookupByLibrary.simpleMessage("Vui lòng thêm ít nhất 2 ảnh"),
         "personalImages":
             MessageLookupByLibrary.simpleMessage("Thêm ảnh cá nhân"),
+        "personalNSecurity":
+            MessageLookupByLibrary.simpleMessage("Cá nhân & Bảo mật"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Số điện thoại"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Vui lòng nhập"),
         "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
@@ -199,6 +225,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "profile": MessageLookupByLibrary.simpleMessage("Tài khoản"),
         "promotion": MessageLookupByLibrary.simpleMessage("Khuyến mãi"),
         "promotionPrice": MessageLookupByLibrary.simpleMessage("Khuyến mãi"),
+        "qrCode": MessageLookupByLibrary.simpleMessage("QR Code"),
+        "qrCodeManagement":
+            MessageLookupByLibrary.simpleMessage("Quản lý QR Code cá nhân"),
         "reOrder": MessageLookupByLibrary.simpleMessage("Đặt lại"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
@@ -213,6 +242,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Cấp lại mật khẩu"),
         "reviewed": MessageLookupByLibrary.simpleMessage("Đã đánh giá"),
         "saturday": MessageLookupByLibrary.simpleMessage("Thứ 7"),
+        "save": MessageLookupByLibrary.simpleMessage("Lưu"),
+        "saveEdit": MessageLookupByLibrary.simpleMessage("Lưu chỉnh sửa"),
+        "saved": MessageLookupByLibrary.simpleMessage("Đã lưu"),
         "savingTitle":
             MessageLookupByLibrary.simpleMessage("TÍCH TIỂU THÀNH ĐẠI"),
         "seeMoreComments":
@@ -248,6 +280,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "time": MessageLookupByLibrary.simpleMessage("Thời gian"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("Thành tiền"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("Tồng thanh toán"),
+        "transactionHistories":
+            MessageLookupByLibrary.simpleMessage("Lịch sử giao dịch"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Thứ 3"),
         "urgent": MessageLookupByLibrary.simpleMessage("Có việc gấp"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
@@ -259,6 +293,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Xem hành trình đơn hàng"),
         "vnd": m8,
         "voucher": MessageLookupByLibrary.simpleMessage("Voucher"),
+        "voucherManagement": MessageLookupByLibrary.simpleMessage("Voucher"),
         "wednesday": MessageLookupByLibrary.simpleMessage("Thứ 4"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Bạn là?"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Sai mã OTP"),

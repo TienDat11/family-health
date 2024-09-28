@@ -23,11 +23,71 @@ class AppRouter extends RootStackRouter {
       AutoRoute(page: PaymentRoute.page, path: '/payment'),
       AutoRoute(page: PaymentMethodRoute.page, path: '/payment-method'),
       AutoRoute(page: PaymentSuccessRoute.page, path: '/payment-success'),
+      AutoRoute(page: ProfileSettingsRoute.page, path: '/profile-settings'),
+      AutoRoute(page: ProfileEditRoute.page, path: '/profile-edit-info'),
+      AutoRoute(
+        page: ProfileChangePasswordRoute.page,
+        path: '/profile-change-password',
+      ),
       AutoRoute(
         page: PaymentDepositSuccessRoute.page,
         path: '/payment-deposit-success',
       ),
+      AutoRoute(page: ProfileAddressRoute.page, path: '/profile-addresses'),
+      AutoRoute(
+        page: ProfileAddAddressRoute.page,
+        path: '/profile-add-address',
+      ),
+      AutoRoute(
+        page: ProfileEditAddressRoute.page,
+        path: '/profile-edit-address',
+      ),
+      AutoRoute(
+        page: ProfileQrCodeRoute.page,
+        path: '/profile-qr',
+      ),
+      AutoRoute(
+        page: ProfilePaymentMethodRoute.page,
+        path: '/profile-payment-method',
+      ),
+      AutoRoute(
+        page: AddCreditPaymentRoute.page,
+        path: '/add-credit-payment',
+      ),
+      AutoRoute(
+        page: AddBankPaymentRoute.page,
+        path: '/add-bank-payment',
+      ),
+      AutoRoute(
+        page: AddWalletPaymentRoute.page,
+        path: '/add-wallet-payment',
+      ),
+      AutoRoute(
+        page: FamilyWalletRoute.page,
+        path: '/wallet',
+      ),
+      AutoRoute(
+        page: FamilyWalletDepositRoute.page,
+        path: '/wallet-deposit',
+      ),
+      AutoRoute(
+        page: FamilyWalletWithdrawRoute.page,
+        path: '/wallet-withdraw',
+      ),
+      AutoRoute(
+        page: FamilyWalletDepositSuccessRoute.page,
+        path: '/wallet-deposit-success',
+      ),
+      AutoRoute(
+        page: FamilyWalletWithdrawSuccessRoute.page,
+        path: '/wallet-withdraw-success',
+      ),
       AutoRoute(page: PaymentAddressRoute.page, path: '/payment-addresses'),
+      AutoRoute(page: FavoriteRoute.page, path: '/favorite'),
+      AutoRoute(
+        page: HistoriesTransactionRoute.page,
+        path: '/histories-transaction',
+      ),
       AutoRoute(
         page: MainRoute.page,
         path: "/m",
