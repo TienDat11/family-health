@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/domain_locator.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.d
 import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
 import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
+import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 
 final featureLocator = GetIt.instance;
@@ -18,6 +20,10 @@ void setupFeatureLocator() {
       fetchAllBanners: domainLocator(),
       fetchTrademarks: domainLocator(),
     ),
+  );
+
+  featureLocator.registerFactory<SplashBloc>(
+    () => SplashBloc(localStorage: dataLocator()),
   );
 
   featureLocator.registerFactory<SignInBloc>(

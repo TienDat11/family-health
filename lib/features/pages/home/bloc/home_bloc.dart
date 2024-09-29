@@ -1,4 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/core/base_bloc.dart';
+import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/domain/entities/banner_entity.dart';
 import 'package:glasses/domain/entities/trademark_entity.dart';
@@ -9,7 +11,7 @@ import 'package:glasses/shared/utils/log_utils.dart';
 part 'home_event.dart';
 part 'home_state.dart';
 
-class HomeBloc extends Bloc<HomeEvent, HomeState> {
+class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final FetchAllBannerUseCase fetchAllBanners;
   final FetchTrademarksUseCase fetchTrademarks;
   HomeBloc({

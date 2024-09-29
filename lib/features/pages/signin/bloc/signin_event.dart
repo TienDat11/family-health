@@ -1,22 +1,27 @@
 part of 'signin_bloc.dart';
 
-sealed class SignInEvent {}
+sealed class SignInEvent extends BaseEvent {}
 
 class ValidateChanged extends SignInEvent {
-  final String? emailMessage;
+  final String? usernameMessage;
   final String? passwordMessage;
   ValidateChanged({
-    this.emailMessage,
+    this.usernameMessage,
     this.passwordMessage,
   });
 }
 
 class LoginRequestEvent extends SignInEvent {
-  final String email;
+  final String username;
   final String password;
+  final VoidCallback? onSignInSuccess;
+  final VoidCallback? onSignInFailure;
+
   LoginRequestEvent({
-    required this.email,
+    required this.username,
     required this.password,
+    this.onSignInSuccess,
+    this.onSignInFailure,
   });
 }
 

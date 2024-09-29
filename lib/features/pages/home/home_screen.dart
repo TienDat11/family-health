@@ -46,36 +46,34 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _bloc,
-      child: BaseView(
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-              child: UIText(
-                title: "Trở thành đối tác của Family Health!",
-                titleSize: UISizes.font.sp12,
-                titleColor: UIColors.primaryColor,
-              ),
+    return BaseView.bloc(
+      bloc: _bloc,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+            child: UIText(
+              title: "Trở thành đối tác của Family Health!",
+              titleSize: UISizes.font.sp12,
+              titleColor: UIColors.primaryColor,
             ),
-            SizedBox(height: UISizes.height.h8),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.only(
-                  bottom: UISizes.height.h16,
-                  top: UISizes.height.h8,
-                ),
-                child: _buildBody(),
+          ),
+          SizedBox(height: UISizes.height.h8),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.only(
+                bottom: UISizes.height.h16,
+                top: UISizes.height.h8,
               ),
+              child: _buildBody(),
             ),
-          ],
-        ),
-        header: CommonHeader(
-          onOpenCart: navigateToCartScreen,
-          onOpenNotification: navigateToNotificationScreen,
-        ),
+          ),
+        ],
+      ),
+      header: CommonHeader(
+        onOpenCart: navigateToCartScreen,
+        onOpenNotification: navigateToNotificationScreen,
       ),
     );
   }

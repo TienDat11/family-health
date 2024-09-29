@@ -45,11 +45,10 @@ class _SignInScreenState extends State<SignInScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _bloc,
-      child: BaseView(
-        resizeToAvoidBottomInset: false,
-        body: Column(
+    return BaseView.bloc(
+      bloc: _bloc,
+      body: SingleChildScrollView(
+        child: Column(
           children: [
             SvgPicture.asset(
               UISvgs.bannerHeaderSvg,
@@ -84,7 +83,7 @@ class _SignInScreenState extends State<SignInScreen>
               fontWeight: FontWeight.w400,
             ),
             BlocSelector<SignInBloc, SignInState, String?>(
-              selector: (state) => state.emailMessage,
+              selector: (state) => state.usernameMessage,
               builder: (_, errorMessage) {
                 return UITextField(
                   controller: _usernameController,
@@ -230,6 +229,7 @@ class _SignInScreenState extends State<SignInScreen>
             ),
           ],
         ),
+        SizedBox(height: UISizes.height.h12),
       ],
     );
   }
@@ -240,17 +240,21 @@ class _SignInScreenState extends State<SignInScreen>
   }
 
   @override
-  Future<void> onSignInWithCredentials() {
+  void onSignInWithCredentials() {
     final username = _usernameController.text;
     final password = _passwordController.text;
     final usernameValidate = _onUsernameValidation(username);
     final passwordValidate = _onPasswordValidation(password);
 
     if (usernameValidate.isNullOrEmpty && passwordValidate.isNullOrEmpty) {
-      onSignInSuccess();
+      LogUtils.d("{username: $username; password=$password}");
+      _bloc.add(LoginRequestEvent(
+        username: username,
+        password: password,
+        onSignInFailure: onSignInFailure,
+        onSignInSuccess: onSignInSuccess,
+      ));
     }
-
-    return Future.value();
   }
 
   @override
@@ -277,8 +281,10 @@ class _SignInScreenState extends State<SignInScreen>
     String? errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.username.toLowerCase());
+    } else if (!s.isValidPhoneNumber) {
+      errorMessage = context.invalidPhone;
     }
-    _bloc.add(ValidateChanged(emailMessage: errorMessage));
+    _bloc.add(ValidateChanged(usernameMessage: errorMessage));
     return errorMessage;
   }
 

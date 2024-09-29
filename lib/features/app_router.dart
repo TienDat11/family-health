@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/pages/payment-deposit-success/payment_deposit_success_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -97,7 +96,6 @@ class AppRouter extends RootStackRouter {
           AutoRoute(page: OrderRoute.page, path: 'orders'),
           AutoRoute(page: NotificationRoute.page, path: 'notifications'),
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
-          AutoRoute(page: SignInRoute.page, path: 'sign-in'),
         ],
       ),
       AutoRoute(page: ServiceDetailRoute.page, path: '/service-detail'),
