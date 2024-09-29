@@ -1,5 +1,5 @@
 mixin SignInScreenMixin {
-  Future<void> onSignInWithCredentials();
+  void onSignInWithCredentials();
   Future<void> onSignInWithFacebook();
   Future<void> onSignInWithGoogle();
 

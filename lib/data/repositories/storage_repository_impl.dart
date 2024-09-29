@@ -1,13 +1,35 @@
 import 'package:glasses/domain/repositories/storage_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class StorageRepositoryImpl extends StorageRepository {
+  final SharedPreferences preferences;
+
+  StorageRepositoryImpl({
+    required this.preferences,
+  });
+
+  // access_token
+  final String kAccessTokenKey = 'ACCESS_TOKEN_KEY';
+  // refresh_token
+  final String kRefreshTokenKey = 'REFRESH_TOKEN_KEY';
+
   @override
-  Future<String> getAccessToken() {
-    throw UnimplementedError();
+  String? getAccessToken() {
+    return preferences.getString(kAccessTokenKey);
   }
 
   @override
-  Future<String> getRefreshToken() {
-    throw UnimplementedError();
+  void setAccessToken(String accessToken) {
+    preferences.setString(kAccessTokenKey, accessToken);
+  }
+
+  @override
+  String? getRefreshToken() {
+    return preferences.getString(kRefreshTokenKey);
+  }
+
+  @override
+  void setRefreshToken(String refreshToken) {
+    preferences.setString(kRefreshTokenKey, refreshToken);
   }
 }

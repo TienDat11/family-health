@@ -1,7 +1,8 @@
 class ApiEndpoints {
-  static const String api = "/api";
+  static const String api = "/";
   // Auth Endpoints
-  static const String login = "$api/login";
+  static const String login = "/auth/login";
+  static const String register = "/auth/register";
 
   // Feature Endpoints
   static const String banners = "$api/banners";

@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/pages/orders/order_screen.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -32,14 +31,6 @@ class _MainScreenState extends State<MainScreen> {
     ServiceListRoute(),
     OrderRoute(),
     NotificationRoute(),
-    ProfileRoute()
-  ];
-
-  final guestRoutes = const [
-    HomeRoute(),
-    ServiceListRoute(),
-    OrderRoute(),
-    SignInRoute(),
     ProfileRoute()
   ];
 

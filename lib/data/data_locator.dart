@@ -10,9 +10,15 @@ import 'package:glasses/domain/repositories/banner_repository.dart';
 import 'package:glasses/domain/repositories/service_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/repositories/trademark_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 final dataLocator = GetIt.instance;
-void setupDataLocator() {
+Future<void> setupDataLocator() async {
+  final preferences = await SharedPreferences.getInstance();
+  // storage
+  dataLocator.registerLazySingleton<SharedPreferences>(() {
+    return preferences;
+  });
   // api_client
   dataLocator.registerLazySingleton<ApiClient>(() => ApiClient());
   // banner_repository
@@ -25,9 +31,13 @@ void setupDataLocator() {
   dataLocator.registerLazySingleton<AuthRepository>(() {
     return AuthRepositoryImpl(client: dataLocator());
   });
+
   dataLocator.registerLazySingleton<StorageRepository>(() {
-    return StorageRepositoryImpl();
+    return StorageRepositoryImpl(
+      preferences: dataLocator(),
+    );
   });
+
   dataLocator.registerLazySingleton<ServiceRepository>(() {
     return ServiceRepositoryImpl(client: dataLocator());
   });

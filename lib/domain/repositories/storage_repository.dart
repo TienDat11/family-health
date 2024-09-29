@@ -1,4 +1,6 @@
 abstract class StorageRepository {
-  Future<String> getAccessToken();
-  Future<String> getRefreshToken();
+  String? getAccessToken();
+  String? getRefreshToken();
+  void setAccessToken(String accessToken);
+  void setRefreshToken(String refreshToken);
 }

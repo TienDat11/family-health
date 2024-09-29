@@ -1,19 +1,17 @@
 import 'package:device_preview/device_preview.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/features/app_router.dart';
 import 'package:glasses/setup_locator.dart';
 import 'package:glasses/generated/l10n.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 
 Future<void> main() async {
-  setupLocator();
-  await dotenv.load(fileName: ".env");
   WidgetsFlutterBinding.ensureInitialized();
+  await setupLocator();
+  await dotenv.load(fileName: ".env");
   runApp(GlassesApplication());
   // runApp(DevicePreview(
   //   enabled: !kReleaseMode && RemoteConfig().kPreviewEnabled,
