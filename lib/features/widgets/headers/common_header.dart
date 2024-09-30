@@ -1,17 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/core/base_bloc.dart';
+import 'package:glasses/core/base_event.dart';
+import 'package:glasses/core/base_state.dart';
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
+import 'package:glasses/shared/constants/constants.dart';
 
-class CommonHeader extends StatelessWidget {
+class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
+    extends StatelessWidget {
+  final UserModel? profile;
   final VoidCallback? onOpenCart;
   final VoidCallback? onOpenNotification;
 
   const CommonHeader({
     super.key,
+    this.profile,
     this.onOpenCart,
     this.onOpenNotification,
   });
@@ -44,11 +54,22 @@ class CommonHeader extends StatelessWidget {
                 direction: Axis.vertical,
                 runSpacing: UISizes.height.h4,
                 children: [
-                  UIText(
-                    title: "Hi, Thu Duyên Nguyễn",
-                    titleColor: UIColors.text,
-                    titleSize: UISizes.font.sp16,
-                    fontWeight: FontWeight.w800,
+                  BlocSelector<B, BaseBlocState, bool>(
+                    selector: (state) => state.isInitialLoading,
+                    builder: (_, isLoading) {
+                      if (isLoading) {
+                        return LoadingSkeleton(
+                          height: UISizes.height.h24,
+                          width: UISizes.width.w174,
+                        );
+                      }
+                      return UIText(
+                        title: "Hi, ${profile?.fullName}",
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp16,
+                        fontWeight: FontWeight.w800,
+                      );
+                    },
                   ),
                   Row(
                     children: [
@@ -58,11 +79,22 @@ class CommonHeader extends StatelessWidget {
                         titleSize: UISizes.font.sp12,
                         fontWeight: FontWeight.w400,
                       ),
-                      UIText(
-                        title: "FH123456",
-                        titleColor: UIColors.primaryColor,
-                        titleSize: UISizes.font.sp12,
-                        fontWeight: FontWeight.w400,
+                      BlocSelector<B, BaseBlocState, bool>(
+                        selector: (state) => state.isInitialLoading,
+                        builder: (_, isLoading) {
+                          if (isLoading) {
+                            return LoadingSkeleton(
+                              height: UISizes.height.h16,
+                              width: UISizes.width.w48,
+                            );
+                          }
+                          return UIText(
+                            title: profile?.referralCode ?? Constants.kEmpty,
+                            titleColor: UIColors.primaryColor,
+                            titleSize: UISizes.font.sp12,
+                            fontWeight: FontWeight.w400,
+                          );
+                        },
                       ),
                       SizedBox(width: UISizes.width.w4),
                       SvgPicture.asset(UISvgs.clipboardsSvg)

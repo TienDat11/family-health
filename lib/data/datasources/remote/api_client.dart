@@ -1,14 +1,26 @@
 import 'package:dio/dio.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class ApiClient {
+  final StorageRepository storage;
   late final Dio _dio;
 
-  ApiClient() {
+  ApiClient({required this.storage}) {
     _dio = Dio();
+
+    Map<String, dynamic> headers = {};
+    headers[Headers.contentTypeHeader] = 'application/json';
+    headers[Headers.acceptHeader] = 'application/json';
+
+    if (storage.getAccessToken() != null) {
+      headers['Authorization'] = 'Bearer ${storage.getAccessToken()}';
+    }
+
     _dio
       ..options.baseUrl = RemoteConfig().kBaseURL
-      ..options.headers = {}
+      ..options.headers = headers
       ..options.connectTimeout = const Duration(seconds: 30)
       ..options.receiveTimeout = const Duration(seconds: 30)
       ..options.responseType = ResponseType.json;
@@ -22,6 +34,10 @@ class ApiClient {
     CancelToken? cancelToken,
     ProgressCallback? onReceiveProgress,
   }) async {
+    LogUtils.methodIn();
+    LogUtils.d("[GET]::[URL=$url]");
+    LogUtils.d("[GET]::[BASE_URL=${_dio.options.baseUrl}]");
+    LogUtils.d("[GET]::[HEADERS=${_dio.options.headers}]");
     try {
       final response = await _dio.get(
         url,
@@ -33,6 +49,8 @@ class ApiClient {
       return response;
     } on DioException {
       rethrow;
+    } finally {
+      LogUtils.methodOut();
     }
   }
 

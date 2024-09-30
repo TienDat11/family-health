@@ -4,12 +4,12 @@ import 'package:glasses/data/repositories/auth_repository_impl.dart';
 import 'package:glasses/data/repositories/banner_repository_impl.dart';
 import 'package:glasses/data/repositories/service_repository_impl.dart';
 import 'package:glasses/data/repositories/storage_repository_impl.dart';
-import 'package:glasses/data/repositories/trademark_repository_impl.dart';
+import 'package:glasses/data/repositories/profile_repository_impl.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/domain/repositories/banner_repository.dart';
 import 'package:glasses/domain/repositories/service_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
-import 'package:glasses/domain/repositories/trademark_repository.dart';
+import 'package:glasses/domain/repositories/profile_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final dataLocator = GetIt.instance;
@@ -20,13 +20,15 @@ Future<void> setupDataLocator() async {
     return preferences;
   });
   // api_client
-  dataLocator.registerLazySingleton<ApiClient>(() => ApiClient());
+  dataLocator.registerFactory<ApiClient>(() {
+    return ApiClient(storage: dataLocator());
+  });
   // banner_repository
   dataLocator.registerLazySingleton<BannerRepository>(
     () => BannerRepositoryImpl(client: dataLocator()),
   );
-  dataLocator.registerLazySingleton<TrademarkRepository>(
-    () => TrademarkRepositoryImpl(client: dataLocator()),
+  dataLocator.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(client: dataLocator()),
   );
   dataLocator.registerLazySingleton<AuthRepository>(() {
     return AuthRepositoryImpl(client: dataLocator());

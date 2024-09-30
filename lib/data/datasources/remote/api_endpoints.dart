@@ -3,9 +3,12 @@ class ApiEndpoints {
   // Auth Endpoints
   static const String login = "/auth/login";
   static const String register = "/auth/register";
+  static const String refreshToken = "/auth/refresh_token";
 
   // Feature Endpoints
   static const String banners = "$api/banners";
   static const String services = "$api/services";
-  static const String trademarks = "$api/trademarks";
+
+  // Profile Endpoints
+  static const String profile = "/users/me";
 }

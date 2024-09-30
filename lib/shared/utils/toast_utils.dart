@@ -1,13 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/global_key_utils.dart';
 
 class ToastUtils {
-  static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-
   static void showToast(String message) {
     FToast fToast = FToast();
-    fToast.init(navigatorKey.currentContext!);
+    fToast.init(GlobalKeyUtils.navigatorKey.currentContext!);
     fToast.showToast(child: UIText(title: message));
   }
 }
