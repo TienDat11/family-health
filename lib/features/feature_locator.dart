@@ -4,6 +4,7 @@ import 'package:glasses/domain/domain_locator.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/pages/otp/bloc/enter_otp_bloc.dart';
+import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
 import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
@@ -18,12 +19,15 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<HomeBloc>(
     () => HomeBloc(
       fetchAllBanners: domainLocator(),
-      fetchTrademarks: domainLocator(),
+      fetchProfile: domainLocator(),
     ),
   );
 
   featureLocator.registerFactory<SplashBloc>(
-    () => SplashBloc(localStorage: dataLocator()),
+    () => SplashBloc(
+      localStorage: dataLocator(),
+      fetchRefreshToken: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<SignInBloc>(
@@ -52,5 +56,9 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<ServiceListBloc>(
     () => ServiceListBloc(fetchServiceListUseCase: domainLocator()),
+  );
+
+  featureLocator.registerFactory<ProfileBloc>(
+    () => ProfileBloc(fetchProfile: domainLocator()),
   );
 }

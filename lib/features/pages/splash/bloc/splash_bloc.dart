@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/data/requests/refresh_token_credentials.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
+import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'splash_event.dart';
@@ -11,9 +13,11 @@ part 'splash_state.dart';
 
 class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
   final StorageRepository localStorage;
+  final RefreshTokenUseCase fetchRefreshToken;
 
   SplashBloc({
     required this.localStorage,
+    required this.fetchRefreshToken,
   }) : super(SplashState.initial()) {
     on<SplashInitialEvent>(_onSplashInitial);
   }
@@ -22,8 +26,14 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
     SplashInitialEvent event,
     Emitter<SplashState> emit,
   ) async {
-    await Future.delayed(const Duration(seconds: 2));
-    if (!localStorage.getAccessToken().isNullOrEmpty) {
+    final accessToken = localStorage.getAccessToken();
+    final refreshToken = localStorage.getRefreshToken();
+    if (!accessToken.isNullOrEmpty && !refreshToken.isNullOrEmpty) {
+      fetchRefreshToken.setParams(RefreshTokenCredentials(
+        accessToken: accessToken!,
+        refreshToken: refreshToken!,
+      ));
+      await fetchRefreshToken.exec();
       event.onInitialSuccess?.call();
     } else {
       emit(state.copyWith(isInitialLoading: false));

@@ -6,7 +6,7 @@ import 'package:glasses/core/base_state.dart';
 
 typedef AppBlocWidgetBuilder = Widget Function(
   BuildContext context,
-  BaseBlocState state,
+  bool isLoading,
 );
 
 class AppBlocBuilder<B extends BaseBloc<BaseEvent, BaseBlocState>>
@@ -24,9 +24,9 @@ class AppBlocBuilder<B extends BaseBloc<BaseEvent, BaseBlocState>>
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: bloc,
-      child: BlocBuilder<B, BaseBlocState>(
-        bloc: bloc,
-        builder: (context, state) => builder(context, state),
+      child: BlocSelector<B, BaseBlocState, bool>(
+        selector: (state) => state.isLoading,
+        builder: (context, isLoading) => builder(context, isLoading),
       ),
     );
   }

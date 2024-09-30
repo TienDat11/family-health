@@ -5,6 +5,8 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/shared/utils/loading_utils.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class BaseView<B extends BaseBloc<BaseEvent, BaseBlocState>>
     extends StatelessWidget {
@@ -38,59 +40,39 @@ class BaseView<B extends BaseBloc<BaseEvent, BaseBlocState>>
     if (bloc != null) {
       return AppBlocBuilder<B>(
         bloc: bloc!,
-        builder: (context, state) {
-          final bool isLoading = state.isLoading;
+        builder: (context, isLoading) {
+          if (isLoading) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              LoadingUtils.show(context);
+            });
+          } else {
+            LoadingUtils.hide();
+          }
+
           return Scaffold(
             resizeToAvoidBottomInset: resizeToAvoidBottomInset,
             backgroundColor: UIColors.background,
             // GestureDetector to dismiss keyboard when click outside
-            body: Stack(
-              children: [
-                GestureDetector(
-                  // [HitTestBehavior.opaque] Ensures taps are detected on the entire screen
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => FocusScope.of(context).unfocus(),
-                  child: _getContent(),
-                ),
-                Visibility(
-                  visible: isLoading,
-                  child: Container(
-                    color: UIColors.black.withOpacity(0.35),
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: UIColors.primary,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+            body: GestureDetector(
+              // [HitTestBehavior.opaque] Ensures taps are detected on the entire screen
+              behavior: HitTestBehavior.opaque,
+              onTap: () => FocusScope.of(context).unfocus(),
+              child: _getContent(),
             ),
           );
         },
       );
     }
+
     return Scaffold(
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       backgroundColor: UIColors.background,
       // GestureDetector to dismiss keyboard when click outside
-      body: BlocSelector<B, BaseBlocState, bool>(
-        selector: (state) => state.isLoading,
-        builder: (_, isLoading) {
-          return Stack(
-            children: [
-              GestureDetector(
-                // [HitTestBehavior.opaque] Ensures taps are detected on the entire screen
-                behavior: HitTestBehavior.opaque,
-                onTap: () => FocusScope.of(context).unfocus(),
-                child: _getContent(),
-              ),
-              Visibility(
-                child: Container(color: UIColors.white),
-                visible: isLoading,
-              ),
-            ],
-          );
-        },
+      body: GestureDetector(
+        // [HitTestBehavior.opaque] Ensures taps are detected on the entire screen
+        behavior: HitTestBehavior.opaque,
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: _getContent(),
       ),
     );
   }

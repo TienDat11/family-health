@@ -1,17 +1,27 @@
-import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
-import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_navigation_label.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
+import 'package:glasses/shared/constants/constants.dart';
+
+mixin ProfileLogoutMixin {
+  void logout();
+  void onLogoutSuccess();
+  void onLogoutFailure();
+}
 
 @RoutePage()
 class ProfileScreen extends StatefulWidget {
@@ -21,12 +31,24 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
+  late ProfileBloc _bloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _bloc = featureLocator.get<ProfileBloc>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(ProfileEventInitialize());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       header: TitleHeader(title: context.account),
-      body: FlexibleScrollView(
+      body: SingleChildScrollView(
         child: Column(
           children: [
             Container(
@@ -51,18 +73,50 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   SizedBox(height: UISizes.height.h16),
-                  UIText(
-                    title: "Thu Duyên Nguyễn",
-                    titleColor: UIColors.text,
-                    titleSize: UISizes.font.sp18,
-                    fontWeight: FontWeight.w700,
+                  BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                    selector: (state) => state.profile,
+                    builder: (context, profile) {
+                      final isLoading = context.select<ProfileBloc, bool>((b) {
+                        return b.state.isInitialLoading;
+                      });
+
+                      if (isLoading) {
+                        return LoadingSkeleton(
+                          height: UISizes.height.h28,
+                          width: UISizes.width.w88,
+                        );
+                      }
+
+                      return UIText(
+                        title: profile?.fullName ?? Constants.kEmpty,
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp18,
+                        fontWeight: FontWeight.w700,
+                      );
+                    },
                   ),
                   SizedBox(height: UISizes.height.h4),
-                  UIText(
-                    title: "thuduyennguyen@gmail.com",
-                    titleColor: UIColors.text,
-                    titleSize: UISizes.font.sp14,
-                    fontWeight: FontWeight.w400,
+                  BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                    selector: (state) => state.profile,
+                    builder: (context, profile) {
+                      final isLoading = context.select<ProfileBloc, bool>((b) {
+                        return b.state.isInitialLoading;
+                      });
+
+                      if (isLoading) {
+                        return LoadingSkeleton(
+                          height: UISizes.height.h22,
+                          width: UISizes.width.w173,
+                        );
+                      }
+
+                      return UIText(
+                        title: profile?.email ?? Constants.kEmpty,
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w400,
+                      );
+                    },
                   ),
                   SizedBox(height: UISizes.height.h12),
                   UIText(
@@ -142,7 +196,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   UINavigationLabel(
                     icon: UISvgs.logoutSvg,
                     title: context.logout,
-                    onPressed: () {},
+                    onPressed: logout,
                     hasBottomBorder: false,
                   ),
                 ],
@@ -152,5 +206,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
       ),
     );
+  }
+
+  @override
+  void onLogoutFailure() {}
+
+  @override
+  void onLogoutSuccess() {
+    context.router.replaceAll([const SignInRoute()]);
+  }
+
+  @override
+  void logout() {
+    _bloc.add(ProfileEventLogout(
+      onLogoutSuccess: onLogoutSuccess,
+      onLogoutFailure: onLogoutFailure,
+    ));
   }
 }

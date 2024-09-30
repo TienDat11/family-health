@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
@@ -20,8 +21,8 @@ import 'package:glasses/features/widgets/headers/common_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 mixin HomeScreenInterface {
-  void navigateToCartScreen();
-  void navigateToNotificationScreen();
+  void openCartScreen();
+  void openNotificationScreen();
 }
 
 @RoutePage()
@@ -48,6 +49,16 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
+      header: BlocSelector<HomeBloc, HomeState, UserModel?>(
+        selector: (state) => state.profile,
+        builder: (context, profile) {
+          return CommonHeader<HomeBloc>(
+            profile: profile,
+            onOpenCart: openCartScreen,
+            onOpenNotification: openNotificationScreen,
+          );
+        },
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -70,10 +81,6 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             ),
           ),
         ],
-      ),
-      header: CommonHeader(
-        onOpenCart: navigateToCartScreen,
-        onOpenNotification: navigateToNotificationScreen,
       ),
     );
   }
@@ -100,10 +107,10 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
   }
 
   @override
-  void navigateToCartScreen() {
+  void openCartScreen() {
     context.router.push(const CartRoute());
   }
 
   @override
-  void navigateToNotificationScreen() {}
+  void openNotificationScreen() {}
 }
