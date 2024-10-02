@@ -1,6 +1,8 @@
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/requests/refresh_token_credentials.dart';
+import 'package:glasses/data/requests/register_credentials.dart';
 import 'package:glasses/data/requests/user_credentials.dart';
+import 'package:glasses/data/responses/api_auth_response.dart';
 import 'package:glasses/data/responses/api_token_response.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
@@ -26,6 +28,28 @@ class LoginUseCase extends UseCaseParams<void, UserCredentials> {
 
   @override
   void setParams(UserCredentials params) {
+    credentials = params;
+  }
+}
+
+class RegisterUseCase extends UseCaseParams<void, RegisterCredentials> {
+  final AuthRepository repository;
+
+  RegisterUseCase({
+    required this.repository,
+  });
+
+  late RegisterCredentials credentials;
+
+  @override
+  Future<void> exec() async {
+    LogUtils.methodIn();
+    ApiRegisterResponse response = await repository.register(credentials);
+    LogUtils.methodOut(message: "RegisterUseCase:: ${response.toString()}");
+  }
+
+  @override
+  void setParams(RegisterCredentials params) {
     credentials = params;
   }
 }

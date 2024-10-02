@@ -47,7 +47,7 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<SignUpBloc>(
-    () => SignUpBloc(),
+    () => SignUpBloc(registerUseCase: domainLocator()),
   );
 
   featureLocator.registerFactory<ResetPasswordBloc>(

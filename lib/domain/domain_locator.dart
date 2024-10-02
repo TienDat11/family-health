@@ -24,6 +24,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<RegisterUseCase>(() {
+    return RegisterUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<RefreshTokenUseCase>(() {
     return RefreshTokenUseCase(
       repository: dataLocator(),
