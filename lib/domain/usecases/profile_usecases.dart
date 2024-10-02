@@ -11,7 +11,6 @@ class ProfileGetUseCase extends UseCase<UserModel> {
   @override
   Future<UserModel> exec() async {
     LogUtils.methodIn();
-    await Future.delayed(const Duration(seconds: 3));
     return repository.getProfile();
   }
 }

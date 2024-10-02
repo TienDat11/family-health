@@ -16,6 +16,8 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_required_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
 @RoutePage()
@@ -52,28 +54,26 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _bloc,
-      child: BaseView(
-        body: SingleChildScrollView(
-          physics: const ClampingScrollPhysics(),
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).padding.bottom,
-          ),
-          child: Column(
-            children: [
-              SvgPicture.asset(
-                UISvgs.bannerHeaderSvg,
-                width: MediaQuery.of(context).size.width,
+    return BaseView.bloc(
+      bloc: _bloc,
+      body: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(),
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).padding.bottom,
+        ),
+        child: Column(
+          children: [
+            SvgPicture.asset(
+              UISvgs.bannerHeaderSvg,
+              width: MediaQuery.of(context).size.width,
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: UISizes.width.w16,
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: UISizes.width.w16,
-                ),
-                child: _buildSignUpForm(),
-              ),
-            ],
-          ),
+              child: _buildSignUpForm(),
+            ),
+          ],
         ),
       ),
     );
@@ -261,7 +261,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   }
 
   @override
-  Future<void> onRegister() {
+  void onRegister() {
     final fullName = _fullNameController.text;
     final phoneNumber = _phoneController.text;
     final emailAddress = _emailController.text;
@@ -282,11 +282,26 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
         passwordValidate.isNullOrEmpty &&
         confirmPassValidate.isNullOrEmpty &&
         referralValidate.isNullOrEmpty) {
-      context.replaceRoute(EnterOTPRoute(
-        screenType: OTPScreenType.registration,
+      _bloc.add(RegisterRequestEvent(
+        fullName: fullName,
+        phoneNumber: phoneNumber,
+        password: password,
+        email: emailAddress,
+        referral: referral,
+        onSignUpFailure: onRegisterFailure,
+        onSignUpSuccess: onRegisterSuccess,
       ));
     }
-    return Future.value();
+  }
+
+  @override
+  void onRegisterFailure() {}
+
+  @override
+  void onRegisterSuccess() {
+    context.replaceRoute(EnterOTPRoute(
+      screenType: OTPScreenType.registration,
+    ));
   }
 
   @override
@@ -296,7 +311,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
   /// MARK: - Validation
   String? _onFullNameValidate(String s) {
-    String? errorMessage;
+    String errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.fullName.toLowerCase());
     }
@@ -305,7 +320,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   }
 
   String? _onPhoneValidate(String s) {
-    String? errorMessage;
+    String errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.phoneNumber.toLowerCase());
     } else if (!s.isValidPhoneNumber) {
@@ -316,7 +331,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   }
 
   String? _onEmailValidate(String s) {
-    String? errorMessage;
+    String errorMessage = Constants.kEmpty;
     if (!s.isNullOrEmpty && !s.isValidEmail) {
       errorMessage = context.invalidEmail;
     }
@@ -325,18 +340,20 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   }
 
   String? _onPasswordValidation(String s) {
-    String? errorMessage;
+    String errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.password.toLowerCase());
     } else if (!s.isValidPassword) {
       errorMessage = context.invalidPassword;
+    } else if (s == _passwordConfirmController.text) {
+      _bloc.add(ValidateChanged(confirmPasswordMessage: Constants.kEmpty));
     }
     _bloc.add(ValidateChanged(passwordMessage: errorMessage));
     return errorMessage;
   }
 
   String? _onPasswordConfirmValidation(String s) {
-    String? errorMessage;
+    String errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.confirmPassword.toLowerCase());
     } else if (!s.isValidPassword) {
@@ -349,7 +366,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   }
 
   String? _onReferralValidation(String s) {
-    String? errorMessage;
+    String errorMessage = Constants.kEmpty;
     return errorMessage;
   }
 }

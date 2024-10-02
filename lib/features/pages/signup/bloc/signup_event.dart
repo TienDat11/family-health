@@ -1,6 +1,6 @@
 part of 'signup_bloc.dart';
 
-sealed class SignUpEvent {}
+sealed class SignUpEvent extends BaseEvent {}
 
 class ValidateChanged extends SignUpEvent {
   final String? fullNameMessage;
@@ -17,5 +17,25 @@ class ValidateChanged extends SignUpEvent {
     this.passwordMessage,
     this.confirmPasswordMessage,
     this.referralMessage,
+  });
+}
+
+class RegisterRequestEvent extends SignUpEvent {
+  final String fullName;
+  final String phoneNumber;
+  final String? email;
+  final String password;
+  final String? referral;
+  final VoidCallback? onSignUpSuccess;
+  final VoidCallback? onSignUpFailure;
+
+  RegisterRequestEvent({
+    required this.fullName,
+    required this.phoneNumber,
+    this.email,
+    required this.password,
+    this.referral,
+    this.onSignUpSuccess,
+    this.onSignUpFailure,
   });
 }
