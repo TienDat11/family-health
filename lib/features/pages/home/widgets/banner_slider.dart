@@ -58,9 +58,15 @@ class _BannerSliderState extends State<BannerSlider> {
                   padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: UIColors.primary,
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
+                        color: UIColors.primary,
+                        borderRadius: BorderRadius.circular(8.0),
+                        boxShadow: [
+                          BoxShadow(
+                            color: UIColors.black.withOpacity(0.04),
+                            blurRadius: UISizes.square.r12,
+                            offset: const Offset(0, -4),
+                          ),
+                        ]),
                   ),
                 );
               },

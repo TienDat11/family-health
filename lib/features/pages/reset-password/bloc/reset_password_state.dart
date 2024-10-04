@@ -22,8 +22,8 @@ class ResetPasswordState extends BaseBlocState {
     return ResetPasswordState(
       errorMessage: null,
       isInitialLoading: false,
-      passwordMessage: null,
-      confirmPasswordMessage: null,
+      passwordMessage: Constants.kEmpty,
+      confirmPasswordMessage: Constants.kEmpty,
       isLoading: false,
     );
   }

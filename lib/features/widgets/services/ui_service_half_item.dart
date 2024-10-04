@@ -30,6 +30,13 @@ class UIServiceHalfItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: UIColors.white,
           borderRadius: BorderRadius.circular(UISizes.square.r16),
+          boxShadow: [
+            BoxShadow(
+              color: UIColors.black.withOpacity(0.04),
+              blurRadius: UISizes.square.r12,
+              offset: const Offset(0, -4),
+            ),
+          ],
         ),
         padding: EdgeInsets.all(UISizes.square.r4),
         child: Column(
@@ -100,26 +107,25 @@ class UIServiceHalfItem extends StatelessWidget {
                   ),
                   SizedBox(height: UISizes.height.h8),
                   Row(children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          UIText(
-                            title: context.onlyFrom,
-                            titleColor: UIColors.title,
-                            titleSize: UISizes.font.sp10,
-                            fontWeight: FontWeight.w300,
-                            fontStyle: FontStyle.italic,
-                          ),
-                          UIText(
-                            title: context.vnd("500"),
-                            titleColor: UIColors.primaryColor,
-                            titleSize: UISizes.font.sp16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ],
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        UIText(
+                          title: context.onlyFrom,
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp10,
+                          fontWeight: FontWeight.w300,
+                          fontStyle: FontStyle.italic,
+                        ),
+                        UIText(
+                          title: context.vnd("500"),
+                          titleColor: UIColors.primary,
+                          titleSize: UISizes.font.sp16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ],
                     ),
+                    const Spacer(),
                     Container(
                       width: UISizes.square.r24,
                       height: UISizes.square.r24,

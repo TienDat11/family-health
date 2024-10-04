@@ -16,6 +16,13 @@ class UIPromotionItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: UIColors.white,
         borderRadius: BorderRadius.circular(UISizes.square.r16),
+        boxShadow: [
+          BoxShadow(
+            color: UIColors.black.withOpacity(0.04),
+            blurRadius: UISizes.square.r12,
+            offset: const Offset(0, -4),
+          ),
+        ],
       ),
       padding: EdgeInsets.symmetric(
         vertical: UISizes.height.h12,

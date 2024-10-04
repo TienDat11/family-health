@@ -29,6 +29,13 @@ class UITechnicianHalfItem extends StatelessWidget {
         color: isSelected ? UIColors.lightBlue50 : UIColors.white,
         borderRadius: BorderRadius.circular(UISizes.square.r16),
         border: isSelected ? selectedBorder : border,
+        boxShadow: [
+          BoxShadow(
+            color: UIColors.black.withOpacity(0.04),
+            blurRadius: UISizes.square.r12,
+            offset: const Offset(0, -4),
+          )
+        ],
       ),
       child: Column(children: [
         Stack(

@@ -17,6 +17,7 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
@@ -99,11 +100,19 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             context.router.push(const ServiceDetailRoute());
           },
         ),
-        const HomeNearbyTechnicianList(),
         const HomePackageList(),
+        HomeNearbyTechnicianList(
+          onAddressChanged: _onAddressChanged,
+        ),
         const HomePromotionList(),
       ],
     );
+  }
+
+  void _onAddressChanged() {
+    ChangeCurrentAddressDialog()
+      ..initialize(context: context)
+      ..show();
   }
 
   @override

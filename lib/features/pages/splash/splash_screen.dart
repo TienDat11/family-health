@@ -32,7 +32,9 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     _bloc = featureLocator();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(SplashInitialEvent(onInitialSuccess: onNavigateToMainScreen));
+      _bloc.add(SplashInitialEvent(
+        onInitialSuccess: onNavigateToMainScreen,
+      ));
     });
   }
 

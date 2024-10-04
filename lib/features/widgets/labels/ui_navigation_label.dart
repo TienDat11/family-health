@@ -11,6 +11,7 @@ class UINavigationLabel extends StatelessWidget {
   final VoidCallback? onNavigate;
   final VoidCallback? onPressed;
   final bool hasBottomBorder;
+  final Color? backgroundColor;
 
   const UINavigationLabel.navigate({
     super.key,
@@ -19,6 +20,7 @@ class UINavigationLabel extends StatelessWidget {
     this.onPressed,
     required this.onNavigate,
     this.hasBottomBorder = true,
+    this.backgroundColor,
   });
 
   const UINavigationLabel({
@@ -28,6 +30,7 @@ class UINavigationLabel extends StatelessWidget {
     required this.onPressed,
     this.onNavigate,
     this.hasBottomBorder = true,
+    this.backgroundColor,
   });
 
   @override
@@ -35,13 +38,16 @@ class UINavigationLabel extends StatelessWidget {
     return GestureDetector(
       onTap: onNavigate ?? onPressed,
       child: Container(
-        decoration: !hasBottomBorder
-            ? null
-            : BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(width: 1.0, color: UIColors.enableBorder),
-                ),
-              ),
+        decoration: BoxDecoration(
+          color: backgroundColor ?? UIColors.background,
+          border: !hasBottomBorder
+              ? null
+              : Border(
+                  bottom: BorderSide(
+                  width: 1.0,
+                  color: UIColors.enableBorder,
+                )),
+        ),
         height: UISizes.height.h56,
         child: Row(
           children: [
