@@ -49,18 +49,21 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                   ),
                   UINavigationLabel.navigate(
                     title: context.infoNContact,
+                    backgroundColor: UIColors.white,
                     onNavigate: () {
                       context.router.push(const ProfileEditRoute());
                     },
                   ),
                   UINavigationLabel.navigate(
                     title: context.address,
+                    backgroundColor: UIColors.white,
                     onNavigate: () {
                       context.router.push(const ProfileAddressRoute());
                     },
                   ),
                   UINavigationLabel.navigate(
                     title: context.password,
+                    backgroundColor: UIColors.white,
                     onNavigate: () {
                       context.router.push(const ProfileChangePasswordRoute());
                     },
@@ -89,6 +92,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                   ),
                   UINavigationLabel.navigate(
                     title: context.qrCodeManagement,
+                    backgroundColor: UIColors.white,
                     onNavigate: () {
                       context.router.push(const ProfileQrCodeRoute());
                     },

@@ -11,4 +11,5 @@ class ApiEndpoints {
 
   // Profile Endpoints
   static const String profile = "/users/me";
+  static String changePassword(String userId) => "/users/$userId/password";
 }

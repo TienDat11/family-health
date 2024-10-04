@@ -4,5 +4,7 @@ class SplashEvent extends BaseEvent {}
 
 class SplashInitialEvent extends SplashEvent {
   final VoidCallback? onInitialSuccess;
-  SplashInitialEvent({this.onInitialSuccess});
+  SplashInitialEvent({
+    this.onInitialSuccess,
+  });
 }

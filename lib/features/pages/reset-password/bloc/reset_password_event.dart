@@ -1,6 +1,6 @@
 part of 'reset_password_bloc.dart';
 
-sealed class ResetPasswordEvent {}
+sealed class ResetPasswordEvent extends BaseEvent {}
 
 class ValidateChanged extends ResetPasswordEvent {
   final String? passwordMessage;

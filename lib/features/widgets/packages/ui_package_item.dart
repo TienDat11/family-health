@@ -13,21 +13,22 @@ class UIPackageItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: UIColors.white,
         borderRadius: BorderRadius.circular(UISizes.square.r16),
+        boxShadow: [
+          BoxShadow(
+            color: UIColors.black.withOpacity(0.04),
+            blurRadius: UISizes.square.r12,
+            offset: const Offset(0, -4),
+          ),
+        ],
       ),
       child: Row(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(UISizes.square.r12),
-            ),
-            clipBehavior: Clip.hardEdge,
-            child: CachedNetworkImage(
-              imageUrl:
-                  "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-              height: UISizes.height.h96,
-              width: UISizes.width.w120,
-              fit: BoxFit.cover,
-            ),
+          BorderImage.network(
+            url:
+                "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
+            heightImage: UISizes.height.h96,
+            widthImage: UISizes.width.w120,
+            borderRadius: UISizes.square.r12,
           ),
           SizedBox(width: UISizes.width.w10),
           Expanded(
@@ -43,6 +44,7 @@ class UIPackageItem extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.text,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   SizedBox(height: UISizes.height.h4),
                   Row(
@@ -81,6 +83,7 @@ class UIPackageItem extends StatelessWidget {
                         height: UISizes.square.r12,
                         width: UISizes.square.r12,
                       ),
+                      SizedBox(width: UISizes.width.w4),
                       UIText(
                         title: "4,8",
                         fontWeight: FontWeight.w400,
@@ -89,42 +92,44 @@ class UIPackageItem extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: UISizes.height.h8),
+                  SizedBox(height: UISizes.height.h10),
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            UIText(
-                              title: context.onlyFrom,
-                              titleColor: UIColors.discountPrice,
-                              titleSize: UISizes.font.sp10,
-                              fontWeight: FontWeight.w300,
-                              fontStyle: FontStyle.italic,
-                            ),
-                            Row(
-                              children: [
-                                UIText(
-                                  title: context.vnd("1000"),
-                                  titleColor: UIColors.primaryColor,
-                                  titleSize: UISizes.font.sp16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                SizedBox(width: UISizes.width.w8),
-                                UIText(
-                                  title: context.vnd("1000"),
-                                  titleColor: UIColors.discountPrice,
-                                  titleSize: UISizes.font.sp14,
-                                  fontWeight: FontWeight.w300,
-                                  fontStyle: FontStyle.italic,
-                                  decoration: TextDecoration.lineThrough,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          UIText(
+                            title: context.onlyFrom,
+                            titleColor: UIColors.discountPrice,
+                            titleSize: UISizes.font.sp10,
+                            fontWeight: FontWeight.w300,
+                            fontStyle: FontStyle.italic,
+                          ),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              UIText(
+                                title: context.vnd("750.000"),
+                                titleColor: UIColors.primaryColor,
+                                titleSize: UISizes.font.sp16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              SizedBox(width: UISizes.width.w8),
+                              UIText(
+                                title: context.vnd("1.000.000"),
+                                titleColor: UIColors.discountPrice,
+                                titleSize: UISizes.font.sp14,
+                                fontWeight: FontWeight.w300,
+                                fontStyle: FontStyle.italic,
+                                decoration: TextDecoration.lineThrough,
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
+                      SizedBox(width: UISizes.width.w8),
+                      const Spacer(),
                       Container(
                         height: UISizes.square.r24,
                         width: UISizes.square.r24,

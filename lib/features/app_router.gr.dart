@@ -49,7 +49,7 @@ import 'package:glasses/features/pages/profile-qr/profile_qr_code_screen.dart'
     as _i30;
 import 'package:glasses/features/pages/profile/profile_address_screen.dart'
     as _i25;
-import 'package:glasses/features/pages/profile/profile_change_password_screen.dart'
+import 'package:glasses/features/pages/change-password/profile_change_password_screen.dart'
     as _i26;
 import 'package:glasses/features/pages/profile/profile_edit_screen.dart'
     as _i28;

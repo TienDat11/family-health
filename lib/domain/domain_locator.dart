@@ -42,4 +42,10 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+
+  domainLocator.registerLazySingleton<ChangePasswordUseCase>(() {
+    return ChangePasswordUseCase(
+      repository: dataLocator(),
+    );
+  });
 }

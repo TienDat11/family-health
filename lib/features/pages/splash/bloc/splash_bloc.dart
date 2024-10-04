@@ -29,12 +29,17 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
     final accessToken = localStorage.getAccessToken();
     final refreshToken = localStorage.getRefreshToken();
     if (!accessToken.isNullOrEmpty && !refreshToken.isNullOrEmpty) {
-      fetchRefreshToken.setParams(RefreshTokenCredentials(
-        accessToken: accessToken!,
-        refreshToken: refreshToken!,
-      ));
-      await fetchRefreshToken.exec();
-      event.onInitialSuccess?.call();
+      try {
+        fetchRefreshToken.setParams(RefreshTokenCredentials(
+          accessToken: accessToken!,
+          refreshToken: refreshToken!,
+        ));
+        await fetchRefreshToken.exec();
+        event.onInitialSuccess?.call();
+      } catch (e) {
+        localStorage.clear();
+        emit(state.copyWith(isInitialLoading: false));
+      }
     } else {
       emit(state.copyWith(isInitialLoading: false));
     }

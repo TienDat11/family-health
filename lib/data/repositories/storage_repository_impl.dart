@@ -32,4 +32,9 @@ class StorageRepositoryImpl extends StorageRepository {
   void setRefreshToken(String refreshToken) {
     preferences.setString(kRefreshTokenKey, refreshToken);
   }
+
+  @override
+  void clear() {
+    preferences.clear();
+  }
 }

@@ -3,4 +3,5 @@ abstract class StorageRepository {
   String? getRefreshToken();
   void setAccessToken(String accessToken);
   void setRefreshToken(String refreshToken);
+  void clear();
 }
