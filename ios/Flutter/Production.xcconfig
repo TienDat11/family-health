@@ -1,5 +1,5 @@
 #include "Generated.xcconfig"
 
 FLUTTER_TARGET=$FLUTTER_APPLICATION_PATH/lib/main.dart
-BUNDLE_IDENTIFIER=com.hifiveplus.familyhealth
+BUNDLE_IDENTIFIER=com.hifiveplus.familyhealth.prd
 BUNDLE_DISPLAY_NAME=Family Health
