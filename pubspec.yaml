@@ -72,6 +72,7 @@ dev_dependencies:
   # for creating api models => https://pub.dev/packages/json_serializable
   json_serializable: ^6.8.0
   freezed: ^2.5.2
+  intl_utils: ^2.8.7
 
 flutter:
   generate: true

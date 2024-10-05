@@ -39,7 +39,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m7(numOfServices) => "${numOfServices} dịch vụ";
 
-  static String m8(numOfMoney) => "${numOfMoney} đ";
+  static String m8(field) => "Đã gửi ${field}";
+
+  static String m9(field) => "Đã gửi ${field} giờ trước";
+
+  static String m10(field) => "Đã gửi ${field} phút trước";
+
+  static String m11(numOfMoney) => "${numOfMoney} đ";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -48,6 +54,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Cài đặt tài khoản"),
         "accumulatedPoints":
             MessageLookupByLibrary.simpleMessage("Điểm tích luỹ"),
+        "active": MessageLookupByLibrary.simpleMessage("Đang hoạt động"),
         "addNewAddress":
             MessageLookupByLibrary.simpleMessage("Thêm địa chỉ mới"),
         "addNewConfirm": MessageLookupByLibrary.simpleMessage("Xác nhận thêm"),
@@ -107,6 +114,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirm": MessageLookupByLibrary.simpleMessage("Xác nhận"),
         "confirmCancelOrder":
             MessageLookupByLibrary.simpleMessage("Xác nhận huỷ đơn hàng"),
+        "confirmDeleteConversationDescription":
+            MessageLookupByLibrary.simpleMessage(
+                "Bạn có chắc chắn muốn xoá cuộc trò chuyện này không?"),
+        "confirmDeleteConversationTitle":
+            MessageLookupByLibrary.simpleMessage("Xoá cuộc trò chuyện"),
         "confirmOTPCode":
             MessageLookupByLibrary.simpleMessage("Xác nhận Mã OTP"),
         "confirmPassword":
@@ -120,6 +132,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Địa chỉ hiện tại"),
         "customerReview":
             MessageLookupByLibrary.simpleMessage("Đánh giá của khách hàng"),
+        "delete": MessageLookupByLibrary.simpleMessage("Xoá"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("Xoá địa chỉ"),
         "depositForPreOrder": m1,
         "description": MessageLookupByLibrary.simpleMessage("Mô tả"),
@@ -131,6 +144,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "dontWannaUseService": MessageLookupByLibrary.simpleMessage(
             "Không muốn sử dụng dịch vụ này nữa"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "enterMessage": MessageLookupByLibrary.simpleMessage("Nhập tin nhắn"),
         "enterTheOTPCode": m2,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Nhập số điện thoại đã đăng ký của bạn dưới đây để nhận mã OTP đặt lại mật khẩu."),
@@ -146,6 +160,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "friday": MessageLookupByLibrary.simpleMessage("Thứ 6"),
         "fullName": MessageLookupByLibrary.simpleMessage("Họ & tên"),
         "gender": MessageLookupByLibrary.simpleMessage("Giới tính"),
+        "goBack": MessageLookupByLibrary.simpleMessage("Quay lại"),
         "helloWorld": MessageLookupByLibrary.simpleMessage("Xin chào!"),
         "home": MessageLookupByLibrary.simpleMessage("Trang chủ"),
         "inProgress": MessageLookupByLibrary.simpleMessage("Đang thực hiện"),
@@ -166,6 +181,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("VÒNG QUAY MAY MẮN"),
         "luckyNumberManagement":
             MessageLookupByLibrary.simpleMessage("Số may mắn"),
+        "messages": MessageLookupByLibrary.simpleMessage("Tin nhắn"),
         "monday": MessageLookupByLibrary.simpleMessage("Thứ 2"),
         "monthlyCombo":
             MessageLookupByLibrary.simpleMessage("Combo tháng của bạn"),
@@ -247,6 +263,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "saved": MessageLookupByLibrary.simpleMessage("Đã lưu"),
         "savingTitle":
             MessageLookupByLibrary.simpleMessage("TÍCH TIỂU THÀNH ĐẠI"),
+        "search": MessageLookupByLibrary.simpleMessage("Tìm kiếm"),
         "seeMoreComments":
             MessageLookupByLibrary.simpleMessage("Xem thêm bình luận"),
         "selectCalendar": MessageLookupByLibrary.simpleMessage("Chọn lịch"),
@@ -255,6 +272,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "selected": MessageLookupByLibrary.simpleMessage("Đã chọn"),
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Gửi thông tin"),
+        "sent": MessageLookupByLibrary.simpleMessage("Đã gửi"),
+        "sentDate": m8,
+        "sentHoursAgo": m9,
+        "sentMinutesAgo": m10,
         "serveTime": MessageLookupByLibrary.simpleMessage("Giờ phục vụ"),
         "service": MessageLookupByLibrary.simpleMessage("Dịch vụ"),
         "servicePrice":
@@ -282,6 +303,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalPrice": MessageLookupByLibrary.simpleMessage("Tồng thanh toán"),
         "transactionHistories":
             MessageLookupByLibrary.simpleMessage("Lịch sử giao dịch"),
+        "transactionHistory":
+            MessageLookupByLibrary.simpleMessage("Lịch sử giao dịch"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Thứ 3"),
         "urgent": MessageLookupByLibrary.simpleMessage("Có việc gấp"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
@@ -291,7 +314,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "viewOrder": MessageLookupByLibrary.simpleMessage("Xem đơn hàng"),
         "viewOrderJourney":
             MessageLookupByLibrary.simpleMessage("Xem hành trình đơn hàng"),
-        "vnd": m8,
+        "viewed": MessageLookupByLibrary.simpleMessage("Đã xem"),
+        "vnd": m11,
         "voucher": MessageLookupByLibrary.simpleMessage("Voucher"),
         "voucherManagement": MessageLookupByLibrary.simpleMessage("Voucher"),
         "wednesday": MessageLookupByLibrary.simpleMessage("Thứ 4"),

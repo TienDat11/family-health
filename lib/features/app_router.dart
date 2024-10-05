@@ -82,6 +82,7 @@ class AppRouter extends RootStackRouter {
         path: '/wallet-withdraw-success',
       ),
       AutoRoute(page: PaymentAddressRoute.page, path: '/payment-addresses'),
+      AutoRoute(page: ConversationRoute.page, path: '/conversation'),
       AutoRoute(page: FavoriteRoute.page, path: '/favorite'),
       AutoRoute(
         page: HistoriesTransactionRoute.page,
@@ -95,6 +96,7 @@ class AppRouter extends RootStackRouter {
           AutoRoute(page: ServiceListRoute.page, path: 'services'),
           AutoRoute(page: OrderRoute.page, path: 'orders'),
           AutoRoute(page: NotificationRoute.page, path: 'notifications'),
+          AutoRoute(page: ChatRoute.page, path: 'chats'),
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
         ],
       ),

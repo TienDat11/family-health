@@ -196,6 +196,29 @@
   "payAfterUsingTheService": "Thanh toán sau khi sử dụng dịch vụ",
   "confirmPayment": "Xác nhận đặt đơn",
   "cart": "Giỏ hàng",
+  "messages": "Tin nhắn",
+  "transactionHistory": "Lịch sử giao dịch",
+  "delete": "Xoá",
+  "search": "Tìm kiếm",
+  "goBack": "Quay lại",
+  "confirmDeleteConversationTitle": "Xoá cuộc trò chuyện",
+  "confirmDeleteConversationDescription": "Bạn có chắc chắn muốn xoá cuộc trò chuyện này không?",
+  "enterMessage": "Nhập tin nhắn",
+  "active": "Đang hoạt động",
+  "sentMinutesAgo": "Đã gửi {field} phút trước",
+  "@sentMinutesAgo": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sentHoursAgo": "Đã gửi {field} giờ trước",
+  "@sentHoursAgo": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sentDate": "Đã gửi {field}",
+  "@sentDate": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sent": "Đã gửi",
+  "viewed": "Đã xem",
   "accountSettings": "Cài đặt tài khoản",
   "monthlyCombo": "Combo tháng của bạn",
   "paymentManagement": "Quản lý thanh toán",

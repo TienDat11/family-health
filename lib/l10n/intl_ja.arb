@@ -196,6 +196,29 @@
   "payAfterUsingTheService": "サービス利用後に支払う",
   "confirmPayment": "注文を確認",
   "cart": "カート",
+  "messages": "メッセージ",
+  "transactionHistory": "取引履歴",
+  "delete": "削除",
+  "search": "検索",
+  "goBack": "戻る",
+  "confirmDeleteConversationTitle": "会話を削除する",
+  "confirmDeleteConversationDescription": "この会話を削除してもよろしいですか？",
+  "enterMessage": "メッセージを入力",
+  "active": "アクティブ",
+  "sentMinutesAgo": "{field}分前に送信",
+  "@sentMinutesAgo": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sentHoursAgo": "{field}時間前に送",
+  "@sentHoursAgo": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sentDate": "送信済み {field}",
+  "@sentDate": {
+    "placeholders": { "field": { "type": "String" } }
+  },
+  "sent": "送信済み",
+  "viewed": "閲覧済み",
   "accountSettings": "アカウント設定",
   "monthlyCombo": "月間コンボ",
   "paymentManagement": "支払い管理",

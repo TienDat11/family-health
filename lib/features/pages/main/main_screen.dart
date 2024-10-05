@@ -16,21 +16,11 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
   final authRoutes = const [
     HomeRoute(),
     ServiceListRoute(),
     OrderRoute(),
-    NotificationRoute(),
+    ChatRoute(),
     ProfileRoute()
   ];
 

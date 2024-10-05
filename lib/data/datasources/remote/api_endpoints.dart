@@ -8,7 +8,7 @@ class ApiEndpoints {
   // Feature Endpoints
   static const String banners = "$api/banners";
   static const String services = "$api/services";
-
+  static const String chat = "$api/chat";
   // Profile Endpoints
   static const String profile = "/users/me";
   static String changePassword(String userId) => "/users/$userId/password";

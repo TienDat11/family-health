@@ -50,7 +50,16 @@ class UISvgs {
   static const String fullMinusSvg = "assets/svgs/minus.svg";
   static const String filledInfoSvg = "assets/svgs/info_filled.svg";
   static const String deleteOutlineSvg = "assets/svgs/delete_outline.svg";
-
+  static const String homeSvg = "assets/svgs/home.svg";
+  static const String homeActiveSvg = "assets/svgs/home_active.svg";
+  static const String categorySvg = "assets/svgs/category.svg";
+  static const String categoryActiveSvg = "assets/svgs/category_active.svg";
+  static const String profileSvg = "assets/svgs/profile.svg";
+  static const String profileActiveSvg = "assets/svgs/profile_active.svg";
+  static const String chatSvg = "assets/svgs/chat.svg";
+  static const String chatActiveSvg = "assets/svgs/chat_active.svg";
+  static const String bagSvg = "assets/svgs/bag.svg";
+  static const String sendSvg = "assets/svgs/send.svg";
   // profile
   static const String accountSettingSvg = "assets/svgs/account_settings.svg";
   static const String comboManagementSvg = "assets/svgs/combo.svg";

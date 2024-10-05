@@ -51,6 +51,7 @@ class UIText extends StatelessWidget {
     return Text(
       title,
       textAlign: textAlign,
+      overflow: overflow,
       maxLines: maxLines,
       style: TextStyle(
         overflow: overflow,

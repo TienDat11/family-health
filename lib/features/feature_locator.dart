@@ -1,6 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/domain_locator.dart';
+import 'package:glasses/features/pages/chat/bloc/chat_bloc.dart';
+import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
@@ -57,6 +59,21 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<ServiceListBloc>(
     () => ServiceListBloc(fetchServiceListUseCase: domainLocator()),
+  );
+
+  featureLocator.registerFactory<ChatBloc>(
+    () => ChatBloc(
+      fetchChatListUseCase: domainLocator(),
+      deleteConversationUseCase: domainLocator(),
+      searchConversationUseCase: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<ConversationBloc>(
+    () => ConversationBloc(
+      sendMessageUseCase: domainLocator(),
+      fetchConversationUseCase: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<ProfileBloc>(

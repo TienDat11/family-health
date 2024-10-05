@@ -4,6 +4,7 @@ import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
+import 'package:glasses/domain/usecases/chat_usecase.dart';
 
 final domainLocator = GetIt.instance;
 void setupDomainLocator() {
@@ -39,6 +40,36 @@ void setupDomainLocator() {
 
   domainLocator.registerLazySingleton<FetchServiceListUseCase>(() {
     return FetchServiceListUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FetchChatListUseCase>(() {
+    return FetchChatListUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<DeleteConversationUseCase>(() {
+    return DeleteConversationUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<SearchConversationUseCase>(() {
+    return SearchConversationUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<SendMessageUseCase>(() {
+    return SendMessageUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FetchConversationUseCase>(() {
+    return FetchConversationUseCase(
       repository: dataLocator(),
     );
   });
