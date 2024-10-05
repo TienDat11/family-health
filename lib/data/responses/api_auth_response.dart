@@ -5,18 +5,27 @@ part 'api_auth_response.g.dart';
 
 @freezed
 @JsonSerializable(genericArgumentFactories: true)
-class ApiAuthResponse<T> with _$ApiAuthResponse<T> {
-  factory ApiAuthResponse({
-    @JsonKey(name: 'result') required String result,
-    @JsonKey(name: 'code') required String code,
-    @JsonKey(name: 'message') String? message,
-    @JsonKey(name: 'refresh_token') required String refreshToken,
-    @JsonKey(name: 'access_token') required String accessToken,
-    @JsonKey(name: 'user') T? user,
-  }) = _ApiAuthResponse<T>;
+class ApiRegisterResponse with _$ApiRegisterResponse {
+  factory ApiRegisterResponse({
+    @JsonKey(name: 'message') required String message,
+    @JsonKey(name: 'data') required ApiRegisterData data,
+  }) = _ApiRegisterResponse;
 
-  factory ApiAuthResponse.fromJson(
-      Map<String, dynamic> json, T Function(Object? json) fromJsonT) {
-    return _$ApiAuthResponseFromJson<T>(json, fromJsonT);
+  factory ApiRegisterResponse.fromJson(Map<String, dynamic> json) {
+    return _$ApiRegisterResponseFromJson(json);
+  }
+}
+
+@freezed
+@JsonSerializable(genericArgumentFactories: true)
+class ApiRegisterData with _$ApiRegisterData {
+  factory ApiRegisterData({
+    @JsonKey(name: '_id') required String id,
+    @JsonKey(name: 'username') required String username,
+    @JsonKey(name: 'role') required String role,
+  }) = _ApiRegisterData;
+
+  factory ApiRegisterData.fromJson(Map<String, dynamic> json) {
+    return _$ApiRegisterDataFromJson(json);
   }
 }

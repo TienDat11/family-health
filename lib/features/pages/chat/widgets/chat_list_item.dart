@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:glasses/domain/entities/chat_list_item_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
-import 'package:glasses/features/shared/ui_strings.dart';
-import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:intl/intl.dart';
 
@@ -25,46 +23,29 @@ class ChatListItem extends StatefulWidget {
 class _ChatListItemState extends State<ChatListItem> {
   @override
   Widget build(BuildContext context) {
-    return Material(
+    return Container(
       color: UIColors.white,
-      child: InkWell(
-        onTap: () => widget.onTap(widget.chatListItemEntity),
-        child: Dismissible(
-          key: ValueKey<String>(widget.chatListItemEntity.id),
-          direction: DismissDirection.endToStart,
-          onDismissed: (_) => widget.onDeleted(widget.chatListItemEntity.id),
-          confirmDismiss: (direction) async {
-            final confirmDialog = ConfirmDeleteConversationDialog()
-              ..initialize(context: context);
-            return (await confirmDialog.show()) as bool?;
-          },
-          background: Container(
-            padding: EdgeInsets.only(right: UISizes.width.w27),
-            alignment: Alignment.centerRight,
-            color: UIColors.red600,
-            child: UIText(
-              title: context.delete,
-              fontWeight: FontWeight.w600,
-              titleColor: UIColors.white,
-            ),
-          ),
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(
-              vertical: UISizes.width.w13,
-              horizontal: UISizes.width.w16,
-            ),
+      padding: EdgeInsets.symmetric(
+        vertical: UISizes.height.h12,
+        horizontal: UISizes.width.w16,
+      ),
+      child: Row(
+        children: [
+          Expanded(
             child: Row(
-              mainAxisSize: MainAxisSize.min,
               children: [
                 _buildAvatar(),
                 SizedBox(width: UISizes.width.w12),
-                _buildChatInfo(context),
-                if (!widget.chatListItemEntity.isRead) _buildActiveIcon(),
+                Expanded(child: _buildChatInfo(context)),
+                SizedBox(width: UISizes.width.w12),
               ],
             ),
           ),
-        ),
+          Visibility(
+            visible: !widget.chatListItemEntity.isRead,
+            child: _buildActiveIcon(),
+          ),
+        ],
       ),
     );
   }
@@ -80,58 +61,61 @@ class _ChatListItemState extends State<ChatListItem> {
             widget.chatListItemEntity.profileImageUrl,
           ),
         ),
-        if (widget.chatListItemEntity.isOnline)
-          CircleAvatar(
+        Visibility(
+          visible: widget.chatListItemEntity.isOnline,
+          child: CircleAvatar(
             radius: UISizes.width.w6,
             backgroundColor: UIColors.white,
             child: CircleAvatar(
               radius: UISizes.width.w4,
               backgroundColor: UIColors.green400,
             ),
-          )
+          ),
+        )
       ],
     );
   }
 
   Widget _buildChatInfo(BuildContext context) {
-    return Flexible(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          UIText(
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            title: widget.chatListItemEntity.senderName,
-            fontWeight: FontWeight.w600,
-            titleSize: UISizes.font.sp16,
-          ),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: UIText(
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  titleColor: UIColors.title,
-                  title: widget.chatListItemEntity.message,
-                  fontWeight: FontWeight.w600,
-                  titleSize: UISizes.font.sp14,
-                ),
-              ),
-              SizedBox(width: UISizes.width.w2),
-              UIText(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        UIText(
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          title: widget.chatListItemEntity.senderName,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp16,
+        ),
+        SizedBox(height: UISizes.height.h4),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: UIText(
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                title: formatDateTime(context, widget.chatListItemEntity.time),
-                titleColor: UIColors.hint,
-                fontWeight: FontWeight.w400,
-                fontStyle: FontStyle.italic,
+                titleColor: UIColors.title,
+                title: widget.chatListItemEntity.message,
+                fontWeight: widget.chatListItemEntity.isRead
+                    ? FontWeight.w400
+                    : FontWeight.w600,
                 titleSize: UISizes.font.sp14,
               ),
-            ],
-          )
-        ],
-      ),
+            ),
+            SizedBox(width: UISizes.width.w2),
+            UIText(
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              title: formatDateTime(context, widget.chatListItemEntity.time),
+              titleColor: UIColors.hint,
+              fontWeight: FontWeight.w400,
+              fontStyle: FontStyle.italic,
+              titleSize: UISizes.font.sp14,
+            ),
+          ],
+        )
+      ],
     );
   }
 

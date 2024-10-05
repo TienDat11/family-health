@@ -25,7 +25,7 @@ class _BannerSliderState extends State<BannerSlider> {
   @override
   Widget build(BuildContext context) {
     final carouselOptions = CarouselOptions(
-      height: 200,
+      height: UISizes.height.h140,
       aspectRatio: 16 / 9,
       viewportFraction: 1.0,
       initialPage: _initialPage,
@@ -58,9 +58,15 @@ class _BannerSliderState extends State<BannerSlider> {
                   padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.red,
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
+                        color: UIColors.primary,
+                        borderRadius: BorderRadius.circular(8.0),
+                        boxShadow: [
+                          BoxShadow(
+                            color: UIColors.black.withOpacity(0.04),
+                            blurRadius: UISizes.square.r12,
+                            offset: const Offset(0, -4),
+                          ),
+                        ]),
                   ),
                 );
               },

@@ -48,7 +48,11 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("アカウント"),
+        "accountSettings": MessageLookupByLibrary.simpleMessage("アカウント設定"),
+        "accumulatedPoints": MessageLookupByLibrary.simpleMessage("累積ポイント"),
         "active": MessageLookupByLibrary.simpleMessage("アクティブ"),
+        "addNewAddress": MessageLookupByLibrary.simpleMessage("新しい住所を追加"),
+        "addNewConfirm": MessageLookupByLibrary.simpleMessage("追加を確認"),
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("新しい支払い方法を追加"),
         "additionalChargeFree": m0,
@@ -88,6 +92,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "clearAllFilter": MessageLookupByLibrary.simpleMessage("クリア"),
         "client": MessageLookupByLibrary.simpleMessage("クライアント"),
         "collaborator": MessageLookupByLibrary.simpleMessage("協力者"),
+        "commissionPolicy": MessageLookupByLibrary.simpleMessage("コミッションポリシー"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("この注文についてクレームをつける"),
         "completed": MessageLookupByLibrary.simpleMessage("完了"),
@@ -108,6 +113,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentAddress": MessageLookupByLibrary.simpleMessage("現在の住所"),
         "customerReview": MessageLookupByLibrary.simpleMessage("顧客のレビュー"),
         "delete": MessageLookupByLibrary.simpleMessage("削除"),
+        "deleteAddress": MessageLookupByLibrary.simpleMessage("住所を削除"),
         "depositForPreOrder": m1,
         "description": MessageLookupByLibrary.simpleMessage("説明"),
         "didNotReceiveTheOTPCode":
@@ -125,6 +131,8 @@ class MessageLookup extends MessageLookupByLibrary {
                 "パスワードリセットのOTPを受け取るために、登録済みの電話番号を入力してください。"),
         "errorEmpty": m3,
         "expertise": MessageLookupByLibrary.simpleMessage("専門知識"),
+        "familyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレット"),
         "filter": MessageLookupByLibrary.simpleMessage("フィルター"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),
         "forgotYourPassword":
@@ -136,6 +144,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "helloWorld": MessageLookupByLibrary.simpleMessage("おはよう!"),
         "home": MessageLookupByLibrary.simpleMessage("ホーム"),
         "inProgress": MessageLookupByLibrary.simpleMessage("進行中"),
+        "infoNContact": MessageLookupByLibrary.simpleMessage("情報 & 連絡先"),
         "invalidCredentials":
             MessageLookupByLibrary.simpleMessage("ユーザー名またはパスワードが間違っています。"),
         "invalidEmail":
@@ -146,10 +155,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("電話番号が無効です。再入力してください。"),
         "login": MessageLookupByLibrary.simpleMessage("ログイン"),
         "loginNow": MessageLookupByLibrary.simpleMessage("今すぐログイン"),
+        "logout": MessageLookupByLibrary.simpleMessage("ログアウト"),
         "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("ラッキースピン"),
+        "luckyNumberManagement":
+            MessageLookupByLibrary.simpleMessage("ラッキーナンバー管理"),
         "messages": MessageLookupByLibrary.simpleMessage("メッセージ"),
         "monday": MessageLookupByLibrary.simpleMessage("月曜日"),
+        "monthlyCombo": MessageLookupByLibrary.simpleMessage("月間コンボ"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新しいパスワード"),
+        "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
+            "住所が追加されていません。\n新しい住所を追加してください！"),
         "note": MessageLookupByLibrary.simpleMessage("注意:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
@@ -179,10 +194,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "paymentDetail": MessageLookupByLibrary.simpleMessage("支払い詳細"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("前払いが必要です"),
+        "paymentManagement": MessageLookupByLibrary.simpleMessage("支払い管理"),
         "paymentMethod": MessageLookupByLibrary.simpleMessage("支払方法"),
         "personalImageWarning":
             MessageLookupByLibrary.simpleMessage("少なくとも2枚の画像を追加してください"),
         "personalImages": MessageLookupByLibrary.simpleMessage("個人の画像を追加"),
+        "personalNSecurity":
+            MessageLookupByLibrary.simpleMessage("個人 & セキュリティ"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("電話番号"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("入力してください"),
         "pleaseReEnterTheNewPassword":
@@ -191,6 +209,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "profile": MessageLookupByLibrary.simpleMessage("プロフィール"),
         "promotion": MessageLookupByLibrary.simpleMessage("プロモーション"),
         "promotionPrice": MessageLookupByLibrary.simpleMessage("プロモーション"),
+        "qrCode": MessageLookupByLibrary.simpleMessage("QRコード"),
+        "qrCodeManagement": MessageLookupByLibrary.simpleMessage("個人QRコード管理"),
         "reOrder": MessageLookupByLibrary.simpleMessage("再注文"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("発生した問題の詳細"),
         "received": MessageLookupByLibrary.simpleMessage("受信済み"),
@@ -201,6 +221,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "resetPassword": MessageLookupByLibrary.simpleMessage("パスワードをリセット"),
         "reviewed": MessageLookupByLibrary.simpleMessage("レビュー済み"),
         "saturday": MessageLookupByLibrary.simpleMessage("土曜日"),
+        "save": MessageLookupByLibrary.simpleMessage("保存"),
+        "saveEdit": MessageLookupByLibrary.simpleMessage("編集を保存"),
+        "saved": MessageLookupByLibrary.simpleMessage("保存済み"),
         "savingTitle": MessageLookupByLibrary.simpleMessage("小さな貯金が大きくなる"),
         "search": MessageLookupByLibrary.simpleMessage("検索"),
         "seeMoreComments": MessageLookupByLibrary.simpleMessage("コメントをもっと見る"),
@@ -235,6 +258,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "time": MessageLookupByLibrary.simpleMessage("時間"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("合計金額"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("合計支払い"),
+        "transactionHistories": MessageLookupByLibrary.simpleMessage("取引履歴"),
         "transactionHistory": MessageLookupByLibrary.simpleMessage("取引履歴"),
         "tuesday": MessageLookupByLibrary.simpleMessage("火曜日"),
         "urgent": MessageLookupByLibrary.simpleMessage("緊急"),
@@ -247,6 +271,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "viewed": MessageLookupByLibrary.simpleMessage("閲覧済み"),
         "vnd": m11,
         "voucher": MessageLookupByLibrary.simpleMessage("バウチャー"),
+        "voucherManagement": MessageLookupByLibrary.simpleMessage("バウチャー管理"),
         "wednesday": MessageLookupByLibrary.simpleMessage("水曜日"),
         "whoAreYou": MessageLookupByLibrary.simpleMessage("あなたは誰ですか？"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("間違ったOTPコード"),

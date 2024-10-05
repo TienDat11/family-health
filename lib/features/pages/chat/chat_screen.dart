@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_swipe_action_cell/core/cell.dart';
 import 'package:glasses/domain/entities/chat_list_item_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -12,6 +13,8 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/app_bar/common_app_bar.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/features/widgets/headers/title_header.dart';
 import 'package:glasses/features/widgets/textfields/ui_search_text_field.dart';
 
 @RoutePage()
@@ -23,22 +26,21 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
-  late final _bloc = featureLocator.get<ChatBloc>();
+  late ChatBloc _bloc;
 
   @override
   void initState() {
-    _bloc.add(OnInitialize());
+    _bloc = featureLocator.get<ChatBloc>();
     super.initState();
+    _bloc.add(OnInitialize());
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _bloc,
-      child: BaseView(
-        appBar: CommonAppBar(title: context.transactionHistory),
-        body: _buildBody(),
-      ),
+    return BaseView.bloc(
+      bloc: _bloc,
+      header: TitleHeader(title: context.chat),
+      body: _buildBody(),
     );
   }
 
@@ -47,6 +49,7 @@ class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
       selector: (state) => state.chatList,
       builder: (context, chatList) {
         return ListView.builder(
+          padding: EdgeInsets.zero,
           itemBuilder: (context, index) {
             if (index == 0) {
               return Container(
@@ -57,10 +60,31 @@ class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
               );
             }
             final chatListItemEntity = chatList[index - 1];
-            return ChatListItem(
-              chatListItemEntity: chatListItemEntity,
-              onDeleted: (id) => deleteConversation(id),
-              onTap: tapChatListItem,
+            return SwipeActionCell(
+              backgroundColor: UIColors.white,
+              key: ObjectKey(index),
+              trailingActions: [
+                SwipeAction(
+                  widthSpace: UISizes.width.w56,
+                  title: "Xoá",
+                  style: TextStyle(
+                    fontSize: UISizes.font.sp14,
+                    color: UIColors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  onTap: (CompletionHandler handler) async {
+                    ConfirmDeleteConversationDialog()
+                      ..initialize(context: context)
+                      ..show();
+                  },
+                  color: UIColors.red500,
+                )
+              ],
+              child: ChatListItem(
+                chatListItemEntity: chatListItemEntity,
+                onDeleted: (id) => onDelete(id),
+                onTap: onItemClick,
+              ),
             );
           },
           itemCount: chatList.length + 1,
@@ -70,7 +94,7 @@ class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
   }
 
   @override
-  void deleteConversation(String id) {
+  void onDelete(String id) {
     _bloc.add(OnDeleteConversation(conversationId: id));
   }
 
@@ -80,7 +104,7 @@ class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
   }
 
   @override
-  void tapChatListItem(ChatListItemEntity chatListItemEntity) {
+  void onItemClick(ChatListItemEntity chatListItemEntity) {
     context.router.push(
       ConversationRoute(chatListItemEntity: chatListItemEntity),
     );

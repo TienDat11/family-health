@@ -1,6 +1,6 @@
 part of 'chat_bloc.dart';
 
-sealed class ChatEvent {}
+sealed class ChatEvent extends BaseEvent {}
 
 class OnInitialize extends ChatEvent {}
 

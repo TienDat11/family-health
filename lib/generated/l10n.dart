@@ -1670,16 +1670,6 @@ class S {
     );
   }
 
-  /// `Account`
-  String get account {
-    return Intl.message(
-      'Account',
-      name: 'account',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Transaction history`
   String get transactionHistory {
     return Intl.message(
@@ -1805,6 +1795,226 @@ class S {
     return Intl.message(
       'Viewed',
       name: 'viewed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account Settings`
+  String get accountSettings {
+    return Intl.message(
+      'Account Settings',
+      name: 'accountSettings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your Monthly Combo`
+  String get monthlyCombo {
+    return Intl.message(
+      'Your Monthly Combo',
+      name: 'monthlyCombo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment Management`
+  String get paymentManagement {
+    return Intl.message(
+      'Payment Management',
+      name: 'paymentManagement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Family Health Wallet`
+  String get familyHealthWallet {
+    return Intl.message(
+      'Family Health Wallet',
+      name: 'familyHealthWallet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved`
+  String get saved {
+    return Intl.message(
+      'Saved',
+      name: 'saved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Transaction Histories`
+  String get transactionHistories {
+    return Intl.message(
+      'Transaction Histories',
+      name: 'transactionHistories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accumulated Points`
+  String get accumulatedPoints {
+    return Intl.message(
+      'Accumulated Points',
+      name: 'accumulatedPoints',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Voucher`
+  String get voucherManagement {
+    return Intl.message(
+      'Voucher',
+      name: 'voucherManagement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lucky Number Management`
+  String get luckyNumberManagement {
+    return Intl.message(
+      'Lucky Number Management',
+      name: 'luckyNumberManagement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Commission Policy`
+  String get commissionPolicy {
+    return Intl.message(
+      'Commission Policy',
+      name: 'commissionPolicy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Logout`
+  String get logout {
+    return Intl.message(
+      'Logout',
+      name: 'logout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Personal & Security`
+  String get personalNSecurity {
+    return Intl.message(
+      'Personal & Security',
+      name: 'personalNSecurity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Information & Contact`
+  String get infoNContact {
+    return Intl.message(
+      'Information & Contact',
+      name: 'infoNContact',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `QR Code`
+  String get qrCode {
+    return Intl.message(
+      'QR Code',
+      name: 'qrCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Personal QR Code Management`
+  String get qrCodeManagement {
+    return Intl.message(
+      'Personal QR Code Management',
+      name: 'qrCodeManagement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get save {
+    return Intl.message(
+      'Save',
+      name: 'save',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You haven't added any addresses.\nPlease add a new one!`
+  String get notHaveAddressNPleaseAddNewOne {
+    return Intl.message(
+      'You haven\'t added any addresses.\nPlease add a new one!',
+      name: 'notHaveAddressNPleaseAddNewOne',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add New Address`
+  String get addNewAddress {
+    return Intl.message(
+      'Add New Address',
+      name: 'addNewAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm Addition`
+  String get addNewConfirm {
+    return Intl.message(
+      'Confirm Addition',
+      name: 'addNewConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete Address`
+  String get deleteAddress {
+    return Intl.message(
+      'Delete Address',
+      name: 'deleteAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save Edit`
+  String get saveEdit {
+    return Intl.message(
+      'Save Edit',
+      name: 'saveEdit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account`
+  String get account {
+    return Intl.message(
+      'Account',
+      name: 'account',
       desc: '',
       args: [],
     );

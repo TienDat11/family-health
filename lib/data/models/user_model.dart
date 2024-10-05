@@ -6,13 +6,19 @@ part 'user_model.g.dart';
 @freezed
 class UserModel with _$UserModel {
   factory UserModel({
-    @JsonKey(name: 'user_id') required int id,
-    @JsonKey(name: 'first_name') required String firstName,
-    @JsonKey(name: 'last_name') required String lastName,
-    @JsonKey(name: 'user_email') required String email,
-    @JsonKey(name: 'created_at') required String createdAt,
-    @JsonKey(name: 'updated_at') required String updatedAt,
-    @JsonKey(name: 'is_disabled') required bool isDisabled,
+    @JsonKey(name: '_id') required String id,
+    @JsonKey(name: 'fullName') required String fullName,
+    @JsonKey(name: 'role') required String role,
+    @JsonKey(name: 'email') required String email,
+    @JsonKey(name: 'phone') required String phone,
+    @JsonKey(name: 'address') required String? address,
+    @JsonKey(name: 'referralCode') required String? referralCode,
+    @JsonKey(name: 'createdAt') required String createdAt,
+    @JsonKey(name: 'updatedAt') required String updatedAt,
+    @JsonKey(name: 'gender') required String gender,
+    @JsonKey(name: 'username') required String username,
+    @JsonKey(name: 'isVerify') required bool isVerify,
+    @JsonKey(name: 'lastLogin') required String lastLogin,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>

@@ -31,4 +31,5 @@ class UIFontSizes {
   double get sp28 => 28.sp;
   double get sp29 => 29.sp;
   double get sp30 => 30.sp;
+  double get sp32 => 32.sp;
 }

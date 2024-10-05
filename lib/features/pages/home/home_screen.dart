@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
@@ -16,12 +17,13 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 mixin HomeScreenInterface {
-  void navigateToCartScreen();
-  void navigateToNotificationScreen();
+  void openCartScreen();
+  void openNotificationScreen();
 }
 
 @RoutePage()
@@ -46,36 +48,40 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _bloc,
-      child: BaseView(
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-              child: UIText(
-                title: "Trở thành đối tác của Family Health!",
-                titleSize: UISizes.font.sp12,
-                titleColor: UIColors.primaryColor,
-              ),
+    return BaseView.bloc(
+      bloc: _bloc,
+      header: BlocSelector<HomeBloc, HomeState, UserModel?>(
+        selector: (state) => state.profile,
+        builder: (context, profile) {
+          return CommonHeader<HomeBloc>(
+            profile: profile,
+            onOpenCart: openCartScreen,
+            onOpenNotification: openNotificationScreen,
+          );
+        },
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+            child: UIText(
+              title: "Trở thành đối tác của Family Health!",
+              titleSize: UISizes.font.sp12,
+              titleColor: UIColors.primaryColor,
             ),
-            SizedBox(height: UISizes.height.h8),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.only(
-                  bottom: UISizes.height.h16,
-                  top: UISizes.height.h8,
-                ),
-                child: _buildBody(),
+          ),
+          SizedBox(height: UISizes.height.h8),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.only(
+                bottom: UISizes.height.h16,
+                top: UISizes.height.h8,
               ),
+              child: _buildBody(),
             ),
-          ],
-        ),
-        header: CommonHeader(
-          onOpenCart: navigateToCartScreen,
-          onOpenNotification: navigateToNotificationScreen,
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -94,18 +100,26 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             context.router.push(const ServiceDetailRoute());
           },
         ),
-        const HomeNearbyTechnicianList(),
         const HomePackageList(),
+        HomeNearbyTechnicianList(
+          onAddressChanged: _onAddressChanged,
+        ),
         const HomePromotionList(),
       ],
     );
   }
 
+  void _onAddressChanged() {
+    ChangeCurrentAddressDialog()
+      ..initialize(context: context)
+      ..show();
+  }
+
   @override
-  void navigateToCartScreen() {
+  void openCartScreen() {
     context.router.push(const CartRoute());
   }
 
   @override
-  void navigateToNotificationScreen() {}
+  void openNotificationScreen() {}
 }

@@ -26,7 +26,7 @@ class HomePackageList extends StatelessWidget {
             separatorBuilder: (_, __) {
               return SizedBox(height: UISizes.square.r12);
             },
-            itemCount: 5,
+            itemCount: 3,
           ),
         ],
       ),
@@ -39,7 +39,7 @@ class HomePackageList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         UIText(
-          title: "Gói tháng",
+          title: "Combo tháng",
           titleSize: UISizes.font.sp14,
           fontWeight: FontWeight.w600,
           titleColor: UIColors.text,

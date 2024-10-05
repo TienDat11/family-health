@@ -39,7 +39,9 @@ dependencies:
   freezed_annotation: ^2.4.4
   # for network requests => https://pub.dev/packages/dio
   dio: ^5.5.0+1
-
+  # for shared preferences => https://pub.dev/packages/shared_preferences
+  shared_preferences: ^2.3.2
+  # for bloc => https://pub.dev/packages/flutter_bloc
   flutter_bloc: ^8.1.6
   # for slider banner => https://pub.dev/packages/carousel_slider
   carousel_slider: ^4.2.1
@@ -80,6 +82,7 @@ flutter:
     - assets/images/
     - assets/svgs/
     - .env
+    - dev.env
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

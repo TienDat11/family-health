@@ -44,11 +44,11 @@ class SignUpState extends BaseBlocState {
     );
   }
 
-  SignUpState load() {
+  SignUpState loading() {
     return copyWith(isLoading: true);
   }
 
-  SignUpState unload() {
+  SignUpState unloading() {
     return copyWith(isLoading: false);
   }
 

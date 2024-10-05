@@ -6,6 +6,10 @@ enum PaymentMethod {
   techcombank,
 }
 
+enum PaymentCreditMethod { visa, masterCard, jcb }
+
+enum PaymentBankMethod { techcombank, viettinbank }
+
 enum VoucherType {
   discount,
   lucky,

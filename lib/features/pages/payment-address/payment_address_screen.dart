@@ -6,6 +6,7 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/address/add_new_payment_address_button.dart';
 import 'package:glasses/features/widgets/address/payment_address_item.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 
@@ -22,7 +23,7 @@ class _PaymentAddressScreenState extends State<PaymentAddressScreen> {
   Widget build(BuildContext context) {
     return BaseView(
       header: BackTitleHeader(title: context.address),
-      body: SingleChildScrollView(
+      body: FlexibleScrollView(
         padding: EdgeInsets.symmetric(vertical: UISizes.square.r16),
         child: Column(
           children: [
@@ -34,6 +35,7 @@ class _PaymentAddressScreenState extends State<PaymentAddressScreen> {
                 return PaymentAddressItem(
                   isSelected: idx == 1,
                   isDefault: idx == 1,
+                  editable: true,
                 );
               },
               separatorBuilder: (_, __) {

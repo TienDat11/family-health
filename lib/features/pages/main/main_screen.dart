@@ -16,27 +16,18 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  final ignorTabIndex = 2;
-
   final authRoutes = const [
-    HomeRoute(),
-    ServiceListRoute(),
-    NotificationRoute(),
-    ProfileRoute()
-  ];
-
-  final guestRoutes = const [
     HomeRoute(),
     ServiceListRoute(),
     OrderRoute(),
     ChatRoute(),
-    SignInRoute()
+    ProfileRoute()
   ];
 
   @override
   Widget build(BuildContext context) {
     return AutoTabsScaffold(
-      routes: guestRoutes,
+      routes: authRoutes,
       bottomNavigationBuilder: (context, tabRouter) {
         return BottomNavigationBar(
           backgroundColor: UIColors.white,

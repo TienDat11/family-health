@@ -1,4 +1,6 @@
 mixin SignUpScreenMixin {
-  Future<void> onRegister();
+  void onRegister();
+  void onRegisterSuccess();
+  void onRegisterFailure();
   void onSignInNowPressed();
 }

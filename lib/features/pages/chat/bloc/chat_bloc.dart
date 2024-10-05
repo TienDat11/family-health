@@ -1,4 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/core/base_bloc.dart';
+import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/domain/entities/chat_list_item_entity.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
@@ -7,11 +9,11 @@ import 'package:glasses/shared/utils/log_utils.dart';
 part 'chat_event.dart';
 part 'chat_state.dart';
 
-class ChatBloc extends Bloc<ChatEvent, ChatState> {
+class ChatBloc extends BaseBloc<ChatEvent, ChatState> {
   final FetchChatListUseCase fetchChatListUseCase;
   final DeleteConversationUseCase deleteConversationUseCase;
   final SearchConversationUseCase searchConversationUseCase;
-  
+
   ChatBloc({
     required this.fetchChatListUseCase,
     required this.deleteConversationUseCase,

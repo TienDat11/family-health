@@ -178,13 +178,37 @@ extension AppTexts on BuildContext {
   String get delete => S.of(this).delete;
   String get search => S.of(this).search;
   String get goBack => S.of(this).goBack;
-  String get confirmDeleteConversationTitle => S.of(this).confirmDeleteConversationTitle;
-  String get confirmDeleteConversationDescription => S.of(this).confirmDeleteConversationDescription;
+  String get confirmDeleteConversationTitle =>
+      S.of(this).confirmDeleteConversationTitle;
+  String get confirmDeleteConversationDescription =>
+      S.of(this).confirmDeleteConversationDescription;
   String get enterMessage => S.of(this).enterMessage;
   String get active => S.of(this).active;
-  String  sentMinutesAgo(String value) => S.of(this).sentMinutesAgo(value);
-  String  sentHoursAgo(String value) => S.of(this).sentHoursAgo(value);
-  String  sentDate(String value) => S.of(this).sentDate(value);
+  String sentMinutesAgo(String value) => S.of(this).sentMinutesAgo(value);
+  String sentHoursAgo(String value) => S.of(this).sentHoursAgo(value);
+  String sentDate(String value) => S.of(this).sentDate(value);
   String get sent => S.of(this).sent;
   String get viewed => S.of(this).viewed;
+  String get accountSettings => S.of(this).accountSettings;
+  String get monthlyCombo => S.of(this).monthlyCombo;
+  String get paymentManagement => S.of(this).paymentManagement;
+  String get familyHealthWallet => S.of(this).familyHealthWallet;
+  String get saved => S.of(this).saved;
+  String get transactionHistories => S.of(this).transactionHistories;
+  String get accumulatedPoints => S.of(this).accumulatedPoints;
+  String get voucherManagement => S.of(this).voucherManagement;
+  String get luckyNumberManagement => S.of(this).luckyNumberManagement;
+  String get commissionPolicy => S.of(this).commissionPolicy;
+  String get logout => S.of(this).logout;
+  String get personalNSecurity => S.of(this).personalNSecurity;
+  String get infoNContact => S.of(this).infoNContact;
+  String get qrCode => S.of(this).qrCode;
+  String get qrCodeManagement => S.of(this).qrCodeManagement;
+  String get save => S.of(this).save;
+  String get notHaveAddressNPleaseAddNewOne =>
+      S.of(this).notHaveAddressNPleaseAddNewOne;
+  String get addNewAddress => S.of(this).addNewAddress;
+  String get addNewConfirm => S.of(this).addNewConfirm;
+  String get deleteAddress => S.of(this).deleteAddress;
+  String get saveEdit => S.of(this).saveEdit;
 }

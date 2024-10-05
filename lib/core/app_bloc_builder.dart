@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/core/base_bloc.dart';
+import 'package:glasses/core/base_event.dart';
+import 'package:glasses/core/base_state.dart';
 
-typedef AppBlocWidgetBuilder<S> = Widget Function(
+typedef AppBlocWidgetBuilder = Widget Function(
   BuildContext context,
-  S state,
+  bool isLoading,
 );
 
-class AppBlocBuilder<B extends Bloc, S> extends StatelessWidget {
+class AppBlocBuilder<B extends BaseBloc<BaseEvent, BaseBlocState>>
+    extends StatelessWidget {
   final B bloc;
   final AppBlocWidgetBuilder builder;
 
@@ -20,9 +24,9 @@ class AppBlocBuilder<B extends Bloc, S> extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: bloc,
-      child: BlocBuilder(
-        bloc: bloc,
-        builder: (context, state) => builder(context, state),
+      child: BlocSelector<B, BaseBlocState, bool>(
+        selector: (state) => state.isLoading,
+        builder: (context, isLoading) => builder(context, isLoading),
       ),
     );
   }

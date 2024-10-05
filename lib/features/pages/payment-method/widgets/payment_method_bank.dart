@@ -48,7 +48,7 @@ class PaymentMethodBank extends StatelessWidget {
       padding: EdgeInsets.all(UISizes.square.r16),
       child: Row(
         children: [
-          const UIRadioButton(isSelected: false),
+          UIRadioButton(isSelected: isSelected!),
           SizedBox(width: UISizes.square.r12),
           Image.asset(UIImages.techcombank),
           SizedBox(width: UISizes.square.r12),

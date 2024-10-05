@@ -33,6 +33,14 @@ part 'payment_address_add_dialog.dart';
 part 'voucher_detail_dialog.dart';
 part 'payment_deposit_dialog.dart';
 part 'confirm_delete_conversation_dialog.dart';
+part 'address_delete_confirm_dialog.dart';
+part 'profile_edit_success_dialog.dart';
+part 'profile_change_password_failure_dialog.dart';
+part 'family_wallet_confirm_dialog.dart';
+part 'service_cancel_favorite_dialog.dart';
+part 'technician_cancel_favorite_dialog.dart';
+part 'change_current_address_dialog.dart';
+part 'profile_change_password_success_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;
