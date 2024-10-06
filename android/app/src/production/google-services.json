@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "110598576873",
+    "project_id": "family-health-dev",
+    "storage_bucket": "family-health-dev.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:110598576873:android:9dceffb4789946f5c6ee78",
+        "android_client_info": {
+          "package_name": "com.hifiveplus.familyhealth"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAf7mtZJX7x_sJGCcfa6R6eqtTrZlRv-sY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

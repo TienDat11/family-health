@@ -3,6 +3,7 @@ plugins {
     id "kotlin-android"
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
 }
 
 def localProperties = new Properties()
@@ -34,24 +35,25 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.micatek.glasses"
+        applicationId = "com.hifiveplus.familyhealth"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName
+        multiDexEnabled true
     }
 
-    flavorDimensions "environment"
+    flavorDimensions "default"
 
     productFlavors {
-        dev {
-            dimension "environment"
-            applicationIdSuffix ".dev"
-            versionNameSuffix "-dev"
+        development {
+            dimension "default"
+            applicationId "com.hifiveplus.familyhealth"
             resValue "string", "app_name", "Family Health Dev"
         }
-        prod {
-            dimension "environment"
+        production {
+            dimension "default"
+            applicationId "com.hifiveplus.familyhealth.prd"
             resValue "string", "app_name", "Family Health"
         }
     }
@@ -59,9 +61,13 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.debug
-            minifyEnabled false
         }
     }
+}
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:33.4.0') // Firebase BoM version
+    implementation 'com.google.firebase:firebase-analytics'  // Example of Firebase service
 }
 
 flutter {
