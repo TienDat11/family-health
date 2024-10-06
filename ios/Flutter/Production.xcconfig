@@ -3,3 +3,4 @@
 FLUTTER_TARGET=$FLUTTER_APPLICATION_PATH/lib/main.dart
 BUNDLE_IDENTIFIER=com.hifiveplus.familyhealth.prd
 BUNDLE_DISPLAY_NAME=Family Health
+GOOGLE_SERVICE_INFO_PLIST=$FLUTTER_APPLICATION_PATH/ios/Runner/Configuration/Production/GoogleService-Info.plist

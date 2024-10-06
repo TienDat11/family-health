@@ -73,6 +73,9 @@
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A5219D46ED7A158482021435 /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		B121248E7718CF4F16FFAED0 /* Pods-RunnerTests.debugdevelopment.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debugdevelopment.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debugdevelopment.xcconfig"; sourceTree = "<group>"; };
+		C6207B2F2CB189A300C6ABF2 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		C6207B312CB18A9600C6ABF2 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		C6207B352CB25C1E00C6ABF2 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		C6548C4C2CB0F1A500B93637 /* DebugProduction.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = DebugProduction.xcconfig; path = Flutter/DebugProduction.xcconfig; sourceTree = "<group>"; };
 		C6548C4D2CB0F1A500B93637 /* Development.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Development.xcconfig; path = Flutter/Development.xcconfig; sourceTree = "<group>"; };
 		C6548C4E2CB0F1A500B93637 /* Production.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Production.xcconfig; path = Flutter/Production.xcconfig; sourceTree = "<group>"; };
@@ -150,6 +153,7 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				C6207B352CB25C1E00C6ABF2 /* Runner.entitlements */,
 				C6548C392CB05B9D00B93637 /* Configuration */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
@@ -163,9 +167,27 @@
 			path = Runner;
 			sourceTree = "<group>";
 		};
+		C6207B2D2CB1898900C6ABF2 /* Development */ = {
+			isa = PBXGroup;
+			children = (
+				C6207B2F2CB189A300C6ABF2 /* GoogleService-Info.plist */,
+			);
+			path = Development;
+			sourceTree = "<group>";
+		};
+		C6207B2E2CB1899400C6ABF2 /* Production */ = {
+			isa = PBXGroup;
+			children = (
+				C6207B312CB18A9600C6ABF2 /* GoogleService-Info.plist */,
+			);
+			path = Production;
+			sourceTree = "<group>";
+		};
 		C6548C392CB05B9D00B93637 /* Configuration */ = {
 			isa = PBXGroup;
 			children = (
+				C6207B2E2CB1899400C6ABF2 /* Production */,
+				C6207B2D2CB1898900C6ABF2 /* Development */,
 			);
 			path = Configuration;
 			sourceTree = "<group>";
@@ -234,6 +256,8 @@
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				E88BDB3096EF6FD2DF951027 /* [CP] Embed Pods Frameworks */,
+				A3BFDFBE4AB8D64688832876 /* [CP] Copy Pods Resources */,
+				C6207B362CB25E4900C6ABF2 /* Switch Google Service */,
 			);
 			buildRules = (
 			);
@@ -362,6 +386,23 @@
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build\n";
 		};
+		A3BFDFBE4AB8D64688832876 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		AA50AD39350AF730015178F4 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -383,6 +424,24 @@
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
+		};
+		C6207B362CB25E4900C6ABF2 /* Switch Google Service */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Switch Google Service";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "PATH_TO_GOOGLE_PLISTS=\"${PROJECT_DIR}/${PROJECT_NAME}/Configurations\"\n\ncase \"${CONFIGURATION}\" in\n\n\"DebugDevelopment\" )\ncp -r \"$FLUTTER_APPLICATION_PATH/ios/Runner/Configuration/Development/GoogleService-Info.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\" ;;\n\n\"ReleaseDevelopment\" )\ncp -r \"$FLUTTER_APPLICATION_PATH/ios/Runner/Configuration/Development/GoogleService-Info.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\" ;;\n\n\"DebugProduction\" )\ncp -r \"$FLUTTER_APPLICATION_PATH/ios/Runner/Configuration/Production/GoogleService-Info.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\" ;;\n\n\"ReleaseProduction\" )\ncp -r \"$FLUTTER_APPLICATION_PATH/ios/Runner/Configuration/Production/GoogleService-Info.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\" ;;\n\n*)\n;;\nesac\n";
 		};
 		E88BDB3096EF6FD2DF951027 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -607,6 +666,7 @@
 				BUNDLE_DISPLAY_NAME = "$(BUNDLE_DISPLAY_NAME)";
 				BUNDLE_IDENTIFIER = "$(BUNDLE_IDENTIFIER)";
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
@@ -645,6 +705,7 @@
 				BUNDLE_DISPLAY_NAME = "$(BUNDLE_DISPLAY_NAME)";
 				BUNDLE_IDENTIFIER = "$(BUNDLE_IDENTIFIER)";
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = JDUXV2HNS5;
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = JDUXV2HNS5;
@@ -736,6 +797,7 @@
 				BUNDLE_DISPLAY_NAME = "$(BUNDLE_DISPLAY_NAME)";
 				BUNDLE_IDENTIFIER = "$(BUNDLE_IDENTIFIER)";
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
@@ -848,6 +910,7 @@
 				BUNDLE_DISPLAY_NAME = "$(BUNDLE_DISPLAY_NAME)";
 				BUNDLE_IDENTIFIER = "$(BUNDLE_IDENTIFIER)";
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = JDUXV2HNS5;
 				ENABLE_BITCODE = NO;
