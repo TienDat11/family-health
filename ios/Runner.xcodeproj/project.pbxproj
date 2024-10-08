@@ -18,6 +18,7 @@
 		C6548C512CB0F1A500B93637 /* Production.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = C6548C4E2CB0F1A500B93637 /* Production.xcconfig */; };
 		C6548C522CB0F1A500B93637 /* ReleaseProduction.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = C6548C4F2CB0F1A500B93637 /* ReleaseProduction.xcconfig */; };
 		C6548C532CB0F1A500B93637 /* Development.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = C6548C4D2CB0F1A500B93637 /* Development.xcconfig */; };
+		C6B3B7C72CB59E7E00686EFA /* Common.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = C6B3B7C62CB59E7E00686EFA /* Common.xcconfig */; };
 		CCE623EC3FA4E484CB6ADD5C /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 08C92EAD2935849FA4DF7716 /* Pods_Runner.framework */; };
 		CEFB3DC57E82CC0CB7037DE1 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 177A23A0071A99B4599E408C /* Pods_RunnerTests.framework */; };
 /* End PBXBuildFile section */
@@ -80,6 +81,7 @@
 		C6548C4D2CB0F1A500B93637 /* Development.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Development.xcconfig; path = Flutter/Development.xcconfig; sourceTree = "<group>"; };
 		C6548C4E2CB0F1A500B93637 /* Production.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Production.xcconfig; path = Flutter/Production.xcconfig; sourceTree = "<group>"; };
 		C6548C4F2CB0F1A500B93637 /* ReleaseProduction.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = ReleaseProduction.xcconfig; path = Flutter/ReleaseProduction.xcconfig; sourceTree = "<group>"; };
+		C6B3B7C62CB59E7E00686EFA /* Common.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Common.xcconfig; sourceTree = "<group>"; };
 		C77CA4A06AD111BD48152BED /* Pods-Runner.releaseproduction.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.releaseproduction.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.releaseproduction.xcconfig"; sourceTree = "<group>"; };
 		E4757C5750438EC8535D3319 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		ED3DA651D7194A81F8A0C371 /* Pods-RunnerTests.debugproduction.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debugproduction.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debugproduction.xcconfig"; sourceTree = "<group>"; };
@@ -125,6 +127,7 @@
 				C6548C4D2CB0F1A500B93637 /* Development.xcconfig */,
 				C6548C4E2CB0F1A500B93637 /* Production.xcconfig */,
 				C6548C4F2CB0F1A500B93637 /* ReleaseProduction.xcconfig */,
+				C6B3B7C62CB59E7E00686EFA /* Common.xcconfig */,
 			);
 			name = Flutter;
 			sourceTree = "<group>";
@@ -321,6 +324,7 @@
 			files = (
 				C6548C502CB0F1A500B93637 /* DebugProduction.xcconfig in Resources */,
 				C6548C512CB0F1A500B93637 /* Production.xcconfig in Resources */,
+				C6B3B7C72CB59E7E00686EFA /* Common.xcconfig in Resources */,
 				C6548C522CB0F1A500B93637 /* ReleaseProduction.xcconfig in Resources */,
 				C6548C532CB0F1A500B93637 /* Development.xcconfig in Resources */,
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
@@ -681,6 +685,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = "$(";
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -718,6 +723,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = "$(";
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -814,6 +820,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = "$(";
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -924,6 +931,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = "$(";
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
