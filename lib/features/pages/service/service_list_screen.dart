@@ -35,14 +35,15 @@ class _ServiceListScreenState extends State<ServiceListScreen> {
           return SizedBox(height: UISizes.height.h12);
         },
         itemBuilder: (_, idx) {
-          if (idx % 3 == 0) {
-            return const UIServiceItem.full();
-          }
-          return Row(children: [
-            const Flexible(child: UIServiceItem.half()),
-            SizedBox(width: UISizes.width.w12),
-            const Flexible(child: UIServiceItem.half()),
-          ]);
+          return SizedBox(height: UISizes.height.h12);
+          // if (idx % 3 == 0) {
+          //   return const UIServiceItem.full();
+          // }
+          // return Row(children: [
+          //   const Flexible(child: UIServiceItem.half()),
+          //   SizedBox(width: UISizes.width.w12),
+          //   const Flexible(child: UIServiceItem.half()),
+          // ]);
         },
         itemCount: 16,
       ),

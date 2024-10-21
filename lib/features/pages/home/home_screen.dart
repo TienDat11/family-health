@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
@@ -24,6 +25,8 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 mixin HomeScreenInterface {
   void openCartScreen();
   void openNotificationScreen();
+  void openPackageDetail(String id);
+  void openComboDetail(String id);
 }
 
 @RoutePage()
@@ -95,9 +98,13 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
           padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
         ),
         const BannerSlider(),
-        HomeServiceList(
-          onClicked: () {
-            context.router.push(const ServiceDetailRoute());
+        BlocSelector<HomeBloc, HomeState, List<ServiceListRowEntity>>(
+          selector: (state) => state.packages,
+          builder: (context, packages) {
+            return HomeServiceList(
+              onClicked: openPackageDetail,
+              entities: packages,
+            );
           },
         ),
         const HomePackageList(),
@@ -122,4 +129,14 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
 
   @override
   void openNotificationScreen() {}
+
+  @override
+  void openComboDetail(String id) {
+    context.router.push(const ServiceDetailRoute());
+  }
+
+  @override
+  void openPackageDetail(String id) {
+    context.router.push(const ServiceDetailRoute());
+  }
 }

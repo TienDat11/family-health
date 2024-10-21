@@ -44,6 +44,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerLazySingleton<FetchComboListUseCase>(() {
+    return FetchComboListUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<FetchChatListUseCase>(() {
     return FetchChatListUseCase(
       repository: dataLocator(),

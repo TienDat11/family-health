@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -9,12 +10,14 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/services/services.dart';
 
 class UIServiceHalfItem extends StatelessWidget {
+  final ServiceListEntity entity;
   final OnServiceItemClick? onClicked;
   final OnDeleteFavoriteItemClick? onDeleteFavorite;
   final OnAddFavoriteItemClick? onAddFavorite;
 
   const UIServiceHalfItem({
     super.key,
+    required this.entity,
     this.onClicked,
     this.onAddFavorite,
     this.onDeleteFavorite,
@@ -24,7 +27,7 @@ class UIServiceHalfItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        onClicked?.call();
+        onClicked?.call(entity.id);
       },
       child: Container(
         decoration: BoxDecoration(

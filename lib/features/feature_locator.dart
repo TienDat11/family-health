@@ -23,6 +23,7 @@ void setupFeatureLocator() {
     () => HomeBloc(
       fetchAllBanners: domainLocator(),
       fetchProfile: domainLocator(),
+      fetchPackages: domainLocator(),
     ),
   );
 

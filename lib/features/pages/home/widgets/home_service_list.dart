@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -6,11 +7,13 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/services/services.dart';
 
 class HomeServiceList extends StatelessWidget {
+  final List<ServiceListRowEntity> entities;
   final OnServiceItemClick? onClicked;
 
   const HomeServiceList({
     super.key,
     this.onClicked,
+    required this.entities,
   });
 
   @override
@@ -21,19 +24,39 @@ class HomeServiceList extends StatelessWidget {
         children: [
           _buildTitle(context),
           SizedBox(height: UISizes.height.h12),
-          Row(children: [
-            Flexible(child: UIServiceItem.half(onClicked: onClicked)),
-            SizedBox(width: UISizes.width.w12),
-            Flexible(child: UIServiceItem.half(onClicked: onClicked)),
-          ]),
-          SizedBox(height: UISizes.height.h12),
-          Row(children: [
-            Flexible(child: UIServiceItem.half(onClicked: onClicked)),
-            SizedBox(width: UISizes.width.w12),
-            Flexible(child: UIServiceItem.half(onClicked: onClicked)),
-          ]),
-          SizedBox(height: UISizes.height.h12),
-          UIServiceItem.full(onClicked: onClicked),
+          ListView.separated(
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemBuilder: (_, idx) {
+              if (entities.elementAt(idx).type == ServiceListType.full) {
+                return UIServiceItem.full(
+                  onClicked: onClicked,
+                  entity: entities.elementAt(idx).first,
+                );
+              }
+
+              return Row(children: [
+                Flexible(
+                  child: UIServiceItem.half(
+                    onClicked: onClicked,
+                    entity: entities.elementAt(idx).first,
+                  ),
+                ),
+                SizedBox(width: UISizes.width.w12),
+                Flexible(
+                  child: UIServiceItem.half(
+                    onClicked: onClicked,
+                    entity: entities.elementAt(idx).second!,
+                  ),
+                ),
+              ]);
+            },
+            separatorBuilder: (_, __) {
+              return SizedBox(height: UISizes.height.h12);
+            },
+            itemCount: entities.length,
+          ),
         ],
       ),
     );

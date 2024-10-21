@@ -1,5 +1,8 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/core/base_state.dart';
@@ -54,65 +57,142 @@ class _SplashScreenState extends State<SplashScreen>
           ),
         ),
         child: SafeArea(
-          child: Column(
+          child: Stack(
             children: [
-              Container(
-                width: double.maxFinite,
-                margin: EdgeInsets.only(top: UISizes.height.h220),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                      height: UISizes.square.r158,
-                      width: UISizes.square.r158,
-                      child: SvgPicture.asset(UISvgs.healthLogoSvg),
+              Positioned(
+                top: UISizes.height.h16,
+                right: UISizes.width.w8,
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton2(
+                    customButton: Container(
+                      height: 40,
+                      width: UISizes.width.w94,
+                      padding: EdgeInsets.symmetric(
+                        vertical: UISizes.height.h4,
+                        horizontal: UISizes.width.w8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: UIColors.white,
+                        borderRadius: BorderRadius.circular(UISizes.square.r8),
+                      ),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(
+                            MenuItems.items.first.icon,
+                            width: UISizes.square.r24,
+                            height: UISizes.square.r24,
+                          ),
+                          SizedBox(width: UISizes.width.w8),
+                          Expanded(
+                            child: UIText(
+                              title: MenuItems.items.first.title,
+                              titleSize: UISizes.font.sp14,
+                            ),
+                          ),
+                          RotatedBox(
+                            quarterTurns: 1,
+                            child: Container(
+                              width: UISizes.square.r24,
+                              height: UISizes.square.r24,
+                              padding: EdgeInsets.all(UISizes.square.r4),
+                              child: SvgPicture.asset(
+                                UISvgs.arrowRightSvg,
+                                colorFilter: ColorFilter.mode(
+                                  UIColors.text,
+                                  BlendMode.srcIn,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    SizedBox(
-                      width: UISizes.width.w224,
-                      child: SvgPicture.asset(UISvgs.textLogoSvg),
+                    items: [
+                      ...MenuItems.items.map(
+                        (item) => DropdownMenuItem<MenuItem>(
+                          value: item,
+                          child: MenuItems.buildItem(item),
+                        ),
+                      ),
+                    ],
+                    onChanged: (value) {},
+                    dropdownStyleData: DropdownStyleData(
+                      width: UISizes.width.w94,
+                      decoration: BoxDecoration(
+                        color: UIColors.white,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      offset: const Offset(0, -4),
                     ),
-                  ],
+                    menuItemStyleData: MenuItemStyleData(
+                      customHeights: [
+                        ...List<double>.filled(MenuItems.items.length, 40),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              const Spacer(),
-              Padding(
-                padding: EdgeInsets.all(UISizes.square.r16),
-                child: BlocSelector<SplashBloc, BaseBlocState, bool>(
-                  selector: (state) => state.isInitialLoading,
-                  builder: (_, isInitialLoading) {
-                    if (isInitialLoading) {
-                      return Container(
-                        margin: EdgeInsets.only(bottom: UISizes.height.h20),
-                        child: CircularProgressIndicator(
-                          color: UIColors.white,
-                        ),
-                      );
-                    }
-                    return Column(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.end,
+              Column(
+                children: [
+                  Container(
+                    width: double.maxFinite,
+                    margin: EdgeInsets.only(top: UISizes.height.h220),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        UIFullFillButton(
-                          onPressed: onLoginPressed,
-                          isFullWidth: true,
-                          child: UIText(
-                            title: S.of(context).login,
-                            titleColor: UIColors.primary,
-                          ),
+                        SizedBox(
+                          height: UISizes.square.r158,
+                          width: UISizes.square.r158,
+                          child: SvgPicture.asset(UISvgs.healthLogoSvg),
                         ),
-                        SizedBox(height: UISizes.height.h16),
-                        UIOutlinedButton(
-                          onPressed: onRegisterPressed,
-                          isFullWidth: true,
-                          child: UIText(
-                            title: S.of(context).register,
-                            titleColor: UIColors.white,
-                          ),
+                        SizedBox(
+                          width: UISizes.width.w224,
+                          child: SvgPicture.asset(UISvgs.textLogoSvg),
                         ),
                       ],
-                    );
-                  },
-                ),
+                    ),
+                  ),
+                  const Spacer(),
+                  Padding(
+                    padding: EdgeInsets.all(UISizes.square.r16),
+                    child: BlocSelector<SplashBloc, BaseBlocState, bool>(
+                      selector: (state) => state.isInitialLoading,
+                      builder: (_, isInitialLoading) {
+                        if (isInitialLoading) {
+                          return Container(
+                            margin: EdgeInsets.only(bottom: UISizes.height.h20),
+                            child: CircularProgressIndicator(
+                              color: UIColors.white,
+                            ),
+                          );
+                        }
+                        return Column(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            UIFullFillButton(
+                              onPressed: onLoginPressed,
+                              isFullWidth: true,
+                              child: UIText(
+                                title: S.of(context).login,
+                                titleColor: UIColors.primary,
+                              ),
+                            ),
+                            SizedBox(height: UISizes.height.h16),
+                            UIOutlinedButton(
+                              onPressed: onRegisterPressed,
+                              isFullWidth: true,
+                              child: UIText(
+                                title: S.of(context).register,
+                                titleColor: UIColors.white,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -134,5 +214,56 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void onNavigateToMainScreen() {
     AutoRouter.of(context).replaceAll([const MainRoute()]);
+  }
+}
+
+class MenuItem {
+  const MenuItem({
+    required this.title,
+    required this.icon,
+    required this.locale,
+  });
+
+  final String title;
+  final String icon;
+  final Locale locale;
+}
+
+abstract class MenuItems {
+  static const List<MenuItem> items = [vi, en, ko];
+
+  static const vi = MenuItem(
+    title: 'VI',
+    icon: UISvgs.vi,
+    locale: Locale('vi'),
+  );
+  static const en = MenuItem(
+    title: 'EN',
+    icon: UISvgs.en,
+    locale: Locale('en'),
+  );
+  static const ko = MenuItem(
+    title: 'KO',
+    icon: UISvgs.ko,
+    locale: Locale('ko'),
+  );
+
+  static Widget buildItem(MenuItem item) {
+    return Row(
+      children: [
+        SvgPicture.asset(
+          item.icon,
+          width: UISizes.square.r24,
+          height: UISizes.square.r24,
+        ),
+        SizedBox(width: UISizes.width.w8),
+        Expanded(
+          child: UIText(
+            title: item.title,
+            titleSize: UISizes.font.sp14,
+          ),
+        ),
+      ],
+    );
   }
 }

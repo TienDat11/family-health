@@ -3,9 +3,12 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/data/requests/service_params.dart';
 import 'package:glasses/domain/entities/banner_entity.dart';
+import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
+import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'home_event.dart';
@@ -14,9 +17,11 @@ part 'home_state.dart';
 class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final FetchAllBannerUseCase fetchAllBanners;
   final ProfileGetUseCase fetchProfile;
+  final FetchServiceListUseCase fetchPackages;
   HomeBloc({
     required this.fetchAllBanners,
     required this.fetchProfile,
+    required this.fetchPackages,
   }) : super(InitialState()) {
     on<OnInitialize>(_onInitialize);
   }
@@ -26,9 +31,12 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
     Emitter<HomeState> emit,
   ) async {
     LogUtils.methodIn();
+
     try {
-      // List<BannerEntity> banners = await fetchAllBanners.exec();
+      fetchPackages.setParams(ServiceParams(page: 1, limited: 5));
       UserModel profile = await fetchProfile.exec();
+      List<ServiceListEntity> packageEntities = await fetchPackages.exec();
+
       LogUtils.d("profile: ${profile.toString()}");
       emit(state.copyWith(
         banners: [],
