@@ -36,10 +36,10 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       fetchPackages.setParams(ServiceParams(page: 1, limited: 5));
       UserModel profile = await fetchProfile.exec();
       List<ServiceListEntity> packageEntities = await fetchPackages.exec();
-
       LogUtils.d("profile: ${profile.toString()}");
       emit(state.copyWith(
         banners: [],
+        packages: parseServiceRowList(entities: packageEntities),
         profile: profile,
         isInitialLoading: false,
       ));
@@ -47,5 +47,29 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();
+  }
+
+  List<ServiceListRowEntity> parseServiceRowList({
+    required List<ServiceListEntity> entities,
+  }) {
+    if (entities.isEmpty) return [];
+    List<ServiceListRowEntity> results = [];
+
+    for (int idx = 0; idx < (entities.length ~/ 2); idx++) {
+      results.add(ServiceListRowEntity(
+        type: ServiceListType.half,
+        first: entities[2 * idx],
+        second: entities[2 * idx + 1],
+      ));
+    }
+
+    if (entities.length % 2 != 0) {
+      results.add(ServiceListRowEntity(
+        type: ServiceListType.full,
+        first: entities[entities.length - 1],
+      ));
+    }
+
+    return results;
   }
 }

@@ -13,15 +13,25 @@ class ServiceRepositoryImpl extends ServiceRepository {
   ServiceRepositoryImpl({required this.client});
 
   @override
-  Future<List<PackageModel>> fetchPackageList(ServiceParams params) async {
+  Future<ApiListResponse<PackageModel>> fetchPackageList(
+    ServiceParams params,
+  ) async {
     Response response = await client.get(ApiEndpoints.packages);
     LogUtils.d("${response.data}");
-    return response.data.map((e) => PackageModel.fromJson(e)).toList();
+    return ApiListResponse.fromJson(
+      response.data,
+      (e) => PackageModel.fromJson(e as Map<String, dynamic>),
+    );
   }
 
   @override
-  Future<List<PackageModel>> fetchComboList(ServiceParams params) async {
+  Future<ApiListResponse<PackageModel>> fetchComboList(
+    ServiceParams params,
+  ) async {
     Response response = await client.get(ApiEndpoints.packages);
-    return response.data.map((e) => PackageModel.fromJson(e)).toList();
+    return ApiListResponse.fromJson(
+      response.data,
+      (e) => PackageModel.fromJson(e as Map<String, dynamic>),
+    );
   }
 }

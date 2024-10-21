@@ -1,5 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/service_model.dart';
+import 'package:glasses/domain/entities/service_list_entity.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'package_model.freezed.dart';
 part 'package_model.g.dart';
@@ -21,4 +24,21 @@ class PackageModel with _$PackageModel {
 
   factory PackageModel.fromJson(Map<String, dynamic> json) =>
       _$PackageModelFromJson(json);
+}
+
+extension PackageModelExtension on PackageModel {
+  String? _getImageUrl(String? image) {
+    return !image.isNullOrEmpty ? '${RemoteConfig().kBaseURL}/$image' : null;
+  }
+
+  ServiceListEntity toEntity() {
+    return ServiceListEntity(
+      id: id,
+      thumbnail: _getImageUrl(image),
+      title: name,
+      price: "0",
+      numOfUsed: 0,
+      rating: 0,
+    );
+  }
 }

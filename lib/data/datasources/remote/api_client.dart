@@ -64,6 +64,10 @@ class ApiClient {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
+    LogUtils.methodIn();
+    LogUtils.d("[POST]::[URL=$uri]");
+    LogUtils.d("[POST]::[BASE_URL=${_dio.options.baseUrl}]");
+    LogUtils.d("[POST]::[HEADERS=${_dio.options.headers}]");
     try {
       final response = await _dio.post(
         uri,
@@ -90,6 +94,10 @@ class ApiClient {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
+    LogUtils.methodIn();
+    LogUtils.d("[PUT]::[URL=$uri]");
+    LogUtils.d("[PUT]::[BASE_URL=${_dio.options.baseUrl}]");
+    LogUtils.d("[PUT]::[HEADERS=${_dio.options.headers}]");
     try {
       final response = await _dio.put(
         uri,
@@ -116,6 +124,10 @@ class ApiClient {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
+    LogUtils.methodIn();
+    LogUtils.d("[PATCH]::[URL=$uri]");
+    LogUtils.d("[PATCH]::[BASE_URL=${_dio.options.baseUrl}]");
+    LogUtils.d("[PATCH]::[HEADERS=${_dio.options.headers}]");
     try {
       final response = await _dio.patch(
         uri,
@@ -142,6 +154,10 @@ class ApiClient {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
+    LogUtils.methodIn();
+    LogUtils.d("[DELETE]::[URL=$uri]");
+    LogUtils.d("[DELETE]::[BASE_URL=${_dio.options.baseUrl}]");
+    LogUtils.d("[DELETE]::[HEADERS=${_dio.options.headers}]");
     try {
       final response = await _dio.delete(
         uri,

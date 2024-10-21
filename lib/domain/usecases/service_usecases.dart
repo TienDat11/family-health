@@ -14,9 +14,8 @@ class FetchServiceListUseCase
 
   @override
   Future<List<ServiceListEntity>> exec() async {
-    return [];
-    // final responses = await repository.fetchPackageList(params);
-    // return responses.map((e) => e.toEntity()).toList();
+    final responses = await repository.fetchPackageList(params);
+    return responses.items.map((e) => e.toEntity()).toList();
   }
 
   @override
