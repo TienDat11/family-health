@@ -73,7 +73,7 @@ class _BannerSliderState extends State<BannerSlider> {
             ),
             DotsIndicator(
               dotsCount: numOfBanners,
-              position: _initialPage.toDouble(),
+              position: _initialPage.toInt(),
               decorator: DotsDecorator(
                 spacing: EdgeInsets.symmetric(
                   horizontal: UISizes.square.r4,

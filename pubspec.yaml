@@ -23,7 +23,7 @@ dependencies:
   # for svg => https://pub.dev/packages/flutter_svg
   flutter_svg: ^2.0.10+1
   # for dependency injection => https://pub.dev/packages/get_it
-  get_it: ^7.7.0
+  get_it: ^8.0.0
   # for shimmer effect => https://pub.dev/packages/shimmer
   shimmer: ^3.0.0
   # for caching images => https://pub.dev/packages/cached_network_image
@@ -44,17 +44,17 @@ dependencies:
   # for bloc => https://pub.dev/packages/flutter_bloc
   flutter_bloc: ^8.1.6
   # for slider banner => https://pub.dev/packages/carousel_slider
-  carousel_slider: ^4.2.1
+  carousel_slider: ^5.0.0
   # for toast notification => https://pub.dev/packages/fluttertoast
   fluttertoast: ^8.2.8
   # for OTP => https://pub.dev/packages/pinput
   pinput: ^5.0.0
   # for dot of carousel => https://pub.dev/packages/dots_indicator
-  dots_indicator: ^2.1.1
+  dots_indicator: ^3.0.0
   # for swipe to action => https://pub.dev/packages/flutter_swipe_action_cell
   flutter_swipe_action_cell: ^3.1.4
   # for date picker => https://pub.dev/packages/syncfusion_flutter_datepicker
-  syncfusion_flutter_datepicker: ^26.2.14
+  syncfusion_flutter_datepicker: ^27.1.52
   # for calendar => https://pub.dev/packages/table_calendar
   table_calendar: ^3.1.2
   # for test responsive => https://pub.dev/packages/device_preview
@@ -69,7 +69,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
+  flutter_lints: ^5.0.0
   # auto_route generator => https://pub.dev/packages/auto_route_generator
   auto_route_generator: ^9.0.0
   build_runner: ^2.4.11
