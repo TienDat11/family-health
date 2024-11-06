@@ -1,0 +1,65 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
+import 'package:glasses/data/models/combo_package_model.dart';
+import 'package:glasses/data/models/package_model.dart';
+import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/domain/entities/combo_list_entity.dart';
+import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
+
+part 'combo_model.freezed.dart';
+part 'combo_model.g.dart';
+
+@freezed
+class ComboModel with _$ComboModel {
+  factory ComboModel({
+    @JsonKey(name: '_id') required String id,
+    @JsonKey(name: 'name') required String name,
+    @JsonKey(name: 'numberUse') required int? numberUse,
+    @JsonKey(name: 'usageTime') required int? usageTime,
+    @JsonKey(name: 'percent') required int? percent,
+    @JsonKey(name: 'isActivate') required bool? isActivate,
+    @JsonKey(name: 'area') required String? area,
+    @JsonKey(name: 'description') required String? description,
+    @JsonKey(name: 'createdAt') required String? createdAt,
+    @JsonKey(name: 'updatedAt') required String? updatedAt,
+    @JsonKey(name: 'image') required String? image,
+    @JsonKey(name: 'packageId') required PackageModel? package,
+    @JsonKey(name: 'listComboPackage')
+    required List<ComboPackageModel>? listComboPackage,
+  }) = _ComboModel;
+
+  factory ComboModel.fromJson(Map<String, dynamic> json) =>
+      _$ComboModelFromJson(json);
+}
+
+extension ComboModelExtension on ComboModel {
+  String? _getImageUrl(String? image) {
+    return !image.isNullOrEmpty ? '${RemoteConfig().kBaseURL}/$image' : null;
+  }
+
+  ComboListEntity toListEntity() {
+    return ComboListEntity(
+      id: id,
+      thumbnail: _getImageUrl(image),
+      title: name,
+      price: "0",
+      numOfUsed: numberUse ?? 0,
+      numOfMinutes: usageTime ?? 0,
+      rating: 0,
+    );
+  }
+
+  ComboEntity toEntity() {
+    return ComboEntity(
+      id: id,
+      thumbnail: _getImageUrl(image),
+      title: name,
+      description: description ?? Constants.kEmpty,
+      numOfUsed: numberUse ?? 0,
+      rating: 0,
+      packages: (listComboPackage ?? []).map((e) => e.toEntity()).toList(),
+      service: package?.toEntity(),
+    );
+  }
+}

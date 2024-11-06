@@ -5,13 +5,13 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
-import 'package:glasses/features/widgets/buttons/buttons.dart';
+import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
-class UICartServiceItem extends StatelessWidget {
+class UiCartComboServiceItem extends StatelessWidget {
   final VoidCallback? onEditPressed;
 
-  const UICartServiceItem({
+  const UiCartComboServiceItem({
     super.key,
     this.onEditPressed,
   });
@@ -20,20 +20,12 @@ class UICartServiceItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const UICheckboxButton(isSelected: false),
-        SizedBox(width: UISizes.square.r12),
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(UISizes.square.r8),
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: CachedNetworkImage(
-            imageUrl:
-                "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-            height: UISizes.square.r100,
-            width: UISizes.square.r100,
-            fit: BoxFit.cover,
-          ),
+        BorderImage.network(
+          borderRadius: UISizes.square.r8,
+          heightImage: UISizes.square.r100,
+          widthImage: UISizes.square.r100,
+          url:
+              "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
         ),
         SizedBox(width: UISizes.square.r12),
         Expanded(

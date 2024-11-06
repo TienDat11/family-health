@@ -1,7 +1,13 @@
-import 'package:auto_route/annotations.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/service_entity.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
+import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
+import 'package:glasses/features/pages/service-detail/widgets/service_basic_info_widget.dart';
+import 'package:glasses/features/pages/service-detail/widgets/service_detail_footer_widget.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_package_widget.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_promotion_widget.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_review_widget.dart';
@@ -9,24 +15,47 @@ import 'package:glasses/features/pages/service-detail/widgets/service_serve_time
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
-import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
-import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
-import 'package:glasses/features/widgets/labels/ui_text.dart';
+
+mixin ServiceDetailScreenInterface {
+  void onBackPressed();
+  void onFavoritePressed();
+  void onPackageServiceItemSelect(String id);
+}
 
 @RoutePage()
 class ServiceDetailScreen extends StatefulWidget {
-  const ServiceDetailScreen({super.key});
+  final String id;
+
+  const ServiceDetailScreen({
+    super.key,
+    required this.id,
+  });
 
   @override
   State<ServiceDetailScreen> createState() => _ServiceDetailScreenState();
 }
 
-class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
+class _ServiceDetailScreenState extends State<ServiceDetailScreen>
+    with ServiceDetailScreenInterface {
+  late ServiceDetailBloc _bloc;
+  late CartBloc _cartBloc;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<ServiceDetailBloc>();
+    _cartBloc = featureLocator.get<CartBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(FetchServiceDetailEvent(id: widget.id));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       body: Stack(
         children: [
           Image.asset(
@@ -34,6 +63,55 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
             height: UISizes.height.h184,
             width: double.infinity,
             fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
+          ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top,
+            left: UISizes.square.r12,
+            child: GestureDetector(
+              onTap: onBackPressed,
+              child: Container(
+                height: UISizes.square.r44,
+                width: UISizes.square.r44,
+                decoration: BoxDecoration(
+                  color: UIColors.white.withOpacity(0.56),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: UIColors.black.withOpacity(0.04),
+                      blurRadius: UISizes.square.r12,
+                      offset: const Offset(0, -4),
+                    ),
+                  ],
+                ),
+                padding: EdgeInsets.all(UISizes.square.r10),
+                child: SvgPicture.asset(UISvgs.arrowLeftSvg),
+              ),
+            ),
+          ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top,
+            right: UISizes.square.r12,
+            child: GestureDetector(
+              onTap: onFavoritePressed,
+              child: Container(
+                height: UISizes.square.r44,
+                width: UISizes.square.r44,
+                decoration: BoxDecoration(
+                  color: UIColors.white.withOpacity(0.56),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: UIColors.black.withOpacity(0.04),
+                      blurRadius: UISizes.square.r12,
+                      offset: const Offset(0, -4),
+                    ),
+                  ],
+                ),
+                padding: EdgeInsets.all(UISizes.square.r10),
+                child: SvgPicture.asset(UISvgs.heartSvg),
+              ),
+            ),
           ),
           Container(
             margin: EdgeInsets.only(top: UISizes.height.h160),
@@ -56,52 +134,20 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              UIText(
-                                title: "Gói Affordable",
-                                titleColor: UIColors.primaryColor,
-                                fontWeight: FontWeight.w700,
-                                titleSize: UISizes.font.sp20,
-                              ),
-                              SizedBox(height: UISizes.height.h12),
-                              Row(
-                                children: [
-                                  UIText(
-                                    title: context.used(450),
-                                    titleColor: UIColors.title,
-                                    fontWeight: FontWeight.w300,
-                                    titleSize: UISizes.font.sp14,
-                                  ),
-                                  Spacer(),
-                                  SvgPicture.asset(
-                                    UISvgs.starSvg,
-                                    height: UISizes.square.r12,
-                                    width: UISizes.square.r12,
-                                  ),
-                                  UIText(
-                                    title: "4,8 (320)",
-                                    fontWeight: FontWeight.w400,
-                                    titleSize: UISizes.font.sp14,
-                                    titleColor: UIColors.text,
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: UISizes.height.h12),
-                              UIText(
-                                title:
-                                    "Pen union device select content group fill layer object. Asset bullet reesizing clip overflow. Editor object flatten pencil invite. Auto horizontal pen create community. ",
-                                titleColor: UIColors.text,
-                                fontWeight: FontWeight.w300,
-                                titleSize: UISizes.font.sp14,
-                              ),
-                            ],
-                          ),
+                          const ServiceBasicInfoWidget(),
                           SizedBox(height: UISizes.height.h24),
                           const ServiceServeTime(),
                           SizedBox(height: UISizes.height.h24),
-                          const ServicePackageWidget(),
+                          BlocSelector<ServiceDetailBloc, ServiceDetailState,
+                              List<PackageServiceEntity>>(
+                            selector: (state) => state.selectedPackages,
+                            builder: (_, packages) {
+                              return ServicePackageWidget(
+                                onItemSelect: onPackageServiceItemSelect,
+                                selectedPackages: packages,
+                              );
+                            },
+                          ),
                           SizedBox(height: UISizes.height.h24),
                           const ServicePromotionWidget(),
                           SizedBox(height: UISizes.height.h24),
@@ -112,70 +158,16 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                     ),
                   ),
                 ),
-                Container(
-                  height: UISizes.height.h58 +
-                      MediaQuery.of(context).padding.bottom,
-                  padding: EdgeInsets.only(
-                      bottom: MediaQuery.of(context).padding.bottom),
-                  decoration: BoxDecoration(
-                    color: UIColors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: UIColors.black.withOpacity(0.04),
-                        blurRadius: UISizes.square.r12,
-                        offset: const Offset(0, -4),
-                      )
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            UIText(
-                              title: context.selected,
-                              titleColor: UIColors.title,
-                              fontWeight: FontWeight.w400,
-                              titleSize: UISizes.font.sp12,
-                            ),
-                            SizedBox(height: UISizes.height.h4),
-                            UIText(
-                              title: context.numOfSelectedServices("02"),
-                              titleColor: UIColors.primaryColor,
-                              fontWeight: FontWeight.w500,
-                              titleSize: UISizes.font.sp14,
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        width: UISizes.square.r24,
-                        height: UISizes.square.r24,
-                        child: SvgPicture.asset(UISvgs.cartSvg),
-                      ),
-                      UIFullFillButton(
-                        onPressed: () {},
-                        backgroundColor: UIColors.primary,
-                        child: Row(
-                          children: [
-                            UIText(
-                              title: "Đặt ngay",
-                              titleColor: UIColors.white,
-                              fontWeight: FontWeight.w500,
-                              titleSize: UISizes.font.sp13,
-                            ),
-                            SizedBox(width: UISizes.width.w4),
-                            SizedBox(
-                              width: UISizes.square.r20,
-                              height: UISizes.square.r20,
-                              child: SvgPicture.asset(UISvgs.directionRightSvg),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                BlocSelector<ServiceDetailBloc, ServiceDetailState,
+                    ServiceEntity?>(
+                  selector: (state) => state.entity,
+                  builder: (_, entity) {
+                    return ServiceDetailFooterWidget(
+                      entity: entity,
+                      onAddToCart: addComboToCart,
+                      onPurchase: purchaseCombo,
+                    );
+                  },
                 ),
               ],
             ),
@@ -183,5 +175,27 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
         ],
       ),
     );
+  }
+
+  void purchaseCombo(ServiceEntity entity) {}
+
+  void addComboToCart(ServiceEntity entity) {
+    _cartBloc.add(AddToCartEvent(
+      entity: entity,
+      items: _bloc.state.selectedPackages,
+    ));
+  }
+
+  @override
+  void onBackPressed() {
+    context.router.popForced();
+  }
+
+  @override
+  void onFavoritePressed() {}
+
+  @override
+  void onPackageServiceItemSelect(String id) {
+    _bloc.add(SelectedPackageEvent(id: id));
   }
 }

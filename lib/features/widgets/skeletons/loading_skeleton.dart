@@ -4,11 +4,13 @@ import 'package:shimmer/shimmer.dart';
 class LoadingSkeleton extends StatelessWidget {
   final double width;
   final double height;
+  final double? borderRadius;
 
   const LoadingSkeleton({
     super.key,
     required this.height,
     required this.width,
+    this.borderRadius,
   });
 
   @override
@@ -21,7 +23,7 @@ class LoadingSkeleton extends StatelessWidget {
         height: height,
         decoration: BoxDecoration(
           color: Colors.black,
-          borderRadius: BorderRadius.circular(height / 2),
+          borderRadius: BorderRadius.circular(borderRadius ?? height / 2),
         ),
       ),
     );

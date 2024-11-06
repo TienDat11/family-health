@@ -16,12 +16,12 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  final authRoutes = const [
-    HomeRoute(),
+  final List<PageRouteInfo<dynamic>> authRoutes = [
+    const HomeRoute(),
     ServiceListRoute(),
-    OrderRoute(),
-    ChatRoute(),
-    ProfileRoute()
+    const OrderRoute(),
+    const ChatRoute(),
+    const ProfileRoute()
   ];
 
   @override

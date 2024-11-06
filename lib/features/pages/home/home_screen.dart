@@ -5,7 +5,10 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/entities/banner_entity.dart';
+import 'package:glasses/domain/entities/combo_list_entity.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
+import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
@@ -26,7 +29,7 @@ mixin HomeScreenInterface {
   void openCartScreen();
   void openNotificationScreen();
   void openPackageDetail(String id);
-  void openComboDetail(String id);
+  void openComboDetail(ComboListEntity id);
 }
 
 @RoutePage()
@@ -75,21 +78,28 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             ),
           ),
           SizedBox(height: UISizes.height.h8),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.only(
-                bottom: UISizes.height.h16,
-                top: UISizes.height.h8,
-              ),
-              child: _buildBody(),
-            ),
+          BlocSelector<HomeBloc, HomeState, bool>(
+            selector: (state) => state.isInitialLoading,
+            builder: (_, isInitialLoading) {
+              return Expanded(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.only(
+                    bottom: UISizes.height.h16,
+                    top: UISizes.height.h8,
+                  ),
+                  child: _buildBody(isInitialLoading: isInitialLoading),
+                ),
+              );
+            },
           ),
         ],
       ),
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody({
+    required bool isInitialLoading,
+  }) {
     return Wrap(
       runSpacing: UISizes.height.h16,
       children: [
@@ -97,21 +107,48 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
           onSearch: () {},
           padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
         ),
-        const BannerSlider(),
+        BlocSelector<HomeBloc, HomeState, List<BannerEntity>>(
+          selector: (state) => state.banners,
+          builder: (context, banners) {
+            return BannerSlider(
+              entities: banners,
+              isInitialLoading: isInitialLoading,
+            );
+          },
+        ),
         BlocSelector<HomeBloc, HomeState, List<ServiceListRowEntity>>(
           selector: (state) => state.packages,
           builder: (context, packages) {
             return HomeServiceList(
               onClicked: openPackageDetail,
               entities: packages,
+              isInitialLoading: isInitialLoading,
             );
           },
         ),
-        const HomePackageList(),
-        HomeNearbyTechnicianList(
-          onAddressChanged: _onAddressChanged,
+        BlocSelector<HomeBloc, HomeState, List<ComboListEntity>>(
+          selector: (state) => state.combos,
+          builder: (context, combos) {
+            return HomePackageList(
+              combos: combos,
+              onClicked: openComboDetail,
+              isInitialLoading: isInitialLoading,
+            );
+          },
         ),
-        const HomePromotionList(),
+        BlocSelector<HomeBloc, HomeState, List<TechnicianEntity>>(
+          selector: (state) => state.technicians,
+          builder: (_, technicians) {
+            return HomeNearbyTechnicianList(
+              entities: technicians,
+              onAddressChanged: _onAddressChanged,
+              isInitialLoading: isInitialLoading,
+            );
+          },
+        ),
+        HomePromotionList(
+          isInitialLoading: isInitialLoading,
+        ),
       ],
     );
   }
@@ -131,12 +168,12 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
   void openNotificationScreen() {}
 
   @override
-  void openComboDetail(String id) {
-    context.router.push(const ServiceDetailRoute());
+  void openComboDetail(ComboListEntity entity) {
+    context.router.push(ComboDetailRoute(id: entity.id));
   }
 
   @override
   void openPackageDetail(String id) {
-    context.router.push(const ServiceDetailRoute());
+    context.router.push(ServiceDetailRoute(id: id));
   }
 }

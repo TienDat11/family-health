@@ -1,15 +1,13 @@
 part of 'carts.dart';
 
-mixin UICartPackageItemInterface {
-  void onEditPressed();
-}
-
 class UICartPackageItem extends StatelessWidget {
-  final VoidCallback? onEditPressed;
+  final ServiceEntity entity;
+  final Function(CartItemEntity)? onEditPressed;
 
   const UICartPackageItem({
     super.key,
     this.onEditPressed,
+    required this.entity,
   });
 
   @override
@@ -38,13 +36,15 @@ class UICartPackageItem extends StatelessWidget {
                   color: UIColors.white,
                 ),
                 SizedBox(width: UISizes.square.r12),
-                UIText(
-                  title: "Gói Affordable",
-                  titleColor: UIColors.white,
-                  fontWeight: FontWeight.w600,
-                  titleSize: UISizes.font.sp16,
+                Expanded(
+                  child: UIText(
+                    title: entity.title.toUpperCase(),
+                    titleColor: UIColors.white,
+                    fontWeight: FontWeight.w600,
+                    titleSize: UISizes.font.sp16,
+                  ),
                 ),
-                const Spacer(),
+                SizedBox(width: UISizes.square.r4),
                 GestureDetector(
                   onTap: () {},
                   child: SvgPicture.asset(UISvgs.deleteSvg),
@@ -57,6 +57,7 @@ class UICartPackageItem extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (_, idx) {
+              final CartItemEntity item = entity.items.elementAt(idx);
               return SwipeActionCell(
                 backgroundColor: UIColors.white,
                 key: ObjectKey(idx),
@@ -74,8 +75,11 @@ class UICartPackageItem extends StatelessWidget {
                 ],
                 child: Padding(
                   padding: EdgeInsets.all(UISizes.square.r12),
-                  child: UICartServiceItem(
-                    onEditPressed: onEditPressed,
+                  child: UiCartPackageServiceItem(
+                    entity: item as PackageServiceEntity,
+                    onEditPressed: () {
+                      onEditPressed?.call(item);
+                    },
                   ),
                 ),
               );
@@ -86,7 +90,7 @@ class UICartPackageItem extends StatelessWidget {
                 height: UISizes.height.h1,
               );
             },
-            itemCount: 3,
+            itemCount: entity.items.length,
           ),
         ],
       ),

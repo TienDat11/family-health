@@ -1,23 +1,39 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/core/app_bloc_builder.dart';
+import 'package:glasses/domain/domain_locator.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/domain/entities/service_entity.dart';
+import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
+import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment-method/widgets/payment_method_item_widget.dart';
+import 'package:glasses/features/pages/service-detail/widgets/service_basic_info_widget.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_promotion_widget.dart';
+import 'package:glasses/features/pages/technicians/bloc/expertise_technician_bloc.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
+import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
+import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/technicians/technicians.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/features/widgets/vouchers/vouchers.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 part 'wrong_otp_dialog.dart';
@@ -41,6 +57,8 @@ part 'service_cancel_favorite_dialog.dart';
 part 'technician_cancel_favorite_dialog.dart';
 part 'change_current_address_dialog.dart';
 part 'profile_change_password_success_dialog.dart';
+part 'choose_combo_package_dialog.dart';
+part 'datetime_picker_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;

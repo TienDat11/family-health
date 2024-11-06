@@ -90,24 +90,25 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                 return SizedBox(height: UISizes.height.h12);
               },
               itemBuilder: (context, index) {
-                if (index % 3 == 1) {
-                  return UITechnicianHalfItem(
-                    onDeleteFavorite: _onTechnicianDeleteFavoriteRequest,
-                  );
-                }
-                return Row(children: [
-                  Flexible(
-                    child: UITechnicianHalfItem(
-                      onDeleteFavorite: _onTechnicianDeleteFavoriteRequest,
-                    ),
-                  ),
-                  SizedBox(width: UISizes.width.w12),
-                  Flexible(
-                    child: UITechnicianHalfItem(
-                      onDeleteFavorite: _onTechnicianDeleteFavoriteRequest,
-                    ),
-                  ),
-                ]);
+                // if (index % 3 == 1) {
+                //   return UITechnicianHalfItem(
+                //     onDeleteFavorite: _onTechnicianDeleteFavoriteRequest,
+                //   );
+                // }
+                // return Row(children: [
+                //   Flexible(
+                //     child: UITechnicianHalfItem(
+                //       onDeleteFavorite: _onTechnicianDeleteFavoriteRequest,
+                //     ),
+                //   ),
+                //   SizedBox(width: UISizes.width.w12),
+                //   Flexible(
+                //     child: UITechnicianHalfItem(
+                //       onDeleteFavorite: _onTechnicianDeleteFavoriteRequest,
+                //     ),
+                //   ),
+                // ]);
+                return SizedBox.shrink();
               },
             ),
           ],

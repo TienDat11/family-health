@@ -1,32 +1,23 @@
 part of 'textfields.dart';
 
 class UICalendarField extends StatefulWidget {
-  final OnTextChanged? onChanged;
+  final OnDateTimeSelected? onChanged;
   final OnValidated? validator;
-  final TextEditingController? controller;
+  final DateTime selectedDate;
 
   const UICalendarField({
     super.key,
     this.onChanged,
     this.validator,
-    this.controller,
+    required this.selectedDate,
   });
 
   @override
   State<UICalendarField> createState() => _UICalendarFieldState();
 }
 
-class _UICalendarFieldState extends State<UICalendarField> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
+class _UICalendarFieldState extends State<UICalendarField>
+    with DatetimePickerDialogDelegate {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -42,13 +33,11 @@ class _UICalendarFieldState extends State<UICalendarField> {
       child: Row(
         children: [
           SizedBox(width: UISizes.square.r8),
-          Expanded(
-            child: UIText(
-              title: "15/04/1995",
-              titleColor: UIColors.text,
-              fontWeight: FontWeight.w500,
-              titleSize: UISizes.font.sp16,
-            ),
+          UIText(
+            title: DatetimeUtils.toMonthYear(context, widget.selectedDate),
+            titleColor: UIColors.text,
+            fontWeight: FontWeight.w500,
+            titleSize: UISizes.font.sp16,
           ),
           SizedBox(width: UISizes.square.r4),
           GestureDetector(
@@ -72,11 +61,14 @@ class _UICalendarFieldState extends State<UICalendarField> {
   }
 
   void _showDatePicker() {
-    showDialog(
-      context: context,
-      builder: (_) {
-        return SfDateRangePicker();
-      },
-    );
+    DatetimePickerDialog(initialSelectedDate: widget.selectedDate)
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  @override
+  void onConfirm(DateTime datetime) {
+    widget.onChanged?.call(datetime);
   }
 }

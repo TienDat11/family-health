@@ -1,11 +1,15 @@
 import 'package:glasses/core/usecase.dart';
+import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/requests/service_params.dart';
-import 'package:glasses/domain/entities/service_list_entity.dart';
+import 'package:glasses/data/responses/api_list_response.dart';
+import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/domain/entities/combo_list_entity.dart';
+import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/repositories/service_repository.dart';
 
 class FetchServiceListUseCase
-    extends UseCaseParams<List<ServiceListEntity>, ServiceParams> {
+    extends UseCaseParams<ApiListResponse<PackageModel>, ServiceParams> {
   final ServiceRepository repository;
 
   late ServiceParams params;
@@ -13,9 +17,8 @@ class FetchServiceListUseCase
   FetchServiceListUseCase({required this.repository});
 
   @override
-  Future<List<ServiceListEntity>> exec() async {
-    final responses = await repository.fetchPackageList(params);
-    return responses.items.map((e) => e.toEntity()).toList();
+  Future<ApiListResponse<PackageModel>> exec() {
+    return repository.fetchPackageList(params);
   }
 
   @override
@@ -25,7 +28,7 @@ class FetchServiceListUseCase
 }
 
 class FetchComboListUseCase
-    extends UseCaseParams<List<ServiceListEntity>, ServiceParams> {
+    extends UseCaseParams<ApiListResponse<ComboModel>, ServiceParams> {
   final ServiceRepository repository;
 
   late ServiceParams params;
@@ -33,14 +36,50 @@ class FetchComboListUseCase
   FetchComboListUseCase({required this.repository});
 
   @override
-  Future<List<ServiceListEntity>> exec() async {
-    return [];
-    // final responses = await repository.fetchComboList(params);
-    // return responses.map((e) => e.toEntity()).toList();
+  Future<ApiListResponse<ComboModel>> exec() {
+    return repository.fetchComboList(params);
   }
 
   @override
   void setParams(ServiceParams params) {
     this.params = params;
+  }
+}
+
+class FetchPackageDetailUseCase extends UseCaseParams<ServiceEntity, String> {
+  final ServiceRepository repository;
+
+  late String id;
+
+  FetchPackageDetailUseCase({required this.repository});
+
+  @override
+  Future<ServiceEntity> exec() async {
+    final PackageModel entity = await repository.fetchPackage(id: id);
+    return entity.toEntity();
+  }
+
+  @override
+  void setParams(String params) {
+    id = params;
+  }
+}
+
+class FetchComboDetailUseCase extends UseCaseParams<ComboEntity, String> {
+  final ServiceRepository repository;
+
+  late String id;
+
+  FetchComboDetailUseCase({required this.repository});
+
+  @override
+  Future<ComboEntity> exec() async {
+    final ComboModel entity = await repository.fetchCombo(id: id);
+    return entity.toEntity();
+  }
+
+  @override
+  void setParams(String params) {
+    id = params;
   }
 }

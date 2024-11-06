@@ -6,8 +6,10 @@ class ApiEndpoints {
   static const String refreshToken = "/auth/refresh_token";
 
   // Feature Endpoints
-  static const String banners = "$api/banners";
+  static const String banners = "/banners";
   static const String packages = "/packages";
+  static const String combos = "/month-combos";
+  static const String technicians = "/expertise-technicians";
   static const String chat = "$api/chat";
   // Profile Endpoints
   static const String profile = "/users/me";

@@ -1,14 +1,20 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/banner_entity.dart';
-import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class BannerSlider extends StatefulWidget {
-  const BannerSlider({super.key});
+  final List<BannerEntity> entities;
+  final bool isInitialLoading;
+  const BannerSlider({
+    super.key,
+    required this.entities,
+    required this.isInitialLoading,
+  });
 
   @override
   State<BannerSlider> createState() => _BannerSliderState();
@@ -24,6 +30,31 @@ class _BannerSliderState extends State<BannerSlider> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.isInitialLoading) {
+      return Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+            child: LoadingSkeleton(
+              height: UISizes.height.h140,
+              width: double.maxFinite,
+              borderRadius: 8.0,
+            ),
+          ),
+          SizedBox(height: UISizes.height.h8),
+          LoadingSkeleton(
+            height: UISizes.height.h6,
+            width: UISizes.width.w100,
+            borderRadius: 8.0,
+          )
+        ],
+      );
+    }
+
+    if (widget.entities.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
     final carouselOptions = CarouselOptions(
       height: UISizes.height.h140,
       aspectRatio: 16 / 9,
@@ -44,53 +75,55 @@ class _BannerSliderState extends State<BannerSlider> {
       },
     );
 
-    return BlocSelector<HomeBloc, HomeState, List<BannerEntity>>(
-      selector: (state) => state.banners,
-      builder: (_, banners) {
-        int numOfBanners = 15;
-        return Column(
-          children: [
-            CarouselSlider.builder(
-              options: carouselOptions,
-              itemCount: numOfBanners,
-              itemBuilder: (_, int itemIndex, int pageViewIndex) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-                  child: Container(
-                    decoration: BoxDecoration(
-                        color: UIColors.primary,
-                        borderRadius: BorderRadius.circular(8.0),
-                        boxShadow: [
-                          BoxShadow(
-                            color: UIColors.black.withOpacity(0.04),
-                            blurRadius: UISizes.square.r12,
-                            offset: const Offset(0, -4),
-                          ),
-                        ]),
-                  ),
-                );
-              },
-            ),
-            DotsIndicator(
-              dotsCount: numOfBanners,
-              position: _initialPage.toDouble(),
-              decorator: DotsDecorator(
-                spacing: EdgeInsets.symmetric(
-                  horizontal: UISizes.square.r4,
-                  vertical: UISizes.height.h8,
+    return Column(
+      children: [
+        CarouselSlider.builder(
+          options: carouselOptions,
+          itemCount: widget.entities.length,
+          itemBuilder: (_, int itemIndex, int pageViewIndex) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: UIColors.gray50,
+                  borderRadius: BorderRadius.circular(8.0),
+                  boxShadow: [
+                    BoxShadow(
+                      color: UIColors.black.withOpacity(0.04),
+                      blurRadius: UISizes.square.r12,
+                      offset: const Offset(0, -4),
+                    ),
+                  ],
                 ),
-                size: Size.square(UISizes.square.r6),
-                activeSize: Size(UISizes.square.r16, UISizes.square.r6),
-                activeShape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(UISizes.square.r6),
+                clipBehavior: Clip.hardEdge,
+                child: CachedNetworkImage(
+                  imageUrl: widget.entities.elementAt(itemIndex).thumbnail,
+                  height: double.maxFinite,
+                  width: double.maxFinite,
+                  fit: BoxFit.cover,
                 ),
-                activeColor: UIColors.primaryColor,
-                color: UIColors.lightPrimaryColor,
               ),
-            )
-          ],
-        );
-      },
+            );
+          },
+        ),
+        DotsIndicator(
+          dotsCount: widget.entities.length,
+          position: _initialPage.toDouble(),
+          decorator: DotsDecorator(
+            spacing: EdgeInsets.symmetric(
+              horizontal: UISizes.square.r4,
+              vertical: UISizes.height.h8,
+            ),
+            size: Size.square(UISizes.square.r6),
+            activeSize: Size(UISizes.square.r16, UISizes.square.r6),
+            activeShape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(UISizes.square.r6),
+            ),
+            activeColor: UIColors.primaryColor,
+            color: UIColors.lightPrimaryColor,
+          ),
+        )
+      ],
     );
   }
 }

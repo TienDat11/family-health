@@ -1,13 +1,11 @@
 class BannerEntity {
-  final int id;
-  final String? title;
+  final String id;
   final String thumbnail;
-  final String? url;
+  final bool status;
 
   BannerEntity({
     required this.id,
-    this.title,
     required this.thumbnail,
-    this.url,
+    required this.status,
   });
 }

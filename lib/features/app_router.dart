@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/pages/combo-detail/combo_detail_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -82,8 +83,8 @@ class AppRouter extends RootStackRouter {
         path: '/wallet-withdraw-success',
       ),
       AutoRoute(page: PaymentAddressRoute.page, path: '/payment-addresses'),
-      AutoRoute(page: ConversationRoute.page, path: '/conversation'),
-      AutoRoute(page: FavoriteRoute.page, path: '/favorite'),
+      AutoRoute(page: ConversationRoute.page, path: '/conversations'),
+      AutoRoute(page: FavoriteRoute.page, path: '/favorites'),
       AutoRoute(
         page: HistoriesTransactionRoute.page,
         path: '/histories-transaction',
@@ -93,14 +94,21 @@ class AppRouter extends RootStackRouter {
         path: "/m",
         children: [
           AutoRoute(page: HomeRoute.page, path: 'home'),
-          AutoRoute(page: ServiceListRoute.page, path: 'services'),
+          AutoRoute(page: ServiceListRoute.page, path: 'services/:type'),
           AutoRoute(page: OrderRoute.page, path: 'orders'),
           AutoRoute(page: NotificationRoute.page, path: 'notifications'),
           AutoRoute(page: ChatRoute.page, path: 'chats'),
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
         ],
       ),
-      AutoRoute(page: ServiceDetailRoute.page, path: '/service-detail'),
+      AutoRoute(
+        page: ServiceDetailRoute.page,
+        path: '/services/:id',
+      ),
+      AutoRoute(
+        page: ComboDetailRoute.page,
+        path: '/combos/:id',
+      ),
     ];
   }
 

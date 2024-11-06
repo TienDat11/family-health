@@ -1,7 +1,9 @@
 import 'package:get_it/get_it.dart';
 import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/domain_locator.dart';
+import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/chat/bloc/chat_bloc.dart';
+import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
@@ -9,10 +11,12 @@ import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/pages/otp/bloc/enter_otp_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
+import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
 import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
+import 'package:glasses/features/pages/technicians/bloc/expertise_technician_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 
 final featureLocator = GetIt.instance;
@@ -24,6 +28,8 @@ void setupFeatureLocator() {
       fetchAllBanners: domainLocator(),
       fetchProfile: domainLocator(),
       fetchPackages: domainLocator(),
+      fetchCombos: domainLocator(),
+      fetTechnicians: domainLocator(),
     ),
   );
 
@@ -59,7 +65,22 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<ServiceListBloc>(
-    () => ServiceListBloc(fetchServiceListUseCase: domainLocator()),
+    () => ServiceListBloc(
+      fetchPackages: domainLocator(),
+      fetchCombos: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<ServiceDetailBloc>(
+    () => ServiceDetailBloc(
+      fetchPackage: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<ComboDetailBloc>(
+    () => ComboDetailBloc(
+      fetchCombo: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<ChatBloc>(
@@ -83,5 +104,13 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<ChangePasswordBloc>(
     () => ChangePasswordBloc(changePasswordUseCase: domainLocator()),
+  );
+
+  featureLocator.registerLazySingleton<CartBloc>(
+    () => CartBloc(addToCart: domainLocator()),
+  );
+
+  featureLocator.registerFactory<ExpertiseTechnicianBloc>(
+    () => ExpertiseTechnicianBloc(fetchTechnicians: domainLocator()),
   );
 }

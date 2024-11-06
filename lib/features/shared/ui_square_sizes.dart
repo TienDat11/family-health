@@ -104,5 +104,6 @@ class UISquareSizes {
   double get r100 => 100.r;
   double get r124 => 124.r;
   double get r128 => 128.r;
+  double get r154 => 154.r;
   double get r158 => 158.r;
 }

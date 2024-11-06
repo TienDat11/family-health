@@ -1,0 +1,202 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
+import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
+import 'package:glasses/features/pages/combo-detail/widgets/combo_basic_info_widget.dart';
+import 'package:glasses/features/pages/combo-detail/widgets/combo_detail_footer_widget.dart';
+import 'package:glasses/features/pages/combo-detail/widgets/combo_service_package_widget.dart';
+import 'package:glasses/features/pages/service-detail/widgets/service_promotion_widget.dart';
+import 'package:glasses/features/pages/service-detail/widgets/service_review_widget.dart';
+import 'package:glasses/features/pages/service-detail/widgets/service_serve_time.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_images.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+
+mixin ComboDetailScreenInterface {
+  void onBackPressed();
+  void onFavoritePressed();
+  void onPackageServiceItemSelect(String id);
+}
+
+@RoutePage()
+class ComboDetailScreen extends StatefulWidget {
+  final String id;
+
+  const ComboDetailScreen({
+    super.key,
+    required this.id,
+  });
+
+  @override
+  State<ComboDetailScreen> createState() => _ComboDetailScreenState();
+}
+
+class _ComboDetailScreenState extends State<ComboDetailScreen>
+    with ComboDetailScreenInterface {
+  late ComboDetailBloc _bloc;
+  late CartBloc _cartBloc;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<ComboDetailBloc>();
+    _cartBloc = featureLocator.get<CartBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(FetchComboDetailEvent(id: widget.id));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BaseView.bloc(
+      bloc: _bloc,
+      body: Stack(
+        children: [
+          Image.asset(
+            UIImages.serviceHeader,
+            height: UISizes.height.h184,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
+          ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top,
+            left: UISizes.square.r12,
+            child: GestureDetector(
+              onTap: onBackPressed,
+              child: Container(
+                height: UISizes.square.r44,
+                width: UISizes.square.r44,
+                decoration: BoxDecoration(
+                  color: UIColors.white.withOpacity(0.56),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: UIColors.black.withOpacity(0.04),
+                      blurRadius: UISizes.square.r12,
+                      offset: const Offset(0, -4),
+                    ),
+                  ],
+                ),
+                padding: EdgeInsets.all(UISizes.square.r10),
+                child: SvgPicture.asset(UISvgs.arrowLeftSvg),
+              ),
+            ),
+          ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top,
+            right: UISizes.square.r12,
+            child: GestureDetector(
+              onTap: onFavoritePressed,
+              child: Container(
+                height: UISizes.square.r44,
+                width: UISizes.square.r44,
+                decoration: BoxDecoration(
+                  color: UIColors.white.withOpacity(0.56),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: UIColors.black.withOpacity(0.04),
+                      blurRadius: UISizes.square.r12,
+                      offset: const Offset(0, -4),
+                    ),
+                  ],
+                ),
+                padding: EdgeInsets.all(UISizes.square.r10),
+                child: SvgPicture.asset(UISvgs.heartSvg),
+              ),
+            ),
+          ),
+          Container(
+            margin: EdgeInsets.only(top: UISizes.height.h160),
+            decoration: BoxDecoration(
+              color: UIColors.background,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(UISizes.square.r24),
+                topRight: Radius.circular(UISizes.square.r24),
+              ),
+            ),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.only(
+                      left: UISizes.square.r16,
+                      right: UISizes.square.r16,
+                      top: UISizes.square.r16,
+                    ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          const ComboBasicInfoWidget(),
+                          SizedBox(height: UISizes.height.h24),
+                          const ServiceServeTime(),
+                          SizedBox(height: UISizes.height.h24),
+                          BlocSelector<ComboDetailBloc, ComboDetailState,
+                              ComboEntity?>(
+                            selector: (state) => state.entity,
+                            builder: (_, entity) {
+                              return ComboServicePackageWidget(
+                                entity: entity?.service,
+                              );
+                            },
+                          ),
+                          SizedBox(height: UISizes.height.h24),
+                          const ServicePromotionWidget(),
+                          SizedBox(height: UISizes.height.h24),
+                          const ServiceReviewWidget(),
+                          SizedBox(height: UISizes.height.h24),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                BlocSelector<ComboDetailBloc, ComboDetailState, ComboEntity?>(
+                  selector: (state) => state.entity,
+                  builder: (_, entity) {
+                    return ComboDetailFooterWidget(
+                      onPurchase: purchaseCombo,
+                      onAddToCart: addComboToCart,
+                      entity: entity,
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void purchaseCombo(ComboEntity entity) {
+    ChooseComboPackageDialog()
+      ..initialize(context: context)
+      ..setPackages(entity.packages)
+      ..show();
+  }
+
+  void addComboToCart(ComboEntity entity) {
+    _cartBloc.add(AddToCartEvent(entity: entity));
+  }
+
+  @override
+  void onBackPressed() {
+    context.router.popForced();
+  }
+
+  @override
+  void onFavoritePressed() {}
+
+  @override
+  void onPackageServiceItemSelect(String id) {
+    // _cartBloc.add(SelectedPackageEvent(id: id));
+  }
+}

@@ -2,12 +2,16 @@ import 'package:get_it/get_it.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/repositories/auth_repository_impl.dart';
 import 'package:glasses/data/repositories/banner_repository_impl.dart';
+import 'package:glasses/data/repositories/cart_repository_impl.dart';
+import 'package:glasses/data/repositories/expertise_technician_repository_impl.dart';
 import 'package:glasses/data/repositories/service_repository_impl.dart';
 import 'package:glasses/data/repositories/chat_repository_imp.dart';
 import 'package:glasses/data/repositories/storage_repository_impl.dart';
 import 'package:glasses/data/repositories/profile_repository_impl.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/domain/repositories/banner_repository.dart';
+import 'package:glasses/domain/repositories/cart_repository.dart';
+import 'package:glasses/domain/repositories/expertise_technician_repository.dart';
 import 'package:glasses/domain/repositories/service_repository.dart';
 import 'package:glasses/domain/repositories/chat_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
@@ -45,7 +49,16 @@ Future<void> setupDataLocator() async {
   dataLocator.registerLazySingleton<ServiceRepository>(() {
     return ServiceRepositoryImpl(client: dataLocator());
   });
+
   dataLocator.registerLazySingleton<ChatRepository>(() {
     return ChatRepositoryImp(client: dataLocator());
+  });
+
+  dataLocator.registerLazySingleton<CartRepository>(() {
+    return CartRepositoryImpl();
+  });
+
+  dataLocator.registerLazySingleton<ExpertiseTechnicianRepository>(() {
+    return ExpertiseTechnicianRepositoryImpl(client: dataLocator());
   });
 }

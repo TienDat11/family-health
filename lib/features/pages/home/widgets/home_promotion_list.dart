@@ -1,12 +1,21 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/packages/ui_promotion_item.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class HomePromotionList extends StatelessWidget {
-  const HomePromotionList({super.key});
+  final bool isInitialLoading;
+  final List<dynamic> entities;
+
+  const HomePromotionList({
+    super.key,
+    required this.isInitialLoading,
+    this.entities = const [],
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,22 +26,64 @@ class HomePromotionList extends StatelessWidget {
           child: _buildTitle(context),
         ),
         SizedBox(height: UISizes.height.h12),
-        SizedBox(
-          height: UISizes.height.h236,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-            shrinkWrap: true,
-            itemBuilder: (_, __) {
-              return const UIPromotionItem();
-            },
-            separatorBuilder: (_, __) {
-              return SizedBox(width: UISizes.square.r12);
-            },
-            itemCount: 5,
-          ),
-        ),
+        _buildContent(),
       ],
+    );
+  }
+
+  Widget _buildContent() {
+    if (isInitialLoading) {
+      return SizedBox(
+        height: UISizes.height.h190,
+        child: ListView.separated(
+          padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+          scrollDirection: Axis.horizontal,
+          itemBuilder: (_, idx) {
+            return LoadingSkeleton(
+              height: UISizes.height.h236,
+              width: UISizes.width.w320,
+              borderRadius: UISizes.square.r16,
+            );
+          },
+          separatorBuilder: (_, __) {
+            return SizedBox(
+              width: UISizes.width.w12,
+            );
+          },
+          itemCount: 3,
+        ),
+      );
+    }
+
+    if (entities.isNotEmpty) {
+      return SizedBox(
+        height: UISizes.height.h236,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+          shrinkWrap: true,
+          itemBuilder: (_, __) {
+            return const UIPromotionItem();
+          },
+          separatorBuilder: (_, __) {
+            return SizedBox(width: UISizes.square.r12);
+          },
+          itemCount: 5,
+        ),
+      );
+    }
+
+    return SizedBox(
+      height: UISizes.height.h236,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
+        alignment: Alignment.center,
+        child: UIText(
+          title: "Rất tiếc, hiện không có dữ liệu nào phù hợp.",
+          titleColor: UIColors.text,
+          titleSize: UISizes.font.sp14,
+        ),
+      ),
     );
   }
 
