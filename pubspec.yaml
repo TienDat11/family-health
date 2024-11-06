@@ -105,23 +105,23 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: Raleway
+    - family: SVN-Gilroy
       fonts:
-        - asset: assets/fonts/Raleway-Thin.ttf
+        - asset: assets/fonts/SVN-Gilroy-Thin.otf
           weight: 100
-        - asset: assets/fonts/Raleway-ExtraLight.ttf
+        - asset: assets/fonts/SVN-Gilroy-ExtraLight.otf
           weight: 200
-        - asset: assets/fonts/Raleway-Light.ttf
+        - asset: assets/fonts/SVN-Gilroy-Light.otf
           weight: 300
-        - asset: assets/fonts/Raleway-Regular.ttf
+        - asset: assets/fonts/SVN-Gilroy-Regular.otf
           weight: 400
-        - asset: assets/fonts/Raleway-Medium.ttf
+        - asset: assets/fonts/SVN-Gilroy-Medium.otf
           weight: 500
-        - asset: assets/fonts/Raleway-SemiBold.ttf
+        - asset: assets/fonts/SVN-Gilroy-SemiBold.otf
           weight: 600
-        - asset: assets/fonts/Raleway-Bold.ttf
+        - asset: assets/fonts/SVN-Gilroy-Bold.otf
           weight: 700
-        - asset: assets/fonts/Raleway-ExtraBold.ttf
+        - asset: assets/fonts/SVN-Gilroy-Heavy.otf
           weight: 800
 
     - family: Oswald
