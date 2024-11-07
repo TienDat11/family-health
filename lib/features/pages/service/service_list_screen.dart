@@ -1,5 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/combo_list_entity.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
 import 'package:glasses/features/pages/service/widgets/service_list_page_view.dart';
@@ -29,8 +31,16 @@ class ServiceListScreen extends StatefulWidget {
   State<ServiceListScreen> createState() => _ServiceListScreenState();
 }
 
+mixin ServiceListScreenInterface {
+  void openComboDetail(ComboListEntity entity);
+  void openPackageDetail(String id);
+}
+
 class _ServiceListScreenState extends State<ServiceListScreen>
-    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+    with
+        SingleTickerProviderStateMixin,
+        WidgetsBindingObserver,
+        ServiceListScreenInterface {
   late ServiceListBloc _bloc;
   late TabController _tabController;
 
@@ -81,9 +91,21 @@ class _ServiceListScreenState extends State<ServiceListScreen>
             tabController: _tabController,
             onComboPackageRefresh: _onComboPackageRefresh,
             onSinglePackageRefresh: _onSinglePackageRefresh,
+            onComboClicked: openComboDetail,
+            onPackageClicked: openPackageDetail,
           )
         ],
       ),
     );
+  }
+
+  @override
+  void openComboDetail(ComboListEntity entity) {
+    context.router.push(ComboDetailRoute(id: entity.id));
+  }
+
+  @override
+  void openPackageDetail(String id) {
+    context.router.push(ServiceDetailRoute(id: id));
   }
 }
