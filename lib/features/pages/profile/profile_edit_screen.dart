@@ -145,7 +145,9 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                               titleColor: UIColors.title,
                               fontWeight: FontWeight.w400,
                             ),
-                            UICalendarField(),
+                            UICalendarField(
+                              selectedDate: DateTime.now(),
+                            ),
                           ],
                         ),
                       ),

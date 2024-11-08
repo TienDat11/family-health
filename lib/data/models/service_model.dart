@@ -1,5 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:glasses/domain/entities/service_list_entity.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
+import 'package:glasses/data/models/service_option_model.dart';
+import 'package:glasses/domain/entities/service_entity.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'service_model.freezed.dart';
 part 'service_model.g.dart';
@@ -7,26 +10,30 @@ part 'service_model.g.dart';
 @freezed
 class ServiceModel with _$ServiceModel {
   factory ServiceModel({
-    @JsonKey(name: 'id') required int id,
-    @JsonKey(name: 'title') required String title,
-    @JsonKey(name: 'description') String? thumbnail,
-    @JsonKey(name: 'price') required String price,
-    @JsonKey(name: 'num_of_used') required int numOfUsed,
-    @JsonKey(name: 'rating') required double rating,
+    @JsonKey(name: '_id') required String id,
+    @JsonKey(name: 'name') required String name,
+    @JsonKey(name: 'packageId') required String packageId,
+    @JsonKey(name: 'image') required String? image,
+    @JsonKey(name: 'listServiceType')
+    required List<ServiceOptionModel>? listServiceType,
   }) = _ServiceModel;
 
   factory ServiceModel.fromJson(Map<String, dynamic> json) =>
       _$ServiceModelFromJson(json);
 }
 
-extension ServiceModelMapper on ServiceModel {
-  ServiceListEntity toEntity() {
-    return ServiceListEntity(
+extension ServiceModelExtension on ServiceModel {
+  String? _getImageUrl(String? image) {
+    return !image.isNullOrEmpty ? '${RemoteConfig().kBaseURL}/$image' : null;
+  }
+
+  PackageServiceEntity toEntity() {
+    return PackageServiceEntity(
       id: id,
-      title: title,
-      price: price,
-      numOfUsed: numOfUsed,
-      rating: rating,
+      title: name,
+      thumbnail: _getImageUrl(image),
+      options: (listServiceType ?? []).map((e) => e.toEntity()).toList()
+        ..sort((a, b) => a.title.compareTo(b.title)),
     );
   }
 }

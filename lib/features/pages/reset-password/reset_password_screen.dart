@@ -25,7 +25,8 @@ mixin ResetPasswordInterface {
 
 @RoutePage()
 class ResetPasswordScreen extends StatefulWidget {
-  const ResetPasswordScreen({super.key});
+  final String? email;
+  const ResetPasswordScreen({super.key, this.email});
 
   @override
   State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
@@ -47,9 +48,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _bloc,
-      child: BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
+      body: BaseView(
         resizeToAvoidBottomInset: false,
         header: const BackHeader(),
         body: Padding(
@@ -137,9 +138,12 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
 
     final passwordValidate = _onPasswordValidation(password);
     final confirmValidate = _onPasswordConfirmValidation(confirmPassword);
-
     if (passwordValidate.isNullOrEmpty && confirmValidate.isNullOrEmpty) {
-      onChangeSuccess();
+      _bloc.add(ChangePasswrordRequest(
+        email: widget.email,
+        newPassword: confirmPassword,
+        onChangePasswordSuccess: onChangeSuccess,
+      ));
     }
     return Future.value();
   }
