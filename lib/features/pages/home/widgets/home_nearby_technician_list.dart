@@ -1,18 +1,25 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/technicians/technicians.dart';
 
 class HomeNearbyTechnicianList extends StatelessWidget {
   final VoidCallback? onAddressChanged;
+  final List<TechnicianEntity> entities;
+  final bool isInitialLoading;
 
   const HomeNearbyTechnicianList({
     super.key,
     this.onAddressChanged,
+    this.entities = const [],
+    required this.isInitialLoading,
   });
 
   @override
@@ -56,26 +63,72 @@ class HomeNearbyTechnicianList extends StatelessWidget {
           ),
         ),
         SizedBox(height: UISizes.height.h12),
-        SizedBox(
-          height: UISizes.height.h190,
-          child: ListView.separated(
-            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-            scrollDirection: Axis.horizontal,
-            itemBuilder: (_, __) {
-              return SizedBox(
-                width: UISizes.width.w174,
-                child: const UITechnicianHalfItem(),
-              );
-            },
-            separatorBuilder: (_, __) {
-              return SizedBox(
-                width: UISizes.width.w12,
-              );
-            },
-            itemCount: 16,
-          ),
-        ),
+        _buildContent(),
       ],
+    );
+  }
+
+  Widget _buildContent() {
+    if (isInitialLoading) {
+      return SizedBox(
+        height: UISizes.height.h190,
+        child: ListView.separated(
+          padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+          scrollDirection: Axis.horizontal,
+          itemBuilder: (_, idx) {
+            return SizedBox(
+              width: UISizes.width.w174,
+              child: LoadingSkeleton(
+                height: UISizes.height.h190,
+                width: double.maxFinite,
+                borderRadius: UISizes.square.r16,
+              ),
+            );
+          },
+          separatorBuilder: (_, __) {
+            return SizedBox(
+              width: UISizes.width.w12,
+            );
+          },
+          itemCount: 3,
+        ),
+      );
+    }
+
+    if (entities.isNotEmpty) {
+      return SizedBox(
+        height: UISizes.height.h190,
+        child: ListView.separated(
+          padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+          scrollDirection: Axis.horizontal,
+          itemBuilder: (_, idx) {
+            return SizedBox(
+              width: UISizes.width.w174,
+              child: UITechnicianHalfItem(
+                entity: entities.elementAt(idx),
+                onDetailPressed: () {},
+                isSelected: false,
+              ),
+            );
+          },
+          separatorBuilder: (_, __) {
+            return SizedBox(
+              width: UISizes.width.w12,
+            );
+          },
+          itemCount: entities.length,
+        ),
+      );
+    }
+
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
+      alignment: Alignment.center,
+      child: UIText(
+        title: "Rất tiếc, hiện không có dữ liệu nào phù hợp.",
+        titleColor: UIColors.text,
+        titleSize: UISizes.font.sp14,
+      ),
     );
   }
 

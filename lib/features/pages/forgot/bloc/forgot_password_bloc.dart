@@ -40,6 +40,7 @@ class ForgotPasswordBloc
   ) {
     emit(state.copyWith(
       phoneMessage: event.phoneMessage,
+      errorMessage: Constants.kEmpty,
     ));
   }
 
