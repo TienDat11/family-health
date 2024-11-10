@@ -1,9 +1,13 @@
 enum OrderStatus {
-  all,
-  ordered,
-  received,
-  progress,
-  completed,
-  cancelled,
-  reviewed,
+  all(""),
+  ordered("waitConfirm"),
+  received("isPrepare"),
+  progress("inProgress"),
+  completed("complete"),
+  cancelled("canceled"),
+  reviewed("review");
+
+  const OrderStatus(this.value);
+
+  final String value;
 }

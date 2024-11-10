@@ -1,15 +1,19 @@
 part of 'carts.dart';
 
-mixin UICartPackageItemInterface {
-  void onEditPressed();
-}
-
 class UICartPackageItem extends StatelessWidget {
-  final VoidCallback? onEditPressed;
+  final CartEntity entity;
+  final Function(CartItemEntity)? onEditPressed;
+  final Function(CartEntity)? onDeletePressed;
+  final Function(CartEntity, bool) onSelected;
+  final Function(CartItemEntity, bool) onItemSelected;
 
   const UICartPackageItem({
     super.key,
     this.onEditPressed,
+    this.onDeletePressed,
+    required this.entity,
+    required this.onSelected,
+    required this.onItemSelected,
   });
 
   @override
@@ -34,19 +38,26 @@ class UICartPackageItem extends StatelessWidget {
             child: Row(
               children: [
                 UICheckboxButton(
-                  isSelected: true,
+                  isSelected: entity.items.every((e) => e.isSelected),
                   color: UIColors.white,
+                  onChanged: (bool newVal) {
+                    onSelected.call(entity, newVal);
+                  },
                 ),
                 SizedBox(width: UISizes.square.r12),
-                UIText(
-                  title: "Gói Affordable",
-                  titleColor: UIColors.white,
-                  fontWeight: FontWeight.w600,
-                  titleSize: UISizes.font.sp16,
+                Expanded(
+                  child: UIText(
+                    title: entity.title.toUpperCase(),
+                    titleColor: UIColors.white,
+                    fontWeight: FontWeight.w600,
+                    titleSize: UISizes.font.sp16,
+                  ),
                 ),
-                const Spacer(),
+                SizedBox(width: UISizes.square.r4),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    onDeletePressed?.call(entity);
+                  },
                   child: SvgPicture.asset(UISvgs.deleteSvg),
                 )
               ],
@@ -57,6 +68,7 @@ class UICartPackageItem extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (_, idx) {
+              final CartItemEntity item = entity.items.elementAt(idx);
               return SwipeActionCell(
                 backgroundColor: UIColors.white,
                 key: ObjectKey(idx),
@@ -74,8 +86,12 @@ class UICartPackageItem extends StatelessWidget {
                 ],
                 child: Padding(
                   padding: EdgeInsets.all(UISizes.square.r12),
-                  child: UICartServiceItem(
-                    onEditPressed: onEditPressed,
+                  child: UiCartPackageServiceItem(
+                    entity: item,
+                    onEditPressed: () {
+                      onEditPressed?.call(item);
+                    },
+                    onItemSelected: onItemSelected,
                   ),
                 ),
               );
@@ -86,7 +102,7 @@ class UICartPackageItem extends StatelessWidget {
                 height: UISizes.height.h1,
               );
             },
-            itemCount: 3,
+            itemCount: entity.items.length,
           ),
         ],
       ),

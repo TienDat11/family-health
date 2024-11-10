@@ -76,4 +76,10 @@ class UISvgs {
   static const String mapSvg = "assets/svgs/map.svg";
   static const String qrDownloadSvg = "assets/svgs/qr_download.svg";
   static const String qrScanSvg = "assets/svgs/qr_scan.svg";
+  static const String directRight = "assets/svgs/direct_right.svg";
+
+  // Country Flag
+  static const String vi = "assets/svgs/vi.svg";
+  static const String en = "assets/svgs/en.svg";
+  static const String ko = "assets/svgs/ko.svg";
 }

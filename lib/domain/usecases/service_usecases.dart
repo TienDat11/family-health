@@ -1,11 +1,12 @@
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/package_model.dart';
+import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/requests/service_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
-import 'package:glasses/domain/entities/combo_list_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
+import 'package:glasses/domain/repositories/package_service_repository.dart';
 import 'package:glasses/domain/repositories/service_repository.dart';
 
 class FetchServiceListUseCase
@@ -81,5 +82,25 @@ class FetchComboDetailUseCase extends UseCaseParams<ComboEntity, String> {
   @override
   void setParams(String params) {
     id = params;
+  }
+}
+
+class FetchPackageServiceItemUseCase
+    extends UseCaseParams<PackageServiceEntity, String> {
+  final PackageServiceRepository repository;
+
+  late String id;
+
+  FetchPackageServiceItemUseCase({required this.repository});
+
+  @override
+  Future<PackageServiceEntity> exec() async {
+    final ServiceModel response = await repository.fetchPackage(id: id);
+    return response.toEntity();
+  }
+
+  @override
+  void setParams(String params) {
+    this.id = params;
   }
 }

@@ -1,6 +1,10 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -56,11 +60,25 @@ class CartBottomBar extends StatelessWidget {
                   titleSize: UISizes.font.sp12,
                 ),
                 SizedBox(height: UISizes.height.h4),
-                UIText(
-                  title: context.numOfSelectedServices("02"),
-                  titleColor: UIColors.primaryColor,
-                  fontWeight: FontWeight.w500,
-                  titleSize: UISizes.font.sp14,
+                BlocSelector<CartBloc, CartState, List<CartEntity>>(
+                  selector: (state) => state.entities,
+                  builder: (_, entities) {
+                    int totalServices = 0;
+                    for (var e in entities) {
+                      totalServices += e.items.where((e) {
+                        return e.isSelected;
+                      }).length;
+                    }
+
+                    return UIText(
+                      title: context.numOfSelectedServices(
+                        totalServices.toString(),
+                      ),
+                      titleColor: UIColors.primaryColor,
+                      fontWeight: FontWeight.w500,
+                      titleSize: UISizes.font.sp14,
+                    );
+                  },
                 ),
               ],
             ),
@@ -76,11 +94,32 @@ class CartBottomBar extends StatelessWidget {
                   titleSize: UISizes.font.sp12,
                 ),
                 SizedBox(height: UISizes.height.h4),
-                UIText(
-                  title: context.vnd("600.000"),
-                  titleColor: UIColors.primaryColor,
-                  fontWeight: FontWeight.w500,
-                  titleSize: UISizes.font.sp14,
+                BlocSelector<CartBloc, CartState, List<CartEntity>>(
+                  selector: (state) => state.entities,
+                  builder: (_, entities) {
+                    int totalPrices = 0;
+                    for (var e in entities) {
+                      e.items.where((e) {
+                        return e.isSelected;
+                      }).forEach((e) {
+                        totalPrices += MoneyUtils.getTotalServiceMoney(
+                          price: e.option!.price,
+                          discount: e.option!.discount,
+                          amount: e.numOfOption,
+                        );
+                      });
+                    }
+
+                    return UIText(
+                      title: context.vnd(MoneyUtils.getServiceMoney(
+                        price: totalPrices,
+                        discount: 0,
+                      )),
+                      titleColor: UIColors.primaryColor,
+                      fontWeight: FontWeight.w500,
+                      titleSize: UISizes.font.sp14,
+                    );
+                  },
                 ),
               ],
             ),

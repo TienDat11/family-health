@@ -5,8 +5,12 @@ class UIIconButton extends StatelessWidget {
   final Widget child;
   final Color? background;
 
-  const UIIconButton(
-      {super.key, this.onPressed, required this.child, this.background});
+  const UIIconButton({
+    super.key,
+    this.onPressed,
+    required this.child,
+    this.background,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -19,6 +19,7 @@ import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class SignUpScreen extends StatefulWidget {
@@ -306,7 +307,11 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
   @override
   void onSignInNowPressed() {
-    context.replaceRoute(const SignInRoute());
+    if (context.router.canPop()) {
+      context.router.popForced();
+    } else {
+      context.replaceRoute(const SignInRoute());
+    }
   }
 
   /// MARK: - Validation

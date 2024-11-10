@@ -26,4 +26,5 @@ class UIImages {
   // wallet
   static const String walletIcon = "assets/images/ic_wallet.png";
   static const String walletBanner = "assets/images/banner_wallet.png";
+  static const String defaultImage = "assets/images/image_default.png";
 }

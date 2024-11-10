@@ -2,6 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -16,6 +18,16 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
+  late CartBloc _cartBloc;
+  @override
+  void initState() {
+    _cartBloc = featureLocator.get<CartBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _cartBloc.add(InitializeCartEvent());
+    });
+  }
+
   final List<PageRouteInfo<dynamic>> authRoutes = [
     const HomeRoute(),
     ServiceListRoute(),

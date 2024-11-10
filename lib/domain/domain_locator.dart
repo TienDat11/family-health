@@ -2,8 +2,6 @@ import 'package:get_it/get_it.dart';
 import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
-import 'package:glasses/domain/usecases/cart_usecases.dart';
-import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
@@ -76,6 +74,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerLazySingleton<FetchPackageServiceItemUseCase>(() {
+    return FetchPackageServiceItemUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerLazySingleton<FetchComboDetailUseCase>(() {
     return FetchComboDetailUseCase(
       repository: dataLocator(),
@@ -119,8 +123,20 @@ void setupDomainLocator() {
   });
 
   // cart
+  domainLocator.registerLazySingleton<InitialCartUseCase>(() {
+    return InitialCartUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerLazySingleton<AddToCartUseCase>(() {
     return AddToCartUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerLazySingleton<UpdateCartUseCase>(() {
+    return UpdateCartUseCase(
       repository: dataLocator(),
     );
   });
@@ -134,6 +150,13 @@ void setupDomainLocator() {
   // technicians
   domainLocator.registerLazySingleton<GetTechnicianListUseCase>(() {
     return GetTechnicianListUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  // addresses
+  domainLocator.registerLazySingleton<FetchPaymentAddressUseCase>(() {
+    return FetchPaymentAddressUseCase(
       repository: dataLocator(),
     );
   });

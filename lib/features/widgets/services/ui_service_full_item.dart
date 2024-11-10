@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -9,12 +10,14 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/services/services.dart';
 
 class UIServiceFullItem extends StatelessWidget {
+  final ServiceListEntity entity;
   final OnServiceItemClick? onClicked;
   final OnDeleteFavoriteItemClick? onDeleteFavorite;
   final OnAddFavoriteItemClick? onAddFavorite;
 
   const UIServiceFullItem({
     super.key,
+    required this.entity,
     this.onClicked,
     this.onAddFavorite,
     this.onDeleteFavorite,
@@ -24,7 +27,7 @@ class UIServiceFullItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        onClicked?.call();
+        onClicked?.call(entity.id);
       },
       child: Container(
         padding: EdgeInsets.all(UISizes.square.r4),
@@ -51,8 +54,7 @@ class UIServiceFullItem extends StatelessWidget {
             Stack(
               children: [
                 BorderImage.network(
-                  url:
-                      "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
+                  url: entity.thumbnail,
                   heightImage: UISizes.height.h100,
                   widthImage: double.infinity,
                   borderRadius: UISizes.square.r12,
@@ -92,7 +94,7 @@ class UIServiceFullItem extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               UIText(
-                                title: "GÓI VIP",
+                                title: entity.title.toUpperCase(),
                                 titleColor: UIColors.white,
                                 titleSize: UISizes.font.sp12,
                                 fontWeight: FontWeight.w600,
@@ -102,7 +104,7 @@ class UIServiceFullItem extends StatelessWidget {
                                 children: [
                                   Expanded(
                                     child: UIText(
-                                      title: context.used(200),
+                                      title: context.used(entity.numOfUsed),
                                       titleColor: UIColors.white,
                                       titleSize: UISizes.font.sp10,
                                       fontWeight: FontWeight.w400,
@@ -114,7 +116,7 @@ class UIServiceFullItem extends StatelessWidget {
                                     width: UISizes.square.r11,
                                   ),
                                   UIText(
-                                    title: "4,8",
+                                    title: entity.rating.toString(),
                                     titleColor: UIColors.white,
                                     titleSize: UISizes.font.sp10,
                                     fontWeight: FontWeight.w400,
@@ -138,7 +140,7 @@ class UIServiceFullItem extends StatelessWidget {
                                 fontStyle: FontStyle.italic,
                               ),
                               UIText(
-                                title: context.vnd("1000"),
+                                title: context.vnd(entity.price),
                                 titleColor: UIColors.white,
                                 titleSize: UISizes.font.sp16,
                                 fontWeight: FontWeight.w600,

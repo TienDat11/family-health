@@ -1,6 +1,33 @@
 part of 'dialogs.dart';
 
+typedef SelectOptionCallback = void Function(PackageServiceOptionEntity);
+typedef IncreaseOptionCallback = void Function(int);
+typedef DecreaseOptionCallback = void Function(int);
+
+mixin CartServiceItemEditDialogDelegate {
+  void onConfirm({
+    required CartItemEntity entity,
+    required CartItemOptionEntity bookingOption,
+    required int numOfOption,
+    required DateTime bookingTime,
+    required TechnicianEntity bookingTechnician,
+  });
+}
+
 class CartServiceItemEditDialog extends BaseDialog {
+  late CartServiceItemEditBloc _bloc;
+  late CartServiceItemEditDialogDelegate? delegate;
+
+  CartServiceItemEditDialog({required this.entity}) {
+    _bloc = CartServiceItemEditBloc(
+      fetchPackageService: domainLocator.get(),
+      fetchTechnicians: domainLocator.get(),
+    );
+    _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
+  }
+
+  late CartItemEntity entity;
+
   @override
   Widget headerBuilder(BuildContext context) {
     return Column(
@@ -10,15 +37,14 @@ class CartServiceItemEditDialog extends BaseDialog {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             BorderImage.network(
-              url:
-                  "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
+              url: entity.thumbnail,
               heightImage: UISizes.square.r24,
               widthImage: UISizes.square.r24,
               borderRadius: UISizes.square.r2,
             ),
             SizedBox(width: UISizes.square.r12),
             UIText(
-              title: "Massage dầu",
+              title: entity.title.toUpperCase(),
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.primaryColor,
@@ -40,45 +66,115 @@ class CartServiceItemEditDialog extends BaseDialog {
 
   @override
   Widget contentBuilder(BuildContext context) {
-    return Expanded(
-      child: ListView(
-        children: [
-          SizedBox(height: UISizes.height.h16),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-            child: const UsingServiceTimesWidget(),
-          ),
-          SizedBox(height: UISizes.height.h16),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-            child: const UIServiceUpdateTimeWidget(),
-          ),
-          SizedBox(height: UISizes.height.h16),
-          const UIServiceUpdateTechnicianWidget(),
-          SizedBox(height: UISizes.height.h28),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-            child: UIFullFillButton(
-              onPressed: () {
-                context.router.popForced();
-              },
-              isFullWidth: true,
-              backgroundColor: UIColors.primary,
-              child: UIText(
-                title: context.confirm,
-                titleColor: UIColors.white,
-                fontWeight: FontWeight.w500,
+    return AppBlocBuilder(
+      bloc: _bloc,
+      builder: (context, isLoading) {
+        return Expanded(
+          child: ListView(
+            children: [
+              SizedBox(height: UISizes.height.h16),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+                child: BlocSelector<CartServiceItemEditBloc,
+                    CartServiceItemEditState, CartItemOptionEntity?>(
+                  selector: (state) => state.optionSelected,
+                  builder: (ctx, optionSelected) {
+                    final packageServiceEntity = ctx
+                        .select<CartServiceItemEditBloc, PackageServiceEntity?>(
+                      (b) => b.state.entity,
+                    );
+
+                    return UsingServiceTimesWidget(
+                      optionSelected: optionSelected,
+                      packageServiceEntity: packageServiceEntity,
+                      entity: entity,
+                      onSelected: (option) {
+                        _bloc.add(SelectPackageOption(option: option));
+                      },
+                      onIncrease: (newValue) {
+                        _bloc.add(PackageOptionAmountChanged(
+                          numOfOption: newValue,
+                        ));
+                      },
+                      onDecrease: (newValue) {
+                        _bloc.add(PackageOptionAmountChanged(
+                          numOfOption: newValue,
+                        ));
+                      },
+                    );
+                  },
+                ),
               ),
-            ),
+              SizedBox(height: UISizes.height.h16),
+              BlocSelector<CartServiceItemEditBloc, CartServiceItemEditState,
+                  DateTime?>(
+                selector: (state) => state.bookingDate,
+                builder: (_, date) {
+                  return Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+                    child: UIServiceUpdateTimeWidget(
+                      selectedDate: date ?? DateTime.now(),
+                      onChanged: (datetime) {
+                        _bloc.add(ChangeBookingDateEvent(datetime: datetime));
+                      },
+                    ),
+                  );
+                },
+              ),
+              SizedBox(height: UISizes.height.h16),
+              UIServiceUpdateTechnicianWidget(
+                bloc: _bloc,
+              ),
+              SizedBox(height: UISizes.height.h28),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+                child: UIFullFillButton(
+                  onPressed: () {
+                    final TechnicianEntity? bookingTechnician =
+                        _bloc.state.technicianSelected;
+                    final DateTime? bookingTime = _bloc.state.bookingDate;
+                    final int? numOfOption = _bloc.state.numOfOption;
+                    final bookingOption = _bloc.state.optionSelected;
+                    if (bookingTechnician != null &&
+                        bookingTime != null &&
+                        bookingOption != null &&
+                        (numOfOption != null && numOfOption != 0)) {
+                      delegate?.onConfirm(
+                        entity: entity,
+                        bookingOption: bookingOption,
+                        numOfOption: numOfOption,
+                        bookingTime: bookingTime,
+                        bookingTechnician: bookingTechnician,
+                      );
+                    }
+
+                    context.router.popForced();
+                  },
+                  isFullWidth: true,
+                  backgroundColor: UIColors.primary,
+                  child: UIText(
+                    title: context.confirm,
+                    titleColor: UIColors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
 
 class UIServiceUpdateTechnicianWidget extends StatelessWidget {
-  const UIServiceUpdateTechnicianWidget({super.key});
+  final CartServiceItemEditBloc bloc;
+  static const kNumOfTechInFrame = 4;
+  const UIServiceUpdateTechnicianWidget({
+    super.key,
+    required this.bloc,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -106,11 +202,23 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
                     titleColor: UIColors.title,
                   ),
                   SizedBox(width: UISizes.width.w12),
-                  UIText(
-                    title: "1/3",
-                    titleSize: UISizes.font.sp14,
-                    fontWeight: FontWeight.w600,
-                    titleColor: UIColors.text,
+                  BlocSelector<CartServiceItemEditBloc,
+                      CartServiceItemEditState, List<TechnicianEntity>>(
+                    selector: (state) => state.technicians,
+                    builder: (context, technicians) {
+                      final selected = context
+                          .select<CartServiceItemEditBloc, TechnicianEntity?>(
+                        (state) => state.state.technicianSelected,
+                      );
+
+                      return UIText(
+                        title:
+                            "${selected != null ? 1 : 0}/${technicians.length}",
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w600,
+                        titleColor: UIColors.text,
+                      );
+                    },
                   ),
                 ],
               ),
@@ -126,84 +234,76 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
             ],
           ),
         ),
-        Column(
-          children: [
-            SizedBox(
-              height: UISizes.height.h396,
-              child: PageView.builder(
-                itemBuilder: (BuildContext context, int index) {
-                  return Column(
-                    children: [
-                      Row(
+        BlocSelector<CartServiceItemEditBloc, CartServiceItemEditState,
+            List<TechnicianEntity>>(
+          selector: (state) => state.technicians,
+          builder: (context, technicians) {
+            if (technicians.isEmpty) {
+              return const SizedBox.shrink();
+            }
+
+            final selected =
+                context.select<CartServiceItemEditBloc, TechnicianEntity?>(
+              (state) => state.state.technicianSelected,
+            );
+
+            return Column(
+              children: [
+                SizedBox(
+                  height: _getTechnicianViewHeight(technicians.length),
+                  child: PageView.builder(
+                    itemBuilder: (_, int idx) {
+                      return Column(
                         children: [
-                          SizedBox(width: UISizes.square.r16),
-                          Flexible(
-                            child: UITechnicianHalfItem(
-                              onDetailPressed: () {},
-                              border: Border.all(color: UIColors.packageDot),
-                            ),
+                          Row(
+                            children: [
+                              SizedBox(width: UISizes.square.r16),
+                              _buildTechnicianItem(
+                                  idx, 0, technicians, selected),
+                              SizedBox(width: UISizes.width.w12),
+                              _buildTechnicianItem(
+                                  idx, 1, technicians, selected),
+                              SizedBox(width: UISizes.square.r16),
+                            ],
                           ),
-                          SizedBox(width: UISizes.width.w12),
-                          Flexible(
-                            child: UITechnicianHalfItem(
-                              onDetailPressed: () {},
-                              border: Border.all(color: UIColors.packageDot),
-                              selectedBorder:
-                                  Border.all(color: UIColors.focusBorder),
-                              isSelected: true,
-                            ),
-                          ),
-                          SizedBox(width: UISizes.square.r16),
+                          SizedBox(height: UISizes.height.h12),
+                          Row(
+                            children: [
+                              SizedBox(width: UISizes.square.r16),
+                              _buildTechnicianItem(
+                                  idx, 2, technicians, selected),
+                              SizedBox(width: UISizes.width.w12),
+                              _buildTechnicianItem(
+                                  idx, 3, technicians, selected),
+                              SizedBox(width: UISizes.square.r16),
+                            ],
+                          )
                         ],
-                      ),
-                      SizedBox(height: UISizes.height.h12),
-                      Row(
-                        children: [
-                          SizedBox(width: UISizes.square.r16),
-                          Flexible(
-                            child: UITechnicianHalfItem(
-                              onDetailPressed: () {},
-                              border: Border.all(color: UIColors.packageDot),
-                            ),
-                          ),
-                          SizedBox(width: UISizes.width.w12),
-                          Flexible(
-                            child: UITechnicianHalfItem(
-                              onDetailPressed: () {},
-                              border: Border.all(color: UIColors.packageDot),
-                              selectedBorder:
-                                  Border.all(color: UIColors.focusBorder),
-                              isSelected: true,
-                            ),
-                          ),
-                          SizedBox(width: UISizes.square.r16),
-                        ],
-                      )
-                    ],
-                  );
-                },
-                itemCount: double.maxFinite.toInt(),
-              ),
-            ),
-            SizedBox(height: UISizes.height.h12),
-            DotsIndicator(
-              dotsCount: 4,
-              position: 1,
-              decorator: DotsDecorator(
-                spacing: EdgeInsets.symmetric(
-                  horizontal: UISizes.square.r4,
-                  vertical: UISizes.height.h8,
+                      );
+                    },
+                    itemCount: _getNumOfTechnicianFrame(technicians.length),
+                  ),
                 ),
-                size: Size.square(UISizes.square.r6),
-                activeSize: Size(UISizes.square.r16, UISizes.square.r6),
-                activeShape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(UISizes.square.r6),
+                DotsIndicator(
+                  dotsCount: _getNumOfTechnicianFrame(technicians.length),
+                  position: 0,
+                  decorator: DotsDecorator(
+                    spacing: EdgeInsets.symmetric(
+                      horizontal: UISizes.square.r4,
+                      vertical: UISizes.height.h8,
+                    ),
+                    size: Size.square(UISizes.square.r6),
+                    activeSize: Size(UISizes.square.r16, UISizes.square.r6),
+                    activeShape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(UISizes.square.r6),
+                    ),
+                    activeColor: UIColors.primaryColor,
+                    color: UIColors.lightPrimaryColor,
+                  ),
                 ),
-                activeColor: UIColors.primaryColor,
-                color: UIColors.lightPrimaryColor,
-              ),
-            ),
-          ],
+              ],
+            );
+          },
         ),
         SizedBox(height: UISizes.height.h12),
         Padding(
@@ -219,10 +319,53 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
       ],
     );
   }
+
+  Widget _buildTechnicianItem(
+    int idx,
+    int frameIdx,
+    List<TechnicianEntity> entities,
+    TechnicianEntity? selectedEntity,
+  ) {
+    if ((idx * kNumOfTechInFrame + frameIdx) >= entities.length) {
+      return const SizedBox.shrink();
+    }
+    final entity = entities.elementAt(idx * kNumOfTechInFrame + frameIdx);
+    return Flexible(
+      child: UITechnicianHalfItem(
+        entity: entity,
+        onDetailPressed: () {},
+        onSelectedPressed: (entity) {
+          bloc.add(SelectTechnicianEvent(entity: entity));
+        },
+        border: Border.all(color: UIColors.packageDot),
+        selectedBorder: Border.all(color: UIColors.focusBorder),
+        isSelected: selectedEntity?.id == entity.id,
+      ),
+    );
+  }
+
+  double _getTechnicianViewHeight(int numOfTechnicians) {
+    if (numOfTechnicians <= kNumOfTechInFrame / 2) {
+      return UISizes.height.h396 / 2;
+    }
+    return UISizes.height.h396;
+  }
+
+  int _getNumOfTechnicianFrame(int numOfTechnicians) {
+    return (numOfTechnicians ~/ kNumOfTechInFrame) +
+        (numOfTechnicians % kNumOfTechInFrame == 0 ? 0 : 1);
+  }
 }
 
 class UIServiceUpdateTimeWidget extends StatelessWidget {
-  const UIServiceUpdateTimeWidget({super.key});
+  final DateTime selectedDate;
+  final OnDateTimeSelected? onChanged;
+
+  const UIServiceUpdateTimeWidget({
+    super.key,
+    required this.selectedDate,
+    this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -230,26 +373,33 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(
-              child: UIText(
-                title: context.selectCalendar,
-                titleSize: UISizes.font.sp14,
-                fontWeight: FontWeight.w600,
-                titleColor: UIColors.text,
-              ),
+            UIText(
+              title: context.selectCalendar,
+              titleSize: UISizes.font.sp14,
+              fontWeight: FontWeight.w600,
+              titleColor: UIColors.text,
             ),
-            const UICalendarField(),
+            const Spacer(),
+            UICalendarField(
+              selectedDate: selectedDate,
+              onChanged: onChanged,
+            ),
           ],
         ),
         SizedBox(height: UISizes.height.h12),
         TableCalendar(
-          firstDay: DateTime.utc(2010, 10, 16),
-          lastDay: DateTime.utc(2030, 3, 14),
-          focusedDay: DateTime.now(),
+          firstDay: selectedDate.subtract(const Duration(days: 365)),
+          lastDay: selectedDate.add(const Duration(days: 365)),
+          focusedDay: selectedDate,
+          pageJumpingEnabled: true,
+          pageAnimationEnabled: false,
           headerVisible: false,
           daysOfWeekVisible: false,
           calendarFormat: CalendarFormat.week,
           rowHeight: UISizes.height.h46,
+          onDaySelected: (datetime, _) {
+            onChanged?.call(datetime);
+          },
           calendarStyle: const CalendarStyle(
             isTodayHighlighted: false,
           ),
@@ -257,7 +407,9 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
             prioritizedBuilder: (context, day, focusedDay) {
               return Container(
                 decoration: BoxDecoration(
-                  color: UIColors.lightBlue100,
+                  color: DatetimeUtils.isEquals(selectedDate, day)
+                      ? UIColors.lightBlue100
+                      : UIColors.white,
                   borderRadius: BorderRadius.circular(UISizes.square.r5),
                 ),
                 padding: EdgeInsets.symmetric(
@@ -325,7 +477,24 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
 }
 
 class UsingServiceTimesWidget extends StatelessWidget {
-  const UsingServiceTimesWidget({super.key});
+  final PackageServiceEntity? packageServiceEntity;
+  final CartItemEntity entity;
+  final CartItemOptionEntity? optionSelected;
+  final int? numOfOption;
+  final SelectOptionCallback? onSelected;
+  final IncreaseOptionCallback? onIncrease;
+  final DecreaseOptionCallback? onDecrease;
+
+  const UsingServiceTimesWidget({
+    super.key,
+    this.packageServiceEntity,
+    required this.entity,
+    this.numOfOption,
+    this.optionSelected,
+    this.onSelected,
+    this.onDecrease,
+    this.onIncrease,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -338,20 +507,31 @@ class UsingServiceTimesWidget extends StatelessWidget {
           fontWeight: FontWeight.w600,
           titleColor: UIColors.text,
         ),
-        UsedTimeServiceItem(
-          duration: context.numOfMinutes(60),
-          salePrice: "300.000",
-          price: "450.000",
-        ),
-        UsedTimeServiceItem(
-          duration: context.numOfMinutes(90),
-          salePrice: "400.000",
-          price: "600.000",
-        ),
-        UsedTimeServiceItem(
-          duration: context.numOfMinutes(120),
-          salePrice: "500.000",
-          price: "750.000",
+        BlocSelector<CartServiceItemEditBloc, CartServiceItemEditState, int?>(
+          selector: (state) => state.numOfOption,
+          builder: (_, numOfOption) {
+            return ListView.separated(
+              shrinkWrap: true,
+              padding: EdgeInsets.zero,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (_, idx) {
+                final option = packageServiceEntity!.options.elementAt(idx);
+                return UsedTimeServiceItem(
+                  isSelected: optionSelected?.id == option.id,
+                  entity: option,
+                  onSelected: onSelected,
+                  numOfOption:
+                      optionSelected?.id == option.id ? (numOfOption ?? 0) : 0,
+                  onDecrease: onDecrease,
+                  onIncrease: onIncrease,
+                );
+              },
+              separatorBuilder: (_, __) {
+                return SizedBox(height: UISizes.height.h16);
+              },
+              itemCount: packageServiceEntity?.options.length ?? 0,
+            );
+          },
         ),
         SizedBox(height: UISizes.height.h16),
         Divider(
@@ -364,84 +544,136 @@ class UsingServiceTimesWidget extends StatelessWidget {
 }
 
 class UsedTimeServiceItem extends StatelessWidget {
-  final String duration;
-  final String salePrice;
-  final String price;
+  final PackageServiceOptionEntity entity;
+  final bool isSelected;
+  final SelectOptionCallback? onSelected;
+  final int numOfOption;
+  final IncreaseOptionCallback? onIncrease;
+  final DecreaseOptionCallback? onDecrease;
 
   const UsedTimeServiceItem({
     super.key,
-    required this.duration,
-    required this.salePrice,
-    required this.price,
+    required this.entity,
+    this.isSelected = false,
+    this.numOfOption = 0,
+    this.onSelected,
+    this.onDecrease,
+    this.onIncrease,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: UIColors.lightBlue50,
-        borderRadius: BorderRadius.circular(UISizes.square.r12),
-      ),
-      padding: EdgeInsets.only(
-        top: UISizes.square.r8,
-        bottom: UISizes.square.r8,
-        left: UISizes.square.r16,
-      ),
-      child: Row(
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              UIText(
-                title: duration,
-                titleSize: UISizes.font.sp14,
-                fontWeight: FontWeight.w500,
-                titleColor: UIColors.title,
-              ),
-              SizedBox(height: UISizes.height.h4),
-              Row(
-                children: [
-                  UIText(
-                    title: context.vnd(salePrice),
-                    titleSize: UISizes.font.sp18,
-                    fontWeight: FontWeight.w700,
-                    titleColor: UIColors.primaryColor,
-                  ),
-                  SizedBox(width: UISizes.square.r8),
-                  UIText(
-                    title: context.vnd(price),
-                    titleSize: UISizes.font.sp12,
-                    fontWeight: FontWeight.w300,
-                    titleColor: UIColors.title,
-                    fontStyle: FontStyle.italic,
-                    decoration: TextDecoration.lineThrough,
-                  ),
-                ],
-              ),
-            ],
+    return GestureDetector(
+      onTap: () {
+        onSelected?.call(entity);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: UIColors.lightBlue50,
+          borderRadius: BorderRadius.circular(UISizes.square.r12),
+          border: Border.all(
+            color: isSelected ? UIColors.primary : UIColors.lightBlue50,
           ),
-          const Spacer(),
-          Row(children: [
-            UIIconButton(
-              background: Colors.transparent,
-              child: SvgPicture.asset(UISvgs.fullMinusSvg),
+        ),
+        padding: EdgeInsets.only(
+          top: UISizes.square.r8,
+          bottom: UISizes.square.r8,
+          left: UISizes.square.r16,
+        ),
+        child: Row(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                UIText(
+                  title: entity.title,
+                  titleSize: UISizes.font.sp14,
+                  fontWeight: FontWeight.w500,
+                  titleColor: UIColors.title,
+                ),
+                SizedBox(height: UISizes.height.h4),
+                Row(
+                  children: [
+                    UIText(
+                      title: context.vnd(MoneyUtils.getServiceMoney(
+                        price: entity.price,
+                        discount: entity.discount,
+                      )),
+                      titleSize: UISizes.font.sp18,
+                      fontWeight: FontWeight.w700,
+                      titleColor: UIColors.primaryColor,
+                    ),
+                    SizedBox(width: UISizes.square.r8),
+                    Visibility(
+                      visible: entity.discount != 0,
+                      child: UIText(
+                        title: context.vnd(MoneyUtils.getServiceMoney(
+                          price: entity.price,
+                          discount: 0,
+                        )),
+                        titleSize: UISizes.font.sp12,
+                        fontWeight: FontWeight.w300,
+                        titleColor: UIColors.title,
+                        fontStyle: FontStyle.italic,
+                        decoration: TextDecoration.lineThrough,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
-            Container(
-              width: UISizes.width.w20,
-              alignment: Alignment.center,
-              child: UIText(
-                title: "4",
-                titleSize: UISizes.font.sp16,
-                fontWeight: FontWeight.w400,
-                titleColor: UIColors.title,
+            const Spacer(),
+            Row(children: [
+              UIIconButton(
+                onPressed: () {
+                  if (!isSelected) {
+                    return;
+                  }
+                  if (numOfOption == 0) {
+                    return;
+                  }
+                  onDecrease?.call(numOfOption - 1);
+                },
+                background: Colors.transparent,
+                child: SvgPicture.asset(
+                  UISvgs.fullMinusSvg,
+                  colorFilter: ColorFilter.mode(
+                    (isSelected && numOfOption != 0)
+                        ? UIColors.primary
+                        : UIColors.gray500,
+                    BlendMode.srcIn,
+                  ),
+                ),
               ),
-            ),
-            UIIconButton(
-              background: Colors.transparent,
-              child: SvgPicture.asset(UISvgs.fullPlusSvg),
-            ),
-          ]),
-        ],
+              Container(
+                width: UISizes.width.w20,
+                alignment: Alignment.center,
+                child: UIText(
+                  title: numOfOption.toString(),
+                  titleSize: UISizes.font.sp16,
+                  fontWeight: FontWeight.w400,
+                  titleColor: UIColors.title,
+                ),
+              ),
+              UIIconButton(
+                onPressed: () {
+                  if (!isSelected) {
+                    return;
+                  }
+                  onDecrease?.call(numOfOption + 1);
+                },
+                background: Colors.transparent,
+                child: SvgPicture.asset(
+                  UISvgs.fullPlusSvg,
+                  colorFilter: ColorFilter.mode(
+                    isSelected ? UIColors.primary : UIColors.gray500,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ),
+            ]),
+          ],
+        ),
       ),
     );
   }
