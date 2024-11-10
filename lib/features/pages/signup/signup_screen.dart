@@ -35,6 +35,7 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   late TextEditingController _fullNameController;
   late TextEditingController _phoneController;
+  late TextEditingController _nationController;
   late TextEditingController _emailController;
   late TextEditingController _passwordController;
   late TextEditingController _passwordConfirmController;
@@ -45,6 +46,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   void initState() {
     _fullNameController = TextEditingController();
     _phoneController = TextEditingController();
+    _nationController = TextEditingController();
     _emailController = TextEditingController();
     _passwordController = TextEditingController();
     _passwordConfirmController = TextEditingController();
@@ -126,6 +128,28 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
                   keyboardType: TextInputType.phone,
                   controller: _phoneController,
                   validator: _onPhoneValidate,
+                  errorMessage: errorMessage,
+                );
+              },
+            ),
+          ],
+        ),
+        SizedBox(height: UISizes.height.h16),
+        Wrap(
+          runSpacing: UISizes.height.h8,
+          children: [
+            UIRequiredText(
+              title: "Quốc gia",
+              titleColor: UIColors.title,
+              fontWeight: FontWeight.w400,
+            ),
+            BlocSelector<SignUpBloc, SignUpState, String?>(
+              selector: (state) => state.nationMessage,
+              builder: (_, errorMessage) {
+                return UITextField(
+                  keyboardType: TextInputType.text,
+                  controller: _nationController,
+                  validator: _onNationValidate,
                   errorMessage: errorMessage,
                 );
               },
@@ -265,6 +289,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   void onRegister() {
     final fullName = _fullNameController.text;
     final phoneNumber = _phoneController.text;
+    final nation = _nationController.text;
     final emailAddress = _emailController.text;
     final password = _passwordController.text;
     final confirmPassword = _passwordConfirmController.text;
@@ -272,6 +297,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
     final fullNameValidate = _onFullNameValidate(fullName);
     final phoneValidate = _onPhoneValidate(phoneNumber);
+    final nationValidate = _onNationValidate(nation);
     final emailValidate = _onEmailValidate(emailAddress);
     final passwordValidate = _onPasswordValidation(password);
     final confirmPassValidate = _onPasswordConfirmValidation(confirmPassword);
@@ -279,6 +305,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
     if (fullNameValidate.isNullOrEmpty &&
         phoneValidate.isNullOrEmpty &&
+        nationValidate.isNullOrEmpty &&
         emailValidate.isNullOrEmpty &&
         passwordValidate.isNullOrEmpty &&
         confirmPassValidate.isNullOrEmpty &&
@@ -286,6 +313,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
       _bloc.add(RegisterRequestEvent(
         fullName: fullName,
         phoneNumber: phoneNumber,
+        nation: nation,
         password: password,
         email: emailAddress,
         referral: referral,
@@ -296,13 +324,16 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   }
 
   @override
-  void onRegisterFailure() {}
+  void onRegisterFailure() {
+    ToastUtils.toast(context, message: "Đăng kí tài khoản thất bại");
+  }
 
   @override
   void onRegisterSuccess() {
-    context.replaceRoute(EnterOTPRoute(
-      screenType: OTPScreenType.registration,
-    ));
+    ToastUtils.toast(context, message: "Đăng kí tài khoản thành công");
+    context.router.replaceAll([
+      const SignInRoute(),
+    ]);
   }
 
   @override
@@ -332,6 +363,15 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
       errorMessage = context.invalidPhone;
     }
     _bloc.add(ValidateChanged(phoneMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onNationValidate(String s) {
+    String errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.phoneNumber.toLowerCase());
+    }
+    _bloc.add(ValidateChanged(nationMessage: errorMessage));
     return errorMessage;
   }
 

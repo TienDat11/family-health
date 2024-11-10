@@ -3,6 +3,7 @@ part of 'signup_bloc.dart';
 class SignUpState extends BaseBlocState {
   final String? fullNameMessage;
   final String? phoneMessage;
+  final String? nationMessage;
   final String? emailMessage;
   final String? passwordMessage;
   final String? confirmPasswordMessage;
@@ -14,6 +15,7 @@ class SignUpState extends BaseBlocState {
     super.errorMessage,
     this.fullNameMessage,
     this.phoneMessage,
+    this.nationMessage,
     this.emailMessage,
     this.passwordMessage,
     this.confirmPasswordMessage,
@@ -23,6 +25,7 @@ class SignUpState extends BaseBlocState {
   bool get isEnabled {
     return fullNameMessage.isNullOrEmpty &&
         phoneMessage.isNullOrEmpty &&
+        nationMessage.isNullOrEmpty &&
         emailMessage.isNullOrEmpty &&
         passwordMessage.isNullOrEmpty &&
         confirmPasswordMessage.isNullOrEmpty &&
@@ -36,6 +39,7 @@ class SignUpState extends BaseBlocState {
       isInitialLoading: false,
       fullNameMessage: Constants.kEmpty,
       phoneMessage: Constants.kEmpty,
+      nationMessage: Constants.kEmpty,
       emailMessage: Constants.kEmpty,
       passwordMessage: Constants.kEmpty,
       confirmPasswordMessage: Constants.kEmpty,
@@ -55,6 +59,7 @@ class SignUpState extends BaseBlocState {
   SignUpState copyWith({
     String? fullNameMessage,
     String? phoneMessage,
+    String? nationMessage,
     String? emailMessage,
     String? passwordMessage,
     String? confirmPasswordMessage,
@@ -66,6 +71,7 @@ class SignUpState extends BaseBlocState {
     return SignUpState(
       fullNameMessage: fullNameMessage ?? this.fullNameMessage,
       phoneMessage: phoneMessage ?? this.phoneMessage,
+      nationMessage: nationMessage ?? this.nationMessage,
       emailMessage: emailMessage ?? this.emailMessage,
       passwordMessage: passwordMessage ?? this.passwordMessage,
       confirmPasswordMessage:

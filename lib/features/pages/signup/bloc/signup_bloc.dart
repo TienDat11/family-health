@@ -31,6 +31,7 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
     emit(state.copyWith(
       fullNameMessage: event.fullNameMessage,
       passwordMessage: event.passwordMessage,
+      nationMessage: event.nationMessage,
       phoneMessage: event.phoneMessage,
       emailMessage: event.emailMessage,
       confirmPasswordMessage: event.confirmPasswordMessage,
@@ -45,6 +46,7 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
     LogUtils.methodIn();
     String fullName = event.fullName;
     String phoneNumber = event.phoneNumber;
+    String nation = event.nation;
     String? email = event.email;
     String password = event.password;
     String? referral = event.referral;
@@ -54,13 +56,15 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
         registerUseCase.setParams(RegisterCredentials(
           fullName: fullName,
           phoneNumber: phoneNumber,
+          nation: nation,
           email: email,
           password: password,
           referral: referral,
         ));
         await registerUseCase.exec();
         event.onSignUpSuccess?.call();
-      } on Exception catch (_) {
+      } on Exception catch (e) {
+        LogUtils.e(e.toString());
         event.onSignUpFailure?.call();
       } finally {
         emit(state.unloading());

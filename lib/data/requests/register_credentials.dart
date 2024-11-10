@@ -1,6 +1,7 @@
 class RegisterCredentials {
   final String fullName;
   final String phoneNumber;
+  final String nation;
   final String? email;
   final String password;
   final String? referral;
@@ -8,6 +9,7 @@ class RegisterCredentials {
   RegisterCredentials({
     required this.fullName,
     required this.phoneNumber,
+    required this.nation,
     this.email,
     required this.password,
     this.referral,
@@ -17,6 +19,7 @@ class RegisterCredentials {
     return {
       "fullName": fullName,
       "phone": phoneNumber,
+      "nationality": nation,
       "email": email,
       "password": password,
       "referralCode": referral,

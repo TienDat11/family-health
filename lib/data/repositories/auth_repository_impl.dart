@@ -30,6 +30,7 @@ class AuthRepositoryImpl extends AuthRepository {
 
   @override
   Future<ApiRegisterResponse> register(RegisterCredentials credentials) async {
+    LogUtils.d("[DATA]:: ${credentials.toJson()}");
     Response response = await client.post(
       ApiEndpoints.register,
       data: credentials.toJson(),

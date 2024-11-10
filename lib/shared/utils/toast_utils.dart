@@ -24,4 +24,10 @@ class ToastUtils {
       alignment: Alignment.topCenter, // Position on the screen
     );
   }
+
+  static void toast(BuildContext context, {required String message}) {
+    FToast fToast = FToast();
+    fToast.init(context);
+    fToast.showToast(child: UIText(title: message));
+  }
 }

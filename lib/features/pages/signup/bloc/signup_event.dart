@@ -5,6 +5,7 @@ sealed class SignUpEvent extends BaseEvent {}
 class ValidateChanged extends SignUpEvent {
   final String? fullNameMessage;
   final String? phoneMessage;
+  final String? nationMessage;
   final String? emailMessage;
   final String? passwordMessage;
   final String? confirmPasswordMessage;
@@ -13,6 +14,7 @@ class ValidateChanged extends SignUpEvent {
   ValidateChanged({
     this.fullNameMessage,
     this.phoneMessage,
+    this.nationMessage,
     this.emailMessage,
     this.passwordMessage,
     this.confirmPasswordMessage,
@@ -23,6 +25,7 @@ class ValidateChanged extends SignUpEvent {
 class RegisterRequestEvent extends SignUpEvent {
   final String fullName;
   final String phoneNumber;
+  final String nation;
   final String? email;
   final String password;
   final String? referral;
@@ -32,6 +35,7 @@ class RegisterRequestEvent extends SignUpEvent {
   RegisterRequestEvent({
     required this.fullName,
     required this.phoneNumber,
+    required this.nation,
     this.email,
     required this.password,
     this.referral,
