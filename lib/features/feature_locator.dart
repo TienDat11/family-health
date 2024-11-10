@@ -51,10 +51,13 @@ void setupFeatureLocator() {
     () => UserTypeBloc(),
   );
 
-  featureLocator.registerFactory<EnterOtpBloc>(() => EnterOtpBloc());
+  featureLocator.registerFactory<EnterOtpBloc>(
+      () => EnterOtpBloc(checkOtpUseCase: domainLocator()));
 
   featureLocator.registerFactory<ForgotPasswordBloc>(
-    () => ForgotPasswordBloc(),
+    () => ForgotPasswordBloc(
+      forgotPassUseCase: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<SignUpBloc>(
@@ -62,7 +65,9 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<ResetPasswordBloc>(
-    () => ResetPasswordBloc(),
+    () => ResetPasswordBloc(
+      resetPasswordUseCase: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<ServiceListBloc>(
@@ -100,7 +105,9 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<ProfileBloc>(
-    () => ProfileBloc(fetchProfile: domainLocator()),
+    () => ProfileBloc(
+      fetchProfile: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<ChangePasswordBloc>(

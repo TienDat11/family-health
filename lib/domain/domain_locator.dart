@@ -34,6 +34,24 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<ForgotPassUseCase>(() {
+    return ForgotPassUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<CheckOtpUseCase>(() {
+    return CheckOtpUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<ResetPasswordUsecase>(() {
+    return ResetPasswordUsecase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<RefreshTokenUseCase>(() {
     return RefreshTokenUseCase(
       repository: dataLocator(),

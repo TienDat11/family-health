@@ -20,7 +20,8 @@ import 'package:glasses/features/widgets/textfields/textfields.dart';
 @RoutePage()
 class EnterOTPScreen extends StatefulWidget {
   final OTPScreenType screenType;
-  const EnterOTPScreen({super.key, required this.screenType});
+  final String? email;
+  const EnterOTPScreen({super.key, required this.screenType, this.email});
 
   @override
   State<EnterOTPScreen> createState() => _EnterOTPScreenState();
@@ -38,9 +39,9 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _bloc,
-      child: BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
+      body: BaseView(
         resizeToAvoidBottomInset: false,
         safeArea: true,
         body: Column(
@@ -65,6 +66,7 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
                   ),
                   SizedBox(height: UISizes.height.h16),
                   UIOtpTextField(
+                    numberOfFields: 6,
                     onSubmit: _onOtpSubmitted,
                     onCodeChanged: _onOtpChanged,
                   ),
@@ -149,14 +151,23 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
     _bloc.add(OtpChanged(isEnabled: false, code: ''));
   }
 
+  void onCheckOtpSuccess() {
+    context.router.push(ResetPasswordRoute(email: widget.email));
+  }
+
   @override
   void confirmOtpSucceed() {
     if (widget.screenType == OTPScreenType.registration) {
-      context.router.push(const SucceedOtpRoute());
+      context.router.push(SucceedOtpRoute());
       return;
     }
     if (widget.screenType == OTPScreenType.forgot) {
-      context.router.push(const ResetPasswordRoute());
+      _bloc.add(EnterOtpForgotRequest(
+        otp: _bloc.state.otpCode,
+        email: widget.email,
+        onCheckOtpSuccess: onCheckOtpSuccess,
+        onCheckOtpFailure: confirmOtpFailed,
+      ));
       return;
     }
   }

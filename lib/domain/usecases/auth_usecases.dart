@@ -1,6 +1,9 @@
 import 'package:glasses/core/usecase.dart';
+import 'package:glasses/data/requests/check_otp_credentials.dart';
+import 'package:glasses/data/requests/forgot_password_credentials.dart';
 import 'package:glasses/data/requests/refresh_token_credentials.dart';
 import 'package:glasses/data/requests/register_credentials.dart';
+import 'package:glasses/data/requests/reset_password_credentials.dart';
 import 'package:glasses/data/requests/user_credentials.dart';
 import 'package:glasses/data/responses/api_auth_response.dart';
 import 'package:glasses/data/responses/api_token_response.dart';
@@ -50,6 +53,75 @@ class RegisterUseCase extends UseCaseParams<void, RegisterCredentials> {
 
   @override
   void setParams(RegisterCredentials params) {
+    credentials = params;
+  }
+}
+
+class ForgotPassUseCase extends UseCaseParams<void, ForgotPasswordCredentials> {
+  final AuthRepository repository;
+
+  ForgotPassUseCase({
+    required this.repository,
+  });
+
+  late ForgotPasswordCredentials credentials;
+
+  @override
+  Future<void> exec() async {
+    LogUtils.methodIn();
+    ApiForgotPasswordResponse response =
+        await repository.forgotPass(credentials);
+    LogUtils.methodOut(message: "ForgotPassUseCase:: ${response.toString()}");
+  }
+
+  @override
+  void setParams(ForgotPasswordCredentials params) {
+    credentials = params;
+  }
+}
+
+class CheckOtpUseCase extends UseCaseParams<void, CheckOtpCredentials> {
+  final AuthRepository repository;
+
+  CheckOtpUseCase({
+    required this.repository,
+  });
+
+  late CheckOtpCredentials credentials;
+
+  @override
+  Future<void> exec() async {
+    LogUtils.methodIn();
+    ApiCheckOtpResponse response = await repository.checkOtp(credentials);
+    LogUtils.methodOut(message: "CheckOtpUseCase:: ${response.toString()}");
+  }
+
+  @override
+  void setParams(CheckOtpCredentials params) {
+    credentials = params;
+  }
+}
+
+class ResetPasswordUsecase
+    extends UseCaseParams<void, ResetPasswordCredentials> {
+  final AuthRepository repository;
+
+  ResetPasswordUsecase({
+    required this.repository,
+  });
+
+  late ResetPasswordCredentials credentials;
+
+  @override
+  Future<void> exec() async {
+    LogUtils.methodIn();
+    ApiResetPasswordResponse response =
+        await repository.resetPassword(credentials);
+    LogUtils.methodOut(message: "ResetPasswordUsecase:: ${response.toString()}");
+  }
+
+  @override
+  void setParams(ResetPasswordCredentials params) {
     credentials = params;
   }
 }

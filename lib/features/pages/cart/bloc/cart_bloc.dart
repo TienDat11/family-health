@@ -69,13 +69,11 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
       List<CartEntity> entities = List.from(state.entities);
       final idx = entities
           .indexWhere((e) => e.items.any((s) => s.id == event.entity.id));
-      LogUtils.d("idx: $idx");
       if (idx != -1) {
         final jdx = entities
             .elementAt(idx)
             .items
             .indexWhere((s) => s.id == event.entity.id);
-        LogUtils.d("jdx: $jdx");
         if (jdx != -1) {
           entities[idx].items[jdx] = event.entity;
         }

@@ -29,3 +29,52 @@ class ApiRegisterData with _$ApiRegisterData {
     return _$ApiRegisterDataFromJson(json);
   }
 }
+
+@freezed
+@JsonSerializable(genericArgumentFactories: true)
+class ApiForgotPasswordResponse with _$ApiForgotPasswordResponse {
+  factory ApiForgotPasswordResponse({
+    @JsonKey(name: 'message') required String message,
+    @JsonKey(name: 'data') required ApiForgotPasswordData data,
+  }) = _ApiForgotPasswordResponse;
+
+  factory ApiForgotPasswordResponse.fromJson(Map<String, dynamic> json) {
+    return _$ApiForgotPasswordResponseFromJson(json);
+  }
+}
+
+@freezed
+@JsonSerializable(genericArgumentFactories: true)
+class ApiForgotPasswordData with _$ApiForgotPasswordData {
+  factory ApiForgotPasswordData({
+    @JsonKey(name: 'message') required String message,
+  }) = _ApiForgotPasswordData;
+
+  factory ApiForgotPasswordData.fromJson(Map<String, dynamic> json) {
+    return _$ApiForgotPasswordDataFromJson(json);
+  }
+}
+
+@freezed
+@JsonSerializable(genericArgumentFactories: true)
+class ApiCheckOtpResponse with _$ApiCheckOtpResponse {
+  factory ApiCheckOtpResponse({
+    @JsonKey(name: 'message') required String message,
+  }) = _ApiCheckOtpResponse;
+
+  factory ApiCheckOtpResponse.fromJson(Map<String, dynamic> json) {
+    return _$ApiCheckOtpResponseFromJson(json);
+  }
+}
+
+@freezed
+@JsonSerializable(genericArgumentFactories: true)
+class ApiResetPasswordResponse with _$ApiResetPasswordResponse {
+  factory ApiResetPasswordResponse({
+    @JsonKey(name: 'message') required String message,
+  }) = _ApiResetPasswordResponse;
+
+  factory ApiResetPasswordResponse.fromJson(Map<String, dynamic> json) {
+    return _$ApiResetPasswordResponseFromJson(json);
+  }
+}

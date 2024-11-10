@@ -11,3 +11,17 @@ class ValidateChanged extends ResetPasswordEvent {
     this.confirmPasswordMessage,
   });
 }
+
+class ChangePasswrordRequest extends ResetPasswordEvent {
+  final String? email;
+  final String? newPassword;
+  final VoidCallback? onChangePasswordSuccess;
+  final VoidCallback? onChangePasswordFailure;
+
+  ChangePasswrordRequest({
+    this.email,
+    this.newPassword,
+    this.onChangePasswordSuccess,
+    this.onChangePasswordFailure,
+  });
+}

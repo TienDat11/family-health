@@ -17,6 +17,7 @@ import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
+// forgot (1)
 @RoutePage()
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -29,19 +30,21 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
     with ForgotPasswordInterface {
   late ForgotPasswordBloc _bloc;
   late TextEditingController _phoneController;
+  late TextEditingController _emailController;
 
   @override
   void initState() {
     _bloc = featureLocator.get<ForgotPasswordBloc>();
     super.initState();
     _phoneController = TextEditingController();
+    _emailController = TextEditingController();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _bloc,
-      child: BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
+      body: BaseView(
         header: const BackHeader(),
         body: Padding(
           padding: EdgeInsets.all(UISizes.square.r16),
@@ -63,7 +66,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
               ),
               SizedBox(height: UISizes.height.h48),
               UIText(
-                title: context.phoneNumber,
+                // title: context.phoneNumber,
+                title: context.email,
                 titleColor: UIColors.title,
                 fontWeight: FontWeight.w400,
                 titleSize: UISizes.font.sp14,
@@ -72,12 +76,35 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
               BlocSelector<ForgotPasswordBloc, ForgotPasswordState, String?>(
                 selector: (state) => state.phoneMessage,
                 builder: (context, errorMessage) {
-                  return UIPhoneField(
-                    controller: _phoneController,
-                    onPhoneChanged: _onPhoneChanged,
-                    validator: _onPhoneValidate,
+                  // return UIPhoneField(
+                  //   controller: _phoneController,
+                  //   onPhoneChanged: _onPhoneChanged,
+                  //   validator: _onPhoneValidate,
+                  //   errorMessage: errorMessage,
+                  // );
+                  return UITextField(
+                    keyboardType: TextInputType.emailAddress,
+                    controller: _emailController,
+                    validator: _onEmailValidate,
                     errorMessage: errorMessage,
                   );
+                },
+              ),
+              BlocSelector<ForgotPasswordBloc, ForgotPasswordState, String?>(
+                selector: (state) => state.errorMessage,
+                builder: (_, errorMessage) {
+                  return (errorMessage.isNullOrEmpty)
+                      ? const SizedBox.shrink()
+                      : Container(
+                          padding: EdgeInsets.only(top: UISizes.height.h4),
+                          alignment: Alignment.centerLeft,
+                          child: UIText(
+                            title: errorMessage!,
+                            titleSize: UISizes.font.sp12,
+                            titleColor: UIColors.red500,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        );
                 },
               ),
               SizedBox(height: UISizes.height.h32),
@@ -104,6 +131,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
     );
   }
 
+  String? _onEmailValidate(String s) {
+    String errorMessage = Constants.kEmpty;
+    if (!s.isNullOrEmpty && !s.isValidEmail) {
+      errorMessage = context.invalidEmail;
+    }
+    _bloc.add(PhoneChanged(phoneMessage: errorMessage));
+    return errorMessage;
+  }
+
   String? _onPhoneValidate(String s) {
     String? errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
@@ -117,12 +153,33 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
 
   void _onPhoneChanged(bool isValid, String phone) {}
 
+  void onForgotPassSuccess() {
+    context.router.push(EnterOTPRoute(
+      screenType: OTPScreenType.forgot,
+      email: _emailController.text,
+    ));
+  }
+
+  void onForgotPassFailure() {
+    _bloc.add(EmailNotFoundEvent(errorMessage: "Khong tim thay email"));
+  }
+
   @override
   Future<void> onSubmit() {
-    final phoneNumber = _phoneController.text;
-    final validateResult = _onPhoneValidate(phoneNumber);
+    // final phoneNumber = _phoneController.text;
+    // final validateResult = _onPhoneValidate(phoneNumber);
+    // if (validateResult.isNullOrEmpty) {
+    //   context.router.push(EnterOTPRoute(screenType: OTPScreenType.forgot));
+    // }
+    // return Future.value();
+    final email = _emailController.text;
+    final validateResult = _onEmailValidate(email);
     if (validateResult.isNullOrEmpty) {
-      context.router.push(EnterOTPRoute(screenType: OTPScreenType.forgot));
+      _bloc.add(EmailSubmitted(
+        email: email,
+        onForgotPassSuccess: onForgotPassSuccess,
+        onForgotPassFailure: onForgotPassFailure,
+      ));
     }
     return Future.value();
   }

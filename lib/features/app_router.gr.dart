@@ -278,12 +278,14 @@ class EnterOTPRoute extends _i44.PageRouteInfo<EnterOTPRouteArgs> {
   EnterOTPRoute({
     _i45.Key? key,
     required _i47.OTPScreenType screenType,
+    String? email,
     List<_i44.PageRouteInfo>? children,
   }) : super(
           EnterOTPRoute.name,
           args: EnterOTPRouteArgs(
             key: key,
             screenType: screenType,
+            email: email,
           ),
           initialChildren: children,
         );
@@ -297,6 +299,7 @@ class EnterOTPRoute extends _i44.PageRouteInfo<EnterOTPRouteArgs> {
       return _i8.EnterOTPScreen(
         key: args.key,
         screenType: args.screenType,
+        email: args.email,
       );
     },
   );
@@ -306,15 +309,18 @@ class EnterOTPRouteArgs {
   const EnterOTPRouteArgs({
     this.key,
     required this.screenType,
+    this.email,
   });
 
   final _i45.Key? key;
 
   final _i47.OTPScreenType screenType;
 
+  final String? email;
+
   @override
   String toString() {
-    return 'EnterOTPRouteArgs{key: $key, screenType: $screenType}';
+    return 'EnterOTPRouteArgs{key: $key, screenType: $screenType, email: $email}';
   }
 }
 
@@ -833,10 +839,17 @@ class ProfileSettingsRoute extends _i44.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i36.ResetPasswordScreen]
-class ResetPasswordRoute extends _i44.PageRouteInfo<void> {
-  const ResetPasswordRoute({List<_i44.PageRouteInfo>? children})
-      : super(
+class ResetPasswordRoute extends _i44.PageRouteInfo<ResetPasswordRouteArgs> {
+  ResetPasswordRoute({
+    _i45.Key? key,
+    String? email,
+    List<_i44.PageRouteInfo>? children,
+  }) : super(
           ResetPasswordRoute.name,
+          args: ResetPasswordRouteArgs(
+            key: key,
+            email: email,
+          ),
           initialChildren: children,
         );
 
@@ -845,9 +858,30 @@ class ResetPasswordRoute extends _i44.PageRouteInfo<void> {
   static _i44.PageInfo page = _i44.PageInfo(
     name,
     builder: (data) {
-      return const _i36.ResetPasswordScreen();
+      final args = data.argsAs<ResetPasswordRouteArgs>(
+          orElse: () => const ResetPasswordRouteArgs());
+      return _i36.ResetPasswordScreen(
+        key: args.key,
+        email: args.email,
+      );
     },
   );
+}
+
+class ResetPasswordRouteArgs {
+  const ResetPasswordRouteArgs({
+    this.key,
+    this.email,
+  });
+
+  final _i45.Key? key;
+
+  final String? email;
+
+  @override
+  String toString() {
+    return 'ResetPasswordRouteArgs{key: $key, email: $email}';
+  }
 }
 
 /// generated route for
