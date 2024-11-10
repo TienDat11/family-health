@@ -27,4 +27,12 @@ class CartState extends BaseBlocState {
       entities: entities ?? this.entities,
     );
   }
+
+  CartState loading() {
+    return copyWith(isLoading: true);
+  }
+
+  CartState unloading() {
+    return copyWith(isLoading: false);
+  }
 }

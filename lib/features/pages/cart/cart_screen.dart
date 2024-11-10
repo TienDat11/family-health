@@ -61,10 +61,13 @@ class _CartScreenState extends State<CartScreen>
                         onEditPressed: onEditPressed,
                       );
                     }
-                    if (entity is ServiceEntity) {
+                    if (entity.type == CartType.package) {
                       return UICartPackageItem(
                         entity: entity,
                         onEditPressed: onEditPressed,
+                        onDeletePressed: onDeletePressed,
+                        onSelected: onSelected,
+                        onItemSelected: onItemSelected,
                       );
                     }
                     return const SizedBox.shrink();
@@ -90,25 +93,45 @@ class _CartScreenState extends State<CartScreen>
 
   @override
   void onEditPressed(CartItemEntity entity) {
-    if (entity is PackageServiceEntity) {
-      CartServiceItemEditDialog()
-        ..setPackages(entity)
-        ..initialize(context: context)
-        ..delegate = this
-        ..show();
-    }
+    CartServiceItemEditDialog(entity: entity)
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
   }
 
   @override
   void onConfirm({
     required CartItemEntity entity,
     required CartItemOptionEntity bookingOption,
+    required int numOfOption,
     required DateTime bookingTime,
     required TechnicianEntity bookingTechnician,
   }) {
     entity.bookingTime = bookingTime;
     entity.technician = bookingTechnician;
     entity.option = bookingOption;
+    entity.numOfOption = numOfOption;
     _bloc.add(UpdateCartItemEvent(entity: entity));
+  }
+
+  @override
+  void onItemSelected(CartItemEntity entity, bool newVal) {
+    entity.isSelected = newVal;
+    _bloc.add(UpdateCartItemEvent(entity: entity));
+  }
+
+  @override
+  void onSelected(CartEntity entity, bool newVal) {
+    for (var e in entity.items) {
+      e.isSelected = newVal;
+      _bloc.add(UpdateCartItemEvent(entity: e));
+    }
+  }
+
+  @override
+  void onDeletePressed(CartEntity entity) {
+    _bloc.add(DeleteFromCartEvent(
+      entity: entity,
+    ));
   }
 }

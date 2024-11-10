@@ -7,7 +7,10 @@ class ApiEndpoints {
 
   // Feature Endpoints
   static const String banners = "/banners";
+  static const String banks = "/user-banks";
+  static const String addresses = "/address";
   static const String packages = "/packages";
+  static const String services = "/services";
   static const String combos = "/month-combos";
   static const String technicians = "/expertise-technicians";
   static const String chat = "$api/chat";

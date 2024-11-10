@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -12,20 +13,27 @@ import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class UiCartPackageServiceItem extends StatelessWidget {
-  final PackageServiceEntity entity;
+  final CartItemEntity entity;
   final VoidCallback? onEditPressed;
+  final Function(CartItemEntity, bool) onItemSelected;
 
   const UiCartPackageServiceItem({
     super.key,
     this.onEditPressed,
     required this.entity,
+    required this.onItemSelected,
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const UICheckboxButton(isSelected: false),
+        UICheckboxButton(
+          isSelected: entity.isSelected,
+          onChanged: (newVal) {
+            onItemSelected.call(entity, newVal);
+          },
+        ),
         SizedBox(width: UISizes.square.r12),
         BorderImage.network(
           url: entity.thumbnail,
@@ -88,14 +96,11 @@ class UiCartPackageServiceItem extends StatelessWidget {
   }
 
   Widget _buildBookOption(BuildContext context) {
-    if ((entity.option != null &&
-            (entity.numOfOption != null && entity.numOfOption != 0)) &&
-        entity.option is PackageServiceOptionEntity) {
-      final option = entity.option as PackageServiceOptionEntity;
+    if (entity.option != null) {
       return Row(
         children: [
           UIText(
-            title: option.title,
+            title: entity.option!.title,
             titleColor: UIColors.title,
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w500,
@@ -111,8 +116,8 @@ class UiCartPackageServiceItem extends StatelessWidget {
           UIText(
             title: context.vnd(
               MoneyUtils.getServiceMoney(
-                price: option.price,
-                discount: option.discount,
+                price: entity.option!.price,
+                discount: entity.option!.discount,
               ),
             ),
             titleColor: UIColors.primaryColor,

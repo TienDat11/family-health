@@ -1,0 +1,210 @@
+import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:path/path.dart';
+
+class DatabaseHelper {
+  static final DatabaseHelper _instance = DatabaseHelper._internal();
+  factory DatabaseHelper() => _instance;
+  DatabaseHelper._internal();
+
+  static Database? _database;
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDatabase();
+    return _database!;
+  }
+
+  Future<Database> _initDatabase() async {
+    final dbPath = await getDatabasesPath();
+    return openDatabase(
+      join(dbPath, 'cart.db'),
+      onCreate: _createDB,
+      version: 1,
+    );
+  }
+
+  Future _createDB(Database db, int version) async {
+    // Cart Table
+    await db.execute('''
+    CREATE TABLE Cart (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      thumbnail TEXT,
+      type TEXT NOT NULL
+    )
+    ''');
+
+    // CartItem Table
+    await db.execute('''
+    CREATE TABLE CartItem (
+      id TEXT PRIMARY KEY,
+      cartId TEXT,
+      thumbnail TEXT,
+      title TEXT NOT NULL,
+      numOfOption INTEGER,
+      bookingTime TEXT,
+      isSelected INTEGER,
+      FOREIGN KEY (cartId) REFERENCES Cart (id) ON DELETE CASCADE
+    )
+    ''');
+
+    // CartItemOption Table
+    await db.execute('''
+    CREATE TABLE CartItemOption (
+      id TEXT PRIMARY KEY,
+      itemId TEXT,
+      title TEXT NOT NULL,
+      price INTEGER NOT NULL,
+      discount INTEGER,
+      FOREIGN KEY (itemId) REFERENCES CartItem (id) ON DELETE CASCADE
+    )
+    ''');
+  }
+
+  Future close() async {
+    final db = await database;
+    db.close();
+  }
+
+  Future<void> insertCart(CartEntity cart) async {
+    final db = await database;
+    LogUtils.methodIn();
+    await db.insert(
+      'Cart',
+      {
+        'id': cart.id,
+        'title': cart.title,
+        'thumbnail': cart.thumbnail,
+        'type': cart.type.value,
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+
+    // Insert each CartItem associated with this Cart
+    for (var item in cart.items) {
+      await db.insert(
+        'CartItem',
+        {
+          'id': item.id,
+          'cartId': cart.id, // Foreign key linking CartItem to Cart
+          'thumbnail': item.thumbnail,
+          'title': item.title,
+          'numOfOption': item.numOfOption,
+          'bookingTime': item.bookingTime?.toIso8601String(),
+          'isSelected': item.isSelected ? 1 : 0,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+
+      // If CartItem has an option, insert or replace it
+      if (item.option != null) {
+        await db.insert(
+          'CartItemOption',
+          {
+            'id': item.option!.id,
+            'itemId': item.id, // Foreign key linking CartItemOption to CartItem
+            'title': item.option!.title,
+            'price': item.option!.price,
+            'discount': item.option!.discount,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+    }
+  }
+
+  Future<void> deleteCart(String cartId) async {
+    final db = await database;
+
+    // Begin a transaction to ensure all deletions occur together
+    await db.transaction((txn) async {
+      // Step 1: Delete CartItemOptions associated with CartItems in this Cart
+      await txn.delete(
+        'CartItemOption',
+        where: 'itemId IN (SELECT id FROM CartItem WHERE cartId = ?)',
+        whereArgs: [cartId],
+      );
+
+      // Step 2: Delete CartItems associated with this Cart
+      await txn.delete(
+        'CartItem',
+        where: 'cartId = ?',
+        whereArgs: [cartId],
+      );
+
+      // Step 3: Delete the Cart itself
+      await txn.delete(
+        'Cart',
+        where: 'id = ?',
+        whereArgs: [cartId],
+      );
+    });
+  }
+
+  Future<List<CartEntity>> getEntities() async {
+    final db = await database;
+    // Get all carts
+    final cartMaps = await db.query('Cart');
+    LogUtils.d("cartMaps: ${cartMaps.length}");
+    List<CartEntity> entities = [];
+
+    for (var cartMap in cartMaps) {
+      // Parse each cart entity
+      final cart = CartEntity(
+        id: cartMap['id'] as String,
+        title: cartMap['title'] as String,
+        thumbnail: cartMap['thumbnail'] as String?,
+        type: CartType.values.byName(cartMap['type'] as String),
+        items: [],
+      );
+
+      // Get CartItems for this cart
+      final cartItemsMap = await db.query(
+        'CartItem',
+        where: 'cartId = ?',
+        whereArgs: [cart.id],
+      );
+      LogUtils.d("cartItemsMap: $cartItemsMap");
+      for (var itemMap in cartItemsMap) {
+        final cartItem = CartItemEntity(
+          id: itemMap['id'] as String,
+          thumbnail: itemMap['thumbnail'] as String?,
+          title: itemMap['title'] as String,
+          numOfOption: itemMap['numOfOption'] as int,
+          bookingTime: itemMap['bookingTime'] != null
+              ? DateTime.parse(itemMap['bookingTime'] as String)
+              : null,
+          isSelected: (itemMap['isSelected'] as int) == 1,
+        );
+
+        // Get CartItemOptions for each CartItem
+        final optionsMap = await db.query(
+          'CartItemOption',
+          where: 'itemId = ?',
+          whereArgs: [cartItem.id],
+        );
+
+        // Assign option if available
+        cartItem.option = optionsMap.isNotEmpty
+            ? CartItemOptionEntity(
+                id: optionsMap.first['id'] as String,
+                title: optionsMap.first['title'] as String,
+                price: optionsMap.first['price'] as int,
+                discount: optionsMap.first['discount'] as int,
+              )
+            : null;
+
+        LogUtils.d("optionsMap: $cartItem");
+        // Add cartItem to cart's items list
+        cart.items.add(cartItem);
+      }
+
+      // Add the fully loaded cart to the list
+      entities.add(cart);
+    }
+
+    return entities;
+  }
+}

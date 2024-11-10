@@ -1,14 +1,36 @@
+import 'package:glasses/data/datasources/local/database_helper.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/repositories/cart_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 class CartRepositoryImpl extends CartRepository {
-  final List<CartEntity> _entities = [];
+  final DatabaseHelper db;
+
+  List<CartEntity> _entities = [];
+
+  CartRepositoryImpl({
+    required this.db,
+  });
 
   @override
-  void addToCart(CartEntity entity) {
+  Future<void> initialize() async {
+    try {
+      _entities = await db.getEntities();
+    } catch (e) {
+      _entities = [];
+      LogUtils.e(e.toString());
+    }
+  }
+
+  @override
+  Future<void> addToCart(CartEntity entity) async {
     LogUtils.methodIn();
-    _entities.add(entity);
+    if (!_entities.map((e) => e.id).contains(entity.id)) {
+      await db.insertCart(entity);
+      _entities.add(entity);
+    } else {
+      throw Exception();
+    }
     LogUtils.methodOut();
   }
 
@@ -16,9 +38,27 @@ class CartRepositoryImpl extends CartRepository {
   List<CartEntity> get entities => _entities;
 
   @override
-  void deleteFromCart(CartEntity entity) {
+  Future<void> deleteFromCart(CartEntity entity) async {
     LogUtils.methodIn();
-    _entities.removeWhere((e) => e.id == entity.id);
+    final idx = _entities.indexWhere((e) => e.id == entity.id);
+    if (idx != -1) {
+      _entities.removeAt(idx);
+      await db.deleteCart(entity.id);
+    } else {
+      throw Exception();
+    }
+
+    LogUtils.methodOut();
+  }
+
+  @override
+  Future<void> updateCart(CartEntity entity) async {
+    LogUtils.methodIn();
+    if (_entities.map((e) => e.id).contains(entity.id)) {
+      await db.insertCart(entity);
+    } else {
+      throw Exception();
+    }
     LogUtils.methodOut();
   }
 }

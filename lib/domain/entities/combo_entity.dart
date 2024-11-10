@@ -19,7 +19,11 @@ class PackageComboEntity extends CartItemEntity {
     this.discount = 0,
     this.numberUse = 0,
     this.giveMore = 0,
-  }) : super(id: id);
+  }) : super(
+          id: id,
+          thumbnail: thumbnail,
+          title: title,
+        );
 }
 
 class ComboEntity extends CartEntity {
@@ -42,5 +46,10 @@ class ComboEntity extends CartEntity {
     required this.rating,
     this.packages = const [],
     this.service,
-  }) : super(id: id, type: CartType.package);
+  }) : super(
+          id: id,
+          type: CartType.package,
+          title: title,
+          thumbnail: thumbnail,
+        );
 }

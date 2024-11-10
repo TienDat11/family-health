@@ -1,13 +1,19 @@
 part of 'carts.dart';
 
 class UICartPackageItem extends StatelessWidget {
-  final ServiceEntity entity;
+  final CartEntity entity;
   final Function(CartItemEntity)? onEditPressed;
+  final Function(CartEntity)? onDeletePressed;
+  final Function(CartEntity, bool) onSelected;
+  final Function(CartItemEntity, bool) onItemSelected;
 
   const UICartPackageItem({
     super.key,
     this.onEditPressed,
+    this.onDeletePressed,
     required this.entity,
+    required this.onSelected,
+    required this.onItemSelected,
   });
 
   @override
@@ -32,8 +38,11 @@ class UICartPackageItem extends StatelessWidget {
             child: Row(
               children: [
                 UICheckboxButton(
-                  isSelected: true,
+                  isSelected: entity.items.every((e) => e.isSelected),
                   color: UIColors.white,
+                  onChanged: (bool newVal) {
+                    onSelected.call(entity, newVal);
+                  },
                 ),
                 SizedBox(width: UISizes.square.r12),
                 Expanded(
@@ -46,7 +55,9 @@ class UICartPackageItem extends StatelessWidget {
                 ),
                 SizedBox(width: UISizes.square.r4),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    onDeletePressed?.call(entity);
+                  },
                   child: SvgPicture.asset(UISvgs.deleteSvg),
                 )
               ],
@@ -76,10 +87,11 @@ class UICartPackageItem extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.all(UISizes.square.r12),
                   child: UiCartPackageServiceItem(
-                    entity: item as PackageServiceEntity,
+                    entity: item,
                     onEditPressed: () {
                       onEditPressed?.call(item);
                     },
+                    onItemSelected: onItemSelected,
                   ),
                 ),
               );

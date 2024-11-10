@@ -4,19 +4,30 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
+import 'package:glasses/domain/usecases/service_usecases.dart';
+import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 sealed class CartServiceItemEditEvent extends BaseEvent {}
 
-class OnInitializeEvent extends CartServiceItemEditEvent {}
+class OnInitializeEvent extends CartServiceItemEditEvent {
+  final String packageServiceId;
+  OnInitializeEvent({required this.packageServiceId});
+}
 
 class SelectPackageOption extends CartServiceItemEditEvent {
   final PackageServiceOptionEntity option;
 
   SelectPackageOption({required this.option});
+}
+
+class PackageOptionAmountChanged extends CartServiceItemEditEvent {
+  final int numOfOption;
+  PackageOptionAmountChanged({required this.numOfOption});
 }
 
 class SelectTechnicianEvent extends CartServiceItemEditEvent {
@@ -32,16 +43,20 @@ class ChangeBookingDateEvent extends CartServiceItemEditEvent {
 }
 
 class CartServiceItemEditState extends BaseBlocState {
-  final PackageServiceOptionEntity? optionSelected;
+  final PackageServiceEntity? entity;
+  final CartItemOptionEntity? optionSelected;
   final TechnicianEntity? technicianSelected;
   final List<TechnicianEntity> technicians;
   final DateTime? bookingDate;
+  final int? numOfOption;
 
   CartServiceItemEditState({
     super.isInitialLoading,
     super.isLoading,
     super.errorMessage,
     this.optionSelected,
+    this.entity,
+    this.numOfOption,
     this.technicianSelected,
     this.technicians = const [],
     this.bookingDate,
@@ -59,6 +74,8 @@ class CartServiceItemEditState extends BaseBlocState {
     bool? isLoading,
     String? errorMessage,
     DateTime? bookingDate,
+    int? numOfOption,
+    PackageServiceEntity? entity,
     PackageServiceOptionEntity? optionSelected,
     TechnicianEntity? technicianSelected,
     List<TechnicianEntity>? technicians,
@@ -68,6 +85,8 @@ class CartServiceItemEditState extends BaseBlocState {
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       bookingDate: bookingDate ?? this.bookingDate,
+      numOfOption: numOfOption ?? this.numOfOption,
+      entity: entity ?? this.entity,
       optionSelected: optionSelected ?? this.optionSelected,
       technicianSelected: technicianSelected ?? this.technicianSelected,
       technicians: technicians ?? this.technicians,
@@ -90,13 +109,16 @@ class CartServiceItemEditState extends BaseBlocState {
 class CartServiceItemEditBloc
     extends BaseBloc<CartServiceItemEditEvent, CartServiceItemEditState> {
   final GetTechnicianListUseCase fetchTechnicians;
+  final FetchPackageServiceItemUseCase fetchPackageService;
 
   CartServiceItemEditBloc({
+    required this.fetchPackageService,
     required this.fetchTechnicians,
   }) : super(CartServiceItemEditState.initialize()) {
     on<OnInitializeEvent>(_onInitialize);
     on<SelectPackageOption>(_onSelectPackageOption);
     on<SelectTechnicianEvent>(_onSelectTechnician);
+    on<PackageOptionAmountChanged>(_onOptionAmountChanged);
     on<ChangeBookingDateEvent>(_onChangeBookingDate);
   }
 
@@ -107,7 +129,13 @@ class CartServiceItemEditBloc
     LogUtils.methodIn();
     try {
       List<TechnicianEntity> entities = await fetchTechnicians.exec();
-      emit(state.copyWith(technicians: entities, isInitialLoading: false));
+      fetchPackageService.setParams(event.packageServiceId);
+      PackageServiceEntity packageService = await fetchPackageService.exec();
+      emit(state.copyWith(
+        technicians: entities,
+        isInitialLoading: false,
+        entity: packageService,
+      ));
     } catch (e) {
       LogUtils.e(e.toString());
     }
@@ -119,7 +147,7 @@ class CartServiceItemEditBloc
     Emitter<CartServiceItemEditState> emit,
   ) {
     LogUtils.methodIn();
-    emit(state.copyWith(optionSelected: event.option));
+    emit(state.copyWith(optionSelected: event.option, numOfOption: 1));
     LogUtils.methodOut();
   }
 
@@ -137,6 +165,15 @@ class CartServiceItemEditBloc
       emit(state.copyWith(technicianSelected: event.entity));
     }
 
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onOptionAmountChanged(
+    PackageOptionAmountChanged event,
+    Emitter<CartServiceItemEditState> emit,
+  ) {
+    LogUtils.methodIn();
+    emit(state.copyWith(numOfOption: event.numOfOption));
     LogUtils.methodOut();
   }
 

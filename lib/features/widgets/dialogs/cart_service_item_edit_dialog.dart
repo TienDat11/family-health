@@ -1,11 +1,14 @@
 part of 'dialogs.dart';
 
 typedef SelectOptionCallback = void Function(PackageServiceOptionEntity);
+typedef IncreaseOptionCallback = void Function(int);
+typedef DecreaseOptionCallback = void Function(int);
 
 mixin CartServiceItemEditDialogDelegate {
   void onConfirm({
     required CartItemEntity entity,
     required CartItemOptionEntity bookingOption,
+    required int numOfOption,
     required DateTime bookingTime,
     required TechnicianEntity bookingTechnician,
   });
@@ -15,18 +18,15 @@ class CartServiceItemEditDialog extends BaseDialog {
   late CartServiceItemEditBloc _bloc;
   late CartServiceItemEditDialogDelegate? delegate;
 
-  CartServiceItemEditDialog() {
+  CartServiceItemEditDialog({required this.entity}) {
     _bloc = CartServiceItemEditBloc(
+      fetchPackageService: domainLocator.get(),
       fetchTechnicians: domainLocator.get(),
     );
-    _bloc.add(OnInitializeEvent());
+    _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
   }
 
-  late PackageServiceEntity entity;
-
-  void setPackages(PackageServiceEntity entity) {
-    this.entity = entity;
-  }
+  late CartItemEntity entity;
 
   @override
   Widget headerBuilder(BuildContext context) {
@@ -76,14 +76,30 @@ class CartServiceItemEditDialog extends BaseDialog {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
                 child: BlocSelector<CartServiceItemEditBloc,
-                    CartServiceItemEditState, PackageServiceOptionEntity?>(
+                    CartServiceItemEditState, CartItemOptionEntity?>(
                   selector: (state) => state.optionSelected,
-                  builder: (_, optionSelected) {
+                  builder: (ctx, optionSelected) {
+                    final packageServiceEntity = ctx
+                        .select<CartServiceItemEditBloc, PackageServiceEntity?>(
+                      (b) => b.state.entity,
+                    );
+
                     return UsingServiceTimesWidget(
                       optionSelected: optionSelected,
+                      packageServiceEntity: packageServiceEntity,
                       entity: entity,
                       onSelected: (option) {
                         _bloc.add(SelectPackageOption(option: option));
+                      },
+                      onIncrease: (newValue) {
+                        _bloc.add(PackageOptionAmountChanged(
+                          numOfOption: newValue,
+                        ));
+                      },
+                      onDecrease: (newValue) {
+                        _bloc.add(PackageOptionAmountChanged(
+                          numOfOption: newValue,
+                        ));
                       },
                     );
                   },
@@ -118,14 +134,16 @@ class CartServiceItemEditDialog extends BaseDialog {
                     final TechnicianEntity? bookingTechnician =
                         _bloc.state.technicianSelected;
                     final DateTime? bookingTime = _bloc.state.bookingDate;
-                    final PackageServiceOptionEntity? bookingOption =
-                        _bloc.state.optionSelected;
+                    final int? numOfOption = _bloc.state.numOfOption;
+                    final bookingOption = _bloc.state.optionSelected;
                     if (bookingTechnician != null &&
                         bookingTime != null &&
-                        bookingOption != null) {
+                        bookingOption != null &&
+                        (numOfOption != null && numOfOption != 0)) {
                       delegate?.onConfirm(
                         entity: entity,
                         bookingOption: bookingOption,
+                        numOfOption: numOfOption,
                         bookingTime: bookingTime,
                         bookingTechnician: bookingTechnician,
                       );
@@ -459,15 +477,23 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
 }
 
 class UsingServiceTimesWidget extends StatelessWidget {
-  final PackageServiceEntity entity;
-  final PackageServiceOptionEntity? optionSelected;
+  final PackageServiceEntity? packageServiceEntity;
+  final CartItemEntity entity;
+  final CartItemOptionEntity? optionSelected;
+  final int? numOfOption;
   final SelectOptionCallback? onSelected;
+  final IncreaseOptionCallback? onIncrease;
+  final DecreaseOptionCallback? onDecrease;
 
   const UsingServiceTimesWidget({
     super.key,
+    this.packageServiceEntity,
     required this.entity,
+    this.numOfOption,
     this.optionSelected,
     this.onSelected,
+    this.onDecrease,
+    this.onIncrease,
   });
 
   @override
@@ -481,22 +507,31 @@ class UsingServiceTimesWidget extends StatelessWidget {
           fontWeight: FontWeight.w600,
           titleColor: UIColors.text,
         ),
-        ListView.separated(
-          shrinkWrap: true,
-          padding: EdgeInsets.zero,
-          physics: const NeverScrollableScrollPhysics(),
-          itemBuilder: (_, idx) {
-            final option = entity.options.elementAt(idx);
-            return UsedTimeServiceItem(
-              isSelected: optionSelected?.id == option.id,
-              entity: option,
-              onSelected: onSelected,
+        BlocSelector<CartServiceItemEditBloc, CartServiceItemEditState, int?>(
+          selector: (state) => state.numOfOption,
+          builder: (_, numOfOption) {
+            return ListView.separated(
+              shrinkWrap: true,
+              padding: EdgeInsets.zero,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (_, idx) {
+                final option = packageServiceEntity!.options.elementAt(idx);
+                return UsedTimeServiceItem(
+                  isSelected: optionSelected?.id == option.id,
+                  entity: option,
+                  onSelected: onSelected,
+                  numOfOption:
+                      optionSelected?.id == option.id ? (numOfOption ?? 0) : 0,
+                  onDecrease: onDecrease,
+                  onIncrease: onIncrease,
+                );
+              },
+              separatorBuilder: (_, __) {
+                return SizedBox(height: UISizes.height.h16);
+              },
+              itemCount: packageServiceEntity?.options.length ?? 0,
             );
           },
-          separatorBuilder: (_, __) {
-            return SizedBox(height: UISizes.height.h16);
-          },
-          itemCount: entity.options.length,
         ),
         SizedBox(height: UISizes.height.h16),
         Divider(
@@ -512,12 +547,18 @@ class UsedTimeServiceItem extends StatelessWidget {
   final PackageServiceOptionEntity entity;
   final bool isSelected;
   final SelectOptionCallback? onSelected;
+  final int numOfOption;
+  final IncreaseOptionCallback? onIncrease;
+  final DecreaseOptionCallback? onDecrease;
 
   const UsedTimeServiceItem({
     super.key,
     required this.entity,
     this.isSelected = false,
+    this.numOfOption = 0,
     this.onSelected,
+    this.onDecrease,
+    this.onIncrease,
   });
 
   @override
@@ -584,12 +625,22 @@ class UsedTimeServiceItem extends StatelessWidget {
             const Spacer(),
             Row(children: [
               UIIconButton(
-                onPressed: () {},
+                onPressed: () {
+                  if (!isSelected) {
+                    return;
+                  }
+                  if (numOfOption == 0) {
+                    return;
+                  }
+                  onDecrease?.call(numOfOption - 1);
+                },
                 background: Colors.transparent,
                 child: SvgPicture.asset(
                   UISvgs.fullMinusSvg,
                   colorFilter: ColorFilter.mode(
-                    isSelected ? UIColors.primary : UIColors.gray500,
+                    (isSelected && numOfOption != 0)
+                        ? UIColors.primary
+                        : UIColors.gray500,
                     BlendMode.srcIn,
                   ),
                 ),
@@ -598,14 +649,19 @@ class UsedTimeServiceItem extends StatelessWidget {
                 width: UISizes.width.w20,
                 alignment: Alignment.center,
                 child: UIText(
-                  title: 0.toString(),
+                  title: numOfOption.toString(),
                   titleSize: UISizes.font.sp16,
                   fontWeight: FontWeight.w400,
                   titleColor: UIColors.title,
                 ),
               ),
               UIIconButton(
-                onPressed: () {},
+                onPressed: () {
+                  if (!isSelected) {
+                    return;
+                  }
+                  onDecrease?.call(numOfOption + 1);
+                },
                 background: Colors.transparent,
                 child: SvgPicture.asset(
                   UISvgs.fullPlusSvg,
