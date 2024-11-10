@@ -5,10 +5,12 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
+import 'package:glasses/features/widgets/carts/ui_badge.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
@@ -38,7 +40,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
         child: Row(
-          children: [
+          children: <Widget>[
             Container(
               height: UISizes.square.r44,
               width: UISizes.square.r44,
@@ -104,13 +106,21 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
               ),
             ),
             SizedBox(width: UISizes.width.w12),
-            UIIconButton(
-              onPressed: onOpenCart,
-              child: Stack(
-                children: [
-                  Align(child: SvgPicture.asset(UISvgs.cartSvg)),
-                ],
-              ),
+            BlocSelector<CartBloc, CartState, int>(
+              selector: (state) => state.entities.length,
+              builder: (_, numOfItems) {
+                return Stack(
+                  children: [
+                    UIIconButton(
+                      child: Align(child: SvgPicture.asset(UISvgs.cartSvg)),
+                    ),
+                    Visibility(
+                      visible: numOfItems != 0,
+                      child: UIBadge(numOfItems: numOfItems),
+                    ),
+                  ],
+                );
+              },
             ),
             SizedBox(width: UISizes.width.w12),
             UIIconButton(

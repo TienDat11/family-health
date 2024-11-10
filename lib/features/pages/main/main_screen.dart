@@ -8,6 +8,7 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/common/base_view.dart';
 
 @RoutePage()
 class MainScreen extends StatefulWidget {
@@ -38,58 +39,61 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return AutoTabsScaffold(
-      routes: authRoutes,
-      bottomNavigationBuilder: (context, tabRouter) {
-        return BottomNavigationBar(
-          backgroundColor: UIColors.white,
-          fixedColor: UIColors.white,
-          enableFeedback: false,
-          type: BottomNavigationBarType.fixed,
-          useLegacyColorScheme: false,
-          // showUnselectedLabels: false,
-          // showSelectedLabels: false,
-          selectedLabelStyle: TextStyle(
-            fontSize: UISizes.font.sp10,
-            fontWeight: FontWeight.w500,
-            color: UIColors.primaryColor,
-          ),
-          unselectedLabelStyle: TextStyle(
-            fontSize: UISizes.font.sp10,
-            fontWeight: FontWeight.w400,
-            color: UIColors.title,
-          ),
-          onTap: tabRouter.setActiveIndex,
-          currentIndex: tabRouter.activeIndex,
-          items: <BottomNavigationBarItem>[
-            BottomNavigationBarItem(
-              activeIcon: SvgPicture.asset(UISvgs.homeOnSvg),
-              icon: SvgPicture.asset(UISvgs.homeOffSvg),
-              label: context.home,
+    return BaseView.bloc(
+      bloc: _cartBloc,
+      body: AutoTabsScaffold(
+        routes: authRoutes,
+        bottomNavigationBuilder: (context, tabRouter) {
+          return BottomNavigationBar(
+            backgroundColor: UIColors.white,
+            fixedColor: UIColors.white,
+            enableFeedback: false,
+            type: BottomNavigationBarType.fixed,
+            useLegacyColorScheme: false,
+            // showUnselectedLabels: false,
+            // showSelectedLabels: false,
+            selectedLabelStyle: TextStyle(
+              fontSize: UISizes.font.sp10,
+              fontWeight: FontWeight.w500,
+              color: UIColors.primaryColor,
             ),
-            BottomNavigationBarItem(
-              activeIcon: SvgPicture.asset(UISvgs.categoryOnSvg),
-              icon: SvgPicture.asset(UISvgs.categoryOffSvg),
-              label: context.services,
+            unselectedLabelStyle: TextStyle(
+              fontSize: UISizes.font.sp10,
+              fontWeight: FontWeight.w400,
+              color: UIColors.title,
             ),
-            BottomNavigationBarItem(
-              activeIcon: SvgPicture.asset(UISvgs.bagOnSvg),
-              icon: SvgPicture.asset(UISvgs.bagOffSvg),
-              label: context.orders,
-            ),
-            BottomNavigationBarItem(
-              activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
-              icon: SvgPicture.asset(UISvgs.chatOffSvg),
-              label: context.chat,
-            ),
-            BottomNavigationBarItem(
-              activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
-              icon: SvgPicture.asset(UISvgs.profileOffSvg),
-              label: context.profile,
-            ),
-          ],
-        );
-      },
+            onTap: tabRouter.setActiveIndex,
+            currentIndex: tabRouter.activeIndex,
+            items: <BottomNavigationBarItem>[
+              BottomNavigationBarItem(
+                activeIcon: SvgPicture.asset(UISvgs.homeOnSvg),
+                icon: SvgPicture.asset(UISvgs.homeOffSvg),
+                label: context.home,
+              ),
+              BottomNavigationBarItem(
+                activeIcon: SvgPicture.asset(UISvgs.categoryOnSvg),
+                icon: SvgPicture.asset(UISvgs.categoryOffSvg),
+                label: context.services,
+              ),
+              BottomNavigationBarItem(
+                activeIcon: SvgPicture.asset(UISvgs.bagOnSvg),
+                icon: SvgPicture.asset(UISvgs.bagOffSvg),
+                label: context.orders,
+              ),
+              BottomNavigationBarItem(
+                activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
+                icon: SvgPicture.asset(UISvgs.chatOffSvg),
+                label: context.chat,
+              ),
+              BottomNavigationBarItem(
+                activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
+                icon: SvgPicture.asset(UISvgs.profileOffSvg),
+                label: context.profile,
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
