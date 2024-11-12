@@ -1,8 +1,12 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
+import 'package:glasses/features/pages/orders/widgets/order_list_content_widget.dart';
 import 'package:glasses/features/pages/orders/widgets/order_search_widget.dart';
 import 'package:glasses/features/pages/orders/widgets/order_tabbar_widget.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -22,9 +26,21 @@ class OrderScreen extends StatefulWidget {
 
 class _OrderScreenState extends State<OrderScreen>
     with OrderListFilterDelegate {
+  late OrderBloc _bloc;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<OrderBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(InitializeOrderEvent());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       header: TitleHeader(title: context.orderManagement),
       body: Column(
         children: [
@@ -32,23 +48,21 @@ class _OrderScreenState extends State<OrderScreen>
           OrderSearchWidget(
             onFilterPressed: onOrderFilterPressed,
           ),
-          const OrderTabbarWidget(
-            statuses: OrderStatus.values,
+          BlocSelector<OrderBloc, OrderState, OrderStatus>(
+            selector: (state) => state.tabSelected,
+            builder: (_, tabSelected) {
+              return OrderTabbarWidget(
+                selected: tabSelected,
+                statuses: OrderStatus.values,
+                onChanged: (OrderStatus newValue) {
+                  _bloc.add(ChangedOrderStatusEvent(status: newValue));
+                },
+              );
+            },
           ),
           Expanded(
-            child: ListView.separated(
-              padding: EdgeInsets.all(UISizes.square.r16),
-              itemBuilder: (_, __) {
-                return OrderItem(
-                  onItemPressed: () {
-                    context.router.push(const OrderDetailRoute());
-                  },
-                );
-              },
-              separatorBuilder: (_, __) {
-                return SizedBox(height: UISizes.height.h16);
-              },
-              itemCount: 10,
+            child: OrderListContentWidget(
+              onRefresh: () async {},
             ),
           ),
         ],

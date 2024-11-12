@@ -112,6 +112,7 @@ class UIHeightSizes {
   double get h190 => 190.h;
   double get h196 => 196.h;
   double get h204 => 204.h;
+  double get h214 => 214.h;
   double get h236 => 236.h;
   double get h220 => 220.h;
   double get h380 => 380.h;

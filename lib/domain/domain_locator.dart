@@ -5,6 +5,7 @@ import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
+import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
@@ -160,6 +161,13 @@ void setupDomainLocator() {
   // addresses
   domainLocator.registerLazySingleton<FetchPaymentAddressUseCase>(() {
     return FetchPaymentAddressUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  // orders
+  domainLocator.registerFactory<FetchOrderListUseCase>(() {
+    return FetchOrderListUseCase(
       repository: dataLocator(),
     );
   });

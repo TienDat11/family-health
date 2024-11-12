@@ -1,7 +1,11 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/address_model.dart';
+import 'package:glasses/data/models/order_service_model.dart';
 import 'package:glasses/data/models/user_bank_model.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/enums/order_status.dart';
+import 'package:glasses/shared/constants/constants.dart';
 
 part 'order_model.freezed.dart';
 part 'order_model.g.dart';
@@ -26,10 +30,22 @@ class OrderModel with _$OrderModel {
     required DateTime updatedAt,
     // ClientCancelOrder? clientCancelOrderId,
     // List<OrderVoucher> listOrderVoucher,
-    // List<OrderService> listOrderService,
+    @JsonKey(name: "listOrderService")
+    required List<OrderServiceModel>? orderServices,
     // List<OrderMonthCombo> listOrderMonthCombo,
   }) = _OrderModel;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) =>
       _$OrderModelFromJson(json);
+}
+
+extension OrderModelExtension on OrderModel {
+  OrderEntity toListEntity() {
+    if (orderServices != null && orderServices!.isNotEmpty) {}
+    return OrderEntity(
+      id: id,
+      title: orderServices?.first.package.name ?? Constants.kEmpty,
+      status: OrderStatus.progress,
+    );
+  }
 }

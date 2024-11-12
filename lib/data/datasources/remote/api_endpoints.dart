@@ -16,6 +16,8 @@ class ApiEndpoints {
   static const String services = "/services";
   static const String combos = "/month-combos";
   static const String technicians = "/expertise-technicians";
+  static const String userOrders = "/orders/users";
+  static const String orders = "/orders";
   static const String chat = "$api/chat";
   // Profile Endpoints
   static const String profile = "/users/me";

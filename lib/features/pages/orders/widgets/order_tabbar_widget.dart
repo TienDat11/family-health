@@ -7,7 +7,7 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 typedef OnOrderTabbarChanged = void Function(OrderStatus);
 
-class OrderTabbarWidget extends StatelessWidget {
+class OrderTabbarWidget extends StatefulWidget {
   final List<OrderStatus> statuses;
   final OrderStatus selected;
   final OnOrderTabbarChanged? onChanged;
@@ -20,21 +20,86 @@ class OrderTabbarWidget extends StatelessWidget {
   });
 
   @override
+  State<OrderTabbarWidget> createState() => _OrderTabbarWidgetState();
+}
+
+class _OrderTabbarWidgetState extends State<OrderTabbarWidget> {
+  final ScrollController _scrollController = ScrollController();
+  final List<GlobalKey> _itemKeys = [];
+  @override
+  void initState() {
+    super.initState();
+    // Initialize keys for each item.
+    _itemKeys.addAll(widget.statuses.map((_) => GlobalKey()).toList());
+    _scrollToSelected();
+  }
+
+  @override
+  void didUpdateWidget(OrderTabbarWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selected != widget.selected) {
+      _scrollToSelected();
+    }
+  }
+
+  void _scrollToSelected() {
+    final selectedIndex = widget.statuses.indexOf(widget.selected);
+    if (selectedIndex != -1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        double offset = 0;
+
+        // Calculate cumulative width of previous items.
+        for (int i = 0; i < selectedIndex; i++) {
+          final keyContext = _itemKeys[i].currentContext;
+          if (keyContext != null) {
+            final width = keyContext.size?.width ?? 0;
+            offset += width;
+          }
+        }
+
+        // Calculate the width of the selected item.
+        final selectedItemContext = _itemKeys[selectedIndex].currentContext;
+        final selectedItemWidth = selectedItemContext?.size?.width ?? 0;
+        final screenWidth =
+            MediaQuery.of(context).size.width - UISizes.width.w32;
+
+        // Calculate offset to center the selected item.
+        final targetOffset =
+            offset - (screenWidth / 2) + (selectedItemWidth / 2);
+
+        // Ensure offset stays within the scroll range.
+        final clampedOffset = targetOffset.clamp(
+          0.0,
+          _scrollController.position.maxScrollExtent,
+        );
+
+        _scrollController.animateTo(
+          clampedOffset,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+        );
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       color: UIColors.white,
       height: UISizes.height.h42,
       child: ListView.builder(
+        controller: _scrollController,
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
         itemBuilder: (BuildContext context, int index) {
           return OrderTabItem(
-            status: statuses[index],
-            isSelected: statuses[index] == selected,
-            onChanged: onChanged,
+            key: _itemKeys[index],
+            status: widget.statuses[index],
+            isSelected: widget.statuses[index] == widget.selected,
+            onChanged: widget.onChanged,
           );
         },
-        itemCount: statuses.length,
+        itemCount: widget.statuses.length,
       ),
     );
   }

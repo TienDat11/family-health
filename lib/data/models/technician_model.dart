@@ -26,8 +26,8 @@ class TechnicianModel with _$TechnicianModel {
     @JsonKey(name: 'description') required String? description,
     @JsonKey(name: 'username') required String username,
     @JsonKey(name: 'otp') required String? otp,
-    @JsonKey(name: 'createdAt') required String createdAt,
-    @JsonKey(name: 'updatedAt') required String updatedAt,
+    @JsonKey(name: 'createdAt') required String? createdAt,
+    @JsonKey(name: 'updatedAt') required String? updatedAt,
   }) = _TechnicianModel;
 
   factory TechnicianModel.fromJson(Map<String, dynamic> json) =>

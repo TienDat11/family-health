@@ -9,7 +9,7 @@ class ServiceOptionModel with _$ServiceOptionModel {
   factory ServiceOptionModel({
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'name') required String name,
-    @JsonKey(name: 'serviceId') required String serviceId,
+    @JsonKey(name: 'serviceId') required String? serviceId,
     @JsonKey(name: 'price') required int price,
     @JsonKey(name: 'discount') required int discount,
     @JsonKey(name: 'type') required String? type,
