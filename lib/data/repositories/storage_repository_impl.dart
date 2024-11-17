@@ -12,6 +12,8 @@ class StorageRepositoryImpl extends StorageRepository {
   final String kAccessTokenKey = 'ACCESS_TOKEN_KEY';
   // refresh_token
   final String kRefreshTokenKey = 'REFRESH_TOKEN_KEY';
+  // profile_id
+  final String kProfileIdKey = 'PROFILE_ID_KEY';
 
   @override
   String? getAccessToken() {
@@ -36,5 +38,15 @@ class StorageRepositoryImpl extends StorageRepository {
   @override
   void clear() {
     preferences.clear();
+  }
+
+  @override
+  String? getProfileId() {
+    return preferences.getString(kProfileIdKey);
+  }
+
+  @override
+  void setProfileId(String profileId) {
+    preferences.setString(kProfileIdKey, profileId);
   }
 }

@@ -15,7 +15,6 @@ class AddressModel with _$AddressModel {
     required String ward,
     required String address,
     required bool isDefaultAddress,
-    required String user,
     required DateTime createdAt,
     required DateTime updatedAt,
     @JsonKey(name: '__v') int? version,
@@ -31,7 +30,7 @@ extension AddressModelExtension on AddressModel {
       id: id,
       name: fullName,
       phone: phone,
-      address: "$address $ward $district $province",
+      address: "$address, $ward, $district, $province",
       isDefault: isDefaultAddress,
     );
   }

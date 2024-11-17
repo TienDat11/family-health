@@ -17,6 +17,7 @@ class AddNewPaymentAddressButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: EdgeInsets.symmetric(vertical: UISizes.height.h8),
       decoration: BoxDecoration(
         color: UIColors.white,
       ),

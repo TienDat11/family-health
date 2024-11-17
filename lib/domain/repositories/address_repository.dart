@@ -5,5 +5,6 @@ abstract class AddressRepository {
   int get totalElements;
   List<AddressModel> get entities;
   Future<ApiListResponse<AddressModel>> getAddresses();
+  Future<AddressModel?> getDefaultAddress();
   Future<AddressModel> getAddressBy({required String id});
 }

@@ -12,6 +12,7 @@ import 'package:glasses/data/repositories/service_repository_impl.dart';
 import 'package:glasses/data/repositories/chat_repository_imp.dart';
 import 'package:glasses/data/repositories/storage_repository_impl.dart';
 import 'package:glasses/data/repositories/profile_repository_impl.dart';
+import 'package:glasses/data/repositories/voucher_repository_impl.dart';
 import 'package:glasses/domain/repositories/address_repository.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/domain/repositories/banner_repository.dart';
@@ -23,6 +24,7 @@ import 'package:glasses/domain/repositories/service_repository.dart';
 import 'package:glasses/domain/repositories/chat_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/repositories/profile_repository.dart';
+import 'package:glasses/domain/repositories/voucher_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final dataLocator = GetIt.instance;
@@ -46,7 +48,10 @@ Future<void> setupDataLocator() async {
     () => BannerRepositoryImpl(client: dataLocator()),
   );
   dataLocator.registerLazySingleton<ProfileRepository>(
-    () => ProfileRepositoryImpl(client: dataLocator()),
+    () => ProfileRepositoryImpl(
+      client: dataLocator(),
+      localStorage: dataLocator(),
+    ),
   );
   dataLocator.registerLazySingleton<AuthRepository>(() {
     return AuthRepositoryImpl(client: dataLocator());
@@ -84,5 +89,9 @@ Future<void> setupDataLocator() async {
 
   dataLocator.registerLazySingleton<OrderRepository>(() {
     return OrderRepositoryImpl(client: dataLocator());
+  });
+
+  dataLocator.registerLazySingleton<VoucherRepository>(() {
+    return VoucherRepositoryImpl(client: dataLocator());
   });
 }

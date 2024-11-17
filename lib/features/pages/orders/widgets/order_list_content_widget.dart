@@ -6,7 +6,6 @@ import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
-import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/orders/order_item.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';

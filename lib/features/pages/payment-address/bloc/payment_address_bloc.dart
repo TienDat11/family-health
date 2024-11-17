@@ -18,15 +18,34 @@ class PaymentAddressBloc
   PaymentAddressBloc({
     required this.fetchAddresses,
   }) : super(PaymentAddressState.initialize()) {
-    on<PaymentAddressInitialize>(_onPaymentAddressInitialize);
+    on<InitializePaymentAddressEvent>(_onPaymentAddressInitialize);
+    on<SelectPaymentAddressEvent>(_onSelectPaymentAddress);
   }
 
   FutureOr<void> _onPaymentAddressInitialize(
-    PaymentAddressInitialize event,
+    InitializePaymentAddressEvent event,
     Emitter<PaymentAddressState> emit,
-  ) {
+  ) async {
     LogUtils.methodIn();
+    try {
+      List<AddressEntity> addresses = await fetchAddresses.exec();
+      emit(state.copyWith(entities: addresses, isInitialLoading: false));
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
+    LogUtils.methodOut();
+  }
 
+  FutureOr<void> _onSelectPaymentAddress(
+    SelectPaymentAddressEvent event,
+    Emitter<PaymentAddressState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(selected: event.entity));
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
     LogUtils.methodOut();
   }
 }

@@ -16,6 +16,7 @@ import 'package:glasses/features/widgets/carts/carts.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class CartScreen extends StatefulWidget {
@@ -88,6 +89,20 @@ class _CartScreenState extends State<CartScreen>
 
   @override
   void pay() {
+    int totalServices = 0;
+    for (var e in _bloc.state.entities) {
+      totalServices += e.items.where((e) {
+        return e.isSelected;
+      }).length;
+    }
+    if (totalServices == 0) {
+      ToastUtils.show(
+        context,
+        message:
+            "Vui lòng chọn ít nhất một dịch vụ trước khi sang bước thanh toán!",
+      );
+      return;
+    }
     context.router.push(const PaymentRoute());
   }
 

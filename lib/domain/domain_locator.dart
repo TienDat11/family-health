@@ -6,9 +6,11 @@ import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
+import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
+import 'package:glasses/domain/usecases/voucher_usecases.dart';
 
 final domainLocator = GetIt.instance;
 void setupDomainLocator() {
@@ -127,25 +129,31 @@ void setupDomainLocator() {
   });
 
   // cart
-  domainLocator.registerLazySingleton<InitialCartUseCase>(() {
+  domainLocator.registerFactory<InitialCartUseCase>(() {
     return InitialCartUseCase(
       repository: dataLocator(),
     );
   });
 
-  domainLocator.registerLazySingleton<AddToCartUseCase>(() {
+  domainLocator.registerFactory<FetchCartUseCase>(() {
+    return FetchCartUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<AddToCartUseCase>(() {
     return AddToCartUseCase(
       repository: dataLocator(),
     );
   });
 
-  domainLocator.registerLazySingleton<UpdateCartUseCase>(() {
+  domainLocator.registerFactory<UpdateCartUseCase>(() {
     return UpdateCartUseCase(
       repository: dataLocator(),
     );
   });
 
-  domainLocator.registerLazySingleton<DeleteFromCartUseCase>(() {
+  domainLocator.registerFactory<DeleteFromCartUseCase>(() {
     return DeleteFromCartUseCase(
       repository: dataLocator(),
     );
@@ -159,8 +167,14 @@ void setupDomainLocator() {
   });
 
   // addresses
-  domainLocator.registerLazySingleton<FetchPaymentAddressUseCase>(() {
+  domainLocator.registerFactory<FetchPaymentAddressUseCase>(() {
     return FetchPaymentAddressUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FetchDefaultAddressUseCase>(() {
+    return FetchDefaultAddressUseCase(
       repository: dataLocator(),
     );
   });
@@ -168,6 +182,19 @@ void setupDomainLocator() {
   // orders
   domainLocator.registerFactory<FetchOrderListUseCase>(() {
     return FetchOrderListUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<PostCheckoutUseCase>(() {
+    return PostCheckoutUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  // vouchers
+  domainLocator.registerFactory<FetchVoucherListUseCase>(() {
+    return FetchVoucherListUseCase(
       repository: dataLocator(),
     );
   });

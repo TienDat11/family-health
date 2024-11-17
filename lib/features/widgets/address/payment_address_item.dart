@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
@@ -7,18 +8,24 @@ import 'package:glasses/features/widgets/buttons/ui_radio_button.dart';
 import 'package:glasses/features/widgets/chips/chips.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
+typedef OnRadioPaymentAddressChanged = void Function(AddressEntity entity);
+
 class PaymentAddressItem extends StatelessWidget {
   final bool? isSelected;
   final bool editable;
   final bool isDefault;
   final VoidCallback? onEditPressed;
+  final AddressEntity entity;
+  final OnRadioPaymentAddressChanged? onRadioChanged;
 
   const PaymentAddressItem({
     super.key,
+    required this.entity,
     this.isSelected,
     this.editable = true,
     this.isDefault = false,
     this.onEditPressed,
+    this.onRadioChanged,
   });
 
   @override
@@ -33,7 +40,14 @@ class PaymentAddressItem extends StatelessWidget {
           if (isSelected != null)
             Container(
               margin: EdgeInsets.only(right: UISizes.square.r12),
-              child: UIRadioButton(isSelected: isSelected!),
+              child: UIRadioButton(
+                isSelected: isSelected!,
+                onChanged: (newValue) {
+                  if (newValue) {
+                    onRadioChanged?.call(entity);
+                  }
+                },
+              ),
             ),
           Expanded(
             child: Column(
@@ -81,7 +95,7 @@ class PaymentAddressItem extends StatelessWidget {
 
   Widget _buildUserName() {
     return UIText(
-      title: "Thu Duyên Nguyễn",
+      title: entity.name,
       titleColor: UIColors.text,
       fontWeight: FontWeight.w600,
       titleSize: UISizes.font.sp14,
@@ -90,7 +104,7 @@ class PaymentAddressItem extends StatelessWidget {
 
   Widget _buildUserPhone() {
     return UIText(
-      title: "0932420899",
+      title: entity.phone,
       titleColor: UIColors.text,
       fontWeight: FontWeight.w400,
       titleSize: UISizes.font.sp14,
@@ -99,7 +113,7 @@ class PaymentAddressItem extends StatelessWidget {
 
   Widget _buildUserAddress() {
     return UIText(
-      title: "35  Thái Phiên, Phước Ninh, Hải Châu, Đà Nẵng",
+      title: entity.address,
       titleColor: UIColors.text,
       fontWeight: FontWeight.w400,
       titleSize: UISizes.font.sp14,

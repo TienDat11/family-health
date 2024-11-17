@@ -11,6 +11,7 @@ import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/pages/otp/bloc/enter_otp_bloc.dart';
 import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc.dart';
+import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
@@ -20,6 +21,7 @@ import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/pages/technicians/bloc/expertise_technician_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
+import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 
 final featureLocator = GetIt.instance;
 
@@ -135,4 +137,17 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<OrderBloc>(
     () => OrderBloc(fetchOrders: domainLocator()),
   );
+
+  featureLocator.registerLazySingleton<VoucherListBloc>(
+    () => VoucherListBloc(fetchVouchers: domainLocator()),
+  );
+
+  featureLocator.registerFactory<PaymentBloc>(() {
+    return PaymentBloc(
+      fetchDefaultAddress: domainLocator(),
+      fetchCart: domainLocator(),
+      postCheckout: domainLocator(),
+      localStorage: dataLocator(),
+    );
+  });
 }

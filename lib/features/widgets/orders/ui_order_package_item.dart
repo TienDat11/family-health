@@ -1,29 +1,31 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/constants/constants.dart';
 
 class UIOrderPackageItem extends StatelessWidget {
-  const UIOrderPackageItem({super.key});
+  final CartItemEntity entity;
+
+  const UIOrderPackageItem({
+    super.key,
+    required this.entity,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(UISizes.square.r8),
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: CachedNetworkImage(
-            imageUrl:
-                "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-            height: UISizes.square.r100,
-            width: UISizes.square.r100,
-            fit: BoxFit.cover,
-          ),
+        BorderImage.network(
+          url: entity.thumbnail,
+          widthImage: UISizes.square.r100,
+          heightImage: UISizes.square.r100,
+          borderRadius: UISizes.square.r8,
         ),
         SizedBox(width: UISizes.square.r12),
         Expanded(
@@ -34,7 +36,7 @@ class UIOrderPackageItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 UIText(
-                  title: "Gói Massage tháng 90",
+                  title: entity.title.toUpperCase(),
                   maxLines: 2,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,
@@ -48,21 +50,24 @@ class UIOrderPackageItem extends StatelessWidget {
                     Row(
                       children: [
                         UIText(
-                          title: "60p",
+                          title: entity.option?.title ?? Constants.kEmpty,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,
                         ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: "x1",
+                          title: "x${entity.numOfOption}",
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,
                         ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: context.vnd("300.000"),
+                          title: context.vnd(MoneyUtils.getServiceMoney(
+                            price: entity.option?.price ?? Constants.zero,
+                            discount: entity.option?.discount ?? Constants.zero,
+                          )),
                           titleColor: UIColors.primaryColor,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w600,
@@ -79,24 +84,15 @@ class UIOrderPackageItem extends StatelessWidget {
                     SizedBox(height: UISizes.square.r8),
                     Row(
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              UISizes.square.r2,
-                            ),
-                          ),
-                          clipBehavior: Clip.hardEdge,
-                          child: CachedNetworkImage(
-                            imageUrl:
-                                "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-                            height: UISizes.square.r16,
-                            width: UISizes.square.r16,
-                            fit: BoxFit.cover,
-                          ),
+                        BorderImage.network(
+                          url: entity.technician?.thumbnail,
+                          widthImage: UISizes.square.r16,
+                          heightImage: UISizes.square.r16,
+                          borderRadius: UISizes.square.r2,
                         ),
                         SizedBox(width: UISizes.width.w8),
                         UIText(
-                          title: "Trần Thị Diễm Quỳnh",
+                          title: entity.technician?.name ?? Constants.kEmpty,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,

@@ -1,4 +1,5 @@
 import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
@@ -61,6 +62,16 @@ class DatabaseHelper {
       FOREIGN KEY (itemId) REFERENCES CartItem (id) ON DELETE CASCADE
     )
     ''');
+
+    // Technician Table
+    await db.execute('''
+    CREATE TABLE Technician (
+      id TEXT PRIMARY KEY,
+      itemId TEXT,
+      name TEXT NOT NULL,
+      thumbnail TEXT
+    )
+    ''');
   }
 
   Future close() async {
@@ -112,6 +123,19 @@ class DatabaseHelper {
           conflictAlgorithm: ConflictAlgorithm.replace,
         );
       }
+      // If Technician has an option, insert or replace it
+      if (item.technician != null) {
+        await db.insert(
+          'Technician',
+          {
+            'id': item.technician!.id,
+            'itemId': item.id, // Foreign key linking CartItemOption to CartItem
+            'name': item.technician!.name,
+            'thumbnail': item.technician!.thumbnail,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
     }
   }
 
@@ -123,6 +147,12 @@ class DatabaseHelper {
       // Step 1: Delete CartItemOptions associated with CartItems in this Cart
       await txn.delete(
         'CartItemOption',
+        where: 'itemId IN (SELECT id FROM CartItem WHERE cartId = ?)',
+        whereArgs: [cartId],
+      );
+      // Step 1.1: Delete Technician associated with CartItems in this Cart
+      await txn.delete(
+        'Technician',
         where: 'itemId IN (SELECT id FROM CartItem WHERE cartId = ?)',
         whereArgs: [cartId],
       );
@@ -147,7 +177,6 @@ class DatabaseHelper {
     final db = await database;
     // Get all carts
     final cartMaps = await db.query('Cart');
-    LogUtils.d("cartMaps: ${cartMaps.length}");
     List<CartEntity> entities = [];
 
     for (var cartMap in cartMaps) {
@@ -166,7 +195,7 @@ class DatabaseHelper {
         where: 'cartId = ?',
         whereArgs: [cart.id],
       );
-      LogUtils.d("cartItemsMap: $cartItemsMap");
+
       for (var itemMap in cartItemsMap) {
         final cartItem = CartItemEntity(
           id: itemMap['id'] as String,
@@ -196,7 +225,22 @@ class DatabaseHelper {
               )
             : null;
 
-        LogUtils.d("optionsMap: $cartItem");
+        // Get CartItemOptions for each CartItem
+        final technicianMap = await db.query(
+          'Technician',
+          where: 'itemId = ?',
+          whereArgs: [cartItem.id],
+        );
+
+        // Assign option if available
+        cartItem.technician = technicianMap.isNotEmpty
+            ? TechnicianEntity(
+                id: optionsMap.first['id'] as String,
+                name: optionsMap.first['name'] as String,
+                thumbnail: optionsMap.first['thumbnail'] as String,
+              )
+            : null;
+
         // Add cartItem to cart's items list
         cart.items.add(cartItem);
       }

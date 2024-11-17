@@ -5,7 +5,6 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
-import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -25,12 +24,13 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen> {
   Widget build(BuildContext context) {
     return BaseView(
       header: BackTitleHeader(title: context.addNewAddress),
-      body: FlexibleScrollView(
+      body: SingleChildScrollView(
         child: Container(
           decoration: BoxDecoration(color: UIColors.white),
           margin: EdgeInsets.only(top: UISizes.height.h16),
           padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
           child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(vertical: UISizes.height.h16),
             child: Column(
               children: [
                 Column(

@@ -1,6 +1,8 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -157,7 +159,9 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
           ),
           const Spacer(),
           UIFullFillButton(
-            onPressed: () {},
+            onPressed: () {
+              context.router.replaceAll([const MainRoute()]);
+            },
             isFullWidth: true,
             backgroundColor: UIColors.primary,
             child: UIText(

@@ -1,10 +1,12 @@
-import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/pages/profile-address/profile_edit_address_screen.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc.dart';
+import 'package:glasses/features/pages/profile/widgets/profile_address_list_content_widget.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -27,42 +29,43 @@ class ProfileAddressScreen extends StatefulWidget {
 }
 
 class _ProfileAddressScreenState extends State<ProfileAddressScreen> {
+  late PaymentAddressBloc _bloc;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<PaymentAddressBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(InitializePaymentAddressEvent());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       header: BackTitleHeader(title: context.address),
       body: _buildAddressBody(),
     );
   }
 
   Widget _buildAddressBody() {
-    return FlexibleScrollView(
+    return SingleChildScrollView(
       padding: EdgeInsets.symmetric(vertical: UISizes.square.r16),
       child: Column(
         children: [
-          ListView.separated(
-            padding: EdgeInsets.zero,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (_, idx) {
-              return PaymentAddressItem(
-                isDefault: idx == 1,
-                editable: true,
-                onEditPressed: () {
-                  context.router.push(const ProfileEditAddressRoute());
-                },
+          const ProfileAddressListContentWidget(),
+          BlocSelector<PaymentAddressBloc, PaymentAddressState, bool>(
+            selector: (state) => state.isInitialLoading,
+            builder: (_, isInitialLoading) {
+              if (isInitialLoading) {
+                return const SizedBox.shrink();
+              }
+
+              return AddNewPaymentAddressButton(
+                onAddAddressPressed: _onAddAddressPressed,
               );
             },
-            separatorBuilder: (_, __) {
-              return Divider(
-                color: UIColors.enableBorder,
-                height: UISizes.height.h1,
-              );
-            },
-            itemCount: 10,
-          ),
-          AddNewPaymentAddressButton(
-            onAddAddressPressed: _onAddAddressPressed,
           ),
         ],
       ),

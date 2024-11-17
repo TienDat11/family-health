@@ -6,7 +6,14 @@ mixin PaymentConfirmDialogDelegate {
 }
 
 class PaymentConfirmDialog extends BaseDialog {
+  final int totalPrice;
+  final UserBankEntity? bank;
   PaymentConfirmDialogDelegate? delegate;
+
+  PaymentConfirmDialog({
+    required this.totalPrice,
+    this.bank,
+  });
 
   @override
   Dialog build(BuildContext context) {
@@ -55,7 +62,10 @@ class PaymentConfirmDialog extends BaseDialog {
                 const Spacer(),
                 SizedBox(width: UISizes.square.r8),
                 UIText(
-                  title: context.vnd("200.000"),
+                  title: context.vnd(MoneyUtils.getServiceMoney(
+                    price: totalPrice,
+                    discount: 0,
+                  )),
                   titleColor: UIColors.primaryColor,
                   titleSize: UISizes.font.sp18,
                   fontWeight: FontWeight.w700,
@@ -74,7 +84,8 @@ class PaymentConfirmDialog extends BaseDialog {
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: UISizes.height.h8),
-                const PaymentMethodBank(),
+                if (bank == null) const PaymentMethodCash(),
+                if (bank != null) const PaymentMethodBank(),
               ],
             ),
             SizedBox(height: UISizes.height.h32),

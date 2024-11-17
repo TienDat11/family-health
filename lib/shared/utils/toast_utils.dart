@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/utils/global_key_utils.dart';
 import 'package:toastification/toastification.dart';
@@ -15,13 +17,24 @@ class ToastUtils {
     toastification.show(
       context: context,
       type: ToastificationType.success,
-      title: Text('Component updates available.'),
-      description: Text('Component updates available.'),
-      backgroundColor:
-          Colors.green, // Custom background color to match the style
-      closeButtonShowType: CloseButtonShowType.none,
-      borderRadius: BorderRadius.circular(20), // Rounded corners
-      alignment: Alignment.topCenter, // Position on the screen
+      style: ToastificationStyle.flat,
+      autoCloseDuration: const Duration(seconds: 5),
+      title: UIText(title: "Đã có lỗi xảy ra!", titleSize: UISizes.font.sp16),
+      description: UIText(
+        title: message,
+        titleSize: UISizes.font.sp13,
+      ),
+      alignment: Alignment.topRight,
+      direction: TextDirection.ltr,
+      animationDuration: const Duration(milliseconds: 300),
+      icon: const Icon(Icons.error),
+      showIcon: true,
+      primaryColor: UIColors.red500,
+      backgroundColor: UIColors.red300,
+      showProgressBar: false,
+      closeButtonShowType: CloseButtonShowType.onHover,
+      closeOnClick: false,
+      dragToClose: true,
     );
   }
 

@@ -29,8 +29,12 @@ class UiCartPackageServiceItem extends StatelessWidget {
     return Row(
       children: [
         UICheckboxButton(
+          color: !entity.isEnabled ? UIColors.gray400 : UIColors.primary,
           isSelected: entity.isSelected,
           onChanged: (newVal) {
+            if (!entity.isEnabled) {
+              return;
+            }
             onItemSelected.call(entity, newVal);
           },
         ),

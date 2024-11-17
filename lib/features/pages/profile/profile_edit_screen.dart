@@ -1,7 +1,11 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -11,8 +15,10 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/constants/constants.dart';
 
 @RoutePage()
 class ProfileEditScreen extends StatefulWidget {
@@ -23,9 +29,33 @@ class ProfileEditScreen extends StatefulWidget {
 }
 
 class _ProfileEditScreenState extends State<ProfileEditScreen> {
+  late ProfileBloc _bloc;
+  late TextEditingController _usernameController;
+  late TextEditingController _fullNameController;
+  late TextEditingController _phoneNumberController;
+  late TextEditingController _emailController;
+  late TextEditingController _genderController;
+  late TextEditingController _birthdayController;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<ProfileBloc>();
+    super.initState();
+    _usernameController = TextEditingController();
+    _fullNameController = TextEditingController();
+    _phoneNumberController = TextEditingController();
+    _emailController = TextEditingController();
+    _genderController = TextEditingController();
+    _birthdayController = TextEditingController();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(ProfileEventInitialize());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       header: const BackTitleHeader(title: "Thông tin liên hệ"),
       body: FlexibleScrollView(
         child: Padding(
@@ -40,15 +70,11 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                       border: Border.all(color: UIColors.primary, width: 2),
                     ),
                     padding: EdgeInsets.all(UISizes.square.r4),
-                    child: ClipOval(
-                      clipBehavior: Clip.hardEdge,
-                      child: CachedNetworkImage(
-                        imageUrl:
-                            "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-                        height: UISizes.square.r88,
-                        width: UISizes.square.r88,
-                        fit: BoxFit.cover,
-                      ),
+                    child: BorderImage.network(
+                      url: null,
+                      heightImage: UISizes.square.r88,
+                      widthImage: UISizes.square.r88,
+                      borderRadius: UISizes.square.r44,
                     ),
                   ),
                   Positioned(
@@ -82,7 +108,17 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
-                      const UITextField(enabled: false),
+                      BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                        selector: (state) => state.profile,
+                        builder: (_, profile) {
+                          _usernameController.text =
+                              profile?.username ?? Constants.kEmpty;
+                          return UITextField(
+                            controller: _usernameController,
+                            enabled: false,
+                          );
+                        },
+                      ),
                     ],
                   ),
                   Wrap(
@@ -93,7 +129,16 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
-                      UITextField(),
+                      BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                        selector: (state) => state.profile,
+                        builder: (_, profile) {
+                          _fullNameController.text =
+                              profile?.fullName ?? Constants.kEmpty;
+                          return UITextField(
+                            controller: _fullNameController,
+                          );
+                        },
+                      ),
                     ],
                   ),
                   Wrap(
@@ -104,7 +149,16 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
-                      UITextField(),
+                      BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                        selector: (state) => state.profile,
+                        builder: (_, profile) {
+                          _phoneNumberController.text =
+                              profile?.phone ?? Constants.kEmpty;
+                          return UITextField(
+                            controller: _phoneNumberController,
+                          );
+                        },
+                      ),
                     ],
                   ),
                   Wrap(
@@ -115,7 +169,16 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
-                      UITextField(),
+                      BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                        selector: (state) => state.profile,
+                        builder: (_, profile) {
+                          _emailController.text =
+                              profile?.email ?? Constants.kEmpty;
+                          return UITextField(
+                            controller: _emailController,
+                          );
+                        },
+                      ),
                     ],
                   ),
                   Row(
@@ -130,7 +193,16 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                               titleColor: UIColors.title,
                               fontWeight: FontWeight.w400,
                             ),
-                            UISelectField(),
+                            BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                              selector: (state) => state.profile,
+                              builder: (_, profile) {
+                                _genderController.text =
+                                    profile?.gender ?? Constants.kEmpty;
+                                return UISelectField(
+                                  controller: _genderController,
+                                );
+                              },
+                            ),
                           ],
                         ),
                       ),
@@ -145,8 +217,15 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                               titleColor: UIColors.title,
                               fontWeight: FontWeight.w400,
                             ),
-                            UICalendarField(
-                              selectedDate: DateTime.now(),
+                            BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                              selector: (state) => state.profile,
+                              builder: (_, profile) {
+                                _genderController.text =
+                                    profile?.gender ?? Constants.kEmpty;
+                                return UICalendarField(
+                                  selectedDate: DateTime.now(),
+                                );
+                              },
                             ),
                           ],
                         ),

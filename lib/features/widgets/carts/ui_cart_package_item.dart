@@ -39,8 +39,13 @@ class UICartPackageItem extends StatelessWidget {
               children: [
                 UICheckboxButton(
                   isSelected: entity.items.every((e) => e.isSelected),
-                  color: UIColors.white,
+                  color: entity.items.every((e) => e.isEnabled)
+                      ? UIColors.white
+                      : UIColors.gray400,
                   onChanged: (bool newVal) {
+                    if (!entity.items.every((e) => e.isEnabled)) {
+                      return;
+                    }
                     onSelected.call(entity, newVal);
                   },
                 ),

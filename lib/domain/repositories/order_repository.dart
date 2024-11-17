@@ -1,4 +1,5 @@
 import 'package:glasses/data/models/order_model.dart';
+import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 
 abstract class OrderRepository {
@@ -6,4 +7,5 @@ abstract class OrderRepository {
   Future<ApiListResponse<OrderModel>> getOrders();
   Future<ApiListResponse<OrderModel>> getStatusOrders({required String status});
   Future<OrderModel> getOrderBy({required String id});
+  Future<void> createOrder(OrderParams params);
 }

@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/combo_package_model.dart';
 import 'package:glasses/data/models/package_model.dart';
+import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/combo_list_entity.dart';
 import 'package:glasses/shared/constants/constants.dart';
@@ -24,7 +25,7 @@ class ComboModel with _$ComboModel {
     @JsonKey(name: 'createdAt') required String? createdAt,
     @JsonKey(name: 'updatedAt') required String? updatedAt,
     @JsonKey(name: 'image') required String? image,
-    @JsonKey(name: 'packageId') required PackageModel? package,
+    @JsonKey(name: 'packageId') required PackageOrString? package,
     @JsonKey(name: 'listComboPackage')
     required List<ComboPackageModel>? listComboPackage,
   }) = _ComboModel;
@@ -59,7 +60,7 @@ extension ComboModelExtension on ComboModel {
       numOfUsed: numberUse ?? 0,
       rating: 0,
       packages: (listComboPackage ?? []).map((e) => e.toEntity()).toList(),
-      service: package?.toEntity(),
+      service: package?.packageModel?.toEntity(),
     );
   }
 }

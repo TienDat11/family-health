@@ -112,6 +112,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                 return Stack(
                   children: [
                     UIIconButton(
+                      onPressed: onOpenCart,
                       child: Align(child: SvgPicture.asset(UISvgs.cartSvg)),
                     ),
                     Visibility(

@@ -11,6 +11,7 @@ class ApiEndpoints {
   // Feature Endpoints
   static const String banners = "/banners";
   static const String banks = "/user-banks";
+  static const String userAddresses = "/address/users";
   static const String addresses = "/address";
   static const String packages = "/packages";
   static const String services = "/services";
@@ -18,6 +19,7 @@ class ApiEndpoints {
   static const String technicians = "/expertise-technicians";
   static const String userOrders = "/orders/users";
   static const String orders = "/orders";
+  static const String vouchers = "/vouchers";
   static const String chat = "$api/chat";
   // Profile Endpoints
   static const String profile = "/users/me";

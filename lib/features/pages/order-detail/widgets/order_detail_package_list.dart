@@ -27,7 +27,8 @@ class OrderDetailPackageList extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (_, __) {
-              return const UIOrderPackageItem();
+              // return const UIOrderPackageItem();
+              return SizedBox(height: UISizes.square.r12);
             },
             separatorBuilder: (_, __) {
               return SizedBox(height: UISizes.square.r12);

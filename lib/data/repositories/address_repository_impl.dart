@@ -29,7 +29,7 @@ class AddressRepositoryImpl extends AddressRepository {
 
   @override
   Future<ApiListResponse<AddressModel>> getAddresses() async {
-    Response response = await client.get(ApiEndpoints.addresses);
+    Response response = await client.get(ApiEndpoints.userAddresses);
     final results = ApiListResponse.fromJson(
       response.data,
       (json) => AddressModel.fromJson(json as Map<String, dynamic>),
@@ -39,5 +39,18 @@ class AddressRepositoryImpl extends AddressRepository {
     _entities.addAll(results.items);
 
     return results;
+  }
+
+  @override
+  Future<AddressModel?> getDefaultAddress() async {
+    Response response = await client.get(
+      ApiEndpoints.userAddresses,
+      queryParameters: {"isDefaultAddress": true},
+    );
+    final results = ApiListResponse.fromJson(
+      response.data,
+      (json) => AddressModel.fromJson(json as Map<String, dynamic>),
+    );
+    return results.items.firstOrNull;
   }
 }

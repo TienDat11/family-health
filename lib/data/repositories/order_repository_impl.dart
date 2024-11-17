@@ -2,9 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
 import 'package:glasses/data/models/order_model.dart';
+import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class OrderRepositoryImpl extends OrderRepository {
   final List<OrderEntity> _entities = List.empty();
@@ -39,4 +41,12 @@ class OrderRepositoryImpl extends OrderRepository {
 
   @override
   int get totalOrders => _totalElements;
+
+  @override
+  Future<Future<Response>> createOrder(OrderParams params) async {
+    return client.post(
+      ApiEndpoints.orders,
+      data: params.toJson(),
+    );
+  }
 }

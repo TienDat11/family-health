@@ -4,12 +4,17 @@ import 'package:glasses/data/datasources/remote/api_endpoints.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/requests/change_password_params.dart';
 import 'package:glasses/domain/repositories/profile_repository.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 class ProfileRepositoryImpl implements ProfileRepository {
   final ApiClient client;
+  final StorageRepository localStorage;
 
-  ProfileRepositoryImpl({required this.client});
+  ProfileRepositoryImpl({
+    required this.client,
+    required this.localStorage,
+  });
 
   late UserModel profile;
 
@@ -18,6 +23,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
     Response response = await client.get(ApiEndpoints.profile);
     LogUtils.d("[DATA]:: ${response.data}");
     profile = UserModel.fromJson(response.data);
+    localStorage.setProfileId(profile.id);
     return profile;
   }
 

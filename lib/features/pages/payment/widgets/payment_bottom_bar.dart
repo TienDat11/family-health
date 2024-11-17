@@ -1,6 +1,9 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -25,6 +28,9 @@ class PaymentBottomBar extends StatelessWidget {
     final paddingBottom =
         max(MediaQuery.of(context).padding.bottom, UISizes.height.h16);
 
+    final totalPrice = context.select<PaymentBloc, int>(
+      (b) => b.state.totalPrice,
+    );
     return Container(
       padding: EdgeInsets.only(
         bottom: paddingBottom,
@@ -56,7 +62,10 @@ class PaymentBottomBar extends StatelessWidget {
                 ),
                 SizedBox(height: UISizes.height.h4),
                 UIText(
-                  title: context.vnd("600.000"),
+                  title: context.vnd(MoneyUtils.getServiceMoney(
+                    price: totalPrice,
+                    discount: 0,
+                  )),
                   titleColor: UIColors.primaryColor,
                   fontWeight: FontWeight.w700,
                   titleSize: UISizes.font.sp20,

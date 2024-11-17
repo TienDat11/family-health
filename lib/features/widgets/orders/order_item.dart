@@ -80,7 +80,7 @@ class OrderItem extends StatelessWidget
               itemBuilder: (_, __) {
                 return Padding(
                   padding: EdgeInsets.all(UISizes.square.r12),
-                  child: const UIOrderPackageItem(),
+                  // child: const UIOrderPackageItem(),
                 );
               },
               separatorBuilder: (_, __) {

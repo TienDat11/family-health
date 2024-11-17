@@ -14,3 +14,15 @@ class FetchPaymentAddressUseCase extends UseCase<List<AddressEntity>> {
     return response.items.map((e) => e.toEntity()).toList();
   }
 }
+
+class FetchDefaultAddressUseCase extends UseCase<AddressEntity?> {
+  final AddressRepository repository;
+
+  FetchDefaultAddressUseCase({required this.repository});
+
+  @override
+  Future<AddressEntity?> exec() async {
+    final AddressModel? result = await repository.getDefaultAddress();
+    return result?.toEntity();
+  }
+}

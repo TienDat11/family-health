@@ -40,6 +40,10 @@ class CartItemEntity {
   TechnicianEntity? technician;
   bool isSelected;
 
+  bool get isEnabled {
+    return (option != null) && (bookingTime != null) && (technician != null);
+  }
+
   CartItemEntity({
     required this.id,
     this.thumbnail,

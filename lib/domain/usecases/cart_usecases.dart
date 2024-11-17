@@ -13,6 +13,16 @@ class InitialCartUseCase extends UseCase<List<CartEntity>> {
   }
 }
 
+class FetchCartUseCase extends UseCase<List<CartEntity>> {
+  final CartRepository repository;
+  FetchCartUseCase({required this.repository});
+
+  @override
+  Future<List<CartEntity>> exec() async {
+    return Future.value(repository.entities);
+  }
+}
+
 class UpdateCartUseCase extends UseCaseParams<List<CartEntity>, CartEntity> {
   final CartRepository repository;
   late CartEntity entity;
