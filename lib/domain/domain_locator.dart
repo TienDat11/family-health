@@ -141,6 +141,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<FetchPaymentEntitiesUseCase>(() {
+    return FetchPaymentEntitiesUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<AddToCartUseCase>(() {
     return AddToCartUseCase(
       repository: dataLocator(),

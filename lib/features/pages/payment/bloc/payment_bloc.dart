@@ -21,7 +21,7 @@ part 'payment_event.dart';
 
 class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   final FetchDefaultAddressUseCase fetchDefaultAddress;
-  final FetchCartUseCase fetchCart;
+  final FetchPaymentEntitiesUseCase fetchCart;
   final PostCheckoutUseCase postCheckout;
   final StorageRepository localStorage;
 

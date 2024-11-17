@@ -1,6 +1,7 @@
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/repositories/cart_repository.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class InitialCartUseCase extends UseCase<List<CartEntity>> {
   final CartRepository repository;
@@ -10,6 +11,25 @@ class InitialCartUseCase extends UseCase<List<CartEntity>> {
   Future<List<CartEntity>> exec() async {
     await repository.initialize();
     return Future.value(repository.entities);
+  }
+}
+
+class FetchPaymentEntitiesUseCase extends UseCase<List<CartEntity>> {
+  final CartRepository repository;
+  FetchPaymentEntitiesUseCase({required this.repository});
+
+  @override
+  Future<List<CartEntity>> exec() async {
+    List<CartEntity> cartEntities = List.unmodifiable(repository.entities);
+    List<CartEntity> results = [];
+    for (var entity in cartEntities) {
+      LogUtils.d("PAYMENT: ${entity.items.any((e) => e.isSelected)}");
+      if (entity.items.any((e) => e.isSelected)) {
+        entity.items = entity.items.where((e) => e.isSelected).toList();
+        results.add(entity);
+      }
+    }
+    return Future.value(results);
   }
 }
 

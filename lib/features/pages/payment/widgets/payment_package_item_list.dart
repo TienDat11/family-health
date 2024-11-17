@@ -11,6 +11,7 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/orders/ui_order_package_item.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class PaymentPackageItemList extends StatelessWidget
     with PaymentVoucherDialogDelegate {
@@ -23,6 +24,30 @@ class PaymentPackageItemList extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+    final isInitialLoading = context.select<PaymentBloc, bool>(
+      (b) => b.state.isInitialLoading,
+    );
+
+    if (isInitialLoading) {
+      return ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
+        itemBuilder: (_, idx) {
+          return Container(
+            color: UIColors.white,
+            padding: EdgeInsets.all(UISizes.square.r16),
+            child: LoadingSkeleton(
+              height: UISizes.height.h100,
+              width: double.maxFinite,
+              borderRadius: UISizes.square.r12,
+            ),
+          );
+        },
+        itemCount: 3,
+      );
+    }
+
     final entities = context.select<PaymentBloc, List<CartEntity>>(
       (b) => b.state.cartEntities,
     );

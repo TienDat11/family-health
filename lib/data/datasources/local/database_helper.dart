@@ -235,9 +235,9 @@ class DatabaseHelper {
         // Assign option if available
         cartItem.technician = technicianMap.isNotEmpty
             ? TechnicianEntity(
-                id: optionsMap.first['id'] as String,
-                name: optionsMap.first['name'] as String,
-                thumbnail: optionsMap.first['thumbnail'] as String,
+                id: technicianMap.first['id'] as String,
+                name: technicianMap.first['name'] as String,
+                thumbnail: technicianMap.first['thumbnail'] as String?,
               )
             : null;
 

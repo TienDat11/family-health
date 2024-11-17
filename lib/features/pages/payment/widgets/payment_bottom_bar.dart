@@ -10,6 +10,7 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 mixin PaymentBottomBarInterface {
   void confirmCheckout();
@@ -61,14 +62,25 @@ class PaymentBottomBar extends StatelessWidget {
                   titleSize: UISizes.font.sp12,
                 ),
                 SizedBox(height: UISizes.height.h4),
-                UIText(
-                  title: context.vnd(MoneyUtils.getServiceMoney(
-                    price: totalPrice,
-                    discount: 0,
-                  )),
-                  titleColor: UIColors.primaryColor,
-                  fontWeight: FontWeight.w700,
-                  titleSize: UISizes.font.sp20,
+                BlocSelector<PaymentBloc, PaymentState, bool>(
+                  selector: (state) => state.isInitialLoading,
+                  builder: (_, isInitialLoading) {
+                    if (isInitialLoading) {
+                      return LoadingSkeleton(
+                        height: UISizes.height.h30,
+                        width: UISizes.width.w80,
+                      );
+                    }
+                    return UIText(
+                      title: context.vnd(MoneyUtils.getServiceMoney(
+                        price: totalPrice,
+                        discount: 0,
+                      )),
+                      titleColor: UIColors.primaryColor,
+                      fontWeight: FontWeight.w700,
+                      titleSize: UISizes.font.sp20,
+                    );
+                  },
                 ),
               ],
             ),
