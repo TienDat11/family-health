@@ -2,14 +2,14 @@ part of 'combo_detail_bloc.dart';
 
 class ComboDetailState extends BaseBlocState {
   final ComboEntity? entity;
-  // final List<PackageServiceEntity> selectedPackages;
+  final PackageComboEntity? selectedPackage;
 
   ComboDetailState({
     super.isInitialLoading,
     super.errorMessage,
     super.isLoading,
     this.entity,
-    // this.selectedPackages = const [],
+    this.selectedPackage,
   });
 
   factory ComboDetailState.initialize() {
@@ -21,14 +21,14 @@ class ComboDetailState extends BaseBlocState {
     bool? isLoading,
     String? errorMessage,
     ComboEntity? entity,
-    // List<PackageServiceEntity>? selectedPackages,
+    PackageComboEntity? selectedPackage,
   }) {
     return ComboDetailState(
       isLoading: isLoading ?? this.isLoading,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       entity: entity ?? this.entity,
-      // selectedPackages: selectedPackages ?? this.selectedPackages,
+      selectedPackage: selectedPackage ?? this.selectedPackage,
     );
   }
 }

@@ -17,17 +17,20 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
   final AddToCartUseCase addToCart;
   final UpdateCartUseCase updateCart;
   final DeleteFromCartUseCase deleteFromCart;
+  final DeleteItemFromCartUseCase deleteItemFromCart;
 
   CartBloc({
     required this.addToCart,
     required this.updateCart,
     required this.cartUseCase,
     required this.deleteFromCart,
+    required this.deleteItemFromCart,
   }) : super(CartState.initialize()) {
     on<InitializeCartEvent>(_onCartInitialize);
     on<AddToCartEvent>(_onAddToCart);
     on<UpdateCartItemEvent>(_onUpdateCartItem);
     on<DeleteFromCartEvent>(_onDeleteFromCart);
+    on<DeleteItemFromCartEvent>(_onDeleteItemFromCart);
   }
 
   Future<void> _onCartInitialize(
@@ -78,8 +81,8 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
           entities[idx].items[jdx] = event.entity;
         }
         updateCart.setParams(entities[idx]);
-        await updateCart.exec();
-        emit(state.copyWith(entities: entities));
+        List<CartEntity> results = await updateCart.exec();
+        emit(state.copyWith(entities: List.unmodifiable(results)));
       }
     } catch (e) {
       LogUtils.e(e.toString());
@@ -97,6 +100,29 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
       deleteFromCart.setParams(entity);
       emit(state.loading());
       List<CartEntity> results = await deleteFromCart.exec();
+      LogUtils.d("msg: ${results.length}");
+      emit(state.copyWith(entities: List.unmodifiable(results)));
+      event.onSuccess?.call();
+    } catch (e) {
+      LogUtils.e(e.toString());
+      event.onFailure?.call();
+    }
+    emit(state.unloading());
+    LogUtils.methodOut();
+  }
+
+  Future<void> _onDeleteItemFromCart(
+    DeleteItemFromCartEvent event,
+    Emitter<CartState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      CartEntity cartEntity = event.cartEntity;
+      CartItemEntity cartItemEntity = event.cartItemEntity;
+      deleteItemFromCart.setParams(cartEntity);
+      deleteItemFromCart.setItemParams(cartItemEntity);
+      emit(state.loading());
+      List<CartEntity> results = await deleteItemFromCart.exec();
       LogUtils.d("msg: ${results.length}");
       emit(state.copyWith(entities: List.unmodifiable(results)));
       event.onSuccess?.call();

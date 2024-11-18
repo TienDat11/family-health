@@ -31,7 +31,11 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
     try {
       fetchCombo.setParams(event.id);
       ComboEntity entity = await fetchCombo.exec();
-      emit(state.copyWith(entity: entity, isInitialLoading: false));
+      emit(state.copyWith(
+        entity: entity,
+        isInitialLoading: false,
+        selectedPackage: entity.packages.firstOrNull,
+      ));
     } catch (e) {
       LogUtils.e("msg: ${e.toString()}");
     }
@@ -42,20 +46,8 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
     SelectedPackageEvent event,
     Emitter<ComboDetailState> emit,
   ) {
-    // LogUtils.methodIn();
-    // List<PackageServiceEntity> selectedPackages =
-    //     List.from(state.selectedPackages);
-    // List<PackageServiceEntity>? packages = state.entity?.packages;
-    // if (selectedPackages.map((e) => e.id).contains(event.id)) {
-    //   selectedPackages.removeWhere((e) => e.id == event.id);
-    // } else {
-    //   PackageServiceEntity? entity =
-    //       packages?.firstWhere((e) => e.id == event.id);
-    //   if (entity != null) {
-    //     selectedPackages.add(entity);
-    //   }
-    // }
-    // emit(state.copyWith(selectedPackages: selectedPackages));
-    // LogUtils.methodOut();
+    LogUtils.methodIn();
+    emit(state.copyWith(selectedPackage: event.entity));
+    LogUtils.methodOut();
   }
 }

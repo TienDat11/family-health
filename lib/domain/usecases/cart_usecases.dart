@@ -20,6 +20,7 @@ class FetchPaymentEntitiesUseCase extends UseCase<List<CartEntity>> {
 
   @override
   Future<List<CartEntity>> exec() async {
+    await repository.initialize();
     List<CartEntity> cartEntities = List.unmodifiable(repository.entities);
     List<CartEntity> results = [];
     for (var entity in cartEntities) {
@@ -50,9 +51,9 @@ class UpdateCartUseCase extends UseCaseParams<List<CartEntity>, CartEntity> {
   UpdateCartUseCase({required this.repository});
 
   @override
-  Future<List<CartEntity>> exec() {
-    repository.updateCart(entity);
-    return Future.value(repository.entities);
+  Future<List<CartEntity>> exec() async {
+    await repository.updateCart(entity);
+    return Future.value(List.unmodifiable(repository.entities));
   }
 
   @override
@@ -68,8 +69,8 @@ class AddToCartUseCase extends UseCaseParams<List<CartEntity>, CartEntity> {
   AddToCartUseCase({required this.repository});
 
   @override
-  Future<List<CartEntity>> exec() {
-    repository.addToCart(entity);
+  Future<List<CartEntity>> exec() async {
+    await repository.addToCart(entity);
     return Future.value(repository.entities);
   }
 
@@ -96,5 +97,30 @@ class DeleteFromCartUseCase
   @override
   void setParams(CartEntity params) {
     entity = params;
+  }
+}
+
+class DeleteItemFromCartUseCase
+    extends UseCaseParams<List<CartEntity>, CartEntity> {
+  final CartRepository repository;
+  late CartEntity entity;
+  late CartItemEntity cartItemEntity;
+
+  DeleteItemFromCartUseCase({required this.repository});
+
+  @override
+  Future<List<CartEntity>> exec() async {
+    await Future.delayed(const Duration(seconds: 1));
+    await repository.deleteItemFromCart(entity, cartItemEntity);
+    return Future.value(repository.entities);
+  }
+
+  @override
+  void setParams(CartEntity params) {
+    entity = params;
+  }
+
+  void setItemParams(CartItemEntity params) {
+    cartItemEntity = params;
   }
 }

@@ -123,6 +123,7 @@ void setupFeatureLocator() {
       cartUseCase: domainLocator(),
       updateCart: domainLocator(),
       deleteFromCart: domainLocator(),
+      deleteItemFromCart: domainLocator(),
     ),
   );
 
@@ -148,6 +149,7 @@ void setupFeatureLocator() {
       fetchCart: domainLocator(),
       postCheckout: domainLocator(),
       localStorage: dataLocator(),
+      deleteItemFromCart: dataLocator(),
     );
   });
 }

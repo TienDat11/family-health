@@ -11,6 +11,7 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
 
 class UiCartPackageServiceItem extends StatelessWidget {
   final CartItemEntity entity;
@@ -151,7 +152,7 @@ class UiCartPackageServiceItem extends StatelessWidget {
       );
     }
     return UIText(
-      title: "08h30 - 09h30 25/07/2024",
+      title: "08h30 - 09h30 ${DatetimeUtils.toDate(entity.bookingTime!)}",
       titleColor: UIColors.title,
       titleSize: UISizes.font.sp12,
       fontWeight: FontWeight.w500,

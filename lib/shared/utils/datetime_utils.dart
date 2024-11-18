@@ -35,4 +35,35 @@ class DatetimeUtils {
         (first.month == second.month) &&
         (first.day == second.day);
   }
+
+  static String formatDateTime({required DateTime date}) {
+    // Define the format
+    final formatter = DateFormat('HH:mm dd/MM/yyyy');
+    // Format the date
+    return formatter.format(date);
+  }
+
+  static DateTime? parseIsoDate(String date) {
+    try {
+      final formatter = DateFormat("yyyy-MM-dd'T'HH:mm.SSS'Z'");
+      return formatter.parseUtc(date);
+    } catch (e) {
+      print('Error parsing date: $e');
+      return null;
+    }
+  }
+
+  static String toTime(DateTime dateTime) {
+    // Define the format
+    final formatter = DateFormat('HH:mm');
+    // Format the date
+    return formatter.format(dateTime);
+  }
+
+  static String toDate(DateTime dateTime) {
+    // Define the format
+    final formatter = DateFormat('dd/MM/yyyy');
+    // Format the date
+    return formatter.format(dateTime);
+  }
 }

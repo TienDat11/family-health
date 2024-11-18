@@ -11,6 +11,7 @@
 import 'package:auto_route/auto_route.dart' as _i45;
 import 'package:flutter/material.dart' as _i46;
 import 'package:glasses/domain/entities/chat_list_item_entity.dart' as _i47;
+import 'package:glasses/domain/entities/order_created_entity.dart' as _i49;
 import 'package:glasses/features/enums/enums.dart' as _i48;
 import 'package:glasses/features/pages/cart/cart_screen.dart' as _i4;
 import 'package:glasses/features/pages/change-password/profile_change_password_screen.dart'
@@ -651,10 +652,17 @@ class PaymentRoute extends _i45.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i26.PaymentSuccessScreen]
-class PaymentSuccessRoute extends _i45.PageRouteInfo<void> {
-  const PaymentSuccessRoute({List<_i45.PageRouteInfo>? children})
-      : super(
+class PaymentSuccessRoute extends _i45.PageRouteInfo<PaymentSuccessRouteArgs> {
+  PaymentSuccessRoute({
+    _i46.Key? key,
+    required _i49.OrderCreatedEntity entity,
+    List<_i45.PageRouteInfo>? children,
+  }) : super(
           PaymentSuccessRoute.name,
+          args: PaymentSuccessRouteArgs(
+            key: key,
+            entity: entity,
+          ),
           initialChildren: children,
         );
 
@@ -663,9 +671,29 @@ class PaymentSuccessRoute extends _i45.PageRouteInfo<void> {
   static _i45.PageInfo page = _i45.PageInfo(
     name,
     builder: (data) {
-      return const _i26.PaymentSuccessScreen();
+      final args = data.argsAs<PaymentSuccessRouteArgs>();
+      return _i26.PaymentSuccessScreen(
+        key: args.key,
+        entity: args.entity,
+      );
     },
   );
+}
+
+class PaymentSuccessRouteArgs {
+  const PaymentSuccessRouteArgs({
+    this.key,
+    required this.entity,
+  });
+
+  final _i46.Key? key;
+
+  final _i49.OrderCreatedEntity entity;
+
+  @override
+  String toString() {
+    return 'PaymentSuccessRouteArgs{key: $key, entity: $entity}';
+  }
 }
 
 /// generated route for

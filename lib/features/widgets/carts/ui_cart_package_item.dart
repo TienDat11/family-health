@@ -4,6 +4,7 @@ class UICartPackageItem extends StatelessWidget {
   final CartEntity entity;
   final Function(CartItemEntity)? onEditPressed;
   final Function(CartEntity)? onDeletePressed;
+  final Function(CartEntity, CartItemEntity)? onDeleteItemPressed;
   final Function(CartEntity, bool) onSelected;
   final Function(CartItemEntity, bool) onItemSelected;
 
@@ -11,6 +12,7 @@ class UICartPackageItem extends StatelessWidget {
     super.key,
     this.onEditPressed,
     this.onDeletePressed,
+    this.onDeleteItemPressed,
     required this.entity,
     required this.onSelected,
     required this.onItemSelected,
@@ -76,7 +78,7 @@ class UICartPackageItem extends StatelessWidget {
               final CartItemEntity item = entity.items.elementAt(idx);
               return SwipeActionCell(
                 backgroundColor: UIColors.white,
-                key: ObjectKey(idx),
+                key: ObjectKey(item.id),
                 trailingActions: [
                   SwipeAction(
                     title: "Xoá",
@@ -85,7 +87,9 @@ class UICartPackageItem extends StatelessWidget {
                       color: UIColors.white,
                       fontWeight: FontWeight.w600,
                     ),
-                    onTap: (CompletionHandler handler) async {},
+                    onTap: (CompletionHandler handler) async {
+                      onDeleteItemPressed?.call(entity, item);
+                    },
                     color: UIColors.red500,
                   )
                 ],

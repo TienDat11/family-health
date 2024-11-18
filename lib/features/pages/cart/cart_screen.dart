@@ -2,8 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
-import 'package:glasses/domain/entities/combo_entity.dart';
-import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -56,10 +54,14 @@ class _CartScreenState extends State<CartScreen>
                   padding: EdgeInsets.all(UISizes.square.r16),
                   itemBuilder: (_, idx) {
                     final entity = entities.elementAt(idx);
-                    if (entity is ComboEntity) {
+                    if (entity.type == CartType.combo) {
                       return UiCartComboItem(
                         entity: entity,
                         onEditPressed: onEditPressed,
+                        onSelected: onSelected,
+                        onItemSelected: onItemSelected,
+                        onDeletePressed: onDeletePressed,
+                        onDeleteItemPressed: onDeleteItemPressed,
                       );
                     }
                     if (entity.type == CartType.package) {
@@ -67,6 +69,7 @@ class _CartScreenState extends State<CartScreen>
                         entity: entity,
                         onEditPressed: onEditPressed,
                         onDeletePressed: onDeletePressed,
+                        onDeleteItemPressed: onDeleteItemPressed,
                         onSelected: onSelected,
                         onItemSelected: onItemSelected,
                       );
@@ -147,6 +150,14 @@ class _CartScreenState extends State<CartScreen>
   void onDeletePressed(CartEntity entity) {
     _bloc.add(DeleteFromCartEvent(
       entity: entity,
+    ));
+  }
+
+  @override
+  void onDeleteItemPressed(CartEntity cart, CartItemEntity entity) {
+    _bloc.add(DeleteItemFromCartEvent(
+      cartEntity: cart,
+      cartItemEntity: entity,
     ));
   }
 }

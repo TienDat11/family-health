@@ -33,6 +33,7 @@ class DatabaseHelper {
       id TEXT PRIMARY KEY,
       title TEXT NOT NULL,
       thumbnail TEXT,
+      usageTime INTEGER,
       type TEXT NOT NULL
     )
     ''');
@@ -47,6 +48,10 @@ class DatabaseHelper {
       numOfOption INTEGER,
       bookingTime TEXT,
       isSelected INTEGER,
+      price INTEGER,
+      discount INTEGER,
+      numberUse INTEGER,
+      giveMore INTEGER,
       FOREIGN KEY (cartId) REFERENCES Cart (id) ON DELETE CASCADE
     )
     ''');
@@ -88,6 +93,7 @@ class DatabaseHelper {
         'id': cart.id,
         'title': cart.title,
         'thumbnail': cart.thumbnail,
+        'usageTime': cart.usageTime,
         'type': cart.type.value,
       },
       conflictAlgorithm: ConflictAlgorithm.replace,
@@ -105,6 +111,10 @@ class DatabaseHelper {
           'numOfOption': item.numOfOption,
           'bookingTime': item.bookingTime?.toIso8601String(),
           'isSelected': item.isSelected ? 1 : 0,
+          'price': item.price,
+          'discount': item.discount,
+          'numberUse': item.numberUse,
+          'giveMore': item.giveMore,
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
@@ -173,6 +183,51 @@ class DatabaseHelper {
     });
   }
 
+  Future<void> deleteCartItem(String cartId, String cartItemId) async {
+    final db = await database;
+
+    // Begin a transaction to ensure all deletions occur together
+    await db.transaction((txn) async {
+      // Step 1: Delete CartItemOptions associated with CartItems in this Cart
+      await txn.delete(
+        'CartItemOption',
+        where: 'itemId = ?',
+        whereArgs: [cartItemId],
+      );
+      // Step 1.1: Delete Technician associated with CartItems in this Cart
+      await txn.delete(
+        'Technician',
+        where: 'itemId = ?',
+        whereArgs: [cartItemId],
+      );
+
+      // Step 2: Delete CartItems associated with this Cart
+      await txn.delete(
+        'CartItem',
+        where: 'id = ?',
+        whereArgs: [cartItemId],
+      );
+
+      // Step 3: Check if there are any CartItems left in the Cart
+      final remainingItems = await txn.rawQuery(
+        'SELECT COUNT(*) as count FROM CartItem WHERE cartId = ?',
+        [cartId],
+      );
+
+      // Extract the count of remaining CartItems
+      final count = Sqflite.firstIntValue(remainingItems) ?? 0;
+
+      // Step 4: If no items remain, delete the Cart
+      if (count == 0) {
+        await txn.delete(
+          'Cart',
+          where: 'id = ?',
+          whereArgs: [cartId],
+        );
+      }
+    });
+  }
+
   Future<List<CartEntity>> getEntities() async {
     final db = await database;
     // Get all carts
@@ -185,6 +240,7 @@ class DatabaseHelper {
         id: cartMap['id'] as String,
         title: cartMap['title'] as String,
         thumbnail: cartMap['thumbnail'] as String?,
+        usageTime: cartMap['usageTime'] as int,
         type: CartType.values.byName(cartMap['type'] as String),
         items: [],
       );
@@ -206,6 +262,10 @@ class DatabaseHelper {
               ? DateTime.parse(itemMap['bookingTime'] as String)
               : null,
           isSelected: (itemMap['isSelected'] as int) == 1,
+          price: (itemMap['price'] as int),
+          discount: (itemMap['discount'] as int),
+          numberUse: (itemMap['numberUse'] as int),
+          giveMore: (itemMap['giveMore'] as int),
         );
 
         // Get CartItemOptions for each CartItem
@@ -249,6 +309,6 @@ class DatabaseHelper {
       entities.add(cart);
     }
 
-    return entities;
+    return entities..sort((a, b) => a.id.compareTo(b.id));
   }
 }
