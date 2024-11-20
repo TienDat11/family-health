@@ -4,6 +4,7 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/constants/constants.dart';
 
 mixin OrderStatusMixin {
   Widget getOrderStatus(BuildContext context, OrderStatus status) {
@@ -36,9 +37,9 @@ mixin OrderStatusMixin {
           fontWeight: FontWeight.w600,
           titleSize: UISizes.font.sp12,
         );
-      case OrderStatus.reviewed:
+      case OrderStatus.prepare:
         return UIText(
-          title: context.reviewed,
+          title: context.prepare,
           titleColor: UIColors.green500,
           fontWeight: FontWeight.w600,
           titleSize: UISizes.font.sp12,
@@ -52,6 +53,25 @@ mixin OrderStatusMixin {
         );
       default:
         return const SizedBox.shrink();
+    }
+  }
+
+  String getOrderStatusName(BuildContext context, OrderStatus status) {
+    switch (status) {
+      case OrderStatus.ordered:
+        return context.ordered;
+      case OrderStatus.received:
+        return context.received;
+      case OrderStatus.progress:
+        return context.inProgress;
+      case OrderStatus.completed:
+        return context.completed;
+      case OrderStatus.prepare:
+        return context.prepare;
+      case OrderStatus.cancelled:
+        return context.cancelled;
+      default:
+        return Constants.kEmpty;
     }
   }
 }

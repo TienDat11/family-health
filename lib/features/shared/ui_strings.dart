@@ -113,6 +113,7 @@ extension AppTexts on BuildContext {
   String get inProgress => S.of(this).inProgress;
   String get completed => S.of(this).completed;
   String get cancelled => S.of(this).cancelled;
+  String get prepare => S.of(this).prepare;
   String get reviewed => S.of(this).reviewed;
   String get ordered => S.of(this).ordered;
   String get orderDetail => S.of(this).orderDetail;

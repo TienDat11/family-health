@@ -153,10 +153,10 @@ class OrderTabItem extends StatelessWidget {
       OrderStatus.all => context.all,
       OrderStatus.ordered => context.ordered,
       OrderStatus.received => context.received,
+      OrderStatus.prepare => context.prepare,
       OrderStatus.progress => context.inProgress,
       OrderStatus.completed => context.completed,
       OrderStatus.cancelled => context.cancelled,
-      OrderStatus.reviewed => context.reviewed,
     };
   }
 }

@@ -1,6 +1,6 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -8,9 +8,11 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 class UIOrderPackageItem extends StatelessWidget {
-  final CartItemEntity entity;
+  final OrderPackageServiceEntity entity;
 
   const UIOrderPackageItem({
     super.key,
@@ -22,7 +24,7 @@ class UIOrderPackageItem extends StatelessWidget {
     return Row(
       children: [
         BorderImage.network(
-          url: entity.thumbnail,
+          url: entity.service.thumbnail,
           widthImage: UISizes.square.r100,
           heightImage: UISizes.square.r100,
           borderRadius: UISizes.square.r8,
@@ -36,7 +38,7 @@ class UIOrderPackageItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 UIText(
-                  title: entity.title.toUpperCase(),
+                  title: entity.service.title.toUpperCase(),
                   maxLines: 2,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,
@@ -50,14 +52,14 @@ class UIOrderPackageItem extends StatelessWidget {
                     Row(
                       children: [
                         UIText(
-                          title: entity.option?.title ?? Constants.kEmpty,
+                          title: entity.serviceType.serviceOption.title,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,
                         ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: "x${entity.numOfOption}",
+                          title: "x${entity.serviceType.quantity}",
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,
@@ -65,8 +67,8 @@ class UIOrderPackageItem extends StatelessWidget {
                         SizedBox(width: UISizes.square.r8),
                         UIText(
                           title: context.vnd(MoneyUtils.getServiceMoney(
-                            price: entity.option?.price ?? Constants.zero,
-                            discount: entity.option?.discount ?? Constants.zero,
+                            price: entity.serviceType.serviceOption.price,
+                            discount: entity.serviceType.serviceOption.discount,
                           )),
                           titleColor: UIColors.primaryColor,
                           titleSize: UISizes.font.sp12,
@@ -76,7 +78,12 @@ class UIOrderPackageItem extends StatelessWidget {
                     ),
                     SizedBox(height: UISizes.square.r8),
                     UIText(
-                      title: "08h30 - 09h30 25/07/2024",
+                      title: "${DatetimeUtils.serveTime(
+                        schedule: entity.schedule,
+                        serveTime: entity.serveTime,
+                        durationMinutes: entity.serviceType.serviceOption.title
+                            .extractNumber(),
+                      )} ${DatetimeUtils.toDate(entity.schedule)}",
                       titleColor: UIColors.title,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,
@@ -85,14 +92,14 @@ class UIOrderPackageItem extends StatelessWidget {
                     Row(
                       children: [
                         BorderImage.network(
-                          url: entity.technician?.thumbnail,
+                          url: entity.technician.thumbnail,
                           widthImage: UISizes.square.r16,
                           heightImage: UISizes.square.r16,
                           borderRadius: UISizes.square.r2,
                         ),
                         SizedBox(width: UISizes.width.w8),
                         UIText(
-                          title: entity.technician?.name ?? Constants.kEmpty,
+                          title: entity.technician.name,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,

@@ -7,10 +7,10 @@ part 'order_service_type_model.g.dart';
 @freezed
 class OrderServiceTypeModel with _$OrderServiceTypeModel {
   factory OrderServiceTypeModel({
-    required String id,
+    @JsonKey(name: "_id") required String id,
     required String orderServiceId,
     @JsonKey(name: "serviceTypeId") required ServiceOptionModel serviceType,
-    required String quantity,
+    required int quantity,
   }) = _OrderServiceTypeModel;
 
   factory OrderServiceTypeModel.fromJson(Map<String, dynamic> json) =>

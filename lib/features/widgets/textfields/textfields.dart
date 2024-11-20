@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_fonts.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -22,6 +23,7 @@ part 'ui_hour_field.dart';
 part 'ui_minute_field.dart';
 part 'ui_select_field.dart';
 part 'ui_chat_text_field.dart';
+part 'ui_technician_select_field.dart';
 
 typedef OnCodeEnteredCompletion = void Function(String value);
 typedef OnCodeChanged = void Function(bool isEnabled, String value);

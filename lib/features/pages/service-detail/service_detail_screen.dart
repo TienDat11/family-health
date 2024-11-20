@@ -185,16 +185,18 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       entity: entity,
       items: _bloc.state.selectedPackages,
       onSuccess: () {
-        // ToastUtils.show(
-        //   context,
-        //   message: "${entity.title.toUpperCase()} đã được thêm vào giỏ hàng.",
-        // );
+        ToastUtils.show(
+          context,
+          message: "${entity.title.toUpperCase()} đã được thêm vào giỏ hàng.",
+          bgColor: UIColors.green300,
+          prColor: UIColors.green500,
+        );
       },
       onFailure: () {
-        // ToastUtils.show(
-        //   context,
-        //   message: "${entity.title.toUpperCase()} đã có trong giỏ hàng.",
-        // );
+        ToastUtils.show(
+          context,
+          message: "${entity.title.toUpperCase()} đã có trong giỏ hàng.",
+        );
       },
     ));
   }

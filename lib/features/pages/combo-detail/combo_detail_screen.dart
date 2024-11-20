@@ -19,6 +19,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 mixin ComboDetailScreenInterface {
   void onBackPressed();
@@ -195,6 +196,20 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
     _cartBloc.add(AddToCartEvent(
       entity: entity,
       items: items,
+      onSuccess: () {
+        ToastUtils.show(
+          context,
+          message: "${entity.title.toUpperCase()} đã được thêm vào giỏ hàng.",
+          bgColor: UIColors.green300,
+          prColor: UIColors.green500,
+        );
+      },
+      onFailure: () {
+        ToastUtils.show(
+          context,
+          message: "${entity.title.toUpperCase()} đã có trong giỏ hàng.",
+        );
+      },
     ));
   }
 

@@ -9,7 +9,7 @@ class ComboPackageModel with _$ComboPackageModel {
   factory ComboPackageModel({
     @JsonKey(name: 'name') required String name,
     @JsonKey(name: '_id') required String id,
-    @JsonKey(name: 'monthComboId') required String comboId,
+    @JsonKey(name: 'monthComboId') required String? comboId,
     @JsonKey(name: 'price') required int? price,
     @JsonKey(name: 'discount') required int? discount,
     @JsonKey(name: 'numberUse') required int? numberUse,

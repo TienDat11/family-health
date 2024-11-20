@@ -1080,6 +1080,16 @@ class S {
     );
   }
 
+  /// `In prepare`
+  String get prepare {
+    return Intl.message(
+      'In prepare',
+      name: 'prepare',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `In Progress`
   String get inProgress {
     return Intl.message(

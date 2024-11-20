@@ -52,8 +52,9 @@ class OrderListContentWidget extends StatelessWidget {
     if (entities.isNotEmpty) {
       return ListView.separated(
         padding: EdgeInsets.all(UISizes.square.r16),
-        itemBuilder: (_, __) {
+        itemBuilder: (_, idx) {
           return OrderItem(
+            entity: entities.elementAt(idx),
             onItemPressed: () {
               context.router.push(const OrderDetailRoute());
             },

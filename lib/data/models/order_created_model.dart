@@ -1,8 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/domain/entities/order_created_entity.dart';
-import 'package:glasses/domain/entities/order_entity.dart';
-import 'package:glasses/domain/enums/order_status.dart';
-import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
 
 part 'order_created_model.freezed.dart';

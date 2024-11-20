@@ -3,7 +3,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/enums/order_status.dart';
-import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/pages/orders/widgets/order_list_content_widget.dart';
@@ -14,7 +13,6 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/order_list_filter_dialog.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
-import 'package:glasses/features/widgets/orders/order_item.dart';
 
 @RoutePage()
 class OrderScreen extends StatefulWidget {

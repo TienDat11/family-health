@@ -13,7 +13,14 @@ class ToastUtils {
     fToast.showToast(child: UIText(title: message));
   }
 
-  static void show(BuildContext context, {required String message}) {
+  static void show(
+    BuildContext context, {
+    required String message,
+    Color? bgColor,
+    Color? prColor,
+  }) {
+    Color backgroundColor = bgColor ?? UIColors.red300;
+    Color primaryColor = prColor ?? UIColors.red500;
     toastification.show(
       context: context,
       type: ToastificationType.success,
@@ -29,8 +36,8 @@ class ToastUtils {
       animationDuration: const Duration(milliseconds: 300),
       icon: const Icon(Icons.error),
       showIcon: true,
-      primaryColor: UIColors.red500,
-      backgroundColor: UIColors.red300,
+      primaryColor: primaryColor,
+      backgroundColor: backgroundColor,
       showProgressBar: false,
       closeButtonShowType: CloseButtonShowType.onHover,
       closeOnClick: false,

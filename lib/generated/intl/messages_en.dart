@@ -234,6 +234,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Please enter"),
         "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
             "Please re-enter the new password for your account!"),
+        "prepare": MessageLookupByLibrary.simpleMessage("In prepare"),
         "priceList": MessageLookupByLibrary.simpleMessage("Price List"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "promotion": MessageLookupByLibrary.simpleMessage("Promotion"),

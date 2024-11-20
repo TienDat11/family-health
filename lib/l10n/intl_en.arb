@@ -133,6 +133,7 @@
   "status": "Status",
   "all": "All",
   "received": "Received",
+  "prepare": "In prepare",
   "inProgress": "In Progress",
   "completed": "Completed",
   "cancelled": "Cancelled",

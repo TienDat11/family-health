@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/widgets/orders/ui_order_package_item.dart';
+import 'package:glasses/features/widgets/orders/widgets/ui_order_package_item.dart';
 
 class OrderDetailPackageList extends StatelessWidget {
   const OrderDetailPackageList({super.key});

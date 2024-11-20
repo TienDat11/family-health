@@ -20,4 +20,14 @@ extension StringExtension on String? {
     if (this == null || this!.isEmpty) return true;
     return false;
   }
+
+  int extractNumber() {
+    if (this == null) return -1;
+    final regex = RegExp(r'\d+');
+    final match = regex.firstMatch(this!);
+    if (match != null) {
+      return int.parse(match.group(0)!);
+    }
+    return -1;
+  }
 }

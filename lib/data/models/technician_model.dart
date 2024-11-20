@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'technician_model.freezed.dart';
@@ -13,7 +14,7 @@ class TechnicianModel with _$TechnicianModel {
     @JsonKey(name: 'email') required String email,
     @JsonKey(name: 'role') required String role,
     @JsonKey(name: 'image') required String? image,
-    @JsonKey(name: 'fullName') required String fullName,
+    @JsonKey(name: 'fullName') required String? fullName,
     @JsonKey(name: 'province') required String? province,
     @JsonKey(name: 'district') required String? district,
     @JsonKey(name: 'ward') required String? ward,
@@ -42,7 +43,7 @@ extension TechnicianModelExtension on TechnicianModel {
   TechnicianEntity toListEntity() {
     return TechnicianEntity(
       id: id,
-      name: fullName,
+      name: fullName ?? email,
       thumbnail: _getImageUrl(image),
     );
   }

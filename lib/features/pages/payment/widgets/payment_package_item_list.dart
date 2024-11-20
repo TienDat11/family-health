@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
-import 'package:glasses/features/pages/payment/widgets/payment_used_voucher.dart';
+import 'package:glasses/features/pages/payment/widgets/ui_payment_package_item.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -11,7 +11,6 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/carts/ui_cart_combo_service_item.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/widgets/orders/ui_order_package_item.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class PaymentPackageItemList extends StatelessWidget
@@ -79,7 +78,7 @@ class PaymentPackageItemList extends StatelessWidget
                   shrinkWrap: true,
                   itemBuilder: (_, jdx) {
                     CartItemEntity cartItem = entity.items.elementAt(jdx);
-                    return UIOrderPackageItem(
+                    return UIPaymentPackageItem(
                       entity: cartItem,
                     );
                   },

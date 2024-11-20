@@ -31,6 +31,7 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
       LogUtils.d("orders_length: ${orders.length}");
       emit(state.copyWith(entities: orders, isInitialLoading: false));
     } catch (e) {
+      emit(state.copyWith(entities: [], isInitialLoading: false));
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();

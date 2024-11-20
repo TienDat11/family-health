@@ -237,6 +237,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Vui lòng nhập"),
         "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
             "Vui lòng nhập lại mật khẩu mới cho tài khoản\ncủa bạn!"),
+        "prepare": MessageLookupByLibrary.simpleMessage("Đang chuẩn bị"),
         "priceList": MessageLookupByLibrary.simpleMessage("Bảng giá"),
         "profile": MessageLookupByLibrary.simpleMessage("Tài khoản"),
         "promotion": MessageLookupByLibrary.simpleMessage("Khuyến mãi"),
