@@ -14,42 +14,42 @@ mixin OrderStatusMixin {
           title: context.ordered,
           titleColor: UIColors.yellow500,
           fontWeight: FontWeight.w600,
-          titleSize: UISizes.font.sp12,
+          titleSize: UISizes.font.sp14,
         );
       case OrderStatus.received:
         return UIText(
           title: context.received,
           titleColor: UIColors.yellow500,
           fontWeight: FontWeight.w600,
-          titleSize: UISizes.font.sp12,
+          titleSize: UISizes.font.sp14,
         );
       case OrderStatus.progress:
         return UIText(
           title: context.inProgress,
           titleColor: UIColors.lightBlue500,
           fontWeight: FontWeight.w600,
-          titleSize: UISizes.font.sp12,
+          titleSize: UISizes.font.sp14,
         );
       case OrderStatus.completed:
         return UIText(
           title: context.completed,
           titleColor: UIColors.green500,
           fontWeight: FontWeight.w600,
-          titleSize: UISizes.font.sp12,
+          titleSize: UISizes.font.sp14,
         );
       case OrderStatus.prepare:
         return UIText(
           title: context.prepare,
           titleColor: UIColors.green500,
           fontWeight: FontWeight.w600,
-          titleSize: UISizes.font.sp12,
+          titleSize: UISizes.font.sp14,
         );
       case OrderStatus.cancelled:
         return UIText(
           title: context.cancelled,
           titleColor: UIColors.red500,
           fontWeight: FontWeight.w600,
-          titleSize: UISizes.font.sp12,
+          titleSize: UISizes.font.sp14,
         );
       default:
         return const SizedBox.shrink();

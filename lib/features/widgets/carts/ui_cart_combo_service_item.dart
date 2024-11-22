@@ -46,7 +46,7 @@ class UiCartComboServiceItem extends StatelessWidget {
                   titleColor: UIColors.text,
                   overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: UISizes.square.r12),
+                SizedBox(height: UISizes.height.h4),
                 Row(
                   children: [
                     UIText(
@@ -64,7 +64,7 @@ class UiCartComboServiceItem extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: UISizes.square.r12),
+                SizedBox(height: UISizes.height.h8),
                 UIText(
                   title: context.vnd(MoneyUtils.getServiceMoney(
                     price: cartItem?.price ?? 0,

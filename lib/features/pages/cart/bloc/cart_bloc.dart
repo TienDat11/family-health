@@ -57,6 +57,8 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
       emit(state.copyWith(entities: results));
       event.onSuccess?.call();
     } catch (e) {
+      List<CartEntity> results = await cartUseCase.exec();
+      emit(state.copyWith(entities: results));
       LogUtils.e(e.toString());
       event.onFailure?.call();
     }

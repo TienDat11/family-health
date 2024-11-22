@@ -8,6 +8,7 @@ import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart'
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
+import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/pages/otp/bloc/enter_otp_bloc.dart';
 import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc.dart';
@@ -137,6 +138,10 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<OrderBloc>(
     () => OrderBloc(fetchOrders: domainLocator()),
+  );
+
+  featureLocator.registerFactory<OrderDetailBloc>(
+    () => OrderDetailBloc(fetchOrderDetail: domainLocator()),
   );
 
   featureLocator.registerLazySingleton<VoucherListBloc>(

@@ -11,8 +11,6 @@ class OrderServiceModel with _$OrderServiceModel {
   factory OrderServiceModel({
     @JsonKey(name: "_id") required String id,
     required String orderPackageId,
-    @JsonKey(name: "schedule") required DateTime schedule,
-    @JsonKey(name: "serveTime") required String serveTime,
     @JsonKey(name: "orderTechnicianId")
     required OrderTechnicianModel orderTechnician,
     @JsonKey(name: "serviceId") required ServiceModel service,

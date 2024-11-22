@@ -29,6 +29,9 @@ class CartRepositoryImpl extends CartRepository {
       await db.insertCart(entity);
       _entities = await db.getEntities();
     } else {
+      await db.deleteCart(entity.id);
+      await db.insertCart(entity);
+      _entities = await db.getEntities();
       throw Exception();
     }
     LogUtils.methodOut();

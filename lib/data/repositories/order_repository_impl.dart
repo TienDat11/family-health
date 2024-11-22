@@ -6,6 +6,7 @@ import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
 
 class OrderRepositoryImpl extends OrderRepository {
@@ -16,10 +17,11 @@ class OrderRepositoryImpl extends OrderRepository {
 
   OrderRepositoryImpl({required this.client});
 
-  // @override
-  // Future<OrderModel> getOrderBy({required String id}) {
-  //   throw UnimplementedError();
-  // }
+  @override
+  Future<OrderModel> getOrderBy({required String id}) async {
+    Response response = await client.get("${ApiEndpoints.orders}/$id");
+    return OrderModel.fromJson(response.data as Map<String, dynamic>);
+  }
 
   @override
   Future<ApiListResponse<OrderModel>> getOrders() async {
@@ -32,12 +34,25 @@ class OrderRepositoryImpl extends OrderRepository {
     return responseResult;
   }
 
-  // @override
-  // Future<ApiListResponse<OrderModel>> getStatusOrders(
-  //     {required String status}) {
-  //   // TODO: implement getStatusOrders
-  //   throw UnimplementedError();
-  // }
+  @override
+  Future<ApiListResponse<OrderModel>> getStatusOrders({
+    required OrderStatus status,
+  }) async {
+    Map<String, dynamic> queryParameters = {};
+    if (status != OrderStatus.all) {
+      queryParameters['orderStatus'] = status.value;
+    }
+    Response response = await client.get(
+      ApiEndpoints.userOrders,
+      queryParameters: queryParameters,
+    );
+    final responseResult = ApiListResponse.fromJson(
+      response.data,
+      (json) => OrderModel.fromJson(json as Map<String, dynamic>),
+    );
+    _totalElements = responseResult.totalElements;
+    return responseResult;
+  }
 
   @override
   int get totalOrders => _totalElements;

@@ -187,6 +187,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       onSuccess: () {
         ToastUtils.show(
           context,
+          title: "Thêm vào giỏ hàng thành công!",
           message: "${entity.title.toUpperCase()} đã được thêm vào giỏ hàng.",
           bgColor: UIColors.green300,
           prColor: UIColors.green500,
@@ -195,7 +196,11 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       onFailure: () {
         ToastUtils.show(
           context,
-          message: "${entity.title.toUpperCase()} đã có trong giỏ hàng.",
+          title: "Thêm vào giỏ hàng thành công!",
+          message:
+              "${entity.title.toUpperCase()} đã được cập nhật trong giỏ hàng.",
+          bgColor: UIColors.orange300,
+          prColor: UIColors.orange500,
         );
       },
     ));

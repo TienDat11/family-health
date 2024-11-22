@@ -198,6 +198,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<FetchOrderDetailUseCase>(() {
+    return FetchOrderDetailUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<PostCheckoutUseCase>(() {
     return PostCheckoutUseCase(
       repository: dataLocator(),

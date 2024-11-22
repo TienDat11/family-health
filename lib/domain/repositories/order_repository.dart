@@ -2,11 +2,14 @@ import 'package:glasses/data/models/order_created_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
+import 'package:glasses/domain/enums/order_status.dart';
 
 abstract class OrderRepository {
   int get totalOrders;
   Future<ApiListResponse<OrderModel>> getOrders();
-  // Future<ApiListResponse<OrderModel>> getStatusOrders({required String status});
-  // Future<OrderModel> getOrderBy({required String id});
+  Future<ApiListResponse<OrderModel>> getStatusOrders({
+    required OrderStatus status,
+  });
+  Future<OrderModel> getOrderBy({required String id});
   Future<OrderCreatedModel> createOrder(OrderParams params);
 }

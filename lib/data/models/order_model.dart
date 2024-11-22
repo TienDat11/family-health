@@ -55,8 +55,12 @@ extension OrderModelExtension on OrderModel {
 
       return OrderEntity.combo(
         id: id,
+        orderCode: code,
         title: comboModel.combo.name,
+        isCashPayment: isCashPayment,
         status: OrderStatus.ordered,
+        orderDate: date,
+        address: address?.toEntity(),
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
       );
@@ -66,13 +70,17 @@ extension OrderModelExtension on OrderModel {
       final OrderPackageModel orderPackageModel = orderPackages!.first;
       return OrderEntity.package(
         id: id,
+        orderCode: code,
         title: orderPackageModel.package.name,
         status: OrderStatus.ordered,
+        orderDate: date,
+        isCashPayment: isCashPayment,
+        address: address?.toEntity(),
         services: orderPackageModel.orderServices?.map((e) {
           return OrderPackageServiceEntity(
             id: e.id,
-            schedule: e.schedule,
-            serveTime: e.serveTime,
+            schedule: e.orderTechnician.schedule,
+            serveTime: e.orderTechnician.serveTime,
             service: e.service.toEntity(),
             technician: e.orderTechnician.technician.toListEntity(),
             serviceType: e.listOrderServiceType.map((e) {
@@ -90,7 +98,10 @@ extension OrderModelExtension on OrderModel {
     // error order
     return OrderEntity.package(
       id: id,
+      orderCode: Constants.kEmpty,
       title: Constants.kEmpty,
+      orderDate: DateTime.now(),
+      isCashPayment: false,
       status: OrderStatus.cancelled,
       services: [],
     );

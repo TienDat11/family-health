@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
@@ -18,6 +19,7 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
     required this.fetchOrders,
   }) : super(OrderState.initialize()) {
     on<InitializeOrderEvent>(_onInitializeOrder);
+    on<RefreshOrderListEvent>(_onRefreshOrderList);
     on<ChangedOrderStatusEvent>(_onChangedOrderStatus);
   }
 
@@ -27,11 +29,39 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   ) async {
     LogUtils.methodIn();
     try {
-      List<OrderEntity> orders = await fetchOrders.exec();
+      List<List<OrderEntity>> orders = await Future.wait([
+        ...OrderStatus.values.map((e) {
+          fetchOrders.setParams(e);
+          return fetchOrders.exec();
+        }),
+      ]);
+
+      Map<OrderStatus, List<OrderEntity>> mapEntities = {};
+
+      for (var i = 0; i < OrderStatus.values.length; i++) {
+        mapEntities[OrderStatus.values[i]] = List.unmodifiable(orders[i]);
+      }
+
       LogUtils.d("orders_length: ${orders.length}");
-      emit(state.copyWith(entities: orders, isInitialLoading: false));
+      emit(state.mapWithMapEntities(mapEntities: mapEntities));
+      emit(state.copyWith(isInitialLoading: false));
     } catch (e) {
       emit(state.copyWith(entities: [], isInitialLoading: false));
+      LogUtils.e(e.toString());
+    }
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onRefreshOrderList(
+    RefreshOrderListEvent event,
+    Emitter<OrderState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      fetchOrders.setParams(state.tabSelected);
+      List<OrderEntity> orders = await fetchOrders.exec();
+      emit(state.copyWith(entities: orders));
+    } catch (e) {
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();
@@ -42,7 +72,19 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
     Emitter<OrderState> emit,
   ) async {
     LogUtils.methodIn();
-    emit(state.copyWith(tabSelected: event.status));
+    if (state.mapEntities[event.status] == null ||
+        state.mapEntities[event.status]!.isEmpty) {
+      try {
+        fetchOrders.setParams(event.status);
+        List<OrderEntity> orders = await fetchOrders.exec();
+        emit(state.copyWith(entities: orders, tabSelected: event.status));
+      } catch (e) {
+        LogUtils.e(e.toString());
+        emit(state.copyWith(tabSelected: event.status));
+      }
+    } else {
+      emit(state.copyWith(tabSelected: event.status));
+    }
     LogUtils.methodOut();
   }
 }

@@ -538,10 +538,17 @@ class NotificationRoute extends _i45.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i20.OrderDetailScreen]
-class OrderDetailRoute extends _i45.PageRouteInfo<void> {
-  const OrderDetailRoute({List<_i45.PageRouteInfo>? children})
-      : super(
+class OrderDetailRoute extends _i45.PageRouteInfo<OrderDetailRouteArgs> {
+  OrderDetailRoute({
+    _i46.Key? key,
+    required String id,
+    List<_i45.PageRouteInfo>? children,
+  }) : super(
           OrderDetailRoute.name,
+          args: OrderDetailRouteArgs(
+            key: key,
+            id: id,
+          ),
           initialChildren: children,
         );
 
@@ -550,9 +557,29 @@ class OrderDetailRoute extends _i45.PageRouteInfo<void> {
   static _i45.PageInfo page = _i45.PageInfo(
     name,
     builder: (data) {
-      return const _i20.OrderDetailScreen();
+      final args = data.argsAs<OrderDetailRouteArgs>();
+      return _i20.OrderDetailScreen(
+        key: args.key,
+        id: args.id,
+      );
     },
   );
+}
+
+class OrderDetailRouteArgs {
+  const OrderDetailRouteArgs({
+    this.key,
+    required this.id,
+  });
+
+  final _i46.Key? key;
+
+  final String id;
+
+  @override
+  String toString() {
+    return 'OrderDetailRouteArgs{key: $key, id: $id}';
+  }
 }
 
 /// generated route for

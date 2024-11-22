@@ -15,6 +15,7 @@ class ToastUtils {
 
   static void show(
     BuildContext context, {
+    String? title,
     required String message,
     Color? bgColor,
     Color? prColor,
@@ -26,7 +27,10 @@ class ToastUtils {
       type: ToastificationType.success,
       style: ToastificationStyle.flat,
       autoCloseDuration: const Duration(seconds: 5),
-      title: UIText(title: "Đã có lỗi xảy ra!", titleSize: UISizes.font.sp16),
+      title: UIText(
+        title: title ?? "Đã có lỗi xảy ra!",
+        titleSize: UISizes.font.sp16,
+      ),
       description: UIText(
         title: message,
         titleSize: UISizes.font.sp13,

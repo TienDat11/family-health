@@ -60,7 +60,9 @@ class _OrderScreenState extends State<OrderScreen>
           ),
           Expanded(
             child: OrderListContentWidget(
-              onRefresh: () async {},
+              onRefresh: () async {
+                _bloc.add(RefreshOrderListEvent());
+              },
             ),
           ),
         ],

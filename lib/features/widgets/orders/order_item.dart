@@ -107,7 +107,7 @@ class OrderItem extends StatelessWidget
               Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: UISizes.square.r10,
-                  vertical: UISizes.square.r12,
+                  vertical: UISizes.square.r6,
                 ),
                 child: Row(
                   children: [
@@ -115,10 +115,10 @@ class OrderItem extends StatelessWidget
                       title: "${context.status}:",
                       titleColor: UIColors.title,
                       fontWeight: FontWeight.w500,
-                      titleSize: UISizes.font.sp12,
+                      titleSize: UISizes.font.sp13,
                     ),
                     SizedBox(width: UISizes.square.r4),
-                    getOrderStatus(context, OrderStatus.completed),
+                    getOrderStatus(context, entity.status),
                     const Spacer(),
                     _buildActionButton(context),
                   ],
@@ -184,24 +184,6 @@ class OrderItem extends StatelessWidget
                 orderItem: entity.comboPackage!,
               ),
             ),
-            // ListView.separated(
-            //   padding: EdgeInsets.zero,
-            //   physics: const NeverScrollableScrollPhysics(),
-            //   shrinkWrap: true,
-            //   itemBuilder: (_, __) {
-            //     return Padding(
-            //       padding: EdgeInsets.all(UISizes.square.r12),
-            //       child: const UIOrderPackageItem(entity: entity),
-            //     );
-            //   },
-            //   separatorBuilder: (_, __) {
-            //     return Divider(
-            //       color: UIColors.enableBorder,
-            //       height: UISizes.height.h1,
-            //     );
-            //   },
-            //   itemCount: 3,
-            // ),
             Divider(
               color: UIColors.enableBorder,
               height: UISizes.height.h1,
@@ -209,7 +191,7 @@ class OrderItem extends StatelessWidget
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: UISizes.square.r10,
-                vertical: UISizes.square.r12,
+                vertical: UISizes.square.r6,
               ),
               child: Row(
                 children: [
@@ -220,7 +202,7 @@ class OrderItem extends StatelessWidget
                     titleSize: UISizes.font.sp12,
                   ),
                   SizedBox(width: UISizes.square.r4),
-                  getOrderStatus(context, OrderStatus.completed),
+                  getOrderStatus(context, entity.status),
                   const Spacer(),
                   _buildActionButton(context),
                 ],

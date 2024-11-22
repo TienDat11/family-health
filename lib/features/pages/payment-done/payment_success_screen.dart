@@ -145,7 +145,11 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                   ),
                   SizedBox(width: UISizes.width.w16),
                   GestureDetector(
-                    onTap: () {},
+                    onTap: () {
+                      OpenAppUtils.openUrl(
+                        url: "https://www.youtube.com/@contact.familyhealth",
+                      );
+                    },
                     child: Image.asset(
                       UIImages.youtubeLogo,
                       width: UISizes.square.r32,
