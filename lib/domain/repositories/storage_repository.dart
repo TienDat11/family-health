@@ -5,5 +5,8 @@ abstract class StorageRepository {
   void setProfileId(String profileId);
   void setAccessToken(String accessToken);
   void setRefreshToken(String refreshToken);
+  void clearProfileId();
+  void clearAccessToken();
+  void clearRefreshToken();
   void clear();
 }

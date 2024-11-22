@@ -78,7 +78,7 @@ class _SignInScreenState extends State<SignInScreen>
           runSpacing: UISizes.height.h8,
           children: [
             UIText(
-              title: context.username,
+              title: context.phoneNumber,
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),

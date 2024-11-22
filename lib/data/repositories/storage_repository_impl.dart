@@ -1,4 +1,5 @@
 import 'package:glasses/domain/repositories/storage_repository.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class StorageRepositoryImpl extends StorageRepository {
@@ -37,7 +38,9 @@ class StorageRepositoryImpl extends StorageRepository {
 
   @override
   void clear() {
-    preferences.clear();
+    clearAccessToken();
+    clearProfileId();
+    clearRefreshToken();
   }
 
   @override
@@ -48,5 +51,20 @@ class StorageRepositoryImpl extends StorageRepository {
   @override
   void setProfileId(String profileId) {
     preferences.setString(kProfileIdKey, profileId);
+  }
+
+  @override
+  void clearAccessToken() {
+    preferences.setString(kAccessTokenKey, Constants.kEmpty);
+  }
+
+  @override
+  void clearProfileId() {
+    preferences.setString(kProfileIdKey, Constants.kEmpty);
+  }
+
+  @override
+  void clearRefreshToken() {
+    preferences.setString(kRefreshTokenKey, Constants.kEmpty);
   }
 }

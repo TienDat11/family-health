@@ -6,6 +6,7 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -15,8 +16,12 @@ part 'profile_state.dart';
 
 class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
   final ProfileGetUseCase fetchProfile;
+  final StorageRepository storageRepository;
 
-  ProfileBloc({required this.fetchProfile}) : super(ProfileState.initialize()) {
+  ProfileBloc({
+    required this.fetchProfile,
+    required this.storageRepository,
+  }) : super(ProfileState.initialize()) {
     on<ProfileEventInitialize>(_onInitialize);
     on<ProfileEventLogout>(_onLogout);
   }
@@ -43,6 +48,7 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     LogUtils.methodIn();
     try {
       emit(state.loading());
+      storageRepository.clear();
       await Future.delayed(const Duration(seconds: 3));
       emit(state.unloading());
       event.onLogoutSuccess?.call();
