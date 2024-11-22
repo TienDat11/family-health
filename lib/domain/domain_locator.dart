@@ -141,6 +141,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<FetchPaymentEntitiesUseCase>(() {
+    return FetchPaymentEntitiesUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<AddToCartUseCase>(() {
     return AddToCartUseCase(
       repository: dataLocator(),
@@ -155,6 +161,12 @@ void setupDomainLocator() {
 
   domainLocator.registerFactory<DeleteFromCartUseCase>(() {
     return DeleteFromCartUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<DeleteItemFromCartUseCase>(() {
+    return DeleteItemFromCartUseCase(
       repository: dataLocator(),
     );
   });
@@ -182,6 +194,12 @@ void setupDomainLocator() {
   // orders
   domainLocator.registerFactory<FetchOrderListUseCase>(() {
     return FetchOrderListUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FetchOrderDetailUseCase>(() {
+    return FetchOrderDetailUseCase(
       repository: dataLocator(),
     );
   });

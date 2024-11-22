@@ -35,4 +35,61 @@ class DatetimeUtils {
         (first.month == second.month) &&
         (first.day == second.day);
   }
+
+  static String formatDateTime({required DateTime date}) {
+    // Define the format
+    final formatter = DateFormat('HH:mm dd/MM/yyyy');
+    // Format the date
+    return formatter.format(date);
+  }
+
+  static DateTime? parseIsoDate(String date) {
+    try {
+      final formatter = DateFormat("yyyy-MM-dd'T'HH:mm.SSS'Z'");
+      return formatter.parseUtc(date);
+    } catch (e) {
+      print('Error parsing date: $e');
+      return null;
+    }
+  }
+
+  static String toTime(DateTime dateTime) {
+    // Define the format
+    final formatter = DateFormat('HH:mm');
+    // Format the date
+    return formatter.format(dateTime);
+  }
+
+  static String toDate(DateTime dateTime) {
+    // Define the format
+    final formatter = DateFormat('dd/MM/yyyy');
+    // Format the date
+    return formatter.format(dateTime);
+  }
+
+  static String serveTime({
+    required DateTime schedule,
+    required String serveTime,
+    required int durationMinutes,
+  }) {
+    // Parse the serveTime (e.g., "14:30")
+    final timeParts = serveTime.split(':');
+    final hours = int.parse(timeParts[0]);
+    final minutes = int.parse(timeParts[1]);
+
+    // Combine schedule and serveTime
+    final combinedDateTime = DateTime(
+      schedule.year,
+      schedule.month,
+      schedule.day,
+      hours,
+      minutes,
+    );
+
+    // Add the duration
+    final updatedDateTime =
+        combinedDateTime.add(Duration(minutes: durationMinutes));
+
+    return '${combinedDateTime.hour.toString().padLeft(2, '0')}h${combinedDateTime.minute.toString().padLeft(2, '0')} - ${updatedDateTime.hour.toString().padLeft(2, '0')}h${updatedDateTime.minute.toString().padLeft(2, '0')}';
+  }
 }

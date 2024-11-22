@@ -1,5 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_actions_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_address_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_complain_widget.dart';
@@ -21,7 +23,12 @@ mixin OrderDetailScreenInterface {
 
 @RoutePage()
 class OrderDetailScreen extends StatefulWidget {
-  const OrderDetailScreen({super.key});
+  final String id;
+
+  const OrderDetailScreen({
+    super.key,
+    required this.id,
+  });
 
   @override
   State<OrderDetailScreen> createState() => _OrderDetailScreenState();
@@ -33,9 +40,21 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
         OrderCancelRequestDialogDelegate,
         OrderCancelFormDialogDelegate,
         OrderCancelCompletedDialogDelegate {
+  late OrderDetailBloc _bloc;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<OrderDetailBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(InitialOrderDetailEvent(id: widget.id));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       header: BackTitleHeader(title: context.orderDetail),
       body: SingleChildScrollView(
         child: Column(

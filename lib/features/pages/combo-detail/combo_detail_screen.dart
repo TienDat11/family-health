@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
@@ -18,6 +19,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 mixin ComboDetailScreenInterface {
   void onBackPressed();
@@ -39,7 +41,7 @@ class ComboDetailScreen extends StatefulWidget {
 }
 
 class _ComboDetailScreenState extends State<ComboDetailScreen>
-    with ComboDetailScreenInterface {
+    with ComboDetailScreenInterface, ChooseComboPackageDialogDelegate {
   late ComboDetailBloc _bloc;
   late CartBloc _cartBloc;
 
@@ -177,15 +179,47 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
   }
 
   void purchaseCombo(ComboEntity entity) {
-    ChooseComboPackageDialog()
+    ChooseComboPackageDialog(bloc: _bloc)
+      ..delegate = this
       ..initialize(context: context)
       ..setPackages(entity.packages)
       ..show();
   }
 
+  @override
   void addComboToCart(ComboEntity entity) {
-    _cartBloc.add(AddToCartEvent(entity: entity));
+    final PackageComboEntity? selected = _bloc.state.selectedPackage;
+    List<PackageComboEntity> items = [];
+    if (selected != null) {
+      items.add(selected);
+    }
+    _cartBloc.add(AddToCartEvent(
+      entity: entity,
+      items: items,
+      onSuccess: () {
+        ToastUtils.show(
+          context,
+          title: "Thêm vào giỏ hàng thành công!",
+          message: "${entity.title.toUpperCase()} đã được thêm vào giỏ hàng.",
+          bgColor: UIColors.green300,
+          prColor: UIColors.green500,
+        );
+      },
+      onFailure: () {
+        ToastUtils.show(
+          context,
+          title: "Thêm vào giỏ hàng thành công!",
+          message:
+              "${entity.title.toUpperCase()} đã được cập nhật trong giỏ hàng.",
+          bgColor: UIColors.orange300,
+          prColor: UIColors.orange500,
+        );
+      },
+    ));
   }
+
+  @override
+  void checkoutCombo(ComboEntity entity) {}
 
   @override
   void onBackPressed() {

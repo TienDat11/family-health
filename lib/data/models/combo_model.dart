@@ -58,8 +58,10 @@ extension ComboModelExtension on ComboModel {
       title: name,
       description: description ?? Constants.kEmpty,
       numOfUsed: numberUse ?? 0,
+      usageTime: usageTime ?? 0,
       rating: 0,
-      packages: (listComboPackage ?? []).map((e) => e.toEntity()).toList(),
+      packages: (listComboPackage ?? []).map((e) => e.toEntity()).toList()
+        ..sort((a, b) => a.title.compareTo(b.title)),
       service: package?.packageModel?.toEntity(),
     );
   }

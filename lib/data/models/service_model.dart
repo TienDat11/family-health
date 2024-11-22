@@ -12,7 +12,7 @@ class ServiceModel with _$ServiceModel {
   factory ServiceModel({
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'name') required String name,
-    @JsonKey(name: 'packageId') required String packageId,
+    @JsonKey(name: 'packageId') required String? packageId,
     @JsonKey(name: 'image') required String? image,
     @JsonKey(name: 'listServiceType')
     required List<ServiceOptionModel>? listServiceType,

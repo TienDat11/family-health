@@ -37,6 +37,7 @@ class ServicePackageItem extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: UISizes.square.r8,
+          vertical: UISizes.square.r8,
         ),
         decoration: BoxDecoration(
           color: isSelected ? UIColors.lightBlue50 : UIColors.white,
@@ -51,8 +52,9 @@ class ServicePackageItem extends StatelessWidget {
             color: isSelected ? UIColors.primary : UIColors.white,
           ),
         ),
-        height: UISizes.height.h140,
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             BorderImage.network(
               url: entity.thumbnail,
@@ -63,9 +65,9 @@ class ServicePackageItem extends StatelessWidget {
             SizedBox(width: UISizes.width.w12),
             Expanded(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: UISizes.height.h8),
                   Row(
                     children: [
                       Expanded(
@@ -137,8 +139,6 @@ class ServicePackageItem extends StatelessWidget {
                     },
                     itemCount: options.length,
                   ),
-                  const Spacer(),
-                  SizedBox(height: UISizes.height.h8),
                 ],
               ),
             ),

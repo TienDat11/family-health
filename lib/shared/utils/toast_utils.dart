@@ -13,13 +13,24 @@ class ToastUtils {
     fToast.showToast(child: UIText(title: message));
   }
 
-  static void show(BuildContext context, {required String message}) {
+  static void show(
+    BuildContext context, {
+    String? title,
+    required String message,
+    Color? bgColor,
+    Color? prColor,
+  }) {
+    Color backgroundColor = bgColor ?? UIColors.red300;
+    Color primaryColor = prColor ?? UIColors.red500;
     toastification.show(
       context: context,
       type: ToastificationType.success,
       style: ToastificationStyle.flat,
       autoCloseDuration: const Duration(seconds: 5),
-      title: UIText(title: "Đã có lỗi xảy ra!", titleSize: UISizes.font.sp16),
+      title: UIText(
+        title: title ?? "Đã có lỗi xảy ra!",
+        titleSize: UISizes.font.sp16,
+      ),
       description: UIText(
         title: message,
         titleSize: UISizes.font.sp13,
@@ -29,8 +40,8 @@ class ToastUtils {
       animationDuration: const Duration(milliseconds: 300),
       icon: const Icon(Icons.error),
       showIcon: true,
-      primaryColor: UIColors.red500,
-      backgroundColor: UIColors.red300,
+      primaryColor: primaryColor,
+      backgroundColor: backgroundColor,
       showProgressBar: false,
       closeButtonShowType: CloseButtonShowType.onHover,
       closeOnClick: false,

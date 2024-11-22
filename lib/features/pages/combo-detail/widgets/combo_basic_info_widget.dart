@@ -5,10 +5,12 @@ import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/labels/ui_rich_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
@@ -39,6 +41,59 @@ class ComboBasicInfoWidget extends StatelessWidget {
               titleColor: UIColors.primaryColor,
               fontWeight: FontWeight.w700,
               titleSize: UISizes.font.sp20,
+            );
+          },
+        ),
+        SizedBox(height: UISizes.height.h12),
+        BlocSelector<ComboDetailBloc, ComboDetailState, ComboEntity?>(
+          selector: (state) => state.entity,
+          builder: (_, entity) {
+            if (isInitialLoading) {
+              return LoadingSkeleton(
+                height: UISizes.height.h24,
+                width: UISizes.width.w224,
+              );
+            }
+
+            PackageComboEntity? firstPackage = entity?.packages.firstOrNull;
+
+            if (firstPackage == null) {
+              return const SizedBox.shrink();
+            }
+
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                UIText(
+                  title: "Chỉ từ",
+                  titleColor: UIColors.discountPrice,
+                  fontWeight: FontWeight.w400,
+                  titleSize: UISizes.font.sp16,
+                  fontStyle: FontStyle.italic,
+                ),
+                SizedBox(width: UISizes.width.w8),
+                UIText(
+                  title: context.vnd(MoneyUtils.getServiceMoney(
+                    price: firstPackage.price,
+                    discount: firstPackage.discount,
+                  )),
+                  titleColor: UIColors.green500,
+                  fontWeight: FontWeight.w600,
+                  titleSize: UISizes.font.sp16,
+                ),
+                SizedBox(width: UISizes.width.w8),
+                UIText(
+                  title: context.vnd(MoneyUtils.getServiceMoney(
+                    price: firstPackage.price,
+                    discount: 0,
+                  )),
+                  titleColor: UIColors.discountPrice,
+                  fontWeight: FontWeight.w300,
+                  titleSize: UISizes.font.sp14,
+                  fontStyle: FontStyle.italic,
+                  decoration: TextDecoration.lineThrough,
+                ),
+              ],
             );
           },
         ),
@@ -105,6 +160,30 @@ class ComboBasicInfoWidget extends StatelessWidget {
             }
             return UIText(
               title: entity.description,
+              titleColor: UIColors.text,
+              fontWeight: FontWeight.w300,
+              titleSize: UISizes.font.sp14,
+            );
+          },
+        ),
+        SizedBox(height: UISizes.height.h12),
+        BlocSelector<ComboDetailBloc, ComboDetailState, ComboEntity?>(
+          selector: (state) => state.entity,
+          builder: (_, entity) {
+            if (isInitialLoading) {
+              return LoadingSkeleton(
+                height: UISizes.height.h96,
+                width: double.maxFinite,
+                borderRadius: UISizes.square.r16,
+              );
+            }
+
+            if (entity == null || entity.usageTime == 0) {
+              return const SizedBox.shrink();
+            }
+            return UIRichText(
+              title:
+                  "Áp dụng cho tất cả các dịch vụ Massage *${entity.usageTime} phút* trong gói *${entity.title.toUpperCase()}*:",
               titleColor: UIColors.text,
               fontWeight: FontWeight.w300,
               titleSize: UISizes.font.sp14,

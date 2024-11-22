@@ -7,12 +7,14 @@ import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/entities/order_created_entity.dart';
 import 'package:glasses/domain/entities/user_bank_entity.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
@@ -21,15 +23,17 @@ part 'payment_event.dart';
 
 class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   final FetchDefaultAddressUseCase fetchDefaultAddress;
-  final FetchCartUseCase fetchCart;
+  final FetchPaymentEntitiesUseCase fetchCart;
   final PostCheckoutUseCase postCheckout;
   final StorageRepository localStorage;
+  final DeleteItemFromCartUseCase deleteItemFromCart;
 
   PaymentBloc({
     required this.fetchDefaultAddress,
     required this.fetchCart,
     required this.postCheckout,
     required this.localStorage,
+    required this.deleteItemFromCart,
   }) : super(PaymentState.initialize()) {
     on<InitialPaymentEvent>(_onInitialPayment);
     on<SelectPaymentAddressEvent>(_onSelectPaymentAddress);
@@ -52,12 +56,19 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       int totalPrice = 0;
 
       for (var e in cartEntities) {
-        for (var item in e.items) {
-          totalBeforePrice += item.option!.price * item.numOfOption;
-          promotionPrice += item.option!.price *
-              item.numOfOption *
-              (item.option!.discount) ~/
-              100;
+        if (e.type == CartType.package) {
+          for (var item in e.items) {
+            totalBeforePrice += item.option!.price * item.numOfOption;
+            promotionPrice += item.option!.price *
+                item.numOfOption *
+                (item.option!.discount) ~/
+                100;
+          }
+        } else if (e.type == CartType.combo) {
+          for (var item in e.items) {
+            totalBeforePrice += item.price;
+            promotionPrice += item.price * (item.discount) ~/ 100;
+          }
         }
       }
       totalPrice =
@@ -105,51 +116,82 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       emit(state.loading());
 
       final String? bankId = state.bank?.id;
-      final String? note = Constants.kEmpty;
+      const String note = Constants.kEmpty;
 
-      List<OrderServiceParams> orderServices = [];
+      List<OrderPackageParams> orderPackages = [];
+      List<OrderMonthComboParams> orderMonthCombos = [];
+
       for (var cartEntity in state.cartEntities) {
-        for (var item in cartEntity.items) {
-          List<OrderTechnicianParams> orderTechnicians = [];
+        List<OrderServiceParams> orderServices = [];
 
-          if (item.technician?.id != null) {
-            orderTechnicians.add(OrderTechnicianParams(
+        if (cartEntity.type == CartType.package) {
+          for (var item in cartEntity.items) {
+            List<OrderServiceTypeParams> orderServiceTypes = [];
+
+            if (item.option != null) {
+              orderServiceTypes.add(OrderServiceTypeParams(
+                serviceTypeId: item.option!.id,
+                comboPackageId: null,
+                quantity: item.numOfOption,
+              ));
+            }
+
+            OrderServiceParams orderServiceParams = OrderServiceParams(
+              serviceId: item.id,
+              schedule: item.bookingTime!,
+              serveTime: DatetimeUtils.toTime(item.bookingTime!),
               technicianId: item.technician!.id,
-            ));
+              isAddSurcharge: false,
+              orderServiceTypes: orderServiceTypes,
+            );
+
+            orderServices.add(orderServiceParams);
           }
 
-          List<OrderServiceTypeParams> orderServiceTypes = [];
+          OrderPackageParams orderPackageParams = OrderPackageParams(
+            packageId: cartEntity.id,
+            voucherId: null,
+            orderServices: orderServices,
+          );
 
-          if (item.option != null) {
-            orderServiceTypes.add(OrderServiceTypeParams(
-              serviceTypeId: item.option!.id,
-              comboPackageId: null,
-              quantity: item.numOfOption,
+          orderPackages.add(orderPackageParams);
+        } else if (cartEntity.type == CartType.combo) {
+          List<OrderComboPackageParams> orderComboPackages = [];
+          for (var item in cartEntity.items) {
+            orderComboPackages.add(OrderComboPackageParams(
+              comboPackageId: item.id,
+              quantity: item.numberUse + item.giveMore,
             ));
           }
-
-          orderServices.add(OrderServiceParams(
-            serviceId: item.id,
-            orderTechnicians: orderTechnicians,
-            orderServiceTypes: orderServiceTypes,
+          orderMonthCombos.add(OrderMonthComboParams(
+            monthComboId: cartEntity.id,
+            orderComboPackages: orderComboPackages,
           ));
         }
       }
 
       OrderParams params = OrderParams(
-        schedule: DateTime.now(),
-        serveTime: "10:00",
         clientId: profileId!,
         addressId: addressId!,
         userBankId: bankId,
         isCashPayment: (bankId == null),
         note: note,
-        orderServices: orderServices,
+        orderPackages: orderPackages,
+        orderMonthCombos: orderMonthCombos,
       );
+
       postCheckout.setParams(params);
-      await postCheckout.exec();
+      final OrderCreatedEntity result = await postCheckout.exec();
+
+      for (var cartEntity in state.cartEntities) {
+        for (var item in cartEntity.items) {
+          deleteItemFromCart.setParams(cartEntity);
+          deleteItemFromCart.setItemParams(item);
+          await deleteItemFromCart.exec();
+        }
+      }
       emit(state.unloading());
-      event.onSuccess?.call();
+      event.onSuccess?.call(result);
     } catch (e) {
       LogUtils.e("msg: ${e.toString()}");
       emit(state.unloading());

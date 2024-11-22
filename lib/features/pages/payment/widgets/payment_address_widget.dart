@@ -10,6 +10,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class PaymentAddressWidget extends StatelessWidget {
   final PaymentBloc bloc;
@@ -21,6 +22,35 @@ class PaymentAddressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isInitialLoading = context.select<PaymentBloc, bool>(
+      (b) => b.state.isInitialLoading,
+    );
+
+    if (isInitialLoading) {
+      return Container(
+        color: UIColors.white,
+        width: double.infinity,
+        padding: EdgeInsets.all(UISizes.square.r16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            UIText(
+              title: context.address,
+              titleSize: UISizes.font.sp16,
+              fontWeight: FontWeight.w600,
+              titleColor: UIColors.primaryColor,
+            ),
+            SizedBox(height: UISizes.square.r12),
+            LoadingSkeleton(
+              height: UISizes.height.h84,
+              width: double.maxFinite,
+              borderRadius: UISizes.square.r8,
+            ),
+          ],
+        ),
+      );
+    }
+
     final address = context.select<PaymentBloc, AddressEntity?>(
       (b) => b.state.address,
     );

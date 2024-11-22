@@ -205,6 +205,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("入力してください"),
         "pleaseReEnterTheNewPassword":
             MessageLookupByLibrary.simpleMessage("アカウントの新しいパスワードを再入力してください！"),
+        "prepare": MessageLookupByLibrary.simpleMessage("準備中"),
         "priceList": MessageLookupByLibrary.simpleMessage("料金表"),
         "profile": MessageLookupByLibrary.simpleMessage("プロフィール"),
         "promotion": MessageLookupByLibrary.simpleMessage("プロモーション"),

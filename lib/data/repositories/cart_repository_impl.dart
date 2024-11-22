@@ -27,8 +27,11 @@ class CartRepositoryImpl extends CartRepository {
     LogUtils.methodIn();
     if (!_entities.map((e) => e.id).contains(entity.id)) {
       await db.insertCart(entity);
-      _entities.add(entity);
+      _entities = await db.getEntities();
     } else {
+      await db.deleteCart(entity.id);
+      await db.insertCart(entity);
+      _entities = await db.getEntities();
       throw Exception();
     }
     LogUtils.methodOut();
@@ -42,8 +45,8 @@ class CartRepositoryImpl extends CartRepository {
     LogUtils.methodIn();
     final idx = _entities.indexWhere((e) => e.id == entity.id);
     if (idx != -1) {
-      _entities.removeAt(idx);
       await db.deleteCart(entity.id);
+      _entities = await db.getEntities();
     } else {
       throw Exception();
     }
@@ -56,6 +59,24 @@ class CartRepositoryImpl extends CartRepository {
     LogUtils.methodIn();
     if (_entities.map((e) => e.id).contains(entity.id)) {
       await db.insertCart(entity);
+      _entities = await db.getEntities();
+    } else {
+      throw Exception();
+    }
+    LogUtils.methodOut();
+  }
+
+  @override
+  Future<void> deleteItemFromCart(
+    CartEntity entity,
+    CartItemEntity cartItemEntity,
+  ) async {
+    LogUtils.methodIn(message: "_entities.length: ${_entities.length}");
+    final idx = _entities.indexWhere((e) => e.id == entity.id);
+    if (idx != -1) {
+      await db.deleteCartItem(entity.id, cartItemEntity.id);
+      _entities = await db.getEntities();
+      LogUtils.e("[After] _entities.length: ${_entities.length}");
     } else {
       throw Exception();
     }

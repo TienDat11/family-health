@@ -9,8 +9,10 @@ part 'order_technician_model.g.dart';
 @freezed
 class OrderTechnicianModel with _$OrderTechnicianModel {
   factory OrderTechnicianModel({
-    required String id,
-    required String orderId,
+    @JsonKey(name: "_id") required String id,
+    required String technicianStatus,
+    @JsonKey(name: "schedule") required DateTime schedule,
+    @JsonKey(name: "serveTime") required String serveTime,
     @JsonKey(name: "technicianId") required TechnicianModel technician,
   }) = _OrderTechnicianModel;
 

@@ -5,13 +5,21 @@ mixin UICartComboItemInterface {
 }
 
 class UiCartComboItem extends StatelessWidget {
-  final ComboEntity entity;
+  final CartEntity entity;
   final Function(CartItemEntity)? onEditPressed;
+  final Function(CartEntity)? onDeletePressed;
+  final Function(CartEntity, CartItemEntity)? onDeleteItemPressed;
+  final Function(CartEntity, bool) onSelected;
+  final Function(CartItemEntity, bool) onItemSelected;
 
   const UiCartComboItem({
     super.key,
     this.onEditPressed,
+    this.onDeletePressed,
+    this.onDeleteItemPressed,
     required this.entity,
+    required this.onSelected,
+    required this.onItemSelected,
   });
 
   @override
@@ -36,8 +44,11 @@ class UiCartComboItem extends StatelessWidget {
             child: Row(
               children: [
                 UICheckboxButton(
-                  isSelected: true,
+                  isSelected: entity.items.every((e) => e.isSelected),
                   color: UIColors.white,
+                  onChanged: (bool newVal) {
+                    onSelected.call(entity, newVal);
+                  },
                 ),
                 SizedBox(width: UISizes.square.r12),
                 UIText(
@@ -48,34 +59,24 @@ class UiCartComboItem extends StatelessWidget {
                 ),
                 const Spacer(),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    onDeletePressed?.call(entity);
+                  },
                   child: SvgPicture.asset(UISvgs.deleteSvg),
                 )
               ],
             ),
           ),
-          ListView.separated(
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemBuilder: (_, idx) {
-              return Padding(
-                padding: EdgeInsets.all(UISizes.square.r12),
-                child: UiCartComboServiceItem(
-                  onEditPressed: () {
-                    // onEditPressed?.call(entity);
-                  },
-                ),
-              );
-            },
-            separatorBuilder: (_, __) {
-              return Divider(
-                color: UIColors.enableBorder,
-                height: UISizes.height.h1,
-              );
-            },
-            itemCount: 3,
-          ),
+          Container(
+            padding: EdgeInsets.all(UISizes.square.r12),
+            child: UiCartComboServiceItem(
+              entity: entity,
+              cartItem: entity.items.firstOrNull,
+              onEditPressed: () {
+                // onEditPressed?.call(entity);
+              },
+            ),
+          )
         ],
       ),
     );

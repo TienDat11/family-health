@@ -130,6 +130,7 @@
   "status": "Trạng thái",
   "all": "Tất cả",
   "received": "Đã tiếp nhận",
+  "prepare": "Đang chuẩn bị",
   "inProgress": "Đang thực hiện",
   "completed": "Hoàn thành",
   "cancelled": "Đã huỷ",

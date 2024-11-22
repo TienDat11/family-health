@@ -27,7 +27,7 @@ class PaymentState extends BaseBlocState {
   });
 
   factory PaymentState.initialize() {
-    return PaymentState(isInitialLoading: false, isLoading: false);
+    return PaymentState(isInitialLoading: true, isLoading: false);
   }
 
   PaymentState copyWith({

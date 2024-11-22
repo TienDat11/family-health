@@ -15,7 +15,7 @@ class FetchComboDetailEvent extends ComboDetailEvent {
 }
 
 class SelectedPackageEvent extends ComboDetailEvent {
-  final String id;
+  final PackageComboEntity entity;
 
-  SelectedPackageEvent({required this.id});
+  SelectedPackageEvent({required this.entity});
 }

@@ -99,15 +99,26 @@ class CartBottomBar extends StatelessWidget {
                   builder: (_, entities) {
                     int totalPrices = 0;
                     for (var e in entities) {
-                      e.items.where((e) {
-                        return e.isSelected;
-                      }).forEach((e) {
-                        totalPrices += MoneyUtils.getTotalServiceMoney(
-                          price: e.option!.price,
-                          discount: e.option!.discount,
-                          amount: e.numOfOption,
-                        );
-                      });
+                      if (e.type == CartType.package) {
+                        e.items.where((e) {
+                          return e.isSelected;
+                        }).forEach((e) {
+                          totalPrices += MoneyUtils.getTotalServiceMoney(
+                            price: e.option!.price,
+                            discount: e.option!.discount,
+                            amount: e.numOfOption,
+                          );
+                        });
+                      } else {
+                        CartItemEntity? item = e.items.firstOrNull;
+                        if (item != null && item.isSelected) {
+                          totalPrices += MoneyUtils.getTotalServiceMoney(
+                            price: item.price,
+                            discount: item.discount,
+                            amount: 1,
+                          );
+                        }
+                      }
                     }
 
                     return UIText(

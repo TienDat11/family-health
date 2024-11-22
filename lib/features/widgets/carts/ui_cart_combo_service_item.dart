@@ -1,18 +1,21 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
-import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class UiCartComboServiceItem extends StatelessWidget {
+  final CartEntity entity;
+  final CartItemEntity? cartItem;
   final VoidCallback? onEditPressed;
 
   const UiCartComboServiceItem({
     super.key,
+    required this.entity,
+    this.cartItem,
     this.onEditPressed,
   });
 
@@ -22,10 +25,9 @@ class UiCartComboServiceItem extends StatelessWidget {
       children: [
         BorderImage.network(
           borderRadius: UISizes.square.r8,
-          heightImage: UISizes.square.r100,
-          widthImage: UISizes.square.r100,
-          url:
-              "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
+          heightImage: UISizes.height.h84,
+          widthImage: UISizes.width.w100,
+          url: entity.thumbnail,
         ),
         SizedBox(width: UISizes.square.r12),
         Expanded(
@@ -35,96 +37,42 @@ class UiCartComboServiceItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                UIText(
+                  title:
+                      "${cartItem?.title.toUpperCase()}\n${cartItem?.numberUse} ${(cartItem?.giveMore != null && cartItem?.giveMore != 0) ? '+ ${cartItem?.giveMore}' : ''} lần sử dụng",
+                  maxLines: 2,
+                  fontWeight: FontWeight.w600,
+                  titleSize: UISizes.font.sp14,
+                  titleColor: UIColors.text,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                SizedBox(height: UISizes.height.h4),
                 Row(
                   children: [
-                    Expanded(
-                      child: UIText(
-                        title: "Gói Massage tháng 90",
-                        maxLines: 1,
-                        fontWeight: FontWeight.w600,
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.text,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    SizedBox(width: UISizes.square.r8),
-                    GestureDetector(
-                      onTap: onEditPressed,
-                      child: SvgPicture.asset(
-                        UISvgs.editSvg,
-                        width: UISizes.square.r24,
-                        height: UISizes.square.r24,
-                        colorFilter: ColorFilter.mode(
-                          UIColors.title,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: UISizes.square.r12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        UIText(
-                          title: "60p",
-                          titleColor: UIColors.title,
-                          titleSize: UISizes.font.sp12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        SizedBox(width: UISizes.square.r8),
-                        UIText(
-                          title: "x1",
-                          titleColor: UIColors.title,
-                          titleSize: UISizes.font.sp12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        SizedBox(width: UISizes.square.r8),
-                        UIText(
-                          title: context.vnd("300.000"),
-                          titleColor: UIColors.primaryColor,
-                          titleSize: UISizes.font.sp12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: UISizes.square.r8),
                     UIText(
-                      title: "08h30 - 09h30 25/07/2024",
+                      title: "${entity.usageTime}p/lần",
                       titleColor: UIColors.title,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,
                     ),
-                    SizedBox(height: UISizes.square.r8),
-                    Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              UISizes.square.r2,
-                            ),
-                          ),
-                          clipBehavior: Clip.hardEdge,
-                          child: CachedNetworkImage(
-                            imageUrl:
-                                "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-                            height: UISizes.square.r16,
-                            width: UISizes.square.r16,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w8),
-                        UIText(
-                          title: "Trần Thị Diễm Quỳnh",
-                          titleColor: UIColors.title,
-                          titleSize: UISizes.font.sp12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ],
+                    SizedBox(width: UISizes.square.r8),
+                    UIText(
+                      title: "Áp dụng cho gói Normal",
+                      titleColor: UIColors.title,
+                      titleSize: UISizes.font.sp12,
+                      fontWeight: FontWeight.w500,
                     ),
                   ],
+                ),
+                SizedBox(height: UISizes.height.h8),
+                UIText(
+                  title: context.vnd(MoneyUtils.getServiceMoney(
+                    price: cartItem?.price ?? 0,
+                    discount: cartItem?.discount ?? 0,
+                  )),
+                  titleColor: UIColors.primaryColor,
+                  titleSize: UISizes.font.sp12,
+                  fontWeight: FontWeight.w600,
                 ),
               ],
             ),

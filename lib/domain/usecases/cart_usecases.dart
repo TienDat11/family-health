@@ -1,6 +1,7 @@
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/repositories/cart_repository.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class InitialCartUseCase extends UseCase<List<CartEntity>> {
   final CartRepository repository;
@@ -10,6 +11,26 @@ class InitialCartUseCase extends UseCase<List<CartEntity>> {
   Future<List<CartEntity>> exec() async {
     await repository.initialize();
     return Future.value(repository.entities);
+  }
+}
+
+class FetchPaymentEntitiesUseCase extends UseCase<List<CartEntity>> {
+  final CartRepository repository;
+  FetchPaymentEntitiesUseCase({required this.repository});
+
+  @override
+  Future<List<CartEntity>> exec() async {
+    await repository.initialize();
+    List<CartEntity> cartEntities = List.unmodifiable(repository.entities);
+    List<CartEntity> results = [];
+    for (var entity in cartEntities) {
+      LogUtils.d("PAYMENT: ${entity.items.any((e) => e.isSelected)}");
+      if (entity.items.any((e) => e.isSelected)) {
+        entity.items = entity.items.where((e) => e.isSelected).toList();
+        results.add(entity);
+      }
+    }
+    return Future.value(results);
   }
 }
 
@@ -30,9 +51,9 @@ class UpdateCartUseCase extends UseCaseParams<List<CartEntity>, CartEntity> {
   UpdateCartUseCase({required this.repository});
 
   @override
-  Future<List<CartEntity>> exec() {
-    repository.updateCart(entity);
-    return Future.value(repository.entities);
+  Future<List<CartEntity>> exec() async {
+    await repository.updateCart(entity);
+    return Future.value(List.unmodifiable(repository.entities));
   }
 
   @override
@@ -48,8 +69,8 @@ class AddToCartUseCase extends UseCaseParams<List<CartEntity>, CartEntity> {
   AddToCartUseCase({required this.repository});
 
   @override
-  Future<List<CartEntity>> exec() {
-    repository.addToCart(entity);
+  Future<List<CartEntity>> exec() async {
+    await repository.addToCart(entity);
     return Future.value(repository.entities);
   }
 
@@ -76,5 +97,30 @@ class DeleteFromCartUseCase
   @override
   void setParams(CartEntity params) {
     entity = params;
+  }
+}
+
+class DeleteItemFromCartUseCase
+    extends UseCaseParams<List<CartEntity>, CartEntity> {
+  final CartRepository repository;
+  late CartEntity entity;
+  late CartItemEntity cartItemEntity;
+
+  DeleteItemFromCartUseCase({required this.repository});
+
+  @override
+  Future<List<CartEntity>> exec() async {
+    await Future.delayed(const Duration(seconds: 1));
+    await repository.deleteItemFromCart(entity, cartItemEntity);
+    return Future.value(repository.entities);
+  }
+
+  @override
+  void setParams(CartEntity params) {
+    entity = params;
+  }
+
+  void setItemParams(CartItemEntity params) {
+    cartItemEntity = params;
   }
 }

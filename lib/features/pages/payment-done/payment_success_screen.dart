@@ -2,6 +2,7 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/order_created_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
@@ -12,10 +13,13 @@ import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
+import 'package:glasses/shared/utils/open_app_utils.dart';
 
 @RoutePage()
 class PaymentSuccessScreen extends StatefulWidget {
-  const PaymentSuccessScreen({super.key});
+  final OrderCreatedEntity entity;
+  const PaymentSuccessScreen({super.key, required this.entity});
 
   @override
   State<PaymentSuccessScreen> createState() => _PaymentSuccessScreenState();
@@ -65,7 +69,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                   const Spacer(),
                   SizedBox(width: UISizes.width.w16),
                   UIText(
-                    title: "457601",
+                    title: "#${widget.entity.promotionCode}",
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
                     titleColor: UIColors.text,
@@ -83,12 +87,22 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                   ),
                   const Spacer(),
                   SizedBox(width: UISizes.width.w16),
-                  UIText(
-                    title: "19:00  20/08/2024",
-                    titleSize: UISizes.font.sp14,
-                    fontWeight: FontWeight.w600,
-                    titleColor: UIColors.text,
-                  ),
+                  if (widget.entity.promotionDate != null)
+                    UIText(
+                      title: DatetimeUtils.formatDateTime(
+                        date: widget.entity.promotionDate!,
+                      ),
+                      titleSize: UISizes.font.sp14,
+                      fontWeight: FontWeight.w600,
+                      titleColor: UIColors.text,
+                    ),
+                  if (widget.entity.promotionDate == null)
+                    UIText(
+                      title: "HH:mm dd/MM/yyyy",
+                      titleSize: UISizes.font.sp14,
+                      fontWeight: FontWeight.w600,
+                      titleColor: UIColors.text,
+                    )
                 ],
               ),
               SizedBox(height: UISizes.height.h12),
@@ -102,25 +116,46 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                   ),
                   const Spacer(),
                   SizedBox(width: UISizes.width.w16),
-                  Image.asset(
-                    UIImages.facebookLogo,
-                    width: UISizes.square.r32,
-                    height: UISizes.square.r32,
-                    fit: BoxFit.contain,
+                  GestureDetector(
+                    onTap: () {
+                      OpenAppUtils.openUrl(
+                        url: "https://www.facebook.com/contact.familyhealth/",
+                      );
+                    },
+                    child: Image.asset(
+                      UIImages.facebookLogo,
+                      width: UISizes.square.r32,
+                      height: UISizes.square.r32,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                   SizedBox(width: UISizes.width.w16),
-                  Image.asset(
-                    UIImages.tiktokLogo,
-                    width: UISizes.square.r32,
-                    height: UISizes.square.r32,
-                    fit: BoxFit.contain,
+                  GestureDetector(
+                    onTap: () {
+                      OpenAppUtils.openUrl(
+                        url: "https://www.tiktok.com/@contact.familyhealth",
+                      );
+                    },
+                    child: Image.asset(
+                      UIImages.tiktokLogo,
+                      width: UISizes.square.r32,
+                      height: UISizes.square.r32,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                   SizedBox(width: UISizes.width.w16),
-                  Image.asset(
-                    UIImages.youtubeLogo,
-                    width: UISizes.square.r32,
-                    height: UISizes.square.r32,
-                    fit: BoxFit.contain,
+                  GestureDetector(
+                    onTap: () {
+                      OpenAppUtils.openUrl(
+                        url: "https://www.youtube.com/@contact.familyhealth",
+                      );
+                    },
+                    child: Image.asset(
+                      UIImages.youtubeLogo,
+                      width: UISizes.square.r32,
+                      height: UISizes.square.r32,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ],
               ),

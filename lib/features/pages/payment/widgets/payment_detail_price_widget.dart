@@ -6,6 +6,7 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class PaymentDetailPriceWidget extends StatelessWidget {
   const PaymentDetailPriceWidget({super.key});
@@ -49,14 +50,25 @@ class PaymentDetailPriceWidget extends StatelessWidget {
                   titleSize: UISizes.font.sp14,
                 ),
               ),
-              UIText(
-                title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: totalBeforePrice,
-                  discount: 0,
-                )),
-                titleColor: UIColors.text,
-                fontWeight: FontWeight.w600,
-                titleSize: UISizes.font.sp14,
+              BlocSelector<PaymentBloc, PaymentState, bool>(
+                selector: (state) => state.isInitialLoading,
+                builder: (_, isInitialLoading) {
+                  if (isInitialLoading) {
+                    return LoadingSkeleton(
+                      height: UISizes.height.h20,
+                      width: UISizes.width.w80,
+                    );
+                  }
+                  return UIText(
+                    title: context.vnd(MoneyUtils.getServiceMoney(
+                      price: totalBeforePrice,
+                      discount: 0,
+                    )),
+                    titleColor: UIColors.text,
+                    fontWeight: FontWeight.w600,
+                    titleSize: UISizes.font.sp14,
+                  );
+                },
               ),
             ],
           ),
@@ -70,14 +82,25 @@ class PaymentDetailPriceWidget extends StatelessWidget {
                   titleSize: UISizes.font.sp14,
                 ),
               ),
-              UIText(
-                title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: promotionPrice,
-                  discount: 0,
-                )),
-                titleColor: UIColors.text,
-                fontWeight: FontWeight.w600,
-                titleSize: UISizes.font.sp14,
+              BlocSelector<PaymentBloc, PaymentState, bool>(
+                selector: (state) => state.isInitialLoading,
+                builder: (_, isInitialLoading) {
+                  if (isInitialLoading) {
+                    return LoadingSkeleton(
+                      height: UISizes.height.h20,
+                      width: UISizes.width.w80,
+                    );
+                  }
+                  return UIText(
+                    title: context.vnd(MoneyUtils.getServiceMoney(
+                      price: promotionPrice,
+                      discount: 0,
+                    )),
+                    titleColor: UIColors.text,
+                    fontWeight: FontWeight.w600,
+                    titleSize: UISizes.font.sp14,
+                  );
+                },
               ),
             ],
           ),
@@ -91,14 +114,25 @@ class PaymentDetailPriceWidget extends StatelessWidget {
                   titleSize: UISizes.font.sp14,
                 ),
               ),
-              UIText(
-                title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: surchargePrice,
-                  discount: 0,
-                )),
-                titleColor: UIColors.text,
-                fontWeight: FontWeight.w600,
-                titleSize: UISizes.font.sp14,
+              BlocSelector<PaymentBloc, PaymentState, bool>(
+                selector: (state) => state.isInitialLoading,
+                builder: (_, isInitialLoading) {
+                  if (isInitialLoading) {
+                    return LoadingSkeleton(
+                      height: UISizes.height.h20,
+                      width: UISizes.width.w80,
+                    );
+                  }
+                  return UIText(
+                    title: context.vnd(MoneyUtils.getServiceMoney(
+                      price: surchargePrice,
+                      discount: 0,
+                    )),
+                    titleColor: UIColors.text,
+                    fontWeight: FontWeight.w600,
+                    titleSize: UISizes.font.sp14,
+                  );
+                },
               ),
             ],
           ),
@@ -112,14 +146,25 @@ class PaymentDetailPriceWidget extends StatelessWidget {
                   titleSize: UISizes.font.sp14,
                 ),
               ),
-              UIText(
-                title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: depositPrice,
-                  discount: 0,
-                )),
-                titleColor: UIColors.text,
-                fontWeight: FontWeight.w600,
-                titleSize: UISizes.font.sp14,
+              BlocSelector<PaymentBloc, PaymentState, bool>(
+                selector: (state) => state.isInitialLoading,
+                builder: (_, isInitialLoading) {
+                  if (isInitialLoading) {
+                    return LoadingSkeleton(
+                      height: UISizes.height.h20,
+                      width: UISizes.width.w80,
+                    );
+                  }
+                  return UIText(
+                    title: context.vnd(MoneyUtils.getServiceMoney(
+                      price: depositPrice,
+                      discount: 0,
+                    )),
+                    titleColor: UIColors.text,
+                    fontWeight: FontWeight.w600,
+                    titleSize: UISizes.font.sp14,
+                  );
+                },
               ),
             ],
           ),
@@ -133,14 +178,25 @@ class PaymentDetailPriceWidget extends StatelessWidget {
                   titleSize: UISizes.font.sp16,
                 ),
               ),
-              UIText(
-                title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: totalPrice,
-                  discount: 0,
-                )),
-                titleColor: UIColors.primaryColor,
-                fontWeight: FontWeight.w700,
-                titleSize: UISizes.font.sp18,
+              BlocSelector<PaymentBloc, PaymentState, bool>(
+                selector: (state) => state.isInitialLoading,
+                builder: (_, isInitialLoading) {
+                  if (isInitialLoading) {
+                    return LoadingSkeleton(
+                      height: UISizes.height.h24,
+                      width: UISizes.width.w80,
+                    );
+                  }
+                  return UIText(
+                    title: context.vnd(MoneyUtils.getServiceMoney(
+                      price: totalPrice,
+                      discount: 0,
+                    )),
+                    titleColor: UIColors.primaryColor,
+                    fontWeight: FontWeight.w700,
+                    titleSize: UISizes.font.sp18,
+                  );
+                },
               ),
             ],
           ),

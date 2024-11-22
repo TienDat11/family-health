@@ -9,6 +9,7 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class PaymentDetailMethodWidget extends StatelessWidget {
   final PaymentBloc bloc;
@@ -20,6 +21,58 @@ class PaymentDetailMethodWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isInitialLoading = context.select<PaymentBloc, bool>(
+      (b) => b.state.isInitialLoading,
+    );
+
+    if (isInitialLoading) {
+      return Container(
+        color: UIColors.white,
+        width: double.infinity,
+        padding: EdgeInsets.all(UISizes.square.r16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                UIText(
+                  title: context.paymentMethod,
+                  titleSize: UISizes.font.sp16,
+                  fontWeight: FontWeight.w600,
+                  titleColor: UIColors.text,
+                ),
+                const Spacer(),
+                SizedBox(width: UISizes.square.r8),
+                GestureDetector(
+                  onTap: () {
+                    context.router.push(const PaymentMethodRoute());
+                  },
+                  child: UIText(
+                    title: context.changePaymentMethod,
+                    titleSize: UISizes.font.sp14,
+                    fontWeight: FontWeight.w400,
+                    titleColor: UIColors.primaryColor,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: UISizes.square.r12),
+            LoadingSkeleton(
+              height: UISizes.height.h52,
+              width: double.maxFinite,
+              borderRadius: UISizes.square.r8,
+            ),
+            SizedBox(height: UISizes.square.r12),
+            LoadingSkeleton(
+              height: UISizes.height.h16,
+              width: double.maxFinite,
+              borderRadius: UISizes.square.r8,
+            ),
+          ],
+        ),
+      );
+    }
+
     final UserBankEntity? bank = context.select<PaymentBloc, UserBankEntity?>(
       (b) => b.state.bank,
     );

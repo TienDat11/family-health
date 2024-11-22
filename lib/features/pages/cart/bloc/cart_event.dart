@@ -39,3 +39,17 @@ class DeleteFromCartEvent extends CartEvent {
     this.onFailure,
   });
 }
+
+class DeleteItemFromCartEvent extends CartEvent {
+  final CartEntity cartEntity;
+  final CartItemEntity cartItemEntity;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
+
+  DeleteItemFromCartEvent({
+    required this.cartEntity,
+    required this.cartItemEntity,
+    this.onSuccess,
+    this.onFailure,
+  });
+}

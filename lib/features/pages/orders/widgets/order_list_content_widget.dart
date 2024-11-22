@@ -50,19 +50,24 @@ class OrderListContentWidget extends StatelessWidget {
     );
 
     if (entities.isNotEmpty) {
-      return ListView.separated(
-        padding: EdgeInsets.all(UISizes.square.r16),
-        itemBuilder: (_, __) {
-          return OrderItem(
-            onItemPressed: () {
-              context.router.push(const OrderDetailRoute());
-            },
-          );
-        },
-        separatorBuilder: (_, __) {
-          return SizedBox(height: UISizes.height.h16);
-        },
-        itemCount: entities.length,
+      return RefreshIndicator(
+        onRefresh: _onRefresh,
+        child: ListView.separated(
+          padding: EdgeInsets.all(UISizes.square.r16),
+          itemBuilder: (_, idx) {
+            final entity = entities.elementAt(idx);
+            return OrderItem(
+              entity: entity,
+              onItemPressed: () {
+                context.router.push(OrderDetailRoute(id: entity.id));
+              },
+            );
+          },
+          separatorBuilder: (_, __) {
+            return SizedBox(height: UISizes.height.h16);
+          },
+          itemCount: entities.length,
+        ),
       );
     }
 

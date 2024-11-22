@@ -15,6 +15,8 @@ class CartEntity {
   final String? thumbnail;
   final CartType type;
   List<CartItemEntity> items;
+  // combo
+  final int usageTime;
 
   CartEntity({
     required this.id,
@@ -22,6 +24,7 @@ class CartEntity {
     this.thumbnail,
     required this.type,
     this.items = const [],
+    this.usageTime = 0,
   });
 
   @override
@@ -34,11 +37,17 @@ class CartItemEntity {
   final String id;
   final String? thumbnail;
   final String title;
+  // package
   CartItemOptionEntity? option;
   int numOfOption;
   DateTime? bookingTime;
   TechnicianEntity? technician;
   bool isSelected;
+  // combo
+  int price;
+  int discount;
+  int numberUse;
+  int giveMore;
 
   bool get isEnabled {
     return (option != null) && (bookingTime != null) && (technician != null);
@@ -53,6 +62,10 @@ class CartItemEntity {
     this.technician,
     this.numOfOption = 0,
     this.isSelected = false,
+    this.price = 0,
+    this.discount = 0,
+    this.numberUse = 0,
+    this.giveMore = 0,
   });
 
   @override
