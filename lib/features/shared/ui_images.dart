@@ -27,4 +27,15 @@ class UIImages {
   static const String walletIcon = "assets/images/ic_wallet.png";
   static const String walletBanner = "assets/images/banner_wallet.png";
   static const String defaultImage = "assets/images/image_default.png";
+
+  // technician
+  static const String walletManagement = "assets/images/wallet_management.png";
+  static const String complaintManagement =
+      "assets/images/complaint_management.png";
+  static const String orderManagement = "assets/images/order_management.png";
+  static const String reviewManagement = "assets/images/review_management.png";
+  static const String statisticManagement =
+      "assets/images/statictis_management.png";
+  static const String transactionManagement =
+      "assets/images/transaction_history.png";
 }

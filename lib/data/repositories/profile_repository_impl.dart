@@ -3,6 +3,7 @@ import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/requests/change_password_params.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/profile_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -23,6 +24,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
     Response response = await client.get(ApiEndpoints.profile);
     LogUtils.d("[DATA]:: ${response.data}");
     profile = UserModel.fromJson(response.data);
+    localStorage.setProfileRole(UserType.fromValue(profile.role));
     localStorage.setProfileId(profile.id);
     return profile;
   }

@@ -1,5 +1,7 @@
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class StorageRepositoryImpl extends StorageRepository {
@@ -41,6 +43,7 @@ class StorageRepositoryImpl extends StorageRepository {
     clearAccessToken();
     clearProfileId();
     clearRefreshToken();
+    clearProfileRole();
   }
 
   @override
@@ -66,5 +69,27 @@ class StorageRepositoryImpl extends StorageRepository {
   @override
   void clearRefreshToken() {
     preferences.setString(kRefreshTokenKey, Constants.kEmpty);
+  }
+
+  // kProfileRole
+  final String kProfileRoleKey = 'PROFILE_ROLE_KEY';
+
+  @override
+  void clearProfileRole() {
+    preferences.setString(kProfileRoleKey, Constants.kEmpty);
+  }
+
+  @override
+  UserType getProfileRole() {
+    final String? userType = preferences.getString(kProfileRoleKey);
+    if (userType.isNullOrEmpty) {
+      return UserType.client;
+    }
+    return UserType.fromValue(userType!);
+  }
+
+  @override
+  void setProfileRole(UserType type) {
+    preferences.setString(kProfileRoleKey, type.value);
   }
 }

@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/data/data_locator.dart';
+import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
@@ -9,6 +12,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 @RoutePage()
 class MainScreen extends StatefulWidget {
@@ -20,13 +24,19 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   late CartBloc _cartBloc;
+  late StorageRepository _storage;
+  late UserType _userType;
   @override
   void initState() {
     _cartBloc = featureLocator.get<CartBloc>();
+    _storage = dataLocator.get<StorageRepository>();
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _cartBloc.add(InitializeCartEvent());
-    });
+    _userType = _storage.getProfileRole();
+    if (_userType == UserType.client) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _cartBloc.add(InitializeCartEvent());
+      });
+    }
   }
 
   final List<PageRouteInfo<dynamic>> authRoutes = [
@@ -37,8 +47,61 @@ class _MainScreenState extends State<MainScreen> {
     const ProfileRoute()
   ];
 
+  final List<PageRouteInfo<dynamic>> technicianRoutes = [
+    const TechnicianHomeRoute(),
+    const OrderRoute(),
+    const ProfileRoute()
+  ];
+
   @override
   Widget build(BuildContext context) {
+    LogUtils.d("_userType: $_userType");
+    if (_userType == UserType.technician) {
+      return BaseView(
+        body: AutoTabsScaffold(
+          routes: technicianRoutes,
+          bottomNavigationBuilder: (context, tabRouter) {
+            return BottomNavigationBar(
+              backgroundColor: UIColors.white,
+              fixedColor: UIColors.white,
+              enableFeedback: false,
+              type: BottomNavigationBarType.fixed,
+              useLegacyColorScheme: false,
+              selectedLabelStyle: TextStyle(
+                fontSize: UISizes.font.sp10,
+                fontWeight: FontWeight.w500,
+                color: UIColors.primaryColor,
+              ),
+              unselectedLabelStyle: TextStyle(
+                fontSize: UISizes.font.sp10,
+                fontWeight: FontWeight.w400,
+                color: UIColors.title,
+              ),
+              onTap: tabRouter.setActiveIndex,
+              currentIndex: tabRouter.activeIndex,
+              items: <BottomNavigationBarItem>[
+                BottomNavigationBarItem(
+                  activeIcon: SvgPicture.asset(UISvgs.homeOnSvg),
+                  icon: SvgPicture.asset(UISvgs.homeOffSvg),
+                  label: context.home,
+                ),
+                BottomNavigationBarItem(
+                  activeIcon: SvgPicture.asset(UISvgs.bagOnSvg),
+                  icon: SvgPicture.asset(UISvgs.bagOffSvg),
+                  label: context.orders,
+                ),
+                BottomNavigationBarItem(
+                  activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
+                  icon: SvgPicture.asset(UISvgs.profileOffSvg),
+                  label: context.profile,
+                ),
+              ],
+            );
+          },
+        ),
+      );
+    }
+
     return BaseView.bloc(
       bloc: _cartBloc,
       body: AutoTabsScaffold(

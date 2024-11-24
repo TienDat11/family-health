@@ -105,33 +105,41 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                 ],
               ),
             ),
-            SizedBox(width: UISizes.width.w12),
-            BlocSelector<CartBloc, CartState, int>(
-              selector: (state) => state.entities.length,
-              builder: (_, numOfItems) {
-                return Stack(
-                  children: [
-                    UIIconButton(
-                      onPressed: onOpenCart,
-                      child: Align(child: SvgPicture.asset(UISvgs.cartSvg)),
-                    ),
-                    Visibility(
-                      visible: numOfItems != 0,
-                      child: UIBadge(numOfItems: numOfItems),
-                    ),
-                  ],
-                );
-              },
-            ),
-            SizedBox(width: UISizes.width.w12),
-            UIIconButton(
-              onPressed: onOpenNotification,
-              child: Stack(
+            if (onOpenCart != null)
+              Row(children: [
+                SizedBox(width: UISizes.width.w12),
+                BlocSelector<CartBloc, CartState, int>(
+                  selector: (state) => state.entities.length,
+                  builder: (_, numOfItems) {
+                    return Stack(
+                      children: [
+                        UIIconButton(
+                          onPressed: onOpenCart,
+                          child: Align(child: SvgPicture.asset(UISvgs.cartSvg)),
+                        ),
+                        Visibility(
+                          visible: numOfItems != 0,
+                          child: UIBadge(numOfItems: numOfItems),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ]),
+            if (onOpenNotification != null)
+              Row(
                 children: [
-                  Align(child: SvgPicture.asset(UISvgs.notificationSvg)),
+                  SizedBox(width: UISizes.width.w12),
+                  UIIconButton(
+                    onPressed: onOpenNotification,
+                    child: Stack(
+                      children: [
+                        Align(child: SvgPicture.asset(UISvgs.notificationSvg)),
+                      ],
+                    ),
+                  )
                 ],
               ),
-            )
           ],
         ),
       ),

@@ -9,7 +9,10 @@ class ApiClient {
 
   ApiClient({required this.storage}) {
     _dio = Dio();
+    _settingDefaultHeaders();
+  }
 
+  void _settingDefaultHeaders() {
     Map<String, dynamic> headers = {};
     headers[Headers.contentTypeHeader] = 'application/json';
     headers[Headers.acceptHeader] = 'application/json';
@@ -39,6 +42,7 @@ class ApiClient {
     LogUtils.d("[GET]::[BASE_URL=${_dio.options.baseUrl}]");
     LogUtils.d("[GET]::[HEADERS=${_dio.options.headers}]");
     try {
+      _settingDefaultHeaders();
       final response = await _dio.get(
         url,
         queryParameters: queryParameters,
@@ -69,6 +73,7 @@ class ApiClient {
     LogUtils.d("[POST]::[BASE_URL=${_dio.options.baseUrl}]");
     LogUtils.d("[POST]::[HEADERS=${_dio.options.headers}]");
     try {
+      _settingDefaultHeaders();
       final response = await _dio.post(
         uri,
         data: data,
@@ -99,6 +104,7 @@ class ApiClient {
     LogUtils.d("[PUT]::[BASE_URL=${_dio.options.baseUrl}]");
     LogUtils.d("[PUT]::[HEADERS=${_dio.options.headers}]");
     try {
+      _settingDefaultHeaders();
       final response = await _dio.put(
         uri,
         data: data,
@@ -129,6 +135,7 @@ class ApiClient {
     LogUtils.d("[PATCH]::[BASE_URL=${_dio.options.baseUrl}]");
     LogUtils.d("[PATCH]::[HEADERS=${_dio.options.headers}]");
     try {
+      _settingDefaultHeaders();
       final response = await _dio.patch(
         uri,
         data: data,

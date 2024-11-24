@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/pages/combo-detail/combo_detail_screen.dart';
+import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -93,8 +94,10 @@ class AppRouter extends RootStackRouter {
         page: MainRoute.page,
         path: "/m",
         children: [
+          AutoRoute(page: TechnicianHomeRoute.page, path: 'technician_home'),
           AutoRoute(page: HomeRoute.page, path: 'home'),
           AutoRoute(page: ServiceListRoute.page, path: 'services/:type'),
+          AutoRoute(page: TechnicianOrderRoute.page, path: 'technician_orders'),
           AutoRoute(page: OrderRoute.page, path: 'orders'),
           AutoRoute(page: NotificationRoute.page, path: 'notifications'),
           AutoRoute(page: ChatRoute.page, path: 'chats'),

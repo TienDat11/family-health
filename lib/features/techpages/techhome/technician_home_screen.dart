@@ -1,0 +1,83 @@
+import 'package:auto_route/annotations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/features/enums/enums.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
+import 'package:glasses/features/techpages/techhome/widgets/technician_feature_widget.dart';
+import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/headers/common_header.dart';
+import 'package:glasses/features/widgets/labels/ui_text.dart';
+
+@RoutePage()
+class TechnicianHomeScreen extends StatefulWidget {
+  const TechnicianHomeScreen({super.key});
+
+  @override
+  State<TechnicianHomeScreen> createState() => _TechnicianHomeScreenState();
+}
+
+class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
+  late TechnicianHomeBloc _bloc;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<TechnicianHomeBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(InitialTechnicianHomeEvent());
+    });
+  }
+
+  void openNotificationScreen() {}
+
+  @override
+  Widget build(BuildContext context) {
+    return BaseView.bloc(
+      bloc: _bloc,
+      header: BlocSelector<TechnicianHomeBloc, TechnicianHomeState, UserModel?>(
+        selector: (state) => state.profile,
+        builder: (context, profile) {
+          return CommonHeader<TechnicianHomeBloc>(
+            profile: profile,
+            onOpenNotification: openNotificationScreen,
+          );
+        },
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+            child: UIText(
+              title: "Đối tác của Family Health",
+              titleSize: UISizes.font.sp12,
+              titleColor: UIColors.primaryColor,
+            ),
+          ),
+          SizedBox(height: UISizes.height.h8),
+          GridView.builder(
+            shrinkWrap: true,
+            padding: EdgeInsets.all(UISizes.square.r8),
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisExtent: UISizes.height.h154 + UISizes.height.h16,
+            ),
+            itemCount: TechnicianManagementType.values.length,
+            itemBuilder: (context, index) {
+              return TechnicianFeatureWidget(
+                type: TechnicianManagementType.values.elementAt(index),
+                onPressed: (type) {},
+                numOfItems: (index == 0) ? 2 : 0,
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}

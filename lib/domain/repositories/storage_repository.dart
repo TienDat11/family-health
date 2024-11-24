@@ -1,3 +1,5 @@
+import 'package:glasses/domain/enums/user_type.dart';
+
 abstract class StorageRepository {
   String? getAccessToken();
   String? getRefreshToken();
@@ -8,5 +10,8 @@ abstract class StorageRepository {
   void clearProfileId();
   void clearAccessToken();
   void clearRefreshToken();
+  UserType getProfileRole();
+  void setProfileRole(UserType type);
+  void clearProfileRole();
   void clear();
 }

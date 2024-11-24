@@ -1,0 +1,30 @@
+part of 'technician_home_bloc.dart';
+
+class TechnicianHomeState extends BaseBlocState {
+  final UserModel? profile;
+
+  TechnicianHomeState({
+    super.errorMessage,
+    super.isInitialLoading,
+    super.isLoading,
+    this.profile,
+  });
+
+  factory TechnicianHomeState.initialize() {
+    return TechnicianHomeState(isInitialLoading: true);
+  }
+
+  TechnicianHomeState copyWith({
+    String? errorMessage,
+    bool? isInitialLoading,
+    bool? isLoading,
+    UserModel? profile,
+  }) {
+    return TechnicianHomeState(
+      errorMessage: errorMessage ?? this.errorMessage,
+      isInitialLoading: isInitialLoading ?? this.isInitialLoading,
+      isLoading: isLoading ?? this.isLoading,
+      profile: profile ?? this.profile,
+    );
+  }
+}

@@ -23,6 +23,8 @@ import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/pages/technicians/bloc/expertise_technician_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
+import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
+import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 
 final featureLocator = GetIt.instance;
 
@@ -38,9 +40,16 @@ void setupFeatureLocator() {
     ),
   );
 
+  featureLocator.registerFactory<TechnicianHomeBloc>(
+    () => TechnicianHomeBloc(
+      fetchProfile: domainLocator(),
+    ),
+  );
+
   featureLocator.registerFactory<SplashBloc>(
     () => SplashBloc(
       localStorage: dataLocator(),
+      fetchProfile: dataLocator(),
       fetchRefreshToken: domainLocator(),
     ),
   );
@@ -48,6 +57,7 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<SignInBloc>(
     () => SignInBloc(
       loginUseCase: domainLocator(),
+      fetchProfile: domainLocator(),
     ),
   );
 
@@ -139,6 +149,10 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<OrderBloc>(
     () => OrderBloc(fetchOrders: domainLocator()),
+  );
+
+  featureLocator.registerFactory<TechnicianOrderBloc>(
+    () => TechnicianOrderBloc(fetchOrders: domainLocator()),
   );
 
   featureLocator.registerFactory<OrderDetailBloc>(

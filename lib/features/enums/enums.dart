@@ -9,3 +9,12 @@ enum FormValidation {
   invalidReferral,
   invalidFullName,
 }
+
+enum TechnicianManagementType {
+  order,
+  transaction,
+  review,
+  complaint,
+  wallet,
+  statistic,
+}
