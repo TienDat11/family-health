@@ -274,6 +274,7 @@ class _SignInScreenState extends State<SignInScreen>
   void onSignUpNowPressed() {
     LogUtils.methodIn();
     context.router.push(const SignUpRoute());
+    context.router.push(const UserTypeRoute());
   }
 
   /// - MARK: Validation

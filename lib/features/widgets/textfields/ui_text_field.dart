@@ -7,6 +7,7 @@ class UITextField extends StatefulWidget {
   final TextEditingController? controller;
   final String? errorMessage;
   final bool enabled;
+  final int? maxLines;
 
   const UITextField({
     super.key,
@@ -16,6 +17,7 @@ class UITextField extends StatefulWidget {
     this.controller,
     this.errorMessage,
     this.enabled = true,
+    this.maxLines = 1,
   });
 
   @override
@@ -54,6 +56,7 @@ class _UITextFieldState extends State<UITextField> {
       runSpacing: UISizes.height.h4,
       children: [
         TextField(
+          maxLines: widget.maxLines,
           enabled: widget.enabled,
           controller: _controller,
           maxLength: 60,

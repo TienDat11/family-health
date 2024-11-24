@@ -20,9 +20,9 @@ import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
 import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
-import 'package:glasses/features/pages/technicians/bloc/expertise_technician_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
+import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 
@@ -139,8 +139,8 @@ void setupFeatureLocator() {
     ),
   );
 
-  featureLocator.registerFactory<ExpertiseTechnicianBloc>(
-    () => ExpertiseTechnicianBloc(fetchTechnicians: domainLocator()),
+  featureLocator.registerFactory<TechnicianSignUpBloc>(
+    () => TechnicianSignUpBloc(fetchTechnicians: domainLocator()),
   );
 
   featureLocator.registerFactory<PaymentAddressBloc>(

@@ -1,4 +1,4 @@
-enum OTPScreenType { registration, forgot }
+enum OTPScreenType { registration, forgot, technician }
 
 enum FormValidation {
   empty,

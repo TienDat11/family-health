@@ -10,8 +10,10 @@ class DatetimePickerDialog extends BaseDialog {
   late DateRangePickerController _controller;
   DatetimePickerDialogDelegate? delegate;
   late DateTime initialSelectedDate;
+  late bool enablePastDates;
   DatetimePickerDialog({
     required this.initialSelectedDate,
+    this.enablePastDates = false,
   }) {
     _controller = DateRangePickerController();
   }
@@ -57,8 +59,9 @@ class DatetimePickerDialog extends BaseDialog {
             backgroundColor: UIColors.white,
             todayHighlightColor: Colors.transparent,
             selectionColor: UIColors.primary,
-            enablePastDates: false,
+            enablePastDates: enablePastDates,
             initialSelectedDate: initialSelectedDate,
+            minDate: DateTime(1900, 01, 01),
             headerStyle: DateRangePickerHeaderStyle(
               backgroundColor: UIColors.white,
             ),
