@@ -49,7 +49,7 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<PageRouteInfo<dynamic>> technicianRoutes = [
     const TechnicianHomeRoute(),
-    const OrderRoute(),
+    const TechnicianOrderRoute(),
     const ProfileRoute()
   ];
 

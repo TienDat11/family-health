@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/feature_locator.dart';
-import 'package:glasses/features/pages/orders/widgets/order_list_content_widget.dart';
 import 'package:glasses/features/pages/orders/widgets/order_search_widget.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
+import 'package:glasses/features/techpages/techorder/widgets/technician_order_list_content_widget.dart';
 import 'package:glasses/features/techpages/techorder/widgets/technician_order_tabbar_widget.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
@@ -57,7 +57,7 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen> {
             },
           ),
           Expanded(
-            child: OrderListContentWidget(
+            child: TechnicianOrderListContentWidget(
               onRefresh: () async {
                 _bloc.add(RefreshOrderListEvent());
               },

@@ -72,18 +72,16 @@ class TechnicianOrderBloc
     Emitter<TechnicianOrderState> emit,
   ) async {
     LogUtils.methodIn();
+    emit(state.copyWith(tabSelected: event.status));
     if (state.mapEntities[event.status] == null ||
         state.mapEntities[event.status]!.isEmpty) {
       try {
         fetchOrders.setParams(event.status);
         List<OrderEntity> orders = await fetchOrders.exec();
-        emit(state.copyWith(entities: orders, tabSelected: event.status));
+        emit(state.copyWith(entities: orders));
       } catch (e) {
         LogUtils.e(e.toString());
-        emit(state.copyWith(tabSelected: event.status));
       }
-    } else {
-      emit(state.copyWith(tabSelected: event.status));
     }
     LogUtils.methodOut();
   }
