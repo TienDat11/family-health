@@ -65,4 +65,24 @@ class OrderRepositoryImpl extends OrderRepository {
     );
     return OrderCreatedModel.fromJson(response.data as Map<String, dynamic>);
   }
+
+  @override
+  Future<ApiListResponse<OrderModel>> getStatusTechnicianOrders({
+    required OrderStatus status,
+  }) async {
+    Map<String, dynamic> queryParameters = {};
+    if (status != OrderStatus.all) {
+      queryParameters['orderStatus'] = status.value;
+    }
+    Response response = await client.get(
+      ApiEndpoints.technicianOrders,
+      queryParameters: queryParameters,
+    );
+    final responseResult = ApiListResponse.fromJson(
+      response.data,
+      (json) => OrderModel.fromJson(json as Map<String, dynamic>),
+    );
+    _totalElements = responseResult.totalElements;
+    return responseResult;
+  }
 }

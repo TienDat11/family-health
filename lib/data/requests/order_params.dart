@@ -36,11 +36,13 @@ class OrderParams {
 
 class OrderPackageParams {
   final String packageId;
+  final bool isNumberLucky;
   final String? voucherId;
   final List<OrderServiceParams> orderServices;
 
   OrderPackageParams({
     required this.packageId,
+    this.isNumberLucky = true,
     this.voucherId,
     this.orderServices = const [],
   });
@@ -48,6 +50,7 @@ class OrderPackageParams {
   Map<String, dynamic> toJson() {
     return {
       'packageId': packageId,
+      'isNumberLucky': isNumberLucky,
       'voucherId': voucherId,
       'listOrderService': orderServices.map((e) {
         return e.toJson();

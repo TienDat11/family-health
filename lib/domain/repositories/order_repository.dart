@@ -12,4 +12,9 @@ abstract class OrderRepository {
   });
   Future<OrderModel> getOrderBy({required String id});
   Future<OrderCreatedModel> createOrder(OrderParams params);
+
+  // technicians
+  Future<ApiListResponse<OrderModel>> getStatusTechnicianOrders({
+    required OrderStatus status,
+  });
 }

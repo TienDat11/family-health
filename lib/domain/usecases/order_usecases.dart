@@ -27,6 +27,27 @@ class FetchOrderListUseCase
   }
 }
 
+class FetchTechnicianOrderListUseCase
+    extends UseCaseParams<List<OrderEntity>, OrderStatus> {
+  final OrderRepository repository;
+
+  FetchTechnicianOrderListUseCase({required this.repository});
+
+  late OrderStatus status;
+
+  @override
+  Future<List<OrderEntity>> exec() async {
+    ApiListResponse<OrderModel> response =
+        await repository.getStatusTechnicianOrders(status: status);
+    return response.items.map((e) => e.toListEntity()).toList();
+  }
+
+  @override
+  void setParams(OrderStatus params) {
+    status = params;
+  }
+}
+
 class FetchOrderDetailUseCase extends UseCaseParams<OrderEntity, String> {
   final OrderRepository repository;
 

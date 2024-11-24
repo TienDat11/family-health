@@ -14,7 +14,7 @@ part 'technician_order_state.dart';
 
 class TechnicianOrderBloc
     extends BaseBloc<TechnicianOrderEvent, TechnicianOrderState> {
-  final FetchOrderListUseCase fetchOrders;
+  final FetchTechnicianOrderListUseCase fetchOrders;
   TechnicianOrderBloc({
     required this.fetchOrders,
   }) : super(TechnicianOrderState.initialize()) {
