@@ -609,10 +609,17 @@ class OrderRoute extends _i48.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i22.PaymentAddressScreen]
-class PaymentAddressRoute extends _i48.PageRouteInfo<void> {
-  const PaymentAddressRoute({List<_i48.PageRouteInfo>? children})
-      : super(
+class PaymentAddressRoute extends _i48.PageRouteInfo<PaymentAddressRouteArgs> {
+  PaymentAddressRoute({
+    _i49.Key? key,
+    String? id,
+    List<_i48.PageRouteInfo>? children,
+  }) : super(
           PaymentAddressRoute.name,
+          args: PaymentAddressRouteArgs(
+            key: key,
+            id: id,
+          ),
           initialChildren: children,
         );
 
@@ -621,9 +628,30 @@ class PaymentAddressRoute extends _i48.PageRouteInfo<void> {
   static _i48.PageInfo page = _i48.PageInfo(
     name,
     builder: (data) {
-      return const _i22.PaymentAddressScreen();
+      final args = data.argsAs<PaymentAddressRouteArgs>(
+          orElse: () => const PaymentAddressRouteArgs());
+      return _i22.PaymentAddressScreen(
+        key: args.key,
+        id: args.id,
+      );
     },
   );
+}
+
+class PaymentAddressRouteArgs {
+  const PaymentAddressRouteArgs({
+    this.key,
+    this.id,
+  });
+
+  final _i49.Key? key;
+
+  final String? id;
+
+  @override
+  String toString() {
+    return 'PaymentAddressRouteArgs{key: $key, id: $id}';
+  }
 }
 
 /// generated route for

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
 import 'package:glasses/data/models/address_model.dart';
+import 'package:glasses/data/requests/address_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/repositories/address_repository.dart';
 
@@ -20,6 +21,15 @@ class AddressRepositoryImpl extends AddressRepository {
 
   @override
   int get totalElements => _totalElements;
+
+  @override
+  Future<AddressModel> createAddress({required AddressParams params}) async {
+    Response response = await client.post(
+      ApiEndpoints.addresses,
+      data: params.toJson(),
+    );
+    return AddressModel.fromJson(response.data as Map<String, dynamic>);
+  }
 
   @override
   Future<AddressModel> getAddressBy({required String id}) async {

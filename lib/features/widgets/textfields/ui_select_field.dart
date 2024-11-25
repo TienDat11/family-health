@@ -5,7 +5,7 @@ typedef OnSelectFieldPressed = void Function();
 class UISelectField extends StatefulWidget {
   final OnValidated? validator;
   final String? placeholder;
-  final TextEditingController? controller;
+  final String? value;
   final OnSelectFieldPressed? onPressed;
 
   const UISelectField({
@@ -13,7 +13,7 @@ class UISelectField extends StatefulWidget {
     this.onPressed,
     this.validator,
     this.placeholder,
-    this.controller,
+    this.value,
   });
 
   @override
@@ -21,6 +21,14 @@ class UISelectField extends StatefulWidget {
 }
 
 class _UISelectFieldState extends State<UISelectField> {
+  @override
+  void didUpdateWidget(covariant UISelectField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.value != widget.value) {
+      setState(() {});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -40,13 +48,25 @@ class _UISelectFieldState extends State<UISelectField> {
         ),
         child: Row(
           children: [
-            UIText(
-              title: widget.placeholder ?? context.choose,
-              titleColor: UIColors.hint,
-              fontWeight: FontWeight.w500,
-              titleSize: UISizes.font.sp14,
-            ),
-            const Spacer(),
+            if (widget.value.isNullOrEmpty)
+              Expanded(
+                child: UIText(
+                  title: widget.placeholder ?? context.choose,
+                  titleColor: UIColors.hint,
+                  fontWeight: FontWeight.w500,
+                  titleSize: UISizes.font.sp14,
+                ),
+              ),
+            if (!widget.value.isNullOrEmpty)
+              Expanded(
+                child: UIText(
+                  title: widget.value!,
+                  titleColor: UIColors.text,
+                  fontWeight: FontWeight.w500,
+                  titleSize: UISizes.font.sp14,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             SizedBox(width: UISizes.square.r12),
             Container(
               height: UISizes.height.h24,

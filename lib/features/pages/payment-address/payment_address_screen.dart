@@ -19,14 +19,18 @@ mixin _PaymentAddressScreenStateInterface {
 
 @RoutePage()
 class PaymentAddressScreen extends StatefulWidget {
-  const PaymentAddressScreen({super.key});
+  final String? id;
+  const PaymentAddressScreen({
+    super.key,
+    this.id,
+  });
 
   @override
   State<PaymentAddressScreen> createState() => _PaymentAddressScreenState();
 }
 
 class _PaymentAddressScreenState extends State<PaymentAddressScreen>
-    with _PaymentAddressScreenStateInterface {
+    with _PaymentAddressScreenStateInterface, PaymentAddressAddDialogDelegate {
   late PaymentAddressBloc _bloc;
 
   @override
@@ -34,7 +38,7 @@ class _PaymentAddressScreenState extends State<PaymentAddressScreen>
     _bloc = featureLocator.get<PaymentAddressBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(InitializePaymentAddressEvent());
+      _bloc.add(InitializePaymentAddressEvent(id: widget.id));
     });
   }
 
@@ -71,6 +75,7 @@ class _PaymentAddressScreenState extends State<PaymentAddressScreen>
   void onAddNewAddress() {
     PaymentAddressAddDialog()
       ..initialize(context: context)
+      ..delegate = this
       ..show();
   }
 
@@ -78,5 +83,10 @@ class _PaymentAddressScreenState extends State<PaymentAddressScreen>
   void onBackPressed() {
     final AddressEntity? addressSelected = _bloc.state.selected;
     context.router.popForced(addressSelected);
+  }
+
+  @override
+  void onReload() {
+    _bloc.add(InitializePaymentAddressEvent());
   }
 }

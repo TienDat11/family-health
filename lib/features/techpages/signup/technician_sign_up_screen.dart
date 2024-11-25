@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -201,7 +202,6 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                     builder: (_, errorMessage) {
                       return UISelectField(
                         placeholder: context.pleaseEntering,
-                        controller: _yearController,
                         onPressed: onBirthdaySelectFieldPressed,
                         // validator: _onPhoneValidate,
                         // errorMessage: errorMessage,
@@ -511,7 +511,9 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               fontWeight: FontWeight.w400,
             ),
             GestureDetector(
-              onTap: () {},
+              onTap: () {
+                context.router.replaceAll([const SignInRoute()]);
+              },
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: UISizes.height.h8),
                 child: UIText(
