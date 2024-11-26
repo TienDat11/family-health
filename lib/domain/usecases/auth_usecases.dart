@@ -4,6 +4,7 @@ import 'package:glasses/data/requests/forgot_password_credentials.dart';
 import 'package:glasses/data/requests/refresh_token_credentials.dart';
 import 'package:glasses/data/requests/register_credentials.dart';
 import 'package:glasses/data/requests/reset_password_credentials.dart';
+import 'package:glasses/data/requests/technician_register_credentials.dart';
 import 'package:glasses/data/requests/user_credentials.dart';
 import 'package:glasses/data/responses/api_auth_response.dart';
 import 'package:glasses/data/responses/api_token_response.dart';
@@ -53,6 +54,31 @@ class RegisterUseCase extends UseCaseParams<void, RegisterCredentials> {
 
   @override
   void setParams(RegisterCredentials params) {
+    credentials = params;
+  }
+}
+
+//ktv
+class RegisterTechnicianUseCase
+    extends UseCaseParams<void, TechnicianRegisterCredentials> {
+  final AuthRepository repository;
+
+  RegisterTechnicianUseCase({
+    required this.repository,
+  });
+
+  late TechnicianRegisterCredentials credentials;
+
+  @override
+  Future<void> exec() async {
+    LogUtils.methodIn();
+    ApiTechnicianRegisterData response =
+        await repository.technicianRegister(credentials);
+    print(" TechnicianRegisterUseCase:: ${response.toString()}");
+  }
+
+  @override
+  void setParams(TechnicianRegisterCredentials params) {
     credentials = params;
   }
 }

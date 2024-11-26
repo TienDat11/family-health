@@ -153,7 +153,9 @@ class PaymentAddressWidget extends StatelessWidget {
 
   Future<void> _onSelectAddress(BuildContext context) async {
     final AddressEntity? address =
-        await context.router.push(const PaymentAddressRoute());
+        await context.router.push(PaymentAddressRoute(
+      id: bloc.state.address?.id,
+    ));
     if (address != null) {
       bloc.add(SelectPaymentAddressEvent(entity: address));
     }

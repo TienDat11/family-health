@@ -198,9 +198,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                               builder: (_, profile) {
                                 _genderController.text =
                                     profile?.gender ?? Constants.kEmpty;
-                                return UISelectField(
-                                  controller: _genderController,
-                                );
+                                return UISelectField();
                               },
                             ),
                           ],

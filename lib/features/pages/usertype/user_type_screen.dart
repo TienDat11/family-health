@@ -17,7 +17,6 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class UserTypeScreen extends StatefulWidget {
@@ -139,9 +138,14 @@ class _UserTypeScreenState extends State<UserTypeScreen>
 
   @override
   void onContinue() {
-    if (_bloc.state.type != UserType.client) {
-      return;
+    final selectedType = _bloc.state.type;
+
+    if (selectedType == UserType.client) {
+      AutoRouter.of(context).push(const SignUpRoute());
+    } else if (selectedType == UserType.technician) {
+      AutoRouter.of(context).push(const TechnicianSignUpRoute());
+    } else {
+      AutoRouter.of(context).push(const SignInRoute());
     }
-    AutoRouter.of(context).push(const SignUpRoute());
   }
 }

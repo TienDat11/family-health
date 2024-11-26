@@ -29,9 +29,21 @@ class PaymentAddressBloc
     LogUtils.methodIn();
     try {
       List<AddressEntity> addresses = await fetchAddresses.exec();
-      emit(state.copyWith(entities: addresses, isInitialLoading: false));
+      AddressEntity? selected;
+      if (event.id != null) {
+        selected = addresses.firstWhere((e) => e.id == event.id);
+      }
+      emit(state.copyWith(
+        entities: addresses,
+        isInitialLoading: false,
+        selected: selected,
+      ));
     } catch (e) {
       LogUtils.e(e.toString());
+      emit(state.copyWith(
+        entities: [],
+        isInitialLoading: false,
+      ));
     }
     LogUtils.methodOut();
   }

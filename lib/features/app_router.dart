@@ -15,6 +15,7 @@ class AppRouter extends RootStackRouter {
       AutoRoute(page: SignInRoute.page, path: '/sign-in'),
       AutoRoute(page: UserTypeRoute.page, path: '/user-type'),
       AutoRoute(page: SignUpRoute.page, path: '/sign-up'),
+      AutoRoute(page: TechnicianSignUpRoute.page, path: '/technician-sign-up'),
       AutoRoute(page: EnterOTPRoute.page, path: '/otp'),
       AutoRoute(page: SucceedOtpRoute.page, path: '/otp-succeed'),
       AutoRoute(page: ForgotPasswordRoute.page, path: '/forgot-password'),

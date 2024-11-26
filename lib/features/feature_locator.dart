@@ -13,6 +13,7 @@ import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/pages/otp/bloc/enter_otp_bloc.dart';
 import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
+import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
@@ -20,11 +21,12 @@ import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
 import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
-import 'package:glasses/features/pages/technicians/bloc/expertise_technician_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
+import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 
 final featureLocator = GetIt.instance;
 
@@ -139,12 +141,20 @@ void setupFeatureLocator() {
     ),
   );
 
-  featureLocator.registerFactory<ExpertiseTechnicianBloc>(
-    () => ExpertiseTechnicianBloc(fetchTechnicians: domainLocator()),
+  featureLocator.registerFactory<TechnicianSignUpBloc>(
+    () => TechnicianSignUpBloc(fetchTechnicians: domainLocator()),
   );
 
   featureLocator.registerFactory<PaymentAddressBloc>(
     () => PaymentAddressBloc(fetchAddresses: domainLocator()),
+  );
+
+  featureLocator.registerFactory<AddressCreatedBloc>(
+    () => AddressCreatedBloc(createAddress: domainLocator()),
+  );
+
+  featureLocator.registerFactory<AddressBloc>(
+    () => AddressBloc(repository: dataLocator()),
   );
 
   featureLocator.registerFactory<OrderBloc>(

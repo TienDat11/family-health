@@ -30,6 +30,14 @@ class DatetimeUtils {
     return formattedDate;
   }
 
+  static String toFullDate(BuildContext context, DateTime? datetime) {
+    if (datetime == null) {
+      return '--:--';
+    }
+    String formattedDate = DateFormat("dd/MM/yyyy", "vi").format(datetime);
+    return formattedDate;
+  }
+
   static bool isEquals(DateTime first, DateTime second) {
     return (first.year == second.year) &&
         (first.month == second.month) &&

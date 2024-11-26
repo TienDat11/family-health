@@ -181,6 +181,10 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
   void purchaseCombo(ServiceEntity entity) {}
 
   void addComboToCart(ServiceEntity entity) {
+    if (_bloc.state.selectedPackages.isEmpty) {
+      ToastUtils.show(context, message: "Vui lòng chọn dịch vụ.");
+      return;
+    }
     _cartBloc.add(AddToCartEvent(
       entity: entity,
       items: _bloc.state.selectedPackages,

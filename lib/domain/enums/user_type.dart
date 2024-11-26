@@ -15,3 +15,12 @@ enum UserType {
     );
   }
 }
+
+enum Gender { male, female, other }
+
+  class GenderModel {
+  String data;
+  String display;
+
+  GenderModel({required this.data, required this.display});
+}

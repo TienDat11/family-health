@@ -1,15 +1,19 @@
 part of 'textfields.dart';
 
+typedef OnSelectFieldPressed = void Function();
+
 class UISelectField extends StatefulWidget {
-  final OnTextChanged? onChanged;
   final OnValidated? validator;
-  final TextEditingController? controller;
+  final String? placeholder;
+  final String? value;
+  final OnSelectFieldPressed? onPressed;
 
   const UISelectField({
     super.key,
-    this.onChanged,
+    this.onPressed,
     this.validator,
-    this.controller,
+    this.placeholder,
+    this.value,
   });
 
   @override
@@ -18,33 +22,53 @@ class UISelectField extends StatefulWidget {
 
 class _UISelectFieldState extends State<UISelectField> {
   @override
+  void didUpdateWidget(covariant UISelectField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.value != widget.value) {
+      setState(() {});
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 48.0,
-      decoration: BoxDecoration(
-        color: UIColors.white,
-        border: Border.all(color: UIColors.enableBorder),
-        borderRadius: BorderRadius.circular(UISizes.square.r12),
-      ),
-      padding: EdgeInsets.only(
-        top: UISizes.height.h8,
-        bottom: UISizes.height.h8,
-        left: UISizes.square.r12,
-        right: UISizes.square.r8,
-      ),
-      child: Row(
-        children: [
-          UIText(
-            title: context.choose,
-            titleColor: UIColors.hint,
-            fontWeight: FontWeight.w500,
-            titleSize: UISizes.font.sp14,
-          ),
-          const Spacer(),
-          SizedBox(width: UISizes.square.r12),
-          GestureDetector(
-            onTap: () {},
-            child: Container(
+    return GestureDetector(
+      onTap: widget.onPressed,
+      child: Container(
+        height: 48.0,
+        decoration: BoxDecoration(
+          color: UIColors.white,
+          border: Border.all(color: UIColors.enableBorder),
+          borderRadius: BorderRadius.circular(UISizes.square.r12),
+        ),
+        padding: EdgeInsets.only(
+          top: UISizes.height.h8,
+          bottom: UISizes.height.h8,
+          left: UISizes.square.r12,
+          right: UISizes.square.r8,
+        ),
+        child: Row(
+          children: [
+            if (widget.value.isNullOrEmpty)
+              Expanded(
+                child: UIText(
+                  title: widget.placeholder ?? context.choose,
+                  titleColor: UIColors.hint,
+                  fontWeight: FontWeight.w500,
+                  titleSize: UISizes.font.sp14,
+                ),
+              ),
+            if (!widget.value.isNullOrEmpty)
+              Expanded(
+                child: UIText(
+                  title: widget.value!,
+                  titleColor: UIColors.text,
+                  fontWeight: FontWeight.w500,
+                  titleSize: UISizes.font.sp14,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            SizedBox(width: UISizes.square.r12),
+            Container(
               height: UISizes.height.h24,
               width: UISizes.width.w24,
               margin: EdgeInsets.only(top: UISizes.height.h4),
@@ -56,8 +80,8 @@ class _UISelectFieldState extends State<UISelectField> {
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

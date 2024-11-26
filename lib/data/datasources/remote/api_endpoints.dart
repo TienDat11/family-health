@@ -7,6 +7,7 @@ class ApiEndpoints {
   static const String forgotPassword = "/auth/forgot-password";
   static const String checkOtp = "/auth/check-otp";
   static const String updatePassword = "/auth/update-password";
+  static const String technicianRegister = "/auth/technician-register";
 
   // Feature Endpoints
   static const String banners = "/banners";
