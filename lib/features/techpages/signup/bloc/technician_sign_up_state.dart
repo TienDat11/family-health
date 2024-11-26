@@ -1,60 +1,64 @@
 part of 'technician_sign_up_bloc.dart';
 
 class TechnicianSignUpState extends BaseBlocState {
-  final List<TechnicianEntity> technicians;
   final String? fullNameMessage;
   final String? phoneMessage;
-  final String? yearMessage;
+  final DateTime? birthday;
   final String? genderMessage;
   final String? emailMessage;
-  final String? describeYourselfMessage;
-  final String? cityMessage;
-  final String? districtMessage;
-  final String? wardMessage;
-  final String? specificAddressMessage;
-  final String? referralMessage;
+
+  final String? province;
+  final String? district;
+  final String? ward;
+  final String? streetMessage;
+
   final String? passwordMessage;
   final String? confirmPasswordMessage;
+
+  final List<XFile> profileImages;
+  final XFile? frontCccdImage;
+  final XFile? backCccdImage;
 
   TechnicianSignUpState({
     super.isInitialLoading,
     super.errorMessage,
     super.isLoading,
-    this.technicians = const [],
     this.fullNameMessage,
     this.phoneMessage,
-    this.yearMessage,
+    this.birthday,
     this.genderMessage,
     this.emailMessage,
-    this.describeYourselfMessage,
-    this.cityMessage,
-    this.districtMessage,
-    this.wardMessage,
-    this.specificAddressMessage,
-    this.referralMessage,
+    this.province,
+    this.district,
+    this.ward,
+    this.streetMessage,
     this.passwordMessage,
     this.confirmPasswordMessage,
+    this.profileImages = const [],
+    this.frontCccdImage,
+    this.backCccdImage,
   });
 
   bool get isEnabled {
     return fullNameMessage.isNullOrEmpty &&
         phoneMessage.isNullOrEmpty &&
-        yearMessage.isNullOrEmpty &&
+        (birthday != null) &&
         genderMessage.isNullOrEmpty &&
         emailMessage.isNullOrEmpty &&
-        describeYourselfMessage.isNullOrEmpty &&
-        cityMessage.isNullOrEmpty &&
-        districtMessage.isNullOrEmpty &&
-        wardMessage.isNullOrEmpty &&
-        specificAddressMessage.isNullOrEmpty &&
-        referralMessage.isNullOrEmpty &&
+        !province.isNullOrEmpty &&
+        !district.isNullOrEmpty &&
+        !ward.isNullOrEmpty &&
+        streetMessage.isNullOrEmpty &&
         passwordMessage.isNullOrEmpty &&
         confirmPasswordMessage.isNullOrEmpty &&
-        errorMessage.isNullOrEmpty;
+        errorMessage.isNullOrEmpty &&
+        profileImages.isNotEmpty &&
+        frontCccdImage != null &&
+        backCccdImage != null;
   }
 
   factory TechnicianSignUpState.initialize() {
-    return TechnicianSignUpState(isInitialLoading: true);
+    return TechnicianSignUpState(isInitialLoading: false);
   }
 
   TechnicianSignUpState hideInitialLoading() {
@@ -62,16 +66,44 @@ class TechnicianSignUpState extends BaseBlocState {
   }
 
   TechnicianSignUpState copyWith({
-    List<TechnicianEntity>? technicians,
     bool? isInitialLoading,
     bool? isLoading,
     String? errorMessage,
+    String? fullNameMessage,
+    String? passwordMessage,
+    DateTime? birthday,
+    String? confirmPasswordMessage,
+    String? streetMessage,
+    String? ward,
+    String? district,
+    String? province,
+    String? emailMessage,
+    String? genderMessage,
+    String? yearMessage,
+    String? phoneMessage,
+    List<XFile>? profileImages,
+    XFile? frontCccdImage,
+    XFile? backCccdImage,
   }) {
     return TechnicianSignUpState(
-      technicians: technicians ?? this.technicians,
+      fullNameMessage: fullNameMessage ?? this.fullNameMessage,
+      phoneMessage: phoneMessage ?? this.phoneMessage,
+      birthday: birthday ?? this.birthday,
+      genderMessage: genderMessage ?? this.genderMessage,
+      emailMessage: emailMessage ?? this.emailMessage,
+      province: province ?? this.province,
+      district: district ?? this.district,
+      ward: ward ?? this.ward,
+      streetMessage: streetMessage ?? this.streetMessage,
+      passwordMessage: passwordMessage ?? this.passwordMessage,
+      confirmPasswordMessage:
+          confirmPasswordMessage ?? this.confirmPasswordMessage,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
+      profileImages: profileImages ?? this.profileImages,
+      backCccdImage: backCccdImage ?? this.backCccdImage,
+      frontCccdImage: frontCccdImage ?? this.frontCccdImage,
     );
   }
 }

@@ -32,6 +32,19 @@ class ApiRegisterData with _$ApiRegisterData {
 
 @freezed
 @JsonSerializable(genericArgumentFactories: true)
+class ApiTechnicianRegisterData with _$ApiTechnicianRegisterData {
+  factory ApiTechnicianRegisterData({
+    @JsonKey(name: 'message') required String message,
+    @JsonKey(name: 'data') ApiRegisterData? data,
+  }) = _ApiTechnicianRegisterData;
+
+  factory ApiTechnicianRegisterData.fromJson(Map<String, dynamic> json) {
+    return _$ApiTechnicianRegisterDataFromJson(json);
+  }
+}
+
+@freezed
+@JsonSerializable(genericArgumentFactories: true)
 class ApiForgotPasswordResponse with _$ApiForgotPasswordResponse {
   factory ApiForgotPasswordResponse({
     @JsonKey(name: 'message') required String message,

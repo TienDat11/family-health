@@ -1,22 +1,33 @@
+import 'dart:io';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/data/models/district_model.dart';
+import 'package:glasses/data/models/province_model.dart';
+import 'package:glasses/data/models/ward_model.dart';
+import 'package:glasses/domain/utils/hb_drop_form_field.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_fonts.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.dart';
-import 'package:glasses/features/techpages/signup/technician_sign_up_mixin.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_required_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
+import 'package:image_picker/image_picker.dart';
 
 @RoutePage()
 class TechnicianSignUpScreen extends StatefulWidget {
@@ -29,42 +40,79 @@ class TechnicianSignUpScreen extends StatefulWidget {
 /// AUTHOR: HoangDang
 /// DATE: 19/11/2024
 class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
-    with WidgetsBindingObserver, TechnicianSignUpScreenMixin {
+    with WidgetsBindingObserver, AddressDialogDelegate {
   late TechnicianSignUpBloc _bloc;
 
   late TextEditingController _fullNameController;
   late TextEditingController _phoneController;
-  late TextEditingController _yearController;
-  late TextEditingController _genderController;
   late TextEditingController _emailController;
   late TextEditingController _describeYourselfController;
-  late TextEditingController _cityController;
-  late TextEditingController _districtController;
-  late TextEditingController _wardController;
   late TextEditingController _specificAddressController;
   late TextEditingController _referralCodeController;
   late TextEditingController _passwordController;
   late TextEditingController _passwordConfirmController;
 
+  GenderModel initValueDropdown =
+      GenderModel(data: Gender.male.name, display: 'Nam giới');
+
   @override
   void initState() {
     _bloc = featureLocator.get<TechnicianSignUpBloc>();
-
     _fullNameController = TextEditingController();
     _phoneController = TextEditingController();
-    _yearController = TextEditingController();
-    _genderController = TextEditingController();
     _emailController = TextEditingController();
     _describeYourselfController = TextEditingController();
-    _cityController = TextEditingController();
-    _districtController = TextEditingController();
-    _wardController = TextEditingController();
     _specificAddressController = TextEditingController();
     _referralCodeController = TextEditingController();
     _passwordController = TextEditingController();
     _passwordConfirmController = TextEditingController();
-
     super.initState();
+  }
+
+  List<GenderModel> genderOptions = [
+    GenderModel(data: Gender.male.name, display: "Nam giới"),
+    GenderModel(data: Gender.female.name, display: "Nữ giới"),
+    GenderModel(data: Gender.other.name, display: "Khác"),
+  ];
+  getGender(String value) {
+    if (value == 'male') {
+      initValueDropdown =
+          GenderModel(data: Gender.male.name, display: "Nam giới");
+    } else if (value == 'female') {
+      initValueDropdown =
+          GenderModel(data: Gender.female.name, display: "Nam giới");
+    } else {
+      initValueDropdown = GenderModel(data: Gender.other.name, display: "Khác");
+    }
+    setState(() {});
+  }
+
+  Future<void> _pickAvatar() async {
+    final ImagePicker picker = ImagePicker();
+    final response = await picker.pickMultiImage(limit: 6);
+    if (response.isEmpty) {
+      return;
+    }
+    final List<XFile> profileImages = response;
+    _bloc.add(SelectProfileImageEvent(files: profileImages));
+  }
+
+  Future<void> _pickFrontCCCD() async {
+    final ImagePicker picker = ImagePicker();
+    final response = await picker.pickImage(source: ImageSource.gallery);
+    if (response == null) {
+      return;
+    }
+    _bloc.add(SelectCCCDImageEvent(front: response));
+  }
+
+  Future<void> _pickBackCCCD() async {
+    final ImagePicker picker = ImagePicker();
+    final response = await picker.pickImage(source: ImageSource.gallery);
+    if (response == null) {
+      return;
+    }
+    _bloc.add(SelectCCCDImageEvent(back: response));
   }
 
   @override
@@ -113,6 +161,82 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
             fontWeight: FontWeight.w700,
           ),
         ),
+        SizedBox(height: UISizes.height.h16),
+        BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState, List<XFile>>(
+          selector: (state) => state.profileImages,
+          builder: (_, profileImages) {
+            return GridView.builder(
+              shrinkWrap: true,
+              padding: EdgeInsets.zero,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisSpacing: UISizes.height.h16,
+                crossAxisSpacing: UISizes.width.w12,
+              ),
+              itemCount: 6,
+              itemBuilder: (context, idx) {
+                if (idx < profileImages.length && idx < 5) {
+                  final xFile = profileImages.elementAt(idx);
+                  if (idx == 4) {
+                    return Stack(
+                      children: [
+                        Container(
+                          height: double.maxFinite,
+                          width: double.maxFinite,
+                          clipBehavior: Clip.hardEdge,
+                          decoration: BoxDecoration(
+                            borderRadius:
+                                BorderRadius.circular(UISizes.square.r8),
+                          ),
+                          child: Image.file(
+                            File(xFile.path),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        Container(
+                          height: double.maxFinite,
+                          width: double.maxFinite,
+                          clipBehavior: Clip.hardEdge,
+                          decoration: BoxDecoration(
+                            color: UIColors.black.withOpacity(0.5),
+                            borderRadius:
+                                BorderRadius.circular(UISizes.square.r8),
+                          ),
+                          alignment: Alignment.center,
+                          child: UIText(
+                            title: "+${profileImages.length - 5}",
+                            titleColor: UIColors.white,
+                            fontWeight: FontWeight.w700,
+                            titleSize: UISizes.font.sp24,
+                            fontFamily: UIFonts.oswald,
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+                  return Container(
+                    clipBehavior: Clip.hardEdge,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(UISizes.square.r8),
+                    ),
+                    child: Image.file(
+                      File(xFile.path),
+                      fit: BoxFit.cover,
+                    ),
+                  );
+                }
+                return GestureDetector(
+                  onTap: _pickAvatar,
+                  child: SvgPicture.asset(
+                    UISvgs.ktvBodyImage,
+                  ),
+                );
+              },
+            );
+          },
+        ),
+        SizedBox(height: UISizes.height.h16),
         Align(
           alignment: Alignment.centerLeft,
           child: UIText(
@@ -154,8 +278,9 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               selector: (state) => state.fullNameMessage,
               builder: (_, errorMessage) {
                 return UITextField(
+                  keyboardType: TextInputType.name,
                   controller: _fullNameController,
-                  // validator: ,
+                  validator: _onFullNameValidate,
                   errorMessage: errorMessage,
                 );
               },
@@ -177,7 +302,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                 return UITextField(
                   keyboardType: TextInputType.phone,
                   controller: _phoneController,
-                  // validator: _onPhoneValidate,
+                  validator: _onPhoneValidate,
                   errorMessage: errorMessage,
                 );
               },
@@ -197,14 +322,12 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                     fontWeight: FontWeight.w400,
                   ),
                   BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
-                      String?>(
-                    selector: (state) => state.yearMessage,
-                    builder: (_, errorMessage) {
-                      return UISelectField(
-                        placeholder: context.pleaseEntering,
-                        onPressed: onBirthdaySelectFieldPressed,
-                        // validator: _onPhoneValidate,
-                        // errorMessage: errorMessage,
+                      DateTime?>(
+                    selector: (state) => state.birthday,
+                    builder: (_, birthday) {
+                      return UICalendarField(
+                        selectedDate: birthday,
+                        onChanged: (datetime) {},
                       );
                     },
                   ),
@@ -225,11 +348,24 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                       String?>(
                     selector: (state) => state.genderMessage,
                     builder: (_, errorMessage) {
-                      return UITextField(
-                        keyboardType: TextInputType.phone,
-                        controller: _genderController,
-                        // validator: _onPhoneValidate,
+                      return DropFormField(
                         errorMessage: errorMessage,
+                        selected: initValueDropdown.data,
+                        maxWidth:
+                            MediaQuery.of(context).size.width / 2 - 16.0 - 8.0,
+                        onChanged: getGender,
+                        items: List.generate(
+                          genderOptions.length,
+                          (index) => DropdownMenuItem(
+                            value: genderOptions[index].data,
+                            child: Text(
+                              genderOptions[index].display,
+                              style: const TextStyle(
+                                color: Colors.black,
+                              ),
+                            ),
+                          ),
+                        ),
                       );
                     },
                   ),
@@ -251,9 +387,9 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               selector: (state) => state.emailMessage,
               builder: (_, errorMessage) {
                 return UITextField(
-                  keyboardType: TextInputType.phone,
+                  keyboardType: TextInputType.name,
                   controller: _emailController,
-                  // validator: _onPhoneValidate,
+                  validator: _onEmailValidate,
                   errorMessage: errorMessage,
                 );
               },
@@ -269,15 +405,10 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState, String?>(
-              selector: (state) => state.describeYourselfMessage,
-              builder: (_, errorMessage) {
-                return UITextField(
-                  maxLines: 4,
-                  controller: _describeYourselfController,
-                  errorMessage: errorMessage,
-                );
-              },
+            UITextField(
+              keyboardType: TextInputType.name,
+              maxLines: 4,
+              controller: _describeYourselfController,
             ),
           ],
         ),
@@ -305,13 +436,11 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                   ),
                   BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
                       String?>(
-                    selector: (state) => state.cityMessage,
-                    builder: (_, errorMessage) {
-                      return UITextField(
-                        keyboardType: TextInputType.name,
-                        controller: _cityController,
-                        // validator: _onPhoneValidate,
-                        errorMessage: errorMessage,
+                    selector: (state) => state.province,
+                    builder: (_, province) {
+                      return UISelectField(
+                        value: province,
+                        onPressed: onProvinceSelectFieldPressed,
                       );
                     },
                   ),
@@ -330,13 +459,11 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                   ),
                   BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
                       String?>(
-                    selector: (state) => state.districtMessage,
-                    builder: (_, errorMessage) {
-                      return UITextField(
-                        keyboardType: TextInputType.phone,
-                        controller: _districtController,
-                        // validator: _onPhoneValidate,
-                        errorMessage: errorMessage,
+                    selector: (state) => state.district,
+                    builder: (_, district) {
+                      return UISelectField(
+                        value: district,
+                        onPressed: onDistrictSelectFieldPressed,
                       );
                     },
                   ),
@@ -359,13 +486,11 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                   ),
                   BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
                       String?>(
-                    selector: (state) => state.wardMessage,
-                    builder: (_, errorMessage) {
-                      return UITextField(
-                        keyboardType: TextInputType.name,
-                        controller: _wardController,
-                        // validator: _onPhoneValidate,
-                        errorMessage: errorMessage,
+                    selector: (state) => state.ward,
+                    builder: (_, ward) {
+                      return UISelectField(
+                        value: ward,
+                        onPressed: onWardSelectFieldPressed,
                       );
                     },
                   ),
@@ -377,19 +502,19 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               child: Wrap(
                 runSpacing: UISizes.height.h8,
                 children: [
-                  UIText(
+                  UIRequiredText(
                     title: "Địa chỉ cụ thể",
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
                   BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
                       String?>(
-                    selector: (state) => state.specificAddressMessage,
+                    selector: (state) => state.streetMessage,
                     builder: (_, errorMessage) {
                       return UITextField(
                         keyboardType: TextInputType.name,
                         controller: _specificAddressController,
-                        // validator: _onPhoneValidate,
+                        validator: _onSpecificAddressValidate,
                         errorMessage: errorMessage,
                       );
                     },
@@ -408,15 +533,9 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
-            BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState, String?>(
-              selector: (state) => state.referralMessage,
-              builder: (_, errorMessage) {
-                return UITextField(
-                  controller: _referralCodeController,
-                  // validator: _onReferralValidation,
-                  errorMessage: errorMessage,
-                );
-              },
+            UITextField(
+              keyboardType: TextInputType.name,
+              controller: _referralCodeController,
             ),
           ],
         ),
@@ -424,10 +543,92 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
         Align(
           alignment: Alignment.centerLeft,
           child: UIText(
-            titleSize: UISizes.font.sp15,
             title: "Ảnh CCCD",
+            titleSize: UISizes.font.sp15,
             titleColor: UIColors.title,
             fontWeight: FontWeight.w700,
+          ),
+        ),
+        SizedBox(height: UISizes.height.h6),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
+                    XFile?>(
+                  selector: (state) => state.frontCccdImage,
+                  builder: (_, file) {
+                    if (file == null) {
+                      return GestureDetector(
+                        onTap: _pickFrontCCCD,
+                        child: SizedBox(
+                          height: UISizes.height.h100,
+                          width: UISizes.width.w150,
+                          child: SvgPicture.asset(
+                            UISvgs.ktvCccd,
+                          ),
+                        ),
+                      );
+                    }
+                    return GestureDetector(
+                      onTap: _pickFrontCCCD,
+                      child: Container(
+                        clipBehavior: Clip.hardEdge,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                            UISizes.square.r12,
+                          ),
+                        ),
+                        height: UISizes.height.h100,
+                        width: UISizes.width.w150,
+                        child: Image.file(
+                          File(file.path),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                SizedBox(width: UISizes.width.w16),
+                BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
+                    XFile?>(
+                  selector: (state) => state.backCccdImage,
+                  builder: (_, file) {
+                    if (file == null) {
+                      return GestureDetector(
+                        onTap: _pickBackCCCD,
+                        child: SizedBox(
+                          height: UISizes.height.h100,
+                          width: UISizes.width.w150,
+                          child: SvgPicture.asset(
+                            UISvgs.ktvCccd,
+                          ),
+                        ),
+                      );
+                    }
+                    return GestureDetector(
+                      onTap: _pickBackCCCD,
+                      child: Container(
+                        clipBehavior: Clip.hardEdge,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                            UISizes.square.r12,
+                          ),
+                        ),
+                        height: UISizes.height.h100,
+                        width: UISizes.width.w150,
+                        child: Image.file(
+                          File(file.path),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
         SizedBox(height: UISizes.height.h16),
@@ -455,7 +656,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               builder: (_, errorMessage) {
                 return UISecureField(
                   controller: _passwordController,
-                  // validator: _onPasswordValidation,
+                  validator: _onPasswordValidation,
                   errorMessage: errorMessage,
                 );
               },
@@ -476,7 +677,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               builder: (_, errorMessage) {
                 return UISecureField(
                   controller: _passwordConfirmController,
-                  // validator: _onPasswordConfirmValidation,
+                  validator: _onPasswordConfirmValidation,
                   errorMessage: errorMessage,
                 );
               },
@@ -488,7 +689,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
           selector: (state) => state.isEnabled,
           builder: (_, isEnabled) {
             return UIFullFillButton(
-              onPressed: () {},
+              onPressed: onRegister,
               isFullWidth: true,
               isEnabled: isEnabled,
               backgroundColor: UIColors.primary,
@@ -511,9 +712,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               fontWeight: FontWeight.w400,
             ),
             GestureDetector(
-              onTap: () {
-                context.router.replaceAll([const SignInRoute()]);
-              },
+              onTap: onSignInNowPressed,
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: UISizes.height.h8),
                 child: UIText(
@@ -537,5 +736,226 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     )
       ..initialize(context: context)
       ..show();
+  }
+
+  void onRegister() {
+    final fullName = _fullNameController.text;
+    final phoneNumber = _phoneController.text;
+    final birthday = _bloc.state.birthday?.toIso8601String();
+    final gender = initValueDropdown.data;
+    final email = _emailController.text;
+    final describeYourself = _describeYourselfController.text;
+    final specificAddress = _specificAddressController.text;
+    final province = _bloc.state.province;
+    final district = _bloc.state.district;
+    final ward = _bloc.state.ward;
+    final referral = _referralCodeController.text;
+    final password = _passwordController.text;
+    final confirmPassword = _passwordConfirmController.text;
+
+    final fullNameValidate = _onFullNameValidate(fullName);
+    final phoneValidate = _onPhoneValidate(phoneNumber);
+    final genderValidate = _onGenderValidate(gender);
+    final emailValidate = _onEmailValidate(email);
+    final specificAddressValidate = _onSpecificAddressValidate(specificAddress);
+    final referralValidate = _onReferralValidation(referral);
+    final passwordValidate = _onPasswordValidation(password);
+    final confirmPassValidate = _onPasswordConfirmValidation(confirmPassword);
+
+    if (fullNameValidate.isNullOrEmpty &&
+        phoneValidate.isNullOrEmpty &&
+        (birthday != null) &&
+        genderValidate.isNullOrEmpty &&
+        emailValidate.isNullOrEmpty &&
+        !province.isNullOrEmpty &&
+        !district.isNullOrEmpty &&
+        !ward.isNullOrEmpty &&
+        specificAddressValidate.isNullOrEmpty &&
+        referralValidate.isNullOrEmpty &&
+        passwordValidate.isNullOrEmpty &&
+        confirmPassValidate.isNullOrEmpty) {
+      _bloc.add(TechnicianRegisterRequestEvent(
+        fullName: fullName,
+        phoneNumber: phoneNumber,
+        birth: birthday,
+        gender: gender,
+        email: email,
+        describeYourself: describeYourself,
+        city: province,
+        district: district,
+        ward: ward,
+        specificAddress: specificAddress,
+        referral: referral,
+        password: password,
+        onSignUpFailure: onRegisterFailure,
+        onSignUpSuccess: onRegisterSuccess,
+      ));
+    }
+  }
+
+  void onRegisterFailure() {
+    //thông báo
+    ToastUtils.show(context, message: "Đăng kí tài khoản thất bại");
+  }
+
+  void onRegisterSuccess() {
+    // Utils.showToast(message: "Đăng kí thành công");
+    context.router.replaceAll([
+      const SignInRoute(),
+    ]);
+  }
+
+  void onSignInNowPressed() {
+    context.replaceRoute(const SignInRoute());
+  }
+
+  /// MARK: - Validation
+  String? _onFullNameValidate(String s) {
+    String errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.fullName.toLowerCase());
+    }
+    _bloc.add(ValidateChanged(fullNameMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onPhoneValidate(String s) {
+    String errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.phoneNumber.toLowerCase());
+    } else if (!s.isValidPhoneNumber) {
+      errorMessage = context.invalidPhone;
+    }
+    _bloc.add(ValidateChanged(phoneMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onEmailValidate(String s) {
+    String errorMessage = Constants.kEmpty;
+    if (!s.isNullOrEmpty && !s.isValidEmail) {
+      errorMessage = context.invalidEmail;
+    }
+    _bloc.add(ValidateChanged(emailMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onYearValidate(String s) {
+    String errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.fullName.toLowerCase());
+    }
+    _bloc.add(ValidateChanged(yearMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onGenderValidate(String s) {
+    String errorMessage = Constants.kEmpty;
+    _bloc.add(ValidateChanged(genderMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onSpecificAddressValidate(String s) {
+    String errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.fullName.toLowerCase());
+    }
+    _bloc.add(ValidateChanged(specificAddressMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onReferralValidation(String s) {
+    String errorMessage = Constants.kEmpty;
+    return errorMessage;
+  }
+
+  String? _onPasswordValidation(String s) {
+    String errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.password.toLowerCase());
+    } else if (!s.isValidPassword) {
+      errorMessage = context.invalidPassword;
+    } else if (s == _passwordConfirmController.text) {
+      _bloc.add(ValidateChanged(confirmPasswordMessage: Constants.kEmpty));
+    }
+    _bloc.add(ValidateChanged(passwordMessage: errorMessage));
+    return errorMessage;
+  }
+
+  String? _onPasswordConfirmValidation(String s) {
+    String errorMessage = Constants.kEmpty;
+    if (s.isEmpty) {
+      errorMessage = context.errorEmpty(context.confirmPassword.toLowerCase());
+    } else if (!s.isValidPassword) {
+      errorMessage = context.invalidPassword;
+    } else if (s != _passwordController.text) {
+      errorMessage = context.passwordNotMatching;
+    }
+    _bloc.add(ValidateChanged(confirmPasswordMessage: errorMessage));
+    return errorMessage;
+  }
+
+  void onDistrictSelectFieldPressed() {
+    if (_bloc.state.province == null) {
+      ToastUtils.show(context, message: "Vui lòng chọn Tỉnh/Thành phố.");
+      return;
+    }
+    AddressDialog(
+      type: AddressType.district,
+      provinceName: _bloc.state.province,
+    )
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  void onProvinceSelectFieldPressed() {
+    AddressDialog(type: AddressType.province)
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  void onWardSelectFieldPressed() {
+    if (_bloc.state.province == null) {
+      ToastUtils.show(context, message: "Vui lòng chọn Tỉnh/Thành phố.");
+      return;
+    }
+    if (_bloc.state.district == null) {
+      ToastUtils.show(context, message: "Vui lòng chọn Quận/Huyện.");
+      return;
+    }
+    AddressDialog(
+      type: AddressType.ward,
+      provinceName: _bloc.state.province,
+      districtName: _bloc.state.district,
+    )
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  @override
+  void onDistrictConfirm(DistrictModel? district) {
+    if (district?.name == null || district!.name.isEmpty) {
+      return;
+    }
+    _bloc.add(SelectDistrictEvent(district: district.name));
+  }
+
+  @override
+  void onProvinceConfirm(ProvinceModel? province) {
+    LogUtils.methodIn(message: "${province?.name}");
+    if (province?.name == null || province!.name.isEmpty) {
+      return;
+    }
+    _bloc.add(SelectProvinceEvent(province: province.name));
+  }
+
+  @override
+  void onWardConfirm(WardModel? ward) {
+    if (ward?.name == null || ward!.name.isEmpty) {
+      return;
+    }
+    _bloc.add(SelectWardEvent(ward: ward.name));
   }
 }

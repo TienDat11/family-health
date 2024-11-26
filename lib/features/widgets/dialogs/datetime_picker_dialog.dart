@@ -61,6 +61,7 @@ class DatetimePickerDialog extends BaseDialog {
             selectionColor: UIColors.primary,
             enablePastDates: enablePastDates,
             initialSelectedDate: initialSelectedDate,
+            initialDisplayDate: initialSelectedDate,
             minDate: DateTime(1900, 01, 01),
             headerStyle: DateRangePickerHeaderStyle(
               backgroundColor: UIColors.white,

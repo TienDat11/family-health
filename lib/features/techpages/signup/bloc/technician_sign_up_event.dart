@@ -2,6 +2,35 @@ part of 'technician_sign_up_bloc.dart';
 
 sealed class TechnicianSignUpEvent extends BaseEvent {}
 
+class SelectProfileImageEvent extends TechnicianSignUpEvent {
+  final List<XFile> files;
+  SelectProfileImageEvent({required this.files});
+}
+
+class SelectCCCDImageEvent extends TechnicianSignUpEvent {
+  final XFile? front;
+  final XFile? back;
+  SelectCCCDImageEvent({
+    this.front,
+    this.back,
+  });
+}
+
+class SelectProvinceEvent extends TechnicianSignUpEvent {
+  final String province;
+  SelectProvinceEvent({required this.province});
+}
+
+class SelectDistrictEvent extends TechnicianSignUpEvent {
+  final String district;
+  SelectDistrictEvent({required this.district});
+}
+
+class SelectWardEvent extends TechnicianSignUpEvent {
+  final String ward;
+  SelectWardEvent({required this.ward});
+}
+
 class ValidateChanged extends TechnicianSignUpEvent {
   final String? fullNameMessage;
   final String? phoneMessage;
@@ -9,12 +38,10 @@ class ValidateChanged extends TechnicianSignUpEvent {
   final String? genderMessage;
   final String? emailMessage;
   final String? describeYourselfMessage;
-  final String? cityMessage;
-  final String? districtMessage;
-  final String? wardMessage;
   final String? specificAddressMessage;
   final String? referralMessage;
   final String? passwordMessage;
+  final String? confirmPasswordMessage;
 
   ValidateChanged({
     this.fullNameMessage,
@@ -23,21 +50,19 @@ class ValidateChanged extends TechnicianSignUpEvent {
     this.genderMessage,
     this.emailMessage,
     this.describeYourselfMessage,
-    this.cityMessage,
-    this.districtMessage,
-    this.wardMessage,
     this.specificAddressMessage,
     this.referralMessage,
     this.passwordMessage,
+    this.confirmPasswordMessage,
   });
 }
 
-class RegisterRequestEvent extends TechnicianSignUpEvent {
-  final String fullName;
-  final String phoneNumber;
-  final String year;
+class TechnicianRegisterRequestEvent extends TechnicianSignUpEvent {
+  final String? fullName;
+  final String? phoneNumber;
+  final String? birth;
   final String? gender;
-  final String email;
+  final String? email;
   final String? describeYourself;
   final String? city;
   final String? district;
@@ -45,13 +70,13 @@ class RegisterRequestEvent extends TechnicianSignUpEvent {
   final String? specificAddress;
   final String? referral;
   final String? password;
-  // final VoidCallback? onSignUpSuccess;
-  // final VoidCallback? onSignUpFailure;
+  final VoidCallback? onSignUpSuccess;
+  final VoidCallback? onSignUpFailure;
 
-  RegisterRequestEvent({
+  TechnicianRegisterRequestEvent({
     required this.fullName,
     required this.phoneNumber,
-    required this.year,
+    this.birth,
     this.gender,
     required this.email,
     this.describeYourself,
@@ -61,7 +86,7 @@ class RegisterRequestEvent extends TechnicianSignUpEvent {
     this.specificAddress,
     this.referral,
     this.password,
-    // this.onSignUpSuccess,
-    // this.onSignUpFailure,
+    this.onSignUpSuccess,
+    this.onSignUpFailure,
   });
 }

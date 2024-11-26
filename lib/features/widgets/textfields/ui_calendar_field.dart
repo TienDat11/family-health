@@ -3,13 +3,15 @@ part of 'textfields.dart';
 class UICalendarField extends StatefulWidget {
   final OnDateTimeSelected? onChanged;
   final OnValidated? validator;
-  final DateTime selectedDate;
+  final DateTime? selectedDate;
+  final TextEditingController? controller;
 
   const UICalendarField({
     super.key,
     this.onChanged,
     this.validator,
-    required this.selectedDate,
+    this.controller,
+    this.selectedDate,
   });
 
   @override
@@ -18,6 +20,20 @@ class UICalendarField extends StatefulWidget {
 
 class _UICalendarFieldState extends State<UICalendarField>
     with DatetimePickerDialogDelegate {
+  late TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = widget.controller ?? TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -33,13 +49,25 @@ class _UICalendarFieldState extends State<UICalendarField>
       child: Row(
         children: [
           SizedBox(width: UISizes.square.r8),
-          UIText(
-            title: DatetimeUtils.toMonthYear(context, widget.selectedDate),
-            titleColor: UIColors.text,
-            fontWeight: FontWeight.w500,
-            titleSize: UISizes.font.sp16,
-          ),
-          SizedBox(width: UISizes.square.r4),
+          if (widget.selectedDate == null)
+            Expanded(
+              child: UIText(
+                title: "--:--",
+                titleColor: UIColors.hint,
+                fontWeight: FontWeight.w500,
+                titleSize: UISizes.font.sp14,
+              ),
+            ),
+          if (widget.selectedDate != null)
+            Expanded(
+              child: UIText(
+                title: DatetimeUtils.toFullDate(context, widget.selectedDate),
+                titleColor: UIColors.text,
+                fontWeight: FontWeight.w500,
+                titleSize: UISizes.font.sp14,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           GestureDetector(
             onTap: () {
               _showDatePicker();
@@ -47,7 +75,7 @@ class _UICalendarFieldState extends State<UICalendarField>
             child: Container(
               width: UISizes.square.r40,
               height: UISizes.square.r40,
-              padding: EdgeInsets.all(UISizes.square.r8),
+              padding: EdgeInsets.all(UISizes.square.r10),
               child: SvgPicture.asset(
                 UISvgs.calendarSvg,
                 height: UISizes.square.r24,
@@ -61,7 +89,10 @@ class _UICalendarFieldState extends State<UICalendarField>
   }
 
   void _showDatePicker() {
-    DatetimePickerDialog(initialSelectedDate: widget.selectedDate)
+    DatetimePickerDialog(
+      initialSelectedDate: widget.selectedDate ?? DateTime(1970, 01, 01),
+      enablePastDates: true,
+    )
       ..initialize(context: context)
       ..delegate = this
       ..show();

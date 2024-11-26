@@ -37,6 +37,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<RegisterTechnicianUseCase>(() {
+    return RegisterTechnicianUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<ForgotPassUseCase>(() {
     return ForgotPassUseCase(
       repository: dataLocator(),

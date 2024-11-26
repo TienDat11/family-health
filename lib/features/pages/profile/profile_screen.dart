@@ -213,7 +213,7 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
 
   @override
   void onLogoutSuccess() {
-    context.router.replaceAll([const SignInRoute()]);
+    context.router.replaceAll([const SplashRoute()]);
   }
 
   @override

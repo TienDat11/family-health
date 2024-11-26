@@ -325,12 +325,18 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
   @override
   void onRegisterFailure() {
-    ToastUtils.toast(context, message: "Đăng kí tài khoản thất bại");
+    ToastUtils.show(context, message: "Đăng kí tài khoản thất bại");
   }
 
   @override
   void onRegisterSuccess() {
-    ToastUtils.toast(context, message: "Đăng kí tài khoản thành công");
+    ToastUtils.show(
+      context,
+      title: "Thành công!",
+      message: "Đăng kí tài khoản thành công",
+      bgColor: UIColors.green300,
+      prColor: UIColors.green500,
+    );
     context.router.replaceAll([
       const SignInRoute(),
     ]);
@@ -369,7 +375,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   String? _onNationValidate(String s) {
     String errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
-      errorMessage = context.errorEmpty(context.phoneNumber.toLowerCase());
+      errorMessage = context.errorEmpty("Quốc gia".toLowerCase());
     }
     _bloc.add(ValidateChanged(nationMessage: errorMessage));
     return errorMessage;
