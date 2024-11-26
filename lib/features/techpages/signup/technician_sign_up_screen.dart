@@ -327,7 +327,9 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                     builder: (_, birthday) {
                       return UICalendarField(
                         selectedDate: birthday,
-                        onChanged: (datetime) {},
+                        onChanged: (datetime) {
+                          _bloc.add(SelectBirthdayEvent(birthday: datetime));
+                        },
                       );
                     },
                   ),

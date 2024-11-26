@@ -16,6 +16,11 @@ class SelectCCCDImageEvent extends TechnicianSignUpEvent {
   });
 }
 
+class SelectBirthdayEvent extends TechnicianSignUpEvent {
+  final DateTime birthday;
+  SelectBirthdayEvent({required this.birthday});
+}
+
 class SelectProvinceEvent extends TechnicianSignUpEvent {
   final String province;
   SelectProvinceEvent({required this.province});

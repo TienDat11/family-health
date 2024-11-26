@@ -22,6 +22,7 @@ class TechnicianSignUpBloc
     on<SelectCCCDImageEvent>(_onSelectCCCDImage);
     on<SelectProfileImageEvent>(_onSelectProfileImages);
     on<ValidateChanged>(_onValidateChanged);
+    on<SelectBirthdayEvent>(_onSelectBirthday);
     on<SelectDistrictEvent>(_onSelectDistrict);
     on<SelectProvinceEvent>(_onSelectProvince);
     on<SelectWardEvent>(_onSelectWard);
@@ -99,6 +100,19 @@ class TechnicianSignUpBloc
     LogUtils.methodIn();
     try {
       emit(state.copyWith(district: event.district));
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onSelectBirthday(
+    SelectBirthdayEvent event,
+    Emitter<TechnicianSignUpState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(birthday: event.birthday));
     } catch (e) {
       LogUtils.e(e.toString());
     }
