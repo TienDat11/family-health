@@ -9,6 +9,7 @@ import 'package:glasses/data/models/province_model.dart';
 import 'package:glasses/data/models/ward_model.dart';
 import 'package:glasses/domain/utils/hb_drop_form_field.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -783,9 +784,9 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
         gender: gender,
         email: email,
         describeYourself: describeYourself,
-        city: province,
-        district: district,
-        ward: ward,
+        city: province!,
+        district: district!,
+        ward: ward!,
         specificAddress: specificAddress,
         referral: referral,
         password: password,
@@ -796,14 +797,24 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
   }
 
   void onRegisterFailure() {
-    //thông báo
     ToastUtils.show(context, message: "Đăng kí tài khoản thất bại");
   }
 
-  void onRegisterSuccess() {
-    // Utils.showToast(message: "Đăng kí thành công");
+  void onRegisterSuccess(String id) {
+    ToastUtils.show(
+      context,
+      title: "Đăng kí tài khoản thành công",
+      message: "Đăng kí thành công, tiếp tục tiến hành xác thực tài khoản.",
+      bgColor: UIColors.green300,
+      prColor: UIColors.green500,
+    );
     context.router.replaceAll([
-      const SignInRoute(),
+      EnterOTPRoute(
+        id: id,
+        screenType: OTPScreenType.technician,
+        email: _emailController.text,
+        phoneNumber: _phoneController.text,
+      ),
     ]);
   }
 

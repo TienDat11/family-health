@@ -1,0 +1,149 @@
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/widgets/labels/ui_text.dart';
+
+class WalletCommissionChart extends StatefulWidget {
+  final double size;
+
+  const WalletCommissionChart({
+    super.key,
+    required this.size,
+  });
+
+  @override
+  State<WalletCommissionChart> createState() => _WalletCommissionChartState();
+}
+
+class _WalletCommissionChartState extends State<WalletCommissionChart> {
+  double radius = 0;
+  @override
+  void initState() {
+    super.initState();
+    radius = widget.size / 2;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        AspectRatio(
+          aspectRatio: 1,
+          child: PieChart(
+            PieChartData(
+              pieTouchData: PieTouchData(
+                touchCallback: (FlTouchEvent event, pieTouchResponse) {},
+              ),
+              borderData: FlBorderData(
+                show: false,
+              ),
+              sectionsSpace: 0,
+              centerSpaceRadius: 0,
+              startDegreeOffset: -90,
+              sections: showingSections(),
+            ),
+          ),
+        ),
+        Container(
+          width: UISizes.square.r80,
+          height: UISizes.square.r80,
+          decoration: BoxDecoration(
+            color: UIColors.white,
+            shape: BoxShape.circle,
+          ),
+        ),
+      ],
+    );
+  }
+
+  List<PieChartSectionData> showingSections() {
+    return List.generate(3, (i) {
+      switch (i) {
+        case 0:
+          return PieChartSectionData(
+            color: UIColors.red500,
+            value: 15,
+            radius: radius,
+            showTitle: false,
+            badgeWidget: _Badge(
+              "15",
+              size: UISizes.square.r55,
+              borderColor: UIColors.cyan50,
+            ),
+            badgePositionPercentageOffset: 1.0,
+          );
+        case 1:
+          return PieChartSectionData(
+            color: UIColors.cyan500,
+            value: 20,
+            radius: radius,
+            showTitle: false,
+            badgeWidget: _Badge(
+              "20",
+              size: UISizes.square.r55,
+              borderColor: UIColors.cyan50,
+            ),
+            badgePositionPercentageOffset: 1.0,
+          );
+        case 2:
+          return PieChartSectionData(
+            color: UIColors.primary,
+            value: 65,
+            radius: radius,
+            showTitle: false,
+            badgeWidget: _Badge(
+              "65",
+              size: UISizes.square.r55,
+              borderColor: UIColors.cyan50,
+            ),
+            badgePositionPercentageOffset: 1.0,
+          );
+        default:
+          throw Exception('Oh no');
+      }
+    });
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge(
+    this.value, {
+    required this.size,
+    required this.borderColor,
+  });
+  final String value;
+  final double size;
+  final Color borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: PieChart.defaultDuration,
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+        border: Border.all(color: UIColors.enableBorder, width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: UIColors.black.withOpacity(0.04),
+            blurRadius: UISizes.square.r12,
+            offset: const Offset(0, -4),
+          )
+        ],
+      ),
+      padding: EdgeInsets.all(size * .15),
+      child: Center(
+        child: UIText(
+          title: "$value%",
+          titleSize: UISizes.font.sp14,
+          titleColor: UIColors.text,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}

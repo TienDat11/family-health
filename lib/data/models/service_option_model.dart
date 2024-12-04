@@ -11,6 +11,7 @@ class ServiceOptionModel with _$ServiceOptionModel {
     @JsonKey(name: 'name') required String name,
     @JsonKey(name: 'serviceId') required String? serviceId,
     @JsonKey(name: 'price') required int price,
+    @JsonKey(name: 'percent') required int? percent,
     @JsonKey(name: 'discount') required int discount,
     @JsonKey(name: 'type') required String? type,
   }) = _ServiceOptionModel;
@@ -26,6 +27,7 @@ extension ServiceOptionModelExtension on ServiceOptionModel {
       title: name,
       discount: discount,
       price: price,
+      percent: percent ?? 0,
     );
   }
 }

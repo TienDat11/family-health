@@ -3,6 +3,7 @@ import 'package:glasses/data/requests/forgot_password_credentials.dart';
 import 'package:glasses/data/requests/refresh_token_credentials.dart';
 import 'package:glasses/data/requests/register_credentials.dart';
 import 'package:glasses/data/requests/reset_password_credentials.dart';
+import 'package:glasses/data/requests/send_otp_params.dart';
 import 'package:glasses/data/requests/technician_register_credentials.dart';
 import 'package:glasses/data/requests/user_credentials.dart';
 import 'package:glasses/data/responses/api_auth_response.dart';
@@ -12,11 +13,15 @@ abstract class AuthRepository {
   Future<ApiTokenResponse> login(UserCredentials credentials);
   Future<ApiRegisterResponse> register(RegisterCredentials credentials);
   Future<ApiTechnicianRegisterData> technicianRegister(
-      TechnicianRegisterCredentials credentials);
+    TechnicianRegisterCredentials credentials,
+  );
   Future<ApiForgotPasswordResponse> forgotPass(
-      ForgotPasswordCredentials credentials);
+    ForgotPasswordCredentials credentials,
+  );
   Future<ApiCheckOtpResponse> checkOtp(CheckOtpCredentials credentials);
   Future<ApiResetPasswordResponse> resetPassword(
-      ResetPasswordCredentials credentials);
+    ResetPasswordCredentials credentials,
+  );
   Future<ApiTokenResponse> refresh(RefreshTokenCredentials credentials);
+  Future<dynamic> sendOtp(SendOtpParams params);
 }

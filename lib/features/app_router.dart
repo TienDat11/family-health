@@ -1,7 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/pages/combo-detail/combo_detail_screen.dart';
-import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -112,6 +110,38 @@ class AppRouter extends RootStackRouter {
       AutoRoute(
         page: ComboDetailRoute.page,
         path: '/combos/:id',
+      ),
+      AutoRoute(
+        page: ServiceRegistrationRoute.page,
+        path: '/registration-services',
+      ),
+      AutoRoute(
+        page: WalletListManagementRoute.page,
+        path: '/tech-wallet-list',
+      ),
+      AutoRoute(
+        page: WalletCommissionManagementRoute.page,
+        path: '/tech-commission-wallet',
+      ),
+      AutoRoute(
+        page: CustomerReferralListRoute.page,
+        path: '/tech-referral-customers',
+      ),
+      AutoRoute(
+        page: CustomerReferralDetailRoute.page,
+        path: '/tech-referral-customers/:id',
+      ),
+      AutoRoute(
+        page: TechnicianReferralListRoute.page,
+        path: '/tech-referral-technicians',
+      ),
+      AutoRoute(
+        page: TechnicianReferralDetailRoute.page,
+        path: '/tech-referral-technicians/:id',
+      ),
+      AutoRoute(
+        page: WalletFamilyManagementRoute.page,
+        path: '/tech-family-wallet',
       ),
     ];
   }

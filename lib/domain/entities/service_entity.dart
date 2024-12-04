@@ -1,11 +1,13 @@
 import 'package:glasses/domain/entities/cart_entity.dart';
 
 class PackageServiceOptionEntity extends CartItemOptionEntity {
+  final int percent;
   PackageServiceOptionEntity({
     required super.id,
     required super.title,
     required super.price,
     required super.discount,
+    this.percent = 0,
   });
 }
 

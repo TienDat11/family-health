@@ -9,6 +9,7 @@ class TechnicianRegisterCredentials {
   final String? province;
   final String? district;
   final String? ward;
+  final String? referral;
   final String? address;
 
   TechnicianRegisterCredentials({
@@ -18,11 +19,12 @@ class TechnicianRegisterCredentials {
     required this.birth,
     required this.gender,
     this.description,
-    required this.password,
     required this.province,
     required this.district,
     required this.ward,
-    this.address,
+    required this.address,
+    this.referral,
+    required this.password,
   });
 
   Map<String, dynamic> toJson() {

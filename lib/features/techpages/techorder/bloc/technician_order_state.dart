@@ -2,11 +2,11 @@ part of 'technician_order_bloc.dart';
 
 class TechnicianOrderState extends BaseBlocState {
   final OrderStatus tabSelected;
-  final Map<OrderStatus, List<OrderEntity>> mapEntities;
+  final Map<OrderStatus, List<TechnicianOrderEntity>> mapEntities;
 
   final Map<OrderStatus, bool> hasReachedEndMap;
 
-  List<OrderEntity> get entities {
+  List<TechnicianOrderEntity> get entities {
     return mapEntities[tabSelected] ?? [];
   }
 
@@ -24,7 +24,7 @@ class TechnicianOrderState extends BaseBlocState {
   }
 
   TechnicianOrderState mapWithMapEntities({
-    Map<OrderStatus, List<OrderEntity>>? mapEntities,
+    Map<OrderStatus, List<TechnicianOrderEntity>>? mapEntities,
   }) {
     return TechnicianOrderState(
       isLoading: isLoading,
@@ -41,11 +41,12 @@ class TechnicianOrderState extends BaseBlocState {
     bool? isLoading,
     String? errorMessage,
     OrderStatus? tabSelected,
-    List<OrderEntity>? entities,
+    List<TechnicianOrderEntity>? entities,
     bool? hasReachedEnd,
   }) {
     Map<OrderStatus, bool> newReachEndMap = Map.of(hasReachedEndMap);
-    Map<OrderStatus, List<OrderEntity>> newEntities = Map.of(mapEntities);
+    Map<OrderStatus, List<TechnicianOrderEntity>> newEntities =
+        Map.of(mapEntities);
     if (hasReachedEnd != null) {
       newReachEndMap[tabSelected ?? this.tabSelected] = hasReachedEnd;
     }

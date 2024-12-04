@@ -71,6 +71,8 @@ dependencies:
   image_picker: ^1.1.2
   url_launcher: ^6.3.1
   easy_rich_text: ^2.2.0
+  # for chart
+  fl_chart: ^0.69.2
 
 dev_dependencies:
   flutter_test:

@@ -6,6 +6,7 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/check_otp_credentials.dart';
+import 'package:glasses/data/requests/send_otp_params.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -15,11 +16,27 @@ part 'enter_otp_event.dart';
 
 class EnterOtpBloc extends BaseBloc<EnterOtpEvent, EnterOtpState> {
   final CheckOtpUseCase checkOtpUseCase;
+  final ResendOtpUseCase resendOtpUseCase;
 
-  EnterOtpBloc({required this.checkOtpUseCase})
-      : super(EnterOtpState.initialize()) {
+  EnterOtpBloc({
+    required this.checkOtpUseCase,
+    required this.resendOtpUseCase,
+  }) : super(EnterOtpState.initialize()) {
     on<OtpChanged>(_onOtpChanged);
     on<EnterOtpForgotRequest>(_onEnterOtpForgotSubmitted);
+    on<EnterCheckOtpRequest>(_onEnterCheckOtpSubmitted);
+    on<ResendOtpEvent>(_onResendOtp);
+  }
+
+  FutureOr<void> _onResendOtp(
+    ResendOtpEvent event,
+    Emitter<EnterOtpState> emit,
+  ) async {
+    resendOtpUseCase.setParams(SendOtpParams(
+      email: event.email,
+      phoneNumber: event.phoneNumber,
+    ));
+    await resendOtpUseCase.exec();
   }
 
   FutureOr<void> _onOtpChanged(OtpChanged event, Emitter<EnterOtpState> emit) {
@@ -35,6 +52,34 @@ class EnterOtpBloc extends BaseBloc<EnterOtpEvent, EnterOtpState> {
       try {
         emit(state.load());
         checkOtpUseCase.setParams(CheckOtpCredentials(otp: otp, email: email));
+        await checkOtpUseCase.exec();
+        event.onCheckOtpSuccess?.call();
+      } on Exception catch (_) {
+        event.onCheckOtpFailure?.call();
+      } finally {
+        emit(state.unload());
+      }
+    }
+  }
+
+  FutureOr<void> _onEnterCheckOtpSubmitted(
+    EnterCheckOtpRequest event,
+    Emitter<EnterOtpState> emit,
+  ) async {
+    String? otp = event.otp;
+    String? email = event.email;
+    String? phoneNumber = event.phoneNumber;
+
+    if (email.isValidEmail &&
+        !otp.isNullOrEmpty &&
+        !phoneNumber.isNullOrEmpty) {
+      try {
+        emit(state.load());
+        checkOtpUseCase.setParams(CheckOtpCredentials(
+          otp: otp,
+          email: email,
+          phoneNumber: phoneNumber,
+        ));
         await checkOtpUseCase.exec();
         event.onCheckOtpSuccess?.call();
       } on Exception catch (_) {

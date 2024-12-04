@@ -84,6 +84,14 @@ class CartServiceItemEditDialog extends BaseDialog {
                       (b) => b.state.entity,
                     );
 
+                    if (optionSelected == null &&
+                        packageServiceEntity != null &&
+                        packageServiceEntity.options.isNotEmpty) {
+                      _bloc.add(SelectPackageOption(
+                        option: packageServiceEntity.options.first,
+                      ));
+                    }
+
                     return UsingServiceTimesWidget(
                       optionSelected: optionSelected,
                       packageServiceEntity: packageServiceEntity,
@@ -111,8 +119,9 @@ class CartServiceItemEditDialog extends BaseDialog {
                 selector: (state) => state.bookingDate,
                 builder: (_, date) {
                   return Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: UISizes.square.r16,
+                    ),
                     child: UIServiceUpdateTimeWidget(
                       selectedDate: date ?? DateTime.now(),
                       onChanged: (datetime) {
@@ -147,9 +156,13 @@ class CartServiceItemEditDialog extends BaseDialog {
                         bookingTime: bookingTime,
                         bookingTechnician: bookingTechnician,
                       );
+                      context.router.popForced();
+                    } else {
+                      ToastUtils.show(
+                        context,
+                        message: "Vui lòng chọn đủ các trường!",
+                      );
                     }
-
-                    context.router.popForced();
                   },
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
@@ -178,6 +191,10 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isInitialLoading = context.select<CartServiceItemEditBloc, bool>(
+      (b) => b.state.isInitialLoading,
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -234,76 +251,98 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
             ],
           ),
         ),
-        BlocSelector<CartServiceItemEditBloc, CartServiceItemEditState,
-            List<TechnicianEntity>>(
-          selector: (state) => state.technicians,
-          builder: (context, technicians) {
-            if (technicians.isEmpty) {
-              return const SizedBox.shrink();
-            }
+        Visibility(
+          visible: isInitialLoading,
+          child: ListView.separated(
+            shrinkWrap: true,
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (_, idx) {
+              return LoadingSkeleton(
+                height: UISizes.height.h80,
+                width: double.maxFinite,
+                borderRadius: UISizes.square.r8,
+              );
+            },
+            separatorBuilder: (_, __) {
+              return SizedBox(height: UISizes.height.h16);
+            },
+            itemCount: 3,
+          ),
+        ),
+        Visibility(
+          visible: !isInitialLoading,
+          child: BlocSelector<CartServiceItemEditBloc, CartServiceItemEditState,
+              List<TechnicianEntity>>(
+            selector: (state) => state.technicians,
+            builder: (context, technicians) {
+              if (technicians.isEmpty) {
+                return const SizedBox.shrink();
+              }
 
-            final selected =
-                context.select<CartServiceItemEditBloc, TechnicianEntity?>(
-              (state) => state.state.technicianSelected,
-            );
+              final selected =
+                  context.select<CartServiceItemEditBloc, TechnicianEntity?>(
+                (state) => state.state.technicianSelected,
+              );
 
-            return Column(
-              children: [
-                SizedBox(
-                  height: _getTechnicianViewHeight(technicians.length),
-                  child: PageView.builder(
-                    itemBuilder: (_, int idx) {
-                      return Column(
-                        children: [
-                          Row(
-                            children: [
-                              SizedBox(width: UISizes.square.r16),
-                              _buildTechnicianItem(
-                                  idx, 0, technicians, selected),
-                              SizedBox(width: UISizes.width.w12),
-                              _buildTechnicianItem(
-                                  idx, 1, technicians, selected),
-                              SizedBox(width: UISizes.square.r16),
-                            ],
-                          ),
-                          SizedBox(height: UISizes.height.h12),
-                          Row(
-                            children: [
-                              SizedBox(width: UISizes.square.r16),
-                              _buildTechnicianItem(
-                                  idx, 2, technicians, selected),
-                              SizedBox(width: UISizes.width.w12),
-                              _buildTechnicianItem(
-                                  idx, 3, technicians, selected),
-                              SizedBox(width: UISizes.square.r16),
-                            ],
-                          )
-                        ],
-                      );
-                    },
-                    itemCount: _getNumOfTechnicianFrame(technicians.length),
-                  ),
-                ),
-                DotsIndicator(
-                  dotsCount: _getNumOfTechnicianFrame(technicians.length),
-                  position: 0,
-                  decorator: DotsDecorator(
-                    spacing: EdgeInsets.symmetric(
-                      horizontal: UISizes.square.r4,
-                      vertical: UISizes.height.h8,
+              return Column(
+                children: [
+                  SizedBox(
+                    height: _getTechnicianViewHeight(technicians.length),
+                    child: PageView.builder(
+                      itemBuilder: (_, int idx) {
+                        return Column(
+                          children: [
+                            Row(
+                              children: [
+                                SizedBox(width: UISizes.square.r16),
+                                _buildTechnicianItem(
+                                    idx, 0, technicians, selected),
+                                SizedBox(width: UISizes.width.w12),
+                                _buildTechnicianItem(
+                                    idx, 1, technicians, selected),
+                                SizedBox(width: UISizes.square.r16),
+                              ],
+                            ),
+                            SizedBox(height: UISizes.height.h12),
+                            Row(
+                              children: [
+                                SizedBox(width: UISizes.square.r16),
+                                _buildTechnicianItem(
+                                    idx, 2, technicians, selected),
+                                SizedBox(width: UISizes.width.w12),
+                                _buildTechnicianItem(
+                                    idx, 3, technicians, selected),
+                                SizedBox(width: UISizes.square.r16),
+                              ],
+                            )
+                          ],
+                        );
+                      },
+                      itemCount: _getNumOfTechnicianFrame(technicians.length),
                     ),
-                    size: Size.square(UISizes.square.r6),
-                    activeSize: Size(UISizes.square.r16, UISizes.square.r6),
-                    activeShape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(UISizes.square.r6),
-                    ),
-                    activeColor: UIColors.primaryColor,
-                    color: UIColors.lightPrimaryColor,
                   ),
-                ),
-              ],
-            );
-          },
+                  DotsIndicator(
+                    dotsCount: _getNumOfTechnicianFrame(technicians.length),
+                    position: 0,
+                    decorator: DotsDecorator(
+                      spacing: EdgeInsets.symmetric(
+                        horizontal: UISizes.square.r4,
+                        vertical: UISizes.height.h8,
+                      ),
+                      size: Size.square(UISizes.square.r6),
+                      activeSize: Size(UISizes.square.r16, UISizes.square.r6),
+                      activeShape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(UISizes.square.r6),
+                      ),
+                      activeColor: UIColors.primaryColor,
+                      color: UIColors.lightPrimaryColor,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
         SizedBox(height: UISizes.height.h12),
         Padding(
@@ -380,7 +419,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
               titleColor: UIColors.text,
             ),
             const Spacer(),
-            UICalendarField(
+            UIMonthCalendarField(
               selectedDate: selectedDate,
               onChanged: onChanged,
             ),
@@ -451,7 +490,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const UIHourField(),
+            const UIHourField(hour: 10),
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: UISizes.square.r16,
@@ -498,6 +537,10 @@ class UsingServiceTimesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isInitialLoading = context.select<CartServiceItemEditBloc, bool>(
+      (b) => b.state.isInitialLoading,
+    );
+
     return Wrap(
       runSpacing: UISizes.square.r12,
       children: [
@@ -507,31 +550,55 @@ class UsingServiceTimesWidget extends StatelessWidget {
           fontWeight: FontWeight.w600,
           titleColor: UIColors.text,
         ),
-        BlocSelector<CartServiceItemEditBloc, CartServiceItemEditState, int?>(
-          selector: (state) => state.numOfOption,
-          builder: (_, numOfOption) {
-            return ListView.separated(
-              shrinkWrap: true,
-              padding: EdgeInsets.zero,
-              physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (_, idx) {
-                final option = packageServiceEntity!.options.elementAt(idx);
-                return UsedTimeServiceItem(
-                  isSelected: optionSelected?.id == option.id,
-                  entity: option,
-                  onSelected: onSelected,
-                  numOfOption:
-                      optionSelected?.id == option.id ? (numOfOption ?? 0) : 0,
-                  onDecrease: onDecrease,
-                  onIncrease: onIncrease,
-                );
-              },
-              separatorBuilder: (_, __) {
-                return SizedBox(height: UISizes.height.h16);
-              },
-              itemCount: packageServiceEntity?.options.length ?? 0,
-            );
-          },
+        Visibility(
+          visible: isInitialLoading,
+          child: ListView.separated(
+            shrinkWrap: true,
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (_, idx) {
+              return LoadingSkeleton(
+                height: UISizes.height.h80,
+                width: double.maxFinite,
+                borderRadius: UISizes.square.r8,
+              );
+            },
+            separatorBuilder: (_, __) {
+              return SizedBox(height: UISizes.height.h16);
+            },
+            itemCount: 3,
+          ),
+        ),
+        Visibility(
+          visible: !isInitialLoading,
+          child: BlocSelector<CartServiceItemEditBloc, CartServiceItemEditState,
+              int?>(
+            selector: (state) => state.numOfOption,
+            builder: (_, numOfOption) {
+              return ListView.separated(
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (_, idx) {
+                  final option = packageServiceEntity!.options.elementAt(idx);
+                  return UsedTimeServiceItem(
+                    isSelected: optionSelected?.id == option.id,
+                    entity: option,
+                    onSelected: onSelected,
+                    numOfOption: optionSelected?.id == option.id
+                        ? (numOfOption ?? 0)
+                        : 0,
+                    onDecrease: onDecrease,
+                    onIncrease: onIncrease,
+                  );
+                },
+                separatorBuilder: (_, __) {
+                  return SizedBox(height: UISizes.height.h16);
+                },
+                itemCount: packageServiceEntity?.options.length ?? 0,
+              );
+            },
+          ),
         ),
         SizedBox(height: UISizes.height.h16),
         Divider(

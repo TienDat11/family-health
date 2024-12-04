@@ -16,12 +16,23 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 @RoutePage()
 class EnterOTPScreen extends StatefulWidget {
   final OTPScreenType screenType;
+  final String? id;
   final String? email;
-  const EnterOTPScreen({super.key, required this.screenType, this.email});
+  final String? phoneNumber;
+
+  const EnterOTPScreen({
+    super.key,
+    required this.screenType,
+    this.id,
+    this.email,
+    this.phoneNumber,
+  });
 
   @override
   State<EnterOTPScreen> createState() => _EnterOTPScreenState();
@@ -59,7 +70,9 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
                   ),
                   SizedBox(height: UISizes.height.h16),
                   UIText(
-                    title: context.enterTheOTPCode("2721"),
+                    title: context.enterTheOTPCode(
+                      getLastFourDigits(widget.phoneNumber),
+                    ),
                     textAlign: TextAlign.center,
                     titleColor: UIColors.title,
                     titleSize: UISizes.font.sp14,
@@ -128,7 +141,10 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
 
   @override
   Future<void> onResendOTPNow() {
-    confirmOtpFailed();
+    _bloc.add(ResendOtpEvent(
+      email: widget.email,
+      phoneNumber: widget.phoneNumber,
+    ));
     return Future.value();
   }
 
@@ -136,6 +152,15 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
 
   void _onOtpChanged(bool isEnabled, String value) {
     _bloc.add(OtpChanged(isEnabled: isEnabled, code: value));
+  }
+
+  String getLastFourDigits(String? phoneNumber) {
+    if (phoneNumber.isNullOrEmpty) return Constants.kEmpty;
+    if (phoneNumber!.length >= 4) {
+      return phoneNumber.substring(phoneNumber.length - 4);
+    } else {
+      return phoneNumber;
+    }
   }
 
   @override
@@ -152,19 +177,33 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
   }
 
   void onCheckOtpSuccess() {
+    if (widget.screenType == OTPScreenType.technician) {
+      context.router.push(ServiceRegistrationRoute(technicianId: widget.id!));
+      return;
+    }
     context.router.push(ResetPasswordRoute(email: widget.email));
   }
 
   @override
   void confirmOtpSucceed() {
     if (widget.screenType == OTPScreenType.registration) {
-      context.router.push(SucceedOtpRoute());
+      context.router.push(const SucceedOtpRoute());
       return;
     }
     if (widget.screenType == OTPScreenType.forgot) {
       _bloc.add(EnterOtpForgotRequest(
         otp: _bloc.state.otpCode,
         email: widget.email,
+        onCheckOtpSuccess: onCheckOtpSuccess,
+        onCheckOtpFailure: confirmOtpFailed,
+      ));
+      return;
+    }
+    if (widget.screenType == OTPScreenType.technician) {
+      _bloc.add(EnterCheckOtpRequest(
+        otp: _bloc.state.otpCode,
+        email: widget.email,
+        phoneNumber: widget.phoneNumber,
         onCheckOtpSuccess: onCheckOtpSuccess,
         onCheckOtpFailure: confirmOtpFailed,
       ));

@@ -3,6 +3,7 @@ import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
 import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/package_model.dart';
+import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/requests/service_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/repositories/service_repository.dart';
@@ -55,5 +56,29 @@ class ServiceRepositoryImpl extends ServiceRepository {
     Response response = await client.get("${ApiEndpoints.combos}/$id");
     LogUtils.d("${response.data}");
     return ComboModel.fromJson(response.data);
+  }
+
+  @override
+  Future<ApiListResponse<ServiceModel>> fetchRegistrationServiceList(
+    ServiceParams params,
+  ) async {
+    Response response = await client.get(
+      ApiEndpoints.registrationServices,
+      queryParameters: params.toJson(),
+    );
+    LogUtils.d("${response.data}");
+    return ApiListResponse.fromJson(
+      response.data,
+      (e) => ServiceModel.fromJson(e as Map<String, dynamic>),
+    );
+  }
+
+  @override
+  Future postRegistrationServiceList(RegistrationServiceParams params) {
+    LogUtils.d("msg: ${params.toJson()}");
+    return client.post(
+      ApiEndpoints.technicianServiceRegister,
+      data: params.toJson(),
+    );
   }
 }

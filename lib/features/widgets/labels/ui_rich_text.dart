@@ -44,6 +44,7 @@ class UIRichText extends StatelessWidget {
   Widget build(BuildContext context) {
     return EasyRichText(
       title,
+      textAlign: textAlign ?? TextAlign.start,
       patternList: [
         ///bold font
         EasyRichTextPattern(

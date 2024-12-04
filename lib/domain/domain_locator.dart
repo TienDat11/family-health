@@ -55,6 +55,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<ResendOtpUseCase>(() {
+    return ResendOtpUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<ResetPasswordUsecase>(() {
     return ResetPasswordUsecase(
       repository: dataLocator(),
@@ -88,6 +94,18 @@ void setupDomainLocator() {
 
   domainLocator.registerLazySingleton<FetchPackageServiceItemUseCase>(() {
     return FetchPackageServiceItemUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerLazySingleton<FetchServiceRegistrationUseCase>(() {
+    return FetchServiceRegistrationUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerLazySingleton<PostServiceRegistrationUseCase>(() {
+    return PostServiceRegistrationUseCase(
       repository: dataLocator(),
     );
   });

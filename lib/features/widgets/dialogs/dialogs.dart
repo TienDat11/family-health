@@ -34,6 +34,7 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
 import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
+import 'package:glasses/features/widgets/labels/ui_rich_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/technicians/technicians.dart';
@@ -71,6 +72,9 @@ part 'profile_change_password_success_dialog.dart';
 part 'choose_combo_package_dialog.dart';
 part 'datetime_picker_dialog.dart';
 part 'address_dialog.dart';
+part 'service_registration_success_dialog.dart';
+part 'hour_picker_dialog.dart';
+part 'minute_picker_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;

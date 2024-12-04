@@ -157,6 +157,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
     context.router.push(EnterOTPRoute(
       screenType: OTPScreenType.forgot,
       email: _emailController.text,
+      phoneNumber: _phoneController.text,
     ));
   }
 

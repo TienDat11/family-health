@@ -9,6 +9,16 @@ class OtpChanged extends EnterOtpEvent {
   OtpChanged({required this.isEnabled, required this.code});
 }
 
+class ResendOtpEvent extends EnterOtpEvent {
+  final String? phoneNumber;
+  final String? email;
+
+  ResendOtpEvent({
+    this.phoneNumber,
+    this.email,
+  });
+}
+
 class EnterOtpForgotRequest extends EnterOtpEvent {
   final String? otp;
   final String? email;
@@ -17,6 +27,22 @@ class EnterOtpForgotRequest extends EnterOtpEvent {
 
   EnterOtpForgotRequest({
     this.otp,
+    this.email,
+    this.onCheckOtpSuccess,
+    this.onCheckOtpFailure,
+  });
+}
+
+class EnterCheckOtpRequest extends EnterOtpEvent {
+  final String? otp;
+  final String? email;
+  final String? phoneNumber;
+  final VoidCallback? onCheckOtpSuccess;
+  final VoidCallback? onCheckOtpFailure;
+
+  EnterCheckOtpRequest({
+    this.otp,
+    this.phoneNumber,
     this.email,
     this.onCheckOtpSuccess,
     this.onCheckOtpFailure,

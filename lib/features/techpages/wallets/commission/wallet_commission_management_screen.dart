@@ -1,0 +1,442 @@
+import 'dart:math';
+
+import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_images.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/techpages/wallets/widgets/wallet_commission_chart.dart';
+import 'package:glasses/features/widgets/buttons/app_button_style.dart';
+import 'package:glasses/features/widgets/buttons/buttons.dart';
+import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/features/widgets/labels/ui_text.dart';
+
+@RoutePage()
+class WalletCommissionManagementScreen extends StatefulWidget {
+  const WalletCommissionManagementScreen({super.key});
+
+  @override
+  State<WalletCommissionManagementScreen> createState() =>
+      _WalletCommissionManagementScreenState();
+}
+
+class _WalletCommissionManagementScreenState
+    extends State<WalletCommissionManagementScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return BaseView(
+      header: const BackTitleHeader(title: "Ví hoa hồng"),
+      body: SingleChildScrollView(
+        child: Container(
+          margin: EdgeInsets.only(top: UISizes.height.h40),
+          padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+          child: Column(
+            children: [
+              Image.asset(
+                UIImages.walletIcon,
+                width: UISizes.square.r48,
+                height: UISizes.square.r48,
+              ),
+              SizedBox(height: UISizes.height.h16),
+              UIText(
+                title: "Số dư ví hoa hồng",
+                titleSize: UISizes.font.sp14,
+                titleColor: UIColors.title,
+                fontWeight: FontWeight.w400,
+              ),
+              SizedBox(height: UISizes.height.h8),
+              UIText(
+                title: "500.000 VND",
+                titleSize: UISizes.font.sp32,
+                titleColor: UIColors.primary,
+                fontWeight: FontWeight.w700,
+              ),
+              SizedBox(height: UISizes.height.h16),
+              _buildCommissionChart(),
+              SizedBox(height: UISizes.height.h16),
+              _buildCommissionReferral(
+                onCustomerList: onNavigateToCustomerList,
+                onTechnicianList: onNavigateToTechnicianList,
+              ),
+              SizedBox(height: UISizes.height.h16),
+              _buildCommissionRating(),
+              SizedBox(height: UISizes.height.h28),
+              _buildCommissionActions(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void onNavigateToCustomerList() {
+    context.router.push(const CustomerReferralListRoute());
+  }
+
+  void onNavigateToTechnicianList() {
+    context.router.push(const TechnicianReferralListRoute());
+  }
+
+  Widget _buildCommissionActions() {
+    return Container(
+      margin: EdgeInsets.only(
+        top: UISizes.square.r12,
+        bottom: max(
+          MediaQuery.of(context).padding.bottom,
+          UISizes.square.r12,
+        ),
+      ),
+      child: Row(
+        children: [
+          Flexible(
+            child: UIOutlinedButton(
+              onPressed: () {},
+              style: AppButtonStyle.primaryOutlineButtonStyle,
+              isFullWidth: true,
+              child: UIText(
+                title: "Lịch sử giao dịch",
+                titleColor: UIColors.primary,
+                titleSize: UISizes.font.sp12,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          SizedBox(width: UISizes.width.w16),
+          Flexible(
+            child: UIFullFillButton(
+              onPressed: () {
+                // delegate?.onDialogConfirmPressed();
+                // context.router.popForced();
+              },
+              isFullWidth: true,
+              backgroundColor: UIColors.primary,
+              child: UIText(
+                title: "Rút tiền",
+                titleColor: UIColors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCommissionRating() {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        vertical: UISizes.height.h16,
+        horizontal: UISizes.width.w16,
+      ),
+      decoration: BoxDecoration(
+        color: UIColors.white,
+        boxShadow: [
+          BoxShadow(
+            color: UIColors.black.withOpacity(0.04),
+            blurRadius: UISizes.square.r12,
+          ),
+        ],
+        borderRadius: BorderRadius.circular(UISizes.square.r12),
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          UIText(
+            title: "Tỉ lệ hoa hồng giới thiệu khách hàng",
+            titleSize: UISizes.font.sp14,
+            titleColor: UIColors.text,
+            fontWeight: FontWeight.w600,
+          ),
+          SizedBox(height: UISizes.height.h12),
+          Column(
+            children: [
+              Row(
+                children: [
+                  UIText(
+                    title: "Từ 1 - 99 khách hàng",
+                    titleSize: UISizes.font.sp14,
+                    titleColor: UIColors.title,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  const Spacer(),
+                  UIText(
+                    title: "55%",
+                    titleSize: UISizes.font.sp14,
+                    titleColor: UIColors.title,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ],
+              ),
+              SizedBox(height: UISizes.square.r12),
+              Row(
+                children: [
+                  UIText(
+                    title: "Từ 100 - 249 khách hàng",
+                    titleSize: UISizes.font.sp14,
+                    titleColor: UIColors.title,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  const Spacer(),
+                  UIText(
+                    title: "60%",
+                    titleSize: UISizes.font.sp14,
+                    titleColor: UIColors.title,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ],
+              ),
+              SizedBox(height: UISizes.square.r12),
+              Row(
+                children: [
+                  UIText(
+                    title: "Từ 250 khách hàng trở lên",
+                    titleSize: UISizes.font.sp14,
+                    titleColor: UIColors.title,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  const Spacer(),
+                  UIText(
+                    title: "65%",
+                    titleSize: UISizes.font.sp14,
+                    titleColor: UIColors.title,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ],
+              ),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCommissionReferral({
+    VoidCallback? onCustomerList,
+    VoidCallback? onTechnicianList,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        UIText(
+          title: "Tổng lượt giới thiệu",
+          titleSize: UISizes.font.sp14,
+          titleColor: UIColors.text,
+          fontWeight: FontWeight.w600,
+        ),
+        SizedBox(height: UISizes.height.h12),
+        Row(
+          children: [
+            Flexible(
+              child: GestureDetector(
+                onTap: onCustomerList,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    vertical: UISizes.height.h12,
+                    horizontal: UISizes.width.w24,
+                  ),
+                  decoration: BoxDecoration(
+                    color: UIColors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: UIColors.black.withOpacity(0.04),
+                        blurRadius: UISizes.square.r12,
+                      ),
+                    ],
+                    borderRadius: BorderRadius.circular(UISizes.square.r12),
+                  ),
+                  child: Column(
+                    children: [
+                      UIText(
+                        title: "Khách hàng",
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.text,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(height: UISizes.height.h12),
+                      UIText(
+                        title: "500",
+                        titleSize: UISizes.font.sp32,
+                        titleColor: UIColors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      SizedBox(height: UISizes.height.h12),
+                      UIText(
+                        title: "Lượt giới thiệu khách hàng thành công.",
+                        titleSize: UISizes.font.sp10,
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: UISizes.width.w14),
+            Flexible(
+              child: GestureDetector(
+                onTap: onTechnicianList,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    vertical: UISizes.height.h12,
+                    horizontal: UISizes.width.w24,
+                  ),
+                  decoration: BoxDecoration(
+                    color: UIColors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: UIColors.black.withOpacity(0.04),
+                        blurRadius: UISizes.square.r12,
+                      ),
+                    ],
+                    borderRadius: BorderRadius.circular(UISizes.square.r12),
+                  ),
+                  child: Column(
+                    children: [
+                      UIText(
+                        title: "Kỹ thuật viên",
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.text,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(height: UISizes.height.h12),
+                      UIText(
+                        title: "10",
+                        titleSize: UISizes.font.sp32,
+                        titleColor: UIColors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      SizedBox(height: UISizes.height.h12),
+                      UIText(
+                        title: "Lượt giới thiệu kỹ thuật viên thành công.",
+                        titleSize: UISizes.font.sp10,
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCommissionChart() {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        vertical: UISizes.height.h12,
+        horizontal: UISizes.width.w8,
+      ),
+      decoration: BoxDecoration(
+        color: UIColors.white,
+        boxShadow: [
+          BoxShadow(
+            color: UIColors.black.withOpacity(0.04),
+            blurRadius: UISizes.square.r12,
+          ),
+        ],
+        borderRadius: BorderRadius.circular(UISizes.square.r12),
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          UIText(
+            title: "Tổng quan giao dịch",
+            titleSize: UISizes.font.sp14,
+            titleColor: UIColors.text,
+            fontWeight: FontWeight.w600,
+          ),
+          SizedBox(height: UISizes.height.h12),
+          Row(
+            children: [
+              SizedBox(
+                height: UISizes.height.h204,
+                child: WalletCommissionChart(
+                  size: UISizes.square.r158,
+                ),
+              ),
+              const Spacer(),
+              Container(
+                constraints: BoxConstraints(
+                  minWidth: UISizes.width.w100,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildAnnotation(
+                      color: UIColors.primary,
+                      title: "Thành công",
+                      numOfTimes: 100,
+                    ),
+                    SizedBox(height: UISizes.height.h16),
+                    _buildAnnotation(
+                      color: UIColors.cyan500,
+                      title: "Đang xử lý",
+                      numOfTimes: 100,
+                    ),
+                    SizedBox(height: UISizes.height.h16),
+                    _buildAnnotation(
+                      color: UIColors.red500,
+                      title: "Thất bại",
+                      numOfTimes: 100,
+                    )
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAnnotation({
+    required Color color,
+    required String title,
+    required int numOfTimes,
+  }) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+          ),
+          width: UISizes.square.r10,
+          height: UISizes.square.r10,
+          margin: EdgeInsets.all(UISizes.square.r4),
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            UIText(
+              title: title,
+              titleColor: UIColors.title,
+              titleSize: UISizes.font.sp12,
+            ),
+            SizedBox(height: UISizes.height.h8),
+            UIText(
+              title: "$numOfTimes lượt",
+              titleColor: UIColors.text,
+              fontWeight: FontWeight.w500,
+              titleSize: UISizes.font.sp14,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

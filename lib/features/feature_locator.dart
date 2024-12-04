@@ -23,6 +23,7 @@ import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
+import 'package:glasses/features/techpages/service-registration/bloc/service_registration_bloc.dart';
 import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
@@ -68,7 +69,11 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<EnterOtpBloc>(
-      () => EnterOtpBloc(checkOtpUseCase: domainLocator()));
+    () => EnterOtpBloc(
+      checkOtpUseCase: domainLocator(),
+      resendOtpUseCase: domainLocator(),
+    ),
+  );
 
   featureLocator.registerFactory<ForgotPasswordBloc>(
     () => ForgotPasswordBloc(
@@ -142,7 +147,7 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<TechnicianSignUpBloc>(
-    () => TechnicianSignUpBloc(fetchTechnicians: domainLocator()),
+    () => TechnicianSignUpBloc(registerUseCase: domainLocator()),
   );
 
   featureLocator.registerFactory<PaymentAddressBloc>(
@@ -162,7 +167,10 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<TechnicianOrderBloc>(
-    () => TechnicianOrderBloc(fetchOrders: domainLocator()),
+    () => TechnicianOrderBloc(
+      storage: dataLocator(),
+      fetchOrders: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<OrderDetailBloc>(
@@ -182,4 +190,12 @@ void setupFeatureLocator() {
       deleteItemFromCart: dataLocator(),
     );
   });
+
+  // technicians
+  featureLocator.registerFactory<ServiceRegistrationBloc>(
+    () => ServiceRegistrationBloc(
+      fetchRegistrationServices: domainLocator(),
+      postServiceRegistrationUseCase: domainLocator(),
+    ),
+  );
 }

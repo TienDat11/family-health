@@ -6,6 +6,7 @@ import 'package:glasses/data/requests/forgot_password_credentials.dart';
 import 'package:glasses/data/requests/refresh_token_credentials.dart';
 import 'package:glasses/data/requests/register_credentials.dart';
 import 'package:glasses/data/requests/reset_password_credentials.dart';
+import 'package:glasses/data/requests/send_otp_params.dart';
 import 'package:glasses/data/requests/technician_register_credentials.dart';
 import 'package:glasses/data/requests/user_credentials.dart';
 import 'package:glasses/data/responses/api_auth_response.dart';
@@ -24,24 +25,23 @@ class AuthRepositoryImpl extends AuthRepository {
       ApiEndpoints.login,
       data: credentials.toJson(),
     );
-    LogUtils.d("[DATA]:: ${response.data}");
     return ApiTokenResponse.fromJson(response.data);
   }
 
   @override
   Future<ApiRegisterResponse> register(RegisterCredentials credentials) async {
-    LogUtils.d("[DATA]:: ${credentials.toJson()}");
     Response response = await client.post(
       ApiEndpoints.register,
       data: credentials.toJson(),
     );
-    LogUtils.d("[DATA]:: ${response.data}");
     return ApiRegisterResponse.fromJson(response.data);
   }
 
   @override
   Future<ApiTechnicianRegisterData> technicianRegister(
-      TechnicianRegisterCredentials credentials) async {
+    TechnicianRegisterCredentials credentials,
+  ) async {
+    LogUtils.d("msg: ${credentials.toJson()}");
     Response response = await client.post(
       ApiEndpoints.technicianRegister,
       data: credentials.toJson(),
@@ -55,39 +55,47 @@ class AuthRepositoryImpl extends AuthRepository {
       ApiEndpoints.refreshToken,
       data: credentials.toJson(),
     );
-    LogUtils.d("[DATA]:: ${response.data}");
     return ApiTokenResponse.fromJson(response.data);
   }
 
   @override
   Future<ApiForgotPasswordResponse> forgotPass(
-      ForgotPasswordCredentials credentials) async {
+    ForgotPasswordCredentials credentials,
+  ) async {
     Response response = await client.post(
       ApiEndpoints.forgotPassword,
       data: credentials.toJson(),
     );
-    LogUtils.d("[DATA]:: ${response.data}");
     return ApiForgotPasswordResponse.fromJson(response.data);
   }
 
   @override
   Future<ApiCheckOtpResponse> checkOtp(CheckOtpCredentials credentials) async {
+    LogUtils.d("msg: ${credentials.toJson()}");
     Response response = await client.post(
       ApiEndpoints.checkOtp,
       data: credentials.toJson(),
     );
-    LogUtils.d("[DATA]:: ${response.data}");
     return ApiCheckOtpResponse.fromJson(response.data);
   }
 
   @override
   Future<ApiResetPasswordResponse> resetPassword(
-      ResetPasswordCredentials credentials) async {
+    ResetPasswordCredentials credentials,
+  ) async {
     Response response = await client.post(
       ApiEndpoints.updatePassword,
       data: credentials.toJson(),
     );
-    LogUtils.d("[DATA]:: ${response.data}");
     return ApiResetPasswordResponse.fromJson(response.data);
+  }
+
+  @override
+  Future<dynamic> sendOtp(SendOtpParams params) async {
+    Response response = await client.post(
+      ApiEndpoints.sendOtp,
+      data: params.toJson(),
+    );
+    return response;
   }
 }

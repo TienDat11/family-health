@@ -6,8 +6,11 @@ class ApiEndpoints {
   static const String refreshToken = "/auth/refresh_token";
   static const String forgotPassword = "/auth/forgot-password";
   static const String checkOtp = "/auth/check-otp";
+  static const String sendOtp = "/auth/re-send-otp";
   static const String updatePassword = "/auth/update-password";
   static const String technicianRegister = "/auth/technician-register";
+  static const String technicianServiceRegister =
+      "/auth/technician-register-expertise";
 
   // Feature Endpoints
   static const String banners = "/banners";
@@ -15,6 +18,7 @@ class ApiEndpoints {
   static const String userAddresses = "/address/users";
   static const String addresses = "/address";
   static const String packages = "/packages";
+  static const String registrationServices = "/auth/services";
   static const String services = "/services";
   static const String combos = "/month-combos";
   static const String technicians = "/expertise-technicians";

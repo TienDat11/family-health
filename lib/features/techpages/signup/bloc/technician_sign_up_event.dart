@@ -63,34 +63,34 @@ class ValidateChanged extends TechnicianSignUpEvent {
 }
 
 class TechnicianRegisterRequestEvent extends TechnicianSignUpEvent {
-  final String? fullName;
-  final String? phoneNumber;
-  final String? birth;
-  final String? gender;
-  final String? email;
+  final String fullName;
+  final String phoneNumber;
+  final String birth;
+  final String gender;
+  final String email;
   final String? describeYourself;
-  final String? city;
-  final String? district;
-  final String? ward;
-  final String? specificAddress;
+  final String city;
+  final String district;
+  final String ward;
+  final String specificAddress;
   final String? referral;
-  final String? password;
-  final VoidCallback? onSignUpSuccess;
+  final String password;
+  final Function(String)? onSignUpSuccess;
   final VoidCallback? onSignUpFailure;
 
   TechnicianRegisterRequestEvent({
     required this.fullName,
     required this.phoneNumber,
-    this.birth,
-    this.gender,
+    required this.birth,
+    required this.gender,
     required this.email,
     this.describeYourself,
-    this.city,
-    this.district,
-    this.ward,
-    this.specificAddress,
+    required this.city,
+    required this.district,
+    required this.ward,
+    required this.specificAddress,
     this.referral,
-    this.password,
+    required this.password,
     this.onSignUpSuccess,
     this.onSignUpFailure,
   });

@@ -2,10 +2,12 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
+import 'package:glasses/features/techpages/techorder/widgets/technician_order_item.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/orders/order_item.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
@@ -45,7 +47,8 @@ class TechnicianOrderListContentWidget extends StatelessWidget {
       );
     }
 
-    final entities = context.select<TechnicianOrderBloc, List<OrderEntity>>(
+    final entities =
+        context.select<TechnicianOrderBloc, List<TechnicianOrderEntity>>(
       (b) => b.state.entities,
     );
 
@@ -56,7 +59,7 @@ class TechnicianOrderListContentWidget extends StatelessWidget {
           padding: EdgeInsets.all(UISizes.square.r16),
           itemBuilder: (_, idx) {
             final entity = entities.elementAt(idx);
-            return OrderItem(
+            return TechnicianOrderItem(
               entity: entity,
               onItemPressed: () {
                 context.router.push(OrderDetailRoute(id: entity.id));

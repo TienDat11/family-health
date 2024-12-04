@@ -104,3 +104,37 @@ class FetchPackageServiceItemUseCase
     this.id = params;
   }
 }
+
+class FetchServiceRegistrationUseCase
+    extends UseCaseParams<ApiListResponse<ServiceModel>, ServiceParams> {
+  final ServiceRepository repository;
+  FetchServiceRegistrationUseCase({required this.repository});
+
+  @override
+  Future<ApiListResponse<ServiceModel>> exec() {
+    return repository.fetchRegistrationServiceList(params);
+  }
+
+  late ServiceParams params;
+  @override
+  void setParams(ServiceParams params) {
+    this.params = params;
+  }
+}
+
+class PostServiceRegistrationUseCase
+    extends UseCaseParams<void, RegistrationServiceParams> {
+  final ServiceRepository repository;
+  PostServiceRegistrationUseCase({required this.repository});
+
+  @override
+  Future<void> exec() {
+    return repository.postRegistrationServiceList(params);
+  }
+
+  late RegistrationServiceParams params;
+  @override
+  void setParams(RegistrationServiceParams params) {
+    this.params = params;
+  }
+}

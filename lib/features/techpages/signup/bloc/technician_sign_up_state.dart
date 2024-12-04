@@ -51,10 +51,7 @@ class TechnicianSignUpState extends BaseBlocState {
         streetMessage.isNullOrEmpty &&
         passwordMessage.isNullOrEmpty &&
         confirmPasswordMessage.isNullOrEmpty &&
-        errorMessage.isNullOrEmpty &&
-        profileImages.isNotEmpty &&
-        frontCccdImage != null &&
-        backCccdImage != null;
+        errorMessage.isNullOrEmpty;
   }
 
   factory TechnicianSignUpState.initialize() {

@@ -4,7 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
-import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
+import 'package:glasses/data/requests/technician_register_credentials.dart';
+import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:image_picker/image_picker.dart';
@@ -14,10 +15,10 @@ part 'technician_sign_up_state.dart';
 
 class TechnicianSignUpBloc
     extends BaseBloc<TechnicianSignUpEvent, TechnicianSignUpState> {
-  final GetTechnicianListUseCase fetchTechnicians;
+  final RegisterTechnicianUseCase registerUseCase;
 
   TechnicianSignUpBloc({
-    required this.fetchTechnicians,
+    required this.registerUseCase,
   }) : super(TechnicianSignUpState.initialize()) {
     on<SelectCCCDImageEvent>(_onSelectCCCDImage);
     on<SelectProfileImageEvent>(_onSelectProfileImages);
@@ -26,6 +27,7 @@ class TechnicianSignUpBloc
     on<SelectDistrictEvent>(_onSelectDistrict);
     on<SelectProvinceEvent>(_onSelectProvince);
     on<SelectWardEvent>(_onSelectWard);
+    on<TechnicianRegisterRequestEvent>(_onTechnicianRegisterRequest);
   }
 
   FutureOr<void> _onSelectCCCDImage(
@@ -130,5 +132,50 @@ class TechnicianSignUpBloc
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onTechnicianRegisterRequest(
+    TechnicianRegisterRequestEvent event,
+    Emitter<TechnicianSignUpState> emit,
+  ) async {
+    LogUtils.methodIn();
+    String fullName = event.fullName;
+    String phoneNumber = event.phoneNumber;
+    String birth = event.birth;
+    String gender = event.gender;
+    String email = event.email;
+    String? describeYourself = event.describeYourself;
+    String city = event.city;
+    String district = event.district;
+    String ward = event.ward;
+    String street = event.specificAddress;
+    String password = event.password;
+    String? referral = event.referral;
+    if (phoneNumber.isValidPhoneNumber && password.isValidPassword) {
+      try {
+        emit(state.copyWith(isLoading: true));
+        registerUseCase.setParams(TechnicianRegisterCredentials(
+          fullName: fullName,
+          phoneNumber: phoneNumber,
+          birth: birth,
+          gender: gender,
+          email: email,
+          description: describeYourself,
+          province: city,
+          district: district,
+          ward: ward,
+          address: street,
+          password: password,
+          referral: referral,
+        ));
+        final result = await registerUseCase.exec();
+        event.onSignUpSuccess?.call(result.data!.id);
+      } on Exception catch (e) {
+        LogUtils.e(e.toString());
+        event.onSignUpFailure?.call();
+      } finally {
+        emit(state.copyWith(isLoading: false));
+      }
+    }
   }
 }

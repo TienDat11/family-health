@@ -4,10 +4,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
-import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'technician_order_event.dart';
 part 'technician_order_state.dart';
@@ -15,8 +17,10 @@ part 'technician_order_state.dart';
 class TechnicianOrderBloc
     extends BaseBloc<TechnicianOrderEvent, TechnicianOrderState> {
   final FetchTechnicianOrderListUseCase fetchOrders;
+  final StorageRepository storage;
   TechnicianOrderBloc({
     required this.fetchOrders,
+    required this.storage,
   }) : super(TechnicianOrderState.initialize()) {
     on<InitializeOrderEvent>(_onInitializeOrder);
     on<RefreshOrderListEvent>(_onRefreshOrderList);
@@ -29,20 +33,26 @@ class TechnicianOrderBloc
   ) async {
     LogUtils.methodIn();
     try {
-      List<List<OrderEntity>> orders = await Future.wait([
+      List<List<TechnicianOrderEntity>> orders = await Future.wait([
         ...OrderStatus.values.map((e) {
           fetchOrders.setParams(e);
+          final String? profileId = storage.getProfileId();
+          if (!profileId.isNullOrEmpty) {
+            fetchOrders.setId(profileId!);
+          }
           return fetchOrders.exec();
         }),
       ]);
 
-      Map<OrderStatus, List<OrderEntity>> mapEntities = {};
+      Map<OrderStatus, List<TechnicianOrderEntity>> mapEntities = {};
 
       for (var i = 0; i < OrderStatus.values.length; i++) {
+        LogUtils.d("mapEntities: ${orders[i].length}");
         mapEntities[OrderStatus.values[i]] = List.unmodifiable(orders[i]);
       }
 
       LogUtils.d("orders_length: ${orders.length}");
+      LogUtils.d("mapEntities: ${mapEntities.length}");
       emit(state.mapWithMapEntities(mapEntities: mapEntities));
       emit(state.copyWith(isInitialLoading: false));
     } catch (e) {
@@ -59,7 +69,11 @@ class TechnicianOrderBloc
     LogUtils.methodIn();
     try {
       fetchOrders.setParams(state.tabSelected);
-      List<OrderEntity> orders = await fetchOrders.exec();
+      final String? profileId = storage.getProfileId();
+      if (!profileId.isNullOrEmpty) {
+        fetchOrders.setId(profileId!);
+      }
+      List<TechnicianOrderEntity> orders = await fetchOrders.exec();
       emit(state.copyWith(entities: orders));
     } catch (e) {
       LogUtils.e(e.toString());
@@ -77,7 +91,11 @@ class TechnicianOrderBloc
         state.mapEntities[event.status]!.isEmpty) {
       try {
         fetchOrders.setParams(event.status);
-        List<OrderEntity> orders = await fetchOrders.exec();
+        final String? profileId = storage.getProfileId();
+        if (!profileId.isNullOrEmpty) {
+          fetchOrders.setId(profileId!);
+        }
+        List<TechnicianOrderEntity> orders = await fetchOrders.exec();
         emit(state.copyWith(entities: orders));
       } catch (e) {
         LogUtils.e(e.toString());

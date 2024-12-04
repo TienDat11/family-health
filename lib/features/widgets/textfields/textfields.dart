@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
@@ -25,6 +26,7 @@ part 'ui_minute_field.dart';
 part 'ui_select_field.dart';
 part 'ui_chat_text_field.dart';
 part 'ui_technician_select_field.dart';
+part 'ui_month_calendar_field.dart';
 
 typedef OnCodeEnteredCompletion = void Function(String value);
 typedef OnCodeChanged = void Function(bool isEnabled, String value);
