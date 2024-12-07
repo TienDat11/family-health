@@ -390,7 +390,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
               selector: (state) => state.emailMessage,
               builder: (_, errorMessage) {
                 return UITextField(
-                  keyboardType: TextInputType.name,
+                  keyboardType: TextInputType.emailAddress,
                   controller: _emailController,
                   validator: _onEmailValidate,
                   errorMessage: errorMessage,
