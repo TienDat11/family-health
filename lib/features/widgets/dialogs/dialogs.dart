@@ -14,8 +14,10 @@ import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/domain_locator.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/entities/user_bank_entity.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/domain/repositories/province_repository.dart';
@@ -75,6 +77,11 @@ part 'address_dialog.dart';
 part 'service_registration_success_dialog.dart';
 part 'hour_picker_dialog.dart';
 part 'minute_picker_dialog.dart';
+
+part 'technician_cancel_order_dialog.dart';
+part 'technician_cancel_ongoing_order_dialog.dart';
+part 'technician_succeed_ongoing_order_dialog.dart';
+part 'technician_confirm_order_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;

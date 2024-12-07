@@ -17,14 +17,21 @@ part 'technician_order_state.dart';
 class TechnicianOrderBloc
     extends BaseBloc<TechnicianOrderEvent, TechnicianOrderState> {
   final FetchTechnicianOrderListUseCase fetchOrders;
+  final ConfirmTechnicianOrderUseCase confirmOrder;
+  final CancelTechnicianOrderUseCase cancelOrder;
   final StorageRepository storage;
+
   TechnicianOrderBloc({
     required this.fetchOrders,
+    required this.confirmOrder,
+    required this.cancelOrder,
     required this.storage,
   }) : super(TechnicianOrderState.initialize()) {
     on<InitializeOrderEvent>(_onInitializeOrder);
     on<RefreshOrderListEvent>(_onRefreshOrderList);
     on<ChangedOrderStatusEvent>(_onChangedOrderStatus);
+    on<OnConfirmOrderRequestEvent>(_onConfirmOrderRequest);
+    on<OnCancelOrderRequestEvent>(_onCancelOrderRequest);
   }
 
   FutureOr<void> _onInitializeOrder(
@@ -47,12 +54,9 @@ class TechnicianOrderBloc
       Map<OrderStatus, List<TechnicianOrderEntity>> mapEntities = {};
 
       for (var i = 0; i < OrderStatus.values.length; i++) {
-        LogUtils.d("mapEntities: ${orders[i].length}");
         mapEntities[OrderStatus.values[i]] = List.unmodifiable(orders[i]);
       }
 
-      LogUtils.d("orders_length: ${orders.length}");
-      LogUtils.d("mapEntities: ${mapEntities.length}");
       emit(state.mapWithMapEntities(mapEntities: mapEntities));
       emit(state.copyWith(isInitialLoading: false));
     } catch (e) {
@@ -78,6 +82,71 @@ class TechnicianOrderBloc
     } catch (e) {
       LogUtils.e(e.toString());
     }
+    LogUtils.methodOut();
+  }
+
+  Future<void> refreshing({
+    required Emitter<TechnicianOrderState> emit,
+  }) async {
+    LogUtils.methodIn();
+    try {
+      List<List<TechnicianOrderEntity>> orders = await Future.wait([
+        ...OrderStatus.values.map((e) {
+          fetchOrders.setParams(e);
+          final String? profileId = storage.getProfileId();
+          if (!profileId.isNullOrEmpty) {
+            fetchOrders.setId(profileId!);
+          }
+          return fetchOrders.exec();
+        }),
+      ]);
+
+      Map<OrderStatus, List<TechnicianOrderEntity>> mapEntities = {};
+
+      for (var i = 0; i < OrderStatus.values.length; i++) {
+        mapEntities[OrderStatus.values[i]] = List.unmodifiable(orders[i]);
+      }
+
+      emit(state.mapWithMapEntities(mapEntities: mapEntities));
+      emit(state.copyWith(isInitialLoading: false));
+    } catch (e) {
+      emit(state.copyWith(entities: [], isInitialLoading: false));
+      LogUtils.e(e.toString());
+    }
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onConfirmOrderRequest(
+    OnConfirmOrderRequestEvent event,
+    Emitter<TechnicianOrderState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isLoading: true));
+      confirmOrder.setParams(event.entity);
+      await confirmOrder.exec();
+      await refreshing(emit: emit);
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
+    emit(state.copyWith(isLoading: false));
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onCancelOrderRequest(
+    OnCancelOrderRequestEvent event,
+    Emitter<TechnicianOrderState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isLoading: true));
+      cancelOrder.setParams(event.entity);
+      await cancelOrder.exec();
+      await refreshing(emit: emit);
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
+    emit(state.copyWith(isLoading: false));
     LogUtils.methodOut();
   }
 

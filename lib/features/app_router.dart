@@ -143,6 +143,10 @@ class AppRouter extends RootStackRouter {
         page: WalletFamilyManagementRoute.page,
         path: '/tech-family-wallet',
       ),
+      AutoRoute(
+        page: TechnicianOrderDetailRoute.page,
+        path: '/tech-order-detail/:id',
+      ),
     ];
   }
 

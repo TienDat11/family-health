@@ -14,10 +14,14 @@ import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class TechnicianOrderListContentWidget extends StatelessWidget {
   final RefreshCallback? onRefresh;
+  final Function(TechnicianOrderEntity)? onCancel;
+  final Function(TechnicianOrderEntity)? onConfirm;
 
   const TechnicianOrderListContentWidget({
     super.key,
     this.onRefresh,
+    this.onCancel,
+    this.onConfirm,
   });
 
   Future<void> _onRefresh() async {
@@ -62,7 +66,15 @@ class TechnicianOrderListContentWidget extends StatelessWidget {
             return TechnicianOrderItem(
               entity: entity,
               onItemPressed: () {
-                context.router.push(OrderDetailRoute(id: entity.id));
+                context.router.push(TechnicianOrderDetailRoute(
+                  id: entity.orderId,
+                ));
+              },
+              onCancel: () {
+                onCancel?.call(entity);
+              },
+              onConfirm: () {
+                onConfirm?.call(entity);
               },
             );
           },

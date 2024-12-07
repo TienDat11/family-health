@@ -1,3 +1,4 @@
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
@@ -9,9 +10,11 @@ class OrderEntity {
   final String orderCode;
   final String title;
   final OrderStatus status;
+  final UserModel? client;
   final CartType type;
   final DateTime orderDate;
   final bool isCashPayment;
+  final int total;
   final AddressEntity? address;
   final ComboEntity? combo;
   final PackageComboEntity? comboPackage;
@@ -24,7 +27,9 @@ class OrderEntity {
     required this.status,
     required this.orderDate,
     required this.isCashPayment,
+    required this.total,
     this.address,
+    this.client,
     required this.combo,
     required this.comboPackage,
   })  : type = CartType.combo,
@@ -37,7 +42,9 @@ class OrderEntity {
     required this.status,
     required this.orderDate,
     required this.isCashPayment,
+    required this.total,
     this.address,
+    this.client,
     required this.services,
   })  : type = CartType.package,
         combo = null,

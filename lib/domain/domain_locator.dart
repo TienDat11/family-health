@@ -228,6 +228,24 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<ConfirmTechnicianOrderUseCase>(() {
+    return ConfirmTechnicianOrderUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<CancelTechnicianOrderUseCase>(() {
+    return CancelTechnicianOrderUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FetchTechnicianOrderDetailUseCase>(() {
+    return FetchTechnicianOrderDetailUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<FetchTechnicianOrderListUseCase>(() {
     return FetchTechnicianOrderListUseCase(
       repository: dataLocator(),

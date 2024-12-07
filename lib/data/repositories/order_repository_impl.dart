@@ -75,7 +75,7 @@ class OrderRepositoryImpl extends OrderRepository {
   }) async {
     Map<String, dynamic> queryParameters = {};
     if (status != OrderStatus.all) {
-      queryParameters['orderStatus'] = status.value;
+      queryParameters['technicianStatus'] = status.value;
     }
     LogUtils.d("msg: $queryParameters");
     Response response = await client.get(
@@ -88,5 +88,32 @@ class OrderRepositoryImpl extends OrderRepository {
     );
     _totalElements = responseResult.totalElements;
     return responseResult;
+  }
+
+  @override
+  Future<void> updateStatusTechnicianOrders({
+    required String id,
+    required String orderId,
+    required OrderStatus status,
+  }) async {
+    LogUtils.methodIn(
+        message: "{ technicianStatus: ${status.value}, orderId: ${orderId}");
+    Response response = await client.patch(
+      "${ApiEndpoints.updateTechnicianOrders}/$id",
+      data: {
+        "technicianStatus": status.value,
+        "orderId": orderId,
+      },
+    );
+  }
+
+  @override
+  Future<TechnicianOrderModel> getTechnicianOrderBy({
+    required String id,
+  }) async {
+    Response response = await client.get(
+      "${ApiEndpoints.technicianOrders}/$id",
+    );
+    return TechnicianOrderModel.fromJson(response.data as Map<String, dynamic>);
   }
 }
