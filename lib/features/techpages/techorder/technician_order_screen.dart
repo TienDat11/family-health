@@ -12,6 +12,7 @@ import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.
 import 'package:glasses/features/techpages/techorder/widgets/technician_order_list_content_widget.dart';
 import 'package:glasses/features/techpages/techorder/widgets/technician_order_tabbar_widget.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/technician_list_filter_dialog%20copy.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
 
@@ -47,7 +48,7 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
         children: [
           SizedBox(height: UISizes.height.h8),
           OrderSearchWidget(
-            onFilterPressed: onOrderFilterPressed,
+            onFilterPressed: onTechnicianFilterPressed,
           ),
           BlocSelector<TechnicianOrderBloc, TechnicianOrderState, OrderStatus>(
             selector: (state) => state.tabSelected,
@@ -75,7 +76,12 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
     );
   }
 
-  void onOrderFilterPressed() {}
+  void onTechnicianFilterPressed() {
+    TechnicianListFilterDialog()
+      ..initialize(context: context)
+      // ..delegate = this
+      ..show();
+  }
 
   void onCancel(TechnicianOrderEntity entity) {
     TechnicianCancelOrderDialog(entity: entity)
