@@ -19,6 +19,7 @@ import 'package:glasses/shared/constants/constants.dart';
 
 mixin ProfileLogoutMixin {
   void logout();
+  void withdraw();
   void onLogoutSuccess();
   void onLogoutFailure();
 }
@@ -181,7 +182,9 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
                   UINavigationLabel.navigate(
                     icon: UISvgs.voucherManagementSvg,
                     title: context.voucherManagement,
-                    onNavigate: () {},
+                    onNavigate: () {
+                      context.router.push(const VoucherListRoute());
+                    },
                   ),
                   UINavigationLabel.navigate(
                     icon: UISvgs.luckyManagementSvg,
@@ -197,6 +200,12 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
                     icon: UISvgs.logoutSvg,
                     title: context.logout,
                     onPressed: logout,
+                    hasBottomBorder: true,
+                  ),
+                  UINavigationLabel(
+                    icon: UISvgs.deleteSvg,
+                    title: "Rời hội",
+                    onPressed: withdraw,
                     hasBottomBorder: false,
                   ),
                 ],
@@ -211,8 +220,14 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
   @override
   void onLogoutFailure() {}
 
+  void onWithdrawFailure() {}
+
   @override
   void onLogoutSuccess() {
+    context.router.replaceAll([const SplashRoute()]);
+  }
+
+  void onWithdrawSuccess() {
     context.router.replaceAll([const SplashRoute()]);
   }
 
@@ -221,6 +236,16 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
     _bloc.add(ProfileEventLogout(
       onLogoutSuccess: onLogoutSuccess,
       onLogoutFailure: onLogoutFailure,
+    ));
+  }
+
+  @override
+  void withdraw() {
+    if (_bloc.state.profile == null) return;
+    _bloc.add(ProfileEventWithdraw(
+      profileId: _bloc.state.profile!.id,
+      onWithdrawSuccess: onWithdrawSuccess,
+      onWithdrawFailure: onWithdrawFailure,
     ));
   }
 }

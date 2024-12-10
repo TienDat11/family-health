@@ -38,4 +38,9 @@ extension StringExtension on String? {
     }
     return "$this, ";
   }
+
+  String? capitalize() {
+    if (isNullOrEmpty) return this;
+    return this![0].toUpperCase() + this!.substring(1).toLowerCase();
+  }
 }

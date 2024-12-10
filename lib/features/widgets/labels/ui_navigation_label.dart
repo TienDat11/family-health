@@ -60,7 +60,13 @@ class UINavigationLabel extends StatelessWidget {
                   color: UIColors.lightBlue100,
                   shape: BoxShape.circle,
                 ),
-                child: SvgPicture.asset(icon!),
+                child: SvgPicture.asset(
+                  icon!,
+                  colorFilter: ColorFilter.mode(
+                    UIColors.primary,
+                    BlendMode.srcIn,
+                  ),
+                ),
               ),
             Expanded(
               child: Padding(

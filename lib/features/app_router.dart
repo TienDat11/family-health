@@ -116,6 +116,10 @@ class AppRouter extends RootStackRouter {
         path: '/registration-services',
       ),
       AutoRoute(
+        page: VoucherListRoute.page,
+        path: '/vouchers',
+      ),
+      AutoRoute(
         page: WalletListManagementRoute.page,
         path: '/tech-wallet-list',
       ),

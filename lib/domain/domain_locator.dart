@@ -24,6 +24,10 @@ void setupDomainLocator() {
     () => ProfileGetUseCase(repository: dataLocator()),
   );
 
+  domainLocator.registerLazySingleton<DeleteUserUseCase>(
+    () => DeleteUserUseCase(repository: dataLocator()),
+  );
+
   domainLocator.registerFactory<LoginUseCase>(() {
     return LoginUseCase(
       repository: dataLocator(),

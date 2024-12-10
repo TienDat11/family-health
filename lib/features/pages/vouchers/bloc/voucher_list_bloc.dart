@@ -23,9 +23,15 @@ class VoucherListBloc extends BaseBloc<VoucherListEvent, VoucherListState> {
   FutureOr<void> _onInitialVoucherList(
     InitializeVoucherListEvent event,
     Emitter<VoucherListState> emit,
-  ) {
+  ) async {
     LogUtils.methodIn();
-
+    try {
+      List<VoucherEntity> entities = await fetchVouchers.exec();
+      emit(state.copyWith(entities: entities, isInitialLoading: false));
+    } catch (e) {
+      emit(state.copyWith(isInitialLoading: false));
+      LogUtils.e(e.toString());
+    }
     LogUtils.methodOut();
   }
 }

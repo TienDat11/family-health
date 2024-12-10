@@ -1,5 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/pages/vouchers/widgets/voucher_list_page_view.dart';
 import 'package:glasses/features/pages/vouchers/widgets/voucher_list_tabbar.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
@@ -13,12 +15,25 @@ class VoucherListScreen extends StatefulWidget {
   State<VoucherListScreen> createState() => _VoucherListScreenState();
 }
 
-class _VoucherListScreenState extends State<VoucherListScreen> {
+class _VoucherListScreenState extends State<VoucherListScreen>
+    with SingleTickerProviderStateMixin {
+  late VoucherListBloc _bloc;
   late TabController _tabController;
 
   @override
+  void initState() {
+    _bloc = featureLocator.get<VoucherListBloc>();
+    _tabController = TabController(length: 2, vsync: this);
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(InitializeVoucherListEvent());
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       header: const BackTitleHeader(title: "Mã giảm giá"),
       body: Column(
         children: [
@@ -27,13 +42,9 @@ class _VoucherListScreenState extends State<VoucherListScreen> {
             tabItems: const ["Đã lưu", "Đổi điểm"],
           ),
           VoucherListPageView(
-            // bloc: _bloc,
+            bloc: _bloc,
             tabController: _tabController,
-            // onComboPackageRefresh: _onComboPackageRefresh,
-            // onSinglePackageRefresh: _onSinglePackageRefresh,
-            // onComboClicked: openComboDetail,
-            // onPackageClicked: openPackageDetail,
-          )
+          ),
         ],
       ),
     );

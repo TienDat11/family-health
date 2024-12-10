@@ -186,49 +186,49 @@ class _SignInScreenState extends State<SignInScreen>
             ),
           ],
         ),
-        SizedBox(height: UISizes.height.h40),
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w32),
-              decoration: BoxDecoration(color: UIColors.hint),
-              height: UISizes.height.h1,
-            ),
-            Container(
-              color: UIColors.background,
-              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w12),
-              child: UIText(
-                title: context.or,
-                titleColor: UIColors.title,
-                fontWeight: FontWeight.w300,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: UISizes.height.h12),
-        Wrap(
-          spacing: UISizes.width.w16,
-          children: [
-            GestureDetector(
-              onTap: onSignInWithFacebook,
-              child: SvgPicture.asset(
-                UISvgs.fbSvg,
-                width: UISizes.square.r36,
-                height: UISizes.square.r36,
-              ),
-            ),
-            GestureDetector(
-              onTap: onSignInWithGoogle,
-              child: SvgPicture.asset(
-                UISvgs.ggSvg,
-                width: UISizes.square.r36,
-                height: UISizes.square.r36,
-              ),
-            ),
-          ],
-        ),
+        // SizedBox(height: UISizes.height.h40),
+        // Stack(
+        //   alignment: Alignment.center,
+        //   children: [
+        //     Container(
+        //       padding: EdgeInsets.symmetric(horizontal: UISizes.width.w32),
+        //       decoration: BoxDecoration(color: UIColors.hint),
+        //       height: UISizes.height.h1,
+        //     ),
+        //     Container(
+        //       color: UIColors.background,
+        //       padding: EdgeInsets.symmetric(horizontal: UISizes.width.w12),
+        //       child: UIText(
+        //         title: context.or,
+        //         titleColor: UIColors.title,
+        //         fontWeight: FontWeight.w300,
+        //         fontStyle: FontStyle.italic,
+        //       ),
+        //     ),
+        //   ],
+        // ),
+        // SizedBox(height: UISizes.height.h12),
+        // Wrap(
+        //   spacing: UISizes.width.w16,
+        //   children: [
+        //     GestureDetector(
+        //       onTap: onSignInWithFacebook,
+        //       child: SvgPicture.asset(
+        //         UISvgs.fbSvg,
+        //         width: UISizes.square.r36,
+        //         height: UISizes.square.r36,
+        //       ),
+        //     ),
+        //     GestureDetector(
+        //       onTap: onSignInWithGoogle,
+        //       child: SvgPicture.asset(
+        //         UISvgs.ggSvg,
+        //         width: UISizes.square.r36,
+        //         height: UISizes.square.r36,
+        //       ),
+        //     ),
+        //   ],
+        // ),
         SizedBox(height: UISizes.height.h12),
       ],
     );
