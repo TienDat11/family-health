@@ -69,7 +69,6 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     LogUtils.methodIn();
     try {
       emit(state.loading());
-      deleteProfile.setParams(event.profileId);
       await deleteProfile.exec();
       storageRepository.clear();
       emit(state.unloading());
