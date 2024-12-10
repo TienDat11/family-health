@@ -4,12 +4,14 @@ class UITechnicianSelectField extends StatefulWidget {
   final TechnicianEntity? technician;
   final OnValidated? validator;
   final TextEditingController? controller;
+  final String? text;
 
   const UITechnicianSelectField({
     super.key,
     this.validator,
     this.controller,
     this.technician,
+    this.text ,
   });
 
   @override
@@ -36,7 +38,7 @@ class _UITechnicianSelectFieldState extends State<UITechnicianSelectField> {
       child: Row(
         children: [
           UIText(
-            title: context.choose,
+            title: widget.text ?? context.choose,
             titleColor: UIColors.hint,
             fontWeight: FontWeight.w500,
             titleSize: UISizes.font.sp14,
@@ -53,7 +55,10 @@ class _UITechnicianSelectFieldState extends State<UITechnicianSelectField> {
                 quarterTurns: 1,
                 child: SvgPicture.asset(
                   UISvgs.arrowRightSvg,
-                  colorFilter: ColorFilter.mode(UIColors.text, BlendMode.srcIn),
+                  colorFilter: ColorFilter.mode(
+                    UIColors.text,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
             ),
