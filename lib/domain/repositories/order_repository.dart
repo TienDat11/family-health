@@ -19,4 +19,12 @@ abstract class OrderRepository {
     required String id,
     required OrderStatus status,
   });
+
+  Future<TechnicianOrderModel> getTechnicianOrderBy({required String id});
+
+  Future<void> updateStatusTechnicianOrders({
+    required String id,
+    required String orderId,
+    required OrderStatus status,
+  });
 }

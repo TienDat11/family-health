@@ -31,11 +31,11 @@ class OrderModel with _$OrderModel {
     required bool isCashPayment,
     required bool isPayment,
     required String? note,
-    required String orderStatus,
-    required String typeNewOld,
+    required String? orderStatus,
+    required String? typeNewOld,
     required int totalMoney,
-    required DateTime createdAt,
-    required DateTime updatedAt,
+    required DateTime? createdAt,
+    required DateTime? updatedAt,
     @JsonKey(name: 'listOrderMonthCombo')
     required List<OrderMonthComboModel>? orderMonthCombos,
     @JsonKey(name: 'listOrderPackage')
@@ -58,9 +58,13 @@ extension OrderModelExtension on OrderModel {
         orderCode: code,
         title: comboModel.combo.name,
         isCashPayment: isCashPayment,
-        status: OrderStatus.ordered,
+        status: orderStatus == null
+            ? OrderStatus.cancelled
+            : OrderStatus.fromValue(orderStatus!),
+        total: totalMoney,
         orderDate: date,
         address: address?.toEntity(),
+        client: client,
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
       );
@@ -72,17 +76,21 @@ extension OrderModelExtension on OrderModel {
         id: id,
         orderCode: code,
         title: orderPackageModel.package.name,
-        status: OrderStatus.ordered,
+        status: orderStatus == null
+            ? OrderStatus.cancelled
+            : OrderStatus.fromValue(orderStatus!),
         orderDate: date,
         isCashPayment: isCashPayment,
+        total: totalMoney,
         address: address?.toEntity(),
+        client: client,
         services: orderPackageModel.orderServices?.map((e) {
           return OrderPackageServiceEntity(
             id: e.id,
             schedule: e.orderTechnician.schedule,
             serveTime: e.orderTechnician.serveTime,
             service: e.service.toEntity(),
-            technician: e.orderTechnician.technician.toListEntity(),
+            technician: e.orderTechnician.technician.model?.toListEntity(),
             serviceType: e.listOrderServiceType.map((e) {
               return OrderServiceTypeEntity(
                 id: e.id,
@@ -100,6 +108,7 @@ extension OrderModelExtension on OrderModel {
       id: id,
       orderCode: Constants.kEmpty,
       title: Constants.kEmpty,
+      total: 0,
       orderDate: DateTime.now(),
       isCashPayment: false,
       status: OrderStatus.cancelled,

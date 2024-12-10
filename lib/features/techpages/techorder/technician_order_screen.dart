@@ -2,6 +2,7 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/orders/widgets/order_search_widget.dart';
@@ -12,6 +13,7 @@ import 'package:glasses/features/techpages/techorder/widgets/technician_order_li
 import 'package:glasses/features/techpages/techorder/widgets/technician_order_tabbar_widget.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/technician_list_filter_dialog%20copy.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
 
 @RoutePage()
@@ -22,7 +24,10 @@ class TechnicianOrderScreen extends StatefulWidget {
   State<TechnicianOrderScreen> createState() => _TechnicianOrderScreenState();
 }
 
-class _TechnicianOrderScreenState extends State<TechnicianOrderScreen> {
+class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
+    with
+        TechnicianCancelOrderDialogDelegate,
+        TechnicianConfirmOrderDialogDelegate {
   late TechnicianOrderBloc _bloc;
 
   @override
@@ -62,6 +67,8 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen> {
               onRefresh: () async {
                 _bloc.add(RefreshOrderListEvent());
               },
+              onCancel: onCancel,
+              onConfirm: onConfirm,
             ),
           ),
         ],
@@ -74,5 +81,29 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen> {
       ..initialize(context: context)
       // ..delegate = this
       ..show();
+  }
+
+  void onCancel(TechnicianOrderEntity entity) {
+    TechnicianCancelOrderDialog(entity: entity)
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  void onConfirm(TechnicianOrderEntity entity) {
+    TechnicianConfirmOrderDialog(entity: entity)
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  @override
+  void onRequestCancel(TechnicianOrderEntity entity) {
+    _bloc.add(OnCancelOrderRequestEvent(entity: entity));
+  }
+
+  @override
+  void onRequestConfirm(TechnicianOrderEntity entity) {
+    _bloc.add(OnConfirmOrderRequestEvent(entity: entity));
   }
 }

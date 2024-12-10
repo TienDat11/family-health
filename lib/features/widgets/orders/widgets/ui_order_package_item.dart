@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -7,7 +6,6 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
@@ -92,14 +90,14 @@ class UIOrderPackageItem extends StatelessWidget {
                     Row(
                       children: [
                         BorderImage.network(
-                          url: entity.technician.thumbnail,
+                          url: entity.technician?.thumbnail,
                           widthImage: UISizes.square.r16,
                           heightImage: UISizes.square.r16,
                           borderRadius: UISizes.square.r2,
                         ),
                         SizedBox(width: UISizes.width.w8),
                         UIText(
-                          title: entity.technician.name,
+                          title: entity.technician?.name ?? "",
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,
