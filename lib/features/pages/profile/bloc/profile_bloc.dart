@@ -16,14 +16,17 @@ part 'profile_state.dart';
 
 class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
   final ProfileGetUseCase fetchProfile;
+  final DeleteUserUseCase deleteProfile;
   final StorageRepository storageRepository;
 
   ProfileBloc({
     required this.fetchProfile,
+    required this.deleteProfile,
     required this.storageRepository,
   }) : super(ProfileState.initialize()) {
     on<ProfileEventInitialize>(_onInitialize);
     on<ProfileEventLogout>(_onLogout);
+    on<ProfileEventWithdraw>(_onWithdraw);
   }
 
   FutureOr<void> _onInitialize(
@@ -55,6 +58,25 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     } on Exception catch (e) {
       LogUtils.e(e.toString());
       event.onLogoutFailure?.call();
+    }
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onWithdraw(
+    ProfileEventWithdraw event,
+    Emitter<ProfileState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.loading());
+      deleteProfile.setParams(event.profileId);
+      await deleteProfile.exec();
+      storageRepository.clear();
+      emit(state.unloading());
+      event.onWithdrawSuccess?.call();
+    } on Exception catch (e) {
+      LogUtils.e(e.toString());
+      event.onWithdrawFailure?.call();
     }
     LogUtils.methodOut();
   }

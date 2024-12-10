@@ -1,25 +1,30 @@
 part of 'vouchers.dart';
 
 class VoucherItem extends StatelessWidget {
+  final VoucherEntity? entity;
   final VoucherType type;
 
   const VoucherItem.discount({
     super.key,
     this.type = VoucherType.discount,
+    this.entity,
   });
+
   const VoucherItem.lucky({
     super.key,
     this.type = VoucherType.lucky,
-  });
+  }) : entity = null;
+
   const VoucherItem.preorder({
     super.key,
     this.type = VoucherType.preorder,
+    this.entity,
   });
 
   const VoucherItem.free({
     super.key,
     this.type = VoucherType.free,
-  });
+  }) : entity = null;
 
   @override
   Widget build(BuildContext context) {
@@ -165,10 +170,12 @@ class VoucherItem extends StatelessWidget {
       padding: EdgeInsets.all(UISizes.square.r12),
       child: Row(
         children: [
-          Image.asset(
-            UIImages.tenPercent,
-            height: UISizes.square.r20,
-            width: UISizes.square.r46,
+          UIText(
+            title: "${entity?.percent ?? 0}%",
+            titleSize: UISizes.font.sp20,
+            fontFamily: UIFonts.oswald,
+            fontWeight: FontWeight.w600,
+            titleColor: UIColors.green500,
           ),
           SizedBox(width: UISizes.width.w12),
           Expanded(
@@ -176,17 +183,51 @@ class VoucherItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UIText(
-                  title: "Giảm 10% đặt lịch trước",
+                  title: entity?.name.capitalize() ?? Constants.kEmpty,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.green500,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: UISizes.height.h4),
                 UIText(
-                  title: "Áp dụng cho đơn hàng đặt trước >3 ngày.",
+                  title: entity?.description ?? Constants.kEmpty,
                   titleSize: UISizes.font.sp12,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,
+                ),
+                SizedBox(height: UISizes.height.h8),
+                Row(
+                  children: [
+                    SizedBox(
+                      width: UISizes.square.r16,
+                      height: UISizes.square.r16,
+                      child: SvgPicture.asset(
+                        UISvgs.timerSvg,
+                        colorFilter: ColorFilter.mode(
+                          UIColors.title,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: UISizes.width.w4),
+                    UIText(
+                      title: "HSD: 17/12/2024",
+                      titleSize: UISizes.font.sp12,
+                      titleColor: UIColors.title,
+                      fontStyle: FontStyle.italic,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: () {},
+                      child: UIText(
+                        title: "Dùng ngay",
+                        titleSize: UISizes.font.sp12,
+                        titleColor: UIColors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

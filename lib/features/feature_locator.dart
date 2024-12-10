@@ -129,6 +129,7 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<ProfileBloc>(
     () => ProfileBloc(
       fetchProfile: domainLocator(),
+      deleteProfile: domainLocator(),
       storageRepository: dataLocator(),
     ),
   );

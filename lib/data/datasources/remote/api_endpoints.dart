@@ -31,5 +31,6 @@ class ApiEndpoints {
   static const String chat = "$api/chat";
   // Profile Endpoints
   static const String profile = "/users/me";
+  static const String users = "/users";
   static String changePassword(String userId) => "/users/$userId/password";
 }

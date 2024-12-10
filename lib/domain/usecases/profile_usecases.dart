@@ -16,6 +16,24 @@ class ProfileGetUseCase extends UseCase<UserModel> {
   }
 }
 
+class DeleteUserUseCase extends UseCaseParams<void, String> {
+  late String id;
+
+  final ProfileRepository repository;
+
+  DeleteUserUseCase({required this.repository});
+
+  @override
+  Future<void> exec() {
+    return repository.deleteProfile(id: id);
+  }
+
+  @override
+  void setParams(String params) {
+    id = params;
+  }
+}
+
 class ChangePasswordUseCase extends UseCaseParams<void, ChangePasswordParams> {
   final ProfileRepository repository;
 
