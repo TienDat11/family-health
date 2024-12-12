@@ -33,14 +33,28 @@ class EnterOtpForgotRequest extends EnterOtpEvent {
   });
 }
 
-class EnterCheckOtpRequest extends EnterOtpEvent {
+class EnterOtpRegisterRequest extends EnterOtpEvent {
+  final String? otp;
+  final String? email;
+  final VoidCallback? onCheckOtpSuccess;
+  final VoidCallback? onCheckOtpFailure;
+
+  EnterOtpRegisterRequest({
+    this.otp,
+    this.email,
+    this.onCheckOtpSuccess,
+    this.onCheckOtpFailure,
+  });
+}
+
+class EnterOtpTechnicianRequest extends EnterOtpEvent {
   final String? otp;
   final String? email;
   final String? phoneNumber;
   final VoidCallback? onCheckOtpSuccess;
   final VoidCallback? onCheckOtpFailure;
 
-  EnterCheckOtpRequest({
+  EnterOtpTechnicianRequest({
     this.otp,
     this.phoneNumber,
     this.email,
