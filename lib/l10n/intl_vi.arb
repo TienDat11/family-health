@@ -50,6 +50,7 @@
   "signUpNow": "Đăng ký ngay!",
   "or": "Hoặc đăng nhập với",
   "confirmOTPCode": "Xác nhận Mã OTP",
+  "enterTheCorrectOTPCode": "Bạn đã xác thực OTP thành công.\n Đăng nhập để sử dụng dịch vụ.",
   "enterTheOTPCode": "Nhập Mã OTP được gửi đến số điện thoại\n******{tel03} của bạn để đăng ký.",
   "@enterTheOTPCode": {
     "description": "入力してください",

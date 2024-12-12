@@ -53,6 +53,7 @@
   "signUpNow": "Sign up now!",
   "or": "Or sign in with",
   "confirmOTPCode": "Confirm OTP Code",
+  "enterTheCorrectOTPCode": "You have successfully verified the OTP.\n Log in to use the service.",
   "enterTheOTPCode": "Enter the OTP Code sent to your phone number\n******{tel03} to register.",
   "@enterTheOTPCode": {
     "description": "入力してください",

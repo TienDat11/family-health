@@ -145,6 +145,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Không muốn sử dụng dịch vụ này nữa"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "enterMessage": MessageLookupByLibrary.simpleMessage("Nhập tin nhắn"),
+        "enterTheCorrectOTPCode": MessageLookupByLibrary.simpleMessage(
+            "Bạn đã xác thực OTP thành công.\n Đăng nhập để sử dụng dịch vụ."),
         "enterTheOTPCode": m2,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Nhập số điện thoại đã đăng ký của bạn dưới đây để nhận mã OTP đặt lại mật khẩu."),

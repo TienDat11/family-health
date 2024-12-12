@@ -77,7 +77,8 @@ part 'address_dialog.dart';
 part 'service_registration_success_dialog.dart';
 part 'hour_picker_dialog.dart';
 part 'minute_picker_dialog.dart';
-
+part 'logout_confirm_dialog.dart';
+part 'withdrawl_confirm_dialog.dart';
 part 'technician_cancel_order_dialog.dart';
 part 'technician_cancel_ongoing_order_dialog.dart';
 part 'technician_succeed_ongoing_order_dialog.dart';

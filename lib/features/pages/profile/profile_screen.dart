@@ -11,6 +11,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_navigation_label.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -32,7 +33,11 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
+class _ProfileScreenState extends State<ProfileScreen>
+    with
+        ProfileLogoutMixin,
+        LogoutConfirmDialogDelegate,
+        WithdrawConfirmDialogDelegate {
   late ProfileBloc _bloc;
 
   @override
@@ -233,6 +238,22 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
 
   @override
   void logout() {
+    LogoutConfirmDialog()
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  @override
+  void withdraw() {
+    WithdrawConfirmDialog()
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  @override
+  void onLogout() {
     _bloc.add(ProfileEventLogout(
       onLogoutSuccess: onLogoutSuccess,
       onLogoutFailure: onLogoutFailure,
@@ -240,7 +261,7 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
   }
 
   @override
-  void withdraw() {
+  void onWithdraw() {
     if (_bloc.state.profile == null) return;
     _bloc.add(ProfileEventWithdraw(
       profileId: _bloc.state.profile!.id,

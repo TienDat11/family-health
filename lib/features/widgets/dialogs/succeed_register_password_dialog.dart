@@ -45,7 +45,7 @@ class SucceedRegisterPasswordDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: S.of(context).enterTheCorrectOtpCode,
+              title: context.enterTheCorrectOTPCode,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
