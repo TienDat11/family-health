@@ -14,6 +14,7 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/features/widgets/dialogs/succeed_register_password_dialog.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/shared/constants/constants.dart';
@@ -39,7 +40,10 @@ class EnterOTPScreen extends StatefulWidget {
 }
 
 class _EnterOTPScreenState extends State<EnterOTPScreen>
-    with EnterOtpScreenMixin, WrongOtpDialogDelegate {
+    with
+        EnterOtpScreenMixin,
+        WrongOtpDialogDelegate,
+        SucceedRegisterPasswordDelegate {
   late EnterOtpBloc _bloc;
 
   @override
@@ -178,16 +182,30 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
 
   void onCheckOtpSuccess() {
     if (widget.screenType == OTPScreenType.technician) {
-      context.router.push(ServiceRegistrationRoute(technicianId: widget.id!));
+      context.router.push(
+        ServiceRegistrationRoute(technicianId: widget.id!),
+      );
       return;
     }
-    context.router.push(ResetPasswordRoute(email: widget.email));
+    if (widget.screenType == OTPScreenType.client) {
+      onChangeSuccess();
+      return;
+    } else {
+      context.router.push(
+        ResetPasswordRoute(email: widget.email),
+      );
+    }
   }
 
   @override
   void confirmOtpSucceed() {
-    if (widget.screenType == OTPScreenType.registration) {
-      context.router.push(const SucceedOtpRoute());
+    if (widget.screenType == OTPScreenType.client) {
+      _bloc.add(EnterOtpForgotRequest(
+        otp: _bloc.state.otpCode,
+        email: widget.email,
+        onCheckOtpSuccess: onCheckOtpSuccess,
+        onCheckOtpFailure: confirmOtpFailed,
+      ));
       return;
     }
     if (widget.screenType == OTPScreenType.forgot) {
@@ -200,7 +218,7 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
       return;
     }
     if (widget.screenType == OTPScreenType.technician) {
-      _bloc.add(EnterCheckOtpRequest(
+      _bloc.add(EnterOtpTechnicianRequest(
         otp: _bloc.state.otpCode,
         email: widget.email,
         phoneNumber: widget.phoneNumber,
@@ -209,5 +227,17 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
       ));
       return;
     }
+  }
+
+  @override
+  void onDialogRegisterConfirmPressed() {
+    context.router.replaceAll([const SignInRoute()]);
+  }
+
+  void onChangeSuccess() {
+    SucceedRegisterPasswordDialog()
+      ..initialize(context: context)
+      ..delegatee = this
+      ..show();
   }
 }
