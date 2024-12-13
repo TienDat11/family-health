@@ -70,9 +70,11 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
                   ),
                   SizedBox(height: UISizes.height.h16),
                   UIText(
-                    title: context.enterTheOTPCode(
-                      getLastFourDigits(widget.phoneNumber),
-                    ),
+                    title: "Nhập Mã OTP được gửi đến Email của bạn để đăng ký."
+                    // context.enterTheOTPCode(
+                    //   getLastFourDigits(widget.phoneNumber), )
+                    // note: Tạm thời quên mật khẩu bằng Email,, nên để thông báo Email
+                    ,
                     textAlign: TextAlign.center,
                     titleColor: UIColors.title,
                     titleSize: UISizes.font.sp14,

@@ -72,35 +72,36 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 ],
               ),
             ),
-            Container(
-              color: UIColors.white,
-              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: UISizes.height.h16,
-                      bottom: UISizes.height.h12,
-                    ),
-                    child: UIText(
-                      title: context.qrCode,
-                      titleSize: UISizes.font.sp14,
-                      titleColor: UIColors.primary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  UINavigationLabel.navigate(
-                    title: context.qrCodeManagement,
-                    backgroundColor: UIColors.white,
-                    onNavigate: () {
-                      context.router.push(const ProfileQrCodeRoute());
-                    },
-                    hasBottomBorder: false,
-                  ),
-                ],
-              ),
-            ),
+            // note: Mã Qr Chưa có chức năng , sắp đưa lên app , Vũ bảo ẩn đi
+            // Container(
+            //   color: UIColors.white,
+            //   padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+            //   child: Column(
+            //     crossAxisAlignment: CrossAxisAlignment.start,
+            //     children: [
+            //       Padding(
+            //         padding: EdgeInsets.only(
+            //           top: UISizes.height.h16,
+            //           bottom: UISizes.height.h12,
+            //         ),
+            //         child: UIText(
+            //           title: context.qrCode,
+            //           titleSize: UISizes.font.sp14,
+            //           titleColor: UIColors.primary,
+            //           fontWeight: FontWeight.w600,
+            //         ),
+            //       ),
+            //       UINavigationLabel.navigate(
+            //         title: context.qrCodeManagement,
+            //         backgroundColor: UIColors.white,
+            //         onNavigate: () {
+            //           context.router.push(const ProfileQrCodeRoute());
+            //         },
+            //         hasBottomBorder: false,
+            //       ),
+            //     ],
+            //   ),
+            // ),
           ],
         ),
       ),
