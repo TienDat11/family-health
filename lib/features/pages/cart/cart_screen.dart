@@ -96,9 +96,17 @@ class _CartScreenState extends State<CartScreen>
   void pay() {
     int totalServices = 0;
     for (var e in _bloc.state.entities) {
-      totalServices += e.items.expand((e) => e.selectedOptions).where((e) {
-        return e.isSelected;
-      }).length;
+      if (e.type == CartType.package) {
+        totalServices += e.items.expand((e) {
+          return e.selectedOptions;
+        }).where((e) {
+          return e.isSelected;
+        }).length;
+      } else {
+        totalServices += e.items.where((e) {
+          return e.isSelected;
+        }).length;
+      }
     }
     if (totalServices == 0) {
       ToastUtils.show(

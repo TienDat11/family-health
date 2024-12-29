@@ -14,6 +14,7 @@ class OrderPackageModel with _$OrderPackageModel {
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'orderId') required String orderId,
     @JsonKey(name: 'packageId') required PackageModel package,
+    @JsonKey(name: 'isNumberLucky') required bool? isNumberLucky,
     @JsonKey(name: 'voucherId') required VoucherModel? voucher,
     @JsonKey(name: 'listOrderService')
     required List<OrderServiceModel>? orderServices,

@@ -6,6 +6,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
@@ -22,7 +23,7 @@ class UIOrderPackageItem extends StatelessWidget {
     return Row(
       children: [
         BorderImage.network(
-          url: entity.service.thumbnail,
+          url: entity.service?.thumbnail,
           widthImage: UISizes.square.r100,
           heightImage: UISizes.square.r100,
           borderRadius: UISizes.square.r8,
@@ -36,7 +37,8 @@ class UIOrderPackageItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 UIText(
-                  title: entity.service.title.toUpperCase(),
+                  title:
+                      (entity.service?.title ?? Constants.kEmpty).toUpperCase(),
                   maxLines: 2,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,

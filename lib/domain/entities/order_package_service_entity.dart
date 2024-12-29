@@ -6,7 +6,7 @@ class OrderPackageServiceEntity {
   final DateTime schedule;
   final String serveTime;
 
-  final PackageServiceEntity service;
+  final PackageServiceEntity? service;
   final TechnicianEntity? technician;
   final OrderServiceTypeEntity serviceType;
 
@@ -14,7 +14,7 @@ class OrderPackageServiceEntity {
     required this.id,
     required this.schedule,
     required this.serveTime,
-    required this.service,
+    this.service,
     this.technician,
     required this.serviceType,
   });

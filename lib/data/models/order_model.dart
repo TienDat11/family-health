@@ -34,6 +34,7 @@ class OrderModel with _$OrderModel {
     required String? orderStatus,
     required String? typeNewOld,
     required int totalMoney,
+    required int technicianAmount,
     required DateTime? createdAt,
     required DateTime? updatedAt,
     @JsonKey(name: 'listOrderMonthCombo')
@@ -85,12 +86,13 @@ extension OrderModelExtension on OrderModel {
         address: address?.toEntity(),
         client: client,
         services: orderPackageModel.orderServices?.map((e) {
+          /// [TODO] check technician model
           return OrderPackageServiceEntity(
             id: e.id,
-            schedule: e.orderTechnician.schedule,
-            serveTime: e.orderTechnician.serveTime,
-            service: e.service.toEntity(),
-            technician: e.orderTechnician.technician.model?.toListEntity(),
+            schedule: DateTime.now(),
+            serveTime: "00:00",
+            service: e.service?.toEntity(),
+            technician: null,
             serviceType: e.listOrderServiceType.map((e) {
               return OrderServiceTypeEntity(
                 id: e.id,

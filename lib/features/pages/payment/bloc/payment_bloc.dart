@@ -69,6 +69,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
           }
         } else if (e.type == CartType.combo) {
           for (var item in e.items) {
+            print("MICA:::_combo:: $item");
             totalBeforePrice += item.price;
             promotionPrice += item.price * (item.discount) ~/ 100;
           }
@@ -196,16 +197,16 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       postCheckout.setParams(params);
       final OrderCreatedEntity result = await postCheckout.exec();
 
-      for (var cartEntity in state.cartEntities) {
-        for (var item in cartEntity.items) {
-          for (var option in item.selectedOptions.where((e) => e.isSelected)) {
-            deleteItemFromCart.setParams(cartEntity);
-            deleteItemFromCart.setItemParams(item);
-            deleteItemFromCart.setItemOptionParams(option);
-            await deleteItemFromCart.exec();
-          }
-        }
-      }
+      // for (var cartEntity in state.cartEntities) {
+      //   for (var item in cartEntity.items) {
+      //     for (var option in item.selectedOptions.where((e) => e.isSelected)) {
+      //       deleteItemFromCart.setParams(cartEntity);
+      //       deleteItemFromCart.setItemParams(item);
+      //       deleteItemFromCart.setItemOptionParams(option);
+      //       await deleteItemFromCart.exec();
+      //     }
+      //   }
+      // }
       emit(state.unloading());
       event.onSuccess?.call(result);
     } catch (e) {

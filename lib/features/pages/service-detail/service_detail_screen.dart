@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
-import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
@@ -24,6 +23,7 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
+import 'package:uuid/uuid.dart';
 
 mixin ServiceDetailScreenInterface {
   void onBackPressed();
@@ -45,7 +45,10 @@ class ServiceDetailScreen extends StatefulWidget {
 }
 
 class _ServiceDetailScreenState extends State<ServiceDetailScreen>
-    with ServiceDetailScreenInterface {
+    with
+        ServiceDetailScreenInterface,
+        CartServiceItemSelectPackageDialogDelegate,
+        CartServiceItemTimeDialogDelegate {
   late ServiceDetailBloc _bloc;
   late CartBloc _cartBloc;
 
@@ -222,14 +225,24 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
   }
 
   Future<void> onEditPackages(
-      ServiceEntity entity, List<PackageServiceEntity> entities) async {
+    ServiceEntity entity,
+    List<PackageServiceEntity> entities,
+  ) async {
     for (CartItemEntity entity in entities) {
       if (!mounted) return; // Ensure widget is still active
+      final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
+        ..initialize(context: context)
+        ..delegate = this;
 
-      // final dialog = CartServiceItemEditDialog(entity: entity)
-      //   ..initialize(context: context)
-      //   ..delegate = this;
-      // await dialog.show();
+      final cartTimes = CartServiceItemSelectTimeDialog(entity: entity)
+        ..initialize(context: context)
+        ..delegate = this;
+
+      final result = await cartPackages.show();
+      if (result) {
+        await cartTimes.show();
+      }
+
       if (!mounted) return; // Check again after dialog completion
     }
 
@@ -285,23 +298,26 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
   @override
   void onConfirm({
     required CartItemEntity entity,
-    required List<CartItemOptionEntity> options,
-  }) {}
+    required List<CartItemOptionEntity> selectedOptions,
+    required Map<String, int> numOfOptions,
+  }) {
+    for (var option in selectedOptions) {
+      option.uuid = const Uuid().v4();
+      option.numOfOption = numOfOptions[option.id];
+    }
+    entity.selectedOptions = selectedOptions;
+    _cartBloc.add(UpdateCartItemEvent(entity: entity));
+  }
 
-  // @override
-  // void onConfirm({
-  //   required CartItemEntity entity,
-  //   required CartItemOptionEntity bookingOption,
-  //   required int numOfOption,
-  //   required DateTime bookingTime,
-  //   required TechnicianEntity bookingTechnician,
-  // }) {
-  //   // entity.bookingTime = bookingTime;
-  //   // entity.technician = bookingTechnician;
-  //   // entity.option = bookingOption;
-  //   // entity.numOfOption = numOfOption;
-  //   // entity.isSelected = true;
-  //   // _cartBloc.add(UpdateCartItemEvent(entity: entity));
-  //   // context.router.push(const PaymentRoute());
-  // }
+  @override
+  void onTimeDialogConfirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> options,
+  }) {
+    for (var o in options) {
+      o.isSelected = true;
+    }
+    entity.selectedOptions = options;
+    _cartBloc.add(UpdateCartItemEvent(entity: entity));
+  }
 }

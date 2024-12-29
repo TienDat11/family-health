@@ -24,15 +24,21 @@ class FetchPaymentEntitiesUseCase extends UseCase<List<CartEntity>> {
     List<CartEntity> cartEntities = List.unmodifiable(repository.entities);
     List<CartEntity> results = [];
     for (var entity in cartEntities) {
-      final options = entity.items.expand((e) => e.selectedOptions).toList();
-      if (options.any((e) => e.isSelected)) {
-        for (var item in entity.items) {
-          final selectedOptions = item.selectedOptions.where((e) {
-            return e.isSelected;
-          }).toList();
-          item.selectedOptions = selectedOptions;
+      if (entity.type == CartType.package) {
+        final options = entity.items.expand((e) => e.selectedOptions).toList();
+        if (options.any((e) => e.isSelected)) {
+          for (var item in entity.items) {
+            final selectedOptions = item.selectedOptions.where((e) {
+              return e.isSelected;
+            }).toList();
+            item.selectedOptions = selectedOptions;
+          }
+          results.add(entity);
         }
-        results.add(entity);
+      } else if (entity.type == CartType.combo) {
+        if (entity.items.every((e) => e.isSelected)) {
+          results.add(entity);
+        }
       }
     }
     return Future.value(results);

@@ -65,12 +65,13 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         isCashPayment: order.isCashPayment,
         address: order.address?.toEntity(),
         services: orderPackageModel.orderServices?.map((e) {
+          /// [TODO] check technician model
           return OrderPackageServiceEntity(
             id: e.id,
-            schedule: e.orderTechnician.schedule,
-            serveTime: e.orderTechnician.serveTime,
-            service: e.service.toEntity(),
-            technician: technician.toListEntity(),
+            schedule: DateTime.now(),
+            serveTime: "00:00",
+            service: e.service?.toEntity(),
+            technician: null,
             serviceType: e.listOrderServiceType.map((e) {
               return OrderServiceTypeEntity(
                 id: e.id,

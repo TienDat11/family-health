@@ -10,10 +10,8 @@ part 'order_service_model.g.dart';
 class OrderServiceModel with _$OrderServiceModel {
   factory OrderServiceModel({
     @JsonKey(name: "_id") required String id,
-    required String orderPackageId,
-    @JsonKey(name: "orderTechnicianId")
-    required OrderTechnicianModel orderTechnician,
-    @JsonKey(name: "serviceId") required ServiceModel service,
+    @JsonKey(name: "orderPackageId") required String orderPackageId,
+    @JsonKey(name: "serviceId") required ServiceModel? service,
     @JsonKey(name: "listOrderServiceType")
     required List<OrderServiceTypeModel> listOrderServiceType,
   }) = _OrderServiceModel;
