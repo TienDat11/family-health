@@ -22,7 +22,7 @@ class DatabaseHelper {
     return openDatabase(
       join(dbPath, 'cart.db'),
       onCreate: _createDB,
-      version: 1,
+      version: 3,
     );
   }
 
@@ -45,13 +45,11 @@ class DatabaseHelper {
       cartId TEXT,
       thumbnail TEXT,
       title TEXT NOT NULL,
-      numOfOption INTEGER,
-      bookingTime TEXT,
-      isSelected INTEGER,
       price INTEGER,
       discount INTEGER,
       numberUse INTEGER,
       giveMore INTEGER,
+      isSelected INTEGER,
       FOREIGN KEY (cartId) REFERENCES Cart (id) ON DELETE CASCADE
     )
     ''');
@@ -59,11 +57,16 @@ class DatabaseHelper {
     // CartItemOption Table
     await db.execute('''
     CREATE TABLE CartItemOption (
-      id TEXT PRIMARY KEY,
+      uuid TEXT PRIMARY KEY,
+      id TEXT,
       itemId TEXT,
       title TEXT NOT NULL,
       price INTEGER NOT NULL,
       discount INTEGER,
+      numOfOption INTEGER,
+      isSelected INTEGER,
+      date TEXT,
+      time TEXT,
       FOREIGN KEY (itemId) REFERENCES CartItem (id) ON DELETE CASCADE
     )
     ''');
@@ -72,7 +75,7 @@ class DatabaseHelper {
     await db.execute('''
     CREATE TABLE Technician (
       id TEXT PRIMARY KEY,
-      itemId TEXT,
+      optionUuid TEXT,
       name TEXT NOT NULL,
       thumbnail TEXT
     )
@@ -108,43 +111,50 @@ class DatabaseHelper {
           'cartId': cart.id, // Foreign key linking CartItem to Cart
           'thumbnail': item.thumbnail,
           'title': item.title,
-          'numOfOption': item.numOfOption,
-          'bookingTime': item.bookingTime?.toIso8601String(),
-          'isSelected': item.isSelected ? 1 : 0,
+          // COMBO
           'price': item.price,
           'discount': item.discount,
           'numberUse': item.numberUse,
           'giveMore': item.giveMore,
+          'isSelected': item.isSelected ? 1 : 0,
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
 
       // If CartItem has an option, insert or replace it
-      if (item.option != null) {
+      for (CartItemOptionEntity option in item.selectedOptions) {
         await db.insert(
           'CartItemOption',
           {
-            'id': item.option!.id,
-            'itemId': item.id, // Foreign key linking CartItemOption to CartItem
-            'title': item.option!.title,
-            'price': item.option!.price,
-            'discount': item.option!.discount,
+            'id': option.id,
+            'uuid': option.uuid,
+            'itemId': item.id,
+            'title': option.title,
+            'price': option.price,
+            'discount': option.discount,
+            'numOfOption': option.numOfOption,
+            'date': option.date?.toIso8601String(),
+            'time': option.time,
+            'isSelected': option.isSelected ? 1 : 0,
           },
           conflictAlgorithm: ConflictAlgorithm.replace,
         );
-      }
-      // If Technician has an option, insert or replace it
-      if (item.technician != null) {
-        await db.insert(
-          'Technician',
-          {
-            'id': item.technician!.id,
-            'itemId': item.id, // Foreign key linking CartItemOption to CartItem
-            'name': item.technician!.name,
-            'thumbnail': item.technician!.thumbnail,
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+
+        // If Technician has an option, insert or replace it
+        if (option.technicians != null && option.technicians!.isNotEmpty) {
+          for (TechnicianEntity technician in option.technicians!) {
+            await db.insert(
+              'Technician',
+              {
+                'id': technician.id,
+                'optionUuid': option.uuid,
+                'name': technician.name,
+                'thumbnail': technician.thumbnail,
+              },
+              conflictAlgorithm: ConflictAlgorithm.replace,
+            );
+          }
+        }
       }
     }
   }
@@ -163,10 +173,10 @@ class DatabaseHelper {
       // Step 1.1: Delete Technician associated with CartItems in this Cart
       await txn.delete(
         'Technician',
-        where: 'itemId IN (SELECT id FROM CartItem WHERE cartId = ?)',
+        where:
+            'optionUuid IN (SELECT o.uuid FROM CartItemOption o INNER JOIN CartItem i ON o.itemId = i.id WHERE i.cartId = ?)',
         whereArgs: [cartId],
       );
-
       // Step 2: Delete CartItems associated with this Cart
       await txn.delete(
         'CartItem',
@@ -183,7 +193,11 @@ class DatabaseHelper {
     });
   }
 
-  Future<void> deleteCartItem(String cartId, String cartItemId) async {
+  Future<void> deleteCartItem(
+    String cartId,
+    String cartItemId,
+    String optionUuid,
+  ) async {
     final db = await database;
 
     // Begin a transaction to ensure all deletions occur together
@@ -191,22 +205,31 @@ class DatabaseHelper {
       // Step 1: Delete CartItemOptions associated with CartItems in this Cart
       await txn.delete(
         'CartItemOption',
-        where: 'itemId = ?',
-        whereArgs: [cartItemId],
+        where: 'uuid = ?',
+        whereArgs: [optionUuid],
       );
       // Step 1.1: Delete Technician associated with CartItems in this Cart
       await txn.delete(
         'Technician',
-        where: 'itemId = ?',
-        whereArgs: [cartItemId],
+        where: 'optionUuid = ?',
+        whereArgs: [optionUuid],
       );
 
       // Step 2: Delete CartItems associated with this Cart
-      await txn.delete(
-        'CartItem',
-        where: 'id = ?',
-        whereArgs: [cartItemId],
+      final remainingCartItems = await txn.rawQuery(
+        'SELECT COUNT(*) as count FROM CartItemOption WHERE itemId = ?',
+        [cartItemId],
       );
+      // Extract the count of remaining CartItems
+      final cartItemCount = Sqflite.firstIntValue(remainingCartItems) ?? 0;
+
+      if (cartItemCount == 0) {
+        await txn.delete(
+          'CartItem',
+          where: 'id = ?',
+          whereArgs: [cartItemId],
+        );
+      }
 
       // Step 3: Check if there are any CartItems left in the Cart
       final remainingItems = await txn.rawQuery(
@@ -244,7 +267,7 @@ class DatabaseHelper {
         type: CartType.values.byName(cartMap['type'] as String),
         items: [],
       );
-
+      print("CartItem:::::fetching...");
       // Get CartItems for this cart
       final cartItemsMap = await db.query(
         'CartItem',
@@ -257,50 +280,60 @@ class DatabaseHelper {
           id: itemMap['id'] as String,
           thumbnail: itemMap['thumbnail'] as String?,
           title: itemMap['title'] as String,
-          numOfOption: itemMap['numOfOption'] as int,
-          bookingTime: itemMap['bookingTime'] != null
-              ? DateTime.parse(itemMap['bookingTime'] as String)
-              : null,
-          isSelected: (itemMap['isSelected'] as int) == 1,
+          // COMBO
           price: (itemMap['price'] as int),
           discount: (itemMap['discount'] as int),
           numberUse: (itemMap['numberUse'] as int),
           giveMore: (itemMap['giveMore'] as int),
+          isSelected: (itemMap['isSelected'] == 0 ? false : true),
         );
-
+        print("CartItemOption:::::fetching...");
         // Get CartItemOptions for each CartItem
         final optionsMap = await db.query(
           'CartItemOption',
           where: 'itemId = ?',
           whereArgs: [cartItem.id],
         );
-
+        print("CartItemOption:::::result...${optionsMap.length}");
         // Assign option if available
-        cartItem.option = optionsMap.isNotEmpty
-            ? CartItemOptionEntity(
-                id: optionsMap.first['id'] as String,
-                title: optionsMap.first['title'] as String,
-                price: optionsMap.first['price'] as int,
-                discount: optionsMap.first['discount'] as int,
-              )
-            : null;
+        List<CartItemOptionEntity> options = [];
 
-        // Get CartItemOptions for each CartItem
-        final technicianMap = await db.query(
-          'Technician',
-          where: 'itemId = ?',
-          whereArgs: [cartItem.id],
-        );
+        for (var optionMap in optionsMap) {
+          print("optionMap: ${optionMap.toString()}");
+          // Get CartItemOptions for each CartItem
+          print("Technician:::::fetching...${optionMap['uuid']}");
+          final techniciansMap = await db.query(
+            'Technician',
+            where: 'optionUuid = ?',
+            whereArgs: [optionMap['uuid']],
+          );
 
-        // Assign option if available
-        cartItem.technician = technicianMap.isNotEmpty
-            ? TechnicianEntity(
-                id: technicianMap.first['id'] as String,
-                name: technicianMap.first['name'] as String,
-                thumbnail: technicianMap.first['thumbnail'] as String?,
-              )
-            : null;
+          final technicians = (techniciansMap).map((technicianMap) {
+            return TechnicianEntity(
+              id: technicianMap['id'] as String,
+              name: technicianMap['name'] as String,
+              thumbnail: technicianMap['thumbnail'] as String?,
+            );
+          }).toList();
 
+          print("CartItemOptionEntity:::::fetching...");
+          options.add(CartItemOptionEntity(
+            uuid: optionMap['uuid'] as String,
+            id: optionMap['id'] as String,
+            title: optionMap['title'] as String,
+            price: optionMap['price'] as int,
+            discount: optionMap['discount'] as int,
+            isSelected: optionMap['isSelected'] == 0 ? false : true,
+            numOfOption: optionMap['numOfOption'] as int,
+            date: (optionMap['date'] != null)
+                ? DateTime.tryParse(optionMap['date'] as String)
+                : null,
+            time: optionMap['time'] as String?,
+            technicians: technicians,
+          ));
+        }
+        // Add cartItem to cart's items list
+        cartItem.selectedOptions = List.from(options);
         // Add cartItem to cart's items list
         cart.items.add(cartItem);
       }

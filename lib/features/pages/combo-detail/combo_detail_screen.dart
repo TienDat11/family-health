@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
@@ -141,15 +140,7 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
                           SizedBox(height: UISizes.height.h24),
                           const ServiceServeTime(),
                           SizedBox(height: UISizes.height.h24),
-                          BlocSelector<ComboDetailBloc, ComboDetailState,
-                              ComboEntity?>(
-                            selector: (state) => state.entity,
-                            builder: (_, entity) {
-                              return ComboServicePackageWidget(
-                                entity: entity?.service,
-                              );
-                            },
-                          ),
+                          const ComboServicePackageWidget(),
                           SizedBox(height: UISizes.height.h24),
                           const ServicePromotionWidget(),
                           SizedBox(height: UISizes.height.h24),

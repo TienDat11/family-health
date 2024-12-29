@@ -10,13 +10,11 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 class UiCartComboServiceItem extends StatelessWidget {
   final CartEntity entity;
   final CartItemEntity? cartItem;
-  final VoidCallback? onEditPressed;
 
   const UiCartComboServiceItem({
     super.key,
     required this.entity,
     this.cartItem,
-    this.onEditPressed,
   });
 
   @override

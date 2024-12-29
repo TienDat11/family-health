@@ -38,51 +38,77 @@ class CartItemEntity {
   final String? thumbnail;
   final String title;
   // package
-  CartItemOptionEntity? option;
-  int numOfOption;
-  DateTime? bookingTime;
-  TechnicianEntity? technician;
-  bool isSelected;
+  List<CartItemOptionEntity> selectedOptions;
   // combo
   int price;
   int discount;
   int numberUse;
   int giveMore;
+  bool isSelected;
 
   bool get isEnabled {
-    return (option != null) && (bookingTime != null) && (technician != null);
+    return (selectedOptions != null);
   }
 
   CartItemEntity({
     required this.id,
     this.thumbnail,
     required this.title,
-    this.option,
-    this.bookingTime,
-    this.technician,
-    this.numOfOption = 0,
-    this.isSelected = false,
+    this.selectedOptions = const [],
     this.price = 0,
     this.discount = 0,
     this.numberUse = 0,
     this.giveMore = 0,
+    this.isSelected = false,
   });
 
   @override
   String toString() {
-    return "[id: $id, option: ${option?.id}, bookingTime:$bookingTime, numOfOption: $numOfOption]";
+    return "[id: $id]";
   }
 }
 
 class CartItemOptionEntity {
+  String? uuid;
   final String id;
   final String title;
   final int price;
   final int discount;
+  int? numOfOption;
+  DateTime? date;
+  String? time;
+  List<TechnicianEntity>? technicians;
+  bool isSelected;
+
+  bool get isEnabled {
+    return (date != null) && (time != null);
+  }
+
   CartItemOptionEntity({
+    this.uuid,
     required this.id,
     required this.title,
     required this.price,
     required this.discount,
+    this.isSelected = false,
+    this.numOfOption,
+    this.date,
+    this.time,
+    this.technicians,
   });
+
+  CartItemOptionEntity clone() {
+    return CartItemOptionEntity(
+      uuid: uuid,
+      id: id,
+      title: title,
+      price: price,
+      isSelected: isSelected,
+      discount: discount,
+      numOfOption: numOfOption,
+      date: date,
+      time: time,
+      technicians: technicians,
+    );
+  }
 }

@@ -28,6 +28,7 @@ import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.d
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
+import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 
 final featureLocator = GetIt.instance;
@@ -207,6 +208,14 @@ void setupFeatureLocator() {
     () => ServiceRegistrationBloc(
       fetchRegistrationServices: domainLocator(),
       postServiceRegistrationUseCase: domainLocator(),
+    ),
+  );
+
+  // dialog
+  featureLocator.registerLazySingleton<CartServiceItemEditBloc>(
+    () => CartServiceItemEditBloc(
+      fetchPackageService: domainLocator(),
+      fetchTechnicians: domainLocator(),
     ),
   );
 }

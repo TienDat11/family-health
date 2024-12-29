@@ -15,7 +15,7 @@ part 'package_model.g.dart';
 class PackageModel with _$PackageModel {
   factory PackageModel({
     @JsonKey(name: '_id') required String id,
-    @JsonKey(name: 'name') required String name,
+    @JsonKey(name: 'name') required String? name,
     @JsonKey(name: 'percent') required int? percent,
     @JsonKey(name: 'area') required String? area,
     @JsonKey(name: 'note') required String? note,
@@ -53,7 +53,7 @@ extension PackageModelExtension on PackageModel {
     return ServiceListEntity(
       id: id,
       thumbnail: _getImageUrl(image),
-      title: name,
+      title: name ?? Constants.kEmpty,
       price: _minPrice(listService),
       numOfUsed: 0,
       rating: 0,
@@ -64,7 +64,7 @@ extension PackageModelExtension on PackageModel {
     return ServiceEntity(
       id: id,
       thumbnail: _getImageUrl(image),
-      title: name,
+      title: name ?? Constants.kEmpty,
       description: note ?? Constants.kEmpty,
       numOfUsed: 0,
       rating: 0,

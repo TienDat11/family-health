@@ -46,7 +46,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   ) async {
     LogUtils.methodIn();
     try {
-      final List<CartEntity> cartEntities = await fetchCart.exec();
+      final List<CartEntity> cartEntities =
+          event.cartEntities ?? await fetchCart.exec();
       final AddressEntity? address = await fetchDefaultAddress.exec();
 
       int totalBeforePrice = 0;
@@ -57,11 +58,13 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
       for (var e in cartEntities) {
         if (e.type == CartType.package) {
-          for (var item in e.items) {
-            totalBeforePrice += item.option!.price * item.numOfOption;
-            promotionPrice += item.option!.price *
-                item.numOfOption *
-                (item.option!.discount) ~/
+          final List<CartItemOptionEntity> options =
+              e.items.expand((e) => e.selectedOptions).toList();
+          for (var option in options) {
+            totalBeforePrice += option.price * (option.numOfOption ?? 0);
+            promotionPrice += option.price *
+                (option.numOfOption ?? 0) *
+                (option.discount) ~/
                 100;
           }
         } else if (e.type == CartType.combo) {
@@ -128,20 +131,30 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
           for (var item in cartEntity.items) {
             List<OrderServiceTypeParams> orderServiceTypes = [];
 
-            if (item.option != null) {
+            for (var option in item.selectedOptions) {
+              List<OrderServiceTechnicianParams> listOrderTechnicians = [];
+
+              for (var technician in (option.technicians ?? [])) {
+                final orderTechnicianParams = OrderServiceTechnicianParams(
+                  serveTime: option.time!,
+                  schedule: option.date!,
+                  technicianId: technician.id,
+                );
+
+                listOrderTechnicians.add(orderTechnicianParams);
+              }
+
               orderServiceTypes.add(OrderServiceTypeParams(
-                serviceTypeId: item.option!.id,
+                serviceTypeId: option.id,
                 comboPackageId: null,
-                quantity: item.numOfOption,
+                quantity: option.numOfOption ?? 0,
+                isAddSurcharge: false,
+                listOrderTechnician: listOrderTechnicians,
               ));
             }
 
             OrderServiceParams orderServiceParams = OrderServiceParams(
               serviceId: item.id,
-              schedule: item.bookingTime!,
-              serveTime: DatetimeUtils.toTime(item.bookingTime!),
-              technicianId: item.technician!.id,
-              isAddSurcharge: false,
               orderServiceTypes: orderServiceTypes,
             );
 
@@ -185,9 +198,12 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
       for (var cartEntity in state.cartEntities) {
         for (var item in cartEntity.items) {
-          deleteItemFromCart.setParams(cartEntity);
-          deleteItemFromCart.setItemParams(item);
-          await deleteItemFromCart.exec();
+          for (var option in item.selectedOptions.where((e) => e.isSelected)) {
+            deleteItemFromCart.setParams(cartEntity);
+            deleteItemFromCart.setItemParams(item);
+            deleteItemFromCart.setItemOptionParams(option);
+            await deleteItemFromCart.exec();
+          }
         }
       }
       emit(state.unloading());

@@ -47,6 +47,8 @@ extension ComboModelExtension on ComboModel {
       price: "0",
       numOfUsed: numberUse ?? 0,
       numOfMinutes: usageTime ?? 0,
+      packages: (listComboPackage ?? []).map((e) => e.toEntity()).toList()
+        ..sort((a, b) => a.title.compareTo(b.title)),
       rating: 0,
     );
   }

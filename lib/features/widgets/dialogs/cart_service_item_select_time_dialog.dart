@@ -1,0 +1,476 @@
+part of 'dialogs.dart';
+
+mixin CartServiceItemTimeDialogDelegate {
+  void onTimeDialogConfirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> options,
+  });
+}
+
+class CartServiceItemSelectTimeDialog extends BaseDialog {
+  late CartServiceItemEditBloc _bloc;
+  CartServiceItemTimeDialogDelegate? delegate;
+
+  CartServiceItemSelectTimeDialog({required this.entity}) {
+    _bloc = featureLocator.get<CartServiceItemEditBloc>();
+    _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
+  }
+
+  late CartItemEntity entity;
+
+  @override
+  Widget headerBuilder(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            BorderImage.network(
+              url: entity.thumbnail,
+              heightImage: UISizes.square.r24,
+              widthImage: UISizes.square.r24,
+              borderRadius: UISizes.square.r2,
+            ),
+            SizedBox(width: UISizes.square.r12),
+            Expanded(
+              child: UIText(
+                title: entity.title.toUpperCase(),
+                titleSize: UISizes.font.sp16,
+                fontWeight: FontWeight.w600,
+                titleColor: UIColors.primaryColor,
+                maxLines: 2,
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
+                context.router.popForced();
+              },
+              child: SvgPicture.asset(UISvgs.closeSvg),
+            ),
+          ],
+        ),
+        SizedBox(height: UISizes.height.h16),
+        Divider(color: UIColors.enableBorder, height: UISizes.height.h1),
+      ],
+    );
+  }
+
+  @override
+  Widget contentBuilder(BuildContext context) {
+    return AppBlocBuilder(
+      bloc: _bloc,
+      builder: (context, isLoading) {
+        return FlexibleScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: UISizes.height.h16),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                child: UIText(
+                  title: "Chọn thời gian cụ thể sử dụng dịch vụ",
+                  titleColor: UIColors.text,
+                  fontWeight: FontWeight.w700,
+                  titleSize: UISizes.font.sp16,
+                ),
+              ),
+              SizedBox(height: UISizes.height.h16),
+              UIServiceSelectTimeContentList(bloc: _bloc),
+              SizedBox(height: UISizes.height.h28),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+                child: UIFullFillButton(
+                  onPressed: () {
+                    _onContinueSelectTime(context);
+                  },
+                  isFullWidth: true,
+                  backgroundColor: UIColors.primary,
+                  child: UIText(
+                    title: context.continuation,
+                    titleColor: UIColors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _onContinueSelectTime(BuildContext context) {
+    Map<String, Map<int, DateTime>>? dateOfOptions = _bloc.state.dateOfOptions;
+    Map<String, Map<int, int>>? hourOfOptions = _bloc.state.hourOfOptions;
+    Map<String, Map<int, int>>? minuteOfOptions = _bloc.state.minuteOfOptions;
+    Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions =
+        _bloc.state.techOfOptions;
+    Map<String, bool>? multiTimesOfOptions = _bloc.state.multiTimesOfOptions;
+    List<CartItemOptionEntity>? selectedOptions = _bloc.state.selectedOptions;
+    List<CartItemOptionEntity> options = [];
+    final optionLength = dateOfOptions?.values.fold<int>(0, (total, map) {
+          return total + map.length;
+        }) ??
+        0;
+
+    final hourLength = hourOfOptions?.values.fold<int>(0, (total, map) {
+          return total + map.length;
+        }) ??
+        0;
+
+    final minuteLength = minuteOfOptions?.values.fold<int>(0, (total, map) {
+          return total + map.length;
+        }) ??
+        0;
+
+    if ((optionLength == 0) ||
+        (optionLength != hourLength || hourLength != minuteLength)) {
+      ToastUtils.show(
+        context,
+        message: "Vui lòng chọn đủ các trường!",
+      );
+      return;
+    }
+
+    dateOfOptions?.forEach((optionId, dateOfOption) {
+      final selectedOption = selectedOptions?.lastWhere((e) {
+        return e.id == optionId;
+      });
+
+      if (selectedOption != null) {
+        dateOfOption.forEach((key, value) {
+          final option = selectedOption.clone();
+          option.uuid = const Uuid().v4();
+          option.date = value;
+          option.time =
+              "${hourOfOptions![optionId]![key]}:${minuteOfOptions![optionId]![key]}";
+          if (!(multiTimesOfOptions?[optionId] ?? false)) {
+            option.numOfOption = 1;
+          }
+          option.technicians = techOfOptions?[optionId]?[key];
+          options.add(option);
+        });
+      }
+    });
+
+    delegate?.onTimeDialogConfirm(entity: entity, options: options);
+    context.router.popForced();
+  }
+}
+
+class UIServiceSelectTimeContentList extends StatelessWidget {
+  final CartServiceItemEditBloc bloc;
+
+  const UIServiceSelectTimeContentList({
+    super.key,
+    required this.bloc,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final selectedOptions =
+        context.select<CartServiceItemEditBloc, List<CartItemOptionEntity>?>(
+      (b) => b.state.selectedOptions,
+    );
+
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, __) {
+        return SizedBox(height: UISizes.height.h16);
+      },
+      itemBuilder: (_, idx) {
+        return UIServiceUpdateTimeWidget(
+          bloc: bloc,
+          entity: selectedOptions!.elementAt(idx),
+        );
+      },
+      itemCount: selectedOptions?.length ?? 0,
+    );
+  }
+}
+
+class UIServiceUpdateTimeWidget extends StatelessWidget {
+  final CartServiceItemEditBloc bloc;
+  final CartItemOptionEntity entity;
+
+  const UIServiceUpdateTimeWidget({
+    super.key,
+    required this.bloc,
+    required this.entity,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final multiTimeOfOptions =
+        context.select<CartServiceItemEditBloc, Map<String, bool>?>((b) {
+      return b.state.multiTimesOfOptions;
+    });
+
+    final dateOfOptions = context
+        .select<CartServiceItemEditBloc, Map<String, Map<int, DateTime>>?>((b) {
+      return b.state.dateOfOptions;
+    });
+
+    final hourOfOptions = context
+        .select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>((b) {
+      return b.state.hourOfOptions;
+    });
+
+    final minuteOfOptions = context
+        .select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>((b) {
+      return b.state.minuteOfOptions;
+    });
+
+    final techOfOptions = context.select<CartServiceItemEditBloc,
+        Map<String, Map<int, List<TechnicianEntity>>>?>((b) {
+      return b.state.techOfOptions;
+    });
+
+    Map<int, DateTime> datesOfOption = dateOfOptions?[entity.id] ?? {};
+    Map<int, int> hourOfOption = hourOfOptions?[entity.id] ?? {};
+    Map<int, int> minuteOfOption = minuteOfOptions?[entity.id] ?? {};
+    Map<int, List<TechnicianEntity>> techOfOption =
+        techOfOptions?[entity.id] ?? {};
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              UIText(
+                title: entity.title,
+                titleSize: UISizes.font.sp16,
+                fontWeight: FontWeight.w500,
+                titleColor: UIColors.primary,
+              ),
+              const Spacer(),
+              UIText(
+                title: "SL: ${entity.numOfOption}",
+                titleSize: UISizes.font.sp16,
+                fontWeight: FontWeight.w500,
+                titleColor: UIColors.title,
+                fontStyle: FontStyle.italic,
+              ),
+              const Spacer(),
+              Row(children: [
+                CustomSwitch(
+                  value: multiTimeOfOptions?[entity.id] ?? false,
+                  onChanged: (newValue) {
+                    bloc.add(ToggleMultipleOption(option: entity));
+                  },
+                  width: UISizes.square.r36,
+                  height: UISizes.square.r20,
+                  activeColor: UIColors.primary,
+                  inactiveColor: Colors.grey,
+                ),
+                SizedBox(width: UISizes.width.w8),
+                UIText(
+                  title: "Cùng thời gian",
+                  titleSize: UISizes.font.sp14,
+                  fontWeight: FontWeight.w500,
+                  titleColor: UIColors.title,
+                ),
+              ]),
+            ],
+          ),
+          SizedBox(height: UISizes.height.h12),
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (_, idx) {
+              return Column(
+                children: [
+                  Row(
+                    children: [
+                      UIDateCalendarField(
+                        selectedDate: datesOfOption[idx] ?? DateTime.now(),
+                        onChanged: (DateTime newValue) {
+                          bloc.add(ChangeBookingDateEvent(
+                            datetime: newValue,
+                            idx: idx,
+                            option: entity,
+                          ));
+                        },
+                      ),
+                      SizedBox(width: UISizes.width.w12),
+                      const Spacer(),
+                      UiHourMinuteField(
+                        hour: hourOfOption[idx],
+                        minute: minuteOfOption[idx],
+                        onChanged: (hour, minute) {
+                          bloc.add(ChangeBookingHourMinuteEvent(
+                            hour: hour,
+                            minute: minute,
+                            idx: idx,
+                            option: entity,
+                          ));
+                        },
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: UISizes.height.h12),
+                  UIRichText(
+                    title:
+                        "Bạn đang chọn thời gian ngoài giờ phục vụ. Phí phụ thu thêm: *45.000 đ*",
+                    titleSize: UISizes.font.sp12,
+                    fontWeight: FontWeight.w400,
+                    titleColor: UIColors.red500,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  SizedBox(height: UISizes.height.h12),
+                  if (multiTimeOfOptions?[entity.id] == true) ...[
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      separatorBuilder: (BuildContext context, int index) {
+                        return SizedBox(height: UISizes.height.h12);
+                      },
+                      itemBuilder: (_, jdx) {
+                        if (techOfOption[idx] != null &&
+                            techOfOption[idx]!.isNotEmpty &&
+                            jdx < techOfOption[idx]!.length) {
+                          final technician = techOfOption[idx]!.elementAt(jdx);
+                          return UIServiceUpdateTechnicianWidget(
+                            technician: technician,
+                            onTechnicianUpdate: () {
+                              onTechnicianUpdate(
+                                  context, idx, entity.numOfOption);
+                            },
+                          );
+                        }
+                        return UIServiceUpdateTechnicianWidget(
+                          onTechnicianUpdate: () {
+                            onTechnicianUpdate(
+                                context, idx, entity.numOfOption);
+                          },
+                        );
+                      },
+                      itemCount: entity.numOfOption ?? 0,
+                    ),
+                  ],
+                  if (!(multiTimeOfOptions?[entity.id] == true)) ...[
+                    if (techOfOption[idx] != null &&
+                        techOfOption[idx]!.isNotEmpty) ...[
+                      UIServiceUpdateTechnicianWidget(
+                        technician: techOfOption[idx]!.first,
+                        onTechnicianUpdate: () {
+                          onTechnicianUpdate(context, idx, 1);
+                        },
+                      ),
+                    ],
+                    if (techOfOption[idx] == null ||
+                        techOfOption[idx]!.isEmpty) ...[
+                      UIServiceUpdateTechnicianWidget(
+                        onTechnicianUpdate: () {
+                          onTechnicianUpdate(context, idx, 1);
+                        },
+                      ),
+                    ],
+                  ],
+                ],
+              );
+            },
+            separatorBuilder: (_, __) {
+              return Container(
+                color: UIColors.enableBorder,
+                height: UISizes.height.h1,
+                width: double.maxFinite,
+                margin: EdgeInsets.symmetric(vertical: UISizes.height.h12),
+              );
+            },
+            itemCount: (multiTimeOfOptions?[entity.id] == true)
+                ? 1
+                : (entity.numOfOption ?? 0),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void onTechnicianUpdate(BuildContext context, int idx, int? limited) {
+    CartServiceItemSelectTechnicianDialog(
+      entity: entity,
+      idx: idx,
+      limited: limited ?? 0,
+    )
+      ..initialize(context: context)
+      ..show();
+  }
+}
+
+class UIServiceUpdateTechnicianWidget extends StatelessWidget {
+  final int? idx;
+  final TechnicianEntity? technician;
+  final VoidCallback? onTechnicianUpdate;
+
+  const UIServiceUpdateTechnicianWidget({
+    super.key,
+    this.idx,
+    this.technician,
+    this.onTechnicianUpdate,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: UISizes.height.h24,
+      child: Row(children: [
+        UIText(
+          title: "Kỹ thuật viên ${(idx == null) ? "" : (idx! + 1)}",
+          titleSize: UISizes.font.sp14,
+          fontWeight: FontWeight.w400,
+          titleColor: UIColors.title,
+        ),
+        SizedBox(width: UISizes.width.w8),
+        const Spacer(),
+        Row(
+          children: [
+            if (technician == null) ...[
+              UIText(
+                title: "Chưa chọn kỹ thuật viên",
+                titleColor: UIColors.hint,
+                titleSize: UISizes.font.sp12,
+                fontWeight: FontWeight.w400,
+                fontStyle: FontStyle.italic,
+              ),
+            ],
+            if (technician != null) ...[
+              BorderImage.network(
+                url: technician!.thumbnail,
+                borderRadius: UISizes.square.r2,
+                widthImage: UISizes.square.r16,
+                heightImage: UISizes.square.r16,
+              ),
+              SizedBox(width: UISizes.width.w8),
+              UIText(
+                title: technician!.name,
+                titleColor: UIColors.title,
+                titleSize: UISizes.font.sp12,
+                fontWeight: FontWeight.w500,
+              ),
+            ],
+            SizedBox(width: UISizes.width.w8),
+            GestureDetector(
+              onTap: onTechnicianUpdate,
+              child: Container(
+                width: UISizes.square.r20,
+                height: UISizes.square.r20,
+                margin: EdgeInsets.only(left: UISizes.square.r8),
+                child: SvgPicture.asset(
+                  UISvgs.editSvg,
+                  colorFilter: ColorFilter.mode(
+                    UIColors.primary,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ]),
+    );
+  }
+}

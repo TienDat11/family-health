@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
+import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
@@ -17,6 +22,7 @@ import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 
 mixin ServiceDetailScreenInterface {
@@ -51,6 +57,11 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(FetchServiceDetailEvent(id: widget.id));
     });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   @override
@@ -178,7 +189,55 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
     );
   }
 
-  void purchaseCombo(ServiceEntity entity) {}
+  void purchaseCombo(ServiceEntity entity) {
+    if (_bloc.state.selectedPackages.isEmpty) {
+      ToastUtils.show(context, message: "Vui lòng chọn dịch vụ.");
+      return;
+    }
+    _cartBloc.add(AddToCartEvent(
+      entity: entity,
+      items: _bloc.state.selectedPackages,
+      onSuccess: () {
+        ToastUtils.show(
+          context,
+          title: "Thêm vào giỏ hàng thành công!",
+          message: "${entity.title.toUpperCase()} đã được thêm vào giỏ hàng.",
+          bgColor: UIColors.green300,
+          prColor: UIColors.green500,
+        );
+      },
+      onFailure: () {
+        ToastUtils.show(
+          context,
+          title: "Thêm vào giỏ hàng thành công!",
+          message:
+              "${entity.title.toUpperCase()} đã được cập nhật trong giỏ hàng.",
+          bgColor: UIColors.orange300,
+          prColor: UIColors.orange500,
+        );
+      },
+    ));
+
+    onEditPackages(entity, _bloc.state.selectedPackages);
+  }
+
+  Future<void> onEditPackages(
+      ServiceEntity entity, List<PackageServiceEntity> entities) async {
+    for (CartItemEntity entity in entities) {
+      if (!mounted) return; // Ensure widget is still active
+
+      // final dialog = CartServiceItemEditDialog(entity: entity)
+      //   ..initialize(context: context)
+      //   ..delegate = this;
+      // await dialog.show();
+      if (!mounted) return; // Check again after dialog completion
+    }
+
+    if (mounted) {
+      // Safely access context after the loop
+      context.router.push(PaymentRoute(entities: [entity]));
+    }
+  }
 
   void addComboToCart(ServiceEntity entity) {
     if (_bloc.state.selectedPackages.isEmpty) {
@@ -222,4 +281,27 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
   void onPackageServiceItemSelect(String id) {
     _bloc.add(SelectedPackageEvent(id: id));
   }
+
+  @override
+  void onConfirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> options,
+  }) {}
+
+  // @override
+  // void onConfirm({
+  //   required CartItemEntity entity,
+  //   required CartItemOptionEntity bookingOption,
+  //   required int numOfOption,
+  //   required DateTime bookingTime,
+  //   required TechnicianEntity bookingTechnician,
+  // }) {
+  //   // entity.bookingTime = bookingTime;
+  //   // entity.technician = bookingTechnician;
+  //   // entity.option = bookingOption;
+  //   // entity.numOfOption = numOfOption;
+  //   // entity.isSelected = true;
+  //   // _cartBloc.add(UpdateCartItemEvent(entity: entity));
+  //   // context.router.push(const PaymentRoute());
+  // }
 }

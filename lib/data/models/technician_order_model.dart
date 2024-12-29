@@ -59,7 +59,7 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         id: id,
         orderId: order.id,
         orderCode: order.code,
-        title: orderPackageModel.package.name,
+        title: orderPackageModel.package.name ?? Constants.kEmpty,
         status: OrderStatus.fromValue(technicianStatus),
         orderDate: order.date,
         isCashPayment: order.isCashPayment,

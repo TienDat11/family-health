@@ -4,9 +4,10 @@ class UICartPackageItem extends StatelessWidget {
   final CartEntity entity;
   final Function(CartItemEntity)? onEditPressed;
   final Function(CartEntity)? onDeletePressed;
-  final Function(CartEntity, CartItemEntity)? onDeleteItemPressed;
+  final Function(CartEntity, CartItemEntity, CartItemOptionEntity)?
+      onDeleteItemPressed;
   final Function(CartEntity, bool) onSelected;
-  final Function(CartItemEntity, bool) onItemSelected;
+  final Function(CartItemEntity, CartItemOptionEntity, bool) onItemSelected;
 
   const UICartPackageItem({
     super.key,
@@ -40,12 +41,16 @@ class UICartPackageItem extends StatelessWidget {
             child: Row(
               children: [
                 UICheckboxButton(
-                  isSelected: entity.items.every((e) => e.isSelected),
+                  isSelected: entity.items
+                      .expand((e) => e.selectedOptions)
+                      .every((e) => e.isSelected),
                   color: entity.items.every((e) => e.isEnabled)
                       ? UIColors.white
                       : UIColors.gray400,
                   onChanged: (bool newVal) {
-                    if (!entity.items.every((e) => e.isEnabled)) {
+                    if (!entity.items
+                        .expand((e) => e.selectedOptions)
+                        .every((e) => e.isEnabled)) {
                       return;
                     }
                     onSelected.call(entity, newVal);
@@ -76,32 +81,17 @@ class UICartPackageItem extends StatelessWidget {
             shrinkWrap: true,
             itemBuilder: (_, idx) {
               final CartItemEntity item = entity.items.elementAt(idx);
-              return SwipeActionCell(
-                backgroundColor: UIColors.white,
-                key: ObjectKey(item.id),
-                trailingActions: [
-                  SwipeAction(
-                    title: "Xoá",
-                    style: TextStyle(
-                      fontSize: UISizes.font.sp14,
-                      color: UIColors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    onTap: (CompletionHandler handler) async {
-                      onDeleteItemPressed?.call(entity, item);
-                    },
-                    color: UIColors.red500,
-                  )
-                ],
-                child: Padding(
-                  padding: EdgeInsets.all(UISizes.square.r12),
-                  child: UiCartPackageServiceItem(
-                    entity: item,
-                    onEditPressed: () {
-                      onEditPressed?.call(item);
-                    },
-                    onItemSelected: onItemSelected,
-                  ),
+              return Padding(
+                padding: EdgeInsets.all(UISizes.square.r12),
+                child: UiCartPackageServiceItem(
+                  entity: item,
+                  onEditPressed: () {
+                    onEditPressed?.call(item);
+                  },
+                  onItemSelected: onItemSelected,
+                  onDeleteItemPressed: (item, option) {
+                    onDeleteItemPressed?.call(entity, item, option);
+                  },
                 ),
               );
             },

@@ -75,7 +75,7 @@ extension OrderModelExtension on OrderModel {
       return OrderEntity.package(
         id: id,
         orderCode: code,
-        title: orderPackageModel.package.name,
+        title: orderPackageModel.package.name ?? Constants.kEmpty,
         status: orderStatus == null
             ? OrderStatus.cancelled
             : OrderStatus.fromValue(orderStatus!),

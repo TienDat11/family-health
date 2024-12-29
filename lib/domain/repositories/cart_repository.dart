@@ -6,7 +6,10 @@ abstract class CartRepository {
   Future<void> updateCart(CartEntity entity);
   Future<void> deleteFromCart(CartEntity entity);
   Future<void> deleteItemFromCart(
-      CartEntity entity, CartItemEntity cartItemEntity);
+    CartEntity entity,
+    CartItemEntity cartItemEntity,
+    CartItemOptionEntity option,
+  );
 
   List<CartEntity> get entities {
     return [];

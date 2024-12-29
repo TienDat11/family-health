@@ -16,7 +16,9 @@ class PostCheckoutUseCase
   @override
   Future<OrderCreatedEntity> exec() async {
     await Future.delayed(const Duration(seconds: 2));
-    LogUtils.methodIn(message: params.toJson().toString());
+    LogUtils.methodIn(message: """
+${params.toJson()}   
+    """);
     final OrderCreatedModel result = await repository.createOrder(params);
     return result.toEntity();
   }

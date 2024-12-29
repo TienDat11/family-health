@@ -29,6 +29,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
     on<InitializeCartEvent>(_onCartInitialize);
     on<AddToCartEvent>(_onAddToCart);
     on<UpdateCartItemEvent>(_onUpdateCartItem);
+    on<UpdateCartEvent>(_onUpdateCart);
     on<DeleteFromCartEvent>(_onDeleteFromCart);
     on<DeleteItemFromCartEvent>(_onDeleteItemFromCart);
   }
@@ -65,6 +66,27 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
     LogUtils.methodOut();
   }
 
+  Future<void> _onUpdateCart(
+    UpdateCartEvent event,
+    Emitter<CartState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      List<CartEntity> entities = List.from(state.entities);
+      final idx = entities.indexWhere((e) {
+        return e.id == event.entity.id;
+      });
+      if (idx != -1) {
+        updateCart.setParams(entities[idx]);
+        List<CartEntity> results = await updateCart.exec();
+        emit(state.copyWith(entities: results));
+      }
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
+    LogUtils.methodOut();
+  }
+
   Future<void> _onUpdateCartItem(
     UpdateCartItemEvent event,
     Emitter<CartState> emit,
@@ -84,7 +106,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
         }
         updateCart.setParams(entities[idx]);
         List<CartEntity> results = await updateCart.exec();
-        emit(state.copyWith(entities: List.unmodifiable(results)));
+        emit(state.copyWith(entities: results));
       }
     } catch (e) {
       LogUtils.e(e.toString());
@@ -123,6 +145,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
       CartItemEntity cartItemEntity = event.cartItemEntity;
       deleteItemFromCart.setParams(cartEntity);
       deleteItemFromCart.setItemParams(cartItemEntity);
+      deleteItemFromCart.setItemOptionParams(event.option);
       emit(state.loading());
       List<CartEntity> results = await deleteItemFromCart.exec();
       LogUtils.d("msg: ${results.length}");

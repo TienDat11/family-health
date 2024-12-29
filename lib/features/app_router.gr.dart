@@ -10,8 +10,9 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i57;
 import 'package:flutter/material.dart' as _i58;
+import 'package:glasses/domain/entities/cart_entity.dart' as _i61;
 import 'package:glasses/domain/entities/chat_list_item_entity.dart' as _i59;
-import 'package:glasses/domain/entities/order_created_entity.dart' as _i61;
+import 'package:glasses/domain/entities/order_created_entity.dart' as _i62;
 import 'package:glasses/features/enums/enums.dart' as _i60;
 import 'package:glasses/features/pages/cart/cart_screen.dart' as _i4;
 import 'package:glasses/features/pages/change-password/profile_change_password_screen.dart'
@@ -790,10 +791,17 @@ class PaymentMethodRoute extends _i57.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i27.PaymentScreen]
-class PaymentRoute extends _i57.PageRouteInfo<void> {
-  const PaymentRoute({List<_i57.PageRouteInfo>? children})
-      : super(
+class PaymentRoute extends _i57.PageRouteInfo<PaymentRouteArgs> {
+  PaymentRoute({
+    _i58.Key? key,
+    List<_i61.CartEntity>? entities,
+    List<_i57.PageRouteInfo>? children,
+  }) : super(
           PaymentRoute.name,
+          args: PaymentRouteArgs(
+            key: key,
+            entities: entities,
+          ),
           initialChildren: children,
         );
 
@@ -802,9 +810,30 @@ class PaymentRoute extends _i57.PageRouteInfo<void> {
   static _i57.PageInfo page = _i57.PageInfo(
     name,
     builder: (data) {
-      return const _i27.PaymentScreen();
+      final args =
+          data.argsAs<PaymentRouteArgs>(orElse: () => const PaymentRouteArgs());
+      return _i27.PaymentScreen(
+        key: args.key,
+        entities: args.entities,
+      );
     },
   );
+}
+
+class PaymentRouteArgs {
+  const PaymentRouteArgs({
+    this.key,
+    this.entities,
+  });
+
+  final _i58.Key? key;
+
+  final List<_i61.CartEntity>? entities;
+
+  @override
+  String toString() {
+    return 'PaymentRouteArgs{key: $key, entities: $entities}';
+  }
 }
 
 /// generated route for
@@ -812,7 +841,7 @@ class PaymentRoute extends _i57.PageRouteInfo<void> {
 class PaymentSuccessRoute extends _i57.PageRouteInfo<PaymentSuccessRouteArgs> {
   PaymentSuccessRoute({
     _i58.Key? key,
-    required _i61.OrderCreatedEntity entity,
+    required _i62.OrderCreatedEntity entity,
     List<_i57.PageRouteInfo>? children,
   }) : super(
           PaymentSuccessRoute.name,
@@ -845,7 +874,7 @@ class PaymentSuccessRouteArgs {
 
   final _i58.Key? key;
 
-  final _i61.OrderCreatedEntity entity;
+  final _i62.OrderCreatedEntity entity;
 
   @override
   String toString() {

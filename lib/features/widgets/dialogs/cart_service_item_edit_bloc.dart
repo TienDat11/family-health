@@ -19,6 +19,16 @@ class OnInitializeEvent extends CartServiceItemEditEvent {
   OnInitializeEvent({required this.packageServiceId});
 }
 
+class UnselectPackageOption extends CartServiceItemEditEvent {
+  final PackageServiceOptionEntity option;
+  UnselectPackageOption({required this.option});
+}
+
+class ToggleMultipleOption extends CartServiceItemEditEvent {
+  final CartItemOptionEntity option;
+  ToggleMultipleOption({required this.option});
+}
+
 class SelectPackageOption extends CartServiceItemEditEvent {
   final PackageServiceOptionEntity option;
 
@@ -26,46 +36,82 @@ class SelectPackageOption extends CartServiceItemEditEvent {
 }
 
 class PackageOptionAmountChanged extends CartServiceItemEditEvent {
+  final PackageServiceOptionEntity option;
   final int numOfOption;
-  PackageOptionAmountChanged({required this.numOfOption});
+
+  PackageOptionAmountChanged({
+    required this.option,
+    required this.numOfOption,
+  });
 }
 
 class SelectTechnicianEvent extends CartServiceItemEditEvent {
-  final TechnicianEntity entity;
+  final CartItemOptionEntity option;
+  final int idx;
+  final List<TechnicianEntity> entities;
 
-  SelectTechnicianEvent({required this.entity});
+  SelectTechnicianEvent({
+    required this.option,
+    required this.idx,
+    required this.entities,
+  });
 }
 
 class ChangeBookingDateEvent extends CartServiceItemEditEvent {
+  final CartItemOptionEntity option;
+  final int idx;
   final DateTime datetime;
 
-  ChangeBookingDateEvent({required this.datetime});
+  ChangeBookingDateEvent({
+    required this.datetime,
+    required this.idx,
+    required this.option,
+  });
+}
+
+class ChangeBookingHourMinuteEvent extends CartServiceItemEditEvent {
+  final CartItemOptionEntity option;
+  final int idx;
+  final int hour;
+  final int minute;
+
+  ChangeBookingHourMinuteEvent({
+    required this.option,
+    required this.idx,
+    required this.hour,
+    required this.minute,
+  });
 }
 
 class CartServiceItemEditState extends BaseBlocState {
   final PackageServiceEntity? entity;
-  final CartItemOptionEntity? optionSelected;
-  final TechnicianEntity? technicianSelected;
+  final List<CartItemOptionEntity>? selectedOptions;
+  final Map<String, int>? numOfOptions;
+  final Map<String, bool>? multiTimesOfOptions;
+  final Map<String, Map<int, DateTime>>? dateOfOptions;
+  final Map<String, Map<int, int>>? hourOfOptions;
+  final Map<String, Map<int, int>>? minuteOfOptions;
+  final Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions;
   final List<TechnicianEntity> technicians;
-  final DateTime? bookingDate;
-  final int? numOfOption;
 
   CartServiceItemEditState({
     super.isInitialLoading,
     super.isLoading,
     super.errorMessage,
-    this.optionSelected,
+    this.selectedOptions,
+    this.numOfOptions,
+    this.multiTimesOfOptions,
+    this.techOfOptions,
+    this.dateOfOptions,
+    this.hourOfOptions,
+    this.minuteOfOptions,
     this.entity,
-    this.numOfOption,
-    this.technicianSelected,
     this.technicians = const [],
-    this.bookingDate,
   });
 
   factory CartServiceItemEditState.initialize() {
     return CartServiceItemEditState(
       isInitialLoading: true,
-      bookingDate: DateTime.now(),
     );
   }
 
@@ -73,23 +119,29 @@ class CartServiceItemEditState extends BaseBlocState {
     bool? isInitialLoading,
     bool? isLoading,
     String? errorMessage,
-    DateTime? bookingDate,
-    int? numOfOption,
+    Map<String, Map<int, DateTime>>? dateOfOptions,
+    Map<String, Map<int, int>>? hourOfOptions,
+    Map<String, Map<int, int>>? minuteOfOptions,
+    Map<String, int>? numOfOptions,
+    Map<String, bool>? multiTimesOfOptions,
     PackageServiceEntity? entity,
-    PackageServiceOptionEntity? optionSelected,
-    TechnicianEntity? technicianSelected,
+    List<CartItemOptionEntity>? selectedOptions,
+    Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions,
     List<TechnicianEntity>? technicians,
   }) {
     return CartServiceItemEditState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
-      bookingDate: bookingDate ?? this.bookingDate,
-      numOfOption: numOfOption ?? this.numOfOption,
+      numOfOptions: numOfOptions ?? this.numOfOptions,
       entity: entity ?? this.entity,
-      optionSelected: optionSelected ?? this.optionSelected,
-      technicianSelected: technicianSelected ?? this.technicianSelected,
+      selectedOptions: selectedOptions ?? this.selectedOptions,
+      multiTimesOfOptions: multiTimesOfOptions ?? this.multiTimesOfOptions,
       technicians: technicians ?? this.technicians,
+      techOfOptions: techOfOptions ?? this.techOfOptions,
+      dateOfOptions: dateOfOptions ?? this.dateOfOptions,
+      hourOfOptions: hourOfOptions ?? this.hourOfOptions,
+      minuteOfOptions: minuteOfOptions ?? this.minuteOfOptions,
     );
   }
 
@@ -98,10 +150,14 @@ class CartServiceItemEditState extends BaseBlocState {
       isInitialLoading: isInitialLoading,
       isLoading: isLoading,
       errorMessage: errorMessage,
-      bookingDate: bookingDate,
-      optionSelected: optionSelected,
-      technicianSelected: null,
+      selectedOptions: selectedOptions,
+      numOfOptions: numOfOptions,
+      multiTimesOfOptions: multiTimesOfOptions,
+      dateOfOptions: dateOfOptions,
       technicians: technicians,
+      hourOfOptions: hourOfOptions,
+      minuteOfOptions: minuteOfOptions,
+      techOfOptions: techOfOptions,
     );
   }
 }
@@ -117,9 +173,12 @@ class CartServiceItemEditBloc
   }) : super(CartServiceItemEditState.initialize()) {
     on<OnInitializeEvent>(_onInitialize);
     on<SelectPackageOption>(_onSelectPackageOption);
+    on<UnselectPackageOption>(_onUnselectPackageOption);
+    on<ToggleMultipleOption>(_onToggleMultipleOption);
     on<SelectTechnicianEvent>(_onSelectTechnician);
     on<PackageOptionAmountChanged>(_onOptionAmountChanged);
     on<ChangeBookingDateEvent>(_onChangeBookingDate);
+    on<ChangeBookingHourMinuteEvent>(_onChangeBookingHourMinute);
   }
 
   FutureOr<void> _onInitialize(
@@ -142,12 +201,55 @@ class CartServiceItemEditBloc
     LogUtils.methodOut();
   }
 
+  FutureOr<void> _onUnselectPackageOption(
+    UnselectPackageOption event,
+    Emitter<CartServiceItemEditState> emit,
+  ) {
+    LogUtils.methodIn();
+    List<CartItemOptionEntity> selectedOptions =
+        List.of(state.selectedOptions ?? []);
+    selectedOptions.removeWhere((e) => e.id == event.option.id);
+
+    Map<String, int> numOfOptions = Map.of(state.numOfOptions ?? {});
+    numOfOptions[event.option.id] = 0;
+
+    emit(state.copyWith(
+      selectedOptions: selectedOptions,
+      numOfOptions: numOfOptions,
+    ));
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onToggleMultipleOption(
+    ToggleMultipleOption event,
+    Emitter<CartServiceItemEditState> emit,
+  ) {
+    LogUtils.methodIn();
+    Map<String, bool> multiTimesOfOptions =
+        Map.of(state.multiTimesOfOptions ?? {});
+
+    multiTimesOfOptions[event.option.id] =
+        !(multiTimesOfOptions[event.option.id] ?? false);
+
+    emit(state.copyWith(multiTimesOfOptions: multiTimesOfOptions));
+    LogUtils.methodOut();
+  }
+
   FutureOr<void> _onSelectPackageOption(
     SelectPackageOption event,
     Emitter<CartServiceItemEditState> emit,
   ) {
     LogUtils.methodIn();
-    emit(state.copyWith(optionSelected: event.option, numOfOption: 1));
+    List<CartItemOptionEntity> selectedOptions =
+        List.of(state.selectedOptions ?? []);
+    selectedOptions.add(event.option);
+    Map<String, int> numOfOptions = Map.of(state.numOfOptions ?? {});
+    numOfOptions[event.option.id] = 1;
+
+    emit(state.copyWith(
+      selectedOptions: selectedOptions,
+      numOfOptions: numOfOptions,
+    ));
     LogUtils.methodOut();
   }
 
@@ -155,16 +257,13 @@ class CartServiceItemEditBloc
     SelectTechnicianEvent event,
     Emitter<CartServiceItemEditState> emit,
   ) {
-    LogUtils.methodIn();
-    TechnicianEntity? selected = state.technicianSelected;
-    if (selected?.id == event.entity.id) {
-      // Remove
-      emit(state.clearTechnician());
-    } else {
-      // Add
-      emit(state.copyWith(technicianSelected: event.entity));
-    }
-
+    Map<String, Map<int, List<TechnicianEntity>>> techOfOptions =
+        Map.of(state.techOfOptions ?? {});
+    Map<int, List<TechnicianEntity>> techOfOption =
+        Map.of(techOfOptions[event.option.id] ?? {});
+    techOfOption[event.idx] = event.entities;
+    techOfOptions[event.option.id] = techOfOption;
+    emit(state.copyWith(techOfOptions: techOfOptions));
     LogUtils.methodOut();
   }
 
@@ -173,7 +272,9 @@ class CartServiceItemEditBloc
     Emitter<CartServiceItemEditState> emit,
   ) {
     LogUtils.methodIn();
-    emit(state.copyWith(numOfOption: event.numOfOption));
+    Map<String, int> numOfOptions = Map.of(state.numOfOptions ?? {});
+    numOfOptions[event.option.id] = event.numOfOption;
+    emit(state.copyWith(numOfOptions: numOfOptions));
     LogUtils.methodOut();
   }
 
@@ -182,7 +283,38 @@ class CartServiceItemEditBloc
     Emitter<CartServiceItemEditState> emit,
   ) {
     LogUtils.methodIn();
-    emit(state.copyWith(bookingDate: event.datetime));
+    Map<String, Map<int, DateTime>> dateOfOptions =
+        Map.of(state.dateOfOptions ?? {});
+    Map<int, DateTime> datesOfOption =
+        Map.of(dateOfOptions[event.option.id] ?? {});
+    datesOfOption[event.idx] = event.datetime;
+    dateOfOptions[event.option.id] = datesOfOption;
+    emit(state.copyWith(dateOfOptions: dateOfOptions));
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onChangeBookingHourMinute(
+    ChangeBookingHourMinuteEvent event,
+    Emitter<CartServiceItemEditState> emit,
+  ) {
+    LogUtils.methodIn();
+    Map<String, Map<int, int>> hourOfOptions =
+        Map.of(state.hourOfOptions ?? {});
+    Map<int, int> hourOfOption = Map.of(hourOfOptions[event.option.id] ?? {});
+    hourOfOption[event.idx] = event.hour;
+    hourOfOptions[event.option.id] = hourOfOption;
+
+    Map<String, Map<int, int>> minuteOfOptions =
+        Map.of(state.minuteOfOptions ?? {});
+    Map<int, int> minuteOfOption =
+        Map.of(minuteOfOptions[event.option.id] ?? {});
+    minuteOfOption[event.idx] = event.minute;
+    minuteOfOptions[event.option.id] = minuteOfOption;
+
+    emit(state.copyWith(
+      hourOfOptions: hourOfOptions,
+      minuteOfOptions: minuteOfOptions,
+    ));
     LogUtils.methodOut();
   }
 }
