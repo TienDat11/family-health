@@ -18,6 +18,7 @@ part 'ui_cart_combo_item.dart';
 
 mixin UICartPackageItemInterface {
   void onEditPressed(CartItemEntity entity);
+  void onOptionEditPressed(CartItemEntity entity);
   void onDeletePressed(CartEntity entity);
   void onDeleteItemPressed(
     CartEntity cart,

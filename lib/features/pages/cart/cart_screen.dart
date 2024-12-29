@@ -15,6 +15,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
+import 'package:uuid/uuid.dart';
 
 @RoutePage()
 class CartScreen extends StatefulWidget {
@@ -68,6 +69,7 @@ class _CartScreenState extends State<CartScreen>
                       return UICartPackageItem(
                         entity: entity,
                         onEditPressed: onEditPressed,
+                        onOptionEditPressed: onOptionEditPressed,
                         onDeletePressed: onDeletePressed,
                         onDeleteItemPressed: onDeleteItemPressed,
                         onSelected: onSelected,
@@ -110,6 +112,15 @@ class _CartScreenState extends State<CartScreen>
   }
 
   @override
+  void onOptionEditPressed(CartItemEntity entity) async {
+    final cartTimes = CartServiceItemSelectTimeDialog(entity: entity)
+      ..initialize(context: context)
+      ..delegate = this;
+
+    await cartTimes.show();
+  }
+
+  @override
   void onEditPressed(CartItemEntity entity) async {
     final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
       ..initialize(context: context)
@@ -119,8 +130,10 @@ class _CartScreenState extends State<CartScreen>
       ..initialize(context: context)
       ..delegate = this;
 
-    await cartPackages.show();
-    await cartTimes.show();
+    final result = await cartPackages.show();
+    if (result) {
+      await cartTimes.show();
+    }
   }
 
   @override
@@ -130,6 +143,7 @@ class _CartScreenState extends State<CartScreen>
     required Map<String, int> numOfOptions,
   }) {
     for (var option in selectedOptions) {
+      option.uuid = const Uuid().v4();
       option.numOfOption = numOfOptions[option.id];
     }
     entity.selectedOptions = selectedOptions;

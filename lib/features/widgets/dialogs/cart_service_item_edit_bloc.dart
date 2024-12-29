@@ -19,6 +19,20 @@ class OnInitializeEvent extends CartServiceItemEditEvent {
   OnInitializeEvent({required this.packageServiceId});
 }
 
+class OnCartItemEditEvent extends CartServiceItemEditEvent {
+  final List<CartItemOptionEntity>? selectedOptions;
+  final Map<String, int>? numOfOptions;
+
+  OnCartItemEditEvent({
+    this.selectedOptions,
+    this.numOfOptions,
+  });
+}
+
+class CartServiceItemClearEvent extends CartServiceItemEditEvent {
+  CartServiceItemClearEvent();
+}
+
 class UnselectPackageOption extends CartServiceItemEditEvent {
   final PackageServiceOptionEntity option;
   UnselectPackageOption({required this.option});
@@ -115,6 +129,12 @@ class CartServiceItemEditState extends BaseBlocState {
     );
   }
 
+  CartServiceItemEditState clear() {
+    return CartServiceItemEditState(
+      isInitialLoading: true,
+    );
+  }
+
   CartServiceItemEditState copyWith({
     bool? isInitialLoading,
     bool? isLoading,
@@ -171,6 +191,8 @@ class CartServiceItemEditBloc
     required this.fetchPackageService,
     required this.fetchTechnicians,
   }) : super(CartServiceItemEditState.initialize()) {
+    on<CartServiceItemClearEvent>(_onCartServiceItemClear);
+    on<OnCartItemEditEvent>(_onCartItemEdit);
     on<OnInitializeEvent>(_onInitialize);
     on<SelectPackageOption>(_onSelectPackageOption);
     on<UnselectPackageOption>(_onUnselectPackageOption);
@@ -179,6 +201,27 @@ class CartServiceItemEditBloc
     on<PackageOptionAmountChanged>(_onOptionAmountChanged);
     on<ChangeBookingDateEvent>(_onChangeBookingDate);
     on<ChangeBookingHourMinuteEvent>(_onChangeBookingHourMinute);
+  }
+
+  Future<void> _onCartServiceItemClear(
+    CartServiceItemClearEvent event,
+    Emitter<CartServiceItemEditState> emit,
+  ) async {
+    LogUtils.methodIn();
+    emit(state.clear());
+    LogUtils.methodOut();
+  }
+
+  Future<void> _onCartItemEdit(
+    OnCartItemEditEvent event,
+    Emitter<CartServiceItemEditState> emit,
+  ) async {
+    LogUtils.methodIn();
+    emit(state.copyWith(
+      selectedOptions: event.selectedOptions,
+      numOfOptions: event.numOfOptions,
+    ));
+    LogUtils.methodOut();
   }
 
   FutureOr<void> _onInitialize(

@@ -13,6 +13,14 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
 
   CartServiceItemSelectTimeDialog({required this.entity}) {
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
+    Map<String, int>? numOfOptions = {};
+    for (var opt in entity.selectedOptions) {
+      numOfOptions[opt.id] = opt.numOfOption ?? 0;
+    }
+    _bloc.add(OnCartItemEditEvent(
+      selectedOptions: entity.selectedOptions,
+      numOfOptions: numOfOptions,
+    ));
     _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
   }
 

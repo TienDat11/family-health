@@ -19,6 +19,7 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
 
   CartServiceItemSelectPackageDialog({required this.entity}) {
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
+    _bloc.add(CartServiceItemClearEvent());
     _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
   }
 
@@ -131,7 +132,7 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
                   final numOfOptions = _bloc.state.numOfOptions;
                   final selectedOptions = _bloc.state.selectedOptions;
                   if (selectedOptions != null && numOfOptions != null) {
-                    context.router.popForced();
+                    context.router.popForced(true);
                     delegate?.onConfirm(
                       entity: entity,
                       selectedOptions: selectedOptions,

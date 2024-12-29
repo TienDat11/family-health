@@ -19,12 +19,14 @@ import 'package:glasses/shared/utils/string_utils.dart';
 class UiCartPackageServiceItem extends StatelessWidget {
   final CartItemEntity entity;
   final VoidCallback? onEditPressed;
+  final VoidCallback? onOptionEditPressed;
   final Function(CartItemEntity, CartItemOptionEntity, bool) onItemSelected;
   final Function(CartItemEntity, CartItemOptionEntity)? onDeleteItemPressed;
 
   const UiCartPackageServiceItem({
     super.key,
     this.onEditPressed,
+    this.onOptionEditPressed,
     this.onDeleteItemPressed,
     required this.entity,
     required this.onItemSelected,
@@ -83,7 +85,7 @@ class UiCartPackageServiceItem extends StatelessWidget {
               : UIColors.primary,
           isSelected: option?.isSelected ?? false,
           onChanged: (newVal) {
-            if (option == null) {
+            if (option == null || !option.isEnabled) {
               return;
             }
             onItemSelected.call(entity, option, newVal);
@@ -118,7 +120,13 @@ class UiCartPackageServiceItem extends StatelessWidget {
                     ),
                     SizedBox(width: UISizes.square.r8),
                     GestureDetector(
-                      onTap: onEditPressed,
+                      onTap: () {
+                        if (option == null) {
+                          onEditPressed?.call();
+                        } else {
+                          onOptionEditPressed?.call();
+                        }
+                      },
                       child: SvgPicture.asset(
                         UISvgs.editSvg,
                         width: UISizes.square.r24,

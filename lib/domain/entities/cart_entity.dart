@@ -46,10 +46,6 @@ class CartItemEntity {
   int giveMore;
   bool isSelected;
 
-  bool get isEnabled {
-    return (selectedOptions != null);
-  }
-
   CartItemEntity({
     required this.id,
     this.thumbnail,

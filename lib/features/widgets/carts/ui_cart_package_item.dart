@@ -2,6 +2,7 @@ part of 'carts.dart';
 
 class UICartPackageItem extends StatelessWidget {
   final CartEntity entity;
+  final Function(CartItemEntity)? onOptionEditPressed;
   final Function(CartItemEntity)? onEditPressed;
   final Function(CartEntity)? onDeletePressed;
   final Function(CartEntity, CartItemEntity, CartItemOptionEntity)?
@@ -11,6 +12,7 @@ class UICartPackageItem extends StatelessWidget {
 
   const UICartPackageItem({
     super.key,
+    this.onOptionEditPressed,
     this.onEditPressed,
     this.onDeletePressed,
     this.onDeleteItemPressed,
@@ -21,6 +23,8 @@ class UICartPackageItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ops = entity.items.expand((e) => e.selectedOptions);
+
     return Container(
       decoration: BoxDecoration(
         color: UIColors.white,
@@ -41,16 +45,13 @@ class UICartPackageItem extends StatelessWidget {
             child: Row(
               children: [
                 UICheckboxButton(
-                  isSelected: entity.items
-                      .expand((e) => e.selectedOptions)
-                      .every((e) => e.isSelected),
-                  color: entity.items.every((e) => e.isEnabled)
+                  isSelected:
+                      ops.isEmpty ? false : ops.every((e) => e.isSelected),
+                  color: (ops.isNotEmpty && ops.every((e) => e.isEnabled))
                       ? UIColors.white
                       : UIColors.gray400,
                   onChanged: (bool newVal) {
-                    if (!entity.items
-                        .expand((e) => e.selectedOptions)
-                        .every((e) => e.isEnabled)) {
+                    if (!(ops.isNotEmpty && ops.every((e) => e.isEnabled))) {
                       return;
                     }
                     onSelected.call(entity, newVal);
@@ -87,6 +88,9 @@ class UICartPackageItem extends StatelessWidget {
                   entity: item,
                   onEditPressed: () {
                     onEditPressed?.call(item);
+                  },
+                  onOptionEditPressed: () {
+                    onOptionEditPressed?.call(item);
                   },
                   onItemSelected: onItemSelected,
                   onDeleteItemPressed: (item, option) {
