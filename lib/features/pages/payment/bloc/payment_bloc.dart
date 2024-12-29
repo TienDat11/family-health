@@ -14,7 +14,6 @@ import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
-import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
@@ -68,6 +67,14 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
                 (option.numOfOption ?? 0) *
                 (option.discount) ~/
                 100;
+            print("option.timeSurcharge::: ${option.timeSurcharge}");
+            print("option.distanceSurcharge::: ${option.distanceSurcharge}");
+            if (option.timeSurcharge != -1) {
+              surchargePrice += option.timeSurcharge;
+            }
+            if (option.distanceSurcharge != -1) {
+              surchargePrice += option.distanceSurcharge;
+            }
           }
         } else if (e.type == CartType.combo) {
           for (var item in e.items) {

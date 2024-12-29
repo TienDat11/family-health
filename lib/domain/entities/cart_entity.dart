@@ -15,6 +15,7 @@ class CartEntity {
   final String? thumbnail;
   final CartType type;
   List<CartItemEntity> items;
+  List<SurchargeEntity> surcharges;
   // combo
   final int usageTime;
 
@@ -24,6 +25,7 @@ class CartEntity {
     this.thumbnail,
     required this.type,
     this.items = const [],
+    this.surcharges = const [],
     this.usageTime = 0,
   });
 
@@ -31,6 +33,40 @@ class CartEntity {
   String toString() {
     return "{id: $id, type: $type, items: $items}";
   }
+}
+
+enum SurchargeType {
+  time("byTime"),
+  distance("byDistance");
+
+  const SurchargeType(this.value);
+  final String value;
+
+  static SurchargeType? tryParse(String? s) {
+    if (s == SurchargeType.time.value) {
+      return SurchargeType.time;
+    } else if (s == SurchargeType.distance.value) {
+      return SurchargeType.distance;
+    } else {
+      return null;
+    }
+  }
+}
+
+class SurchargeEntity {
+  final String id;
+  final SurchargeType? type;
+  final String from;
+  final String to;
+  final int price;
+
+  SurchargeEntity({
+    required this.id,
+    this.type,
+    required this.from,
+    required this.to,
+    required this.price,
+  });
 }
 
 class CartItemEntity {
@@ -73,6 +109,8 @@ class CartItemOptionEntity {
   int? numOfOption;
   DateTime? date;
   String? time;
+  int timeSurcharge;
+  int distanceSurcharge;
   List<TechnicianEntity>? technicians;
   bool isSelected;
 
@@ -90,6 +128,8 @@ class CartItemOptionEntity {
     this.numOfOption,
     this.date,
     this.time,
+    this.timeSurcharge = 0,
+    this.distanceSurcharge = 0,
     this.technicians,
   });
 
@@ -104,7 +144,23 @@ class CartItemOptionEntity {
       numOfOption: numOfOption,
       date: date,
       time: time,
+      timeSurcharge: timeSurcharge,
+      distanceSurcharge: distanceSurcharge,
       technicians: technicians,
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "uuid": uuid,
+      "id": id,
+      "title": title,
+      "price": price,
+      "isSelected": isSelected,
+      "discount": discount,
+      "numOfOption": numOfOption,
+      "date": date,
+      "time": time,
+    };
   }
 }

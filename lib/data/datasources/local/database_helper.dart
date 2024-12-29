@@ -38,6 +38,18 @@ class DatabaseHelper {
     )
     ''');
 
+    await db.execute('''
+    CREATE TABLE Surcharge (
+      id TEXT PRIMARY KEY,
+      cartId TEXT,
+      type TEXT,
+      f TEXT,
+      t TEXT,
+      price INTEGER,
+      FOREIGN KEY (cartId) REFERENCES Cart (id) ON DELETE CASCADE
+    )
+    ''');
+
     // CartItem Table
     await db.execute('''
     CREATE TABLE CartItem (
@@ -64,6 +76,8 @@ class DatabaseHelper {
       price INTEGER NOT NULL,
       discount INTEGER,
       numOfOption INTEGER,
+      timeSurcharge INTEGER,
+      distanceSurcharge INTEGER,
       isSelected INTEGER,
       date TEXT,
       time TEXT,
@@ -102,6 +116,22 @@ class DatabaseHelper {
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
 
+    // Insert each Surcharge associated with this Cart
+    for (var surcharge in cart.surcharges) {
+      await db.insert(
+        'Surcharge',
+        {
+          'id': surcharge.id,
+          'cartId': cart.id,
+          'type': surcharge.type?.value,
+          'f': surcharge.from,
+          't': surcharge.to,
+          'price': surcharge.price,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+
     // Insert each CartItem associated with this Cart
     for (var item in cart.items) {
       await db.insert(
@@ -135,6 +165,8 @@ class DatabaseHelper {
             'numOfOption': option.numOfOption,
             'date': option.date?.toIso8601String(),
             'time': option.time,
+            'timeSurcharge': option.timeSurcharge,
+            'distanceSurcharge': option.distanceSurcharge,
             'isSelected': option.isSelected ? 1 : 0,
           },
           conflictAlgorithm: ConflictAlgorithm.replace,
@@ -177,9 +209,15 @@ class DatabaseHelper {
             'optionUuid IN (SELECT o.uuid FROM CartItemOption o INNER JOIN CartItem i ON o.itemId = i.id WHERE i.cartId = ?)',
         whereArgs: [cartId],
       );
-      // Step 2: Delete CartItems associated with this Cart
+      // Step 2.1: Delete CartItems associated with this Cart
       await txn.delete(
         'CartItem',
+        where: 'cartId = ?',
+        whereArgs: [cartId],
+      );
+      // Step 2.2: Delete Surcharge associated with this Cart
+      await txn.delete(
+        'Surcharge',
         where: 'cartId = ?',
         whereArgs: [cartId],
       );
@@ -242,6 +280,13 @@ class DatabaseHelper {
 
       // Step 4: If no items remain, delete the Cart
       if (count == 0) {
+        // Step 2.2: Delete Surcharge associated with this Cart
+        await txn.delete(
+          'Surcharge',
+          where: 'cartId = ?',
+          whereArgs: [cartId],
+        );
+
         await txn.delete(
           'Cart',
           where: 'id = ?',
@@ -266,8 +311,8 @@ class DatabaseHelper {
         usageTime: cartMap['usageTime'] as int,
         type: CartType.values.byName(cartMap['type'] as String),
         items: [],
+        surcharges: [],
       );
-      print("CartItem:::::fetching...");
       // Get CartItems for this cart
       final cartItemsMap = await db.query(
         'CartItem',
@@ -287,21 +332,17 @@ class DatabaseHelper {
           giveMore: (itemMap['giveMore'] as int),
           isSelected: (itemMap['isSelected'] == 0 ? false : true),
         );
-        print("CartItemOption:::::fetching...");
         // Get CartItemOptions for each CartItem
         final optionsMap = await db.query(
           'CartItemOption',
           where: 'itemId = ?',
           whereArgs: [cartItem.id],
         );
-        print("CartItemOption:::::result...${optionsMap.length}");
         // Assign option if available
         List<CartItemOptionEntity> options = [];
 
         for (var optionMap in optionsMap) {
-          print("optionMap: ${optionMap.toString()}");
           // Get CartItemOptions for each CartItem
-          print("Technician:::::fetching...${optionMap['uuid']}");
           final techniciansMap = await db.query(
             'Technician',
             where: 'optionUuid = ?',
@@ -316,7 +357,6 @@ class DatabaseHelper {
             );
           }).toList();
 
-          print("CartItemOptionEntity:::::fetching...");
           options.add(CartItemOptionEntity(
             uuid: optionMap['uuid'] as String,
             id: optionMap['id'] as String,
@@ -325,6 +365,8 @@ class DatabaseHelper {
             discount: optionMap['discount'] as int,
             isSelected: optionMap['isSelected'] == 0 ? false : true,
             numOfOption: optionMap['numOfOption'] as int,
+            timeSurcharge: optionMap['timeSurcharge'] as int,
+            distanceSurcharge: optionMap['distanceSurcharge'] as int,
             date: (optionMap['date'] != null)
                 ? DateTime.tryParse(optionMap['date'] as String)
                 : null,
@@ -338,6 +380,24 @@ class DatabaseHelper {
         cart.items.add(cartItem);
       }
 
+      // Get Surcharge for this cart
+      final surchargeItemsMap = await db.query(
+        'Surcharge',
+        where: 'cartId = ?',
+        whereArgs: [cart.id],
+      );
+
+      for (var itemMap in surchargeItemsMap) {
+        final surchargeItem = SurchargeEntity(
+          id: itemMap['id'] as String,
+          price: (itemMap['price'] as int),
+          from: (itemMap['f'] as String),
+          to: (itemMap['t'] as String),
+          type: (SurchargeType.tryParse(itemMap['type'] as String?)),
+        );
+
+        cart.surcharges.add(surchargeItem);
+      }
       // Add the fully loaded cart to the list
       entities.add(cart);
     }

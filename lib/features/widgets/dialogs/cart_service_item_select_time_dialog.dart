@@ -11,7 +11,10 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
   late CartServiceItemEditBloc _bloc;
   CartServiceItemTimeDialogDelegate? delegate;
 
-  CartServiceItemSelectTimeDialog({required this.entity}) {
+  CartServiceItemSelectTimeDialog({
+    required this.cartEntity,
+    required this.entity,
+  }) {
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
     Map<String, int>? numOfOptions = {};
     for (var opt in entity.selectedOptions) {
@@ -24,6 +27,7 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
     _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
   }
 
+  late CartEntity cartEntity;
   late CartItemEntity entity;
 
   @override
@@ -84,7 +88,10 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
                 ),
               ),
               SizedBox(height: UISizes.height.h16),
-              UIServiceSelectTimeContentList(bloc: _bloc),
+              UIServiceSelectTimeContentList(
+                cartEntity: cartEntity,
+                bloc: _bloc,
+              ),
               SizedBox(height: UISizes.height.h28),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
@@ -112,6 +119,8 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
     Map<String, Map<int, DateTime>>? dateOfOptions = _bloc.state.dateOfOptions;
     Map<String, Map<int, int>>? hourOfOptions = _bloc.state.hourOfOptions;
     Map<String, Map<int, int>>? minuteOfOptions = _bloc.state.minuteOfOptions;
+    Map<String, Map<int, int>>? surchargeOfOptions =
+        _bloc.state.surchargeOfOptions;
     Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions =
         _bloc.state.techOfOptions;
     Map<String, bool>? multiTimesOfOptions = _bloc.state.multiTimesOfOptions;
@@ -156,6 +165,8 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
           if (!(multiTimesOfOptions?[optionId] ?? false)) {
             option.numOfOption = 1;
           }
+          option.timeSurcharge = surchargeOfOptions?[optionId]?[key] ?? 0;
+          option.distanceSurcharge = 0;
           option.technicians = techOfOptions?[optionId]?[key];
           options.add(option);
         });
@@ -169,9 +180,11 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
 
 class UIServiceSelectTimeContentList extends StatelessWidget {
   final CartServiceItemEditBloc bloc;
+  final CartEntity cartEntity;
 
   const UIServiceSelectTimeContentList({
     super.key,
+    required this.cartEntity,
     required this.bloc,
   });
 
@@ -191,6 +204,7 @@ class UIServiceSelectTimeContentList extends StatelessWidget {
       itemBuilder: (_, idx) {
         return UIServiceUpdateTimeWidget(
           bloc: bloc,
+          cartEntity: cartEntity,
           entity: selectedOptions!.elementAt(idx),
         );
       },
@@ -202,10 +216,12 @@ class UIServiceSelectTimeContentList extends StatelessWidget {
 class UIServiceUpdateTimeWidget extends StatelessWidget {
   final CartServiceItemEditBloc bloc;
   final CartItemOptionEntity entity;
+  final CartEntity cartEntity;
 
   const UIServiceUpdateTimeWidget({
     super.key,
     required this.bloc,
+    required this.cartEntity,
     required this.entity,
   });
 
@@ -231,6 +247,11 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
       return b.state.minuteOfOptions;
     });
 
+    final surchargeOfOptions = context
+        .select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>((b) {
+      return b.state.surchargeOfOptions;
+    });
+
     final techOfOptions = context.select<CartServiceItemEditBloc,
         Map<String, Map<int, List<TechnicianEntity>>>?>((b) {
       return b.state.techOfOptions;
@@ -241,6 +262,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
     Map<int, int> minuteOfOption = minuteOfOptions?[entity.id] ?? {};
     Map<int, List<TechnicianEntity>> techOfOption =
         techOfOptions?[entity.id] ?? {};
+    Map<int, int> surchargeOfOption = surchargeOfOptions?[entity.id] ?? {};
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
@@ -314,20 +336,24 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
                             minute: minute,
                             idx: idx,
                             option: entity,
+                            cartEntity: cartEntity,
                           ));
                         },
                       ),
                     ],
                   ),
-                  SizedBox(height: UISizes.height.h12),
-                  UIRichText(
-                    title:
-                        "Bạn đang chọn thời gian ngoài giờ phục vụ. Phí phụ thu thêm: *45.000 đ*",
-                    titleSize: UISizes.font.sp12,
-                    fontWeight: FontWeight.w400,
-                    titleColor: UIColors.red500,
-                    fontStyle: FontStyle.italic,
-                  ),
+                  if (surchargeOfOption[idx] != null &&
+                      surchargeOfOption[idx] != -1) ...[
+                    SizedBox(height: UISizes.height.h12),
+                    UIRichText(
+                      title:
+                          "Bạn đang chọn thời gian ngoài giờ phục vụ. Phí phụ thu thêm: *${MoneyUtils.getServiceMoney(price: surchargeOfOption[idx]!, discount: 0)} đ*",
+                      titleSize: UISizes.font.sp12,
+                      fontWeight: FontWeight.w400,
+                      titleColor: UIColors.red500,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ],
                   SizedBox(height: UISizes.height.h12),
                   if (multiTimeOfOptions?[entity.id] == true) ...[
                     ListView.separated(

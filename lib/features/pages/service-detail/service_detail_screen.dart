@@ -234,14 +234,14 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
         ..initialize(context: context)
         ..delegate = this;
 
-      final cartTimes = CartServiceItemSelectTimeDialog(entity: entity)
-        ..initialize(context: context)
-        ..delegate = this;
-
-      final result = await cartPackages.show();
-      if (result) {
-        await cartTimes.show();
-      }
+      // final cartTimes = CartServiceItemSelectTimeDialog(entity: entity)
+      //   ..initialize(context: context)
+      //   ..delegate = this;
+      //
+      // final result = await cartPackages.show();
+      // if (result) {
+      //   await cartTimes.show();
+      // }
 
       if (!mounted) return; // Check again after dialog completion
     }

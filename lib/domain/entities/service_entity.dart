@@ -36,6 +36,7 @@ class ServiceEntity extends CartEntity {
     required this.numOfUsed,
     required this.rating,
     this.packages = const [],
+    super.surcharges = const [],
   }) : super(
           type: CartType.package,
         );

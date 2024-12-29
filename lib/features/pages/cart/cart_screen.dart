@@ -59,7 +59,9 @@ class _CartScreenState extends State<CartScreen>
                     if (entity.type == CartType.combo) {
                       return UiCartComboItem(
                         entity: entity,
-                        onEditPressed: onEditPressed,
+                        onEditPressed: (item) {
+                          onEditPressed.call(entity, item);
+                        },
                         onSelected: onSelected,
                         onItemSelected: onItemSelected,
                         onDeletePressed: onDeletePressed,
@@ -68,8 +70,12 @@ class _CartScreenState extends State<CartScreen>
                     if (entity.type == CartType.package) {
                       return UICartPackageItem(
                         entity: entity,
-                        onEditPressed: onEditPressed,
-                        onOptionEditPressed: onOptionEditPressed,
+                        onEditPressed: (item) {
+                          onEditPressed.call(entity, item);
+                        },
+                        onOptionEditPressed: (item) {
+                          onOptionEditPressed.call(entity, item);
+                        },
                         onDeletePressed: onDeletePressed,
                         onDeleteItemPressed: onDeleteItemPressed,
                         onSelected: onSelected,
@@ -120,8 +126,11 @@ class _CartScreenState extends State<CartScreen>
   }
 
   @override
-  void onOptionEditPressed(CartItemEntity entity) async {
-    final cartTimes = CartServiceItemSelectTimeDialog(entity: entity)
+  void onOptionEditPressed(CartEntity cartEntity, CartItemEntity entity) async {
+    final cartTimes = CartServiceItemSelectTimeDialog(
+      cartEntity: cartEntity,
+      entity: entity,
+    )
       ..initialize(context: context)
       ..delegate = this;
 
@@ -129,12 +138,15 @@ class _CartScreenState extends State<CartScreen>
   }
 
   @override
-  void onEditPressed(CartItemEntity entity) async {
+  void onEditPressed(CartEntity cartEntity, CartItemEntity entity) async {
     final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
       ..initialize(context: context)
       ..delegate = this;
 
-    final cartTimes = CartServiceItemSelectTimeDialog(entity: entity)
+    final cartTimes = CartServiceItemSelectTimeDialog(
+      cartEntity: cartEntity,
+      entity: entity,
+    )
       ..initialize(context: context)
       ..delegate = this;
 

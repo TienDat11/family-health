@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/service_model.dart';
+import 'package:glasses/data/models/surcharge_model.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/features/shared/money_utils.dart';
@@ -24,6 +25,8 @@ class PackageModel with _$PackageModel {
     @JsonKey(name: 'updatedAt') required String? updatedAt,
     @JsonKey(name: 'image') required String? image,
     @JsonKey(name: 'listService') required List<ServiceModel>? listService,
+    @JsonKey(name: 'listSurcharge')
+    required List<SurchargeModel>? listSurcharge,
   }) = _PackageModel;
 
   factory PackageModel.fromJson(Map<String, dynamic> json) =>
@@ -69,6 +72,7 @@ extension PackageModelExtension on PackageModel {
       numOfUsed: 0,
       rating: 0,
       packages: (listService ?? []).map((e) => e.toEntity()).toList(),
+      surcharges: (listSurcharge ?? []).map((e) => e.toEntity()).toList(),
     );
   }
 }

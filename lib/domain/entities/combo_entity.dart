@@ -31,5 +31,6 @@ class ComboEntity extends CartEntity {
     required this.rating,
     this.packages = const [],
     this.service,
+    super.surcharges = const [],
   }) : super(type: CartType.combo);
 }

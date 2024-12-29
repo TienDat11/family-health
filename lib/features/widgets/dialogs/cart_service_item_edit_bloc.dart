@@ -10,6 +10,7 @@ import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 sealed class CartServiceItemEditEvent extends BaseEvent {}
@@ -84,12 +85,18 @@ class ChangeBookingDateEvent extends CartServiceItemEditEvent {
 }
 
 class ChangeBookingHourMinuteEvent extends CartServiceItemEditEvent {
+  final CartEntity cartEntity;
   final CartItemOptionEntity option;
   final int idx;
   final int hour;
   final int minute;
 
+  String get time {
+    return "${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}";
+  }
+
   ChangeBookingHourMinuteEvent({
+    required this.cartEntity,
     required this.option,
     required this.idx,
     required this.hour,
@@ -105,6 +112,7 @@ class CartServiceItemEditState extends BaseBlocState {
   final Map<String, Map<int, DateTime>>? dateOfOptions;
   final Map<String, Map<int, int>>? hourOfOptions;
   final Map<String, Map<int, int>>? minuteOfOptions;
+  final Map<String, Map<int, int>>? surchargeOfOptions;
   final Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions;
   final List<TechnicianEntity> technicians;
 
@@ -119,6 +127,7 @@ class CartServiceItemEditState extends BaseBlocState {
     this.dateOfOptions,
     this.hourOfOptions,
     this.minuteOfOptions,
+    this.surchargeOfOptions,
     this.entity,
     this.technicians = const [],
   });
@@ -142,6 +151,7 @@ class CartServiceItemEditState extends BaseBlocState {
     Map<String, Map<int, DateTime>>? dateOfOptions,
     Map<String, Map<int, int>>? hourOfOptions,
     Map<String, Map<int, int>>? minuteOfOptions,
+    Map<String, Map<int, int>>? surchargeOfOptions,
     Map<String, int>? numOfOptions,
     Map<String, bool>? multiTimesOfOptions,
     PackageServiceEntity? entity,
@@ -162,6 +172,7 @@ class CartServiceItemEditState extends BaseBlocState {
       dateOfOptions: dateOfOptions ?? this.dateOfOptions,
       hourOfOptions: hourOfOptions ?? this.hourOfOptions,
       minuteOfOptions: minuteOfOptions ?? this.minuteOfOptions,
+      surchargeOfOptions: surchargeOfOptions ?? this.surchargeOfOptions,
     );
   }
 
@@ -178,6 +189,7 @@ class CartServiceItemEditState extends BaseBlocState {
       hourOfOptions: hourOfOptions,
       minuteOfOptions: minuteOfOptions,
       techOfOptions: techOfOptions,
+      surchargeOfOptions: surchargeOfOptions,
     );
   }
 }
@@ -354,9 +366,26 @@ class CartServiceItemEditBloc
     minuteOfOption[event.idx] = event.minute;
     minuteOfOptions[event.option.id] = minuteOfOption;
 
+    for (var surcharge in event.cartEntity.surcharges) {
+      print("MICA::: [f:${surcharge.from}, t: ${surcharge.to}]");
+    }
+
+    Map<String, Map<int, int>> surchargeOfOptions =
+        Map.of(state.surchargeOfOptions ?? {});
+    Map<int, int> surchargeOfOption =
+        Map.of(surchargeOfOptions[event.option.id] ?? {});
+    surchargeOfOption[event.idx] = DatetimeUtils.getSurchargeTimeInRange(
+      time: event.time,
+      listSurcharge: event.cartEntity.surcharges
+          .where((e) => e.type == SurchargeType.time)
+          .toList(),
+    );
+    surchargeOfOptions[event.option.id] = surchargeOfOption;
+    print("MICA::: $surchargeOfOptions :::");
     emit(state.copyWith(
       hourOfOptions: hourOfOptions,
       minuteOfOptions: minuteOfOptions,
+      surchargeOfOptions: surchargeOfOptions,
     ));
     LogUtils.methodOut();
   }
