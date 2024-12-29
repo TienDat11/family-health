@@ -200,6 +200,7 @@ void setupFeatureLocator() {
       postCheckout: domainLocator(),
       localStorage: dataLocator(),
       deleteItemFromCart: dataLocator(),
+      deleteComboFromCart: dataLocator(),
     );
   });
 

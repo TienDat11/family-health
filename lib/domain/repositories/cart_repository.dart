@@ -10,7 +10,7 @@ abstract class CartRepository {
     CartItemEntity cartItemEntity,
     CartItemOptionEntity option,
   );
-
+  Future<void> deleteComboFromCart(CartEntity entity);
   List<CartEntity> get entities {
     return [];
   }

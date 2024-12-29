@@ -199,6 +199,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<DeleteComboFromCartUseCase>(() {
+    return DeleteComboFromCartUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   // technicians
   domainLocator.registerLazySingleton<GetTechnicianListUseCase>(() {
     return GetTechnicianListUseCase(

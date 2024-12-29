@@ -27,6 +27,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   final PostCheckoutUseCase postCheckout;
   final StorageRepository localStorage;
   final DeleteItemFromCartUseCase deleteItemFromCart;
+  final DeleteComboFromCartUseCase deleteComboFromCart;
 
   PaymentBloc({
     required this.fetchDefaultAddress,
@@ -34,6 +35,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     required this.postCheckout,
     required this.localStorage,
     required this.deleteItemFromCart,
+    required this.deleteComboFromCart,
   }) : super(PaymentState.initialize()) {
     on<InitialPaymentEvent>(_onInitialPayment);
     on<SelectPaymentAddressEvent>(_onSelectPaymentAddress);
@@ -196,16 +198,22 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       postCheckout.setParams(params);
       final OrderCreatedEntity result = await postCheckout.exec();
 
-      // for (var cartEntity in state.cartEntities) {
-      //   for (var item in cartEntity.items) {
-      //     for (var option in item.selectedOptions.where((e) => e.isSelected)) {
-      //       deleteItemFromCart.setParams(cartEntity);
-      //       deleteItemFromCart.setItemParams(item);
-      //       deleteItemFromCart.setItemOptionParams(option);
-      //       await deleteItemFromCart.exec();
-      //     }
-      //   }
-      // }
+      for (var cartEntity in state.cartEntities) {
+        if (cartEntity.type == CartType.package) {
+          for (var item in cartEntity.items) {
+            for (var option
+                in item.selectedOptions.where((e) => e.isSelected)) {
+              deleteItemFromCart.setParams(cartEntity);
+              deleteItemFromCart.setItemParams(item);
+              deleteItemFromCart.setItemOptionParams(option);
+              await deleteItemFromCart.exec();
+            }
+          }
+        } else if (cartEntity.type == CartType.combo) {
+          deleteComboFromCart.setParams(cartEntity);
+          await deleteComboFromCart.exec();
+        }
+      }
       emit(state.unloading());
       event.onSuccess?.call(result);
     } catch (e) {

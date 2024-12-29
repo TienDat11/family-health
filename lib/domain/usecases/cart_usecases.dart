@@ -140,3 +140,23 @@ class DeleteItemFromCartUseCase
     optionEntity = params;
   }
 }
+
+class DeleteComboFromCartUseCase
+    extends UseCaseParams<List<CartEntity>, CartEntity> {
+  final CartRepository repository;
+  late CartEntity entity;
+
+  DeleteComboFromCartUseCase({required this.repository});
+
+  @override
+  Future<List<CartEntity>> exec() async {
+    await Future.delayed(const Duration(seconds: 1));
+    await repository.deleteComboFromCart(entity);
+    return Future.value(repository.entities);
+  }
+
+  @override
+  void setParams(CartEntity params) {
+    entity = params;
+  }
+}

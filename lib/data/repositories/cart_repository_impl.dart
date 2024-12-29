@@ -88,4 +88,18 @@ class CartRepositoryImpl extends CartRepository {
     }
     LogUtils.methodOut();
   }
+
+  @override
+  Future<void> deleteComboFromCart(CartEntity entity) async {
+    LogUtils.methodIn(message: "_entities.length: ${_entities.length}");
+    final idx = _entities.indexWhere((e) => e.id == entity.id);
+    if (idx != -1) {
+      await db.deleteCart(entity.id);
+      _entities = await db.getEntities();
+      LogUtils.e("[After] _entities.length: ${_entities.length}");
+    } else {
+      throw Exception();
+    }
+    LogUtils.methodOut();
+  }
 }
