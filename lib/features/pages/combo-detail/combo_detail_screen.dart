@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
@@ -210,7 +211,39 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
   }
 
   @override
-  void checkoutCombo(ComboEntity entity) {}
+  void checkoutCombo(ComboEntity entity) {
+    final PackageComboEntity? selected = _bloc.state.selectedPackage;
+    List<PackageComboEntity> items = [];
+    if (selected != null) {
+      selected.isSelected = true;
+      items.add(selected);
+    }
+    _cartBloc.add(AddToCartEvent(
+      entity: entity,
+      items: items,
+      onSuccess: () {
+        ToastUtils.show(
+          context,
+          title: "Thêm vào giỏ hàng thành công!",
+          message: "${entity.title.toUpperCase()} đã được thêm vào giỏ hàng.",
+          bgColor: UIColors.green300,
+          prColor: UIColors.green500,
+        );
+      },
+      onFailure: () {
+        ToastUtils.show(
+          context,
+          title: "Thêm vào giỏ hàng thành công!",
+          message:
+              "${entity.title.toUpperCase()} đã được cập nhật trong giỏ hàng.",
+          bgColor: UIColors.orange300,
+          prColor: UIColors.orange500,
+        );
+      },
+    ));
+
+    context.router.push(PaymentRoute(entities: [entity]));
+  }
 
   @override
   void onBackPressed() {

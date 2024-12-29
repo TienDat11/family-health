@@ -69,7 +69,6 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
           }
         } else if (e.type == CartType.combo) {
           for (var item in e.items) {
-            print("MICA:::_combo:: $item");
             totalBeforePrice += item.price;
             promotionPrice += item.price * (item.discount) ~/ 100;
           }
