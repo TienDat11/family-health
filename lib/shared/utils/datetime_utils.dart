@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:intl/intl.dart';
 
@@ -73,6 +74,46 @@ class DatetimeUtils {
     final formatter = DateFormat('dd/MM/yyyy');
     // Format the date
     return formatter.format(dateTime);
+  }
+
+  static int getSurchargeTimeInRange({
+    required String time,
+    required List<SurchargeEntity> listSurcharge,
+  }) {
+    // Parse the given time into a DateTime object
+    final parsedTime = _mockTime(time);
+
+    // Check if the time falls within any range
+    for (final surcharge in listSurcharge) {
+      final from = _mockTime(surcharge.from);
+      final to = _mockTime(surcharge.to);
+
+      // Handle ranges that span across midnight
+      if (from.isBefore(to)) {
+        if (parsedTime.isAfter(from) && parsedTime.isBefore(to)) {
+          return surcharge.price;
+        }
+      } else {
+        if (parsedTime.isAfter(from) || parsedTime.isBefore(to)) {
+          return surcharge.price;
+        }
+      }
+    }
+
+    return -1;
+  }
+
+  // Helper function to parse hh:mm into DateTime (same day for simplicity)
+  static DateTime _mockTime(String time) {
+    final parts = time.split(':');
+    final now = DateTime.now();
+    return DateTime(
+      now.year,
+      now.month,
+      now.day,
+      int.parse(parts[0]),
+      int.parse(parts[1]),
+    );
   }
 
   static String serveTime({

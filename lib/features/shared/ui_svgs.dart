@@ -77,6 +77,7 @@ class UISvgs {
   static const String qrDownloadSvg = "assets/svgs/qr_download.svg";
   static const String qrScanSvg = "assets/svgs/qr_scan.svg";
   static const String directRight = "assets/svgs/direct_right.svg";
+  static const String system = "assets/svgs/system.svg";
 
   // Country Flag
   static const String vi = "assets/svgs/vi.svg";

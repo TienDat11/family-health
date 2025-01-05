@@ -1,3 +1,5 @@
+import 'package:glasses/domain/entities/combo_entity.dart';
+
 class ComboListEntity {
   final String id;
   final String? thumbnail;
@@ -6,6 +8,7 @@ class ComboListEntity {
   final int numOfUsed;
   final int numOfMinutes;
   final double rating;
+  final List<PackageComboEntity> packages;
 
   ComboListEntity({
     required this.id,
@@ -15,5 +18,6 @@ class ComboListEntity {
     required this.numOfUsed,
     required this.numOfMinutes,
     required this.rating,
+    this.packages = const [],
   });
 }

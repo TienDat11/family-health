@@ -61,28 +61,16 @@ class OrderPackageParams {
 
 class OrderServiceParams {
   final String serviceId;
-  final DateTime schedule;
-  final String serveTime;
-  final String technicianId;
-  final bool isAddSurcharge;
   final List<OrderServiceTypeParams> orderServiceTypes;
 
   OrderServiceParams({
     required this.serviceId,
-    required this.schedule,
-    required this.serveTime,
-    required this.technicianId,
-    this.isAddSurcharge = false,
     this.orderServiceTypes = const [],
   });
 
   Map<String, dynamic> toJson() {
     return {
       'serviceId': serviceId,
-      'schedule': schedule.toIso8601String(),
-      'serveTime': serveTime,
-      'technicianId': technicianId,
-      'isAddSurcharge': isAddSurcharge,
       'listOrderServiceType': orderServiceTypes.map((e) => e.toJson()).toList(),
     };
   }
@@ -92,11 +80,15 @@ class OrderServiceTypeParams {
   final String? serviceTypeId;
   final String? comboPackageId;
   final int quantity;
+  final bool? isAddSurcharge;
+  final List<OrderServiceTechnicianParams>? listOrderTechnician;
 
   OrderServiceTypeParams({
     this.serviceTypeId,
     this.comboPackageId,
+    this.isAddSurcharge,
     required this.quantity,
+    this.listOrderTechnician,
   });
 
   Map<String, dynamic> toJson() {
@@ -104,6 +96,30 @@ class OrderServiceTypeParams {
       'serviceTypeId': serviceTypeId,
       'comboPackageId': comboPackageId,
       'quantity': quantity,
+      'isAddSurcharge': isAddSurcharge,
+      'listOrderTechnician': listOrderTechnician?.map((e) {
+        return e.toJson();
+      }).toList(),
+    };
+  }
+}
+
+class OrderServiceTechnicianParams {
+  final DateTime schedule;
+  final String serveTime;
+  final String? technicianId;
+
+  OrderServiceTechnicianParams({
+    required this.schedule,
+    required this.serveTime,
+    this.technicianId,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'schedule': schedule.toIso8601String(),
+      'serveTime': serveTime,
+      'technicianId': technicianId,
     };
   }
 }

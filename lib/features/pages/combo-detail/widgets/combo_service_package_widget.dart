@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -9,11 +10,8 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class ComboServicePackageWidget extends StatelessWidget {
-  final ServiceEntity? entity;
-
   const ComboServicePackageWidget({
     super.key,
-    this.entity,
   });
 
   @override
@@ -37,12 +35,15 @@ class ComboServicePackageWidget extends StatelessWidget {
           ],
         ),
         SizedBox(height: UISizes.height.h12),
-        _buildContentList(isInitialLoading),
+        _buildContentList(context, isInitialLoading: isInitialLoading),
       ],
     );
   }
 
-  Widget _buildContentList(bool isInitialLoading) {
+  Widget _buildContentList(
+    BuildContext context, {
+    required bool isInitialLoading,
+  }) {
     if (isInitialLoading) {
       return ListView.separated(
         shrinkWrap: true,
@@ -85,7 +86,17 @@ class ComboServicePackageWidget extends StatelessWidget {
         itemCount: 3,
       );
     }
-    if (entity == null || entity!.packages.isEmpty) {
+
+    final entity = context.select<ComboDetailBloc, ComboEntity?>(
+      (b) => b.state.entity,
+    );
+
+    final selectedPackage =
+        context.select<ComboDetailBloc, PackageComboEntity?>(
+      (b) => b.state.selectedPackage,
+    );
+
+    if (entity == null || entity.packages.isEmpty) {
       return Container(
         padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
         alignment: Alignment.center,
@@ -97,7 +108,7 @@ class ComboServicePackageWidget extends StatelessWidget {
       );
     }
 
-    if (entity != null && entity!.packages.isNotEmpty) {
+    if (entity.packages.isNotEmpty) {
       return ListView.separated(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -106,74 +117,110 @@ class ComboServicePackageWidget extends StatelessWidget {
           return SizedBox(height: UISizes.height.h8);
         },
         itemBuilder: (_, idx) {
-          final firstEntity = entity!.packages.elementAt(idx * 2);
+          final firstEntity = entity.packages.elementAt(idx * 2);
 
           // last row item
-          if ((idx * 2 + 1) == entity!.packages.length) {
-            return ComboPackageItem(package: firstEntity);
+          if ((idx * 2 + 1) == entity.packages.length) {
+            return ComboPackageItem(
+              package: firstEntity,
+              selectedPackage: selectedPackage,
+              onSelected: (e) => onSelected(context, entity: e),
+            );
           }
 
-          final secondEntity = entity!.packages.elementAt(idx * 2 + 1);
+          final secondEntity = entity.packages.elementAt(idx * 2 + 1);
           // row item
           return Row(
             children: [
-              Flexible(child: ComboPackageItem(package: firstEntity)),
+              Flexible(
+                child: ComboPackageItem(
+                  package: firstEntity,
+                  selectedPackage: selectedPackage,
+                  onSelected: (e) => onSelected(context, entity: e),
+                ),
+              ),
               SizedBox(width: UISizes.width.w8),
-              Flexible(child: ComboPackageItem(package: secondEntity)),
+              Flexible(
+                child: ComboPackageItem(
+                  package: secondEntity,
+                  selectedPackage: selectedPackage,
+                  onSelected: (e) => onSelected(context, entity: e),
+                ),
+              ),
             ],
           );
         },
-        itemCount: entity!.packages.length ~/ 2 + (entity!.packages.length % 2),
+        itemCount: entity.packages.length ~/ 2 + (entity.packages.length % 2),
       );
     }
 
     return const SizedBox.shrink();
   }
+
+  void onSelected(
+    BuildContext context, {
+    required PackageComboEntity entity,
+  }) {
+    context.read<ComboDetailBloc>().add(SelectedPackageEvent(entity: entity));
+  }
 }
 
 class ComboPackageItem extends StatelessWidget {
-  final PackageServiceEntity package;
+  final PackageComboEntity package;
+  final PackageComboEntity? selectedPackage;
+  final Function(PackageComboEntity)? onSelected;
 
   const ComboPackageItem({
     super.key,
     required this.package,
+    this.selectedPackage,
+    this.onSelected,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(UISizes.square.r8),
-      decoration: BoxDecoration(
-        color: UIColors.white,
-        borderRadius: BorderRadius.circular(UISizes.square.r8),
-        boxShadow: [
-          BoxShadow(
-            color: UIColors.black.withOpacity(0.04),
-            blurRadius: UISizes.square.r12,
-          )
-        ],
-        border: Border.all(color: UIColors.white),
-      ),
-      height: UISizes.height.h204,
-      child: Column(
-        children: [
-          BorderImage.network(
-            url: package.thumbnail,
-            borderRadius: UISizes.square.r8,
-            heightImage: UISizes.square.r154,
-            widthImage: double.infinity,
+    return GestureDetector(
+      onTap: () {
+        onSelected?.call(package);
+      },
+      child: Container(
+        padding: EdgeInsets.all(UISizes.square.r8),
+        decoration: BoxDecoration(
+          color: UIColors.white,
+          borderRadius: BorderRadius.circular(UISizes.square.r8),
+          boxShadow: [
+            BoxShadow(
+              color: UIColors.black.withOpacity(0.04),
+              blurRadius: UISizes.square.r12,
+            )
+          ],
+          border: Border.all(
+            color: (selectedPackage?.id == package.id)
+                ? UIColors.primary
+                : UIColors.white,
           ),
-          SizedBox(height: UISizes.height.h12),
-          UIText(
-            title: package.title.toUpperCase(),
-            titleColor: UIColors.text,
-            fontWeight: FontWeight.w600,
-            titleSize: UISizes.font.sp14,
-            overflow: TextOverflow.ellipsis,
-            maxLines: 2,
-          ),
-          SizedBox(width: UISizes.width.w12),
-        ],
+        ),
+        height: UISizes.height.h204,
+        child: Column(
+          children: [
+            BorderImage.network(
+              url: package.thumbnail,
+              borderRadius: UISizes.square.r8,
+              heightImage: UISizes.square.r154,
+              widthImage: double.infinity,
+            ),
+            SizedBox(height: UISizes.height.h12),
+            UIText(
+              title: package.title.toUpperCase(),
+              titleColor: UIColors.text,
+              fontWeight: FontWeight.w600,
+              titleSize: UISizes.font.sp14,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 2,
+            ),
+            SizedBox(width: UISizes.width.w12),
+          ],
+        ),
       ),
     );
   }

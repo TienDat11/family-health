@@ -15,6 +15,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
+import 'package:uuid/uuid.dart';
 
 @RoutePage()
 class CartScreen extends StatefulWidget {
@@ -28,7 +29,8 @@ class _CartScreenState extends State<CartScreen>
     with
         CartBottomBarInterface,
         UICartPackageItemInterface,
-        CartServiceItemEditDialogDelegate {
+        CartServiceItemSelectPackageDialogDelegate,
+        CartServiceItemTimeDialogDelegate {
   late CartBloc _bloc;
   @override
   void initState() {
@@ -57,17 +59,23 @@ class _CartScreenState extends State<CartScreen>
                     if (entity.type == CartType.combo) {
                       return UiCartComboItem(
                         entity: entity,
-                        onEditPressed: onEditPressed,
+                        onEditPressed: (item) {
+                          onEditPressed.call(entity, item);
+                        },
                         onSelected: onSelected,
                         onItemSelected: onItemSelected,
                         onDeletePressed: onDeletePressed,
-                        onDeleteItemPressed: onDeleteItemPressed,
                       );
                     }
                     if (entity.type == CartType.package) {
                       return UICartPackageItem(
                         entity: entity,
-                        onEditPressed: onEditPressed,
+                        onEditPressed: (item) {
+                          onEditPressed.call(entity, item);
+                        },
+                        onOptionEditPressed: (item) {
+                          onOptionEditPressed.call(entity, item);
+                        },
                         onDeletePressed: onDeletePressed,
                         onDeleteItemPressed: onDeleteItemPressed,
                         onSelected: onSelected,
@@ -94,9 +102,17 @@ class _CartScreenState extends State<CartScreen>
   void pay() {
     int totalServices = 0;
     for (var e in _bloc.state.entities) {
-      totalServices += e.items.where((e) {
-        return e.isSelected;
-      }).length;
+      if (e.type == CartType.package) {
+        totalServices += e.items.expand((e) {
+          return e.selectedOptions;
+        }).where((e) {
+          return e.isSelected;
+        }).length;
+      } else {
+        totalServices += e.items.where((e) {
+          return e.isSelected;
+        }).length;
+      }
     }
     if (totalServices == 0) {
       ToastUtils.show(
@@ -106,43 +122,89 @@ class _CartScreenState extends State<CartScreen>
       );
       return;
     }
-    context.router.push(const PaymentRoute());
+    context.router.push(PaymentRoute());
   }
 
   @override
-  void onEditPressed(CartItemEntity entity) {
-    CartServiceItemEditDialog(entity: entity)
+  void onOptionEditPressed(CartEntity cartEntity, CartItemEntity entity) async {
+    final cartTimes = CartServiceItemSelectTimeDialog(
+      cartEntity: cartEntity,
+      entity: entity,
+    )
       ..initialize(context: context)
-      ..delegate = this
-      ..show();
+      ..delegate = this;
+
+    await cartTimes.show();
+  }
+
+  @override
+  void onEditPressed(CartEntity cartEntity, CartItemEntity entity) async {
+    final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
+      ..initialize(context: context)
+      ..delegate = this;
+
+    final cartTimes = CartServiceItemSelectTimeDialog(
+      cartEntity: cartEntity,
+      entity: entity,
+    )
+      ..initialize(context: context)
+      ..delegate = this;
+
+    final result = await cartPackages.show();
+    if (result) {
+      await cartTimes.show();
+    }
   }
 
   @override
   void onConfirm({
     required CartItemEntity entity,
-    required CartItemOptionEntity bookingOption,
-    required int numOfOption,
-    required DateTime bookingTime,
-    required TechnicianEntity bookingTechnician,
+    required List<CartItemOptionEntity> selectedOptions,
+    required Map<String, int> numOfOptions,
   }) {
-    entity.bookingTime = bookingTime;
-    entity.technician = bookingTechnician;
-    entity.option = bookingOption;
-    entity.numOfOption = numOfOption;
+    for (var option in selectedOptions) {
+      option.uuid = const Uuid().v4();
+      option.numOfOption = numOfOptions[option.id] ?? 0;
+    }
+    entity.selectedOptions = selectedOptions;
     _bloc.add(UpdateCartItemEvent(entity: entity));
   }
 
   @override
-  void onItemSelected(CartItemEntity entity, bool newVal) {
-    entity.isSelected = newVal;
+  void onTimeDialogConfirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> options,
+  }) {
+    entity.selectedOptions = options;
+    _bloc.add(UpdateCartItemEvent(entity: entity));
+  }
+
+  @override
+  void onItemSelected(
+    CartItemEntity entity,
+    CartItemOptionEntity option,
+    bool newVal,
+  ) {
+    option.isSelected = newVal;
+    final idx = entity.selectedOptions.indexWhere((o) => o.uuid == option.uuid);
+    entity.selectedOptions[idx] = option;
     _bloc.add(UpdateCartItemEvent(entity: entity));
   }
 
   @override
   void onSelected(CartEntity entity, bool newVal) {
-    for (var e in entity.items) {
-      e.isSelected = newVal;
-      _bloc.add(UpdateCartItemEvent(entity: e));
+    if (entity.type == CartType.combo) {
+      for (var e in entity.items) {
+        e.isSelected = newVal;
+      }
+      _bloc.add(UpdateCartEvent(entity: entity));
+    } else {
+      for (var e in entity.items) {
+        for (var o in e.selectedOptions) {
+          o.isSelected = newVal;
+        }
+        _bloc.add(UpdateCartItemEvent(entity: e));
+      }
     }
   }
 
@@ -154,10 +216,15 @@ class _CartScreenState extends State<CartScreen>
   }
 
   @override
-  void onDeleteItemPressed(CartEntity cart, CartItemEntity entity) {
+  void onDeleteItemPressed(
+    CartEntity cart,
+    CartItemEntity entity,
+    CartItemOptionEntity option,
+  ) {
     _bloc.add(DeleteItemFromCartEvent(
       cartEntity: cart,
       cartItemEntity: entity,
+      option: option,
     ));
   }
 }

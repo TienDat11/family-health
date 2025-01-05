@@ -10,13 +10,11 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 class UiCartComboServiceItem extends StatelessWidget {
   final CartEntity entity;
   final CartItemEntity? cartItem;
-  final VoidCallback? onEditPressed;
 
   const UiCartComboServiceItem({
     super.key,
     required this.entity,
     this.cartItem,
-    this.onEditPressed,
   });
 
   @override
@@ -47,22 +45,11 @@ class UiCartComboServiceItem extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 SizedBox(height: UISizes.height.h4),
-                Row(
-                  children: [
-                    UIText(
-                      title: "${entity.usageTime}p/lần",
-                      titleColor: UIColors.title,
-                      titleSize: UISizes.font.sp12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    SizedBox(width: UISizes.square.r8),
-                    UIText(
-                      title: "Áp dụng cho gói Normal",
-                      titleColor: UIColors.title,
-                      titleSize: UISizes.font.sp12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ],
+                UIText(
+                  title: "${entity.usageTime}p/lần",
+                  titleColor: UIColors.title,
+                  titleSize: UISizes.font.sp12,
+                  fontWeight: FontWeight.w500,
                 ),
                 SizedBox(height: UISizes.height.h8),
                 UIText(

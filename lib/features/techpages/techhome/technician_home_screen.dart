@@ -3,11 +3,13 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techhome/widgets/technician_feature_widget.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
@@ -81,10 +83,23 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
             ),
             itemCount: TechnicianManagementType.values.length,
             itemBuilder: (context, index) {
+              if (TechnicianManagementType.values[index] ==
+                  TechnicianManagementType.order) {
+                return BlocSelector<TechnicianHomeBloc, TechnicianHomeState,
+                    int>(
+                  selector: (b) => b.orders.length,
+                  builder: (_, numOfOrders) => TechnicianFeatureWidget(
+                    type: TechnicianManagementType.values.elementAt(index),
+                    onPressed: openManagementScreen,
+                    numOfItems: numOfOrders,
+                  ),
+                );
+              }
+
               return TechnicianFeatureWidget(
                 type: TechnicianManagementType.values.elementAt(index),
                 onPressed: openManagementScreen,
-                numOfItems: (index == 0) ? 2 : 0,
+                numOfItems: 0,
               );
             },
           ),

@@ -14,6 +14,7 @@ class OrderEntity {
   final CartType type;
   final DateTime orderDate;
   final bool isCashPayment;
+  final bool isPayment;
   final int total;
   final AddressEntity? address;
   final ComboEntity? combo;
@@ -26,6 +27,7 @@ class OrderEntity {
     required this.title,
     required this.status,
     required this.orderDate,
+    required this.isPayment,
     required this.isCashPayment,
     required this.total,
     this.address,
@@ -41,6 +43,7 @@ class OrderEntity {
     required this.title,
     required this.status,
     required this.orderDate,
+    required this.isPayment,
     required this.isCashPayment,
     required this.total,
     this.address,

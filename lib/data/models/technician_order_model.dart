@@ -9,6 +9,7 @@ import 'package:glasses/data/models/order_package_model.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
+import 'package:glasses/data/models/technician_order_package_model.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
@@ -21,11 +22,14 @@ part 'technician_order_model.g.dart';
 class TechnicianOrderModel with _$TechnicianOrderModel {
   factory TechnicianOrderModel({
     @JsonKey(name: "_id") required String id,
+    @JsonKey(name: "orderServiceTypeId") required String? orderServiceTypeId,
     @JsonKey(name: "orderId") required OrderModel order,
-    required String technicianStatus,
+    @JsonKey(name: "technicianStatus") required String technicianStatus,
     @JsonKey(name: "schedule") required DateTime schedule,
     @JsonKey(name: "serveTime") required String serveTime,
     @JsonKey(name: "technicianId") required TechnicianModel technician,
+    @JsonKey(name: "orderPackageId")
+    required TechnicianOrderPackageModel? orderPackage,
   }) = _TechnicianOrderModel;
 
   factory TechnicianOrderModel.fromJson(Map<String, dynamic> json) =>
@@ -47,37 +51,40 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         isCashPayment: order.isCashPayment,
         status: OrderStatus.ordered,
         orderDate: order.date,
+        schedule: schedule,
+        serveTime: serveTime,
         address: order.address?.toEntity(),
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
       );
     }
 
-    if (order.orderPackages != null && order.orderPackages!.isNotEmpty) {
-      final OrderPackageModel orderPackageModel = order.orderPackages!.first;
+    if (orderPackage != null) {
       return TechnicianOrderEntity.package(
         id: id,
         orderId: order.id,
         orderCode: order.code,
-        title: orderPackageModel.package.name,
+        title: orderPackage?.package?.name ?? Constants.kEmpty,
         status: OrderStatus.fromValue(technicianStatus),
         orderDate: order.date,
+        schedule: schedule,
+        serveTime: serveTime,
         isCashPayment: order.isCashPayment,
         address: order.address?.toEntity(),
-        services: orderPackageModel.orderServices?.map((e) {
+        services: orderPackage?.orderServices?.map((e) {
           return OrderPackageServiceEntity(
             id: e.id,
-            schedule: e.orderTechnician.schedule,
-            serveTime: e.orderTechnician.serveTime,
-            service: e.service.toEntity(),
-            technician: technician.toListEntity(),
-            serviceType: e.listOrderServiceType.map((e) {
-              return OrderServiceTypeEntity(
-                id: e.id,
-                serviceOption: e.serviceType.toEntity(),
-                quantity: e.quantity,
-              );
-            }).first,
+            service: e.service?.toEntity(),
+            serviceTypes: e.listOrderServiceType
+                .map((e) {
+                  return OrderServiceTypeEntity(
+                    id: e.id,
+                    serviceOption: e.serviceType.toEntity(),
+                    quantity: e.quantity,
+                  );
+                })
+                .where((e) => e.id == orderServiceTypeId)
+                .toList(),
           );
         }).toList(),
       );
@@ -90,6 +97,8 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
       orderCode: Constants.kEmpty,
       title: Constants.kEmpty,
       orderDate: DateTime.now(),
+      schedule: DateTime.now(),
+      serveTime: "",
       isCashPayment: false,
       status: OrderStatus.cancelled,
       services: [],
