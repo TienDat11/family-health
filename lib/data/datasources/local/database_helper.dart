@@ -88,10 +88,11 @@ class DatabaseHelper {
     // Technician Table
     await db.execute('''
     CREATE TABLE Technician (
-      id TEXT PRIMARY KEY,
-      optionUuid TEXT,
+      id TEXT NOT NULL,
+      optionUuid TEXT NOT NULL,
       name TEXT NOT NULL,
-      thumbnail TEXT
+      thumbnail TEXT,
+      PRIMARY KEY (id, optionUuid)
     )
     ''');
   }
@@ -175,6 +176,7 @@ class DatabaseHelper {
         // If Technician has an option, insert or replace it
         if (option.technicians != null && option.technicians!.isNotEmpty) {
           for (TechnicianEntity technician in option.technicians!) {
+            print("[INSERT] :: technician:: ${technician.toJson()}");
             await db.insert(
               'Technician',
               {
@@ -348,7 +350,8 @@ class DatabaseHelper {
             where: 'optionUuid = ?',
             whereArgs: [optionMap['uuid']],
           );
-
+          print("uuid::: ${optionMap['uuid']}");
+          print("techniciansMap::: $techniciansMap");
           final technicians = (techniciansMap).map((technicianMap) {
             return TechnicianEntity(
               id: technicianMap['id'] as String,

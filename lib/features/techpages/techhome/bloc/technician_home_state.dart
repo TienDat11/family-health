@@ -2,12 +2,14 @@ part of 'technician_home_bloc.dart';
 
 class TechnicianHomeState extends BaseBlocState {
   final UserModel? profile;
+  final List<TechnicianOrderEntity> orders;
 
   TechnicianHomeState({
     super.errorMessage,
     super.isInitialLoading,
     super.isLoading,
     this.profile,
+    this.orders = const [],
   });
 
   factory TechnicianHomeState.initialize() {
@@ -19,12 +21,14 @@ class TechnicianHomeState extends BaseBlocState {
     bool? isInitialLoading,
     bool? isLoading,
     UserModel? profile,
+    List<TechnicianOrderEntity>? orders,
   }) {
     return TechnicianHomeState(
       errorMessage: errorMessage ?? this.errorMessage,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       profile: profile ?? this.profile,
+      orders: orders ?? this.orders,
     );
   }
 }

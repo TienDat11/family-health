@@ -5,6 +5,7 @@ import 'package:glasses/data/models/combo_package_model.dart';
 import 'package:glasses/data/models/order_combo_package_model.dart';
 import 'package:glasses/data/models/order_month_combo_model.dart';
 import 'package:glasses/data/models/order_package_model.dart';
+import 'package:glasses/data/models/order_technician_model.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
@@ -58,6 +59,7 @@ extension OrderModelExtension on OrderModel {
         id: id,
         orderCode: code,
         title: comboModel.combo.name,
+        isPayment: isPayment,
         isCashPayment: isCashPayment,
         status: orderStatus == null
             ? OrderStatus.cancelled
@@ -81,25 +83,31 @@ extension OrderModelExtension on OrderModel {
             ? OrderStatus.cancelled
             : OrderStatus.fromValue(orderStatus!),
         orderDate: date,
+        isPayment: isPayment,
         isCashPayment: isCashPayment,
         total: totalMoney,
         address: address?.toEntity(),
         client: client,
         services: orderPackageModel.orderServices?.map((e) {
-          /// [TODO] check technician model
           return OrderPackageServiceEntity(
             id: e.id,
-            schedule: DateTime.now(),
-            serveTime: "00:00",
             service: e.service?.toEntity(),
-            technician: null,
-            serviceType: e.listOrderServiceType.map((e) {
+            serviceTypes: e.listOrderServiceType.map((e) {
               return OrderServiceTypeEntity(
                 id: e.id,
                 serviceOption: e.serviceType.toEntity(),
                 quantity: e.quantity,
+                schedule: (e.orderTechnicians ?? []).isNotEmpty
+                    ? e.orderTechnicians!.first.schedule
+                    : null,
+                serveTime: (e.orderTechnicians ?? []).isNotEmpty
+                    ? e.orderTechnicians!.first.serveTime
+                    : null,
+                orderTechnicians: (e.orderTechnicians ?? [])
+                    .map((t) => t.toEntity())
+                    .toList(),
               );
-            }).first,
+            }).toList(),
           );
         }).toList(),
       );
@@ -113,6 +121,7 @@ extension OrderModelExtension on OrderModel {
       total: 0,
       orderDate: DateTime.now(),
       isCashPayment: false,
+      isPayment: false,
       status: OrderStatus.cancelled,
       services: [],
     );

@@ -303,7 +303,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
   }) {
     for (var option in selectedOptions) {
       option.uuid = const Uuid().v4();
-      option.numOfOption = numOfOptions[option.id];
+      option.numOfOption = numOfOptions[option.id] ?? 0;
     }
     entity.selectedOptions = selectedOptions;
     _cartBloc.add(UpdateCartItemEvent(entity: entity));

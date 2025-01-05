@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:glasses/domain/entities/technician_entity.dart';
 
 enum CartType {
@@ -106,7 +108,7 @@ class CartItemOptionEntity {
   final String title;
   final int price;
   final int discount;
-  int? numOfOption;
+  int numOfOption;
   DateTime? date;
   String? time;
   int timeSurcharge;
@@ -125,7 +127,7 @@ class CartItemOptionEntity {
     required this.price,
     required this.discount,
     this.isSelected = false,
-    this.numOfOption,
+    this.numOfOption = 0,
     this.date,
     this.time,
     this.timeSurcharge = 0,

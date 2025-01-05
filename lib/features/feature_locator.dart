@@ -47,6 +47,7 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<TechnicianHomeBloc>(
     () => TechnicianHomeBloc(
+      fetchOrders: domainLocator(),
       fetchProfile: domainLocator(),
     ),
   );

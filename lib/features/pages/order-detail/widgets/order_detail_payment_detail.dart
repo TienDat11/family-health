@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -146,7 +147,10 @@ class OrderDetailPaymentDetail extends StatelessWidget {
                 ),
               ),
               UIText(
-                title: context.vnd("600.000"),
+                title: context.vnd(MoneyUtils.getServiceMoney(
+                  price: entity?.total ?? 0,
+                  discount: 0,
+                )),
                 titleColor: UIColors.text,
                 fontWeight: FontWeight.w600,
                 titleSize: UISizes.font.sp14,
@@ -164,7 +168,7 @@ class OrderDetailPaymentDetail extends StatelessWidget {
                 ),
               ),
               UIText(
-                title: context.vnd("600.000"),
+                title: context.vnd("0"),
                 titleColor: UIColors.text,
                 fontWeight: FontWeight.w600,
                 titleSize: UISizes.font.sp14,
@@ -182,7 +186,7 @@ class OrderDetailPaymentDetail extends StatelessWidget {
                 ),
               ),
               UIText(
-                title: context.vnd("600.000"),
+                title: context.vnd("0"),
                 titleColor: UIColors.text,
                 fontWeight: FontWeight.w600,
                 titleSize: UISizes.font.sp14,
@@ -200,31 +204,72 @@ class OrderDetailPaymentDetail extends StatelessWidget {
                 ),
               ),
               UIText(
-                title: context.vnd("600.000"),
+                title: context.vnd(MoneyUtils.getServiceMoney(
+                  price: entity?.total ?? 0,
+                  discount: 0,
+                )),
                 titleColor: UIColors.primaryColor,
                 fontWeight: FontWeight.w700,
                 titleSize: UISizes.font.sp18,
               ),
             ],
           ),
-          Container(
-            decoration: BoxDecoration(
-              color: UIColors.green100,
-              borderRadius: BorderRadius.circular(UISizes.square.r24),
-            ),
-            padding: EdgeInsets.symmetric(
-              horizontal: UISizes.square.r12,
-              vertical: UISizes.square.r4,
-            ),
-            child: UIText(
-              title: "Đã thanh toán",
-              titleColor: UIColors.green500,
-              fontWeight: FontWeight.w400,
-              titleSize: UISizes.font.sp14,
-              fontStyle: FontStyle.italic,
-            ),
-          )
+          if (entity?.isPayment ?? true) ...[
+            const PaymentDoneWidget(),
+          ] else ...[
+            const PaymentNotYetWidget(),
+          ]
         ],
+      ),
+    );
+  }
+}
+
+class PaymentNotYetWidget extends StatelessWidget {
+  const PaymentNotYetWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: UIColors.red100,
+        borderRadius: BorderRadius.circular(UISizes.square.r24),
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: UISizes.square.r12,
+        vertical: UISizes.square.r4,
+      ),
+      child: UIText(
+        title: "Chưa thanh toán",
+        titleColor: UIColors.red500,
+        fontWeight: FontWeight.w400,
+        titleSize: UISizes.font.sp14,
+        fontStyle: FontStyle.italic,
+      ),
+    );
+  }
+}
+
+class PaymentDoneWidget extends StatelessWidget {
+  const PaymentDoneWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: UIColors.green100,
+        borderRadius: BorderRadius.circular(UISizes.square.r24),
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: UISizes.square.r12,
+        vertical: UISizes.square.r4,
+      ),
+      child: UIText(
+        title: "Đã thanh toán",
+        titleColor: UIColors.green500,
+        fontWeight: FontWeight.w400,
+        titleSize: UISizes.font.sp14,
+        fontStyle: FontStyle.italic,
       ),
     );
   }

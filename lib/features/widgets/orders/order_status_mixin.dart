@@ -60,7 +60,7 @@ mixin OrderStatusMixin {
     switch (status) {
       case OrderStatus.ordered:
         return UIText(
-          title: "Đã xác nhận",
+          title: "Chờ xác nhận",
           titleColor: UIColors.yellow500,
           fontWeight: FontWeight.w600,
           titleSize: UISizes.font.sp14,

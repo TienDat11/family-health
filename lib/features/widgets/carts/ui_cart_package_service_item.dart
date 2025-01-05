@@ -265,7 +265,7 @@ class UiCartPackageServiceItem extends StatelessWidget {
       padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (_, idx) {
-        final TechnicianEntity technician = option!.technicians!.elementAt(idx);
+        final TechnicianEntity technician = option.technicians!.elementAt(idx);
         return Row(
           children: [
             BorderImage.network(
@@ -287,7 +287,7 @@ class UiCartPackageServiceItem extends StatelessWidget {
       separatorBuilder: (_, __) {
         return SizedBox(height: UISizes.height.h4);
       },
-      itemCount: option?.technicians?.length ?? 0,
+      itemCount: option.technicians?.length ?? 0,
     );
   }
 }

@@ -8,6 +8,7 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
@@ -70,6 +71,49 @@ class TechnicianOrderDetailActionsWidget extends StatelessWidget {
       );
     }
 
+    // if (entity.status == OrderStatus.ordered) {
+    //   return Container(
+    //     margin: EdgeInsets.only(
+    //       top: UISizes.square.r12,
+    //       bottom: MediaQuery.of(context).padding.bottom,
+    //     ),
+    //     padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+    //     child: Row(
+    //       children: [
+    //         Flexible(
+    //           child: UIOutlinedButton(
+    //             onPressed: onCancelOngoingOrder,
+    //             style: AppButtonStyle.cancelOutlineButtonStyle,
+    //             isFullWidth: true,
+    //             child: UIText(
+    //               title: context.cancelOrder,
+    //               titleColor: UIColors.red500,
+    //               titleSize: UISizes.font.sp12,
+    //               fontWeight: FontWeight.w500,
+    //             ),
+    //           ),
+    //         ),
+    //         SizedBox(width: UISizes.width.w16),
+    //         Flexible(
+    //           child: UIFullFillButton(
+    //             onPressed: () {
+    //               // delegate?.onDialogConfirmPressed();
+    //               // context.router.popForced();
+    //             },
+    //             isFullWidth: true,
+    //             backgroundColor: UIColors.primary,
+    //             child: UIText(
+    //               title: context.confirm,
+    //               titleColor: UIColors.white,
+    //               fontWeight: FontWeight.w500,
+    //             ),
+    //           ),
+    //         ),
+    //       ],
+    //     ),
+    //   );
+    // }
+
     return Container(
       margin: EdgeInsets.only(
         top: UISizes.square.r12,
@@ -111,4 +155,13 @@ class TechnicianOrderDetailActionsWidget extends StatelessWidget {
       ),
     );
   }
+
+  // void onShowDialogConfirm(
+  //   BuildContext context,
+  // ) {
+  //   TechnicianConfirmOrderDialog(entity: entity)
+  //     ..initialize(context: context)
+  //     ..delegate = this
+  //     ..show();
+  // }
 }

@@ -74,6 +74,7 @@ class OrderRepositoryImpl extends OrderRepository {
     required OrderStatus status,
   }) async {
     Map<String, dynamic> queryParameters = {};
+    queryParameters['technicianId'] = id;
     if (status != OrderStatus.all) {
       queryParameters['technicianStatus'] = status.value;
     }

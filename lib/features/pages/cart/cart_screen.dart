@@ -164,7 +164,7 @@ class _CartScreenState extends State<CartScreen>
   }) {
     for (var option in selectedOptions) {
       option.uuid = const Uuid().v4();
-      option.numOfOption = numOfOptions[option.id];
+      option.numOfOption = numOfOptions[option.id] ?? 0;
     }
     entity.selectedOptions = selectedOptions;
     _bloc.add(UpdateCartItemEvent(entity: entity));

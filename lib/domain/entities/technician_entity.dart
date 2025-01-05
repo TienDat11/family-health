@@ -10,4 +10,13 @@ class TechnicianEntity {
     this.thumbnail,
     this.isFavorite = false,
   });
+
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "name": name,
+      "thumbnail": thumbnail,
+      "isFavorite": isFavorite,
+    };
+  }
 }

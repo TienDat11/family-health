@@ -12,6 +12,8 @@ class TechnicianOrderEntity {
   final String title;
   final OrderStatus status;
   final DateTime orderDate;
+  final DateTime schedule;
+  final String serveTime;
   final bool isCashPayment;
   final AddressEntity? address;
   final ComboEntity? combo;
@@ -25,6 +27,8 @@ class TechnicianOrderEntity {
     required this.title,
     required this.status,
     required this.orderDate,
+    required this.schedule,
+    required this.serveTime,
     required this.isCashPayment,
     this.address,
     required this.combo,
@@ -39,6 +43,8 @@ class TechnicianOrderEntity {
     required this.title,
     required this.status,
     required this.orderDate,
+    required this.schedule,
+    required this.serveTime,
     required this.isCashPayment,
     this.address,
     required this.services,

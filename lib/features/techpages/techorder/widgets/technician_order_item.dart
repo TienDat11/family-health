@@ -92,12 +92,29 @@ class TechnicianOrderItem extends StatelessWidget
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemBuilder: (_, idx) {
-                  return Padding(
-                    padding: EdgeInsets.all(UISizes.square.r12),
-                    child: UITechnicianOrderPackageItem(
-                      entity: entity.services![idx],
-                      address: entity.address,
-                    ),
+                  final service = entity.services!.elementAt(idx);
+                  return ListView.separated(
+                    padding: EdgeInsets.zero,
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemBuilder: (_, jdx) {
+                      return Padding(
+                        padding: EdgeInsets.all(UISizes.square.r12),
+                        child: UITechnicianOrderPackageItem(
+                          order: entity,
+                          package: service,
+                          option: service.serviceTypes.elementAt(jdx),
+                          address: entity.address,
+                        ),
+                      );
+                    },
+                    separatorBuilder: (_, __) {
+                      return Divider(
+                        color: UIColors.enableBorder,
+                        height: UISizes.height.h1,
+                      );
+                    },
+                    itemCount: service.serviceTypes.length,
                   );
                 },
                 separatorBuilder: (_, __) {
@@ -119,19 +136,6 @@ class TechnicianOrderItem extends StatelessWidget
                 ),
                 child: Row(
                   children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        vertical: UISizes.height.h16,
-                      ),
-                      child: UIText(
-                        title: "${context.status}:",
-                        titleColor: UIColors.title,
-                        fontWeight: FontWeight.w500,
-                        titleSize: UISizes.font.sp13,
-                      ),
-                    ),
-                    SizedBox(width: UISizes.square.r4),
-                    getTechnicianOrderStatus(context, entity.status),
                     const Spacer(),
                     Visibility(
                       visible: entity.status == OrderStatus.ordered,

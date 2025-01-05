@@ -23,10 +23,20 @@ class OnInitializeEvent extends CartServiceItemEditEvent {
 class OnCartItemEditEvent extends CartServiceItemEditEvent {
   final List<CartItemOptionEntity>? selectedOptions;
   final Map<String, int>? numOfOptions;
+  final Map<String, Map<int, int>>? hourOfOptions;
+  final Map<String, Map<int, int>>? minuteOfOptions;
+  final Map<String, Map<int, DateTime>>? dateOfOptions;
+  final Map<String, bool>? multiTimesOfOptions;
+  final Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions;
 
   OnCartItemEditEvent({
     this.selectedOptions,
     this.numOfOptions,
+    this.hourOfOptions,
+    this.minuteOfOptions,
+    this.dateOfOptions,
+    this.multiTimesOfOptions,
+    this.techOfOptions,
   });
 }
 
@@ -232,6 +242,11 @@ class CartServiceItemEditBloc
     emit(state.copyWith(
       selectedOptions: event.selectedOptions,
       numOfOptions: event.numOfOptions,
+      hourOfOptions: event.hourOfOptions,
+      minuteOfOptions: event.minuteOfOptions,
+      dateOfOptions: event.dateOfOptions,
+      multiTimesOfOptions: event.multiTimesOfOptions,
+      techOfOptions: event.techOfOptions,
     ));
     LogUtils.methodOut();
   }
@@ -316,8 +331,10 @@ class CartServiceItemEditBloc
         Map.of(state.techOfOptions ?? {});
     Map<int, List<TechnicianEntity>> techOfOption =
         Map.of(techOfOptions[event.option.id] ?? {});
-    techOfOption[event.idx] = event.entities;
+    techOfOption[event.idx] = List.of(event.entities);
     techOfOptions[event.option.id] = techOfOption;
+    LogUtils.d(
+        "tech_of_options: ${techOfOption.toString()} || ${event.option.id}");
     emit(state.copyWith(techOfOptions: techOfOptions));
     LogUtils.methodOut();
   }

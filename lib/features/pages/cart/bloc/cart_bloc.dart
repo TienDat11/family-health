@@ -41,6 +41,13 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
     LogUtils.methodIn();
     final List<CartEntity> entities = await cartUseCase.exec();
     LogUtils.e("msg: ${entities.length}");
+    for (var entity in entities) {
+      for (var item in entity.items) {
+        for (var option in item.selectedOptions) {
+          LogUtils.e("msg__option: ${option.toJson().toString()}");
+        }
+      }
+    }
     emit(state.copyWith(entities: entities));
     LogUtils.methodOut();
   }
@@ -106,6 +113,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
         }
         updateCart.setParams(entities[idx]);
         List<CartEntity> results = await updateCart.exec();
+        LogUtils.e("results:::: ${results.toString()}");
         emit(state.copyWith(entities: results));
       }
     } catch (e) {

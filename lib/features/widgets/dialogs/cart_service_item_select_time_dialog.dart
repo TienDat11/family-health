@@ -17,13 +17,67 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
   }) {
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
     Map<String, int>? numOfOptions = {};
+    Map<String, bool> multiTimesOfOptions = {};
+
+    List<CartItemOptionEntity> options = [];
+
     for (var opt in entity.selectedOptions) {
-      numOfOptions[opt.id] = opt.numOfOption ?? 0;
+      numOfOptions[opt.id] = opt.numOfOption;
+      final idx = options.indexWhere((e) => e.id == opt.id);
+      if (idx != -1) {
+        options[idx].numOfOption += 1;
+        multiTimesOfOptions[opt.id] = false;
+      } else {
+        opt.numOfOption = 1;
+        options.add(opt);
+        multiTimesOfOptions[opt.id] = true;
+      }
     }
+    Map<String, Map<int, int>>? hourOfOptions = {};
+    Map<String, Map<int, int>>? minuteOfOptions = {};
+    Map<String, Map<int, DateTime>>? dateOfOptions = {};
+    Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions = {};
+
+    for (var opt in entity.selectedOptions) {
+      Map<int, int> hourOfOption = hourOfOptions[opt.id] ?? {};
+      Map<int, int> minuteOfOption = minuteOfOptions[opt.id] ?? {};
+      if (opt.time != null) {
+        final [hour, minute] = opt.time!.split(":");
+        final hourIdx = hourOfOption.keys.length;
+        final minuteIdx = minuteOfOption.keys.length;
+        hourOfOption[hourIdx] = int.tryParse(hour) ?? 0;
+        minuteOfOption[minuteIdx] = int.tryParse(minute) ?? 0;
+      }
+
+      hourOfOptions[opt.id] = hourOfOption;
+      minuteOfOptions[opt.id] = minuteOfOption;
+
+      Map<int, DateTime> dateOfOption = dateOfOptions[opt.id] ?? {};
+      if (opt.date != null) {
+        final dateIdx = dateOfOption.keys.length;
+        dateOfOption[dateIdx] = opt.date!;
+      }
+      dateOfOptions[opt.id] = dateOfOption;
+
+      Map<int, List<TechnicianEntity>> techOfOption =
+          techOfOptions[opt.id] ?? {};
+      if (opt.technicians != null) {
+        final techIdx = techOfOption.keys.length;
+        techOfOption[techIdx] = opt.technicians!;
+      }
+      techOfOptions[opt.id] = techOfOption;
+    }
+
     _bloc.add(OnCartItemEditEvent(
-      selectedOptions: entity.selectedOptions,
+      selectedOptions: options,
       numOfOptions: numOfOptions,
+      minuteOfOptions: minuteOfOptions,
+      hourOfOptions: hourOfOptions,
+      dateOfOptions: dateOfOptions,
+      multiTimesOfOptions: multiTimesOfOptions,
+      techOfOptions: techOfOptions,
     ));
+
     _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
   }
 
@@ -126,29 +180,59 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
     Map<String, bool>? multiTimesOfOptions = _bloc.state.multiTimesOfOptions;
     List<CartItemOptionEntity>? selectedOptions = _bloc.state.selectedOptions;
     List<CartItemOptionEntity> options = [];
-    final optionLength = dateOfOptions?.values.fold<int>(0, (total, map) {
+    final numOfOptions = dateOfOptions?.values.fold<int>(0, (total, map) {
           return total + map.length;
         }) ??
         0;
 
-    final hourLength = hourOfOptions?.values.fold<int>(0, (total, map) {
+    final numOfHours = hourOfOptions?.values.fold<int>(0, (total, map) {
           return total + map.length;
         }) ??
         0;
 
-    final minuteLength = minuteOfOptions?.values.fold<int>(0, (total, map) {
+    final numOfMinutes = minuteOfOptions?.values.fold<int>(0, (total, map) {
           return total + map.length;
         }) ??
         0;
 
-    if ((optionLength == 0) ||
-        (optionLength != hourLength || hourLength != minuteLength)) {
+    final numOfTechnicians = techOfOptions?.values.fold<int>(0, (total, map) {
+          return total + map.length;
+        }) ??
+        0;
+
+    if ((numOfOptions == 0) ||
+        (numOfOptions != numOfHours || numOfHours != numOfMinutes)) {
       ToastUtils.show(
         context,
-        message: "Vui lòng chọn đủ các trường!",
+        message: "Vui lòng chọn đủ thông tin các trường!",
       );
       return;
     }
+
+    /// [START] Check Num of technicians
+    bool isEnoughTechnician = true;
+    dateOfOptions?.forEach((optionId, dateOfOption) {
+      final selectedOption = selectedOptions?.lastWhere((e) {
+        return e.id == optionId;
+      });
+
+      final numOfTechOption = techOfOptions![optionId]?.length;
+      if (selectedOption?.numOfOption != numOfTechOption ||
+          numOfTechOption == null) {
+        isEnoughTechnician = false;
+      }
+    });
+
+    if (!isEnoughTechnician) {
+      ToastUtils.show(
+        context,
+        message: "Vui lòng chọn đủ thông tin các trường!",
+      );
+
+      return;
+    }
+
+    /// [END] Check Num of technicians
 
     dateOfOptions?.forEach((optionId, dateOfOption) {
       final selectedOption = selectedOptions?.lastWhere((e) {
@@ -161,13 +245,15 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
           option.uuid = const Uuid().v4();
           option.date = value;
           option.time =
-              "${hourOfOptions![optionId]![key]}:${minuteOfOptions![optionId]![key]}";
+              "${hourOfOptions![optionId]![key].toString().padLeft(2, '0')}:${minuteOfOptions![optionId]![key].toString().padLeft(2, '0')}";
           if (!(multiTimesOfOptions?[optionId] ?? false)) {
             option.numOfOption = 1;
           }
           option.timeSurcharge = surchargeOfOptions?[optionId]?[key] ?? 0;
           option.distanceSurcharge = 0;
           option.technicians = techOfOptions?[optionId]?[key];
+          LogUtils.e(
+              "option.technicians::: ${option.technicians?.length ?? 0}");
           options.add(option);
         });
       }
@@ -382,7 +468,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
                           },
                         );
                       },
-                      itemCount: entity.numOfOption ?? 0,
+                      itemCount: entity.numOfOption,
                     ),
                   ],
                   if (!(multiTimeOfOptions?[entity.id] == true)) ...[
@@ -417,7 +503,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
             },
             itemCount: (multiTimeOfOptions?[entity.id] == true)
                 ? 1
-                : (entity.numOfOption ?? 0),
+                : entity.numOfOption,
           ),
         ],
       ),
