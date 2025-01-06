@@ -146,61 +146,60 @@ class _ProfileScreenState extends State<ProfileScreen>
                       context.router.push(const ProfileSettingsRoute());
                     },
                   ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.comboManagementSvg,
-                    title: context.monthlyCombo,
-                    onNavigate: () {},
-                  ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.paymentManagementSvg,
-                    title: context.paymentManagement,
-                    onNavigate: () {
-                      context.router.push(const ProfilePaymentMethodRoute());
-                    },
-                  ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.familyHealthWalletSvg,
-                    title: context.familyHealthWallet,
-                    onNavigate: () {
-                      context.router.push(const FamilyWalletRoute());
-                    },
-                  ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.savedManagementSvg,
-                    title: context.saved,
-                    onNavigate: () {
-                      context.router.push(const FavoriteRoute());
-                    },
-                  ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.transactionHistoriesSvg,
-                    title: context.transactionHistories,
-                    onNavigate: () {
-                      context.router.push(const HistoriesTransactionRoute());
-                    },
-                  ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.accumulatedPointSvg,
-                    title: context.accumulatedPoints,
-                    onNavigate: () {},
-                  ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.voucherManagementSvg,
-                    title: context.voucherManagement,
-                    onNavigate: () {
-                      context.router.push(const VoucherListRoute());
-                    },
-                  ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.luckyManagementSvg,
-                    title: context.luckyNumberManagement,
-                    onNavigate: () {},
-                  ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.commissionPolicySvg,
-                    title: context.commissionPolicy,
-                    onNavigate: () {},
-                  ),
+                  // note: Chưa có chức năng , sắp đưa lên app , Vũ bảo ẩn đi
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.comboManagementSvg,
+                  //   title: context.monthlyCombo,
+                  //   onNavigate: () {},
+                  // ),
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.paymentManagementSvg,
+                  //   title: context.paymentManagement,
+                  //   onNavigate: () {
+                  //     context.router.push(const ProfilePaymentMethodRoute());
+                  //   },
+                  // ),
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.familyHealthWalletSvg,
+                  //   title: context.familyHealthWallet,
+                  //   onNavigate: () {
+                  //     context.router.push(const FamilyWalletRoute());
+                  //   },
+                  // ),
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.savedManagementSvg,
+                  //   title: context.saved,
+                  //   onNavigate: () {
+                  //     context.router.push(const FavoriteRoute());
+                  //   },
+                  // ),
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.transactionHistoriesSvg,
+                  //   title: context.transactionHistories,
+                  //   onNavigate: () {
+                  //     context.router.push(const HistoriesTransactionRoute());
+                  //   },
+                  // ),
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.accumulatedPointSvg,
+                  //   title: context.accumulatedPoints,
+                  //   onNavigate: () {},
+                  // ),
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.voucherManagementSvg,
+                  //   title: context.voucherManagement,
+                  //   onNavigate: () {},
+                  // ),
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.luckyManagementSvg,
+                  //   title: context.luckyNumberManagement,
+                  //   onNavigate: () {},
+                  // ),
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.commissionPolicySvg,
+                  //   title: context.commissionPolicy,
+                  //   onNavigate: () {},
+                  // ),
                   UINavigationLabel(
                     icon: UISvgs.logoutSvg,
                     title: context.logout,

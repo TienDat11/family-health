@@ -59,7 +59,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
               ),
               SizedBox(height: UISizes.height.h24),
               UIText(
-                title: context.enterYourPhoneNumberToReceiveCode,
+                title:
+                    "Nhập Email đã đăng ký của bạn dưới đây để nhận mã OTP đặt lại mật khẩu.",
+                // context.enterYourPhoneNumberToReceiveCode,
+                // note: Tạm thời đăng ký bằng Email, nên để thông báo nhận ở Email
                 titleColor: UIColors.title,
                 fontWeight: FontWeight.w500,
                 titleSize: UISizes.font.sp14,
