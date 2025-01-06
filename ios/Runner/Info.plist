@@ -2,17 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>https</string>
-		<string>http</string>
-	</array>
-	<key>NSCameraUsageDescription</key>
-	<string>Avatar</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Avatar</string>
-	<key>NSAppFlavorKey</key>
-	<string>$(FLAVOR)</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -35,8 +24,19 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>https</string>
+		<string>http</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAppFlavorKey</key>
+	<string>$(FLAVOR)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Ứng dụng cần quyền truy cập vào camera để cho phép bạn chụp ảnh và cập nhật ảnh đại diện một cách nhanh chóng. Chúng tôi cam kết chỉ sử dụng quyền này để phục vụ mục đích cập nhật ảnh đại diện và sẽ không thu thập hay sử dụng dữ liệu hình ảnh của bạn cho bất kỳ mục đích nào khác.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Ứng dụng cần quyền truy cập vào camera để cho phép bạn chụp ảnh và cập nhật ảnh đại diện một cách nhanh chóng. Chúng tôi cam kết chỉ sử dụng quyền này để phục vụ mục đích cập nhật ảnh đại diện và sẽ không thu thập hay sử dụng dữ liệu hình ảnh của bạn cho bất kỳ mục đích nào khác.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
