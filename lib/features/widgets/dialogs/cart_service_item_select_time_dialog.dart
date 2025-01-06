@@ -22,13 +22,14 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
     List<CartItemOptionEntity> options = [];
 
     for (var opt in entity.selectedOptions) {
+      opt = opt.clone();
       numOfOptions[opt.id] = opt.numOfOption;
       final idx = options.indexWhere((e) => e.id == opt.id);
       if (idx != -1) {
         options[idx].numOfOption += 1;
         multiTimesOfOptions[opt.id] = false;
       } else {
-        opt.numOfOption = 1;
+        opt.numOfOption = opt.numOfOption;
         options.add(opt);
         multiTimesOfOptions[opt.id] = true;
       }
@@ -215,14 +216,18 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
       final selectedOption = selectedOptions?.lastWhere((e) {
         return e.id == optionId;
       });
+      Map<int, List<TechnicianEntity>> techOfOption =
+          techOfOptions?[optionId] ?? {};
 
-      final numOfTechOption = techOfOptions![optionId]?.length;
-      if (selectedOption?.numOfOption != numOfTechOption ||
-          numOfTechOption == null) {
+      int numOfTechOption =
+          techOfOption.values.fold(0, (sum, techList) => sum + techList.length);
+
+      if (selectedOption?.numOfOption != numOfTechOption) {
         isEnoughTechnician = false;
       }
     });
 
+    print("isEnoughTechnician: $isEnoughTechnician");
     if (!isEnoughTechnician) {
       ToastUtils.show(
         context,
