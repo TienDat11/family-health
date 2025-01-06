@@ -6,6 +6,14 @@ class InitializeCartEvent extends CartEvent {
   InitializeCartEvent();
 }
 
+class UpdateCartEvent extends CartEvent {
+  final CartEntity entity;
+
+  UpdateCartEvent({
+    required this.entity,
+  });
+}
+
 class UpdateCartItemEvent extends CartEvent {
   final CartItemEntity entity;
 
@@ -43,12 +51,14 @@ class DeleteFromCartEvent extends CartEvent {
 class DeleteItemFromCartEvent extends CartEvent {
   final CartEntity cartEntity;
   final CartItemEntity cartItemEntity;
+  final CartItemOptionEntity option;
   final VoidCallback? onSuccess;
   final VoidCallback? onFailure;
 
   DeleteItemFromCartEvent({
     required this.cartEntity,
     required this.cartItemEntity,
+    required this.option,
     this.onSuccess,
     this.onFailure,
   });

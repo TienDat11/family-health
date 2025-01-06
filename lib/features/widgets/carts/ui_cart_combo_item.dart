@@ -8,9 +8,10 @@ class UiCartComboItem extends StatelessWidget {
   final CartEntity entity;
   final Function(CartItemEntity)? onEditPressed;
   final Function(CartEntity)? onDeletePressed;
-  final Function(CartEntity, CartItemEntity)? onDeleteItemPressed;
+  final Function(CartEntity, CartItemEntity, CartItemOptionEntity)?
+      onDeleteItemPressed;
   final Function(CartEntity, bool) onSelected;
-  final Function(CartItemEntity, bool) onItemSelected;
+  final Function(CartItemEntity, CartItemOptionEntity, bool) onItemSelected;
 
   const UiCartComboItem({
     super.key,
@@ -72,9 +73,6 @@ class UiCartComboItem extends StatelessWidget {
             child: UiCartComboServiceItem(
               entity: entity,
               cartItem: entity.items.firstOrNull,
-              onEditPressed: () {
-                // onEditPressed?.call(entity);
-              },
             ),
           )
         ],

@@ -73,6 +73,7 @@ dependencies:
   easy_rich_text: ^2.2.0
   # for chart
   fl_chart: ^0.69.2
+  uuid: ^4.5.1
 
 dev_dependencies:
   flutter_test:

@@ -58,6 +58,28 @@ class FetchTechnicianOrderListUseCase
   }
 }
 
+class FetchTechnicianOrderDetailUseCase
+    extends UseCaseParams<TechnicianOrderEntity, String> {
+  final OrderRepository repository;
+
+  FetchTechnicianOrderDetailUseCase({required this.repository});
+
+  late String id;
+
+  @override
+  Future<TechnicianOrderEntity> exec() async {
+    final TechnicianOrderModel response = await repository.getTechnicianOrderBy(
+      id: id,
+    );
+    return response.toListEntity();
+  }
+
+  @override
+  void setParams(String params) {
+    id = params;
+  }
+}
+
 class FetchOrderDetailUseCase extends UseCaseParams<OrderEntity, String> {
   final OrderRepository repository;
 
@@ -74,5 +96,55 @@ class FetchOrderDetailUseCase extends UseCaseParams<OrderEntity, String> {
   @override
   void setParams(String params) {
     id = params;
+  }
+}
+
+class ConfirmTechnicianOrderUseCase
+    extends UseCaseParams<void, TechnicianOrderEntity> {
+  late TechnicianOrderEntity entity;
+
+  final OrderRepository repository;
+
+  ConfirmTechnicianOrderUseCase({
+    required this.repository,
+  });
+
+  @override
+  Future<void> exec() async {
+    return repository.updateStatusTechnicianOrders(
+      id: entity.id,
+      orderId: entity.orderId,
+      status: OrderStatus.received,
+    );
+  }
+
+  @override
+  void setParams(TechnicianOrderEntity params) {
+    entity = params;
+  }
+}
+
+class CancelTechnicianOrderUseCase
+    extends UseCaseParams<void, TechnicianOrderEntity> {
+  late TechnicianOrderEntity entity;
+
+  final OrderRepository repository;
+
+  CancelTechnicianOrderUseCase({
+    required this.repository,
+  });
+
+  @override
+  Future<void> exec() async {
+    return repository.updateStatusTechnicianOrders(
+      id: entity.id,
+      orderId: entity.orderId,
+      status: OrderStatus.cancelled,
+    );
+  }
+
+  @override
+  void setParams(TechnicianOrderEntity params) {
+    entity = params;
   }
 }

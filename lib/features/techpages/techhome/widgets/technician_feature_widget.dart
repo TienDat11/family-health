@@ -61,11 +61,10 @@ class TechnicianFeatureWidget extends StatelessWidget {
             ),
           ),
         ),
-        // Visibility(
-        //   visible: numOfItems != 0,
-        //   child: UIBadge(numOfItems: numOfItems),
-        // ),
-        //note: Xoá 2 thông báo đơn hàng, lúc nào cũng hiện 2 thông báo, hoàn thành rồi mới bỏ vào
+        Visibility(
+          visible: numOfItems != 0,
+          child: UIBadge(numOfItems: numOfItems),
+        ),
       ],
     );
   }

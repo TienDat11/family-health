@@ -10,8 +10,8 @@ class OrderCreatedModel with _$OrderCreatedModel {
   const factory OrderCreatedModel({
     @JsonKey(name: '_id') required String id,
     required String code,
-    required String bonusCode,
-    required String dateBonus,
+    required String? bonusCode,
+    required String? dateBonus,
     required int numberTurnPrize,
     required String date,
     required bool isCashPayment,
@@ -34,7 +34,8 @@ extension OrderModelExtension on OrderCreatedModel {
       id: id,
       orderCode: code,
       promotionCode: bonusCode,
-      promotionDate: DatetimeUtils.parseIsoDate(dateBonus),
+      promotionDate:
+          (dateBonus == null) ? null : DatetimeUtils.parseIsoDate(dateBonus!),
     );
   }
 }

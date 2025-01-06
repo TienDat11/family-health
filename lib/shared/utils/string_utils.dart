@@ -1,3 +1,4 @@
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/validation_utils.dart';
 
 extension StringExtension on String? {
@@ -29,5 +30,17 @@ extension StringExtension on String? {
       return int.parse(match.group(0)!);
     }
     return -1;
+  }
+
+  String convertStringToAddress() {
+    if (isNullOrEmpty) {
+      return Constants.kEmpty;
+    }
+    return "$this, ";
+  }
+
+  String? capitalize() {
+    if (isNullOrEmpty) return this;
+    return this![0].toUpperCase() + this!.substring(1).toLowerCase();
   }
 }

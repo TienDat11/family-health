@@ -31,6 +31,8 @@ class UIText extends StatelessWidget {
 
   final String? fontFamily;
 
+  final double? lineHeight;
+
   const UIText({
     super.key,
     required this.title,
@@ -44,6 +46,7 @@ class UIText extends StatelessWidget {
     this.decoration,
     this.strutStyle,
     this.fontFamily,
+    this.lineHeight,
   });
 
   @override
@@ -62,7 +65,7 @@ class UIText extends StatelessWidget {
         color: titleColor ?? UIColors.black,
         fontWeight: fontWeight ?? FontWeight.normal,
         fontStyle: fontStyle ?? FontStyle.normal,
-        height: 4 / 3,
+        height: lineHeight ?? 4 / 3,
       ),
       strutStyle: strutStyle,
     );

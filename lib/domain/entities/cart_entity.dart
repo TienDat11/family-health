@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:glasses/domain/entities/technician_entity.dart';
 
 enum CartType {
@@ -15,6 +17,7 @@ class CartEntity {
   final String? thumbnail;
   final CartType type;
   List<CartItemEntity> items;
+  List<SurchargeEntity> surcharges;
   // combo
   final int usageTime;
 
@@ -24,6 +27,7 @@ class CartEntity {
     this.thumbnail,
     required this.type,
     this.items = const [],
+    this.surcharges = const [],
     this.usageTime = 0,
   });
 
@@ -33,56 +37,132 @@ class CartEntity {
   }
 }
 
+enum SurchargeType {
+  time("byTime"),
+  distance("byDistance");
+
+  const SurchargeType(this.value);
+  final String value;
+
+  static SurchargeType? tryParse(String? s) {
+    if (s == SurchargeType.time.value) {
+      return SurchargeType.time;
+    } else if (s == SurchargeType.distance.value) {
+      return SurchargeType.distance;
+    } else {
+      return null;
+    }
+  }
+}
+
+class SurchargeEntity {
+  final String id;
+  final SurchargeType? type;
+  final String from;
+  final String to;
+  final int price;
+
+  SurchargeEntity({
+    required this.id,
+    this.type,
+    required this.from,
+    required this.to,
+    required this.price,
+  });
+}
+
 class CartItemEntity {
   final String id;
   final String? thumbnail;
   final String title;
   // package
-  CartItemOptionEntity? option;
-  int numOfOption;
-  DateTime? bookingTime;
-  TechnicianEntity? technician;
-  bool isSelected;
+  List<CartItemOptionEntity> selectedOptions;
   // combo
   int price;
   int discount;
   int numberUse;
   int giveMore;
-
-  bool get isEnabled {
-    return (option != null) && (bookingTime != null) && (technician != null);
-  }
+  bool isSelected;
 
   CartItemEntity({
     required this.id,
     this.thumbnail,
     required this.title,
-    this.option,
-    this.bookingTime,
-    this.technician,
-    this.numOfOption = 0,
-    this.isSelected = false,
+    this.selectedOptions = const [],
     this.price = 0,
     this.discount = 0,
     this.numberUse = 0,
     this.giveMore = 0,
+    this.isSelected = false,
   });
 
   @override
   String toString() {
-    return "[id: $id, option: ${option?.id}, bookingTime:$bookingTime, numOfOption: $numOfOption]";
+    return "[id: $id]";
   }
 }
 
 class CartItemOptionEntity {
+  String? uuid;
   final String id;
   final String title;
   final int price;
   final int discount;
+  int numOfOption;
+  DateTime? date;
+  String? time;
+  int timeSurcharge;
+  int distanceSurcharge;
+  List<TechnicianEntity>? technicians;
+  bool isSelected;
+
+  bool get isEnabled {
+    return (date != null) && (time != null);
+  }
+
   CartItemOptionEntity({
+    this.uuid,
     required this.id,
     required this.title,
     required this.price,
     required this.discount,
+    this.isSelected = false,
+    this.numOfOption = 0,
+    this.date,
+    this.time,
+    this.timeSurcharge = 0,
+    this.distanceSurcharge = 0,
+    this.technicians,
   });
+
+  CartItemOptionEntity clone() {
+    return CartItemOptionEntity(
+      uuid: uuid,
+      id: id,
+      title: title,
+      price: price,
+      isSelected: isSelected,
+      discount: discount,
+      numOfOption: numOfOption,
+      date: date,
+      time: time,
+      timeSurcharge: timeSurcharge,
+      distanceSurcharge: distanceSurcharge,
+      technicians: technicians,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "uuid": uuid,
+      "id": id,
+      "title": title,
+      "price": price,
+      "isSelected": isSelected,
+      "discount": discount,
+      "numOfOption": numOfOption,
+      "date": date,
+      "time": time,
+    };
+  }
 }

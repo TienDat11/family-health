@@ -24,7 +24,8 @@ class EnterOtpBloc extends BaseBloc<EnterOtpEvent, EnterOtpState> {
   }) : super(EnterOtpState.initialize()) {
     on<OtpChanged>(_onOtpChanged);
     on<EnterOtpForgotRequest>(_onEnterOtpForgotSubmitted);
-    on<EnterCheckOtpRequest>(_onEnterCheckOtpSubmitted);
+    on<EnterOtpRegisterRequest>(_onEnterOtpRegisterSubmitted);
+    on<EnterOtpTechnicianRequest>(_onEnterOtpTechnicianSubmitted);
     on<ResendOtpEvent>(_onResendOtp);
   }
 
@@ -62,8 +63,8 @@ class EnterOtpBloc extends BaseBloc<EnterOtpEvent, EnterOtpState> {
     }
   }
 
-  FutureOr<void> _onEnterCheckOtpSubmitted(
-    EnterCheckOtpRequest event,
+  FutureOr<void> _onEnterOtpTechnicianSubmitted(
+    EnterOtpTechnicianRequest event,
     Emitter<EnterOtpState> emit,
   ) async {
     String? otp = event.otp;
@@ -79,6 +80,30 @@ class EnterOtpBloc extends BaseBloc<EnterOtpEvent, EnterOtpState> {
           otp: otp,
           email: email,
           phoneNumber: phoneNumber,
+        ));
+        await checkOtpUseCase.exec();
+        event.onCheckOtpSuccess?.call();
+      } on Exception catch (_) {
+        event.onCheckOtpFailure?.call();
+      } finally {
+        emit(state.unload());
+      }
+    }
+  }
+
+  FutureOr<void> _onEnterOtpRegisterSubmitted(
+    EnterOtpRegisterRequest event,
+    Emitter<EnterOtpState> emit,
+  ) async {
+    String? otp = event.otp;
+    String? email = event.email;
+
+    if (email.isValidEmail && !otp.isNullOrEmpty) {
+      try {
+        emit(state.load());
+        checkOtpUseCase.setParams(CheckOtpCredentials(
+          otp: otp,
+          email: email,
         ));
         await checkOtpUseCase.exec();
         event.onCheckOtpSuccess?.call();

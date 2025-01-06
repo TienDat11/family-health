@@ -5,6 +5,7 @@ import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/shared/utils/loading_utils.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class BaseView<B extends BaseBloc<BaseEvent, BaseBlocState>>
     extends StatelessWidget {
@@ -39,6 +40,7 @@ class BaseView<B extends BaseBloc<BaseEvent, BaseBlocState>>
       return AppBlocBuilder<B>(
         bloc: bloc!,
         builder: (context, isLoading) {
+          LogUtils.e("ISLOADING: $isLoading");
           if (isLoading) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               LoadingUtils.show(context);

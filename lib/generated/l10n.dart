@@ -520,6 +520,16 @@ class S {
     );
   }
 
+  /// `You have successfully verified the OTP.\n Log in to use the service.`
+  String get enterTheCorrectOTPCode {
+    return Intl.message(
+      'You have successfully verified the OTP.\n Log in to use the service.',
+      name: 'enterTheCorrectOTPCode',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Enter the OTP Code sent to your phone number\n******{tel03} to register.`
   String enterTheOTPCode(String tel03) {
     return Intl.message(

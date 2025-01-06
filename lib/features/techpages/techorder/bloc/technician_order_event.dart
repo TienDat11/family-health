@@ -11,3 +11,15 @@ class ChangedOrderStatusEvent extends TechnicianOrderEvent {
 
   ChangedOrderStatusEvent({required this.status});
 }
+
+class OnCancelOrderRequestEvent extends TechnicianOrderEvent {
+  final TechnicianOrderEntity entity;
+
+  OnCancelOrderRequestEvent({required this.entity});
+}
+
+class OnConfirmOrderRequestEvent extends TechnicianOrderEvent {
+  final TechnicianOrderEntity entity;
+
+  OnConfirmOrderRequestEvent({required this.entity});
+}

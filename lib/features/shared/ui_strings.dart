@@ -49,6 +49,7 @@ extension AppTexts on BuildContext {
   String get signUpNow => S.of(this).signUpNow;
   String get or => S.of(this).or;
   String get confirmOTPCode => S.of(this).confirmOTPCode;
+  String get enterTheCorrectOTPCode => S.of(this).enterTheCorrectOTPCode;
   String enterTheOTPCode(String tel03) => S.of(this).enterTheOTPCode(tel03);
   String get didNotReceiveTheOTPCode => S.of(this).didNotReceiveTheOTPCode;
   String get resendCodeNow => S.of(this).resendCodeNow;

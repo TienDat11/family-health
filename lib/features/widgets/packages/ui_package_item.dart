@@ -121,17 +121,23 @@ class UIPackageItem extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 UIText(
-                                  title: context.vnd("750.000"),
+                                  title: context.vnd(MoneyUtils.getServiceMoney(
+                                    price: entity.packages.first.price,
+                                    discount: entity.packages.first.discount,
+                                  )),
                                   titleColor: UIColors.primaryColor,
                                   titleSize: UISizes.font.sp16,
                                   fontWeight: FontWeight.w600,
                                 ),
                                 SizedBox(width: UISizes.width.w8),
                                 UIText(
-                                  title: context.vnd("1.000.000"),
+                                  title: context.vnd(MoneyUtils.getServiceMoney(
+                                    price: entity.packages.first.price,
+                                    discount: 0,
+                                  )),
                                   titleColor: UIColors.discountPrice,
-                                  titleSize: UISizes.font.sp14,
                                   fontWeight: FontWeight.w300,
+                                  titleSize: UISizes.font.sp14,
                                   fontStyle: FontStyle.italic,
                                   decoration: TextDecoration.lineThrough,
                                 ),

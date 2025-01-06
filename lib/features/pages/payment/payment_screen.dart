@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
@@ -14,12 +15,16 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class PaymentScreen extends StatefulWidget {
-  const PaymentScreen({super.key});
+  final List<CartEntity>? entities;
+
+  const PaymentScreen({
+    super.key,
+    this.entities,
+  });
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
@@ -37,7 +42,7 @@ class _PaymentScreenState extends State<PaymentScreen>
     _bloc = featureLocator.get<PaymentBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(InitialPaymentEvent());
+      _bloc.add(InitialPaymentEvent(cartEntities: widget.entities));
     });
   }
 
@@ -58,7 +63,7 @@ class _PaymentScreenState extends State<PaymentScreen>
                   PaymentPackageItemList(bloc: _bloc),
                   PaymentDetailMethodWidget(bloc: _bloc),
                   const PaymentDetailPriceWidget(),
-                  PaymentNoteWidget(),
+                  const PaymentNoteWidget(),
                 ],
               ),
             ),

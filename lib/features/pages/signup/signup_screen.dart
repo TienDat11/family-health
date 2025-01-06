@@ -17,7 +17,6 @@ import 'package:glasses/features/widgets/labels/ui_required_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/shared/constants/constants.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 
@@ -325,7 +324,10 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
   @override
   void onRegisterFailure() {
-    ToastUtils.show(context, message: "Đăng kí tài khoản thất bại");
+    ToastUtils.show(
+      context,
+      message: "Số điện thoại đã đăng ký trước đó. \nVui lòng nhập số khác!",
+    );
   }
 
   @override
@@ -333,12 +335,16 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
     ToastUtils.show(
       context,
       title: "Thành công!",
-      message: "Đăng kí tài khoản thành công",
+      message: "Vui lòng xác nhận Email!",
       bgColor: UIColors.green300,
       prColor: UIColors.green500,
     );
     context.router.replaceAll([
-      const SignInRoute(),
+      EnterOTPRoute(
+        screenType: OTPScreenType.client,
+        email: _emailController.text,
+        phoneNumber: _phoneController.text,
+      ),
     ]);
   }
 

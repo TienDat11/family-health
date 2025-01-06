@@ -54,13 +54,6 @@ class UIOrderComboServiceItem extends StatelessWidget {
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,
                     ),
-                    SizedBox(width: UISizes.square.r8),
-                    UIText(
-                      title: "Áp dụng cho gói Normal",
-                      titleColor: UIColors.title,
-                      titleSize: UISizes.font.sp12,
-                      fontWeight: FontWeight.w500,
-                    ),
                   ],
                 ),
                 SizedBox(height: UISizes.height.h8),

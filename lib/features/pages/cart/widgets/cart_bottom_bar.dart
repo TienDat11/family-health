@@ -65,9 +65,17 @@ class CartBottomBar extends StatelessWidget {
                   builder: (_, entities) {
                     int totalServices = 0;
                     for (var e in entities) {
-                      totalServices += e.items.where((e) {
-                        return e.isSelected;
-                      }).length;
+                      if (e.type == CartType.package) {
+                        totalServices += e.items.expand((e) {
+                          return e.selectedOptions;
+                        }).where((e) {
+                          return e.isSelected;
+                        }).length;
+                      } else {
+                        totalServices += e.items.where((e) {
+                          return e.isSelected;
+                        }).length;
+                      }
                     }
 
                     return UIText(
@@ -100,13 +108,13 @@ class CartBottomBar extends StatelessWidget {
                     int totalPrices = 0;
                     for (var e in entities) {
                       if (e.type == CartType.package) {
-                        e.items.where((e) {
+                        e.items.expand((e) => e.selectedOptions).where((e) {
                           return e.isSelected;
-                        }).forEach((e) {
+                        }).forEach((option) {
                           totalPrices += MoneyUtils.getTotalServiceMoney(
-                            price: e.option!.price,
-                            discount: e.option!.discount,
-                            amount: e.numOfOption,
+                            price: option.price,
+                            discount: option.discount,
+                            amount: option.numOfOption ?? 0,
                           );
                         });
                       } else {

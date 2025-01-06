@@ -27,6 +27,8 @@ import 'package:glasses/features/techpages/service-registration/bloc/service_reg
 import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
+import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
+import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 
 final featureLocator = GetIt.instance;
@@ -45,6 +47,7 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<TechnicianHomeBloc>(
     () => TechnicianHomeBloc(
+      fetchOrders: domainLocator(),
       fetchProfile: domainLocator(),
     ),
   );
@@ -128,6 +131,7 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<ProfileBloc>(
     () => ProfileBloc(
       fetchProfile: domainLocator(),
+      deleteProfile: domainLocator(),
       storageRepository: dataLocator(),
     ),
   );
@@ -170,6 +174,15 @@ void setupFeatureLocator() {
     () => TechnicianOrderBloc(
       storage: dataLocator(),
       fetchOrders: domainLocator(),
+      cancelOrder: domainLocator(),
+      confirmOrder: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<TechnicianOrderDetailBloc>(
+    () => TechnicianOrderDetailBloc(
+      storage: dataLocator(),
+      fetchOrder: domainLocator(),
     ),
   );
 
@@ -188,6 +201,7 @@ void setupFeatureLocator() {
       postCheckout: domainLocator(),
       localStorage: dataLocator(),
       deleteItemFromCart: dataLocator(),
+      deleteComboFromCart: dataLocator(),
     );
   });
 
@@ -196,6 +210,14 @@ void setupFeatureLocator() {
     () => ServiceRegistrationBloc(
       fetchRegistrationServices: domainLocator(),
       postServiceRegistrationUseCase: domainLocator(),
+    ),
+  );
+
+  // dialog
+  featureLocator.registerLazySingleton<CartServiceItemEditBloc>(
+    () => CartServiceItemEditBloc(
+      fetchPackageService: domainLocator(),
+      fetchTechnicians: domainLocator(),
     ),
   );
 }

@@ -146,6 +146,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Don\'t Want to Use This Service Anymore"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "enterMessage": MessageLookupByLibrary.simpleMessage("Enter message"),
+        "enterTheCorrectOTPCode": MessageLookupByLibrary.simpleMessage(
+            "You have successfully verified the OTP.\n Log in to use the service."),
         "enterTheOTPCode": m2,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Enter your registered phone number below to receive the OTP for password reset."),

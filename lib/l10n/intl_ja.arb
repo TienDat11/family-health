@@ -50,6 +50,7 @@
   "signUpNow": "今すぐ登録！",
   "or": "または以下でログイン",
   "confirmOTPCode": "OTPコードを確認",
+  "enterTheCorrectOTPCode": "OTPを正常に確認しました。\n サービスを利用するにはログインしてください。",
   "enterTheOTPCode": "登録するために、電話番号\n******{tel03} に送信されたOTPコードを入力してください。",
   "@enterTheOTPCode": {
     "description": "入力してください",

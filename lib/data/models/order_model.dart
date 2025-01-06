@@ -5,6 +5,7 @@ import 'package:glasses/data/models/combo_package_model.dart';
 import 'package:glasses/data/models/order_combo_package_model.dart';
 import 'package:glasses/data/models/order_month_combo_model.dart';
 import 'package:glasses/data/models/order_package_model.dart';
+import 'package:glasses/data/models/order_technician_model.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
@@ -31,11 +32,12 @@ class OrderModel with _$OrderModel {
     required bool isCashPayment,
     required bool isPayment,
     required String? note,
-    required String orderStatus,
-    required String typeNewOld,
+    required String? orderStatus,
+    required String? typeNewOld,
     required int totalMoney,
-    required DateTime createdAt,
-    required DateTime updatedAt,
+    required int technicianAmount,
+    required DateTime? createdAt,
+    required DateTime? updatedAt,
     @JsonKey(name: 'listOrderMonthCombo')
     required List<OrderMonthComboModel>? orderMonthCombos,
     @JsonKey(name: 'listOrderPackage')
@@ -57,10 +59,15 @@ extension OrderModelExtension on OrderModel {
         id: id,
         orderCode: code,
         title: comboModel.combo.name,
+        isPayment: isPayment,
         isCashPayment: isCashPayment,
-        status: OrderStatus.ordered,
+        status: orderStatus == null
+            ? OrderStatus.cancelled
+            : OrderStatus.fromValue(orderStatus!),
+        total: totalMoney,
         orderDate: date,
         address: address?.toEntity(),
+        client: client,
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
       );
@@ -71,25 +78,36 @@ extension OrderModelExtension on OrderModel {
       return OrderEntity.package(
         id: id,
         orderCode: code,
-        title: orderPackageModel.package.name,
-        status: OrderStatus.ordered,
+        title: orderPackageModel.package.name ?? Constants.kEmpty,
+        status: orderStatus == null
+            ? OrderStatus.cancelled
+            : OrderStatus.fromValue(orderStatus!),
         orderDate: date,
+        isPayment: isPayment,
         isCashPayment: isCashPayment,
+        total: totalMoney,
         address: address?.toEntity(),
+        client: client,
         services: orderPackageModel.orderServices?.map((e) {
           return OrderPackageServiceEntity(
             id: e.id,
-            schedule: e.orderTechnician.schedule,
-            serveTime: e.orderTechnician.serveTime,
-            service: e.service.toEntity(),
-            technician: e.orderTechnician.technician.toListEntity(),
-            serviceType: e.listOrderServiceType.map((e) {
+            service: e.service?.toEntity(),
+            serviceTypes: e.listOrderServiceType.map((e) {
               return OrderServiceTypeEntity(
                 id: e.id,
                 serviceOption: e.serviceType.toEntity(),
                 quantity: e.quantity,
+                schedule: (e.orderTechnicians ?? []).isNotEmpty
+                    ? e.orderTechnicians!.first.schedule
+                    : null,
+                serveTime: (e.orderTechnicians ?? []).isNotEmpty
+                    ? e.orderTechnicians!.first.serveTime
+                    : null,
+                orderTechnicians: (e.orderTechnicians ?? [])
+                    .map((t) => t.toEntity())
+                    .toList(),
               );
-            }).first,
+            }).toList(),
           );
         }).toList(),
       );
@@ -100,8 +118,10 @@ extension OrderModelExtension on OrderModel {
       id: id,
       orderCode: Constants.kEmpty,
       title: Constants.kEmpty,
+      total: 0,
       orderDate: DateTime.now(),
       isCashPayment: false,
+      isPayment: false,
       status: OrderStatus.cancelled,
       services: [],
     );

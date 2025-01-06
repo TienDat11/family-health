@@ -24,10 +24,21 @@ class FetchPaymentEntitiesUseCase extends UseCase<List<CartEntity>> {
     List<CartEntity> cartEntities = List.unmodifiable(repository.entities);
     List<CartEntity> results = [];
     for (var entity in cartEntities) {
-      LogUtils.d("PAYMENT: ${entity.items.any((e) => e.isSelected)}");
-      if (entity.items.any((e) => e.isSelected)) {
-        entity.items = entity.items.where((e) => e.isSelected).toList();
-        results.add(entity);
+      if (entity.type == CartType.package) {
+        final options = entity.items.expand((e) => e.selectedOptions).toList();
+        if (options.any((e) => e.isSelected)) {
+          for (var item in entity.items) {
+            final selectedOptions = item.selectedOptions.where((e) {
+              return e.isSelected;
+            }).toList();
+            item.selectedOptions = selectedOptions;
+          }
+          results.add(entity);
+        }
+      } else if (entity.type == CartType.combo) {
+        if (entity.items.every((e) => e.isSelected)) {
+          results.add(entity);
+        }
       }
     }
     return Future.value(results);
@@ -105,13 +116,14 @@ class DeleteItemFromCartUseCase
   final CartRepository repository;
   late CartEntity entity;
   late CartItemEntity cartItemEntity;
+  late CartItemOptionEntity optionEntity;
 
   DeleteItemFromCartUseCase({required this.repository});
 
   @override
   Future<List<CartEntity>> exec() async {
     await Future.delayed(const Duration(seconds: 1));
-    await repository.deleteItemFromCart(entity, cartItemEntity);
+    await repository.deleteItemFromCart(entity, cartItemEntity, optionEntity);
     return Future.value(repository.entities);
   }
 
@@ -122,5 +134,29 @@ class DeleteItemFromCartUseCase
 
   void setItemParams(CartItemEntity params) {
     cartItemEntity = params;
+  }
+
+  void setItemOptionParams(CartItemOptionEntity params) {
+    optionEntity = params;
+  }
+}
+
+class DeleteComboFromCartUseCase
+    extends UseCaseParams<List<CartEntity>, CartEntity> {
+  final CartRepository repository;
+  late CartEntity entity;
+
+  DeleteComboFromCartUseCase({required this.repository});
+
+  @override
+  Future<List<CartEntity>> exec() async {
+    await Future.delayed(const Duration(seconds: 1));
+    await repository.deleteComboFromCart(entity);
+    return Future.value(repository.entities);
+  }
+
+  @override
+  void setParams(CartEntity params) {
+    entity = params;
   }
 }

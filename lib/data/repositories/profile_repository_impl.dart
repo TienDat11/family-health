@@ -43,4 +43,11 @@ class ProfileRepositoryImpl implements ProfileRepository {
     );
     return Future.value();
   }
+
+  @override
+  Future<void> deleteProfile() {
+    return client.post(ApiEndpoints.disableUsers, data: {
+      "statusAccount": "disable",
+    });
+  }
 }

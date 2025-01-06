@@ -125,6 +125,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("このサービスをもう使用したくない"),
         "email": MessageLookupByLibrary.simpleMessage("メール"),
         "enterMessage": MessageLookupByLibrary.simpleMessage("メッセージを入力"),
+        "enterTheCorrectOTPCode": MessageLookupByLibrary.simpleMessage(
+            "OTPを正常に確認しました。\n サービスを利用するにはログインしてください。"),
         "enterTheOTPCode": m2,
         "enterYourPhoneNumberToReceiveCode":
             MessageLookupByLibrary.simpleMessage(

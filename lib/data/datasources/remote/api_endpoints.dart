@@ -24,10 +24,14 @@ class ApiEndpoints {
   static const String technicians = "/expertise-technicians";
   static const String userOrders = "/orders/users";
   static const String technicianOrders = "/orders/order-technicians";
+  static const String updateTechnicianOrders =
+      "/orders/order-technician-comfirm";
   static const String orders = "/orders";
   static const String vouchers = "/vouchers";
   static const String chat = "$api/chat";
   // Profile Endpoints
   static const String profile = "/users/me";
+  static const String users = "/users";
+  static const String disableUsers = "/users/disable";
   static String changePassword(String userId) => "/users/$userId/password";
 }

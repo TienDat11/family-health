@@ -24,6 +24,10 @@ void setupDomainLocator() {
     () => ProfileGetUseCase(repository: dataLocator()),
   );
 
+  domainLocator.registerLazySingleton<DeleteUserUseCase>(
+    () => DeleteUserUseCase(repository: dataLocator()),
+  );
+
   domainLocator.registerFactory<LoginUseCase>(() {
     return LoginUseCase(
       repository: dataLocator(),
@@ -195,6 +199,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<DeleteComboFromCartUseCase>(() {
+    return DeleteComboFromCartUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   // technicians
   domainLocator.registerLazySingleton<GetTechnicianListUseCase>(() {
     return GetTechnicianListUseCase(
@@ -224,6 +234,24 @@ void setupDomainLocator() {
   // orders
   domainLocator.registerFactory<FetchOrderListUseCase>(() {
     return FetchOrderListUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<ConfirmTechnicianOrderUseCase>(() {
+    return ConfirmTechnicianOrderUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<CancelTechnicianOrderUseCase>(() {
+    return CancelTechnicianOrderUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FetchTechnicianOrderDetailUseCase>(() {
+    return FetchTechnicianOrderDetailUseCase(
       repository: dataLocator(),
     );
   });

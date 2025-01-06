@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'address_model.freezed.dart';
 part 'address_model.g.dart';
@@ -25,12 +26,19 @@ class AddressModel with _$AddressModel {
 }
 
 extension AddressModelExtension on AddressModel {
+  String parse(String? s) {
+    if (s == null || s.isNullOrEmpty) {
+      return Constants.kEmpty;
+    }
+    return "$s, ";
+  }
+
   AddressEntity toEntity() {
     return AddressEntity(
       id: id,
       name: fullName,
       phone: phone ?? Constants.kEmpty,
-      address: "$address, $ward, $district, $province",
+      address: "${parse(address)}$ward, $district, $province",
       isDefault: isDefaultAddress,
     );
   }
