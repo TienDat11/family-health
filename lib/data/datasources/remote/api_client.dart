@@ -178,4 +178,46 @@ class ApiClient {
       rethrow;
     }
   }
+
+  /// * UPLOAD IMAGE
+  Future<Response<dynamic>> uploadImage(
+    String uri, {
+    required String filePath,
+    Map<String, dynamic>? additionalData,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    LogUtils.methodIn();
+    LogUtils.d("[UPLOAD IMAGE]::[URL=$uri]");
+    LogUtils.d("[UPLOAD IMAGE]::[BASE_URL=${_dio.options.baseUrl}]");
+    LogUtils.d("[UPLOAD IMAGE]::[HEADERS=${_dio.options.headers}]");
+
+    try {
+      _settingDefaultHeaders();
+
+      // Prepare form data
+      final fileName = filePath.split('/').last;
+      final formData = FormData.fromMap({
+        'file': await MultipartFile.fromFile(filePath, filename: fileName),
+        if (additionalData != null) ...additionalData,
+      });
+
+      final response = await _dio.post(
+        uri,
+        data: formData,
+        options: options ?? Options(contentType: 'multipart/form-data'),
+        cancelToken: cancelToken,
+        onSendProgress: onSendProgress,
+        onReceiveProgress: onReceiveProgress,
+      );
+
+      return response;
+    } on DioException {
+      rethrow;
+    } finally {
+      LogUtils.methodOut();
+    }
+  }
 }
