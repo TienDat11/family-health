@@ -201,6 +201,29 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
         }) ??
         0;
 
+    for (CartItemOptionEntity sOptions in (selectedOptions ?? [])) {
+      final multiTimesOfOption = multiTimesOfOptions?[sOptions.id];
+      if (multiTimesOfOption ?? false) {
+        if (dateOfOptions?[sOptions.id] == null ||
+            dateOfOptions![sOptions.id]!.keys.isEmpty) {
+          ToastUtils.show(
+            context,
+            message: "Vui lòng chọn đủ thông tin các trường!",
+          );
+          return;
+        }
+      } else {
+        if (dateOfOptions?[sOptions.id] == null ||
+            dateOfOptions![sOptions.id]!.keys.length != sOptions.numOfOption) {
+          ToastUtils.show(
+            context,
+            message: "Vui lòng chọn đủ thông tin các trường!",
+          );
+          return;
+        }
+      }
+    }
+
     if ((numOfOptions == 0) ||
         (numOfOptions != numOfHours || numOfHours != numOfMinutes)) {
       ToastUtils.show(
@@ -221,13 +244,11 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
 
       int numOfTechOption =
           techOfOption.values.fold(0, (sum, techList) => sum + techList.length);
-
       if (selectedOption?.numOfOption != numOfTechOption) {
         isEnoughTechnician = false;
       }
     });
 
-    print("isEnoughTechnician: $isEnoughTechnician");
     if (!isEnoughTechnician) {
       ToastUtils.show(
         context,
@@ -257,8 +278,6 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
           option.timeSurcharge = surchargeOfOptions?[optionId]?[key] ?? 0;
           option.distanceSurcharge = 0;
           option.technicians = techOfOptions?[optionId]?[key];
-          LogUtils.e(
-              "option.technicians::: ${option.technicians?.length ?? 0}");
           options.add(option);
         });
       }

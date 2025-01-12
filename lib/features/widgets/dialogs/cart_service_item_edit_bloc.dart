@@ -297,11 +297,18 @@ class CartServiceItemEditBloc
     LogUtils.methodIn();
     Map<String, bool> multiTimesOfOptions =
         Map.of(state.multiTimesOfOptions ?? {});
+    Map<String, Map<int, List<TechnicianEntity>>> techOfOptions =
+        Map.of(state.techOfOptions ?? {});
 
     multiTimesOfOptions[event.option.id] =
         !(multiTimesOfOptions[event.option.id] ?? false);
 
-    emit(state.copyWith(multiTimesOfOptions: multiTimesOfOptions));
+    techOfOptions[event.option.id] = {};
+
+    emit(state.copyWith(
+      multiTimesOfOptions: multiTimesOfOptions,
+      techOfOptions: techOfOptions,
+    ));
     LogUtils.methodOut();
   }
 
@@ -333,8 +340,6 @@ class CartServiceItemEditBloc
         Map.of(techOfOptions[event.option.id] ?? {});
     techOfOption[event.idx] = List.of(event.entities);
     techOfOptions[event.option.id] = techOfOption;
-    LogUtils.d(
-        "tech_of_options: ${techOfOption.toString()} || ${event.option.id}");
     emit(state.copyWith(techOfOptions: techOfOptions));
     LogUtils.methodOut();
   }
