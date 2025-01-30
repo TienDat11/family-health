@@ -40,8 +40,9 @@ extension TechnicianModelExtension on TechnicianModel {
     return !image.isNullOrEmpty ? '${RemoteConfig().kBaseURL}/$image' : null;
   }
 
-  TechnicianEntity toListEntity() {
+  TechnicianEntity toListEntity({String? expertiseId}) {
     return TechnicianEntity(
+      expertiseId: expertiseId,
       id: id,
       name: fullName ?? email,
       thumbnail: _getImageUrl(image),

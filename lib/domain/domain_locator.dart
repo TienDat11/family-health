@@ -212,6 +212,10 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<FetchTechnicianUseCase>(() {
+    return FetchTechnicianUseCase(repository: dataLocator());
+  });
+
   // addresses
   domainLocator.registerFactory<FetchPaymentAddressUseCase>(() {
     return FetchPaymentAddressUseCase(

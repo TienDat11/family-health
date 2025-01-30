@@ -21,4 +21,10 @@ class ExpertiseTechnicianRepositoryImpl extends ExpertiseTechnicianRepository {
       (e) => ExpertiseTechnicianModel.fromJson(e as Map<String, dynamic>),
     );
   }
+
+  @override
+  Future<ExpertiseTechnicianModel> fetchTechnician(String id) async {
+    Response response = await client.get("${ApiEndpoints.technicians}/$id");
+    return ExpertiseTechnicianModel.fromJson(response.data);
+  }
 }

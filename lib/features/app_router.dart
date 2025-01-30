@@ -63,6 +63,10 @@ class AppRouter extends RootStackRouter {
         path: '/add-wallet-payment',
       ),
       AutoRoute(
+        page: StaffDetailRoute.page,
+        path: '/staffs/:id',
+      ),
+      AutoRoute(
         page: FamilyWalletRoute.page,
         path: '/wallet',
       ),

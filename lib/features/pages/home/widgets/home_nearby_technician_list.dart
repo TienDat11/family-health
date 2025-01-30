@@ -12,12 +12,14 @@ import 'package:glasses/features/widgets/technicians/technicians.dart';
 
 class HomeNearbyTechnicianList extends StatelessWidget {
   final VoidCallback? onAddressChanged;
+  final Function(TechnicianEntity)? onItemPressed;
   final List<TechnicianEntity> entities;
   final bool isInitialLoading;
 
   const HomeNearbyTechnicianList({
     super.key,
     this.onAddressChanged,
+    this.onItemPressed,
     this.entities = const [],
     required this.isInitialLoading,
   });
@@ -106,7 +108,9 @@ class HomeNearbyTechnicianList extends StatelessWidget {
               width: UISizes.width.w174,
               child: UITechnicianHalfItem(
                 entity: entities.elementAt(idx),
-                onDetailPressed: () {},
+                onDetailPressed: () {
+                  onItemPressed?.call(entities.elementAt(idx));
+                },
                 isSelected: false,
               ),
             );

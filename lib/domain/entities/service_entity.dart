@@ -12,7 +12,7 @@ class PackageServiceOptionEntity extends CartItemOptionEntity {
 }
 
 class PackageServiceEntity extends CartItemEntity {
-  final List<PackageServiceOptionEntity> options;
+  List<PackageServiceOptionEntity> options;
 
   PackageServiceEntity({
     required super.id,

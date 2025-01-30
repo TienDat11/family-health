@@ -25,14 +25,14 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final ProfileGetUseCase fetchProfile;
   final FetchServiceListUseCase fetchPackages;
   final FetchComboListUseCase fetchCombos;
-  final GetTechnicianListUseCase fetTechnicians;
+  final GetTechnicianListUseCase fetchTechnicians;
 
   HomeBloc({
     required this.fetchAllBanners,
     required this.fetchProfile,
     required this.fetchPackages,
     required this.fetchCombos,
-    required this.fetTechnicians,
+    required this.fetchTechnicians,
   }) : super(InitialState()) {
     on<OnInitialize>(_onInitialize);
   }
@@ -60,7 +60,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         return e.toListEntity();
       }).toList();
 
-      List<TechnicianEntity> technicians = await fetTechnicians.exec();
+      List<TechnicianEntity> technicians = await fetchTechnicians.exec();
 
       emit(state.copyWith(
         banners: banners,

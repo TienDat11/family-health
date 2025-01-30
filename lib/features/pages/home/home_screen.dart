@@ -143,6 +143,7 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
               entities: technicians,
               onAddressChanged: _onAddressChanged,
               isInitialLoading: isInitialLoading,
+              onItemPressed: _onTechnicianItemPressed,
             );
           },
         ),
@@ -157,6 +158,12 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
     ChangeCurrentAddressDialog()
       ..initialize(context: context)
       ..show();
+  }
+
+  void _onTechnicianItemPressed(TechnicianEntity entity) {
+    if (entity.expertiseId != null) {
+      context.router.push(StaffDetailRoute(expertiseId: entity.expertiseId!));
+    }
   }
 
   @override
