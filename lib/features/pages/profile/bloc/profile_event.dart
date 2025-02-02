@@ -35,6 +35,11 @@ class SelectBirthdayEvent extends ProfileEvent {
   SelectBirthdayEvent({required this.birthday});
 }
 
+class SelectAvatarImageEvent extends ProfileEvent {
+  final XFile file;
+  SelectAvatarImageEvent({required this.file});
+}
+
 class ProfileRequestEvent extends ProfileEvent {
   final String? fullName;
   final String? email;

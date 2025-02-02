@@ -7,6 +7,7 @@ class ProfileState extends BaseBlocState {
   final DateTime? birthday;
   final String? genderMessage;
   final String? phoneMessage;
+  final XFile? profileImage;
 
   ProfileState({
     this.fullNameMessage,
@@ -15,11 +16,11 @@ class ProfileState extends BaseBlocState {
     this.birthday,
     this.genderMessage,
     this.profile,
+    this.profileImage,
     super.errorMessage,
     super.isLoading,
     super.isInitialLoading,
   });
-
 
   factory ProfileState.initialize() {
     return ProfileState(
@@ -46,6 +47,7 @@ class ProfileState extends BaseBlocState {
     // String? phoneMessage,
     String? genderMessage,
     DateTime? birthday,
+    XFile? profileImage,
     String? errorMessage,
     bool? isLoading,
     bool? isInitialLoading,
@@ -53,7 +55,7 @@ class ProfileState extends BaseBlocState {
     return ProfileState(
       profile: profile ?? this.profile,
       fullNameMessage: fullNameMessage ?? this.fullNameMessage,
-      // phoneMessage: phoneMessage ?? this.phoneMessage,
+      profileImage: profileImage ?? this.profileImage,
       emailMessage: emailMessage ?? this.emailMessage,
       birthday: birthday ?? this.birthday,
       genderMessage: genderMessage ?? this.genderMessage,

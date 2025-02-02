@@ -132,7 +132,8 @@ void setupFeatureLocator() {
     () => ProfileBloc(
       fetchProfile: domainLocator(),
       storageRepository: dataLocator(),
-      fettchChangeProfile: dataLocator(),
+      updateProfileAvatar: domainLocator(),
+      fettchChangeProfile: domainLocator(),
     ),
   );
 

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -11,9 +12,11 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/carts/ui_badge.dart';
+import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
     extends StatelessWidget {
@@ -41,15 +44,31 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
         padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
         child: Row(
           children: <Widget>[
-            Container(
-              height: UISizes.square.r44,
-              width: UISizes.square.r44,
-              decoration: BoxDecoration(
-                color: UIColors.white,
-                shape: BoxShape.circle,
+            if (profile?.avatar != null && profile!.avatar!.isNotEmpty) ...[
+              Container(
+                height: UISizes.square.r44,
+                width: UISizes.square.r44,
+                decoration: BoxDecoration(
+                  color: UIColors.white,
+                  shape: BoxShape.circle,
+                ),
+                clipBehavior: Clip.hardEdge,
+                child: BorderImage.network(
+                  url: "${RemoteConfig().kBaseURL}/${profile!.avatar}",
+                ),
               ),
-              child: SvgPicture.asset(UISvgs.profileOffSvg),
-            ),
+            ],
+            if (profile?.avatar == null || profile!.avatar!.isEmpty) ...[
+              Container(
+                height: UISizes.square.r44,
+                width: UISizes.square.r44,
+                decoration: BoxDecoration(
+                  color: UIColors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: SvgPicture.asset(UISvgs.profileOffSvg),
+              ),
+            ],
             SizedBox(width: UISizes.width.w12),
             Expanded(
               child: Wrap(

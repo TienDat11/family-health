@@ -5,12 +5,14 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/data/requests/change_avatar_params.dart';
 import 'package:glasses/data/requests/change_profile_params.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:image_picker/image_picker.dart';
 
 part 'profile_event.dart';
 part 'profile_state.dart';
@@ -18,16 +20,19 @@ part 'profile_state.dart';
 class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
   final ProfileGetUseCase fetchProfile;
   final ChangeProfileUseCase fettchChangeProfile;
+  final ChangeUserAvatarUseCase updateProfileAvatar;
   final StorageRepository storageRepository;
 
   ProfileBloc({
     required this.fetchProfile,
     required this.fettchChangeProfile,
+    required this.updateProfileAvatar,
     required this.storageRepository,
   }) : super(ProfileState.initialize()) {
     on<ProfileEventInitialize>(_onInitialize);
     on<ProfileEventLogout>(_onLogout);
     on<SelectBirthdayEvent>(_onSelectBirthday);
+    on<SelectAvatarImageEvent>(_onSelectAvatarImage);
     on<ValidateChanged>(_onValidateChanged);
     on<ProfileRequestEvent>(_onChangedProfileRequest);
   }
@@ -108,6 +113,13 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     if (email.isValidEmail) {
       try {
         emit(state.loading());
+        if (state.profileImage != null) {
+          updateProfileAvatar.setParams(ChangeAvatarParams(
+            userId: storageRepository.getProfileId()!,
+            file: state.profileImage!,
+          ));
+          await updateProfileAvatar.exec();
+        }
         fettchChangeProfile.setParams(ChangeProfileParams(
           fullName: fullName,
           email: email,
@@ -128,5 +140,14 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     } else {
       print("object112");
     }
+  }
+
+  FutureOr<void> _onSelectAvatarImage(
+    SelectAvatarImageEvent event,
+    Emitter<ProfileState> emit,
+  ) {
+    LogUtils.methodIn();
+    emit(state.copyWith(profileImage: event.file));
+    LogUtils.methodOut();
   }
 }

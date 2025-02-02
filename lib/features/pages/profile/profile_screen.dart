@@ -2,6 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -12,6 +14,7 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
+import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_navigation_label.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
@@ -55,21 +58,47 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileLogoutMixin {
               margin: EdgeInsets.symmetric(vertical: UISizes.height.h24),
               child: Column(
                 children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: UIColors.primary, width: 2),
-                    ),
-                    padding: EdgeInsets.all(UISizes.square.r4),
-                    child: ClipOval(
-                      clipBehavior: Clip.hardEdge,
-                      child: CachedNetworkImage(
-                        imageUrl:
-                            "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-                        height: UISizes.square.r88,
-                        width: UISizes.square.r88,
-                        fit: BoxFit.cover,
-                      ),
+                  BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                    selector: (state) => state.profile,
+                    builder: (_, profile) => Column(
+                      children: [
+                        if (profile?.avatar != null &&
+                            profile!.avatar!.isNotEmpty) ...[
+                          Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border:
+                                  Border.all(color: UIColors.primary, width: 2),
+                            ),
+                            padding: EdgeInsets.all(UISizes.square.r4),
+                            child: ClipOval(
+                              clipBehavior: Clip.hardEdge,
+                              child: BorderImage.network(
+                                heightImage: UISizes.square.r88,
+                                widthImage: UISizes.square.r88,
+                                url:
+                                    "${RemoteConfig().kBaseURL}/${profile.avatar}",
+                              ),
+                            ),
+                          ),
+                        ],
+                        if (profile?.avatar == null ||
+                            profile!.avatar!.isEmpty) ...[
+                          Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border:
+                                  Border.all(color: UIColors.primary, width: 2),
+                            ),
+                            padding: EdgeInsets.all(UISizes.square.r4),
+                            child: SizedBox(
+                              height: UISizes.square.r88,
+                              width: UISizes.square.r88,
+                              child: SvgPicture.asset(UISvgs.profileOffSvg),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                   SizedBox(height: UISizes.height.h16),

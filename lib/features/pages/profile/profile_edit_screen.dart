@@ -4,6 +4,7 @@ import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/utils/hb_drop_form_field.dart';
@@ -21,6 +22,7 @@ import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 import 'package:image_picker/image_picker.dart';
@@ -77,13 +79,14 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   }
 
   Future<void> _pickAvatar() async {
+    LogUtils.methodIn();
     final ImagePicker picker = ImagePicker();
-    final response = await picker.pickMultiImage(limit: 6);
-    if (response.isEmpty) {
+    final response = await picker.pickImage(source: ImageSource.gallery);
+    if (response == null) {
       return;
     }
-    final List<XFile> profileImages = response;
-    _bloc.add(SelectAvatarImageEvent(files: profileImages));
+    final XFile avatar = response;
+    _bloc.add(SelectAvatarImageEvent(file: avatar));
   }
 
   @override
@@ -96,53 +99,82 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
           padding: EdgeInsets.all(UISizes.square.r16),
           child: Column(
             children: [
-              BlocSelector<ProfileBloc, ProfileState, List<XFile>>(
-                selector: (state) => state.profileImages,
-                builder: (_, profileImages) {
+              BlocSelector<ProfileBloc, ProfileState, XFile?>(
+                selector: (state) => state.profileImage,
+                builder: (_, profileImage) {
                   return Stack(
                     children: [
-                      profileImages.isNotEmpty
-                          ? Container(
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: UIColors.primary, 
-                                  width: 2,
-                                ),
-                              ),
-                              padding: EdgeInsets.all(UISizes.square.r4),
-                              child: ClipOval(
-                                child: Image.file(
-                                  File(profileImages.first.path),
-                                  fit: BoxFit.cover,
-                                  width: UISizes.square.r88, 
-                                  height: UISizes.square.r88,
-                                ),
-                              ),
-                            )
-                          : GestureDetector(
-                              onTap: _pickAvatar,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: UIColors.primary,
-                                    width: 2,
+                      if (profileImage != null) ...[
+                        Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: UIColors.primary,
+                              width: 2,
+                            ),
+                          ),
+                          padding: EdgeInsets.all(UISizes.square.r4),
+                          child: ClipOval(
+                            child: Image.file(
+                              File(profileImage.path),
+                              fit: BoxFit.cover,
+                              width: UISizes.square.r88,
+                              height: UISizes.square.r88,
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (profileImage == null) ...[
+                        BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                          selector: (state) => state.profile,
+                          builder: (_, profile) => Column(
+                            children: [
+                              if (profile?.avatar != null &&
+                                  profile!.avatar!.isNotEmpty) ...[
+                                Container(
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                        color: UIColors.primary, width: 2),
+                                  ),
+                                  padding: EdgeInsets.all(UISizes.square.r4),
+                                  child: ClipOval(
+                                    clipBehavior: Clip.hardEdge,
+                                    child: BorderImage.network(
+                                      heightImage: UISizes.square.r88,
+                                      widthImage: UISizes.square.r88,
+                                      url:
+                                          "${RemoteConfig().kBaseURL}/${profile.avatar}",
+                                    ),
                                   ),
                                 ),
-                                padding: EdgeInsets.all(UISizes.square.r4),
-                                child: BorderImage.network(
-                                  url: null,
-                                  heightImage: UISizes.square.r88,
-                                  widthImage: UISizes.square.r88,
-                                  borderRadius: UISizes.square.r44,
+                              ],
+                              if (profile?.avatar == null ||
+                                  profile!.avatar!.isEmpty) ...[
+                                Container(
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                        color: UIColors.primary, width: 2),
+                                  ),
+                                  padding: EdgeInsets.all(UISizes.square.r4),
+                                  child: SizedBox(
+                                    height: UISizes.square.r88,
+                                    width: UISizes.square.r88,
+                                    child:
+                                        SvgPicture.asset(UISvgs.profileOffSvg),
+                                  ),
                                 ),
-                              ),
-                            ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
                       Positioned(
                         right: 0,
                         bottom: 0,
                         child: GestureDetector(
+                          onTap: _pickAvatar,
                           child: Container(
                             height: UISizes.square.r28,
                             width: UISizes.square.r28,

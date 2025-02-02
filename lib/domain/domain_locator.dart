@@ -23,13 +23,19 @@ void setupDomainLocator() {
   domainLocator.registerLazySingleton<ProfileGetUseCase>(
     () => ProfileGetUseCase(repository: dataLocator()),
   );
- 
+
   domainLocator.registerLazySingleton<ChangeProfileUseCase>(() {
     return ChangeProfileUseCase(
       repository: dataLocator(),
     );
   });
-  
+
+  domainLocator.registerFactory<ChangeUserAvatarUseCase>(() {
+    return ChangeUserAvatarUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerLazySingleton<DeleteUserUseCase>(
     () => DeleteUserUseCase(repository: dataLocator()),
   );

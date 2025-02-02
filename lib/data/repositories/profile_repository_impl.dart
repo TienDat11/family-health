@@ -8,6 +8,8 @@ import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/profile_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ProfileRepositoryImpl implements ProfileRepository {
   final ApiClient client;
@@ -37,12 +39,11 @@ class ProfileRepositoryImpl implements ProfileRepository {
   Future<void> changePassword(
     String userId,
     ChangePasswordParams params,
-  ) async {
-    await client.post(
+  ) {
+    return client.post(
       ApiEndpoints.changePassword(userId),
       data: params.toJson(),
     );
-    return Future.value();
   }
 
   @override
@@ -51,16 +52,23 @@ class ProfileRepositoryImpl implements ProfileRepository {
       "statusAccount": "disable",
     });
   }
+
   @override
   Future<void> changeProfileRepository(
     String userId,
     ChangeProfileParams params,
-  ) async {
-    final a = await client.patch(
+  ) {
+    return client.patch(
       ApiEndpoints.changeProfileApiEndpoints(userId),
       data: params.toJson(),
     );
-    print("hoangsự kiện ${a.data}");
-    return Future.value();
+  }
+
+  @override
+  Future<void> changeAvatar(String userId, XFile file) {
+    return client.uploadImage(
+      ApiEndpoints.changeAvatar(userId),
+      filePath: file.path,
+    );
   }
 }

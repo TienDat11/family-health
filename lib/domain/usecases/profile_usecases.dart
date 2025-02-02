@@ -1,5 +1,6 @@
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/data/requests/change_avatar_params.dart';
 import 'package:glasses/data/requests/change_password_params.dart';
 import 'package:glasses/data/requests/change_profile_params.dart';
 import 'package:glasses/domain/repositories/profile_repository.dart';
@@ -48,6 +49,27 @@ class ChangePasswordUseCase extends UseCaseParams<void, ChangePasswordParams> {
   }
 }
 
+class ChangeUserAvatarUseCase extends UseCaseParams<void, ChangeAvatarParams> {
+  final ProfileRepository repository;
+
+  late ChangeAvatarParams params;
+
+  ChangeUserAvatarUseCase({
+    required this.repository,
+  });
+
+  @override
+  Future<void> exec() {
+    LogUtils.methodIn();
+    return repository.changeAvatar(params.userId, params.file);
+  }
+
+  @override
+  void setParams(ChangeAvatarParams params) {
+    this.params = params;
+  }
+}
+
 class ChangeProfileUseCase extends UseCaseParams<void, ChangeProfileParams> {
   final ProfileRepository repository;
 
@@ -58,9 +80,7 @@ class ChangeProfileUseCase extends UseCaseParams<void, ChangeProfileParams> {
   @override
   Future<void> exec() async {
     LogUtils.methodIn();
-    print("objectNaruto");
     final String userId = repository.getUserId();
-    print("hoangprofile $userId");
     return repository.changeProfileRepository(userId, params);
   }
 
