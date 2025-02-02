@@ -19,6 +19,7 @@ class UserModel with _$UserModel {
     @JsonKey(name: 'username') required String username,
     @JsonKey(name: 'isVerify') required bool isVerify,
     @JsonKey(name: 'lastLogin') required String? lastLogin,
+    @JsonKey(name: 'avatar') required String? avatar,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>

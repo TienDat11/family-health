@@ -3,10 +3,13 @@ import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/requests/change_password_params.dart';
+import 'package:glasses/data/requests/change_profile_params.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/profile_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ProfileRepositoryImpl implements ProfileRepository {
   final ApiClient client;
@@ -36,12 +39,11 @@ class ProfileRepositoryImpl implements ProfileRepository {
   Future<void> changePassword(
     String userId,
     ChangePasswordParams params,
-  ) async {
-    await client.post(
+  ) {
+    return client.post(
       ApiEndpoints.changePassword(userId),
       data: params.toJson(),
     );
-    return Future.value();
   }
 
   @override
@@ -49,5 +51,24 @@ class ProfileRepositoryImpl implements ProfileRepository {
     return client.post(ApiEndpoints.disableUsers, data: {
       "statusAccount": "disable",
     });
+  }
+
+  @override
+  Future<void> changeProfileRepository(
+    String userId,
+    ChangeProfileParams params,
+  ) {
+    return client.patch(
+      ApiEndpoints.changeProfileApiEndpoints(userId),
+      data: params.toJson(),
+    );
+  }
+
+  @override
+  Future<void> changeAvatar(String userId, XFile file) {
+    return client.uploadImage(
+      ApiEndpoints.changeAvatar(userId),
+      filePath: file.path,
+    );
   }
 }

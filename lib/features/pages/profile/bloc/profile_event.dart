@@ -14,14 +14,46 @@ class ProfileEventLogout extends ProfileEvent {
   });
 }
 
-class ProfileEventWithdraw extends ProfileEvent {
-  final String profileId;
-  final VoidCallback? onWithdrawSuccess;
-  final VoidCallback? onWithdrawFailure;
+class ValidateChanged extends ProfileEvent {
+  final String? fullNameMessage;
+  final String? phoneMessage;
+  final String? emailMessage;
+  final String? genderMessage;
+  final String? yearMessage;
 
-  ProfileEventWithdraw({
-    required this.profileId,
-    this.onWithdrawSuccess,
-    this.onWithdrawFailure,
+  ValidateChanged({
+    this.fullNameMessage,
+    this.phoneMessage,
+    this.emailMessage,
+    this.genderMessage,
+    this.yearMessage,
+  });
+}
+
+class SelectBirthdayEvent extends ProfileEvent {
+  final DateTime birthday;
+  SelectBirthdayEvent({required this.birthday});
+}
+
+class SelectAvatarImageEvent extends ProfileEvent {
+  final XFile file;
+  SelectAvatarImageEvent({required this.file});
+}
+
+class ProfileRequestEvent extends ProfileEvent {
+  final String? fullName;
+  final String? email;
+  final String? birth;
+  final String? gender;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
+
+  ProfileRequestEvent({
+    this.fullName,
+    this.email,
+    this.birth,
+    this.gender,
+    this.onSuccess,
+    this.onFailure,
   });
 }

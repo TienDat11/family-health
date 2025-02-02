@@ -34,4 +34,6 @@ class ApiEndpoints {
   static const String users = "/users";
   static const String disableUsers = "/users/disable";
   static String changePassword(String userId) => "/users/$userId/password";
+  static String changeAvatar(String userId) => "/users/$userId/upload-image";
+  static String changeProfileApiEndpoints(String id) => "/users/$id";
 }
