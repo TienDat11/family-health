@@ -140,6 +140,7 @@ void setupFeatureLocator() {
       fetchProfile: domainLocator(),
       storageRepository: dataLocator(),
       updateProfileAvatar: domainLocator(),
+      deleteProfile: domainLocator(),
       fettchChangeProfile: domainLocator(),
     ),
   );

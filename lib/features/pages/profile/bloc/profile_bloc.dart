@@ -22,11 +22,13 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
   final ChangeProfileUseCase fettchChangeProfile;
   final ChangeUserAvatarUseCase updateProfileAvatar;
   final StorageRepository storageRepository;
+  final DeleteUserUseCase deleteProfile;
 
   ProfileBloc({
     required this.fetchProfile,
     required this.fettchChangeProfile,
     required this.updateProfileAvatar,
+    required this.deleteProfile,
     required this.storageRepository,
   }) : super(ProfileState.initialize()) {
     on<ProfileEventInitialize>(_onInitialize);
@@ -34,6 +36,7 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     on<SelectBirthdayEvent>(_onSelectBirthday);
     on<SelectAvatarImageEvent>(_onSelectAvatarImage);
     on<ValidateChanged>(_onValidateChanged);
+    on<ProfileEventWithdraw>(_onWithdraw);
     on<ProfileRequestEvent>(_onChangedProfileRequest);
   }
 
@@ -148,6 +151,24 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
   ) {
     LogUtils.methodIn();
     emit(state.copyWith(profileImage: event.file));
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onWithdraw(
+    ProfileEventWithdraw event,
+    Emitter<ProfileState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.loading());
+      await deleteProfile.exec();
+      storageRepository.clear();
+      emit(state.unloading());
+      event.onWithdrawSuccess?.call();
+    } on Exception catch (e) {
+      event.onWithdrawFailure?.call();
+      LogUtils.e(e.toString());
+    }
     LogUtils.methodOut();
   }
 }

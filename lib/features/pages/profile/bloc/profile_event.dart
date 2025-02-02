@@ -14,6 +14,18 @@ class ProfileEventLogout extends ProfileEvent {
   });
 }
 
+class ProfileEventWithdraw extends ProfileEvent {
+  final String profileId;
+  final VoidCallback? onWithdrawSuccess;
+  final VoidCallback? onWithdrawFailure;
+
+  ProfileEventWithdraw({
+    required this.profileId,
+    this.onWithdrawSuccess,
+    this.onWithdrawFailure,
+  });
+}
+
 class ValidateChanged extends ProfileEvent {
   final String? fullNameMessage;
   final String? phoneMessage;
