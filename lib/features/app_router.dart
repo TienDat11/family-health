@@ -93,6 +93,7 @@ class AppRouter extends RootStackRouter {
         page: HistoriesTransactionRoute.page,
         path: '/histories-transaction',
       ),
+      AutoRoute(page: AccumulatedPointRoute.page, path: '/accumulates'),
       AutoRoute(
         page: MainRoute.page,
         path: "/m",
