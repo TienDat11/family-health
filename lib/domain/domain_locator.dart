@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:glasses/data/data_locator.dart';
+import 'package:glasses/domain/usecases/accumulate_usecases.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
@@ -293,6 +294,13 @@ void setupDomainLocator() {
   // vouchers
   domainLocator.registerFactory<FetchVoucherListUseCase>(() {
     return FetchVoucherListUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  // accumulate
+  domainLocator.registerFactory<GetReferralCodeUseCase>(() {
+    return GetReferralCodeUseCase(
       repository: dataLocator(),
     );
   });

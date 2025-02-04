@@ -1,4 +1,8 @@
 import 'dart:math';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -16,7 +20,12 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 
 class AccumulateInformationWidget extends StatelessWidget {
-  const AccumulateInformationWidget({super.key});
+  final AccumulatePointBloc bloc;
+
+  const AccumulateInformationWidget({
+    super.key,
+    required this.bloc,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -271,10 +280,14 @@ class AccumulateInformationWidget extends StatelessWidget {
                           UISizes.square.r12,
                         ),
                       ),
-                      child: QrImageView(
-                        data: 'AABSJS',
-                        version: QrVersions.auto,
-                        size: 200.0,
+                      child: BlocSelector<AccumulatePointBloc,
+                          AccumulatePointState, AccumulateEntity?>(
+                        selector: (state) => state.accumulate,
+                        builder: (_, accumulate) => QrImageView(
+                          data: accumulate?.referralCode ?? Constants.kEmpty,
+                          version: QrVersions.auto,
+                          size: 200.0,
+                        ),
                       ),
                     ),
                     Padding(
@@ -291,11 +304,15 @@ class AccumulateInformationWidget extends StatelessWidget {
                           titleSize: UISizes.font.sp14,
                         ),
                         SizedBox(height: UISizes.height.h4),
-                        UIText(
-                          title: "AABSJS",
-                          titleColor: UIColors.white,
-                          titleSize: UISizes.font.sp24,
-                          fontWeight: FontWeight.w700,
+                        BlocSelector<AccumulatePointBloc, AccumulatePointState,
+                            AccumulateEntity?>(
+                          selector: (state) => state.accumulate,
+                          builder: (_, accumulate) => UIText(
+                            title: accumulate?.referralCode ?? Constants.kEmpty,
+                            titleColor: UIColors.white,
+                            titleSize: UISizes.font.sp24,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                         SizedBox(height: UISizes.height.h4),
                         UIFullFillButton(
@@ -335,11 +352,15 @@ class AccumulateInformationWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            UIText(
-              title: "40",
-              titleColor: UIColors.yellow500,
-              fontWeight: FontWeight.w700,
-              titleSize: UISizes.font.sp18,
+            BlocSelector<AccumulatePointBloc, AccumulatePointState,
+                AccumulateEntity?>(
+              selector: (state) => state.accumulate,
+              builder: (_, accumulate) => UIText(
+                title: (accumulate?.currentPoint ?? 0).toString(),
+                titleColor: UIColors.yellow500,
+                fontWeight: FontWeight.w700,
+                titleSize: UISizes.font.sp18,
+              ),
             ),
             SizedBox(width: UISizes.width.w8),
             SizedBox(
@@ -366,11 +387,15 @@ class AccumulateInformationWidget extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            UIText(
-              title: "40",
-              titleColor: UIColors.text,
-              fontWeight: FontWeight.w700,
-              titleSize: UISizes.font.sp18,
+            BlocSelector<AccumulatePointBloc, AccumulatePointState,
+                AccumulateEntity?>(
+              selector: (state) => state.accumulate,
+              builder: (_, accumulate) => UIText(
+                title: (accumulate?.successInvitation ?? 0).toString(),
+                titleColor: UIColors.text,
+                fontWeight: FontWeight.w700,
+                titleSize: UISizes.font.sp18,
+              ),
             ),
             SizedBox(width: UISizes.width.w8),
             UIText(
@@ -398,11 +423,15 @@ class AccumulateInformationWidget extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            UIText(
-              title: "40",
-              titleColor: UIColors.text,
-              fontWeight: FontWeight.w700,
-              titleSize: UISizes.font.sp18,
+            BlocSelector<AccumulatePointBloc, AccumulatePointState,
+                AccumulateEntity?>(
+              selector: (state) => state.accumulate,
+              builder: (_, accumulate) => UIText(
+                title: (accumulate?.waitingInvitation ?? 0).toString(),
+                titleColor: UIColors.text,
+                fontWeight: FontWeight.w700,
+                titleSize: UISizes.font.sp18,
+              ),
             ),
             SizedBox(width: UISizes.width.w8),
             UIText(

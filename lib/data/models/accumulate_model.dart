@@ -30,6 +30,10 @@ extension AccumulateModelExtension on AccumulateModel {
     return AccumulateEntity(
       id: id,
       referralCode: referralCode,
+      currentPoint: currentPoint,
+      successInvitation: numberInviteSuccess,
+      waitingInvitation: numberWaiting,
+      histories: (histories ?? []).map((e) => e.toEntity()).toList(),
     );
   }
 }

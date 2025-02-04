@@ -6,10 +6,12 @@ class HomeState extends BaseBlocState {
   final List<ComboListEntity> combos;
   final List<TechnicianEntity> technicians;
   final UserModel? profile;
+  final AccumulateEntity? accumulate;
 
   HomeState({
     required this.banners,
     this.profile,
+    this.accumulate,
     super.isInitialLoading,
     super.errorMessage,
     required this.packages,
@@ -23,6 +25,7 @@ class HomeState extends BaseBlocState {
     List<ComboListEntity>? combos,
     List<TechnicianEntity>? technicians,
     UserModel? profile,
+    AccumulateEntity? accumulate,
     bool? isInitialLoading,
     String? errorMessage,
   }) {
@@ -32,6 +35,7 @@ class HomeState extends BaseBlocState {
       combos: combos ?? this.combos,
       technicians: technicians ?? this.technicians,
       profile: profile ?? this.profile,
+      accumulate: accumulate ?? this.accumulate,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
     );
@@ -46,6 +50,7 @@ class InitialState extends HomeState {
           packages: [],
           technicians: [],
           profile: null,
+          accumulate: null,
           isInitialLoading: true,
         );
 }

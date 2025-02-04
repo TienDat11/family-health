@@ -1,23 +1,27 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
 import 'package:glasses/features/pages/accumulated_point/widgets/phone_search_widget.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
-import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
-import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
 import 'package:glasses/features/widgets/labels/ui_rich_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/constants/constants.dart';
 
 class AccumulateHistoriesWidget extends StatelessWidget {
-  const AccumulateHistoriesWidget({super.key});
+  final AccumulatePointBloc bloc;
+  const AccumulateHistoriesWidget({
+    super.key,
+    required this.bloc,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,17 +30,24 @@ class AccumulateHistoriesWidget extends StatelessWidget {
         _buildPhoneSearch(context),
         SizedBox(height: UISizes.height.h16),
         Expanded(
-          child: ListView.separated(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).padding.bottom,
+          child: BlocSelector<AccumulatePointBloc, AccumulatePointState,
+              AccumulateEntity?>(
+            selector: (state) => state.accumulate,
+            builder: (_, accumulate) => ListView.separated(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).padding.bottom,
+              ),
+              itemBuilder: (_, idx) {
+                return _buildHistoryItem(
+                  context,
+                  entity: accumulate!.histories.elementAt(idx),
+                );
+              },
+              separatorBuilder: (_, idx) {
+                return _buildHistoryDivider(context);
+              },
+              itemCount: (accumulate?.histories.length ?? 0),
             ),
-            itemBuilder: (_, idx) {
-              return _buildHistoryItem(context);
-            },
-            separatorBuilder: (_, idx) {
-              return _buildHistoryDivider(context);
-            },
-            itemCount: 10,
           ),
         ),
       ],
@@ -55,7 +66,10 @@ class AccumulateHistoriesWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildHistoryItem(BuildContext context) {
+  Widget _buildHistoryItem(
+    BuildContext context, {
+    required AccumulateHistoryEntity entity,
+  }) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
       child: Column(
@@ -86,13 +100,13 @@ class AccumulateHistoriesWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "Nguyễn Đức Huy",
+                      title: entity.user?.fullName ?? Constants.kEmpty,
                       titleSize: UISizes.font.sp16,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.text,
                     ),
                     UIText(
-                      title: "0989780612",
+                      title: entity.user?.phoneNumber ?? Constants.kEmpty,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w300,
                       titleColor: UIColors.title,
@@ -101,16 +115,18 @@ class AccumulateHistoriesWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(width: UISizes.width.w12),
-              SizedBox(
-                height: UISizes.square.r24,
-                width: UISizes.square.r24,
-                child: SvgPicture.asset(UISvgs.redXClose),
-              ),
-              SizedBox(
-                height: UISizes.square.r24,
-                width: UISizes.square.r24,
-                child: SvgPicture.asset(UISvgs.greenDoubleCheck),
-              ),
+              if (entity.hasUsingVoucher)
+                SizedBox(
+                  height: UISizes.square.r24,
+                  width: UISizes.square.r24,
+                  child: SvgPicture.asset(UISvgs.redXClose),
+                ),
+              if (entity.isCheckedOut)
+                SizedBox(
+                  height: UISizes.square.r24,
+                  width: UISizes.square.r24,
+                  child: SvgPicture.asset(UISvgs.greenDoubleCheck),
+                ),
             ],
           ),
           SizedBox(height: UISizes.height.h16),
@@ -135,15 +151,23 @@ class AccumulateHistoriesWidget extends StatelessWidget {
                           height: UISizes.square.r16,
                           width: UISizes.square.r16,
                           decoration: BoxDecoration(
-                            color: UIColors.blue100,
+                            color: (entity.isRegistration)
+                                ? UIColors.blue100
+                                : UIColors.enableBorder,
                             shape: BoxShape.circle,
-                            border: Border.all(color: UIColors.primary),
+                            border: Border.all(
+                              color: (entity.isRegistration)
+                                  ? UIColors.primary
+                                  : UIColors.title,
+                            ),
                           ),
                         ),
                         SizedBox(height: UISizes.height.h8),
                         UIText(
                           title: "Đăng ký",
-                          titleColor: UIColors.primary,
+                          titleColor: (entity.isRegistration)
+                              ? UIColors.primary
+                              : UIColors.title,
                           titleSize: UISizes.font.sp12,
                         )
                       ],
@@ -156,15 +180,23 @@ class AccumulateHistoriesWidget extends StatelessWidget {
                           height: UISizes.square.r16,
                           width: UISizes.square.r16,
                           decoration: BoxDecoration(
-                            color: UIColors.blue100,
+                            color: (entity.isOrdered)
+                                ? UIColors.blue100
+                                : UIColors.enableBorder,
                             shape: BoxShape.circle,
-                            border: Border.all(color: UIColors.primary),
+                            border: Border.all(
+                              color: (entity.isOrdered)
+                                  ? UIColors.primary
+                                  : UIColors.title,
+                            ),
                           ),
                         ),
                         SizedBox(height: UISizes.height.h8),
                         UIText(
                           title: "Đặt dịch vụ",
-                          titleColor: UIColors.primary,
+                          titleColor: (entity.isOrdered)
+                              ? UIColors.primary
+                              : UIColors.title,
                           titleSize: UISizes.font.sp12,
                         )
                       ],
@@ -177,15 +209,23 @@ class AccumulateHistoriesWidget extends StatelessWidget {
                           height: UISizes.square.r16,
                           width: UISizes.square.r16,
                           decoration: BoxDecoration(
-                            color: UIColors.blue100,
+                            color: (entity.isCheckedOut)
+                                ? UIColors.blue100
+                                : UIColors.enableBorder,
                             shape: BoxShape.circle,
-                            border: Border.all(color: UIColors.primary),
+                            border: Border.all(
+                              color: (entity.isCheckedOut)
+                                  ? UIColors.primary
+                                  : UIColors.title,
+                            ),
                           ),
                         ),
                         SizedBox(height: UISizes.height.h8),
                         UIText(
                           title: "Thanh toán đơn",
-                          titleColor: UIColors.primary,
+                          titleColor: (entity.isCheckedOut)
+                              ? UIColors.primary
+                              : UIColors.title,
                           titleSize: UISizes.font.sp12,
                         )
                       ],
@@ -196,12 +236,13 @@ class AccumulateHistoriesWidget extends StatelessWidget {
             ],
           ),
           SizedBox(height: UISizes.height.h16),
-          UIText(
-            title: "Khách hàng đã sử dụng voucher",
-            titleSize: UISizes.font.sp14,
-            titleColor: UIColors.red500,
-            fontStyle: FontStyle.italic,
-          )
+          if (entity.hasUsingVoucher)
+            UIText(
+              title: "Khách hàng đã sử dụng voucher",
+              titleSize: UISizes.font.sp14,
+              titleColor: UIColors.red500,
+              fontStyle: FontStyle.italic,
+            )
         ],
       ),
     );

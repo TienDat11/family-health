@@ -1,5 +1,6 @@
-import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/data/models/accumulate_model.dart';
+import 'package:glasses/data/responses/api_list_response.dart';
 
 abstract class AccumulateRepository {
-  Future<AccumulateEntity> getReferralCode(String userId);
+  Future<ApiListResponse<AccumulateModel>> getReferralCode(String userId);
 }

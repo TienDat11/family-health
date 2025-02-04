@@ -6,6 +6,7 @@ import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -21,12 +22,14 @@ import 'package:glasses/shared/utils/string_utils.dart';
 class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
     extends StatelessWidget {
   final UserModel? profile;
+  final AccumulateEntity? accumulate;
   final VoidCallback? onOpenCart;
   final VoidCallback? onOpenNotification;
 
   const CommonHeader({
     super.key,
     this.profile,
+    this.accumulate,
     this.onOpenCart,
     this.onOpenNotification,
   });
@@ -110,7 +113,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                             );
                           }
                           return UIText(
-                            title: profile?.referralCode ?? Constants.kEmpty,
+                            title: accumulate?.referralCode ?? Constants.kEmpty,
                             titleColor: UIColors.primaryColor,
                             titleSize: UISizes.font.sp12,
                             fontWeight: FontWeight.w400,
