@@ -23,9 +23,10 @@ import 'package:glasses/features/widgets/labels/ui_navigation_label.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 mixin ProfileLogoutMixin {
-  void logoutHoang();
+  void logout();
   void withdraw();
   void onLogoutSuccess();
   void onLogoutFailure();
@@ -197,12 +198,12 @@ class _ProfileScreenState extends State<ProfileScreen>
                 ],
               ),
             ),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-              child: Column(
-                children: [
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
+            if (localStorage.getAccessToken() != null &&
+                localStorage.getAccessToken()!.isNotEmpty)
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+                child: Column(
+                  children: [
                     UINavigationLabel.navigate(
                       icon: UISvgs.accountSettingSvg,
                       title: context.accountSettings,
@@ -210,96 +211,82 @@ class _ProfileScreenState extends State<ProfileScreen>
                         context.router.push(const ProfileSettingsRoute());
                       },
                     ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
-                    UINavigationLabel.navigate(
-                      icon: UISvgs.comboManagementSvg,
-                      title: context.monthlyCombo,
-                      onNavigate: () {},
-                    ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
-                    UINavigationLabel.navigate(
-                      icon: UISvgs.paymentManagementSvg,
-                      title: context.paymentManagement,
-                      onNavigate: () {
-                        context.router.push(const ProfilePaymentMethodRoute());
-                      },
-                    ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
-                    UINavigationLabel.navigate(
-                      icon: UISvgs.familyHealthWalletSvg,
-                      title: context.familyHealthWallet,
-                      onNavigate: () {
-                        context.router.push(const FamilyWalletRoute());
-                      },
-                    ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
-                    UINavigationLabel.navigate(
-                      icon: UISvgs.savedManagementSvg,
-                      title: context.saved,
-                      onNavigate: () {
-                        context.router.push(const FavoriteRoute());
-                      },
-                    ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
-                    UINavigationLabel.navigate(
-                      icon: UISvgs.transactionHistoriesSvg,
-                      title: context.transactionHistories,
-                      onNavigate: () {
-                        context.router.push(const HistoriesTransactionRoute());
-                      },
-                    ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
+                    // UINavigationLabel.navigate(
+                    //   icon: UISvgs.comboManagementSvg,
+                    //   title: context.monthlyCombo,
+                    //   onNavigate: () {},
+                    // ),
+                    // UINavigationLabel.navigate(
+                    //   icon: UISvgs.paymentManagementSvg,
+                    //   title: context.paymentManagement,
+                    //   onNavigate: () {
+                    //     context.router.push(const ProfilePaymentMethodRoute());
+                    //   },
+                    // ),
+                    // UINavigationLabel.navigate(
+                    //   icon: UISvgs.familyHealthWalletSvg,
+                    //   title: context.familyHealthWallet,
+                    //   onNavigate: () {
+                    //     context.router.push(const FamilyWalletRoute());
+                    //   },
+                    // ),
+                    // UINavigationLabel.navigate(
+                    //   icon: UISvgs.savedManagementSvg,
+                    //   title: context.saved,
+                    //   onNavigate: () {
+                    //     context.router.push(const FavoriteRoute());
+                    //   },
+                    // ),
+                    // UINavigationLabel.navigate(
+                    //   icon: UISvgs.transactionHistoriesSvg,
+                    //   title: context.transactionHistories,
+                    //   onNavigate: () {
+                    //     context.router.push(const HistoriesTransactionRoute());
+                    //   },
+                    // ),
                     UINavigationLabel.navigate(
                       icon: UISvgs.accumulatedPointSvg,
                       title: context.accumulatedPoints,
-                      onNavigate: () {},
+                      onNavigate: () {
+                        context.router.push(const AccumulatedPointRoute());
+                      },
                     ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
-                    UINavigationLabel.navigate(
-                      icon: UISvgs.voucherManagementSvg,
-                      title: context.voucherManagement,
-                      onNavigate: () {},
-                    ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
-                    UINavigationLabel.navigate(
-                      icon: UISvgs.luckyManagementSvg,
-                      title: context.luckyNumberManagement,
-                      onNavigate: () {},
-                    ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
-                    UINavigationLabel.navigate(
-                      icon: UISvgs.commissionPolicySvg,
-                      title: context.commissionPolicy,
-                      onNavigate: () {},
-                    ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
+                    // if (localStorage.getAccessToken() != null &&
+                    //     localStorage.getAccessToken()!.isNotEmpty)
+                    //   UINavigationLabel.navigate(
+                    //     icon: UISvgs.voucherManagementSvg,
+                    //     title: context.voucherManagement,
+                    //     onNavigate: () {},
+                    //   ),
+                    // if (localStorage.getAccessToken() != null &&
+                    //     localStorage.getAccessToken()!.isNotEmpty)
+                    //   UINavigationLabel.navigate(
+                    //     icon: UISvgs.luckyManagementSvg,
+                    //     title: context.luckyNumberManagement,
+                    //     onNavigate: () {},
+                    //   ),
+                    // if (localStorage.getAccessToken() != null &&
+                    //     localStorage.getAccessToken()!.isNotEmpty)
+                    //   UINavigationLabel.navigate(
+                    //     icon: UISvgs.commissionPolicySvg,
+                    //     title: context.commissionPolicy,
+                    //     onNavigate: () {},
+                    //   ),
                     UINavigationLabel(
                       icon: UISvgs.logoutSvg,
                       title: context.logout,
-                      onPressed: logoutHoang,
+                      onPressed: logout,
                       hasBottomBorder: true,
                     ),
-                  if (localStorage.getAccessToken() != null &&
-                      localStorage.getAccessToken()!.isNotEmpty)
                     UINavigationLabel(
                       icon: UISvgs.deleteSvg,
                       title: "Rời hội",
                       onPressed: withdraw,
                       hasBottomBorder: false,
                     ),
-                ],
+                  ],
+                ),
               ),
-            ),
           ],
         ),
       ),
@@ -325,7 +312,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   }
 
   @override
-  void logoutHoang() {
+  void logout() {
     LogoutConfirmDialog()
       ..initialize(context: context)
       ..delegate = this

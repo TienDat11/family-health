@@ -45,6 +45,7 @@ void setupFeatureLocator() {
       fetchCombos: domainLocator(),
       fetchTechnicians: domainLocator(),
       fetchReferralCode: domainLocator(),
+      storageRepository: dataLocator(),
     ),
   );
 

@@ -171,7 +171,7 @@ class _SplashScreenState extends State<SplashScreen>
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             UIFullFillButton(
-                              onPressed: onLoginPressedhoang,
+                              onPressed: onLoginPressed,
                               isFullWidth: true,
                               child: UIText(
                                 title: S.of(context).login,
@@ -189,7 +189,7 @@ class _SplashScreenState extends State<SplashScreen>
                             ),
                             SizedBox(height: UISizes.height.h16),
                             UIOutlinedButton(
-                              onPressed: onSkip,
+                              onPressed: onSkipPressed,
                               isFullWidth: true,
                               child: UIText(
                                 title: "Bỏ qua",
@@ -211,7 +211,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   @override
-  void onLoginPressedhoang() {
+  void onLoginPressed() {
     AutoRouter.of(context).push(const SignInRoute());
   }
 
@@ -221,7 +221,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   @override
-  void onSkip() {
+  void onSkipPressed() {
     AutoRouter.of(context).push(const HomeRoute());
   }
 
