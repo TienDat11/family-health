@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
@@ -24,7 +25,7 @@ import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
 
 mixin ProfileLogoutMixin {
-  void logout();
+  void logoutHoang();
   void withdraw();
   void onLogoutSuccess();
   void onLogoutFailure();
@@ -44,11 +45,13 @@ class _ProfileScreenState extends State<ProfileScreen>
         LogoutConfirmDialogDelegate,
         WithdrawConfirmDialogDelegate {
   late ProfileBloc _bloc;
+  late final StorageRepository localStorage;
 
   @override
   void initState() {
     super.initState();
     _bloc = featureLocator.get<ProfileBloc>();
+    localStorage = featureLocator.get<StorageRepository>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(ProfileEventInitialize());
     });
@@ -109,73 +112,77 @@ class _ProfileScreenState extends State<ProfileScreen>
                       ],
                     ),
                   ),
-                  // SizedBox(height: UISizes.height.h16),
-                  // BlocSelector<ProfileBloc, ProfileState, UserModel?>(
-                  //   selector: (state) => state.profile,
-                  //   builder: (context, profile) {
-                  //     final isLoading = context.select<ProfileBloc, bool>((b) {
-                  //       return b.state.isInitialLoading;
-                  //     });
-                  //     if (isLoading) {
-                  //       return LoadingSkeleton(
-                  //         height: UISizes.height.h28,
-                  //         width: UISizes.width.w88,
-                  //       );
-                  //     }
-                  //     return UIText(
-                  //       title: profile?.fullName ?? Constants.kEmpty,
-                  //       titleColor: UIColors.text,
-                  //       titleSize: UISizes.font.sp18,
-                  //       fontWeight: FontWeight.w700,
-                  //     );
-                  //   },
-                  // ),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: UISizes.square.r100,
-                      vertical: UISizes.square.r14,
-                    ),
-                    child: UIFullFillButton(
-                      onPressed: onLoginPressed,
-                      isFullWidth: true,
-                      isEnabled: true,
-                      backgroundColor: UIColors.primary,
-                      child: UIText(
-                        title: "Đăng nhập ngay!",
-                        titleColor: UIColors.white,
-                        fontWeight: FontWeight.w500,
+                  SizedBox(height: UISizes.height.h16),
+                  if (localStorage.getAccessToken() != null)
+                    BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                      selector: (state) => state.profile,
+                      builder: (context, profile) {
+                        final isLoading = context.select<ProfileBloc, bool>(
+                          (bloc) => bloc.state.isInitialLoading,
+                        );
+                        if (isLoading) {
+                          return LoadingSkeleton(
+                            height: UISizes.height.h28,
+                            width: UISizes.width.w88,
+                          );
+                        }
+                        return UIText(
+                          title: profile?.fullName ?? Constants.kEmpty,
+                          titleColor: UIColors.text,
+                          titleSize: UISizes.font.sp18,
+                          fontWeight: FontWeight.w700,
+                        );
+                      },
+                    )
+                  else
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: UISizes.square.r100,
+                        vertical: UISizes.square.r14,
+                      ),
+                      child: UIFullFillButton(
+                        onPressed: onLoginPressed,
+                        isFullWidth: true,
+                        isEnabled: true,
+                        backgroundColor: UIColors.primary,
+                        child: UIText(
+                          title: "Đăng nhập ngay!",
+                          titleColor: UIColors.white,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
-                  ),
                   SizedBox(height: UISizes.height.h4),
-                  // BlocSelector<ProfileBloc, ProfileState, UserModel?>(
-                  //   selector: (state) => state.profile,
-                  //   builder: (context, profile) {
-                  //     final isLoading = context.select<ProfileBloc, bool>((b) {
-                  //       return b.state.isInitialLoading;
-                  //     });
+                  localStorage.getAccessToken() != null
+                      ? BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                          selector: (state) => state.profile,
+                          builder: (context, profile) {
+                            final isLoading =
+                                context.select<ProfileBloc, bool>((b) {
+                              return b.state.isInitialLoading;
+                            });
 
-                  //     if (isLoading) {
-                  //       return LoadingSkeleton(
-                  //         height: UISizes.height.h22,
-                  //         width: UISizes.width.w173,
-                  //       );
-                  //     }
-                  //     return UIText(
-                  //       title: profile?.email ?? Constants.kEmpty,
-                  //       titleColor: UIColors.text,
-                  //       titleSize: UISizes.font.sp14,
-                  //       fontWeight: FontWeight.w400,
-                  //     );
-                  //   },
-                  // ),
-                  UIText(
-                    title: "Vui lòng đăng nhập để sử dụng dịch vụ!",
-                    titleSize: UISizes.font.sp14,
-                    titleColor: UIColors.black,
-                    fontWeight: FontWeight.w400,
-                    // decoration: TextDecoration.underline,
-                  ),
+                            if (isLoading) {
+                              return LoadingSkeleton(
+                                height: UISizes.height.h22,
+                                width: UISizes.width.w173,
+                              );
+                            }
+                            return UIText(
+                              title: profile?.email ?? Constants.kEmpty,
+                              titleColor: UIColors.text,
+                              titleSize: UISizes.font.sp14,
+                              fontWeight: FontWeight.w400,
+                            );
+                          },
+                        )
+                      : UIText(
+                          title: "Vui lòng đăng nhập để sử dụng dịch vụ!",
+                          titleSize: UISizes.font.sp14,
+                          titleColor: UIColors.black,
+                          fontWeight: FontWeight.w400,
+                          // decoration: TextDecoration.underline,
+                        ),
                   SizedBox(height: UISizes.height.h12),
                   UIText(
                     title: "Trở thành đối tác của Family Health!",
@@ -254,7 +261,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   UINavigationLabel(
                     icon: UISvgs.logoutSvg,
                     title: context.logout,
-                    onPressed: logout,
+                    onPressed: logoutHoang,
                     hasBottomBorder: true,
                   ),
                   UINavigationLabel(
@@ -291,7 +298,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   }
 
   @override
-  void logout() {
+  void logoutHoang() {
     LogoutConfirmDialog()
       ..initialize(context: context)
       ..delegate = this
