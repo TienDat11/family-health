@@ -27,6 +27,8 @@ class UIImages {
   static const String walletIcon = "assets/images/ic_wallet.png";
   static const String walletBanner = "assets/images/banner_wallet.png";
   static const String defaultImage = "assets/images/image_default.png";
+  static const String accumulateBackground = "assets/images/bg_accumulate.png";
+  static const String dottedLine = "assets/images/dotted_line.png";
 
   // technician
   static const String walletManagement = "assets/images/wallet_management.png";

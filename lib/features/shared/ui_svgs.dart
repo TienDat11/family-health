@@ -79,6 +79,9 @@ class UISvgs {
   static const String directRight = "assets/svgs/direct_right.svg";
   static const String system = "assets/svgs/system.svg";
   static const String shield = "assets/svgs/shield.svg";
+  static const String greenDoubleCheck = "assets/svgs/green_double_check.svg";
+  static const String redXClose = "assets/svgs/red_x_close.svg";
+  static const String coin = "assets/svgs/coin.svg";
 
   // Country Flag
   static const String vi = "assets/svgs/vi.svg";

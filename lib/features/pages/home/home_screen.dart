@@ -56,14 +56,16 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: BlocSelector<HomeBloc, HomeState, UserModel?>(
-        selector: (state) => state.profile,
-        builder: (context, profile) {
+      header: BlocConsumer<HomeBloc, HomeState>(
+        listener: (context, state) => state.isInitialLoading,
+        builder: (_, state) {
           return CommonHeader<HomeBloc>(
-            profile: profile,
+            profile: state.profile,
+            accumulate: state.accumulate,
             onOpenCart: openCartScreen,
             onOpenNotification: openNotificationScreen,
           );
+          ;
         },
       ),
       body: Column(

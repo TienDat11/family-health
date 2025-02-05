@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:glasses/data/datasources/local/database_helper.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
+import 'package:glasses/data/repositories/accumulate_repository_impl.dart';
 import 'package:glasses/data/repositories/address_repository_impl.dart';
 import 'package:glasses/data/repositories/auth_repository_impl.dart';
 import 'package:glasses/data/repositories/banner_repository_impl.dart';
@@ -14,6 +15,7 @@ import 'package:glasses/data/repositories/chat_repository_imp.dart';
 import 'package:glasses/data/repositories/storage_repository_impl.dart';
 import 'package:glasses/data/repositories/profile_repository_impl.dart';
 import 'package:glasses/data/repositories/voucher_repository_impl.dart';
+import 'package:glasses/domain/repositories/accumulate_repository.dart';
 import 'package:glasses/domain/repositories/address_repository.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/domain/repositories/banner_repository.dart';
@@ -99,5 +101,9 @@ Future<void> setupDataLocator() async {
 
   dataLocator.registerLazySingleton<VoucherRepository>(() {
     return VoucherRepositoryImpl(client: dataLocator());
+  });
+
+  dataLocator.registerLazySingleton<AccumulateRepository>(() {
+    return AccumulateRepositoryImpl(client: dataLocator());
   });
 }
