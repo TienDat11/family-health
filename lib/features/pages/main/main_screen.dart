@@ -12,7 +12,12 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+
+mixin DialogLoginMixin {
+  void requestLogin();
+}
 
 @RoutePage()
 class MainScreen extends StatefulWidget {
@@ -22,12 +27,15 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
   late CartBloc _cartBloc;
   late StorageRepository _storage;
   late UserType _userType;
+  late final StorageRepository localStorage;
+
   @override
   void initState() {
+    localStorage = featureLocator.get<StorageRepository>();
     _cartBloc = featureLocator.get<CartBloc>();
     _storage = dataLocator.get<StorageRepository>();
     super.initState();
@@ -125,7 +133,19 @@ class _MainScreenState extends State<MainScreen> {
               fontWeight: FontWeight.w400,
               color: UIColors.title,
             ),
-            onTap: tabRouter.setActiveIndex,
+            // onTap: tabRouter.setActiveIndex,
+            onTap: (index) {
+              if (localStorage.getAccessToken() == null ||
+                  localStorage.getAccessToken()!.isEmpty) {
+                if (index == 2 || index == 3) {
+                  requestLogin();
+                } else {
+                  tabRouter.setActiveIndex(index);
+                }
+              } else {
+                tabRouter.setActiveIndex(index);
+              }
+            },
             currentIndex: tabRouter.activeIndex,
             items: <BottomNavigationBarItem>[
               BottomNavigationBarItem(
@@ -158,5 +178,12 @@ class _MainScreenState extends State<MainScreen> {
         },
       ),
     );
+  }
+
+  @override
+  void requestLogin() {
+    SkipDialog()
+      ..initialize(context: context)
+      ..show();
   }
 }

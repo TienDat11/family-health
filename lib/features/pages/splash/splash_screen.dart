@@ -187,6 +187,15 @@ class _SplashScreenState extends State<SplashScreen>
                                 titleColor: UIColors.white,
                               ),
                             ),
+                            SizedBox(height: UISizes.height.h16),
+                            UIOutlinedButton(
+                              onPressed: onSkipPressed,
+                              isFullWidth: true,
+                              child: UIText(
+                                title: "Bỏ qua",
+                                titleColor: UIColors.white,
+                              ),
+                            ),
                           ],
                         );
                       },
@@ -209,6 +218,11 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void onRegisterPressed() {
     AutoRouter.of(context).push(const UserTypeRoute());
+  }
+
+  @override
+  void onSkipPressed() {
+    AutoRouter.of(context).push(const HomeRoute());
   }
 
   @override

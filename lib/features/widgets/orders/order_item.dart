@@ -152,11 +152,15 @@ class OrderItem extends StatelessWidget
               ),
               child: Row(
                 children: [
-                  UIText(
-                    title: entity.title.toUpperCase(),
-                    titleColor: UIColors.white,
-                    fontWeight: FontWeight.w600,
-                    titleSize: UISizes.font.sp16,
+                  Expanded(
+                    child: UIText(
+                      maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      title: entity.title.toUpperCase(),
+                      titleColor: UIColors.white,
+                      fontWeight: FontWeight.w600,
+                      titleSize: UISizes.font.sp16,
+                    ),
                   ),
                   const Spacer(),
                   GestureDetector(

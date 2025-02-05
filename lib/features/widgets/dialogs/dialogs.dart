@@ -21,6 +21,7 @@ import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/entities/user_bank_entity.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/domain/repositories/province_repository.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/pages/payment-method/widgets/payment_method_item_widget.dart';
@@ -52,6 +53,7 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:uuid/uuid.dart';
 
+part 'skip_dialog.dart';
 part 'wrong_otp_dialog.dart';
 part 'succeed_reset_password_dialog.dart';
 part 'order_cancel_request_dialog.dart';

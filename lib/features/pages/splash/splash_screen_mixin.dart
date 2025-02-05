@@ -4,4 +4,5 @@ mixin SplashScreenMixin {
   void onNavigateToMainScreen();
   void onLoginPressed();
   void onRegisterPressed();
+  void onSkipPressed();
 }

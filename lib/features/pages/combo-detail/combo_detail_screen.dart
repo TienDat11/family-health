@@ -2,7 +2,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
@@ -10,6 +12,7 @@ import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart'
 import 'package:glasses/features/pages/combo-detail/widgets/combo_basic_info_widget.dart';
 import 'package:glasses/features/pages/combo-detail/widgets/combo_detail_footer_widget.dart';
 import 'package:glasses/features/pages/combo-detail/widgets/combo_service_package_widget.dart';
+import 'package:glasses/features/pages/main/main_screen.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_promotion_widget.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_review_widget.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_serve_time.dart';
@@ -19,6 +22,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 
 mixin ComboDetailScreenInterface {
@@ -41,14 +45,19 @@ class ComboDetailScreen extends StatefulWidget {
 }
 
 class _ComboDetailScreenState extends State<ComboDetailScreen>
-    with ComboDetailScreenInterface, ChooseComboPackageDialogDelegate {
+    with
+        ComboDetailScreenInterface,
+        ChooseComboPackageDialogDelegate,
+        DialogLoginMixin {
   late ComboDetailBloc _bloc;
   late CartBloc _cartBloc;
+  late StorageRepository _storage;
 
   @override
   void initState() {
     _bloc = featureLocator.get<ComboDetailBloc>();
     _cartBloc = featureLocator.get<CartBloc>();
+    _storage = dataLocator.get<StorageRepository>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(FetchComboDetailEvent(id: widget.id));
@@ -171,6 +180,10 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
   }
 
   void purchaseCombo(ComboEntity entity) {
+    if (_storage.getAccessToken().isNullOrEmpty) {
+      requestLogin();
+      return;
+    }
     ChooseComboPackageDialog(bloc: _bloc)
       ..delegate = this
       ..initialize(context: context)
@@ -180,6 +193,10 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
 
   @override
   void addComboToCart(ComboEntity entity) {
+    if (_storage.getAccessToken().isNullOrEmpty) {
+      requestLogin();
+      return;
+    }
     final PackageComboEntity? selected = _bloc.state.selectedPackage;
     List<PackageComboEntity> items = [];
     if (selected != null) {
@@ -212,6 +229,10 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
 
   @override
   void checkoutCombo(ComboEntity entity) {
+    if (_storage.getAccessToken().isNullOrEmpty) {
+      requestLogin();
+      return;
+    }
     final PackageComboEntity? selected = _bloc.state.selectedPackage;
     List<PackageComboEntity> items = [];
     if (selected != null) {
@@ -256,5 +277,12 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
   @override
   void onPackageServiceItemSelect(String id) {
     // _cartBloc.add(SelectedPackageEvent(id: id));
+  }
+
+  @override
+  void requestLogin() {
+    SkipDialog()
+      ..initialize(context: context)
+      ..show();
   }
 }
