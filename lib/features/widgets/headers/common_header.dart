@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -7,6 +8,7 @@ import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -78,52 +80,76 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                 direction: Axis.vertical,
                 runSpacing: UISizes.height.h4,
                 children: [
-                  BlocSelector<B, BaseBlocState, bool>(
-                    selector: (state) => state.isInitialLoading,
-                    builder: (_, isLoading) {
-                      if (isLoading) {
-                        return LoadingSkeleton(
-                          height: UISizes.height.h24,
-                          width: UISizes.width.w174,
+                  if (profile != null) ...[
+                    BlocSelector<B, BaseBlocState, bool>(
+                      selector: (state) => state.isInitialLoading,
+                      builder: (_, isLoading) {
+                        if (isLoading) {
+                          return LoadingSkeleton(
+                            height: UISizes.height.h24,
+                            width: UISizes.width.w174,
+                          );
+                        }
+                        return UIText(
+                          title: "Hi, ${profile?.fullName}",
+                          titleColor: UIColors.text,
+                          titleSize: UISizes.font.sp16,
+                          fontWeight: FontWeight.w800,
                         );
-                      }
-                      return UIText(
-                        title: "Hi, ${profile?.fullName}",
-                        titleColor: UIColors.text,
+                      },
+                    ),
+                    Row(
+                      children: [
+                        UIText(
+                          title: "Mã giới thiệu: ",
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp12,
+                          fontWeight: FontWeight.w400,
+                        ),
+                        BlocSelector<B, BaseBlocState, bool>(
+                          selector: (state) => state.isInitialLoading,
+                          builder: (_, isLoading) {
+                            if (isLoading) {
+                              return LoadingSkeleton(
+                                height: UISizes.height.h16,
+                                width: UISizes.width.w48,
+                              );
+                            }
+                            return UIText(
+                              title:
+                                  accumulate?.referralCode ?? Constants.kEmpty,
+                              titleColor: UIColors.primaryColor,
+                              titleSize: UISizes.font.sp12,
+                              fontWeight: FontWeight.w400,
+                            );
+                          },
+                        ),
+                        SizedBox(width: UISizes.width.w4),
+                        SvgPicture.asset(UISvgs.clipboardsSvg)
+                      ],
+                    )
+                  ],
+                  if (profile == null) ...[
+                    GestureDetector(
+                      onTap: () {
+                        AutoRouter.of(context).push(const SignInRoute());
+                      },
+                      child: UIText(
+                        title: "Đăng nhập ngay!",
+                        titleColor: UIColors.primary,
                         titleSize: UISizes.font.sp16,
                         fontWeight: FontWeight.w800,
-                      );
-                    },
-                  ),
-                  Row(
-                    children: [
-                      UIText(
-                        title: "Mã giới thiệu: ",
-                        titleColor: UIColors.title,
-                        titleSize: UISizes.font.sp12,
-                        fontWeight: FontWeight.w400,
+                        decoration: TextDecoration.underline,
                       ),
-                      BlocSelector<B, BaseBlocState, bool>(
-                        selector: (state) => state.isInitialLoading,
-                        builder: (_, isLoading) {
-                          if (isLoading) {
-                            return LoadingSkeleton(
-                              height: UISizes.height.h16,
-                              width: UISizes.width.w48,
-                            );
-                          }
-                          return UIText(
-                            title: accumulate?.referralCode ?? Constants.kEmpty,
-                            titleColor: UIColors.primaryColor,
-                            titleSize: UISizes.font.sp12,
-                            fontWeight: FontWeight.w400,
-                          );
-                        },
-                      ),
-                      SizedBox(width: UISizes.width.w4),
-                      SvgPicture.asset(UISvgs.clipboardsSvg)
-                    ],
-                  )
+                    ),
+                    UIText(
+                      title: "Đăng nhập để sử dụng dịch vụ",
+                      titleColor: UIColors.title,
+                      titleSize: UISizes.font.sp12,
+                      fontWeight: FontWeight.w400,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ],
                 ],
               ),
             ),

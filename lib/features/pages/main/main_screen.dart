@@ -15,8 +15,8 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
-mixin DiglogLoginMixin {
-  void logout();
+mixin DialogLoginMixin {
+  void requestLogin();
 }
 
 @RoutePage()
@@ -27,8 +27,7 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen>
-    with DiglogLoginMixin, SkipDialogDelegate {
+class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
   late CartBloc _cartBloc;
   late StorageRepository _storage;
   late UserType _userType;
@@ -139,7 +138,7 @@ class _MainScreenState extends State<MainScreen>
               if (localStorage.getAccessToken() == null ||
                   localStorage.getAccessToken()!.isEmpty) {
                 if (index == 2 || index == 3) {
-                  logout();
+                  requestLogin();
                 } else {
                   tabRouter.setActiveIndex(index);
                 }
@@ -182,13 +181,9 @@ class _MainScreenState extends State<MainScreen>
   }
 
   @override
-  void logout() {
+  void requestLogin() {
     SkipDialog()
       ..initialize(context: context)
-      ..delegate = this
       ..show();
   }
-
-  @override
-  void onLogout() {}
 }

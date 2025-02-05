@@ -4,11 +4,14 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
+import 'package:glasses/features/pages/main/main_screen.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_basic_info_widget.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_detail_footer_widget.dart';
@@ -22,6 +25,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 import 'package:uuid/uuid.dart';
 
@@ -48,14 +52,17 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
     with
         ServiceDetailScreenInterface,
         CartServiceItemSelectPackageDialogDelegate,
-        CartServiceItemTimeDialogDelegate {
+        CartServiceItemTimeDialogDelegate,
+        DialogLoginMixin {
   late ServiceDetailBloc _bloc;
   late CartBloc _cartBloc;
+  late StorageRepository _storage;
 
   @override
   void initState() {
     _bloc = featureLocator.get<ServiceDetailBloc>();
     _cartBloc = featureLocator.get<CartBloc>();
+    _storage = dataLocator.get<StorageRepository>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(FetchServiceDetailEvent(id: widget.id));
@@ -193,6 +200,10 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
   }
 
   void purchaseCombo(ServiceEntity entity) {
+    if (_storage.getAccessToken().isNullOrEmpty) {
+      requestLogin();
+      return;
+    }
     if (_bloc.state.selectedPackages.isEmpty) {
       ToastUtils.show(context, message: "Vui lòng chọn dịch vụ.");
       return;
@@ -253,6 +264,10 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
   }
 
   void addComboToCart(ServiceEntity entity) {
+    if (_storage.getAccessToken().isNullOrEmpty) {
+      requestLogin();
+      return;
+    }
     if (_bloc.state.selectedPackages.isEmpty) {
       ToastUtils.show(context, message: "Vui lòng chọn dịch vụ.");
       return;
@@ -319,5 +334,12 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
     }
     entity.selectedOptions = options;
     _cartBloc.add(UpdateCartItemEvent(entity: entity));
+  }
+
+  @override
+  void requestLogin() {
+    SkipDialog()
+      ..initialize(context: context)
+      ..show();
   }
 }

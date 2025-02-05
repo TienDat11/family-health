@@ -1,12 +1,6 @@
 part of 'dialogs.dart';
 
-mixin SkipDialogDelegate {
-  void onLogout();
-}
-
 class SkipDialog extends BaseDialog {
-  SkipDialogDelegate? delegate;
-
   @override
   Dialog build(BuildContext context) {
     return Dialog(
@@ -56,6 +50,7 @@ class SkipDialog extends BaseDialog {
                 Flexible(
                   child: UIFullFillButton(
                     onPressed: () {
+                      context.router.popForced();
                       AutoRouter.of(context).push(const SignInRoute());
                     },
                     isFullWidth: true,
