@@ -113,7 +113,26 @@ class _ProfileScreenState extends State<ProfileScreen>
                     ),
                   ),
                   SizedBox(height: UISizes.height.h16),
-                  if (localStorage.getAccessToken() != null)
+                  if (localStorage.getAccessToken() == null ||
+                      localStorage.getAccessToken()!.isEmpty)
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: UISizes.square.r100,
+                        // vertical: UISizes.square.r14,
+                      ),
+                      child: UIFullFillButton(
+                        onPressed: onLoginPressed,
+                        isFullWidth: true,
+                        isEnabled: true,
+                        backgroundColor: UIColors.primary,
+                        child: UIText(
+                          title: "Đăng nhập ngay!",
+                          titleColor: UIColors.white,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    )
+                  else
                     BlocSelector<ProfileBloc, ProfileState, UserModel?>(
                       selector: (state) => state.profile,
                       builder: (context, profile) {
@@ -133,56 +152,40 @@ class _ProfileScreenState extends State<ProfileScreen>
                           fontWeight: FontWeight.w700,
                         );
                       },
+                    ),
+                  SizedBox(height: UISizes.height.h16),
+                  if (localStorage.getAccessToken() == null ||
+                      localStorage.getAccessToken()!.isEmpty)
+                    UIText(
+                      title: "Vui lòng đăng nhập để sử dụng dịch vụ!",
+                      titleSize: UISizes.font.sp14,
+                      titleColor: UIColors.black,
+                      fontWeight: FontWeight.w400,
+                      // decoration: TextDecoration.underline,
                     )
                   else
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: UISizes.square.r100,
-                        vertical: UISizes.square.r14,
-                      ),
-                      child: UIFullFillButton(
-                        onPressed: onLoginPressed,
-                        isFullWidth: true,
-                        isEnabled: true,
-                        backgroundColor: UIColors.primary,
-                        child: UIText(
-                          title: "Đăng nhập ngay!",
-                          titleColor: UIColors.white,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  SizedBox(height: UISizes.height.h4),
-                  localStorage.getAccessToken() != null
-                      ? BlocSelector<ProfileBloc, ProfileState, UserModel?>(
-                          selector: (state) => state.profile,
-                          builder: (context, profile) {
-                            final isLoading =
-                                context.select<ProfileBloc, bool>((b) {
-                              return b.state.isInitialLoading;
-                            });
+                    BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                      selector: (state) => state.profile,
+                      builder: (context, profile) {
+                        final isLoading =
+                            context.select<ProfileBloc, bool>((b) {
+                          return b.state.isInitialLoading;
+                        });
 
-                            if (isLoading) {
-                              return LoadingSkeleton(
-                                height: UISizes.height.h22,
-                                width: UISizes.width.w173,
-                              );
-                            }
-                            return UIText(
-                              title: profile?.email ?? Constants.kEmpty,
-                              titleColor: UIColors.text,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w400,
-                            );
-                          },
-                        )
-                      : UIText(
-                          title: "Vui lòng đăng nhập để sử dụng dịch vụ!",
+                        if (isLoading) {
+                          return LoadingSkeleton(
+                            height: UISizes.height.h22,
+                            width: UISizes.width.w173,
+                          );
+                        }
+                        return UIText(
+                          title: profile?.email ?? Constants.kEmpty,
+                          titleColor: UIColors.text,
                           titleSize: UISizes.font.sp14,
-                          titleColor: UIColors.black,
                           fontWeight: FontWeight.w400,
-                          // decoration: TextDecoration.underline,
-                        ),
+                        );
+                      },
+                    ),
                   SizedBox(height: UISizes.height.h12),
                   UIText(
                     title: "Trở thành đối tác của Family Health!",
@@ -198,78 +201,102 @@ class _ProfileScreenState extends State<ProfileScreen>
               padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
               child: Column(
                 children: [
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.accountSettingSvg,
-                    title: context.accountSettings,
-                    onNavigate: () {
-                      context.router.push(const ProfileSettingsRoute());
-                    },
-                  ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.comboManagementSvg,
-                  //   title: context.monthlyCombo,
-                  //   onNavigate: () {},
-                  // ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.paymentManagementSvg,
-                  //   title: context.paymentManagement,
-                  //   onNavigate: () {
-                  //     context.router.push(const ProfilePaymentMethodRoute());
-                  //   },
-                  // ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.familyHealthWalletSvg,
-                  //   title: context.familyHealthWallet,
-                  //   onNavigate: () {
-                  //     context.router.push(const FamilyWalletRoute());
-                  //   },
-                  // ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.savedManagementSvg,
-                  //   title: context.saved,
-                  //   onNavigate: () {
-                  //     context.router.push(const FavoriteRoute());
-                  //   },
-                  // ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.transactionHistoriesSvg,
-                  //   title: context.transactionHistories,
-                  //   onNavigate: () {
-                  //     context.router.push(const HistoriesTransactionRoute());
-                  //   },
-                  // ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.accumulatedPointSvg,
-                  //   title: context.accumulatedPoints,
-                  //   onNavigate: () {},
-                  // ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.voucherManagementSvg,
-                  //   title: context.voucherManagement,
-                  //   onNavigate: () {},
-                  // ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.luckyManagementSvg,
-                  //   title: context.luckyNumberManagement,
-                  //   onNavigate: () {},
-                  // ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.commissionPolicySvg,
-                  //   title: context.commissionPolicy,
-                  //   onNavigate: () {},
-                  // ),
-                  UINavigationLabel(
-                    icon: UISvgs.logoutSvg,
-                    title: context.logout,
-                    onPressed: logoutHoang,
-                    hasBottomBorder: true,
-                  ),
-                  UINavigationLabel(
-                    icon: UISvgs.deleteSvg,
-                    title: "Rời hội",
-                    onPressed: withdraw,
-                    hasBottomBorder: false,
-                  ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.accountSettingSvg,
+                      title: context.accountSettings,
+                      onNavigate: () {
+                        context.router.push(const ProfileSettingsRoute());
+                      },
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.comboManagementSvg,
+                      title: context.monthlyCombo,
+                      onNavigate: () {},
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.paymentManagementSvg,
+                      title: context.paymentManagement,
+                      onNavigate: () {
+                        context.router.push(const ProfilePaymentMethodRoute());
+                      },
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.familyHealthWalletSvg,
+                      title: context.familyHealthWallet,
+                      onNavigate: () {
+                        context.router.push(const FamilyWalletRoute());
+                      },
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.savedManagementSvg,
+                      title: context.saved,
+                      onNavigate: () {
+                        context.router.push(const FavoriteRoute());
+                      },
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.transactionHistoriesSvg,
+                      title: context.transactionHistories,
+                      onNavigate: () {
+                        context.router.push(const HistoriesTransactionRoute());
+                      },
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.accumulatedPointSvg,
+                      title: context.accumulatedPoints,
+                      onNavigate: () {},
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.voucherManagementSvg,
+                      title: context.voucherManagement,
+                      onNavigate: () {},
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.luckyManagementSvg,
+                      title: context.luckyNumberManagement,
+                      onNavigate: () {},
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel.navigate(
+                      icon: UISvgs.commissionPolicySvg,
+                      title: context.commissionPolicy,
+                      onNavigate: () {},
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel(
+                      icon: UISvgs.logoutSvg,
+                      title: context.logout,
+                      onPressed: logoutHoang,
+                      hasBottomBorder: true,
+                    ),
+                  if (localStorage.getAccessToken() != null &&
+                      localStorage.getAccessToken()!.isNotEmpty)
+                    UINavigationLabel(
+                      icon: UISvgs.deleteSvg,
+                      title: "Rời hội",
+                      onPressed: withdraw,
+                      hasBottomBorder: false,
+                    ),
                 ],
               ),
             ),
