@@ -208,11 +208,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                   //     context.router.push(const HistoriesTransactionRoute());
                   //   },
                   // ),
-                  // UINavigationLabel.navigate(
-                  //   icon: UISvgs.accumulatedPointSvg,
-                  //   title: context.accumulatedPoints,
-                  //   onNavigate: () {},
-                  // ),
+                  UINavigationLabel.navigate(
+                    icon: UISvgs.accumulatedPointSvg,
+                    title: context.accumulatedPoints,
+                    onNavigate: () {
+                      context.router.push(const AccumulatedPointRoute());
+                    },
+                  ),
                   // UINavigationLabel.navigate(
                   //   icon: UISvgs.voucherManagementSvg,
                   //   title: context.voucherManagement,

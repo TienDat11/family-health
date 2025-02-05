@@ -96,6 +96,8 @@ dev_dependencies:
   path_provider: ^2.1.5
 
   toastification: ^2.3.0
+  # qr generate => https://pub.dev/packages/qr_flutter
+  qr_flutter: ^4.1.0
 
 flutter:
   generate: true

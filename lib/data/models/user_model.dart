@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:glasses/domain/entities/user_entity.dart';
 
 part 'user_model.freezed.dart';
 part 'user_model.g.dart';
@@ -24,4 +25,15 @@ class UserModel with _$UserModel {
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
       _$UserModelFromJson(json);
+}
+
+extension UserModelExtension on UserModel {
+  UserEntity toEntity() {
+    return UserEntity(
+      id: id,
+      fullName: fullName,
+      phoneNumber: phone,
+      avatar: avatar,
+    );
+  }
 }

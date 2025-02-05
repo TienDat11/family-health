@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/domain_locator.dart';
+import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/chat/bloc/chat_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
@@ -43,6 +44,7 @@ void setupFeatureLocator() {
       fetchPackages: domainLocator(),
       fetchCombos: domainLocator(),
       fetchTechnicians: domainLocator(),
+      fetchReferralCode: domainLocator(),
     ),
   );
 
@@ -229,4 +231,11 @@ void setupFeatureLocator() {
       fetchTechnicians: domainLocator(),
     ),
   );
+
+  featureLocator.registerLazySingleton<AccumulatePointBloc>(() {
+    return AccumulatePointBloc(
+      fetchReferralCode: domainLocator(),
+      localStorage: dataLocator(),
+    );
+  });
 }
