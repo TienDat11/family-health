@@ -12,6 +12,8 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/buttons/app_button_style.dart';
+import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
@@ -107,51 +109,72 @@ class _ProfileScreenState extends State<ProfileScreen>
                       ],
                     ),
                   ),
-                  SizedBox(height: UISizes.height.h16),
-                  BlocSelector<ProfileBloc, ProfileState, UserModel?>(
-                    selector: (state) => state.profile,
-                    builder: (context, profile) {
-                      final isLoading = context.select<ProfileBloc, bool>((b) {
-                        return b.state.isInitialLoading;
-                      });
-
-                      if (isLoading) {
-                        return LoadingSkeleton(
-                          height: UISizes.height.h28,
-                          width: UISizes.width.w88,
-                        );
-                      }
-
-                      return UIText(
-                        title: profile?.fullName ?? Constants.kEmpty,
-                        titleColor: UIColors.text,
-                        titleSize: UISizes.font.sp18,
-                        fontWeight: FontWeight.w700,
-                      );
-                    },
+                  // SizedBox(height: UISizes.height.h16),
+                  // BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                  //   selector: (state) => state.profile,
+                  //   builder: (context, profile) {
+                  //     final isLoading = context.select<ProfileBloc, bool>((b) {
+                  //       return b.state.isInitialLoading;
+                  //     });
+                  //     if (isLoading) {
+                  //       return LoadingSkeleton(
+                  //         height: UISizes.height.h28,
+                  //         width: UISizes.width.w88,
+                  //       );
+                  //     }
+                  //     return UIText(
+                  //       title: profile?.fullName ?? Constants.kEmpty,
+                  //       titleColor: UIColors.text,
+                  //       titleSize: UISizes.font.sp18,
+                  //       fontWeight: FontWeight.w700,
+                  //     );
+                  //   },
+                  // ),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: UISizes.square.r100,
+                      vertical: UISizes.square.r14,
+                    ),
+                    child: UIFullFillButton(
+                      onPressed: onLoginPressed,
+                      isFullWidth: true,
+                      isEnabled: true,
+                      backgroundColor: UIColors.primary,
+                      child: UIText(
+                        title: "Đăng nhập ngay!",
+                        titleColor: UIColors.white,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ),
                   SizedBox(height: UISizes.height.h4),
-                  BlocSelector<ProfileBloc, ProfileState, UserModel?>(
-                    selector: (state) => state.profile,
-                    builder: (context, profile) {
-                      final isLoading = context.select<ProfileBloc, bool>((b) {
-                        return b.state.isInitialLoading;
-                      });
+                  // BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                  //   selector: (state) => state.profile,
+                  //   builder: (context, profile) {
+                  //     final isLoading = context.select<ProfileBloc, bool>((b) {
+                  //       return b.state.isInitialLoading;
+                  //     });
 
-                      if (isLoading) {
-                        return LoadingSkeleton(
-                          height: UISizes.height.h22,
-                          width: UISizes.width.w173,
-                        );
-                      }
-
-                      return UIText(
-                        title: profile?.email ?? Constants.kEmpty,
-                        titleColor: UIColors.text,
-                        titleSize: UISizes.font.sp14,
-                        fontWeight: FontWeight.w400,
-                      );
-                    },
+                  //     if (isLoading) {
+                  //       return LoadingSkeleton(
+                  //         height: UISizes.height.h22,
+                  //         width: UISizes.width.w173,
+                  //       );
+                  //     }
+                  //     return UIText(
+                  //       title: profile?.email ?? Constants.kEmpty,
+                  //       titleColor: UIColors.text,
+                  //       titleSize: UISizes.font.sp14,
+                  //       fontWeight: FontWeight.w400,
+                  //     );
+                  //   },
+                  // ),
+                  UIText(
+                    title: "Vui lòng đăng nhập để sử dụng dịch vụ!",
+                    titleSize: UISizes.font.sp14,
+                    titleColor: UIColors.black,
+                    fontWeight: FontWeight.w400,
+                    // decoration: TextDecoration.underline,
                   ),
                   SizedBox(height: UISizes.height.h12),
                   UIText(
@@ -208,13 +231,11 @@ class _ProfileScreenState extends State<ProfileScreen>
                   //     context.router.push(const HistoriesTransactionRoute());
                   //   },
                   // ),
-                  UINavigationLabel.navigate(
-                    icon: UISvgs.accumulatedPointSvg,
-                    title: context.accumulatedPoints,
-                    onNavigate: () {
-                      context.router.push(const AccumulatedPointRoute());
-                    },
-                  ),
+                  // UINavigationLabel.navigate(
+                  //   icon: UISvgs.accumulatedPointSvg,
+                  //   title: context.accumulatedPoints,
+                  //   onNavigate: () {},
+                  // ),
                   // UINavigationLabel.navigate(
                   //   icon: UISvgs.voucherManagementSvg,
                   //   title: context.voucherManagement,
@@ -249,6 +270,10 @@ class _ProfileScreenState extends State<ProfileScreen>
         ),
       ),
     );
+  }
+
+  void onLoginPressed() {
+    AutoRouter.of(context).push(const SignInRoute());
   }
 
   @override
