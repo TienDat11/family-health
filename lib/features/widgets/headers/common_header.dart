@@ -80,76 +80,79 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                 direction: Axis.vertical,
                 runSpacing: UISizes.height.h4,
                 children: [
-                  if (profile != null) ...[
-                    BlocSelector<B, BaseBlocState, bool>(
-                      selector: (state) => state.isInitialLoading,
-                      builder: (_, isLoading) {
-                        if (isLoading) {
-                          return LoadingSkeleton(
-                            height: UISizes.height.h24,
-                            width: UISizes.width.w174,
-                          );
-                        }
-                        return UIText(
-                          title: "Hi, ${profile?.fullName}",
-                          titleColor: UIColors.text,
-                          titleSize: UISizes.font.sp16,
-                          fontWeight: FontWeight.w800,
+                  BlocSelector<B, BaseBlocState, bool>(
+                    selector: (state) => state.isInitialLoading,
+                    builder: (_, isLoading) {
+                      if (isLoading) {
+                        return LoadingSkeleton(
+                          height: UISizes.height.h24,
+                          width: UISizes.width.w174,
                         );
-                      },
-                    ),
-                    Row(
-                      children: [
-                        UIText(
-                          title: "Mã giới thiệu: ",
+                      }
+
+                      if (profile == null) {
+                        return GestureDetector(
+                          onTap: () {
+                            AutoRouter.of(context).push(const SignInRoute());
+                          },
+                          child: UIText(
+                            title: "Đăng nhập ngay!",
+                            titleColor: UIColors.primary,
+                            titleSize: UISizes.font.sp16,
+                            fontWeight: FontWeight.w800,
+                            decoration: TextDecoration.underline,
+                          ),
+                        );
+                      }
+
+                      return UIText(
+                        title: "Hi, ${profile?.fullName}",
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp16,
+                        fontWeight: FontWeight.w800,
+                      );
+                    },
+                  ),
+                  BlocSelector<B, BaseBlocState, bool>(
+                    selector: (state) => state.isInitialLoading,
+                    builder: (_, isLoading) {
+                      if (isLoading) {
+                        return LoadingSkeleton(
+                          height: UISizes.height.h16,
+                          width: UISizes.width.w48,
+                        );
+                      }
+
+                      if (profile == null) {
+                        return UIText(
+                          title: "Đăng nhập để sử dụng dịch vụ",
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w400,
-                        ),
-                        BlocSelector<B, BaseBlocState, bool>(
-                          selector: (state) => state.isInitialLoading,
-                          builder: (_, isLoading) {
-                            if (isLoading) {
-                              return LoadingSkeleton(
-                                height: UISizes.height.h16,
-                                width: UISizes.width.w48,
-                              );
-                            }
-                            return UIText(
-                              title:
-                                  accumulate?.referralCode ?? Constants.kEmpty,
-                              titleColor: UIColors.primaryColor,
-                              titleSize: UISizes.font.sp12,
-                              fontWeight: FontWeight.w400,
-                            );
-                          },
-                        ),
-                        SizedBox(width: UISizes.width.w4),
-                        SvgPicture.asset(UISvgs.clipboardsSvg)
-                      ],
-                    )
-                  ],
-                  if (profile == null) ...[
-                    GestureDetector(
-                      onTap: () {
-                        AutoRouter.of(context).push(const SignInRoute());
-                      },
-                      child: UIText(
-                        title: "Đăng nhập ngay!",
-                        titleColor: UIColors.primary,
-                        titleSize: UISizes.font.sp16,
-                        fontWeight: FontWeight.w800,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
-                    UIText(
-                      title: "Đăng nhập để sử dụng dịch vụ",
-                      titleColor: UIColors.title,
-                      titleSize: UISizes.font.sp12,
-                      fontWeight: FontWeight.w400,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ],
+                          fontStyle: FontStyle.italic,
+                        );
+                      }
+
+                      return Row(
+                        children: [
+                          UIText(
+                            title: "Mã giới thiệu: ",
+                            titleColor: UIColors.title,
+                            titleSize: UISizes.font.sp12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          UIText(
+                            title: accumulate?.referralCode ?? Constants.kEmpty,
+                            titleColor: UIColors.primaryColor,
+                            titleSize: UISizes.font.sp12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          SizedBox(width: UISizes.width.w4),
+                          SvgPicture.asset(UISvgs.clipboardsSvg)
+                        ],
+                      );
+                    },
+                  ),
                 ],
               ),
             ),

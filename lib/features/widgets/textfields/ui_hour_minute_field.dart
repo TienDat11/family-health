@@ -21,13 +21,13 @@ class UiHourMinuteField extends StatefulWidget {
 }
 
 class _UiHourMinuteFieldState extends State<UiHourMinuteField> {
-  int _hour = 0;
-  int _minute = 0;
+  int? _hour;
+  int? _minute;
   @override
   void initState() {
     super.initState();
-    _hour = widget.hour ?? 0;
-    _minute = widget.minute ?? 0;
+    _hour = widget.hour;
+    _minute = widget.minute;
   }
 
   @override
@@ -56,7 +56,7 @@ class _UiHourMinuteFieldState extends State<UiHourMinuteField> {
               child: Row(
                 children: [
                   UIText(
-                    title: _hour.toString().padLeft(2, '0'),
+                    title: _getHour(_hour),
                     titleColor: UIColors.text,
                     fontWeight: FontWeight.w500,
                     titleSize: UISizes.font.sp16,
@@ -70,7 +70,7 @@ class _UiHourMinuteFieldState extends State<UiHourMinuteField> {
                     lineHeight: 1.0,
                   ),
                   UIText(
-                    title: _minute.toString().padLeft(2, '0'),
+                    title: _getMinute(_minute),
                     titleColor: UIColors.text,
                     fontWeight: FontWeight.w500,
                     titleSize: UISizes.font.sp16,
@@ -97,6 +97,20 @@ class _UiHourMinuteFieldState extends State<UiHourMinuteField> {
     );
   }
 
+  String _getHour(int? hour) {
+    if (hour != null) {
+      return hour.toString().padLeft(2, '0');
+    }
+    return '--';
+  }
+
+  String _getMinute(int? minute) {
+    if (minute != null) {
+      return minute.toString().padLeft(2, '0');
+    }
+    return '--';
+  }
+
   void _showHourPicker() {
     showTimePicker(
       initialTime: TimeOfDay.now(),
@@ -106,7 +120,7 @@ class _UiHourMinuteFieldState extends State<UiHourMinuteField> {
         _hour = time.hour;
         _minute = time.minute;
         setState(() {});
-        widget.onChanged?.call(_hour, _minute);
+        widget.onChanged?.call(_hour!, _minute!);
       }
     });
   }

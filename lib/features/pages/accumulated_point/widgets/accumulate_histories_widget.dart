@@ -6,6 +6,7 @@ import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
 import 'package:glasses/features/pages/accumulated_point/widgets/phone_search_widget.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
@@ -33,20 +34,23 @@ class AccumulateHistoriesWidget extends StatelessWidget {
           child: BlocSelector<AccumulatePointBloc, AccumulatePointState,
               AccumulateEntity?>(
             selector: (state) => state.accumulate,
-            builder: (_, accumulate) => ListView.separated(
-              padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).padding.bottom,
+            builder: (_, accumulate) => Container(
+              color: UIColors.white,
+              child: ListView.separated(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).padding.bottom,
+                ),
+                itemBuilder: (_, idx) {
+                  return _buildHistoryItem(
+                    context,
+                    entity: accumulate!.histories.elementAt(idx),
+                  );
+                },
+                separatorBuilder: (_, idx) {
+                  return _buildHistoryDivider(context);
+                },
+                itemCount: (accumulate?.histories.length ?? 0),
               ),
-              itemBuilder: (_, idx) {
-                return _buildHistoryItem(
-                  context,
-                  entity: accumulate!.histories.elementAt(idx),
-                );
-              },
-              separatorBuilder: (_, idx) {
-                return _buildHistoryDivider(context);
-              },
-              itemCount: (accumulate?.histories.length ?? 0),
             ),
           ),
         ),
@@ -71,7 +75,11 @@ class AccumulateHistoriesWidget extends StatelessWidget {
     required AccumulateHistoryEntity entity,
   }) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+      color: UIColors.white,
+      padding: EdgeInsets.symmetric(
+        horizontal: UISizes.width.w16,
+        vertical: UISizes.height.h8,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -132,16 +140,22 @@ class AccumulateHistoriesWidget extends StatelessWidget {
           SizedBox(height: UISizes.height.h16),
           Stack(
             children: [
-              // Positioned(
-              //   top: UISizes.height.h8,
-              //   child: RotatedBox(
-              //     quarterTurns: 1,
-              //     child: Image.asset(
-              //       UIImages.dottedLine,
-              //       color: UIColors.hint,
-              //     ),
-              //   ),
-              // ),
+              RotatedBox(
+                quarterTurns: 1,
+                child: Container(
+                  height: MediaQuery.of(context).size.width * 2 / 3 - 32,
+                  margin: EdgeInsets.only(
+                    left: UISizes.height.h8,
+                    bottom: MediaQuery.of(context).size.width * 1 / 6,
+                  ),
+                  width: 1,
+                  child: Image.asset(
+                    UIImages.dottedLine,
+                    color: UIColors.hint,
+                    fit: BoxFit.fill,
+                  ),
+                ),
+              ),
               Row(
                 children: [
                   Expanded(

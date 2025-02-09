@@ -3,7 +3,7 @@ part of 'textfields.dart';
 class UIDateCalendarField extends StatefulWidget {
   final OnDateTimeSelected? onChanged;
   final OnValidated? validator;
-  final DateTime selectedDate;
+  final DateTime? selectedDate;
   final TextEditingController? controller;
 
   const UIDateCalendarField({
@@ -11,7 +11,7 @@ class UIDateCalendarField extends StatefulWidget {
     this.onChanged,
     this.validator,
     this.controller,
-    required this.selectedDate,
+    this.selectedDate,
   });
 
   @override
@@ -49,15 +49,24 @@ class _UIDateCalendarFieldState extends State<UIDateCalendarField>
       child: Row(
         children: [
           SizedBox(width: UISizes.square.r8),
-          UIText(
-            title:
-                "${DatetimeUtils.toDateOfWeek(context, widget.selectedDate)}, ${DatetimeUtils.toFullDate(context, widget.selectedDate)}",
-            titleColor: UIColors.text,
-            fontWeight: FontWeight.w500,
-            titleSize: UISizes.font.sp16,
-            overflow: TextOverflow.ellipsis,
-            lineHeight: 1.0,
-          ),
+          if (widget.selectedDate != null)
+            UIText(
+              title: _getDate(widget.selectedDate!),
+              titleColor: UIColors.text,
+              fontWeight: FontWeight.w500,
+              titleSize: UISizes.font.sp16,
+              overflow: TextOverflow.ellipsis,
+              lineHeight: 1.0,
+            ),
+          if (widget.selectedDate == null)
+            UIText(
+              title: "MMM, dd/MM/yyyy",
+              titleColor: UIColors.text,
+              fontWeight: FontWeight.w500,
+              titleSize: UISizes.font.sp16,
+              overflow: TextOverflow.ellipsis,
+              lineHeight: 1.0,
+            ),
           GestureDetector(
             onTap: () {
               _showDatePicker();
@@ -78,10 +87,14 @@ class _UIDateCalendarFieldState extends State<UIDateCalendarField>
     );
   }
 
+  String _getDate(DateTime selectedDate) {
+    return "${DatetimeUtils.toDateOfWeek(context, selectedDate)}, ${DatetimeUtils.toFullDate(context, selectedDate)}";
+  }
+
   void _showDatePicker() {
     DatetimePickerDialog(
-      initialSelectedDate: widget.selectedDate ?? DateTime(1970, 01, 01),
-      enablePastDates: true,
+      initialSelectedDate: widget.selectedDate ?? DateTime.now(),
+      enablePastDates: false,
     )
       ..initialize(context: context)
       ..delegate = this

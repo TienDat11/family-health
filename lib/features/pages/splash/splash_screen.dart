@@ -12,6 +12,7 @@ import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -170,26 +171,54 @@ class _SplashScreenState extends State<SplashScreen>
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            UIFullFillButton(
-                              onPressed: onLoginPressed,
-                              isFullWidth: true,
-                              child: UIText(
-                                title: S.of(context).login,
-                                titleColor: UIColors.primary,
-                              ),
-                            ),
-                            SizedBox(height: UISizes.height.h16),
-                            UIOutlinedButton(
-                              onPressed: onRegisterPressed,
-                              isFullWidth: true,
-                              child: UIText(
-                                title: S.of(context).register,
-                                titleColor: UIColors.white,
-                              ),
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: UIFullFillButton(
+                                    onPressed: onLoginPressed,
+                                    isFullWidth: true,
+                                    child: UIText(
+                                      title: S.of(context).login,
+                                      titleColor: UIColors.primary,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: UISizes.width.w16),
+                                Flexible(
+                                  child: UIOutlinedButton(
+                                    onPressed: onRegisterPressed,
+                                    isFullWidth: true,
+                                    child: UIText(
+                                      title: S.of(context).register,
+                                      titleColor: UIColors.white,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                             SizedBox(height: UISizes.height.h16),
                             UIOutlinedButton(
                               onPressed: onSkipPressed,
+                              style: OutlinedButton.styleFrom(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: UISizes.width.w16,
+                                  vertical: UISizes.height.h8,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.circular(UISizes.square.r12),
+                                ),
+                                elevation: 0,
+                                shadowColor: Colors.transparent,
+                                side: const BorderSide(
+                                  width: 1.0,
+                                  color: Colors.transparent,
+                                ),
+                                fixedSize: Size(
+                                  double.infinity,
+                                  UISizes.height.h48,
+                                ),
+                              ),
                               isFullWidth: true,
                               child: UIText(
                                 title: "Bỏ qua",

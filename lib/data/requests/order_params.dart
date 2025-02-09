@@ -42,7 +42,7 @@ class OrderPackageParams {
 
   OrderPackageParams({
     required this.packageId,
-    this.isNumberLucky = true,
+    this.isNumberLucky = false,
     this.voucherId,
     this.orderServices = const [],
   });

@@ -426,7 +426,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
                   Row(
                     children: [
                       UIDateCalendarField(
-                        selectedDate: datesOfOption[idx] ?? DateTime.now(),
+                        selectedDate: datesOfOption[idx],
                         onChanged: (DateTime newValue) {
                           bloc.add(ChangeBookingDateEvent(
                             datetime: newValue,

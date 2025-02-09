@@ -58,54 +58,58 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
           SizedBox(height: UISizes.height.h32),
           Column(
             children: [
-              Row(
-                children: [
-                  UIText(
-                    title: "Mã số dự thưởng:",
-                    titleSize: UISizes.font.sp14,
-                    fontWeight: FontWeight.w400,
-                    titleColor: UIColors.title,
-                  ),
-                  const Spacer(),
-                  SizedBox(width: UISizes.width.w16),
-                  UIText(
-                    title: "#${widget.entity.promotionCode}",
-                    titleSize: UISizes.font.sp14,
-                    fontWeight: FontWeight.w600,
-                    titleColor: UIColors.text,
-                  ),
-                ],
-              ),
-              SizedBox(height: UISizes.height.h12),
-              Row(
-                children: [
-                  UIText(
-                    title: "Ngày quay số dự kiến:",
-                    titleSize: UISizes.font.sp14,
-                    fontWeight: FontWeight.w400,
-                    titleColor: UIColors.title,
-                  ),
-                  const Spacer(),
-                  SizedBox(width: UISizes.width.w16),
-                  if (widget.entity.promotionDate != null)
+              if (widget.entity.promotionCode != null) ...[
+                Row(
+                  children: [
                     UIText(
-                      title: DatetimeUtils.formatDateTime(
-                        date: widget.entity.promotionDate!,
-                      ),
+                      title: "Mã số dự thưởng:",
+                      titleSize: UISizes.font.sp14,
+                      fontWeight: FontWeight.w400,
+                      titleColor: UIColors.title,
+                    ),
+                    const Spacer(),
+                    SizedBox(width: UISizes.width.w16),
+                    UIText(
+                      title: "#${widget.entity.promotionCode}",
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.text,
                     ),
-                  if (widget.entity.promotionDate == null)
+                  ],
+                ),
+                SizedBox(height: UISizes.height.h12),
+              ],
+              if (widget.entity.promotionDate != null) ...[
+                Row(
+                  children: [
                     UIText(
-                      title: "HH:mm dd/MM/yyyy",
+                      title: "Ngày quay số dự kiến:",
                       titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w600,
-                      titleColor: UIColors.text,
-                    )
-                ],
-              ),
-              SizedBox(height: UISizes.height.h12),
+                      fontWeight: FontWeight.w400,
+                      titleColor: UIColors.title,
+                    ),
+                    const Spacer(),
+                    SizedBox(width: UISizes.width.w16),
+                    if (widget.entity.promotionDate != null)
+                      UIText(
+                        title: DatetimeUtils.formatDateTime(
+                          date: widget.entity.promotionDate!,
+                        ),
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w600,
+                        titleColor: UIColors.text,
+                      ),
+                    if (widget.entity.promotionDate == null)
+                      UIText(
+                        title: "HH:mm dd/MM/yyyy",
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w600,
+                        titleColor: UIColors.text,
+                      )
+                  ],
+                ),
+                SizedBox(height: UISizes.height.h12),
+              ],
               Row(
                 children: [
                   UIText(
