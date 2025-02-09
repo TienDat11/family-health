@@ -18,7 +18,7 @@ enum UserType {
 
 enum Gender { male, female, other }
 
-  class GenderModel {
+class GenderModel {
   String data;
   String display;
 

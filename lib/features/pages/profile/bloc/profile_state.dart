@@ -44,7 +44,7 @@ class ProfileState extends BaseBlocState {
     UserModel? profile,
     String? fullNameMessage,
     String? emailMessage,
-    // String? phoneMessage,
+    String? phoneMessage,
     String? genderMessage,
     DateTime? birthday,
     XFile? profileImage,

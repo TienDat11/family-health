@@ -37,7 +37,7 @@ final featureLocator = GetIt.instance;
 
 void setupFeatureLocator() {
   // home_bloc
-  featureLocator.registerFactory<HomeBloc>(
+  featureLocator.registerCachedFactory<HomeBloc>(
     () => HomeBloc(
       fetchAllBanners: domainLocator(),
       fetchProfile: domainLocator(),
@@ -138,7 +138,7 @@ void setupFeatureLocator() {
     ),
   );
 
-  featureLocator.registerFactory<ProfileBloc>(
+  featureLocator.registerCachedFactory<ProfileBloc>(
     () => ProfileBloc(
       fetchProfile: domainLocator(),
       storageRepository: dataLocator(),
@@ -237,6 +237,7 @@ void setupFeatureLocator() {
     return AccumulatePointBloc(
       fetchReferralCode: domainLocator(),
       localStorage: dataLocator(),
+      addReferralCode: domainLocator(),
     );
   });
 }

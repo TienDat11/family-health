@@ -54,14 +54,17 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
-  Future<void> changeProfileRepository(
+  Future<UserModel> changeProfileRepository(
     String userId,
     ChangeProfileParams params,
-  ) {
-    return client.patch(
+  ) async {
+    LogUtils.methodIn(message: "params.toJson(): ${params.toJson()}");
+    final response = await client.patch(
       ApiEndpoints.changeProfileApiEndpoints(userId),
       data: params.toJson(),
     );
+
+    return UserModel.fromJson(response.data);
   }
 
   @override

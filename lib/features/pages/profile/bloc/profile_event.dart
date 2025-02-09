@@ -47,6 +47,11 @@ class SelectBirthdayEvent extends ProfileEvent {
   SelectBirthdayEvent({required this.birthday});
 }
 
+class SelectGenderEvent extends ProfileEvent {
+  final String gender;
+  SelectGenderEvent({required this.gender});
+}
+
 class SelectAvatarImageEvent extends ProfileEvent {
   final XFile file;
   SelectAvatarImageEvent({required this.file});
@@ -57,6 +62,7 @@ class ProfileRequestEvent extends ProfileEvent {
   final String? email;
   final String? birth;
   final String? gender;
+  final String? phone;
   final VoidCallback? onSuccess;
   final VoidCallback? onFailure;
 
@@ -65,6 +71,7 @@ class ProfileRequestEvent extends ProfileEvent {
     this.email,
     this.birth,
     this.gender,
+    this.phone,
     this.onSuccess,
     this.onFailure,
   });

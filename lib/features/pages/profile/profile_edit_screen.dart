@@ -9,6 +9,7 @@ import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/utils/hb_drop_form_field.dart';
 import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -50,13 +51,19 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   @override
   void initState() {
     _bloc = featureLocator.get<ProfileBloc>();
-    _usernameController = TextEditingController();
-    _fullNameController = TextEditingController();
-    _phoneNumberController = TextEditingController();
-    _emailController = TextEditingController();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(ProfileEventInitialize());
-    });
+    UserModel? profile = _bloc.state.profile;
+    _usernameController = TextEditingController(text: profile?.username);
+    _fullNameController = TextEditingController(text: profile?.fullName);
+    _phoneNumberController = TextEditingController(text: profile?.phone);
+    _emailController = TextEditingController(text: profile?.email);
+    LogUtils.d("profile?.gender:: ${profile?.gender}");
+    initValueDropdown = genderOptions.firstWhere(
+      (e) => e.data == profile?.gender,
+      orElse: () => GenderModel(
+        data: Gender.male.name,
+        display: 'Nam giới',
+      ),
+    );
     super.initState();
   }
 
@@ -65,7 +72,8 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     GenderModel(data: Gender.female.name, display: "Nữ giới"),
     GenderModel(data: Gender.other.name, display: "Khác"),
   ];
-  getGender(String value) {
+
+  void getGender(String value) {
     if (value == 'male') {
       initValueDropdown =
           GenderModel(data: Gender.male.name, display: "Nam giới");
@@ -224,23 +232,16 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
-                      BlocConsumer<ProfileBloc, ProfileState>(
-                        listener: (context, state) {
-                          _fullNameController.text =
-                              state.profile?.fullName ?? Constants.kEmpty;
-                        },
-                        listenWhen: (previous, current) =>
-                            previous.profile != current.profile,
-                        builder: (_, state) {
+                      BlocSelector<ProfileBloc, ProfileState, String?>(
+                        selector: (state) => state.fullNameMessage,
+                        builder: (_, errorMessage) {
                           return UITextField(
                             validator: _onFullNameValidate,
                             controller: _fullNameController,
-                            errorMessage: state.fullNameMessage,
+                            errorMessage: errorMessage,
                           );
                         },
-                        buildWhen: (previous, current) =>
-                            previous.fullNameMessage != current.fullNameMessage,
-                      ), //cái error cảu fullname thay đổi ms thay đổi
+                      ),
                     ],
                   ),
                   Wrap(
@@ -251,22 +252,15 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
-                      BlocConsumer<ProfileBloc, ProfileState>(
-                        listener: (context, state) {
-                          _phoneNumberController.text =
-                              state.profile?.phone ?? Constants.kEmpty;
-                        },
-                        listenWhen: (previous, current) =>
-                            previous.profile != current.profile,
-                        builder: (_, state) {
+                      BlocSelector<ProfileBloc, ProfileState, String?>(
+                        selector: (state) => state.phoneMessage,
+                        builder: (_, errorMessage) {
                           return UITextField(
                             validator: _onPhoneValidate,
                             controller: _phoneNumberController,
-                            errorMessage: state.phoneMessage,
+                            errorMessage: errorMessage,
                           );
                         },
-                        buildWhen: (previous, current) =>
-                            previous.phoneMessage != current.phoneMessage,
                       ),
                     ],
                   ),
@@ -278,22 +272,15 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
-                      BlocConsumer<ProfileBloc, ProfileState>(
-                        listener: (context, state) {
-                          _emailController.text =
-                              state.profile?.email ?? Constants.kEmpty;
-                        },
-                        listenWhen: (previous, current) =>
-                            previous.profile != current.profile,
-                        builder: (_, state) {
+                      BlocSelector<ProfileBloc, ProfileState, String?>(
+                        selector: (state) => state.errorMessage,
+                        builder: (_, errorMessage) {
                           return UITextField(
                             validator: _onEmailValidate,
                             controller: _emailController,
-                            errorMessage: state.emailMessage,
+                            errorMessage: errorMessage,
                           );
                         },
-                        buildWhen: (previous, current) =>
-                            previous.emailMessage != current.emailMessage,
                       ),
                     ],
                   ),
@@ -309,11 +296,11 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                               titleColor: UIColors.title,
                               fontWeight: FontWeight.w400,
                             ),
-                            BlocSelector<ProfileBloc, ProfileState, String?>(
-                              selector: (state) => state.genderMessage,
-                              builder: (_, errorMessage) {
+                            BlocConsumer<ProfileBloc, ProfileState>(
+                              listener: (context, state) =>
+                                  state.isInitialLoading,
+                              builder: (_, state) {
                                 return DropFormField(
-                                  errorMessage: errorMessage,
                                   selected: initValueDropdown.data,
                                   maxWidth:
                                       MediaQuery.of(context).size.width / 2 -
@@ -393,27 +380,28 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   void _onSubmit() {
     final fullName = _fullNameController.text;
     final email = _emailController.text;
+    final phone = _phoneNumberController.text;
     final birthday = _bloc.state.birthday?.toIso8601String();
     final gender = initValueDropdown.data;
     final fullNameValidate = _onFullNameValidate(fullName);
     final genderValidate = _onGenderValidate(gender);
     final emailValidate = _onEmailValidate(email);
-    print("object12 ${_phoneNumberController.text}");
+    final phoneValidate = _onPhoneValidate(phone);
 
     if (fullNameValidate.isNullOrEmpty &&
-        // (birthday != null) &&
+        (birthday != null) &&
         genderValidate.isNullOrEmpty &&
-        emailValidate.isNullOrEmpty) {
+        emailValidate.isNullOrEmpty &&
+        phoneValidate.isNullOrEmpty) {
       _bloc.add(ProfileRequestEvent(
         fullName: fullName,
         birth: birthday,
         gender: gender,
         email: email,
+        phone: phone,
         onFailure: onRegisterFailure,
         onSuccess: onRegisterSuccess,
       ));
-    } else {
-      print("objectSukura");
     }
   }
 
@@ -422,6 +410,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   }
 
   void onRegisterSuccess() {
+    featureLocator.get<HomeBloc>().add(UpdateProfileEvent());
     ToastUtils.show(
       context,
       title: "Thành công!",

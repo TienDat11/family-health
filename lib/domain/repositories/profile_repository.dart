@@ -8,7 +8,7 @@ abstract class ProfileRepository {
   String getUserId();
   Future<void> deleteProfile();
   Future<void> changePassword(String userId, ChangePasswordParams params);
-  Future<void> changeProfileRepository(
+  Future<UserModel> changeProfileRepository(
       String userId, ChangeProfileParams params);
   Future<void> changeAvatar(String userId, XFile file);
 }

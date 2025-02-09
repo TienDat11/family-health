@@ -34,6 +34,7 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     on<ProfileEventInitialize>(_onInitialize);
     on<ProfileEventLogout>(_onLogout);
     on<SelectBirthdayEvent>(_onSelectBirthday);
+    on<SelectGenderEvent>(_onSelectGender);
     on<SelectAvatarImageEvent>(_onSelectAvatarImage);
     on<ValidateChanged>(_onValidateChanged);
     on<ProfileEventWithdraw>(_onWithdraw);
@@ -53,6 +54,19 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     LogUtils.methodOut();
   }
 
+  FutureOr<void> _onSelectGender(
+    SelectGenderEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(genderMessage: event.gender));
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
+    LogUtils.methodOut();
+  }
+
   FutureOr<void> _onInitialize(
     ProfileEventInitialize event,
     Emitter<ProfileState> emit,
@@ -60,8 +74,13 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     LogUtils.methodIn();
     try {
       UserModel profile = await fetchProfile.exec();
-      LogUtils.d("profile: ${profile.toString()}");
-      emit(state.copyWith(profile: profile, isInitialLoading: false));
+      emit(state.copyWith(
+        profile: profile,
+        isInitialLoading: false,
+        birthday:
+            (profile.birth != null) ? DateTime.tryParse(profile.birth!) : null,
+        genderMessage: profile.gender,
+      ));
     } on Exception catch (e) {
       LogUtils.e(e.toString());
     }
@@ -94,7 +113,7 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     try {
       emit(state.copyWith(
         fullNameMessage: event.fullNameMessage,
-        // phoneMessage: event.phoneMessage,
+        phoneMessage: event.phoneMessage,
         genderMessage: event.genderMessage,
         emailMessage: event.emailMessage,
       ));
@@ -112,6 +131,7 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     String? email = event.email;
     String? gender = event.gender;
     String? birth = event.birth;
+    String? phone = event.phone;
 
     if (email.isValidEmail) {
       try {
@@ -128,15 +148,20 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
           email: email,
           gender: gender,
           birth: birth,
+          phone: phone,
         ));
-        print("objecty23 {$birth}");
-        await Future.delayed(const Duration(seconds: 3));
-        await fettchChangeProfile.exec();
-        emit(state.unloading());
+        UserModel profile = await fettchChangeProfile.exec();
+        emit(state.copyWith(
+          profile: profile,
+          isLoading: false,
+          birthday: (profile.birth != null)
+              ? DateTime.tryParse(profile.birth!)
+              : null,
+          genderMessage: profile.gender,
+        ));
         event.onSuccess?.call();
       } catch (e) {
-        print("hii e $e");
-        LogUtils.e("Exception: $e");
+        LogUtils.e("Update::: ${e.toString()}");
         emit(state.unloading());
         event.onFailure?.call();
       }

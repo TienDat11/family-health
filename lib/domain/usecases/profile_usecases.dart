@@ -70,7 +70,8 @@ class ChangeUserAvatarUseCase extends UseCaseParams<void, ChangeAvatarParams> {
   }
 }
 
-class ChangeProfileUseCase extends UseCaseParams<void, ChangeProfileParams> {
+class ChangeProfileUseCase
+    extends UseCaseParams<UserModel, ChangeProfileParams> {
   final ProfileRepository repository;
 
   ChangeProfileUseCase({required this.repository});
@@ -78,7 +79,7 @@ class ChangeProfileUseCase extends UseCaseParams<void, ChangeProfileParams> {
   late ChangeProfileParams params;
 
   @override
-  Future<void> exec() async {
+  Future<UserModel> exec() async {
     LogUtils.methodIn();
     final String userId = repository.getUserId();
     return repository.changeProfileRepository(userId, params);

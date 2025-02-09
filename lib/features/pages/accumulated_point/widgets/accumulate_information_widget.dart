@@ -1,8 +1,12 @@
 import 'dart:math';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -19,13 +23,27 @@ import 'package:glasses/features/widgets/labels/ui_rich_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 
-class AccumulateInformationWidget extends StatelessWidget {
+class AccumulateInformationWidget extends StatefulWidget {
   final AccumulatePointBloc bloc;
 
   const AccumulateInformationWidget({
     super.key,
     required this.bloc,
   });
+
+  @override
+  State<AccumulateInformationWidget> createState() =>
+      _AccumulateInformationWidgetState();
+}
+
+class _AccumulateInformationWidgetState
+    extends State<AccumulateInformationWidget> {
+  late TextEditingController _codeController;
+  @override
+  void initState() {
+    _codeController = TextEditingController();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -208,10 +226,12 @@ class AccumulateInformationWidget extends StatelessWidget {
           SizedBox(height: UISizes.height.h8),
           Row(
             children: [
-              const Expanded(child: UITextField()),
+              Expanded(
+                child: UITextField(controller: _codeController),
+              ),
               SizedBox(width: UISizes.width.w16),
               UIOutlinedButton(
-                onPressed: () {},
+                onPressed: _onSubmitAccumulate,
                 style: AppButtonStyle.primaryOutlineButtonStyle,
                 isFullWidth: false,
                 child: UIText(
@@ -226,14 +246,54 @@ class AccumulateInformationWidget extends StatelessWidget {
           SizedBox(height: UISizes.height.h12),
           UIRichText(
             title:
-                "Mã giới thiệu chỉ được nhập 1 lần duy nhất cho 1 tài khoản!",
+                "Mã giới thiệu chỉ được nhập *1 lần duy nhất* cho *1 tài khoản*!",
             titleSize: UISizes.square.r12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,
+            fontStyle: FontStyle.italic,
           ),
         ],
       ),
     );
+  }
+
+  void _onSubmitAccumulate() {
+    if (_codeController.text.isEmpty) {
+      ToastUtils.show(context, message: "Vui lòng nhập mã giới thiệu");
+      return;
+    }
+
+    if (_codeController.text.trim() ==
+        widget.bloc.state.accumulate?.referralCode) {
+      ToastUtils.show(context, message: "Vui lòng nhập đúng mã giới thiệu");
+      return;
+    }
+
+    widget.bloc.add(AddAccumulateCodeEvent(
+      code: _codeController.text.trim(),
+      onFailure: (errorMessage) {
+        if (errorMessage == "HistoryAccumulateExisted") {
+          ToastUtils.show(
+            context,
+            message: "Mã giới thiệu đã được sử dụng.",
+          );
+        } else {
+          ToastUtils.show(
+            context,
+            message: "Vui lòng nhập đúng mã giới thiệu.",
+          );
+        }
+      },
+      onSuccess: () {
+        ToastUtils.show(
+          context,
+          title: "Nhập mã giới thiệu thành công",
+          message: "Mã giới thiệu đã được nhập thành công",
+          bgColor: UIColors.green300,
+          prColor: UIColors.green500,
+        );
+      },
+    ));
   }
 
   Widget _buildAccumulate(BuildContext context) {
@@ -315,17 +375,41 @@ class AccumulateInformationWidget extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: UISizes.height.h4),
-                        UIFullFillButton(
-                          onPressed: () {},
-                          isFullWidth: false,
-                          isEnabled: true,
-                          backgroundColor: UIColors.white,
-                          child: UIText(
-                            title: "Sao chép",
-                            titleColor: UIColors.primary,
-                            fontWeight: FontWeight.w500,
+                        BlocSelector<AccumulatePointBloc, AccumulatePointState,
+                            AccumulateEntity?>(
+                          selector: (state) => state.accumulate,
+                          builder: (_, accumulate) => UIFullFillButton(
+                            onPressed: () async {
+                              LogUtils.methodIn(
+                                  message:
+                                      "accumulate.referralCode: ${accumulate?.referralCode}");
+                              if (accumulate == null ||
+                                  accumulate.referralCode.isNullOrEmpty) {
+                                return;
+                              }
+                              Clipboard.setData(ClipboardData(
+                                text: accumulate.referralCode,
+                              )).then((_) {
+                                ToastUtils.show(
+                                  context,
+                                  title: "Sao chép thành công",
+                                  message:
+                                      "Mã giới thiệu (${accumulate.referralCode}) đã được sao chép!",
+                                  bgColor: UIColors.green300,
+                                  prColor: UIColors.green500,
+                                );
+                              });
+                            },
+                            isFullWidth: false,
+                            isEnabled: true,
+                            backgroundColor: UIColors.white,
+                            child: UIText(
+                              title: "Sao chép",
+                              titleColor: UIColors.primary,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ],

@@ -65,7 +65,6 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             onOpenCart: openCartScreen,
             onOpenNotification: openNotificationScreen,
           );
-          ;
         },
       ),
       body: Column(

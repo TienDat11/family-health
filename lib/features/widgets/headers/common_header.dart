@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/core/base_bloc.dart';
@@ -20,6 +21,7 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
     extends StatelessWidget {
@@ -148,7 +150,28 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                             fontWeight: FontWeight.w400,
                           ),
                           SizedBox(width: UISizes.width.w4),
-                          SvgPicture.asset(UISvgs.clipboardsSvg)
+                          GestureDetector(
+                            onTap: () {
+                              if (accumulate == null ||
+                                  accumulate!.referralCode.isNullOrEmpty) {
+                                return;
+                              }
+
+                              Clipboard.setData(ClipboardData(
+                                text: accumulate!.referralCode,
+                              )).then((_) {
+                                ToastUtils.show(
+                                  context,
+                                  title: "Sao chép thành công",
+                                  message:
+                                      "Mã giới thiệu (${accumulate!.referralCode}) đã được sao chép!",
+                                  bgColor: UIColors.green300,
+                                  prColor: UIColors.green500,
+                                );
+                              });
+                            },
+                            child: SvgPicture.asset(UISvgs.clipboardsSvg),
+                          )
                         ],
                       );
                     },

@@ -43,6 +43,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
     required this.storageRepository,
   }) : super(InitialState()) {
     on<OnInitialize>(_onInitialize);
+    on<UpdateProfileEvent>(_onUpdateProfile);
   }
 
   Future<void> _onInitialize(
@@ -88,6 +89,25 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         isInitialLoading: false,
       ));
     } on Exception catch (e) {
+      LogUtils.e(e.toString());
+    }
+    LogUtils.methodOut();
+  }
+
+  Future<void> _onUpdateProfile(
+    UpdateProfileEvent event,
+    Emitter<HomeState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isInitialLoading: true));
+      UserModel? profile;
+      if (!storageRepository.getAccessToken().isNullOrEmpty) {
+        profile = await fetchProfile.exec();
+      }
+      emit(state.copyWith(profile: profile, isInitialLoading: false));
+    } on Exception catch (e) {
+      emit(state.copyWith(isInitialLoading: false));
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();

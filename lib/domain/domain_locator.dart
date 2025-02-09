@@ -304,4 +304,11 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+
+  domainLocator.registerFactory<AddReferralCodeUseCase>(() {
+    return AddReferralCodeUseCase(
+      repository: dataLocator(),
+      storage: dataLocator(),
+    );
+  });
 }
