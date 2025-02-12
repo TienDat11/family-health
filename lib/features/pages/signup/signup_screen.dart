@@ -16,6 +16,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_required_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/features/widgets/textfields/ui_select_nation.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
@@ -145,12 +146,18 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
             BlocSelector<SignUpBloc, SignUpState, String?>(
               selector: (state) => state.nationMessage,
               builder: (_, errorMessage) {
-                return UITextField(
-                  keyboardType: TextInputType.text,
+                return UINationSelectField(
                   controller: _nationController,
                   validator: _onNationValidate,
                   errorMessage: errorMessage,
                 );
+
+                // UITextField(
+                //   controller: _nationController,
+                //   keyboardType: TextInputType.text,
+                //   validator: _onNationValidate,
+                //   errorMessage: errorMessage,
+                // );
               },
             ),
           ],
