@@ -27,4 +27,13 @@ abstract class OrderRepository {
     required String orderId,
     required OrderStatus status,
   });
+
+  Future<void> cancelStatusTechnicianOrders({
+    required String id,
+    required String orderId,
+    required OrderStatus status,
+    required String reason,
+    String? description,
+    required int penaltyMoney,
+  });
 }

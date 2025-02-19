@@ -173,7 +173,10 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
                 ),
               ),
               UIText(
-                title: context.vnd("0"),
+                title: context.vnd(MoneyUtils.getServiceMoney(
+                  price: entity.total - (entity.technicianAmount ?? 0),
+                  discount: 0,
+                )),
                 titleColor: UIColors.text,
                 fontWeight: FontWeight.w600,
                 titleSize: UISizes.font.sp14,
@@ -210,7 +213,7 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
               ),
               UIText(
                 title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: entity.total,
+                  price: entity.technicianAmount ?? 0,
                   discount: 0,
                 )),
                 titleColor: UIColors.primaryColor,

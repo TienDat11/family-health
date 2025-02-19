@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -14,11 +15,17 @@ import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class TechnicianOrderDetailActionsWidget extends StatelessWidget {
   final VoidCallback? onCancelOngoingOrder;
+  final VoidCallback? onConfirmWaitingOrder;
+  final VoidCallback? onDoingOngoingOrder;
+  final VoidCallback? onPrepareOrder;
   final VoidCallback? onSucceedOngoingOrder;
 
   const TechnicianOrderDetailActionsWidget({
     super.key,
     this.onCancelOngoingOrder,
+    this.onConfirmWaitingOrder,
+    this.onDoingOngoingOrder,
+    this.onPrepareOrder,
     this.onSucceedOngoingOrder,
   });
 
@@ -43,12 +50,53 @@ class TechnicianOrderDetailActionsWidget extends StatelessWidget {
       );
     }
 
-    final entity = context.select<TechnicianOrderDetailBloc, OrderEntity?>(
-      (b) => b.state.entity,
+    final entity =
+        context.select<TechnicianOrderDetailBloc, TechnicianOrderEntity?>(
+      (b) => b.state.technicianOrder,
     );
 
     if (entity == null) {
       return const SizedBox.shrink();
+    }
+
+    if (entity.status == OrderStatus.ordered) {
+      return Container(
+        margin: EdgeInsets.only(
+          top: UISizes.square.r12,
+          bottom: MediaQuery.of(context).padding.bottom,
+        ),
+        padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+        child: Row(
+          children: [
+            Flexible(
+              child: UIOutlinedButton(
+                onPressed: onCancelOngoingOrder,
+                style: AppButtonStyle.cancelOutlineButtonStyle,
+                isFullWidth: true,
+                child: UIText(
+                  title: context.cancelOrder,
+                  titleColor: UIColors.red500,
+                  titleSize: UISizes.font.sp12,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            SizedBox(width: UISizes.width.w16),
+            Flexible(
+              child: UIFullFillButton(
+                onPressed: onConfirmWaitingOrder,
+                isFullWidth: true,
+                backgroundColor: UIColors.primary,
+                child: UIText(
+                  title: context.confirm,
+                  titleColor: UIColors.white,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
     }
 
     if (entity.status == OrderStatus.progress) {
@@ -71,48 +119,30 @@ class TechnicianOrderDetailActionsWidget extends StatelessWidget {
       );
     }
 
-    // if (entity.status == OrderStatus.ordered) {
-    //   return Container(
-    //     margin: EdgeInsets.only(
-    //       top: UISizes.square.r12,
-    //       bottom: MediaQuery.of(context).padding.bottom,
-    //     ),
-    //     padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-    //     child: Row(
-    //       children: [
-    //         Flexible(
-    //           child: UIOutlinedButton(
-    //             onPressed: onCancelOngoingOrder,
-    //             style: AppButtonStyle.cancelOutlineButtonStyle,
-    //             isFullWidth: true,
-    //             child: UIText(
-    //               title: context.cancelOrder,
-    //               titleColor: UIColors.red500,
-    //               titleSize: UISizes.font.sp12,
-    //               fontWeight: FontWeight.w500,
-    //             ),
-    //           ),
-    //         ),
-    //         SizedBox(width: UISizes.width.w16),
-    //         Flexible(
-    //           child: UIFullFillButton(
-    //             onPressed: () {
-    //               // delegate?.onDialogConfirmPressed();
-    //               // context.router.popForced();
-    //             },
-    //             isFullWidth: true,
-    //             backgroundColor: UIColors.primary,
-    //             child: UIText(
-    //               title: context.confirm,
-    //               titleColor: UIColors.white,
-    //               fontWeight: FontWeight.w500,
-    //             ),
-    //           ),
-    //         ),
-    //       ],
-    //     ),
-    //   );
-    // }
+    if (entity.status == OrderStatus.prepare) {
+      return Container(
+        margin: EdgeInsets.only(
+          top: UISizes.square.r12,
+          bottom: MediaQuery.of(context).padding.bottom,
+        ),
+        padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+        child: UIFullFillButton(
+          onPressed: onDoingOngoingOrder,
+          isFullWidth: true,
+          backgroundColor: UIColors.primary,
+          child: UIText(
+            title: "Xác nhận thực hiện",
+            titleColor: UIColors.white,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      );
+    }
+
+    if (entity.status == OrderStatus.cancelled ||
+        entity.status == OrderStatus.completed) {
+      return const SizedBox.shrink();
+    }
 
     return Container(
       margin: EdgeInsets.only(
@@ -138,14 +168,11 @@ class TechnicianOrderDetailActionsWidget extends StatelessWidget {
           SizedBox(width: UISizes.width.w16),
           Flexible(
             child: UIFullFillButton(
-              onPressed: () {
-                // delegate?.onDialogConfirmPressed();
-                // context.router.popForced();
-              },
+              onPressed: onPrepareOrder,
               isFullWidth: true,
               backgroundColor: UIColors.primary,
               child: UIText(
-                title: "Chat với khách hàng",
+                title: "Xác nhận thực hiện",
                 titleColor: UIColors.white,
                 fontWeight: FontWeight.w500,
               ),
@@ -155,13 +182,4 @@ class TechnicianOrderDetailActionsWidget extends StatelessWidget {
       ),
     );
   }
-
-  // void onShowDialogConfirm(
-  //   BuildContext context,
-  // ) {
-  //   TechnicianConfirmOrderDialog(entity: entity)
-  //     ..initialize(context: context)
-  //     ..delegate = this
-  //     ..show();
-  // }
 }

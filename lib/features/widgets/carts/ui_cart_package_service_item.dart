@@ -92,65 +92,75 @@ class UiCartPackageServiceItem extends StatelessWidget {
           },
         ),
         SizedBox(width: UISizes.square.r12),
-        BorderImage.network(
-          url: entity.thumbnail,
-          borderRadius: UISizes.square.r8,
-          heightImage: UISizes.square.r100,
-          widthImage: UISizes.square.r100,
-        ),
-        SizedBox(width: UISizes.square.r12),
         Expanded(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: UIText(
-                        title: entity.title.toUpperCase(),
-                        maxLines: 2,
-                        fontWeight: FontWeight.w600,
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.text,
-                        overflow: TextOverflow.ellipsis,
+          child: GestureDetector(
+            onTap: () {
+              if (option == null) {
+                onEditPressed?.call();
+              } else {
+                onOptionEditPressed?.call();
+              }
+            },
+            child: Container(
+              color: Colors.white,
+              child: Row(
+                children: [
+                  BorderImage.network(
+                    url: entity.thumbnail,
+                    borderRadius: UISizes.square.r8,
+                    heightImage: UISizes.square.r100,
+                    widthImage: UISizes.square.r100,
+                  ),
+                  SizedBox(width: UISizes.square.r12),
+                  Expanded(
+                    child: Container(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: UISizes.square.r4),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: UIText(
+                                  title: entity.title.toUpperCase(),
+                                  maxLines: 2,
+                                  fontWeight: FontWeight.w600,
+                                  titleSize: UISizes.font.sp14,
+                                  titleColor: UIColors.text,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              SizedBox(width: UISizes.square.r8),
+                              SvgPicture.asset(
+                                UISvgs.editSvg,
+                                width: UISizes.square.r24,
+                                height: UISizes.square.r24,
+                                colorFilter: ColorFilter.mode(
+                                  UIColors.title,
+                                  BlendMode.srcIn,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: UISizes.square.r12),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildBookOption(context, option: option),
+                              SizedBox(height: UISizes.square.r8),
+                              _buildBookTime(option: option),
+                              SizedBox(height: UISizes.square.r8),
+                              _buildBookTechnician(option: option),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
-                    SizedBox(width: UISizes.square.r8),
-                    GestureDetector(
-                      onTap: () {
-                        if (option == null) {
-                          onEditPressed?.call();
-                        } else {
-                          onOptionEditPressed?.call();
-                        }
-                      },
-                      child: SvgPicture.asset(
-                        UISvgs.editSvg,
-                        width: UISizes.square.r24,
-                        height: UISizes.square.r24,
-                        colorFilter: ColorFilter.mode(
-                          UIColors.title,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: UISizes.square.r12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildBookOption(context, option: option),
-                    SizedBox(height: UISizes.square.r8),
-                    _buildBookTime(option: option),
-                    SizedBox(height: UISizes.square.r8),
-                    _buildBookTechnician(option: option),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
           ),
         )

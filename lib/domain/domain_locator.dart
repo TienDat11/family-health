@@ -261,6 +261,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<UpdateTechnicianOrderUseCase>(() {
+    return UpdateTechnicianOrderUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<CancelTechnicianOrderUseCase>(() {
     return CancelTechnicianOrderUseCase(
       repository: dataLocator(),

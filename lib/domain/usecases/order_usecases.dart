@@ -99,6 +99,40 @@ class FetchOrderDetailUseCase extends UseCaseParams<OrderEntity, String> {
   }
 }
 
+class UpdateTechnicianOrderUseCase extends UseCaseParams<void, String> {
+  late String orderId;
+  late String technicianOrderId;
+  late OrderStatus status;
+
+  final OrderRepository repository;
+
+  UpdateTechnicianOrderUseCase({
+    required this.repository,
+  });
+
+  @override
+  Future<void> exec() async {
+    return repository.updateStatusTechnicianOrders(
+      id: technicianOrderId,
+      orderId: orderId,
+      status: status,
+    );
+  }
+
+  @override
+  void setParams(String params) {
+    orderId = params;
+  }
+
+  void setTechnicianOrderId(String technicianOrderId) {
+    this.technicianOrderId = technicianOrderId;
+  }
+
+  void setTechnicianOrderStatus(OrderStatus status) {
+    this.status = status;
+  }
+}
+
 class ConfirmTechnicianOrderUseCase
     extends UseCaseParams<void, TechnicianOrderEntity> {
   late TechnicianOrderEntity entity;
@@ -124,11 +158,14 @@ class ConfirmTechnicianOrderUseCase
   }
 }
 
-class CancelTechnicianOrderUseCase
-    extends UseCaseParams<void, TechnicianOrderEntity> {
-  late TechnicianOrderEntity entity;
-
+class CancelTechnicianOrderUseCase extends UseCase {
   final OrderRepository repository;
+
+  late String technicianOrderId;
+  late String orderId;
+  late String reason;
+  late int penaltyMoney;
+  String? description;
 
   CancelTechnicianOrderUseCase({
     required this.repository,
@@ -136,15 +173,27 @@ class CancelTechnicianOrderUseCase
 
   @override
   Future<void> exec() async {
-    return repository.updateStatusTechnicianOrders(
-      id: entity.id,
-      orderId: entity.orderId,
+    return repository.cancelStatusTechnicianOrders(
+      id: technicianOrderId,
+      orderId: orderId,
       status: OrderStatus.cancelled,
+      reason: reason,
+      description: description,
+      penaltyMoney: penaltyMoney,
     );
   }
 
-  @override
-  void setParams(TechnicianOrderEntity params) {
-    entity = params;
+  void setParams({
+    required String technicianOrderId,
+    required String orderId,
+    required String reason,
+    required int penaltyMoney,
+    String? description,
+  }) {
+    this.technicianOrderId = technicianOrderId;
+    this.orderId = orderId;
+    this.reason = reason;
+    this.penaltyMoney = penaltyMoney;
+    this.description = description;
   }
 }

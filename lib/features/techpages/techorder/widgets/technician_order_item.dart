@@ -125,25 +125,24 @@ class TechnicianOrderItem extends StatelessWidget
                 },
                 itemCount: entity.services?.length ?? 0,
               ),
-              Divider(
-                color: UIColors.enableBorder,
-                height: UISizes.height.h1,
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: UISizes.square.r10,
-                  vertical: UISizes.square.r6,
+              if (entity.status == OrderStatus.ordered) ...[
+                Divider(
+                  color: UIColors.enableBorder,
+                  height: UISizes.height.h1,
                 ),
-                child: Row(
-                  children: [
-                    const Spacer(),
-                    Visibility(
-                      visible: entity.status == OrderStatus.ordered,
-                      child: _buildActionButton(context),
-                    ),
-                  ],
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: UISizes.square.r10,
+                    vertical: UISizes.square.r6,
+                  ),
+                  child: Row(
+                    children: [
+                      const Spacer(),
+                      _buildActionButton(context),
+                    ],
+                  ),
                 ),
-              ),
+              ]
             ],
           ),
         ),

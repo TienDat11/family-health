@@ -765,6 +765,23 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     final passwordValidate = _onPasswordValidation(password);
     final confirmPassValidate = _onPasswordConfirmValidation(confirmPassword);
 
+    if (_bloc.state.frontCccdImage == null ||
+        _bloc.state.backCccdImage == null) {
+      ToastUtils.show(
+        context,
+        message: "Vui lòng thêm hình ảnh căn cước công dân.",
+      );
+      return;
+    }
+
+    if (_bloc.state.profileImages.isEmpty) {
+      ToastUtils.show(
+        context,
+        message: "Vui lòng thêm hình ảnh bản thân.",
+      );
+      return;
+    }
+
     if (fullNameValidate.isNullOrEmpty &&
         phoneValidate.isNullOrEmpty &&
         (birthday != null) &&
@@ -790,6 +807,9 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
         specificAddress: specificAddress,
         referral: referral,
         password: password,
+        frontCCCD: _bloc.state.frontCccdImage!,
+        backCCCD: _bloc.state.backCccdImage!,
+        profileImages: _bloc.state.profileImages,
         onSignUpFailure: onRegisterFailure,
         onSignUpSuccess: onRegisterSuccess,
       ));

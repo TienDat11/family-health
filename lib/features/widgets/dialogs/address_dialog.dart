@@ -71,14 +71,34 @@ class AddressDialog extends BaseDialog {
         return Expanded(
           child: Column(
             children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: UIColors.gray200,
+                ),
+                padding: EdgeInsets.all(UISizes.square.r16),
+                child: UISearchTextField(
+                  onChanged: (newVal) {
+                    if (type == AddressType.province) {
+                      _bloc.add(AddressSearchProvince(text: newVal));
+                    } else if (type == AddressType.district) {
+                      _bloc.add(AddressSearchDistrict(text: newVal));
+                    } else if (type == AddressType.ward) {
+                      _bloc.add(AddressSearchWard(text: newVal));
+                    }
+                  },
+                ),
+              ),
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: UISizes.square.r16,
+                  ),
                   child: BlocSelector<AddressBloc, AddressState, bool>(
                     selector: (state) => state.isInitialLoading,
                     builder: (ctx, isInitialLoading) {
                       if (isInitialLoading) {
                         return ListView.separated(
+                          padding: EdgeInsets.zero,
                           itemBuilder: (_, idx) {
                             return LoadingSkeleton(
                               height: UISizes.height.h22,
@@ -95,7 +115,7 @@ class AddressDialog extends BaseDialog {
                       if (type == AddressType.province) {
                         final provinces =
                             ctx.select<AddressBloc, List<ProvinceModel>>(
-                          (b) => b.state.provinces,
+                          (b) => b.state.searchProvinces,
                         );
                         final selected =
                             ctx.select<AddressBloc, ProvinceModel?>(
@@ -145,7 +165,7 @@ class AddressDialog extends BaseDialog {
                       if (type == AddressType.district) {
                         final districts =
                             ctx.select<AddressBloc, List<DistrictModel>>(
-                          (b) => b.state.districts,
+                          (b) => b.state.searchDistricts,
                         );
                         final selected =
                             ctx.select<AddressBloc, DistrictModel?>(
@@ -194,7 +214,7 @@ class AddressDialog extends BaseDialog {
 
                       if (type == AddressType.ward) {
                         final wards = ctx.select<AddressBloc, List<WardModel>>(
-                          (b) => b.state.wards,
+                          (b) => b.state.searchWards,
                         );
                         final selected = ctx.select<AddressBloc, WardModel?>(
                           (b) => b.state.wardSelected,
@@ -284,6 +304,42 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
     on<InitialAddressEvent>(_onInitialAddress);
     on<ClearAddressEvent>(_onClearAddress);
     on<ChangeAddressEvent>(_onChangeAddress);
+    on<AddressSearchWard>(_onSearchWard);
+    on<AddressSearchDistrict>(_onSearchDistrict);
+    on<AddressSearchProvince>(_onSearchProvince);
+  }
+
+  Future<void> _onSearchWard(
+    AddressSearchWard event,
+    Emitter<AddressState> emit,
+  ) async {
+    emit(state.copyWith(
+      searchWards: state.wards.where((e) {
+        return e.name.contains(event.text) || e.codename.contains(event.text);
+      }).toList(),
+    ));
+  }
+
+  Future<void> _onSearchDistrict(
+    AddressSearchDistrict event,
+    Emitter<AddressState> emit,
+  ) async {
+    emit(state.copyWith(
+      searchDistricts: state.districts.where((e) {
+        return e.name.contains(event.text) || e.codename.contains(event.text);
+      }).toList(),
+    ));
+  }
+
+  Future<void> _onSearchProvince(
+    AddressSearchProvince event,
+    Emitter<AddressState> emit,
+  ) async {
+    emit(state.copyWith(
+      searchProvinces: state.provinces.where((e) {
+        return e.name.contains(event.text) || e.codename.contains(event.text);
+      }).toList(),
+    ));
   }
 
   Future<void> _onInitialAddress(
@@ -291,13 +347,15 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
     Emitter<AddressState> emit,
   ) async {
     LogUtils.methodIn(
-        message:
-            "event.provinceName: ${event.provinceName}, {${event.districtName}");
+      message:
+          "event.provinceName: ${event.provinceName}, {${event.districtName}",
+    );
 
     try {
       final response = await repository.getProvinces();
       emit(state.copyWith(
         provinces: response.items,
+        searchProvinces: response.items,
         isInitialLoading: false,
       ));
 
@@ -308,6 +366,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
         if (idx == -1) {
           emit(state.copyWith(
             districts: [],
+            searchDistricts: [],
             isInitialLoading: false,
           ));
           return;
@@ -317,6 +376,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
         );
         emit(state.copyWith(
           districts: results,
+          searchDistricts: results,
           isInitialLoading: false,
         ));
       } else if (event.type == AddressType.ward) {
@@ -326,6 +386,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
         if (idx == -1) {
           emit(state.copyWith(
             districts: [],
+            searchDistricts: [],
             isInitialLoading: false,
           ));
           return;
@@ -335,6 +396,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
         );
         emit(state.copyWith(
           districts: results,
+          searchDistricts: results,
           isInitialLoading: false,
         ));
         final jdx = state.districts.indexWhere((e) {
@@ -344,6 +406,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
         if (jdx == -1) {
           emit(state.copyWith(
             wards: [],
+            searchWards: [],
             isInitialLoading: false,
           ));
           return;
@@ -356,6 +419,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
         LogUtils.d("wards: ${wards.length}");
         emit(state.copyWith(
           wards: wards,
+          searchWards: wards,
           isInitialLoading: false,
         ));
       }
@@ -416,6 +480,21 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
 
 class AddressEvent extends BaseEvent {}
 
+class AddressSearchProvince extends AddressEvent {
+  final String text;
+  AddressSearchProvince({required this.text});
+}
+
+class AddressSearchDistrict extends AddressEvent {
+  final String text;
+  AddressSearchDistrict({required this.text});
+}
+
+class AddressSearchWard extends AddressEvent {
+  final String text;
+  AddressSearchWard({required this.text});
+}
+
 class ChangeAddressEvent extends AddressEvent {
   final AddressType type;
   final ProvinceModel? province;
@@ -467,7 +546,10 @@ class InitialAddressEvent extends AddressEvent {
 
 class AddressState extends BaseBlocState {
   final List<ProvinceModel> provinces;
+  final List<ProvinceModel> searchProvinces;
   final List<DistrictModel> districts;
+  final List<DistrictModel> searchDistricts;
+  final List<WardModel> searchWards;
   final List<WardModel> wards;
 
   final ProvinceModel? provinceSelected;
@@ -479,8 +561,11 @@ class AddressState extends BaseBlocState {
     super.isInitialLoading,
     super.isLoading,
     this.provinces = const [],
+    this.searchProvinces = const [],
     this.districts = const [],
+    this.searchDistricts = const [],
     this.wards = const [],
+    this.searchWards = const [],
     this.provinceSelected,
     this.districtSelected,
     this.wardSelected,
@@ -496,8 +581,11 @@ class AddressState extends BaseBlocState {
       isInitialLoading: isInitialLoading,
       errorMessage: errorMessage,
       provinces: provinces,
+      searchProvinces: searchProvinces,
       districts: districts,
+      searchDistricts: searchDistricts,
       wards: wards,
+      searchWards: searchWards,
       provinceSelected: null,
       districtSelected: districtSelected,
       wardSelected: wardSelected,
@@ -510,8 +598,11 @@ class AddressState extends BaseBlocState {
       isInitialLoading: isInitialLoading,
       errorMessage: errorMessage,
       provinces: provinces,
+      searchProvinces: searchProvinces,
       districts: districts,
+      searchDistricts: searchDistricts,
       wards: wards,
+      searchWards: searchWards,
       provinceSelected: provinceSelected,
       districtSelected: null,
       wardSelected: wardSelected,
@@ -524,8 +615,11 @@ class AddressState extends BaseBlocState {
       isInitialLoading: isInitialLoading,
       errorMessage: errorMessage,
       provinces: provinces,
+      searchProvinces: searchProvinces,
       districts: districts,
+      searchDistricts: searchDistricts,
       wards: wards,
+      searchWards: searchWards,
       provinceSelected: provinceSelected,
       districtSelected: districtSelected,
       wardSelected: null,
@@ -539,6 +633,9 @@ class AddressState extends BaseBlocState {
     List<ProvinceModel>? provinces,
     List<DistrictModel>? districts,
     List<WardModel>? wards,
+    List<ProvinceModel>? searchProvinces,
+    List<DistrictModel>? searchDistricts,
+    List<WardModel>? searchWards,
     ProvinceModel? provinceSelected,
     DistrictModel? districtSelected,
     WardModel? wardSelected,
@@ -548,8 +645,11 @@ class AddressState extends BaseBlocState {
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       provinces: provinces ?? this.provinces,
+      searchProvinces: searchProvinces ?? this.searchProvinces,
       districts: districts ?? this.districts,
+      searchDistricts: searchDistricts ?? this.searchDistricts,
       wards: wards ?? this.wards,
+      searchWards: searchWards ?? this.searchWards,
       provinceSelected: provinceSelected ?? this.provinceSelected,
       districtSelected: districtSelected ?? this.districtSelected,
       wardSelected: wardSelected ?? this.wardSelected,

@@ -47,8 +47,8 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
               fontWeight: FontWeight.w400,
               textAlign: TextAlign.center,
             ),
-            UIText(
-              title: "Huỷ đơn quá 3 lần/tháng sẽ bị khoá tài khoản!",
+            UIRichText(
+              title: "Huỷ đơn quá *3 lần/tháng* sẽ bị khoá tài khoản!",
               titleColor: UIColors.red500,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -64,11 +64,11 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
                       context.router.popForced();
                       delegate?.onRequestCancelOngoingOrder(entity);
                     },
-                    style: AppButtonStyle.primaryOutlineButtonStyle,
+                    style: AppButtonStyle.cancelOutlineButtonStyle,
                     isFullWidth: true,
                     child: UIText(
                       title: "Tiếp tục huỷ",
-                      titleColor: UIColors.primary,
+                      titleColor: UIColors.red500,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,
                     ),
@@ -81,7 +81,7 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
                       context.router.popForced();
                     },
                     isFullWidth: true,
-                    backgroundColor: UIColors.red500,
+                    backgroundColor: UIColors.primary,
                     child: UIText(
                       title: "Quay lại",
                       titleColor: UIColors.white,

@@ -75,6 +75,9 @@ class TechnicianRegisterRequestEvent extends TechnicianSignUpEvent {
   final String specificAddress;
   final String? referral;
   final String password;
+  final XFile frontCCCD;
+  final XFile backCCCD;
+  final List<XFile> profileImages;
   final Function(String)? onSignUpSuccess;
   final VoidCallback? onSignUpFailure;
 
@@ -91,6 +94,9 @@ class TechnicianRegisterRequestEvent extends TechnicianSignUpEvent {
     required this.specificAddress,
     this.referral,
     required this.password,
+    required this.frontCCCD,
+    required this.backCCCD,
+    required this.profileImages,
     this.onSignUpSuccess,
     this.onSignUpFailure,
   });

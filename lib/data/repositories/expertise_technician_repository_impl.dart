@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
 import 'package:glasses/data/models/expertise_technician_model.dart';
@@ -12,9 +13,18 @@ class ExpertiseTechnicianRepositoryImpl extends ExpertiseTechnicianRepository {
   ExpertiseTechnicianRepositoryImpl({required this.client});
 
   @override
-  Future<ApiListResponse<ExpertiseTechnicianModel>>
-      fetchExpertiseTechnicians() async {
-    Response response = await client.get(ApiEndpoints.technicians);
+  Future<ApiListResponse<ExpertiseTechnicianModel>> fetchExpertiseTechnicians({
+    int? limit,
+    int? offset,
+  }) async {
+    String url = '${ApiEndpoints.technicians}?';
+    if (limit != null) {
+      url += 'limit=$limit';
+    }
+    if (offset != null) {
+      url += '&offset=$offset';
+    }
+    Response response = await client.get(url);
     LogUtils.d("[DATA]:: ${response.data}");
     return ApiListResponse.fromJson(
       response.data,

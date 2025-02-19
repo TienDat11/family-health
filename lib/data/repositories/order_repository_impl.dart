@@ -96,10 +96,16 @@ class OrderRepositoryImpl extends OrderRepository {
     required String id,
     required String orderId,
     required OrderStatus status,
-  }) async {
+  }) {
     LogUtils.methodIn(
-        message: "{ technicianStatus: ${status.value}, orderId: ${orderId}");
-    Response response = await client.patch(
+      message: """
+{ 
+  technicianStatus: ${status.value}, 
+  orderId: $orderId
+}
+""",
+    );
+    return client.patch(
       "${ApiEndpoints.updateTechnicianOrders}/$id",
       data: {
         "technicianStatus": status.value,
@@ -109,12 +115,43 @@ class OrderRepositoryImpl extends OrderRepository {
   }
 
   @override
+  Future<void> cancelStatusTechnicianOrders({
+    required String id,
+    required String orderId,
+    required OrderStatus status,
+    required String reason,
+    String? description,
+    required int penaltyMoney,
+  }) {
+    LogUtils.methodIn(
+      message: """
+{
+  "technicianStatus": $status,
+  "orderId": $orderId,
+  "reason": $reason",
+  "penaltyMoney": $penaltyMoney,
+  "description": ""
+}
+""",
+    );
+    return client.patch(
+      "${ApiEndpoints.updateTechnicianOrders}/$id",
+      data: {
+        "technicianStatus": status.value,
+        "orderId": orderId,
+        "reason": reason,
+        "penaltyMoney": penaltyMoney,
+        "description": description,
+      },
+    );
+  }
+
+  @override
   Future<TechnicianOrderModel> getTechnicianOrderBy({
     required String id,
   }) async {
-    Response response = await client.get(
-      "${ApiEndpoints.technicianOrders}/$id",
-    );
+    Response response =
+        await client.get("${ApiEndpoints.technicianOrders}/$id");
     return TechnicianOrderModel.fromJson(response.data as Map<String, dynamic>);
   }
 }

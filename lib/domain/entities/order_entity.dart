@@ -16,6 +16,7 @@ class OrderEntity {
   final bool isCashPayment;
   final bool isPayment;
   final int total;
+  final int? technicianAmount;
   final AddressEntity? address;
   final ComboEntity? combo;
   final PackageComboEntity? comboPackage;
@@ -30,6 +31,7 @@ class OrderEntity {
     required this.isPayment,
     required this.isCashPayment,
     required this.total,
+    this.technicianAmount,
     this.address,
     this.client,
     required this.combo,
@@ -46,6 +48,7 @@ class OrderEntity {
     required this.isPayment,
     required this.isCashPayment,
     required this.total,
+    this.technicianAmount,
     this.address,
     this.client,
     required this.services,

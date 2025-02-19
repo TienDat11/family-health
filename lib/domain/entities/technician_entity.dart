@@ -3,6 +3,11 @@ class TechnicianEntity {
   final String id;
   final String name;
   final String? thumbnail;
+  final String? address;
+  final String? ward;
+  final String? district;
+  final String? province;
+  final String? description;
   final bool isFavorite;
 
   TechnicianEntity({
@@ -10,6 +15,11 @@ class TechnicianEntity {
     required this.id,
     required this.name,
     this.thumbnail,
+    this.address,
+    this.ward,
+    this.district,
+    this.province,
+    this.description,
     this.isFavorite = false,
   });
 

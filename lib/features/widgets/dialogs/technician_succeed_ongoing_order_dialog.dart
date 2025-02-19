@@ -25,7 +25,7 @@ class TechnicianSucceedOngoingOrderDialog extends BaseDialog {
           mainAxisSize: MainAxisSize.min,
           children: [
             SvgPicture.asset(
-              UISvgs.warningSvg,
+              UISvgs.succeedSvg,
               height: UISizes.square.r64,
               width: UISizes.square.r64,
             ),
@@ -70,7 +70,7 @@ class TechnicianSucceedOngoingOrderDialog extends BaseDialog {
                       context.router.popForced();
                     },
                     isFullWidth: true,
-                    backgroundColor: UIColors.red500,
+                    backgroundColor: UIColors.primary,
                     child: UIText(
                       title: "Xem đơn hàng",
                       titleColor: UIColors.white,

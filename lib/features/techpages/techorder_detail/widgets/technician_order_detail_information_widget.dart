@@ -91,25 +91,14 @@ class TechnicianOrderDetailInformationWidget extends StatelessWidget
                 ),
               ],
             ),
-            Center(
-              child: UIFullFillButton(
-                onPressed: onUpdateOrderJourney,
-                backgroundColor: UIColors.primary,
-                child: UIText(
-                  title: "Cập nhập hành trình đơn hàng",
-                  titleColor: UIColors.white,
-                  fontWeight: FontWeight.w500,
-                  titleSize: UISizes.font.sp13,
-                ),
-              ),
-            ),
           ],
         ),
       );
     }
 
-    final entity = context.select<TechnicianOrderDetailBloc, OrderEntity?>(
-      (b) => b.state.entity,
+    final entity =
+        context.select<TechnicianOrderDetailBloc, TechnicianOrderEntity?>(
+      (b) => b.state.technicianOrder,
     );
 
     if (entity == null) {
@@ -177,15 +166,19 @@ class TechnicianOrderDetailInformationWidget extends StatelessWidget
               ),
             ],
           ),
-          Center(
-            child: UIFullFillButton(
-              onPressed: onUpdateOrderJourney,
-              backgroundColor: UIColors.primary,
-              child: UIText(
-                title: "Cập nhập hành trình đơn hàng",
-                titleColor: UIColors.white,
-                fontWeight: FontWeight.w500,
-                titleSize: UISizes.font.sp13,
+          Visibility(
+            visible: (entity.status != OrderStatus.cancelled &&
+                entity.status != OrderStatus.ordered),
+            child: Center(
+              child: UIFullFillButton(
+                onPressed: onUpdateOrderJourney,
+                backgroundColor: UIColors.primary,
+                child: UIText(
+                  title: "Cập nhập hành trình đơn hàng",
+                  titleColor: UIColors.white,
+                  fontWeight: FontWeight.w500,
+                  titleSize: UISizes.font.sp13,
+                ),
               ),
             ),
           ),

@@ -67,7 +67,8 @@ class TechnicianOrderListContentWidget extends StatelessWidget {
               entity: entity,
               onItemPressed: () {
                 context.router.push(TechnicianOrderDetailRoute(
-                  id: entity.orderId,
+                  orderId: entity.orderId,
+                  technicianOrderId: entity.id,
                 ));
               },
               onCancel: () {

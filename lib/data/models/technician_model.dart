@@ -45,6 +45,11 @@ extension TechnicianModelExtension on TechnicianModel {
       expertiseId: expertiseId,
       id: id,
       name: fullName ?? email,
+      address: address,
+      ward: ward,
+      district: district,
+      province: province,
+      description: description,
       thumbnail: _getImageUrl(image),
     );
   }

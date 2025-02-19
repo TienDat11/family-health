@@ -65,6 +65,7 @@ extension OrderModelExtension on OrderModel {
             ? OrderStatus.cancelled
             : OrderStatus.fromValue(orderStatus!),
         total: totalMoney,
+        technicianAmount: technicianAmount,
         orderDate: date,
         address: address?.toEntity(),
         client: client,
@@ -86,6 +87,7 @@ extension OrderModelExtension on OrderModel {
         isPayment: isPayment,
         isCashPayment: isCashPayment,
         total: totalMoney,
+        technicianAmount: technicianAmount,
         address: address?.toEntity(),
         client: client,
         services: orderPackageModel.orderServices?.map((e) {
@@ -119,6 +121,7 @@ extension OrderModelExtension on OrderModel {
       orderCode: Constants.kEmpty,
       title: Constants.kEmpty,
       total: 0,
+      technicianAmount: 0,
       orderDate: DateTime.now(),
       isCashPayment: false,
       isPayment: false,

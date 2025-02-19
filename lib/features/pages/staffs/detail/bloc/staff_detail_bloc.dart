@@ -64,11 +64,11 @@ class StaffDetailBloc extends BaseBloc<StaffDetailEvent, StaffDetailState> {
       );
       emit(state.copyWith(
         technician: technician,
-        isInitialLoading: true,
+        isInitialLoading: false,
         services: services,
       ));
     } catch (e) {
-      emit(state.copyWith(isInitialLoading: true));
+      emit(state.copyWith(isInitialLoading: false));
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();

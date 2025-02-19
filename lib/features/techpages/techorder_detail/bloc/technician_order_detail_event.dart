@@ -3,19 +3,63 @@ part of 'technician_order_detail_bloc.dart';
 sealed class TechnicianOrderDetailEvent extends BaseEvent {}
 
 class InitializeOrderDetailEvent extends TechnicianOrderDetailEvent {
-  final String id;
+  final String orderId;
+  final String techOrderId;
 
-  InitializeOrderDetailEvent({required this.id});
+  InitializeOrderDetailEvent({
+    required this.techOrderId,
+    required this.orderId,
+  });
 }
 
-class OnCancelOrderRequestEvent extends TechnicianOrderDetailEvent {
-  final TechnicianOrderEntity entity;
+class OnUpdateOrderDetailRequestEvent extends TechnicianOrderDetailEvent {
+  final String orderId;
+  final String techOrderId;
+  final OrderStatus status;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
 
-  OnCancelOrderRequestEvent({required this.entity});
+  OnUpdateOrderDetailRequestEvent({
+    required this.orderId,
+    required this.techOrderId,
+    required this.status,
+    this.onSuccess,
+    this.onFailure,
+  });
 }
 
-class OnConfirmOrderRequestEvent extends TechnicianOrderDetailEvent {
-  final TechnicianOrderEntity entity;
+class OnCompletedOrderDetailRequestEvent extends TechnicianOrderDetailEvent {
+  final String orderId;
+  final String techOrderId;
+  final OrderStatus status;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
 
-  OnConfirmOrderRequestEvent({required this.entity});
+  OnCompletedOrderDetailRequestEvent({
+    required this.orderId,
+    required this.techOrderId,
+    required this.status,
+    this.onSuccess,
+    this.onFailure,
+  });
+}
+
+class OnCancelOrderDetailRequestEvent extends TechnicianOrderDetailEvent {
+  final String techOrderId;
+  final String orderId;
+  final String reason;
+  final String? note;
+  final int penaltyMoney;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
+
+  OnCancelOrderDetailRequestEvent({
+    required this.techOrderId,
+    required this.orderId,
+    required this.reason,
+    required this.penaltyMoney,
+    this.note,
+    this.onSuccess,
+    this.onFailure,
+  });
 }

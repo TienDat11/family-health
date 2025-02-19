@@ -14,9 +14,10 @@ class UISearchTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(UISizes.square.r40),
-          border: Border.all(color: UIColors.enableBorder, width: 1),
-          color: UIColors.white),
+        borderRadius: BorderRadius.circular(UISizes.square.r40),
+        border: Border.all(color: UIColors.enableBorder, width: 1),
+        color: UIColors.white,
+      ),
       padding: EdgeInsets.symmetric(
         horizontal: UISizes.width.w16,
         vertical: UISizes.width.w12,

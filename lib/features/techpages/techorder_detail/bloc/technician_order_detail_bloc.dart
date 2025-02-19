@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
@@ -11,7 +12,6 @@ import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
-import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'technician_order_detail_event.dart';
 part 'technician_order_detail_state.dart';
@@ -19,21 +19,22 @@ part 'technician_order_detail_state.dart';
 class TechnicianOrderDetailBloc
     extends BaseBloc<TechnicianOrderDetailEvent, TechnicianOrderDetailState> {
   final FetchOrderDetailUseCase fetchOrder;
-  // final ConfirmTechnicianOrderUseCase confirmOrder;
-  // final CancelTechnicianOrderUseCase cancelOrder;
+  final FetchTechnicianOrderDetailUseCase fetchTechnicianOrder;
+  final UpdateTechnicianOrderUseCase updateOrder;
+  final CancelTechnicianOrderUseCase cancelOrder;
   final StorageRepository storage;
 
   TechnicianOrderDetailBloc({
     required this.fetchOrder,
-    // required this.confirmOrder,
-    // required this.cancelOrder,
+    required this.fetchTechnicianOrder,
+    required this.updateOrder,
+    required this.cancelOrder,
     required this.storage,
   }) : super(TechnicianOrderDetailState.initialize()) {
     on<InitializeOrderDetailEvent>(_onInitializeOrder);
-    // on<RefreshOrderListEvent>(_onRefreshOrderList);
-    // on<ChangedOrderStatusEvent>(_onChangedOrderStatus);
-    on<OnConfirmOrderRequestEvent>(_onConfirmOrderRequest);
-    on<OnCancelOrderRequestEvent>(_onCancelOrderRequest);
+    on<OnUpdateOrderDetailRequestEvent>(_onUpdateOrderRequest);
+    on<OnCompletedOrderDetailRequestEvent>(_onCompletedOrderRequest);
+    on<OnCancelOrderDetailRequestEvent>(_onCancelOrderRequest);
   }
 
   FutureOr<void> _onInitializeOrder(
@@ -42,11 +43,17 @@ class TechnicianOrderDetailBloc
   ) async {
     LogUtils.methodIn();
     try {
-      fetchOrder.setParams(event.id);
-      final OrderEntity entity = await fetchOrder.exec();
+      OrderEntity? entity;
+      TechnicianOrderEntity? technicianOrder;
+      fetchOrder.setParams(event.orderId);
+      entity = await fetchOrder.exec();
+      fetchTechnicianOrder.setParams(event.techOrderId);
+      technicianOrder = await fetchTechnicianOrder.exec();
+
       emit(state.copyWith(
         isInitialLoading: false,
         entity: entity,
+        technicianOrder: technicianOrder,
         client: entity.client,
       ));
     } catch (e) {
@@ -56,36 +63,98 @@ class TechnicianOrderDetailBloc
     LogUtils.methodOut();
   }
 
-  FutureOr<void> _onConfirmOrderRequest(
-    OnConfirmOrderRequestEvent event,
+  FutureOr<void> _onCompletedOrderRequest(
+    OnCompletedOrderDetailRequestEvent event,
     Emitter<TechnicianOrderDetailState> emit,
   ) async {
     LogUtils.methodIn();
-    // try {
-    //   emit(state.copyWith(isLoading: true));
-    //   confirmOrder.setParams(event.entity);
-    //   await confirmOrder.exec();
-    //   await refreshing(emit: emit);
-    // } catch (e) {
-    //   LogUtils.e(e.toString());
-    // }
+    try {
+      emit(state.copyWith(isLoading: true));
+      updateOrder.setParams(event.orderId);
+      updateOrder.setTechnicianOrderId(event.techOrderId);
+      updateOrder.setTechnicianOrderStatus(event.status);
+      await updateOrder.exec();
+      OrderEntity? entity;
+      TechnicianOrderEntity? technicianOrder;
+      fetchOrder.setParams(event.orderId);
+      entity = await fetchOrder.exec();
+      fetchTechnicianOrder.setParams(event.techOrderId);
+      technicianOrder = await fetchTechnicianOrder.exec();
+      emit(state.copyWith(
+        isInitialLoading: false,
+        entity: entity,
+        technicianOrder: technicianOrder,
+        client: entity.client,
+      ));
+      event.onSuccess?.call();
+    } catch (e) {
+      event.onFailure?.call();
+      LogUtils.e(e.toString());
+    }
+    emit(state.copyWith(isLoading: false));
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onUpdateOrderRequest(
+    OnUpdateOrderDetailRequestEvent event,
+    Emitter<TechnicianOrderDetailState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isLoading: true));
+      updateOrder.setParams(event.orderId);
+      updateOrder.setTechnicianOrderId(event.techOrderId);
+      updateOrder.setTechnicianOrderStatus(event.status);
+      await updateOrder.exec();
+      OrderEntity? entity;
+      TechnicianOrderEntity? technicianOrder;
+      fetchOrder.setParams(event.orderId);
+      entity = await fetchOrder.exec();
+      fetchTechnicianOrder.setParams(event.techOrderId);
+      technicianOrder = await fetchTechnicianOrder.exec();
+      emit(state.copyWith(
+        isInitialLoading: false,
+        entity: entity,
+        technicianOrder: technicianOrder,
+        client: entity.client,
+      ));
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
     emit(state.copyWith(isLoading: false));
     LogUtils.methodOut();
   }
 
   FutureOr<void> _onCancelOrderRequest(
-    OnCancelOrderRequestEvent event,
+    OnCancelOrderDetailRequestEvent event,
     Emitter<TechnicianOrderDetailState> emit,
   ) async {
     LogUtils.methodIn();
-    // try {
-    //   emit(state.copyWith(isLoading: true));
-    //   cancelOrder.setParams(event.entity);
-    //   await cancelOrder.exec();
-    //   await refreshing(emit: emit);
-    // } catch (e) {
-    //   LogUtils.e(e.toString());
-    // }
+    try {
+      emit(state.copyWith(isLoading: true));
+      cancelOrder.setParams(
+        technicianOrderId: event.techOrderId,
+        orderId: event.orderId,
+        reason: event.reason,
+        description: event.note,
+        penaltyMoney: event.penaltyMoney,
+      );
+      await cancelOrder.exec();
+      OrderEntity? entity;
+      TechnicianOrderEntity? technicianOrder;
+      fetchOrder.setParams(event.orderId);
+      entity = await fetchOrder.exec();
+      fetchTechnicianOrder.setParams(event.techOrderId);
+      technicianOrder = await fetchTechnicianOrder.exec();
+      emit(state.copyWith(
+        isInitialLoading: false,
+        entity: entity,
+        technicianOrder: technicianOrder,
+        client: entity.client,
+      ));
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
     emit(state.copyWith(isLoading: false));
     LogUtils.methodOut();
   }

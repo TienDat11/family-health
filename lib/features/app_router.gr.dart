@@ -1410,13 +1410,15 @@ class TechnicianOrderDetailRoute
     extends _i59.PageRouteInfo<TechnicianOrderDetailRouteArgs> {
   TechnicianOrderDetailRoute({
     _i60.Key? key,
-    required String id,
+    required String orderId,
+    required String technicianOrderId,
     List<_i59.PageRouteInfo>? children,
   }) : super(
           TechnicianOrderDetailRoute.name,
           args: TechnicianOrderDetailRouteArgs(
             key: key,
-            id: id,
+            orderId: orderId,
+            technicianOrderId: technicianOrderId,
           ),
           initialChildren: children,
         );
@@ -1429,7 +1431,8 @@ class TechnicianOrderDetailRoute
       final args = data.argsAs<TechnicianOrderDetailRouteArgs>();
       return _i49.TechnicianOrderDetailScreen(
         key: args.key,
-        id: args.id,
+        orderId: args.orderId,
+        technicianOrderId: args.technicianOrderId,
       );
     },
   );
@@ -1438,16 +1441,19 @@ class TechnicianOrderDetailRoute
 class TechnicianOrderDetailRouteArgs {
   const TechnicianOrderDetailRouteArgs({
     this.key,
-    required this.id,
+    required this.orderId,
+    required this.technicianOrderId,
   });
 
   final _i60.Key? key;
 
-  final String id;
+  final String orderId;
+
+  final String technicianOrderId;
 
   @override
   String toString() {
-    return 'TechnicianOrderDetailRouteArgs{key: $key, id: $id}';
+    return 'TechnicianOrderDetailRouteArgs{key: $key, orderId: $orderId, technicianOrderId: $technicianOrderId}';
   }
 }
 

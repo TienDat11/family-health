@@ -182,9 +182,10 @@ void setupFeatureLocator() {
     () => OrderBloc(fetchOrders: domainLocator()),
   );
 
-  featureLocator.registerFactory<TechnicianOrderBloc>(
+  featureLocator.registerCachedFactory<TechnicianOrderBloc>(
     () => TechnicianOrderBloc(
       storage: dataLocator(),
+      updateOrder: domainLocator(),
       fetchOrders: domainLocator(),
       cancelOrder: domainLocator(),
       confirmOrder: domainLocator(),
@@ -194,7 +195,10 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<TechnicianOrderDetailBloc>(
     () => TechnicianOrderDetailBloc(
       storage: dataLocator(),
+      cancelOrder: domainLocator(),
+      updateOrder: domainLocator(),
       fetchOrder: domainLocator(),
+      fetchTechnicianOrder: domainLocator(),
     ),
   );
 

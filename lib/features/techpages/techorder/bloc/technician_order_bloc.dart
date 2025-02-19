@@ -19,12 +19,14 @@ class TechnicianOrderBloc
   final FetchTechnicianOrderListUseCase fetchOrders;
   final ConfirmTechnicianOrderUseCase confirmOrder;
   final CancelTechnicianOrderUseCase cancelOrder;
+  final UpdateTechnicianOrderUseCase updateOrder;
   final StorageRepository storage;
 
   TechnicianOrderBloc({
     required this.fetchOrders,
     required this.confirmOrder,
     required this.cancelOrder,
+    required this.updateOrder,
     required this.storage,
   }) : super(TechnicianOrderState.initialize()) {
     on<InitializeOrderEvent>(_onInitializeOrder);
@@ -32,6 +34,7 @@ class TechnicianOrderBloc
     on<ChangedOrderStatusEvent>(_onChangedOrderStatus);
     on<OnConfirmOrderRequestEvent>(_onConfirmOrderRequest);
     on<OnCancelOrderRequestEvent>(_onCancelOrderRequest);
+    on<OnUpdateOrderRequestEvent>(_onUpdateOrderRequest);
   }
 
   FutureOr<void> _onInitializeOrder(
@@ -133,6 +136,24 @@ class TechnicianOrderBloc
     LogUtils.methodOut();
   }
 
+  FutureOr<void> _onUpdateOrderRequest(
+    OnUpdateOrderRequestEvent event,
+    Emitter<TechnicianOrderState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isLoading: true));
+      // updateOrder.setParams(event.entity);
+      updateOrder.setTechnicianOrderStatus(event.status);
+      await updateOrder.exec();
+      await refreshing(emit: emit);
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
+    emit(state.copyWith(isLoading: false));
+    LogUtils.methodOut();
+  }
+
   FutureOr<void> _onCancelOrderRequest(
     OnCancelOrderRequestEvent event,
     Emitter<TechnicianOrderState> emit,
@@ -140,7 +161,7 @@ class TechnicianOrderBloc
     LogUtils.methodIn();
     try {
       emit(state.copyWith(isLoading: true));
-      cancelOrder.setParams(event.entity);
+      // cancelOrder.setParams();
       await cancelOrder.exec();
       await refreshing(emit: emit);
     } catch (e) {

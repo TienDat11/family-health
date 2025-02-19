@@ -5,6 +5,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 mixin OrderStatusMixin {
   Widget getOrderStatus(BuildContext context, OrderStatus status) {
@@ -57,6 +58,7 @@ mixin OrderStatusMixin {
   }
 
   Widget getTechnicianOrderStatus(BuildContext context, OrderStatus status) {
+    LogUtils.methodIn(message: "Status::: ${status.value}");
     switch (status) {
       case OrderStatus.ordered:
         return UIText(

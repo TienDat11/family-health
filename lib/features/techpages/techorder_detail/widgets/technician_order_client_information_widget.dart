@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
+import 'package:glasses/domain/entities/technician_order_entity.dart';
+import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -13,7 +17,12 @@ import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
 class TechnicianOrderClientInformationWidget extends StatelessWidget {
-  const TechnicianOrderClientInformationWidget({super.key});
+  final Function(UserModel)? onChatWithCustomer;
+
+  const TechnicianOrderClientInformationWidget({
+    super.key,
+    this.onChatWithCustomer,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +59,11 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
       (b) => b.state.client,
     );
 
+    final entity =
+        context.select<TechnicianOrderDetailBloc, TechnicianOrderEntity?>(
+      (b) => b.state.technicianOrder,
+    );
+
     if (client == null) {
       return const SizedBox.shrink();
     }
@@ -61,17 +75,39 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          UIText(
-            title: "Thông tin khách hàng",
-            titleSize: UISizes.font.sp16,
-            fontWeight: FontWeight.w600,
-            titleColor: UIColors.primaryColor,
+          Row(
+            children: [
+              UIText(
+                title: "Thông tin khách hàng",
+                titleSize: UISizes.font.sp16,
+                fontWeight: FontWeight.w600,
+                titleColor: UIColors.primaryColor,
+              ),
+              const Spacer(),
+              if (entity?.status == OrderStatus.ordered) ...[
+                GestureDetector(
+                  onTap: () {
+                    onChatWithCustomer?.call(client);
+                  },
+                  child: SvgPicture.asset(
+                    UISvgs.chatSvg,
+                  ),
+                ),
+              ],
+            ],
           ),
           SizedBox(height: UISizes.square.r12),
           UIText(
             title: client.fullName.toUpperCase(),
             titleColor: UIColors.text,
             fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
+          ),
+          SizedBox(height: UISizes.square.r8),
+          UIText(
+            title: client.gender,
+            titleColor: UIColors.text,
+            fontWeight: FontWeight.w400,
             titleSize: UISizes.font.sp14,
           ),
           SizedBox(height: UISizes.square.r8),
