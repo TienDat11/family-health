@@ -20,7 +20,7 @@ class ChatBloc extends BaseBloc<ChatEvent, ChatState> {
     required this.searchConversationUseCase,
   }) : super(InitialState()) {
     on<OnInitialize>(_onInitialize);
-    on<OnDeleteConversation>(_onDeleteConversation);
+    on<OnDeleteRoom>(_onDeleteConversation);
     on<OnSearch>(_onSearch);
   }
 
@@ -29,30 +29,34 @@ class ChatBloc extends BaseBloc<ChatEvent, ChatState> {
     Emitter<ChatState> emit,
   ) async {
     LogUtils.methodIn();
+    List<ChatListItemEntity> chatList = [];
     try {
-      List<ChatListItemEntity> chatList = await fetchChatListUseCase.exec();
-      emit(state.copyWith(chatList: chatList));
+      chatList = await fetchChatListUseCase.exec();
     } on Exception catch (e) {
       LogUtils.e(e.toString());
     }
+    emit(state.copyWith(chatList: chatList, isInitialLoading: false));
     LogUtils.methodOut();
   }
 
   Future<void> _onDeleteConversation(
-    OnDeleteConversation event,
+    OnDeleteRoom event,
     Emitter<ChatState> emit,
   ) async {
     LogUtils.methodIn();
+    emit(state.copyWith(isLoading: true));
     try {
-      deleteConversationUseCase.setParams(event.conversationId);
-
+      // Delete conversation
+      deleteConversationUseCase.setParams(event.roomId);
       await deleteConversationUseCase.exec();
-      final newChatList =
-          state.chatList.where((e) => e.id != event.conversationId).toList();
-      emit(state.copyWith(chatList: newChatList));
+      // Get new conversation
+      List<ChatListItemEntity> chatList = List.from(state.chatList);
+      chatList = await fetchChatListUseCase.exec();
+      emit(state.copyWith(chatList: chatList));
     } on Exception catch (e) {
       LogUtils.e(e.toString());
     }
+    emit(state.copyWith(isLoading: false));
     LogUtils.methodOut();
   }
 

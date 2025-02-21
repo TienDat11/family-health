@@ -42,37 +42,37 @@ class ConversationHeader extends StatelessWidget {
             ),
           ),
           SizedBox(width: UISizes.width.w4),
-          CircleAvatar(
-            radius: UISizes.width.w20,
-            backgroundColor: UIColors.white,
-            backgroundImage: NetworkImage(
-              chatListItemEntity.profileImageUrl,
-            ),
-          ),
+          // CircleAvatar(
+          //   radius: UISizes.width.w20,
+          //   backgroundColor: UIColors.white,
+          //   backgroundImage: NetworkImage(
+          //     chatListItemEntity.profileImageUrl,
+          //   ),
+          // ),
           SizedBox(width: UISizes.width.w8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                UIText(
-                  title: chatListItemEntity.senderName,
-                  titleSize: UISizes.font.sp16,
-                  fontWeight: FontWeight.w600,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (chatListItemEntity.isOnline)
-                  Row(
-                    children: [
-                      CircleAvatar(
-                        radius: UISizes.width.w5,
-                        backgroundColor: UIColors.green400,
-                      ),
-                      SizedBox(width: UISizes.width.w4),
-                      UIText(title: context.active)
-                    ],
-                  )
+                // UIText(
+                //   title: chatListItemEntity.senderName,
+                //   titleSize: UISizes.font.sp16,
+                //   fontWeight: FontWeight.w600,
+                //   maxLines: 1,
+                //   overflow: TextOverflow.ellipsis,
+                // ),
+                // if (chatListItemEntity.isOnline)
+                //   Row(
+                //     children: [
+                //       CircleAvatar(
+                //         radius: UISizes.width.w5,
+                //         backgroundColor: UIColors.green400,
+                //       ),
+                //       SizedBox(width: UISizes.width.w4),
+                //       UIText(title: context.active)
+                //     ],
+                //   )
               ],
             ),
           ),

@@ -1,6 +1,16 @@
 part of 'dialogs.dart';
 
+mixin ConfirmDeleteConversationDialogDelegate {
+  void onDelete(String roomId);
+}
+
 class ConfirmDeleteConversationDialog extends BaseDialog {
+  ConfirmDeleteConversationDialogDelegate? delegate;
+
+  late String roomId;
+
+  ConfirmDeleteConversationDialog({required this.roomId});
+
   @override
   Dialog build(BuildContext context) {
     return Dialog(
@@ -58,6 +68,7 @@ class ConfirmDeleteConversationDialog extends BaseDialog {
                   child: UIFullFillButton(
                     onPressed: () {
                       context.router.popForced(true);
+                      delegate?.onDelete(roomId);
                     },
                     isFullWidth: true,
                     backgroundColor: UIColors.red500,

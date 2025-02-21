@@ -123,7 +123,7 @@ void setupFeatureLocator() {
     ),
   );
 
-  featureLocator.registerFactory<ChatBloc>(
+  featureLocator.registerCachedFactory<ChatBloc>(
     () => ChatBloc(
       fetchChatListUseCase: domainLocator(),
       deleteConversationUseCase: domainLocator(),

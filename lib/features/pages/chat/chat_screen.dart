@@ -25,7 +25,8 @@ class ChatScreen extends StatefulWidget {
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
-class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
+class _ChatScreenState extends State<ChatScreen>
+    with ChatScreenMixin, ConfirmDeleteConversationDialogDelegate {
   late ChatBloc _bloc;
 
   @override
@@ -40,7 +41,17 @@ class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
     return BaseView.bloc(
       bloc: _bloc,
       header: TitleHeader(title: context.chat),
-      body: _buildBody(),
+      body: Column(
+        children: [
+          Container(
+            color: UIColors.white,
+            margin: EdgeInsets.symmetric(vertical: UISizes.width.w16),
+            padding: EdgeInsets.all(UISizes.width.w16),
+            child: UISearchTextField(onChanged: onSearch),
+          ),
+          Expanded(child: _buildBody()),
+        ],
+      ),
     );
   }
 
@@ -48,18 +59,10 @@ class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
     return BlocSelector<ChatBloc, ChatState, List<ChatListItemEntity>>(
       selector: (state) => state.chatList,
       builder: (context, chatList) {
-        return ListView.builder(
+        return ListView.separated(
           padding: EdgeInsets.zero,
           itemBuilder: (context, index) {
-            if (index == 0) {
-              return Container(
-                color: UIColors.white,
-                margin: EdgeInsets.symmetric(vertical: UISizes.width.w16),
-                padding: EdgeInsets.all(UISizes.width.w16),
-                child: UISearchTextField(onChanged: onSearch),
-              );
-            }
-            final chatListItemEntity = chatList[index - 1];
+            final entity = chatList.elementAt(index);
             return SwipeActionCell(
               backgroundColor: UIColors.white,
               key: ObjectKey(index),
@@ -73,29 +76,43 @@ class _ChatScreenState extends State<ChatScreen> with ChatScreenMixin {
                     fontWeight: FontWeight.w600,
                   ),
                   onTap: (CompletionHandler handler) async {
-                    ConfirmDeleteConversationDialog()
+                    ConfirmDeleteConversationDialog(roomId: entity.id)
                       ..initialize(context: context)
+                      ..delegate = this
                       ..show();
                   },
                   color: UIColors.red500,
                 )
               ],
               child: ChatListItem(
-                chatListItemEntity: chatListItemEntity,
-                onDeleted: (id) => onDelete(id),
+                entity: entity,
                 onTap: onItemClick,
               ),
             );
           },
-          itemCount: chatList.length + 1,
+          separatorBuilder: (_, __) {
+            return _buildDivider(context);
+          },
+          itemCount: chatList.length,
         );
       },
     );
   }
 
+  Widget _buildDivider(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.symmetric(
+        horizontal: UISizes.width.w16,
+      ),
+      height: 1,
+      width: double.maxFinite,
+      color: UIColors.packageDot,
+    );
+  }
+
   @override
   void onDelete(String id) {
-    _bloc.add(OnDeleteConversation(conversationId: id));
+    _bloc.add(OnDeleteRoom(roomId: id));
   }
 
   @override
