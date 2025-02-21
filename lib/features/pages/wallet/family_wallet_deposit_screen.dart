@@ -26,7 +26,9 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header: const BackTitleHeader(title: "Nạp tiền vào ví"),
+      header: BackTitleHeader(
+        title: context.depositMoneyIntoWallet,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: UISizes.height.h16),
         child: Wrap(
@@ -42,7 +44,7 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
                 runSpacing: UISizes.height.h8,
                 children: [
                   UIText(
-                    title: "Số tiền cần nạp",
+                    title: context.amountToDeposit,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                     titleSize: UISizes.font.sp14,
@@ -91,7 +93,7 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,
                 child: UIText(
-                  title: "Nạp tiền",
+                  title: context.depositMoney,
                   titleColor: UIColors.white,
                   fontWeight: FontWeight.w500,
                 ),

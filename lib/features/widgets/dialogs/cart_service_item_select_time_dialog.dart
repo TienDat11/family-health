@@ -136,7 +136,7 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
                 child: UIText(
-                  title: "Chọn thời gian cụ thể sử dụng dịch vụ",
+                  title: context.selectSpecificServiceTime ,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w700,
                   titleSize: UISizes.font.sp16,
@@ -208,7 +208,7 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
             dateOfOptions![sOptions.id]!.keys.isEmpty) {
           ToastUtils.show(
             context,
-            message: "Vui lòng chọn đủ thông tin các trường!",
+            message: context.pleaseFillAllRequiredFields,
           );
           return;
         }
@@ -217,7 +217,7 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
             dateOfOptions![sOptions.id]!.keys.length != sOptions.numOfOption) {
           ToastUtils.show(
             context,
-            message: "Vui lòng chọn đủ thông tin các trường!",
+            message: context.pleaseFillAllRequiredFields,
           );
           return;
         }
@@ -228,7 +228,7 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
         (numOfOptions != numOfHours || numOfHours != numOfMinutes)) {
       ToastUtils.show(
         context,
-        message: "Vui lòng chọn đủ thông tin các trường!",
+        message: context.pleaseFillAllRequiredFields,
       );
       return;
     }
@@ -252,7 +252,7 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
     if (!isEnoughTechnician) {
       ToastUtils.show(
         context,
-        message: "Vui lòng chọn đủ thông tin các trường!",
+        message: context.pleaseFillAllRequiredFields,
       );
 
       return;
@@ -388,7 +388,8 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
               ),
               const Spacer(),
               UIText(
-                title: "SL: ${entity.numOfOption}",
+                title: context.numOfOptionFormatted(entity.numOfOption),
+
                 titleSize: UISizes.font.sp16,
                 fontWeight: FontWeight.w500,
                 titleColor: UIColors.title,
@@ -408,7 +409,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
                 ),
                 SizedBox(width: UISizes.width.w8),
                 UIText(
-                  title: "Cùng thời gian",
+                  title: context.sameTime,
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w500,
                   titleColor: UIColors.title,
@@ -563,7 +564,7 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
       height: UISizes.height.h24,
       child: Row(children: [
         UIText(
-          title: "Kỹ thuật viên ${(idx == null) ? "" : (idx! + 1)}",
+         title: context.technicianNumber(idx!),
           titleSize: UISizes.font.sp14,
           fontWeight: FontWeight.w400,
           titleColor: UIColors.title,
@@ -574,7 +575,7 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
           children: [
             if (technician == null) ...[
               UIText(
-                title: "Chưa chọn kỹ thuật viên",
+                title: context.technicianNotSelected,
                 titleColor: UIColors.hint,
                 titleSize: UISizes.font.sp12,
                 fontWeight: FontWeight.w400,

@@ -1,5 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:intl/intl.dart';
 import 'intl/messages_all.dart';
 
@@ -2039,6 +2040,2552 @@ class S {
       args: [],
     );
   }
+
+//Hoàng Flutter
+
+  String get setService {
+    return Intl.message(
+      'Set Service',
+      name: 'setService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get setPayment {
+    return Intl.message(
+      'Set Payment',
+      name: 'setPayment ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get guideIntroduction {
+    return Intl.message(
+      'Guide Introduction',
+      name: 'guideIntroduction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get customerUsedVoucher {
+    return Intl.message(
+      'Customer UsedVoucher',
+      name: 'customerUsedVoucher',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get guideRedeemPointsForVoucher {
+    return Intl.message(
+      'Guide Redeem Points For Voucher',
+      name: 'guideRedeemPointsForVoucher',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get programDuration {
+    return Intl.message(
+      'Program Duration',
+      name: 'programDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get enterReferralCode {
+    return Intl.message(
+      'Enter ReferralCode',
+      name: 'enterReferralCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get referralCodeCanOnlyBeEnteredOncePerAccount {
+    return Intl.message(
+      'Eeferral Code Can Only Be Entered Once Per Account',
+      name: 'referralCodeCanOnlyBeEnteredOncePerAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get noteReferredCustomerMustCompleteServiceWithoutVoucher {
+    return Intl.message(
+      'Note: Referred Customer Must Complete Service Without Voucher',
+      name: 'noteReferredCustomerMustCompleteServiceWithoutVoucher',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get currentPoints {
+    return Intl.message(
+      'Current Points',
+      name: 'currentPoints',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get inviteSuccessful {
+    return Intl.message(
+      'Invite Successful',
+      name: 'inviteSuccessful',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get turn {
+    return Intl.message(
+      'Turn ',
+      name: 'turn ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get pending {
+    return Intl.message(
+      'Pending',
+      name: 'pending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get forty {
+    return Intl.message(
+      'Forty',
+      name: 'forty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get navigateToRedeemPointsForVoucherPage {
+    return Intl.message(
+      'Navigate ToRedeem Points For Voucher Page',
+      name: 'navigateToRedeemPointsForVoucherPage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get pleaseEnterReferralCode {
+    return Intl.message(
+      'Please Enter Referral Code',
+      name: 'pleaseEnterReferralCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  //lười
+  String get pleaseEnterCorrectReferralCode {
+    return Intl.message(
+      'Please Enter Correct Referral Code',
+      name: 'pleaseEnterCorrectReferralCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get referralCodeAlreadyUsed {
+    return Intl.message(
+      'Referral Code Already Used',
+      name: 'referralCodeAlreadyUsed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get enterReferralCodeSuccessful {
+    return Intl.message(
+      'Enter Referral Code Successful',
+      name: 'enterReferralCodeSuccessful',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get referralCodeEnteredSuccessfully {
+    return Intl.message(
+      'Referral Code Entered Successfully',
+      name: 'referralCodeEnteredSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get copySuccessful {
+    return Intl.message(
+      'Copy Successful',
+      name: 'copySuccessful',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get copy {
+    return Intl.message(
+      'Copy',
+      name: 'copy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get addToCartSuccessful {
+    return Intl.message(
+      'Add to Cart Successful',
+      name: 'addToCartSuccessful',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get pleaseSelectService {
+    return Intl.message(
+      'Please Select Service',
+      name: 'pleaseSelectService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get currentPassword {
+    return Intl.message(
+      'Current Password',
+      name: 'currentPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get addToCart {
+    return Intl.message(
+      'Add to Cart',
+      name: 'addToCart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get selectPackageInCombo {
+    return Intl.message(
+      'Select Package in Combo',
+      name: 'selectPackageInCombo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get buyNow {
+    return Intl.message(
+      'Buy Now',
+      name: 'buyNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get selectPackageNow {
+    return Intl.message(
+      'Select Package Now',
+      name: 'selectPackageNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get savedService {
+    return Intl.message(
+      'Saved Service',
+      name: 'savedService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get savedStaff {
+    return Intl.message(
+      'Saved Staff',
+      name: 'savedStaff',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get servicesInPackage {
+    return Intl.message(
+      'Services in Package',
+      name: 'servicesInPackage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get sorryNoMatchingDataAvailable {
+    return Intl.message(
+      'Sorry, No Matching Data Available',
+      name: 'sorryNoMatchingDataAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get address120NguyenVanLinhHaiChauDaNang {
+    return Intl.message(
+      '120 Nguyen Van Linh, Hai Chau, Da Nang',
+      name: 'address120NguyenVanLinhHaiChauDaNang',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get becomePartnerWithFamilyHealth {
+    return Intl.message(
+      'Become a Partner with Family Health',
+      name: 'becomePartnerWithFamilyHealth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get leaveGroup {
+    return Intl.message(
+      'Leave Group',
+      name: 'leaveGroup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get upgradeAccount {
+    return Intl.message(
+      'Upgrade Account',
+      name: 'upgradeAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get helpCenter {
+    return Intl.message(
+      'Help Center',
+      name: 'helpCenter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get techniciansNearYou {
+    return Intl.message(
+      'Technicians Near You',
+      name: 'techniciansNearYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get setServiceSuccessful {
+    return Intl.message(
+      'Set Service Successful',
+      name: 'setServiceSuccessful',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get raffleNumber {
+    return Intl.message(
+      'Raffle Number',
+      name: 'raffleNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get serviceBookingSuccessfulNotification {
+    return Intl.message(
+      'Service Booking Successful Notification',
+      name: 'serviceBookingSuccessfulNotification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get serviceBookingTime {
+    return Intl.message(
+      'Service Booking Time',
+      name: 'serviceBookingTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get serviceFee {
+    return Intl.message(
+      'Service Fee',
+      name: 'serviceFee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get commissionReceived75LNR {
+    return Intl.message(
+      'Commission Received: 75 LNR',
+      name: 'commissionReceived75LNR',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get commissionRewardStatus {
+    return Intl.message(
+      'Commission Reward Status',
+      name: 'commissionRewardStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get setAsDefaultPaymentAccount {
+    return Intl.message(
+      'Set as Default Payment Account',
+      name: 'setAsDefaultPaymentAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get orderType {
+    return Intl.message(
+      'Order Type',
+      name: 'orderType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get ownerName {
+    return Intl.message(
+      'Owner Name',
+      name: 'ownerName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get citizenIDNumber {
+    return Intl.message(
+      'Citizen ID Number',
+      name: 'citizenIDNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get promotionOrDiscountProgram {
+    return Intl.message(
+      'Promotion or Discount Program',
+      name: 'promotionOrDiscountProgram',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get notAvailable {
+    return Intl.message(
+      'Not Available',
+      name: 'notAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get expectedDrawDate {
+    return Intl.message(
+      'Expected Draw Date',
+      name: 'expectedDrawDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get liveStreamingPlatform {
+    return Intl.message(
+      'Live Streaming Platform',
+      name: 'liveStreamingPlatform',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get viewManagementWallet {
+    return Intl.message(
+      'View Management Wallet',
+      name: 'viewManagementWallet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get depositPaymentSuccessful {
+    return Intl.message(
+      'Deposit Payment Successful',
+      name: 'depositPaymentSuccessful',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get youHaveSuccessfullyPaidTheDepositForTheOrder {
+    return Intl.message(
+      'You Have Successfully Paid the Deposit for the Order',
+      name: 'youHaveSuccessfullyPaidTheDepositForTheOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get continueWithdrawal {
+    return Intl.message(
+      'Continue Withdrawal',
+      name: 'continueWithdrawal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get orderConfirmedCompletedFundsWillBeTransferredToYourWallet {
+    return Intl.message(
+      'Order Confirmed Completed. Funds Will Be Transferred to Your Wallet',
+      name: 'orderConfirmedCompletedFundsWillBeTransferredToYourWallet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get statusL {
+    return Intl.message(
+      'Status',
+      name: 'statusL',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get serviceL {
+    return Intl.message(
+      'Service',
+      name: 'serviceL',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get oilMassage30Minutes {
+    return Intl.message(
+      'Oil Massage - 30 Minutes',
+      name: 'oilMassage30Minutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get customerReferralList {
+    return Intl.message(
+      'Customer Referral List',
+      name: 'customerReferralList',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get expertiseL {
+    return Intl.message(
+      'Expertise',
+      name: 'expertiseL',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get fullBodyMassage {
+    return Intl.message(
+      'Full Body Massage',
+      name: 'fullBodyMassage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get technicianReferralDetails {
+    return Intl.message(
+      'Technician Referral Details',
+      name: 'technicianReferralDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get orderCompleted {
+    return Intl.message(
+      'Order Completed',
+      name: 'orderCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get orderInProgress {
+    return Intl.message(
+      'Order in Progress',
+      name: 'orderInProgress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get orderBeingPrepared {
+    return Intl.message(
+      'Order is being prepared',
+      name: 'orderBeingPrepared',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get withdrawMoney {
+    return Intl.message(
+      'Withdraw Money',
+      name: 'withdrawMoney',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get withdrawalAmount {
+    return Intl.message(
+      'Withdrawal Amount',
+      name: 'withdrawalAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get commissionWallet {
+    return Intl.message(
+      'Commission Wallet',
+      name: 'commissionWallet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get commissionWalletBalance {
+    return Intl.message(
+      'Commission Wallet Balance',
+      name: 'commissionWalletBalance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get customerReferralCommissionRate {
+    return Intl.message(
+      'Customer Referral Commission Rate',
+      name: 'customerReferralCommissionRate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get selectTechnician {
+    return Intl.message(
+      'Select Technician',
+      name: 'selectTechnician',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get pleaseSelectAllFields {
+    return Intl.message(
+      'Please select all required fields',
+      name: 'pleaseSelectAllFields',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get address35ThaiPhienPhuocNinhHaiChauDaNang {
+    return Intl.message(
+      '35 Thai Phien, Phuoc Ninh, Hai Chau, Da Nang',
+      name: 'address35ThaiPhienPhuocNinhHaiChauDaNang',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService {
+    return Intl.message(
+      'The system will automatically assign a technician if none is selected for the service',
+      name: 'systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get Q7km {
+    return Intl.message(
+      '7 km',
+      name: 'Q7km',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get Q100000VNDPerKm {
+    return Intl.message(
+      '100,000 VND per km',
+      name: 'Q100000VNDPerKm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get notPaid {
+    return Intl.message(
+      'Not Paid',
+      name: 'notPaid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get paid {
+    return Intl.message(
+      'Paid',
+      name: 'paid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get percentPackageDiscountCode10 {
+    return Intl.message(
+      '10% Discount Package Code',
+      name: 'percentPackageDiscountCode10',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get accumulatedEachTimeYouDoNotUseThisPromotion {
+    return Intl.message(
+      'Accumulated each time you do not use this promotion',
+      name: 'accumulatedEachTimeYouDoNotUseThisPromotion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get luckySpinCount {
+    return Intl.message(
+      'Lucky Spin Count',
+      name: 'luckySpinCount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get onlyApplicableWithAdvanceBookingDiscount {
+    return Intl.message(
+      'Only applicable with advance booking discount',
+      name: 'onlyApplicableWithAdvanceBookingDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get monthlyComboNormal60 {
+    return Intl.message(
+      'Monthly Combo Normal - 60 minutes',
+      name: 'monthlyComboNormal60',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get useMonthlyComboNormal60ForThisService {
+    return Intl.message(
+      'Use Monthly Combo Normal 60 for this service',
+      name: 'useMonthlyComboNormal60ForThisService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get remainingUses07 {
+    return Intl.message(
+      'Remaining Uses: 07',
+      name: 'remainingUses07',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get useNow {
+    return Intl.message(
+      'Use Now',
+      name: 'useNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get expirationDate17122024 {
+    return Intl.message(
+      'Expiration Date: 17/12/2024',
+      name: 'expirationDate17122024',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get percentDiscountForAdvanceBooking10 {
+    return Intl.message(
+      '10% Discount for Advance Booking',
+      name: 'percentDiscountForAdvanceBooking10',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get appliesToOrdersBookedMoreThan3DaysInAdvance {
+    return Intl.message(
+      'Applies to orders booked more than 3 days in advance',
+      name: 'appliesToOrdersBookedMoreThan3DaysInAdvance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get addressNotSet {
+    return Intl.message(
+      'Address Not Set',
+      name: 'addressNotSet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get viewOrderJourneyy {
+    return Intl.message(
+      'View Order Journey',
+      name: 'viewOrderJourneyy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get provinceOrCity {
+    return Intl.message(
+      'Province or City',
+      name: 'provinceOrCity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get districtOrCounty {
+    return Intl.message(
+      'District or County',
+      name: 'districtOrCounty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get wardOrCommune {
+    return Intl.message(
+      'Ward or Commune',
+      name: 'wardOrCommune',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get specificAddress {
+    return Intl.message(
+      'Specific Address',
+      name: 'specificAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get setAsDefaultAddress {
+    return Intl.message(
+      'Set as Default Address',
+      name: 'setAsDefaultAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get changeCurrentAddress {
+    return Intl.message(
+      'Change Current Address',
+      name: 'changeCurrentAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get balance {
+    return Intl.message(
+      'Balance',
+      name: 'balance',
+      desc: 'User account balance',
+      args: [],
+    );
+  }
+
+  String get success {
+    return Intl.message(
+      'Success',
+      name: 'success',
+      desc: 'Message for successful operation',
+      args: [],
+    );
+  }
+
+  String get pleaseConfirmEmail {
+    return Intl.message(
+      'Please confirm your email',
+      name: 'pleaseConfirmEmail',
+      desc: 'Message asking user to confirm their email',
+      args: [],
+    );
+  }
+
+  String get phoneNumberAlreadyRegisteredPleaseEnterAnother {
+    return Intl.message(
+      'Phone number already registered, please enter another',
+      name: 'phoneNumberAlreadyRegisteredPleaseEnterAnother',
+      desc: 'Error message when phone number is already registered',
+      args: [],
+    );
+  }
+
+  String get updateInformationFailed {
+    return Intl.message(
+      'Update information failed',
+      name: 'updateInformationFailed',
+      desc: 'Error message when updating user information fails',
+      args: [],
+    );
+  }
+
+  String get updateInformationSuccessful {
+    return Intl.message(
+      'Update information successful',
+      name: 'updateInformationSuccessful',
+      desc: 'Success message when updating user information',
+      args: [],
+    );
+  }
+
+  String get cardNumber {
+    return Intl.message(
+      'Card Number',
+      name: 'cardNumber',
+      desc: 'Label for card number input field',
+      args: [],
+    );
+  }
+
+  String get expirationDate {
+    return Intl.message(
+      'Expiration Date',
+      name: 'expirationDate',
+      desc: 'Label for credit card expiration date field',
+      args: [],
+    );
+  }
+
+  String get cVVCode {
+    return Intl.message(
+      'CVV Code',
+      name: 'cVVCode',
+      desc: 'Label for CVV security code field on a credit card',
+      args: [],
+    );
+  }
+
+  String get cardHolderName {
+    return Intl.message(
+      'Cardholder Name',
+      name: 'cardHolderName',
+      desc: 'Label for credit card holder name field',
+      args: [],
+    );
+  }
+
+  String get addAddressFailed {
+    return Intl.message(
+      'Adding address failed',
+      name: 'addAddressFailed',
+      desc: 'Error message when adding an address fails',
+      args: [],
+    );
+  }
+
+  String get addAddressSuccessful {
+    return Intl.message(
+      'Address added successfully',
+      name: 'addAddressSuccessful',
+      desc: 'Success message when adding an address is successful',
+      args: [],
+    );
+  }
+
+  String get pleaseSelectProvinceOrCity {
+    return Intl.message(
+      'Please select a province or city',
+      name: 'pleaseSelectProvinceOrCity',
+      desc: 'Prompt asking the user to select a province or city',
+      args: [],
+    );
+  }
+
+  String get pleaseSelectDistrictOrCounty {
+    return Intl.message(
+      'Please select a district or county',
+      name: 'pleaseSelectDistrictOrCounty',
+      desc: 'Prompt asking the user to select a district or county',
+      args: [],
+    );
+  }
+
+  String get becomeFamilyHealthTechnician {
+    return Intl.message(
+      'Become a Family Health Technician',
+      name: 'becomeFamilyHealthTechnician',
+      desc: 'Message inviting the user to become a family health technician',
+      args: [],
+    );
+  }
+
+  String get profilePicture {
+    return Intl.message(
+      'Profile Picture',
+      name: 'profilePicture',
+      desc: 'Label for profile picture upload',
+      args: [],
+    );
+  }
+
+  String get noSelfPhoto {
+    return Intl.message(
+      'No self-photo provided',
+      name: 'noSelfPhoto',
+      desc: 'Error message when the user has not uploaded a self-photo',
+      args: [],
+    );
+  }
+
+  String get imageSizeLimit5MB {
+    return Intl.message(
+      'Image size limit: 5MB',
+      name: 'imageSizeLimit5MB',
+      desc: 'Warning message about image size limit',
+      args: [],
+    );
+  }
+ 
+ String get birthYear {
+    return Intl.message(
+      'Birth Year',
+      name: 'birthYear',
+      desc: 'Prompt asking the user to upload an ID card image',
+      args: [],
+    );
+  }
+
+
+  String get pleaseAddIDCardImage {
+    return Intl.message(
+      'Please add an ID card image',
+      name: 'pleaseAddIDCardImage',
+      desc: 'Prompt asking the user to upload an ID card image',
+      args: [],
+    );
+  }
+
+  String get pleaseAddSelfImage {
+    return Intl.message(
+      'Please add a self-image',
+      name: 'pleaseAddSelfImage',
+      desc: 'Prompt asking the user to upload a self-image',
+      args: [],
+    );
+  }
+
+  String get accountRegistrationFailed {
+    return Intl.message(
+      'Account registration failed',
+      name: 'accountRegistrationFailed',
+      desc: 'Error message when account registration fails',
+      args: [],
+    );
+  }
+
+  String get accountRegistrationSuccessful {
+    return Intl.message(
+      'Account registration successful',
+      name: 'accountRegistrationSuccessful',
+      desc: 'Success message when account registration is successful',
+      args: [],
+    );
+  }
+
+  String get registrationSuccessfulPleaseProceedToAccountVerification {
+    return Intl.message(
+      'Registration successful, please proceed to account verification',
+      name: 'registrationSuccessfulPleaseProceedToAccountVerification',
+      desc:
+          'Message asking the user to verify their account after successful registration',
+      args: [],
+    );
+  }
+
+  String get addNewCard {
+    return Intl.message(
+      'Add New Card',
+      name: 'addNewCard',
+      desc: 'Button label for adding a new card',
+      args: [],
+    );
+  }
+
+  String get bankAccount {
+    return Intl.message(
+      'Bank Account',
+      name: 'bankAccount',
+      desc: 'Label for bank account section',
+      args: [],
+    );
+  }
+
+  String get addBankAccount {
+    return Intl.message(
+      'Add Bank Account',
+      name: 'addBankAccount',
+      desc: 'Button label for adding a new bank account',
+      args: [],
+    );
+  }
+
+  String get addWalletInformation {
+    return Intl.message(
+      'Add Wallet Information',
+      name: 'addWalletInformation',
+      desc: 'Label for adding wallet details',
+      args: [],
+    );
+  }
+
+  String get creditDebitCard {
+    return Intl.message(
+      'Credit/Debit Card',
+      name: 'creditDebitCard',
+      desc: 'Label for selecting a credit or debit card',
+      args: [],
+    );
+  }
+
+  String get pendingConfirmation {
+    return Intl.message(
+      'Pending Confirmation',
+      name: 'pendingConfirmation',
+      desc: 'Status message indicating confirmation is pending',
+      args: [],
+    );
+  }
+
+  String get enterOTPCodeSentToYourEmailForRegistration {
+    return Intl.message(
+      'Enter the OTP code sent to your email for registration',
+      name: 'enterOTPCodeSentToYourEmailForRegistration',
+      desc: 'Instruction to enter OTP for email verification',
+      args: [],
+    );
+  }
+
+  String get pleaseLoginToUseTheService {
+    return Intl.message(
+      'Please log in to use the service',
+      name: 'pleaseLoginToUseTheService',
+      desc: 'Prompt asking users to log in before accessing the service',
+      args: [],
+    );
+  }
+
+  String get percent10DiscountForSelectedPackage {
+    return Intl.message(
+      '10% discount for selected package',
+      name: 'percent10DiscountForSelectedPackage',
+      desc: 'Promotional message for a 10% discount',
+      args: [],
+    );
+  }
+
+  String get cannotCombineWithOtherOffers {
+    return Intl.message(
+      'Cannot be combined with other offers',
+      name: 'cannotCombineWithOtherOffers',
+      desc:
+          'Message stating that the offer cannot be used with other promotions',
+      args: [],
+    );
+  }
+
+  String get bookNow {
+    return Intl.message(
+      'Book Now',
+      name: 'bookNow',
+      desc: 'Button label for booking a service',
+      args: [],
+    );
+  }
+
+  String get scanQRCode {
+    return Intl.message(
+      'Scan QR Code',
+      name: 'scanQRCode',
+      desc: 'Label for scanning a QR code',
+      args: [],
+    );
+  }
+
+  String get downloadQRCode {
+    return Intl.message(
+      'Download QR Code',
+      name: 'downloadQRCode',
+      desc: 'Button label for downloading a QR code',
+      args: [],
+    );
+  }
+
+  String get massageTechnician {
+    return Intl.message(
+      'Massage Technician',
+      name: 'massageTechnician',
+      desc: 'Label referring to a massage technician',
+      args: [],
+    );
+  }
+
+  String get selectCreditCardType {
+    return Intl.message(
+      'Select Credit Card Type',
+      name: 'selectCreditCardType',
+      desc: 'Dropdown label for selecting a credit card type',
+      args: [],
+    );
+  }
+
+  String get addCreditCard {
+    return Intl.message(
+      'Add Credit Card',
+      name: 'addCreditCard',
+      desc: 'Button label for adding a credit card',
+      args: [],
+    );
+  }
+
+  String get country {
+    return Intl.message(
+      'Country',
+      name: 'country',
+      desc: 'Label for country selection',
+      args: [],
+    );
+  }
+
+  String get skip {
+    return Intl.message(
+      'Skip',
+      name: 'skip',
+      desc: 'Button label to skip a step',
+      args: [],
+    );
+  }
+
+  String get certifiedByFamilyHealth {
+    return Intl.message(
+      'Certified by Family Health',
+      name: 'certifiedByFamilyHealth',
+      desc: 'Label indicating certification by Family Health',
+      args: [],
+    );
+  }
+
+  String get technicianDetails {
+    return Intl.message(
+      'Technician Details',
+      name: 'technicianDetails',
+      desc: 'Section title for technician details',
+      args: [],
+    );
+  }
+
+  String get enterDiscountCodeVoucher {
+    return Intl.message(
+      'Enter Discount Code or Voucher',
+      name: 'enterDiscountCodeVoucher',
+      desc: 'Prompt asking user to enter a discount code or voucher',
+      args: [],
+    );
+  }
+
+  String get technicalExpertise {
+    return Intl.message(
+      'Technical Expertise',
+      name: 'technicalExpertise',
+      desc: 'Label for technical expertise section',
+      args: [],
+    );
+  }
+
+  String get noteOnlyAddExpertiseYouProvide {
+    return Intl.message(
+      'Note: Only add expertise you provide',
+      name: 'noteOnlyAddExpertiseYouProvide',
+      desc: 'Instruction for users adding expertise information',
+      args: [],
+    );
+  }
+
+  String get amountToDeposit {
+    return Intl.message(
+      'Amount to Deposit',
+      name: 'amountToDeposit',
+      desc: 'Label for inputting the deposit amount',
+      args: [],
+    );
+  }
+
+  String get depositMoneyIntoWallet {
+    return Intl.message(
+      'Deposit Money into Wallet',
+      name: 'depositMoneyIntoWallet',
+      desc: 'Button label for depositing money into the wallet',
+      args: [],
+    );
+  }
+
+  String get depositMoney {
+    return Intl.message(
+      'Deposit Money',
+      name: 'depositMoney',
+      desc: 'General label for depositing money',
+      args: [],
+    );
+  }
+
+  String get completeRegistration {
+    return Intl.message(
+      'Complete Registration',
+      name: 'completeRegistration',
+      desc: 'Button label for completing registration',
+      args: [],
+    );
+  }
+
+  String get serviceRegistrationFailedPleaseTryAgain {
+    return Intl.message(
+      'Service registration failed. Please try again.',
+      name: 'serviceRegistrationFailedPleaseTryAgain',
+      desc: 'Error message for failed service registration',
+      args: [],
+    );
+  }
+
+  String get selectTime {
+    return Intl.message(
+      'Select Time',
+      name: 'selectTime',
+      desc: 'Label for selecting a time',
+      args: [],
+    );
+  }
+
+  String get yourWalletBalance {
+    return Intl.message(
+      'Your Wallet Balance',
+      name: 'yourWalletBalance',
+      desc: 'Label showing the user\'s wallet balance',
+      args: [],
+    );
+  }
+
+  String get transactionSuccessful {
+    return Intl.message(
+      'Transaction Successful',
+      name: 'transactionSuccessful',
+      desc: 'Message displayed when a transaction is successful',
+      args: [],
+    );
+  }
+
+  String get transactionCode {
+    return Intl.message(
+      'Transaction Code',
+      name: 'transactionCode',
+      desc: 'Label for transaction code',
+      args: [],
+    );
+  }
+
+  String get recipientAccount {
+    return Intl.message(
+      'Recipient Account',
+      name: 'recipientAccount',
+      desc: 'Label for the recipient\'s account details',
+      args: [],
+    );
+  }
+
+  String get latest {
+    return Intl.message(
+      'Latest',
+      name: 'latest',
+      desc: 'Label for the latest items or updates',
+      args: [],
+    );
+  }
+
+  String get filterBy {
+    return Intl.message(
+      'Filter By',
+      name: 'filterBy',
+      desc: 'Label for filter options',
+      args: [],
+    );
+  }
+
+  String get package {
+    return Intl.message(
+      'Package',
+      name: 'package',
+      desc: 'Label for a package selection',
+      args: [],
+    );
+  }
+
+  String get selectPackage {
+    return Intl.message(
+      'Select Package',
+      name: 'selectPackage',
+      desc: 'Button label for selecting a package',
+      args: [],
+    );
+  }
+
+  String get selectService {
+    return Intl.message(
+      'Select Service',
+      name: 'selectService',
+      desc: 'Button label for selecting a service',
+      args: [],
+    );
+  }
+
+  String get referralCodee {
+    return Intl.message(
+      'Referral Code',
+      name: 'referralCode',
+      desc: 'Label for referral code input',
+      args: [],
+    );
+  }
+
+  String get loginToUseService {
+    return Intl.message(
+      'Please log in to use the service',
+      name: 'loginToUseService',
+      desc: 'Prompt asking the user to log in before using the service',
+      args: [],
+    );
+  }
+
+  String get withdrawToWallet {
+    return Intl.message(
+      'Withdraw to Wallet',
+      name: 'withdrawToWallet',
+      desc: 'Label for withdrawing money to wallet',
+      args: [],
+    );
+  }
+
+  String get pleaseFillAllRequiredFields {
+    return Intl.message(
+      'Please fill in all required fields',
+      name: 'pleaseFillAllRequiredFields',
+      desc: 'Error message for missing required fields',
+      args: [],
+    );
+  }
+
+  String get technicianNotSelected {
+    return Intl.message(
+      'Technician not selected',
+      name: 'technicianNotSelected',
+      desc: 'Error message when no technician is selected',
+      args: [],
+    );
+  }
+
+  String get packageNotSelected {
+    return Intl.message(
+      'Package not selected',
+      name: 'packageNotSelected',
+      desc: 'Error message when no package is selected',
+      args: [],
+    );
+  }
+
+  String get timeNotSelected {
+    return Intl.message(
+      'Time not selected',
+      name: 'timeNotSelected',
+      desc: 'Error message when no time is selected',
+      args: [],
+    );
+  }
+
+  String get continueDeposit {
+    return Intl.message(
+      'Continue Deposit',
+      name: 'continueDeposit',
+      desc: 'Button label for continuing the deposit process',
+      args: [],
+    );
+  }
+
+  String get customerInformation {
+    return Intl.message(
+      'Customer Information',
+      name: 'customerInformation',
+      desc: 'Label for the customer information section',
+      args: [],
+    );
+  }
+
+  String get depositMoneyIntoFamilyHealthWallet {
+    return Intl.message(
+      'Deposit money into Family Health Wallet',
+      name: 'depositMoneyIntoFamilyHealthWallet',
+      desc: 'Label for depositing money into Family Health Wallet',
+      args: [],
+    );
+  }
+
+  String get familyHealthPartner {
+    return Intl.message(
+      'Family Health Partner',
+      name: 'familyHealthPartner',
+      desc: 'Label indicating partnership with Family Health',
+      args: [],
+    );
+  }
+
+  String get systemAllocation {
+    return Intl.message(
+      'System Allocation',
+      name: 'systemAllocation',
+      desc: 'Label for system-allocated resources or tasks',
+      args: [],
+    );
+  }
+
+  String get otherReason {
+    return Intl.message(
+      'Other Reason',
+      name: 'otherReason',
+      desc: 'Label for selecting an unspecified reason',
+      args: [],
+    );
+  }
+
+  String get optOut {
+    return Intl.message(
+      'Opt Out',
+      name: 'optOut',
+      desc: 'Button label for opting out of a service or feature',
+      args: [],
+    );
+  }
+
+  String get scheduleIssue {
+    return Intl.message(
+      'Schedule Issue',
+      name: 'scheduleIssue',
+      desc: 'Label for reporting a scheduling issue',
+      args: [],
+    );
+  }
+
+  String get healthNotGuaranteed {
+    return Intl.message(
+      'Health Not Guaranteed',
+      name: 'healthNotGuaranteed',
+      desc: 'Message indicating health services are not guaranteed',
+      args: [],
+    );
+  }
+
+  String get penaltyAmount {
+    return Intl.message(
+      'Penalty Amount',
+      name: 'penaltyAmount',
+      desc: 'Label for the penalty amount due to cancellation or violation',
+      args: [],
+    );
+  }
+
+  String get incorrectPassword {
+    return Intl.message(
+      'Incorrect Password',
+      name: 'incorrectPassword',
+      desc: 'Error message for incorrect password',
+      args: [],
+    );
+  }
+
+  String get incorrectCurrentPasswordPleaseTryAgain {
+    return Intl.message(
+      'Incorrect current password. Please try again.',
+      name: 'incorrectCurrentPasswordPleaseTryAgain',
+      desc: 'Error message for incorrect current password',
+      args: [],
+    );
+  }
+
+  String get close {
+    return Intl.message(
+      'Close',
+      name: 'close',
+      desc: 'Button label for closing a dialog or screen',
+      args: [],
+    );
+  }
+
+  String get yourPersonalInformationHasBeenSavedSuccessfully {
+    return Intl.message(
+      'Your personal information has been saved successfully',
+      name: 'yourPersonalInformationHasBeenSavedSuccessfully',
+      desc: 'Confirmation message after saving personal information',
+      args: [],
+    );
+  }
+
+  String get registerExpertise {
+    return Intl.message(
+      'Register Expertise',
+      name: 'registerExpertise',
+      desc: 'Button label for registering expertise',
+      args: [],
+    );
+  }
+
+  String get confirmationCompleted {
+    return Intl.message(
+      'Confirmation Completed',
+      name: 'confirmationCompleted',
+      desc: 'Message displayed when a confirmation process is completed',
+      args: [],
+    );
+  }
+
+  String get confirmExecution {
+    return Intl.message(
+      'Confirm Execution',
+      name: 'confirmExecution',
+      desc: 'Button label for confirming execution of an action',
+      args: [],
+    );
+  }
+
+  String get areYouSureYouWantToLeaveYourAccountGroup {
+    return Intl.message(
+      'Are you sure you want to leave your account group?',
+      name: 'areYouSureYouWantToLeaveYourAccountGroup',
+      desc: 'Confirmation message for leaving an account group',
+      args: [],
+    );
+  }
+
+  String get confirmPaymentt {
+    return Intl.message(
+      'Confirm Payment',
+      name: 'confirmPayment',
+      desc: 'Button label for confirming a payment',
+      args: [],
+    );
+  }
+
+  String get areYouSureYouWantToPayForThisOrder {
+    return Intl.message(
+      'Are you sure you want to pay for this order?',
+      name: 'areYouSureYouWantToPayForThisOrder',
+      desc: 'Confirmation message before proceeding with payment',
+      args: [],
+    );
+  }
+
+  String get areYouSureYouWantToProceedWithThisTransaction {
+    return Intl.message(
+      'Are you sure you want to proceed with this transaction?',
+      name: 'areYouSureYouWantToProceedWithThisTransaction',
+      desc: 'Confirmation message before proceeding with a transaction',
+      args: [],
+    );
+  }
+
+  String get moneyDepositedIntoFamilyHealthWallet {
+    return Intl.message(
+      'Money deposited into Family Health Wallet',
+      name: 'moneyDepositedIntoFamilyHealthWallet',
+      desc: 'Notification when money is deposited into the wallet',
+      args: [],
+    );
+  }
+
+  String get updateOrderJourney {
+    return Intl.message(
+      'Update Order Journey',
+      name: 'updateOrderJourney',
+      desc: 'Label for updating the order journey',
+      args: [],
+    );
+  }
+
+  String get transactionOverview {
+    return Intl.message(
+      'Transaction Overview',
+      name: 'transactionOverview',
+      desc: 'Label for transaction overview section',
+      args: [],
+    );
+  }
+
+  String get processing {
+    return Intl.message(
+      'Processing',
+      name: 'processing',
+      desc: 'Label for processing status',
+      args: [],
+    );
+  }
+
+  String get failed {
+    return Intl.message(
+      'Failed',
+      name: 'failed',
+      desc: 'Label for failed transactions or actions',
+      args: [],
+    );
+  }
+
+  String get totalReferrals {
+    return Intl.message(
+      'Total Referrals',
+      name: 'totalReferrals',
+      desc: 'Label for displaying the total number of referrals',
+      args: [],
+    );
+  }
+
+  String get from100To249Customers {
+    return Intl.message(
+      'From 100 to 249 Customers',
+      name: 'from100To249Customers',
+      desc: 'Label for the referral tier of 100-249 customers',
+      args: [],
+    );
+  }
+
+  String get moreCustomers250Or {
+    return Intl.message(
+      'More than 250 Customers',
+      name: 'moreCustomers250Or',
+      desc: 'Label for the referral tier of more than 250 customers',
+      args: [],
+    );
+  }
+
+  String get successfulCustomerReferrals {
+    return Intl.message(
+      'Successful Customer Referrals',
+      name: 'successfulCustomerReferrals',
+      desc: 'Label for the number of successful customer referrals',
+      args: [],
+    );
+  }
+
+  String get successfulTechnicianReferrals {
+    return Intl.message(
+      'Successful Technician Referrals',
+      name: 'successfulTechnicianReferrals',
+      desc: 'Label for the number of successful technician referrals',
+      args: [],
+    );
+  }
+
+  String get from1to99Customers {
+    return Intl.message(
+      'From 1 to 99 Customers',
+      name: 'from1to99Customers',
+      desc: 'Label for the referral tier of 1-99 customers',
+      args: [],
+    );
+  }
+
+  String get familyHealthWalletBalance {
+    return Intl.message(
+      'Family Health Wallet Balance',
+      name: 'familyHealthWalletBalance',
+      desc: 'Label for the balance of the Family Health Wallet',
+      args: [],
+    );
+  }
+
+  String get availableBalance {
+    return Intl.message(
+      'Available Balance',
+      name: 'availableBalance',
+      desc: 'Label for available balance in the wallet',
+      args: [],
+    );
+  }
+
+  String get topUpNow {
+    return Intl.message(
+      'Top Up Now',
+      name: 'topUpNow',
+      desc: 'Button label for topping up the wallet',
+      args: [],
+    );
+  }
+
+  String get orderCompletionFailedPleaseCheckAgain {
+    return Intl.message(
+      'Order completion failed. Please check again.',
+      name: 'orderCompletionFailedPleaseCheckAgain',
+      desc: 'Error message when an order fails to complete',
+      args: [],
+    );
+  }
+
+  String get emailNotFound {
+    return Intl.message(
+      'Email not found',
+      name: 'emailNotFound',
+      desc: 'Error message when an email is not found in the system',
+      args: [],
+    );
+  }
+
+  String get totalNetReceived {
+    return Intl.message(
+      'Total Net Received',
+      name: 'totalNetReceived',
+      desc: 'Label for displaying total net amount received',
+      args: [],
+    );
+  }
+
+  String get appCost {
+    return Intl.message(
+      'App Cost',
+      name: 'appCost',
+      desc: 'Label for displaying the cost of the app or service',
+      args: [],
+    );
+  }
+
+  String get technicianReferralList {
+    return Intl.message(
+      'Technician Referral List',
+      name: 'technicianReferralList',
+      desc: 'Label for the list of referred technicians',
+      args: [],
+    );
+  }
+
+  String get customerReferralDetails {
+    return Intl.message(
+      'Customer Referral Details',
+      name: 'customerReferralDetails',
+      desc: 'Label for customer referral details',
+      args: [],
+    );
+  }
+
+  String get contactInformation {
+    return Intl.message(
+      'Contact Information',
+      name: 'contactInformation',
+      desc: 'Label for contact information section',
+      args: [],
+    );
+  }
+
+  String get defaultt {
+    return Intl.message(
+      'Default',
+      name: 'defaultt',
+      desc: 'Label for a default setting or option',
+      args: [],
+    );
+  }
+
+  String get discountCode {
+    return Intl.message(
+      'Discount Code',
+      name: 'discountCode',
+      desc: 'Label for entering a discount code',
+      args: [],
+    );
+  }
+
+  String get redeemPoints {
+    return Intl.message(
+      'Redeem Points',
+      name: 'redeemPoints',
+      desc: 'Button label for redeeming loyalty points',
+      args: [],
+    );
+  }
+
+  String get oilMassage60mX1 {
+    return Intl.message(
+      'Oil Massage (60 min) x1',
+      name: 'oilMassage60mX1',
+      desc: 'Description for a single 60-minute oil massage session',
+      args: [],
+    );
+  }
+
+  String get goToLoginPage {
+    return Intl.message(
+      'Go to Login Page',
+      name: 'goToLoginPage',
+      desc: 'Button label for navigating to the login page',
+      args: [],
+    );
+  }
+
+  String get systemRecorded {
+    return Intl.message(
+      'System Recorded',
+      name: 'systemRecorded',
+      desc: 'Message indicating that a system action has been recorded',
+      args: [],
+    );
+  }
+
+  String get details {
+    return Intl.message(
+      'Details',
+      name: 'details',
+      desc: 'Label for viewing more details about an item or action',
+      args: [],
+    );
+  }
+
+  String get massage {
+    return Intl.message(
+      'Massage',
+      name: 'massage',
+      desc: 'Label for massage services',
+      args: [],
+    );
+  }
+
+  String get confirmDeleteAddress {
+    return Intl.message(
+      'Are you sure you want to delete this address?',
+      name: 'confirmDeleteAddress',
+      desc: 'Confirmation message for deleting an address',
+      args: [],
+    );
+  }
+
+  String get free {
+    return Intl.message(
+      'Free',
+      name: 'free',
+      desc: 'Label indicating no cost',
+      args: [],
+    );
+  }
+
+  String get cancel {
+    return Intl.message(
+      'Cancel',
+      name: 'cancel',
+      desc: 'Button label for canceling an action',
+      args: [],
+    );
+  }
+
+  String get selectSpecificServiceTime {
+    return Intl.message(
+      'Select Specific Service Time',
+      name: 'selectSpecificServiceTime',
+      desc: 'Prompt to select a specific time for service',
+      args: [],
+    );
+  }
+
+  String get walletManagement {
+    return Intl.message(
+      'Wallet Management',
+      name: 'walletManagement',
+      desc: 'Label for wallet management section',
+      args: [],
+    );
+  }
+
+  String get complaintManagement {
+    return Intl.message(
+      'Complaint Management',
+      name: 'complaintManagement',
+      desc: 'Label for managing complaints',
+      args: [],
+    );
+  }
+
+  String get executionHistory {
+    return Intl.message(
+      'Execution History',
+      name: 'executionHistory',
+      desc: 'Label for viewing execution history',
+      args: [],
+    );
+  }
+
+  String get reviewManagement {
+    return Intl.message(
+      'Review Management',
+      name: 'reviewManagement',
+      desc: 'Label for managing reviews',
+      args: [],
+    );
+  }
+
+  String get statistics {
+    return Intl.message(
+      'Statistics',
+      name: 'statistics',
+      desc: 'Label for viewing statistics',
+      args: [],
+    );
+  }
+
+  String get confirmLogoutMessage {
+    return Intl.message(
+      'Are you sure you want to log out?',
+      name: 'confirmLogoutMessage',
+      desc: 'Confirmation message for logging out',
+      args: [],
+    );
+  }
+
+  String get selectMinute {
+    return Intl.message(
+      'Select Minute',
+      name: 'selectMinute',
+      desc: 'Label for selecting minutes in a time picker',
+      args: [],
+    );
+  }
+
+  String get addBank {
+    return Intl.message(
+      'Add Bank',
+      name: 'addBank',
+      desc: 'Button label for adding a bank account',
+      args: [],
+    );
+  }
+
+  String get fundsTransferAfterOrderCompletion {
+    return Intl.message(
+      'Funds transfer will be processed after order completion',
+      name: 'fundsTransferAfterOrderCompletion',
+      desc: 'Message explaining when funds will be transferred',
+      args: [],
+    );
+  }
+
+  String get confirmDiscardSave {
+    return Intl.message(
+      'Are you sure you want to discard this saved item?',
+      name: 'confirmDiscardSave',
+      desc: 'Confirmation message for discarding saved data',
+      args: [],
+    );
+  }
+
+  String get depositPayment {
+    return Intl.message(
+      'Deposit Payment',
+      name: 'depositPayment',
+      desc: 'Label for deposit payment option',
+      args: [],
+    );
+  }
+
+  String get pleaseMakePartialDepositForPreorder {
+    return Intl.message(
+      'Please make a partial deposit for preorder',
+      name: 'pleaseMakePartialDepositForPreorder',
+      desc: 'Message prompting user to make a deposit',
+      args: [],
+    );
+  }
+
+  String get amountToBePaid {
+    return Intl.message(
+      'Amount to Be Paid',
+      name: 'amountToBePaid',
+      desc: 'Label for the total amount due',
+      args: [],
+    );
+  }
+
+  String get selectPaymentMethod {
+    return Intl.message(
+      'Select Payment Method',
+      name: 'selectPaymentMethod',
+      desc: 'Label for selecting a payment method',
+      args: [],
+    );
+  }
+
+  String get passwordChangedSuccessfully {
+    return Intl.message(
+      'Password changed successfully',
+      name: 'passwordChangedSuccessfully',
+      desc: 'Message indicating password has been changed',
+      args: [],
+    );
+  }
+
+  String get orderCancellationLimitWarning {
+    return Intl.message(
+      'Order cancellation limit reached. Further cancellations may incur penalties.',
+      name: 'orderCancellationLimitWarning',
+      desc: 'Warning message for reaching order cancellation limit',
+      args: [],
+    );
+  }
+
+  String get confirmOrderCancellationWithPenalty {
+    return Intl.message(
+      'Cancelling this order may result in a penalty. Do you want to proceed?',
+      name: 'confirmOrderCancellationWithPenalty',
+      desc: 'Confirmation message for cancelling an order with penalty',
+      args: [],
+    );
+  }
+
+  String get confirmOrder {
+    return Intl.message(
+      'Confirm Order',
+      name: 'confirmOrder',
+      desc: 'Button label for confirming an order',
+      args: [],
+    );
+  }
+
+  String get afterConfirmation {
+    return Intl.message(
+      'After confirmation, the order will be processed.',
+      name: 'afterConfirmation',
+      desc: 'Message explaining what happens after order confirmation',
+      args: [],
+    );
+  }
+
+  String get voucherDetails {
+    return Intl.message(
+      'Voucher Details',
+      name: 'voucherDetails',
+      desc: 'Label for viewing voucher details',
+      args: [],
+    );
+  }
+
+  String get youGot10PercentDiscount {
+    return Intl.message(
+      'You got a 10% discount!',
+      name: 'youGot10PercentDiscount',
+      desc: 'Message informing user of a discount',
+      args: [],
+    );
+  }
+
+  String get accumulate4DiscountsGet5thFree {
+    return Intl.message(
+      'Accumulate 4 discounts and get the 5th free!',
+      name: 'accumulate4DiscountsGet5thFree',
+      desc: 'Message explaining a progressive discount offer',
+      args: [],
+    );
+  }
+
+  String get exampleProgressiveDiscounts {
+    return Intl.message(
+      'Example Progressive Discounts',
+      name: 'exampleProgressiveDiscounts',
+      desc: 'Message explaining a progressive discount offer',
+      args: [],
+    );
+  }
+
+  String get pleaseLoginForBetterService {
+    return Intl.message(
+      'Please log in for a better service experience',
+      name: 'pleaseLoginForBetterService',
+      desc: 'Prompt encouraging user to log in',
+      args: [],
+    );
+  }
+
+  String get pencilAssetEditor {
+    return Intl.message(
+      'Pencil Asset Editor',
+      name: 'pencilAssetEditor',
+      desc: '',
+      args: [],
+    );
+  }
+  String get sameTime {
+    return Intl.message(
+      'Same Time',
+      name: 'sameTime',
+      desc: '',
+      args: [],
+    );
+  }
+  String get confirmRemoveSavedService {
+    return Intl.message(
+      'Confirm Remove Saved Service',
+      name: 'confirmRemoveSavedService',
+      desc: '',
+      args: [],
+    );
+  }
+ 
+ // ghép
+ String serveTimed(String file) { 
+  return Intl.message(
+    '$file:',
+    name: 'serveTime',
+    desc: '',
+    args: [file],
+  );
+}
+
+
+  String entityRating(ComboEntity file) {
+    return Intl.message(
+      '$file (320)',
+      name: 'entityRating',
+      desc: '',
+      args: [file],
+    );
+  }
+ 
+ String packageTitlee(String file) { 
+  return Intl.message(
+    '$file:',
+    name: 'packageTitle',
+    desc: '',
+    args: [file],
+  );
+}
+ 
+String numOfOption(int file) { 
+  return Intl.message(
+    'x$file',
+    name: 'numOfOption',
+    desc: '',
+    args: [file],
+  );
+}
+
+String mondayToFriday(String monday, String friday) { 
+  return Intl.message(
+    '$monday - $friday',
+    name: 'mondayToFriday',
+    desc: '',
+    args: [monday, friday],
+  );
+}
+
+String weekend(String saturday, String sunday) { 
+  return Intl.message(
+    '$saturday, $sunday',
+    name: 'weekend',
+    desc: '',
+    args: [saturday, sunday],
+  );
+}
+
+String percent(int file) { 
+  return Intl.message(
+    '$file%',
+    name: 'percent',
+    desc: '',
+    args: [file],
+  );
+}
+String percentt(int file) { 
+  return Intl.message(
+    '$file%',
+    name: 'percent',
+    desc: '',
+    args: [file],
+  );
+}
+
+String technicianNumber(int file) { 
+  return Intl.message(
+    // ignore: unnecessary_null_comparison
+    'Kỹ thuật viên ${(file == null) ? "" : (file + 1)}',
+    name: 'technicianNumber',
+    desc: '',
+    args: [file],
+  );
+}
+String numOfItems(int file) { 
+  return Intl.message(
+    '$file',
+    name: 'numOfItems',
+    desc: '',
+    args: [file],
+  );
+}
+String usageTime(int file) { 
+  return Intl.message(
+    '$file/lần',
+    name: 'usageTime',
+    desc: '',
+    args: [file],
+  );
+}
+
+String promotionCode(String file) { 
+  return Intl.message(
+    '#$file',
+    name: 'promotionCode',
+    desc: '',
+    args: [file],
+  );
+}
+String quantityy(int file) { 
+  return Intl.message(
+    'x$file',
+    name: 'quantity',
+    desc: '',
+    args: [file],
+  );
+}
+
+String serveTimeFormatted(String file1, String file2) { 
+  return Intl.message(
+    '$file1 $file2',
+    name: 'serveTimeFormatted',
+    desc: '',
+    args: [file1, file2],
+  );
+}
+String ratingg(double file) { 
+  return Intl.message(
+    '$file',
+    name: 'rating',
+    desc: '',
+    args: [file],
+  );
+}
+String extraProfileImages(int file) { 
+  return Intl.message(
+    '+$file',
+    name: 'extraProfileImages',
+    desc: '',
+    args: [file],
+  );
+}
+String numOfTimes(int file) { 
+  return Intl.message(
+    '$file lượt',
+    name: 'numOfTimes',
+    desc: '',
+    args: [file],
+  );
+}
+String percentage(int file) { 
+  return Intl.message(
+    '$file%',
+    name: 'percentage',
+    desc: '',
+    args: [file],
+  );
+}
+
+String selectedText(String file) { 
+  return Intl.message(
+    '$file:',
+    name: 'selectedText',
+    desc: '',
+    args: [file],
+  );
+}
+String selectedCount(int file1, int file2) { 
+  return Intl.message(
+    '$file1/$file2',
+    name: 'selectedCount',
+    desc: '',
+    args: [file1, file2],
+  );
+}
+String usageTimeFormatted(List<int>  file) { 
+  return Intl.message(
+    '$file phút/lần',
+    name: 'usageTimeFormatted',
+    desc: '',
+    args: [file],
+  );
+}
+
+String numOfOptionFormatted(int file) { 
+  return Intl.message(
+    'SL: $file',
+    name: 'numOfOptionFormatted',
+    desc: '',
+    args: [file],
+  );
+}
+String quantityFormatted(int file) { 
+  return Intl.message(
+    'x$file',
+    name: 'quantityFormatted',
+    desc: '',
+    args: [file],
+  );
+}
+String greeting(String file) { 
+  return Intl.message(
+    'Hi, $file',
+    name: 'greeting',
+    desc: '',
+    args: [file],
+  );
+}
+
+String statusText(String file) { 
+  return Intl.message(
+    '$file:',
+    name: 'statusText',
+    desc: '',
+    args: [file],
+  );
+}
+String voucherText(String file) { 
+  return Intl.message(
+    '$file - Gói Affordable',
+    name: 'voucherText',
+    desc: '',
+    args: [file],
+  );
+}
+String entitiesLength(int file) { 
+  return Intl.message(
+    '_entities.length: $file',
+    name: 'entitiesLength',
+    desc: '',
+    args: [file],
+  );
+}
+String provinceName(String file) { 
+  return Intl.message(
+    '$file',
+    name: 'provinceName',
+    desc: '',
+    args: [file],
+  );
+}
+String statusValue(String file) { 
+  return Intl.message(
+    'Status::: $file',
+    name: 'statusValue',
+    desc: '',
+    args: [file],
+  );
+}
+String provinceNamed(String file) { 
+  return Intl.message(
+    '$file',
+    name: 'provinceName',
+    desc: '',
+    args: [file],
+  );
+}
+String addToCartMessage(String file) { 
+  return Intl.message(
+    '$file đã được thêm vào giỏ hàng.',
+    name: 'addToCartMessage',
+    desc: '',
+    args: [file],
+  );
+}
+String updateCartMessage(String file) { 
+  return Intl.message(
+    '$file đã được cập nhật trong giỏ hàng.',
+    name: 'updateCartMessage',
+    desc: '',
+    args: [file],
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -28,7 +28,7 @@ class LogoutConfirmDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Bạn có chắc chắn muốn đăng xuất khỏi tài khoản của bạn?",
+              title: context.confirmLogoutMessage,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,

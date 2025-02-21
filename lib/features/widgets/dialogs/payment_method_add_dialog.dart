@@ -98,7 +98,7 @@ class PaymentMethodAddDialog extends BaseDialog {
                 ),
                 SizedBox(width: UISizes.square.r8),
                 UIText(
-                  title: "Đặt làm tài khoản thanh toán mặc định",
+                  title:  context.setAsDefaultPaymentAccount,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,

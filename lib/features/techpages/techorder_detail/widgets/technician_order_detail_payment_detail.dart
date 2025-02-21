@@ -166,7 +166,7 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
             children: [
               Expanded(
                 child: UIText(
-                  title: "Chi phí app",
+                  title: context.appCost,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
@@ -205,7 +205,7 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
             children: [
               Expanded(
                 child: UIText(
-                  title: "Tổng thực nhận",
+                  title: context.totalNetReceived ,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w500,
                   titleSize: UISizes.font.sp16,
@@ -223,7 +223,7 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
             ],
           ),
           UIText(
-            title: "Tiền sẽ được chuyển về ví sau khi đơn hàng hoàn thành.",
+            title: context.fundsTransferAfterOrderCompletion, 
             titleColor: UIColors.text,
             fontWeight: FontWeight.w400,
             titleSize: UISizes.font.sp12,

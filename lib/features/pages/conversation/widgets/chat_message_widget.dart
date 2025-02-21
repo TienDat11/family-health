@@ -330,7 +330,7 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
     } else if (diff.inHours > 0) {
       return context.sentHoursAgo(diff.inHours.toString());
     } else if (diff.inMinutes > 0) {
-      return context.sentMinutesAgo(diff.inMinutes.toString());
+      return context.sentMinutesAgo(diff.toString());
     } else {
       return context.sent;
     }

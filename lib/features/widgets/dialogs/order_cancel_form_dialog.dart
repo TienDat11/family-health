@@ -31,7 +31,7 @@ class OrderCancelFormDialog extends BaseDialog {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "Huỷ đơn hàng",
+                        title: context.cancelOrderForm,
                         titleSize: UISizes.font.sp16,
                         fontWeight: FontWeight.w600,
                         titleColor: UIColors.text,
@@ -55,7 +55,7 @@ class OrderCancelFormDialog extends BaseDialog {
                   runSpacing: UISizes.height.h16,
                   children: [
                     UIText(
-                      title: "Lý do huỷ đơn",
+                      title: context.cancelOrderReason,
                       titleColor: UIColors.primaryColor,
                       titleSize: UISizes.font.sp16,
                       fontWeight: FontWeight.w600,
@@ -65,7 +65,7 @@ class OrderCancelFormDialog extends BaseDialog {
                         const UICheckboxButton(isSelected: false),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: "Có việc gấp",
+                          title: context.urgent,
                           titleColor: UIColors.text,
                           titleSize: UISizes.font.sp14,
                           fontWeight: FontWeight.w500,
@@ -81,7 +81,7 @@ class OrderCancelFormDialog extends BaseDialog {
                         const UICheckboxButton(isSelected: true),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: "Không muốn sử dụng dịch vụ này nữa",
+                          title: context.dontWannaUseService,
                           titleColor: UIColors.text,
                           titleSize: UISizes.font.sp14,
                           fontWeight: FontWeight.w500,
@@ -97,7 +97,7 @@ class OrderCancelFormDialog extends BaseDialog {
                         const UICheckboxButton(isSelected: false),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: "Cần thay đổi dịch vụ/Mã giảm giá",
+                          title: context.changeCoupon,
                           titleColor: UIColors.text,
                           titleSize: UISizes.font.sp14,
                           fontWeight: FontWeight.w500,
@@ -113,7 +113,7 @@ class OrderCancelFormDialog extends BaseDialog {
                         const UICheckboxButton(isSelected: false),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: "Khác",
+                          title: context.other,
                           titleColor: UIColors.text,
                           titleSize: UISizes.font.sp14,
                           fontWeight: FontWeight.w500,
@@ -127,14 +127,14 @@ class OrderCancelFormDialog extends BaseDialog {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "Chi tiết vấn đề gặp phải",
+                      title: context.reasonDetail,
                       titleColor: UIColors.primaryColor,
                       titleSize: UISizes.font.sp16,
                       fontWeight: FontWeight.w600,
                     ),
                     SizedBox(height: UISizes.height.h16),
                     UIText(
-                      title: "Mô tả",
+                      title: context.description,
                       titleColor: UIColors.title,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w400,
@@ -152,7 +152,7 @@ class OrderCancelFormDialog extends BaseDialog {
                   isFullWidth: true,
                   backgroundColor: UIColors.red500,
                   child: UIText(
-                    title: "Xác nhận huỷ đơn hàng",
+                    title:context.confirmCancelOrder,
                     titleColor: UIColors.white,
                     fontWeight: FontWeight.w500,
                   ),

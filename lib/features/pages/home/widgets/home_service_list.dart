@@ -110,7 +110,7 @@ class HomeServiceList extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
               alignment: Alignment.center,
               child: UIText(
-                title: "Rất tiếc, hiện không có dữ liệu nào phù hợp.",
+                title: context.sorryNoMatchingDataAvailable,
                 titleColor: UIColors.text,
                 titleSize: UISizes.font.sp14,
               ),

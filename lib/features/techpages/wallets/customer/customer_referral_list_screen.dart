@@ -5,8 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
-import 'package:glasses/features/techpages/wallets/customer/customer_referral_detail_screen.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_with_actions_header.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
@@ -27,7 +27,7 @@ class _CustomerReferralListScreenState
   Widget build(BuildContext context) {
     return BaseView(
       header: BackTitleWithActionsHeader(
-        title: "Danh sách giới thiệu KH",
+        title: context.customerReferralList,
         actions: buildHeaderActions(),
       ),
       body: ListView.separated(
@@ -103,14 +103,14 @@ class _CustomerReferralListScreenState
                   Row(
                     children: [
                       UIText(
-                        title: "Dịch vụ:",
+                        title: context.serviceL,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w300,
                         titleColor: UIColors.title,
                       ),
                       SizedBox(width: UISizes.width.w4),
                       UIText(
-                        title: "Massage dầu 30 phút",
+                        title: context.oilMassage30Minutes,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
                         titleColor: UIColors.title,
@@ -121,7 +121,7 @@ class _CustomerReferralListScreenState
                   Row(
                     children: [
                       UIText(
-                        title: "Trạng thái:",
+                        title: context.statusL,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w300,
                         titleColor: UIColors.title,
@@ -129,7 +129,7 @@ class _CustomerReferralListScreenState
                       ),
                       SizedBox(width: UISizes.width.w4),
                       UIText(
-                        title: "Hoàn thành",
+                        title: context.completed,
                         titleSize: UISizes.font.sp14,
                         titleColor: UIColors.green500,
                         fontStyle: FontStyle.italic,

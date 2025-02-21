@@ -29,7 +29,7 @@ class ProfileEditSuccessDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Thông tin cá nhân của bạn đã được lưu thành công!",
+              title: context.yourPersonalInformationHasBeenSavedSuccessfully,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -43,7 +43,7 @@ class ProfileEditSuccessDialog extends BaseDialog {
               isFullWidth: true,
               backgroundColor: UIColors.primary,
               child: UIText(
-                title: "Đóng",
+                title: context.close,
                 titleColor: UIColors.white,
                 fontWeight: FontWeight.w500,
               ),

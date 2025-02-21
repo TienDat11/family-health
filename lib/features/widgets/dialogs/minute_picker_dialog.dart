@@ -21,7 +21,7 @@ class MinutePickerDialog extends BaseDialog {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: "Chọn phút",
+              title:context.selectMinute,
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.text,

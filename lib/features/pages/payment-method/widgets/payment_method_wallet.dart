@@ -20,7 +20,7 @@ class PaymentMethodWallet extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UIText(
-                  title: "Ví Family Health",
+                  title: context.familyHealthWallet,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,
@@ -29,7 +29,7 @@ class PaymentMethodWallet extends StatelessWidget {
                 Row(
                   children: [
                     UIText(
-                      title: "Số dư: ",
+                      title: context.balance,
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp14,
@@ -78,7 +78,7 @@ class PaymentMethodWallet extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "Ví Family Health",
+                        title: context.familyHealthWallet,
                         titleColor: UIColors.text,
                         fontWeight: FontWeight.w600,
                         titleSize: UISizes.font.sp14,
@@ -100,7 +100,7 @@ class PaymentMethodWallet extends StatelessWidget {
                 Row(
                   children: [
                     UIText(
-                      title: "Số dư: ",
+                      title: context.balance,
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp14,

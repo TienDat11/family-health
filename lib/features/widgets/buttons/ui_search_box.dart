@@ -42,7 +42,7 @@ class UISearchBox extends StatelessWidget {
                 width: UISizes.square.r20,
               ),
               UIText(
-                title: "Tìm kiếm",
+                title: context.search,
                 titleColor: UIColors.hint,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w300,

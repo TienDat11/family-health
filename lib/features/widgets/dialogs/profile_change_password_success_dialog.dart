@@ -22,14 +22,14 @@ class ProfileChangePasswordSuccessDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Thành công",
+              title: context.succeed,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Mật khẩu của bạn đã được thay đổi thành công!",
+              title: context.passwordChangedSuccessfully,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,

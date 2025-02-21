@@ -78,7 +78,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                         ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: "x${option.numOfOption}",
+                          title: context.numOfOption(option.numOfOption),
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,
@@ -97,11 +97,14 @@ class UIPaymentPackageItem extends StatelessWidget {
                     ),
                     SizedBox(height: UISizes.square.r8),
                     UIText(
-                      title: "${DatetimeUtils.serveTime(
-                        schedule: option.date!,
-                        serveTime: option.time!,
-                        durationMinutes: option.title.extractNumber(),
-                      )} ${DatetimeUtils.toDate(option.date!)}",
+                      title: context.serveTimeFormatted(
+                        DatetimeUtils.serveTime(
+                          schedule: option.date!,
+                          serveTime: option.time!,
+                          durationMinutes: option.title.extractNumber(),
+                        ),
+                        DatetimeUtils.toDate(option.date!),
+                      ),
                       titleColor: UIColors.title,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,

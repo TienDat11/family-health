@@ -51,7 +51,7 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "Huỷ đơn hàng",
+                        title: context.cancelOrderForm,
                         titleSize: UISizes.font.sp16,
                         fontWeight: FontWeight.w600,
                         titleColor: UIColors.text,
@@ -75,18 +75,19 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                   runSpacing: UISizes.height.h16,
                   children: [
                     UIText(
-                      title: "Lý do huỷ đơn",
+                      title: context.cancelOrderReason,
                       titleColor: UIColors.primaryColor,
                       titleSize: UISizes.font.sp16,
                       fontWeight: FontWeight.w600,
                     ),
                     Row(
                       children: [
-                        UICheckboxButton(isSelected: false),
+                        const UICheckboxButton(isSelected: false),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
-                          title: "Có việc gấp",
+                          title: context.urgent,
                           price: "20.000 đ",
+                          context: context,
                         ),
                       ],
                     ),
@@ -99,8 +100,9 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                         const UICheckboxButton(isSelected: true),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
-                          title: "Sức khỏe không đảm bảo",
+                          title: context.healthNotGuaranteed,
                           price: "50.000 đ",
+                          context: context,
                         ),
                       ],
                     ),
@@ -113,8 +115,9 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                         const UICheckboxButton(isSelected: false),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
-                          title: "Sự cố về lịch trình",
+                          title: context.scheduleIssue,
                           price: "100.000 đ",
+                          context: context,
                         ),
                       ],
                     ),
@@ -127,8 +130,9 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                         const UICheckboxButton(isSelected: false),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
-                          title: "Không muốn nhận",
+                          title: context.optOut,
                           price: "200.000 đ",
+                          context: context,
                         ),
                       ],
                     ),
@@ -141,8 +145,9 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                         const UICheckboxButton(isSelected: false),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
-                          title: "Lý do khác",
+                          title: context.otherReason,
                           price: "100.000 đ",
+                          context: context,
                         ),
                       ],
                     ),
@@ -153,14 +158,14 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "Chi tiết vấn đề gặp phải",
+                      title: context.reasonDetail,
                       titleColor: UIColors.primaryColor,
                       titleSize: UISizes.font.sp16,
                       fontWeight: FontWeight.w600,
                     ),
                     SizedBox(height: UISizes.height.h16),
                     UIText(
-                      title: "Mô tả",
+                      title: context.description,
                       titleColor: UIColors.title,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w400,
@@ -182,7 +187,7 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                   isFullWidth: true,
                   backgroundColor: UIColors.red500,
                   child: UIText(
-                    title: "Xác nhận huỷ đơn hàng",
+                    title: context.confirmCancelOrder,
                     titleColor: UIColors.white,
                     fontWeight: FontWeight.w500,
                   ),
@@ -195,7 +200,10 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
     );
   }
 
-  Widget _buildReason({required String title, required String price}) {
+  Widget _buildReason(
+      {required String title,
+      required String price,
+      required BuildContext context}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -208,7 +216,7 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
         Row(
           children: [
             UIText(
-              title: "Mức phạt: ",
+              title: context.penaltyAmount,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,

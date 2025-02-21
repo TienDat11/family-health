@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
-import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -101,7 +100,8 @@ class UIServiceHalfItem extends StatelessWidget {
                         width: UISizes.square.r12,
                       ),
                       UIText(
-                        title: "${entity.rating}",
+                       title: context.ratingg(entity.rating),
+
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp10,
                         fontWeight: FontWeight.w400,

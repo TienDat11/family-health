@@ -240,7 +240,7 @@ class PaymentNotYetWidget extends StatelessWidget {
         vertical: UISizes.square.r4,
       ),
       child: UIText(
-        title: "Chưa thanh toán",
+        title: context.notPaid,
         titleColor: UIColors.red500,
         fontWeight: FontWeight.w400,
         titleSize: UISizes.font.sp14,
@@ -265,7 +265,7 @@ class PaymentDoneWidget extends StatelessWidget {
         vertical: UISizes.square.r4,
       ),
       child: UIText(
-        title: "Đã thanh toán",
+        title: context.paid,
         titleColor: UIColors.green500,
         fontWeight: FontWeight.w400,
         titleSize: UISizes.font.sp14,

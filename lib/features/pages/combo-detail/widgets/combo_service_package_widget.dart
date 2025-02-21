@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
-import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
@@ -26,7 +26,7 @@ class ComboServicePackageWidget extends StatelessWidget {
           children: [
             Expanded(
               child: UIText(
-                title: "Dịch vụ trong gói",
+                title: context.servicesInPackage,
                 titleColor: UIColors.text,
                 fontWeight: FontWeight.w700,
                 titleSize: UISizes.font.sp16,
@@ -101,7 +101,7 @@ class ComboServicePackageWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
         alignment: Alignment.center,
         child: UIText(
-          title: "Rất tiếc, hiện không có dữ liệu nào phù hợp.",
+          title: context.sorryNoMatchingDataAvailable,
           titleColor: UIColors.text,
           titleSize: UISizes.font.sp14,
         ),

@@ -165,7 +165,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
   }
 
   void onForgotPassFailure() {
-    _bloc.add(EmailNotFoundEvent(errorMessage: "Khong tim thay email"));
+    _bloc.add(EmailNotFoundEvent(
+      errorMessage: context.emailNotFound,
+    ));
   }
 
   @override

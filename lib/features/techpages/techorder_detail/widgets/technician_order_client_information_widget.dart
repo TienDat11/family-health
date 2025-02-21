@@ -2,15 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/data/models/user_model.dart';
-import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
-import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
-import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
@@ -39,7 +36,7 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             UIText(
-              title: "Thông tin khách hàng",
+              title: context.customerInformation,
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.primaryColor,
@@ -78,7 +75,7 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
           Row(
             children: [
               UIText(
-                title: "Thông tin khách hàng",
+                title: context.customerInformation,
                 titleSize: UISizes.font.sp16,
                 fontWeight: FontWeight.w600,
                 titleColor: UIColors.primaryColor,

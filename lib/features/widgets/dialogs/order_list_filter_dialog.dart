@@ -27,7 +27,7 @@ class OrderListFilterDialog extends BaseDialog with OrderStatusMixin {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: "Bộ lọc",
+              title: context.filter,
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.text,
@@ -59,7 +59,7 @@ class OrderListFilterDialog extends BaseDialog with OrderStatusMixin {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: "Thời gian:",
+                title: context.time,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w400,
                 titleColor: UIColors.title,
@@ -110,7 +110,7 @@ class OrderListFilterDialog extends BaseDialog with OrderStatusMixin {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: "Nhân viên",
+                title: context.staff,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w400,
                 titleColor: UIColors.title,
@@ -127,7 +127,7 @@ class OrderListFilterDialog extends BaseDialog with OrderStatusMixin {
                   onPressed: () {},
                   style: AppButtonStyle.cancelOutlineButtonStyle,
                   child: UIText(
-                    title: "Xoá hết bộ lọc",
+                    title: context.clearAllFilter,
                     titleColor: UIColors.red500,
                     fontWeight: FontWeight.w500,
                   ),

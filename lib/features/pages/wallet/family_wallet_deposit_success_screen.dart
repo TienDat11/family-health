@@ -2,7 +2,6 @@ import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
-import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
@@ -38,7 +37,7 @@ class _FamilyWalletDepositSuccessScreenState
           ),
           SizedBox(height: UISizes.height.h16),
           UIText(
-            title: "Giao dịch thành công",
+            title:context.transactionSuccessful,
             titleSize: UISizes.font.sp16,
             fontWeight: FontWeight.w600,
             titleColor: UIColors.text,
@@ -57,7 +56,7 @@ class _FamilyWalletDepositSuccessScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Mã giao dịch:",
+                    title: context.transactionCode,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w400,
                     titleColor: UIColors.title,
@@ -76,7 +75,7 @@ class _FamilyWalletDepositSuccessScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Dịch vụ:",
+                    title: context.serviceL,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w400,
                     titleColor: UIColors.title,
@@ -84,7 +83,7 @@ class _FamilyWalletDepositSuccessScreenState
                   const Spacer(),
                   SizedBox(width: UISizes.width.w16),
                   UIText(
-                    title: "Nạp tiền vào ví Family Heath",
+                    title: context.depositMoneyIntoFamilyHealthWallet,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
                     titleColor: UIColors.text,
@@ -95,7 +94,7 @@ class _FamilyWalletDepositSuccessScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Thời gian:",
+                    title: context.time,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w400,
                     titleColor: UIColors.title,
@@ -121,7 +120,7 @@ class _FamilyWalletDepositSuccessScreenState
                   style: AppButtonStyle.primaryOutlineButtonStyle,
                   isFullWidth: true,
                   child: UIText(
-                    title: "Về trang chủ",
+                    title: context.backToHome,
                     titleColor: UIColors.primary,
                     titleSize: UISizes.font.sp12,
                     fontWeight: FontWeight.w500,
@@ -135,7 +134,7 @@ class _FamilyWalletDepositSuccessScreenState
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(
-                    title: "Tiếp tục nạp",
+                    title: context.continueDeposit,
                     titleColor: UIColors.white,
                     fontWeight: FontWeight.w500,
                   ),

@@ -3,6 +3,7 @@ import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/carts/ui_badge.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
@@ -51,7 +52,7 @@ class TechnicianFeatureWidget extends StatelessWidget {
                 ),
                 SizedBox(height: UISizes.height.h12),
                 UIText(
-                  title: getManagementTitle(),
+                  title: getManagementTitle(context),
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w500,
@@ -69,20 +70,20 @@ class TechnicianFeatureWidget extends StatelessWidget {
     );
   }
 
-  String getManagementTitle() {
+  String getManagementTitle(BuildContext context) {
     switch (type) {
       case TechnicianManagementType.complaint:
-        return "Quản lý khiếu nại";
+        return context.complaintManagement;
       case TechnicianManagementType.order:
-        return "Quản lý đơn hàng";
+        return context.orderManagement;
       case TechnicianManagementType.transaction:
-        return "Lịch sử thực hiện";
+        return context.executionHistory;
       case TechnicianManagementType.review:
-        return "Quản lý đánh giá";
+        return context.reviewManagement;
       case TechnicianManagementType.wallet:
-        return "Quản lý ví";
+        return context.walletManagement;
       case TechnicianManagementType.statistic:
-        return "Thống kê";
+        return context.statistics;
     }
   }
 

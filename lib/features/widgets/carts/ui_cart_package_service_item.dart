@@ -51,7 +51,7 @@ class UiCartPackageServiceItem extends StatelessWidget {
           key: ObjectKey(item.uuid),
           trailingActions: [
             SwipeAction(
-              title: "Xoá",
+              title: context.delete,
               style: TextStyle(
                 fontSize: UISizes.font.sp14,
                 color: UIColors.white,
@@ -150,9 +150,10 @@ class UiCartPackageServiceItem extends StatelessWidget {
                             children: [
                               _buildBookOption(context, option: option),
                               SizedBox(height: UISizes.square.r8),
-                              _buildBookTime(option: option),
+                              _buildBookTime(option: option, context: context),
                               SizedBox(height: UISizes.square.r8),
-                              _buildBookTechnician(option: option),
+                              _buildBookTechnician(
+                                  option: option, context: context),
                             ],
                           ),
                         ],
@@ -183,7 +184,7 @@ class UiCartPackageServiceItem extends StatelessWidget {
           ),
           SizedBox(width: UISizes.square.r8),
           UIText(
-            title: "x${option.numOfOption}",
+            title: context.numOfOption(option.numOfOption),
             titleColor: UIColors.title,
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w500,
@@ -204,7 +205,7 @@ class UiCartPackageServiceItem extends StatelessWidget {
       );
     }
     return UIText(
-      title: "Chưa chọn gói",
+      title: context.packageNotSelected,
       titleColor: UIColors.hint,
       titleSize: UISizes.font.sp12,
       fontWeight: FontWeight.w400,
@@ -214,10 +215,11 @@ class UiCartPackageServiceItem extends StatelessWidget {
 
   Widget _buildBookTime({
     CartItemOptionEntity? option,
+    required BuildContext context,
   }) {
     if (option == null || option.date == null) {
       return UIText(
-        title: "Chưa chọn thời gian",
+        title: context.timeNotSelected,
         titleColor: UIColors.hint,
         titleSize: UISizes.font.sp12,
         fontWeight: FontWeight.w400,
@@ -226,11 +228,14 @@ class UiCartPackageServiceItem extends StatelessWidget {
     }
 
     return UIText(
-      title: "${DatetimeUtils.serveTime(
-        schedule: option.date!,
-        serveTime: option.time!,
-        durationMinutes: option.title.extractNumber(),
-      )} ${DatetimeUtils.toDate(option.date!)}",
+      title: context.serveTimeFormatted(
+        DatetimeUtils.serveTime(
+          schedule: option.date!,
+          serveTime: option.time!,
+          durationMinutes: option.title.extractNumber(),
+        ),
+        DatetimeUtils.toDate(option.date!),
+      ),
       titleColor: UIColors.title,
       titleSize: UISizes.font.sp12,
       fontWeight: FontWeight.w500,
@@ -239,10 +244,11 @@ class UiCartPackageServiceItem extends StatelessWidget {
 
   Widget _buildBookTechnician({
     CartItemOptionEntity? option,
+    required BuildContext context,
   }) {
     if (option?.technicians == null) {
       return UIText(
-        title: "Chưa chọn kỹ thuật viên",
+        title: context.technicianNotSelected,
         titleColor: UIColors.hint,
         titleSize: UISizes.font.sp12,
         fontWeight: FontWeight.w400,
@@ -260,7 +266,7 @@ class UiCartPackageServiceItem extends StatelessWidget {
           ),
           SizedBox(width: UISizes.width.w8),
           UIText(
-            title: "Hệ thống phân bổ",
+            title: context.systemAllocation,
             titleColor: UIColors.red500,
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w400,

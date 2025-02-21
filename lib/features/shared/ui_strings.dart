@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/generated/l10n.dart';
 
 extension AppTexts on BuildContext {
@@ -148,7 +149,6 @@ extension AppTexts on BuildContext {
   String get changeCoupon => S.of(this).changeCoupon;
   String get other => S.of(this).other;
   String get reasonDetail => S.of(this).reasonDetail;
-  String get confirmCancelOrder => S.of(this).confirmCancelOrder;
   String get cancelOrderSucceed => S.of(this).cancelOrderSucceed;
   String get pay => S.of(this).pay;
   String get totalAmount => S.of(this).totalAmount;
@@ -213,4 +213,561 @@ extension AppTexts on BuildContext {
   String get addNewConfirm => S.of(this).addNewConfirm;
   String get deleteAddress => S.of(this).deleteAddress;
   String get saveEdit => S.of(this).saveEdit;
+
+  //Hoàng flutter
+
+  String get setService => S.of(this).setService;
+  String get setPayment => S.of(this).setPayment;
+  String get customerUsedVoucher => S.of(this).customerUsedVoucher;
+  String get guideIntroduction => S.of(this).guideIntroduction;
+  String get guideRedeemPointsForVoucher =>
+      S.of(this).guideRedeemPointsForVoucher;
+  String get programDuration => S.of(this).programDuration;
+  String get enterReferralCode => S.of(this).enterReferralCode;
+  String get referralCodeCanOnlyBeEnteredOncePerAccount =>
+      S.of(this).referralCodeCanOnlyBeEnteredOncePerAccount;
+  String get noteReferredCustomerMustCompleteServiceWithoutVoucher =>
+      S.of(this).noteReferredCustomerMustCompleteServiceWithoutVoucher;
+  String get currentPoints => S.of(this).currentPoints;
+  String get inviteSuccessful => S.of(this).inviteSuccessful;
+  String get turn => S.of(this).turn;
+  String get pending => S.of(this).pending;
+  String get forty => S.of(this).forty;
+  String get navigateToRedeemPointsForVoucherPage =>
+      S.of(this).navigateToRedeemPointsForVoucherPage;
+  String get pleaseEnterReferralCode => S.of(this).pleaseEnterReferralCode;
+  String get pleaseEnterCorrectReferralCode =>
+      S.of(this).pleaseEnterCorrectReferralCode;
+  String get referralCodeAlreadyUsed => S.of(this).referralCodeAlreadyUsed;
+  String get enterReferralCodeSuccessful =>
+      S.of(this).enterReferralCodeSuccessful;
+  String get referralCodeEnteredSuccessfully =>
+      S.of(this).referralCodeEnteredSuccessfully;
+  String get copySuccessful => S.of(this).copySuccessful;
+  String get copy => S.of(this).copy;
+  String get addToCartSuccessful => S.of(this).addToCartSuccessful;
+  String get pleaseSelectService => S.of(this).pleaseSelectService;
+  String get currentPassword => S.of(this).currentPassword;
+  String get addToCart => S.of(this).addToCart;
+  String get selectPackageInCombo => S.of(this).selectPackageInCombo;
+  String get buyNow => S.of(this).buyNow;
+  String get selectPackageNow => S.of(this).selectPackageNow;
+  String get savedService => S.of(this).savedService;
+  String get savedStaff => S.of(this).savedStaff;
+  String get servicesInPackage => S.of(this).servicesInPackage;
+  String get sorryNoMatchingDataAvailable =>
+      S.of(this).sorryNoMatchingDataAvailable;
+  String get address120NguyenVanLinhHaiChauDaNang =>
+      S.of(this).address120NguyenVanLinhHaiChauDaNang;
+  String get becomePartnerWithFamilyHealth =>
+      S.of(this).becomePartnerWithFamilyHealth;
+  String get leaveGroup => S.of(this).leaveGroup;
+  String get upgradeAccount => S.of(this).upgradeAccount;
+  String get helpCenter => S.of(this).helpCenter;
+  String get techniciansNearYou => S.of(this).techniciansNearYou;
+  String get setServiceSuccessful => S.of(this).setServiceSuccessful;
+  String get raffleNumber => S.of(this).raffleNumber;
+  String get serviceBookingSuccessfulNotification =>
+      S.of(this).serviceBookingSuccessfulNotification;
+  String get serviceBookingTime => S.of(this).serviceBookingTime;
+  String get serviceFee => S.of(this).serviceFee;
+  String get commissionReceived75LNR => S.of(this).commissionReceived75LNR;
+  String get commissionRewardStatus => S.of(this).commissionRewardStatus;
+  String get setAsDefaultPaymentAccount =>
+      S.of(this).setAsDefaultPaymentAccount;
+  String get orderType => S.of(this).orderType;
+  String get ownerName => S.of(this).ownerName;
+  String get citizenIDNumber => S.of(this).citizenIDNumber;
+  String get promotionOrDiscountProgram =>
+      S.of(this).promotionOrDiscountProgram;
+
+  String get notAvailable => S.of(this).notAvailable;
+
+  String get expectedDrawDate => S.of(this).expectedDrawDate;
+
+  String get liveStreamingPlatform => S.of(this).liveStreamingPlatform;
+
+  String get viewManagementWallet => S.of(this).viewManagementWallet;
+
+  String get depositPaymentSuccessful => S.of(this).depositPaymentSuccessful;
+
+  String get youHaveSuccessfullyPaidTheDepositForTheOrder =>
+      S.of(this).youHaveSuccessfullyPaidTheDepositForTheOrder;
+
+  String get continueWithdrawal => S.of(this).continueWithdrawal;
+
+  String get orderConfirmedCompletedFundsWillBeTransferredToYourWallet =>
+      S.of(this).orderConfirmedCompletedFundsWillBeTransferredToYourWallet;
+
+  String get statusL => S.of(this).statusL;
+
+  String get serviceL => S.of(this).serviceL;
+
+  String get oilMassage30Minutes => S.of(this).oilMassage30Minutes;
+
+  String get customerReferralList => S.of(this).customerReferralList;
+
+  String get expertiseL => S.of(this).expertiseL;
+
+  String get fullBodyMassage => S.of(this).fullBodyMassage;
+
+  String get technicianReferralDetails => S.of(this).technicianReferralDetails;
+
+  String get orderCompleted => S.of(this).orderCompleted;
+
+  String get orderInProgress => S.of(this).orderInProgress;
+
+  String get orderBeingPrepared => S.of(this).orderBeingPrepared;
+
+  String get withdrawMoney => S.of(this).withdrawMoney;
+
+  String get withdrawalAmount => S.of(this).withdrawalAmount;
+
+  String get commissionWallet => S.of(this).commissionWallet;
+
+  String get commissionWalletBalance => S.of(this).commissionWalletBalance;
+
+  String get customerReferralCommissionRate =>
+      S.of(this).customerReferralCommissionRate;
+
+  String get selectTechnician => S.of(this).selectTechnician;
+
+  String get pleaseSelectAllFields => S.of(this).pleaseSelectAllFields;
+
+  String get address35ThaiPhienPhuocNinhHaiChauDaNang =>
+      S.of(this).address35ThaiPhienPhuocNinhHaiChauDaNang;
+
+  String
+      get systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService => S
+          .of(this)
+          .systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService;
+
+  String get Q7km => S.of(this).Q7km;
+
+  String get Q100000VNDPerKm => S.of(this).Q100000VNDPerKm;
+
+  String get notPaid => S.of(this).notPaid;
+
+  String get paid => S.of(this).paid;
+
+  String get percentPackageDiscountCode10 =>
+      S.of(this).percentPackageDiscountCode10;
+
+  String get accumulatedEachTimeYouDoNotUseThisPromotion =>
+      S.of(this).accumulatedEachTimeYouDoNotUseThisPromotion;
+
+  String get luckySpinCount => S.of(this).luckySpinCount;
+
+  String get onlyApplicableWithAdvanceBookingDiscount =>
+      S.of(this).onlyApplicableWithAdvanceBookingDiscount;
+
+  String get monthlyComboNormal60 => S.of(this).monthlyComboNormal60;
+
+  String get useMonthlyComboNormal60ForThisService =>
+      S.of(this).useMonthlyComboNormal60ForThisService;
+
+  String get remainingUses07 => S.of(this).remainingUses07;
+
+  String get useNow => S.of(this).useNow;
+
+  String get expirationDate17122024 => S.of(this).expirationDate17122024;
+
+  String get percentDiscountForAdvanceBooking10 =>
+      S.of(this).percentDiscountForAdvanceBooking10;
+
+  String get appliesToOrdersBookedMoreThan3DaysInAdvance =>
+      S.of(this).appliesToOrdersBookedMoreThan3DaysInAdvance;
+
+  String get addressNotSet => S.of(this).addressNotSet;
+
+  String get viewOrderJourneyy => S.of(this).viewOrderJourneyy;
+
+  String get provinceOrCity => S.of(this).provinceOrCity;
+
+  String get districtOrCounty => S.of(this).districtOrCounty;
+
+  String get wardOrCommune => S.of(this).wardOrCommune;
+
+  String get specificAddress => S.of(this).specificAddress;
+
+  String get setAsDefaultAddress => S.of(this).setAsDefaultAddress;
+
+  String get changeCurrentAddress => S.of(this).changeCurrentAddress;
+
+  String get balance => S.of(this).balance;
+
+  String get success => S.of(this).success;
+
+  String get pleaseConfirmEmail => S.of(this).pleaseConfirmEmail;
+
+  String get phoneNumberAlreadyRegisteredPleaseEnterAnother =>
+      S.of(this).phoneNumberAlreadyRegisteredPleaseEnterAnother;
+
+  String get updateInformationFailed => S.of(this).updateInformationFailed;
+
+  String get updateInformationSuccessful =>
+      S.of(this).updateInformationSuccessful;
+
+  String get cardNumber => S.of(this).cardNumber;
+
+  String get expirationDate => S.of(this).expirationDate;
+
+  String get cVVCode => S.of(this).cVVCode;
+
+  String get cardHolderName => S.of(this).cardHolderName;
+
+  String get addAddressFailed => S.of(this).addAddressFailed;
+
+  String get addAddressSuccessful => S.of(this).addAddressSuccessful;
+
+  String get pleaseSelectProvinceOrCity =>
+      S.of(this).pleaseSelectProvinceOrCity;
+
+  String get pleaseSelectDistrictOrCounty =>
+      S.of(this).pleaseSelectDistrictOrCounty;
+
+  String get becomeFamilyHealthTechnician =>
+      S.of(this).becomeFamilyHealthTechnician;
+
+  String get profilePicture => S.of(this).profilePicture;
+
+  String get noSelfPhoto => S.of(this).noSelfPhoto;
+
+  String get imageSizeLimit5MB => S.of(this).imageSizeLimit5MB;
+
+  String get birthYear => S.of(this).birthYear;
+
+  String get pleaseAddIDCardImage => S.of(this).pleaseAddIDCardImage;
+
+  String get pleaseAddSelfImage => S.of(this).pleaseAddSelfImage;
+
+  String get accountRegistrationFailed => S.of(this).accountRegistrationFailed;
+
+  String get accountRegistrationSuccessful =>
+      S.of(this).accountRegistrationSuccessful;
+
+  String get registrationSuccessfulPleaseProceedToAccountVerification =>
+      S.of(this).registrationSuccessfulPleaseProceedToAccountVerification;
+
+  String get addNewCard => S.of(this).addNewCard;
+
+  String get bankAccount => S.of(this).bankAccount;
+
+  String get addBankAccount => S.of(this).addBankAccount;
+
+  String get addWalletInformation => S.of(this).addWalletInformation;
+
+  String get creditDebitCard => S.of(this).creditDebitCard;
+
+  String get pendingConfirmation => S.of(this).pendingConfirmation;
+
+  String get enterOTPCodeSentToYourEmailForRegistration =>
+      S.of(this).enterOTPCodeSentToYourEmailForRegistration;
+
+  String get pleaseLoginToUseTheService =>
+      S.of(this).pleaseLoginToUseTheService;
+
+  String get percent10DiscountForSelectedPackage =>
+      S.of(this).percent10DiscountForSelectedPackage;
+
+  String get cannotCombineWithOtherOffers =>
+      S.of(this).cannotCombineWithOtherOffers;
+
+  String get bookNow => S.of(this).bookNow;
+
+  String get scanQRCode => S.of(this).scanQRCode;
+
+  String get downloadQRCode => S.of(this).downloadQRCode;
+
+  String get massageTechnician => S.of(this).massageTechnician;
+
+  String get selectCreditCardType => S.of(this).selectCreditCardType;
+
+  String get addCreditCard => S.of(this).addCreditCard;
+
+  String get country => S.of(this).country;
+
+  String get skip => S.of(this).skip;
+
+  String get certifiedByFamilyHealth => S.of(this).certifiedByFamilyHealth;
+
+  String get technicianDetails => S.of(this).technicianDetails;
+
+  String get enterDiscountCodeVoucher => S.of(this).enterDiscountCodeVoucher;
+
+  String get technicalExpertise => S.of(this).technicalExpertise;
+
+  String get noteOnlyAddExpertiseYouProvide =>
+      S.of(this).noteOnlyAddExpertiseYouProvide;
+
+  String get amountToDeposit => S.of(this).amountToDeposit;
+
+  String get depositMoneyIntoWallet => S.of(this).depositMoneyIntoWallet;
+
+  String get depositMoney => S.of(this).depositMoney;
+
+  String get completeRegistration => S.of(this).completeRegistration;
+
+  String get serviceRegistrationFailedPleaseTryAgain =>
+      S.of(this).serviceRegistrationFailedPleaseTryAgain;
+
+  String get selectTime => S.of(this).selectTime;
+
+  String get yourWalletBalance => S.of(this).yourWalletBalance;
+
+  String get transactionSuccessful => S.of(this).transactionSuccessful;
+
+  String get transactionCode => S.of(this).transactionCode;
+
+  String get recipientAccount => S.of(this).recipientAccount;
+
+  String get latest => S.of(this).latest;
+
+  String get filterBy => S.of(this).filterBy;
+
+  String get package => S.of(this).package;
+
+  String get selectPackage => S.of(this).selectPackage;
+
+  String get selectService => S.of(this).selectService;
+
+  String get referralCodee => S.of(this).referralCodee;
+
+  String get loginToUseService => S.of(this).loginToUseService;
+
+  String get withdrawToWallet => S.of(this).withdrawToWallet;
+
+  String get pleaseFillAllRequiredFields =>
+      S.of(this).pleaseFillAllRequiredFields;
+
+  String get technicianNotSelected => S.of(this).technicianNotSelected;
+
+  String get packageNotSelected => S.of(this).packageNotSelected;
+
+  String get timeNotSelected => S.of(this).timeNotSelected;
+
+  String get continueDeposit => S.of(this).continueDeposit;
+
+  String get customerInformation => S.of(this).customerInformation;
+
+  String get depositMoneyIntoFamilyHealthWallet =>
+      S.of(this).depositMoneyIntoFamilyHealthWallet;
+
+  String get familyHealthPartner => S.of(this).familyHealthPartner;
+
+  String get systemAllocation => S.of(this).systemAllocation;
+
+  String get otherReason => S.of(this).otherReason;
+
+  String get optOut => S.of(this).optOut;
+
+  String get scheduleIssue => S.of(this).scheduleIssue;
+
+  String get healthNotGuaranteed => S.of(this).healthNotGuaranteed;
+
+  String get penaltyAmount => S.of(this).penaltyAmount;
+
+  String get incorrectPassword => S.of(this).incorrectPassword;
+
+  String get incorrectCurrentPasswordPleaseTryAgain =>
+      S.of(this).incorrectCurrentPasswordPleaseTryAgain;
+
+  String get close => S.of(this).close;
+
+  String get yourPersonalInformationHasBeenSavedSuccessfully =>
+      S.of(this).yourPersonalInformationHasBeenSavedSuccessfully;
+
+  String get registerExpertise => S.of(this).registerExpertise;
+
+  String get confirmationCompleted => S.of(this).confirmationCompleted;
+
+  String get confirmExecution => S.of(this).confirmExecution;
+
+  String get areYouSureYouWantToLeaveYourAccountGroup =>
+      S.of(this).areYouSureYouWantToLeaveYourAccountGroup;
+
+  String get confirmPaymentt => S.of(this).confirmPaymentt;
+
+  String get areYouSureYouWantToPayForThisOrder =>
+      S.of(this).areYouSureYouWantToPayForThisOrder;
+
+  String get areYouSureYouWantToProceedWithThisTransaction =>
+      S.of(this).areYouSureYouWantToProceedWithThisTransaction;
+
+  String get moneyDepositedIntoFamilyHealthWallet =>
+      S.of(this).moneyDepositedIntoFamilyHealthWallet;
+
+  String get updateOrderJourney => S.of(this).updateOrderJourney;
+
+  String get transactionOverview => S.of(this).transactionOverview;
+
+  String get processing => S.of(this).processing;
+
+  String get failed => S.of(this).failed;
+
+  String get totalReferrals => S.of(this).totalReferrals;
+
+  String get from100To249Customers => S.of(this).from100To249Customers;
+
+  String get moreCustomers250Or => S.of(this).moreCustomers250Or;
+
+  String get successfulCustomerReferrals =>
+      S.of(this).successfulCustomerReferrals;
+
+  String get successfulTechnicianReferrals =>
+      S.of(this).successfulTechnicianReferrals;
+
+  String get from1to99Customers => S.of(this).from1to99Customers;
+
+  String get familyHealthWalletBalance => S.of(this).familyHealthWalletBalance;
+
+  String get availableBalance => S.of(this).availableBalance;
+
+  String get topUpNow => S.of(this).topUpNow;
+
+  String get orderCompletionFailedPleaseCheckAgain =>
+      S.of(this).orderCompletionFailedPleaseCheckAgain;
+
+  String get emailNotFound => S.of(this).emailNotFound;
+
+  String get totalNetReceived => S.of(this).totalNetReceived;
+
+  String get appCost => S.of(this).appCost;
+
+  String get technicianReferralList => S.of(this).technicianReferralList;
+
+  String get customerReferralDetails => S.of(this).customerReferralDetails;
+
+  String get contactInformation => S.of(this).contactInformation;
+
+  String get defaultt => S.of(this).defaultt;
+
+  String get discountCode => S.of(this).discountCode;
+
+  String get redeemPoints => S.of(this).redeemPoints;
+
+  String get oilMassage60mX1 => S.of(this).oilMassage60mX1;
+
+  String get goToLoginPage => S.of(this).goToLoginPage;
+
+  String get systemRecorded => S.of(this).systemRecorded;
+
+  String get details => S.of(this).details;
+
+  String get massage => S.of(this).massage;
+
+  String get confirmDeleteAddress => S.of(this).confirmDeleteAddress;
+
+  String get free => S.of(this).free;
+
+  String get cancel => S.of(this).cancel;
+
+  String get selectSpecificServiceTime => S.of(this).selectSpecificServiceTime;
+
+  String get walletManagement => S.of(this).walletManagement;
+
+  String get complaintManagement => S.of(this).complaintManagement;
+
+  String get executionHistory => S.of(this).executionHistory;
+
+  String get reviewManagement => S.of(this).reviewManagement;
+
+  String get statistics => S.of(this).statistics;
+
+  String get pencilAssetEditor => S.of(this).pencilAssetEditor;
+
+  String get confirmLogoutMessage => S.of(this).confirmLogoutMessage;
+
+  String get selectMinute => S.of(this).selectMinute;
+
+  String get sameTime => S.of(this).sameTime;
+
+  String get addBank => S.of(this).addBank;
+
+  String get fundsTransferAfterOrderCompletion =>
+      S.of(this).fundsTransferAfterOrderCompletion;
+
+  String get confirmDiscardSave => S.of(this).confirmDiscardSave;
+
+  String get confirmRemoveSavedService => S.of(this).confirmRemoveSavedService;
+
+  String get depositPayment => S.of(this).depositPayment;
+
+  String get pleaseMakePartialDepositForPreorder =>
+      S.of(this).pleaseMakePartialDepositForPreorder;
+
+  String get amountToBePaid => S.of(this).amountToBePaid;
+
+  String get selectPaymentMethod => S.of(this).selectPaymentMethod;
+
+  String get passwordChangedSuccessfully =>
+      S.of(this).passwordChangedSuccessfully;
+
+  String get confirmCancelOrder => S.of(this).confirmCancelOrder;
+
+  String get orderCancellationLimitWarning =>
+      S.of(this).orderCancellationLimitWarning;
+
+  String get confirmOrderCancellationWithPenalty =>
+      S.of(this).confirmOrderCancellationWithPenalty;
+
+  String get confirmOrder => S.of(this).confirmOrder;
+
+  String get afterConfirmation => S.of(this).afterConfirmation;
+
+  String get voucherDetails => S.of(this).voucherDetails;
+
+  String get youGot10PercentDiscount => S.of(this).youGot10PercentDiscount;
+
+  String get accumulate4DiscountsGet5thFree =>
+      S.of(this).accumulate4DiscountsGet5thFree;
+
+  String get exampleProgressiveDiscounts =>
+      S.of(this).exampleProgressiveDiscounts;
+
+  String get pleaseLoginForBetterService =>
+      S.of(this).pleaseLoginForBetterService;
+
+// ghép
+  String entityRating(ComboEntity file) => S.of(this).entityRating(file);
+
+  String serveTimed(String file) => S.of(this).serveTimed(file);
+  String packageTitlee(String file) => S.of(this).packageTitlee(file);
+  String numOfOption(int file) => S.of(this).numOfOption(file);
+  String mondayToFriday(String monday, String friday) =>
+      S.of(this).mondayToFriday(monday, friday);
+  String weekend(String saturday, String sunday) =>
+      S.of(this).weekend(saturday, sunday);
+
+String percent(int file) => S.of(this).percent(file);
+String percentt(int file) => S.of(this).percent(file);
+String technicianNumber(int file) => S.of(this).technicianNumber(file);
+String numOfItems(int file) => S.of(this).numOfItems(file);
+String usageTime(int file) => S.of(this).usageTime(file);
+String promotionCode(String file) => S.of(this).promotionCode(file);
+String quantityy(int file) => S.of(this).quantityy(file);
+String serveTimeFormatted(String file1, String file2) =>
+    S.of(this).serveTimeFormatted(file1, file2);
+String ratingg(double file) => S.of(this).ratingg(file);
+String extraProfileImages(int file) => S.of(this).extraProfileImages(file);
+String numOfTimes(int file) => S.of(this).numOfTimes(file);
+String percentage(int file) => S.of(this).percentage(file);
+
+String selectedText(String file) => S.of(this).selectedText(file);
+String selectedCount(int file1, int file2) => S.of(this).selectedCount(file1, file2);
+String usageTimeFormatted(List<int> file) => S.of(this).usageTimeFormatted(file);
+String numOfOptionFormatted(int file) => S.of(this).numOfOptionFormatted(file);
+String quantityFormatted(int file) => S.of(this).quantityFormatted(file);
+String greeting(String file) => S.of(this).greeting(file);
+String statusText(String file) => S.of(this).statusText(file);
+String voucherText(String file) => S.of(this).voucherText(file);
+String entitiesLength(int file) => S.of(this).entitiesLength(file);
+String provinceName(String file) => S.of(this).provinceName(file);
+String statusValue(String file) => S.of(this).statusValue(file);
+String provinceNamed(String file) => S.of(this).provinceNamed(file);
+String addToCartMessage(String file) => S.of(this).addToCartMessage(file);
+String updateCartMessage(String file) => S.of(this).updateCartMessage(file);
+
+
+      
 }

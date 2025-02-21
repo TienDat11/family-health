@@ -22,7 +22,7 @@ class SkipDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Vui lòng đăng nhập để sử dụng dịch vụ tốt hơn",
+              title:  context.pleaseLoginForBetterService,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,

@@ -33,14 +33,14 @@ class TechnicianCancelOrderDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Xác nhận huỷ đơn",
+              title: context.confirmCancelOrder,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
             ),
             SizedBox(height: UISizes.height.h8),
             UIText(
-              title: "Bạn chắc chắn muốn huỷ đơn hàng này? ",
+              title: context.areUSureCancelOrder,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,

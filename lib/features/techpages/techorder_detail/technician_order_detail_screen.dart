@@ -114,7 +114,7 @@ class _TechnicianOrderDetailScreenState
       onFailure: () {
         ToastUtils.show(
           context,
-          message: "Hoàn thành đơn hàng thất bại. Vui lòng kiểm tra lại!",
+          message: context.orderCompletionFailedPleaseCheckAgain,
         );
       },
     ));

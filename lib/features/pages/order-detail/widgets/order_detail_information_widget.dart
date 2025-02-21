@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
-import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -60,7 +59,7 @@ class OrderDetailInformationWidget extends StatelessWidget
               children: [
                 Expanded(
                   child: UIText(
-                    title: "Loại đơn hàng",
+                    title: context.orderType,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                     titleSize: UISizes.font.sp14,
@@ -162,7 +161,7 @@ class OrderDetailInformationWidget extends StatelessWidget
             children: [
               Expanded(
                 child: UIText(
-                  title: "Loại đơn hàng",
+                  title: context.orderType,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,

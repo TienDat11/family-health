@@ -69,7 +69,7 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                         ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: "x${option.quantity}",
+                          title: context.quantityy(option.quantity),
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,
@@ -88,12 +88,15 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                     ),
                     SizedBox(height: UISizes.height.h4),
                     UIText(
-                      title: "${DatetimeUtils.serveTime(
-                        schedule: order.schedule,
-                        serveTime: order.serveTime,
-                        durationMinutes:
-                            option.serviceOption.title.extractNumber(),
-                      )} ${DatetimeUtils.toDate(order.schedule)}",
+                      title: context.serveTimeFormatted(
+                        DatetimeUtils.serveTime(
+                          schedule: order.schedule,
+                          serveTime: order.serveTime,
+                          durationMinutes:
+                              option.serviceOption.title.extractNumber(),
+                        ),
+                        DatetimeUtils.toDate(order.schedule),
+                      ),
                       titleColor: UIColors.title,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,

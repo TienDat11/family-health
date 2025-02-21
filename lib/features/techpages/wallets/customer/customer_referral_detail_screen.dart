@@ -1,13 +1,11 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
-import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
-import 'package:glasses/features/widgets/headers/back_title_with_actions_header.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
@@ -29,8 +27,8 @@ class _CustomerReferralDetailScreenState
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header: const BackTitleHeader(
-        title: "Chi tiết giới thiệu KH",
+      header:  BackTitleHeader(
+        title: context.customerReferralDetails ,
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -75,7 +73,7 @@ class _CustomerReferralDetailScreenState
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Mã đơn hàng",
+                          title:context.orderCode,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp14,
                         ),
@@ -93,7 +91,7 @@ class _CustomerReferralDetailScreenState
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Mã đơn hàng",
+                          title: context.orderCode,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp14,
                         ),
@@ -111,7 +109,7 @@ class _CustomerReferralDetailScreenState
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Số điện thoại",
+                          title: context.phoneNumber,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp14,
                         ),
@@ -129,7 +127,7 @@ class _CustomerReferralDetailScreenState
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Thời gian đặt dịch vụ",
+                          title: context.serviceBookingTime,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp14,
                         ),
@@ -147,13 +145,13 @@ class _CustomerReferralDetailScreenState
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Dịch vụ",
+                          title: context.services,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp14,
                         ),
                       ),
                       UIText(
-                        title: "Massage dầu 60p x1",
+                        title: context.oilMassage60mX1 ,
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -165,7 +163,7 @@ class _CustomerReferralDetailScreenState
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Tiền dịch vụ",
+                          title: context.serviceFee,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp14,
                         ),
@@ -183,12 +181,12 @@ class _CustomerReferralDetailScreenState
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Tiền hoa hồng được nhận (75% LNR )",
+                          title: context.commissionReceived75LNR,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp14,
                         ),
                       ),
-                      UIText(
+                      const UIText(
                         title: "#D455812",
                       ),
                     ],
@@ -198,7 +196,7 @@ class _CustomerReferralDetailScreenState
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Trạng thái thưởng hoa hồng",
+                          title: context.commissionRewardStatus,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp14,
                         ),
@@ -277,14 +275,14 @@ class _CustomerReferralDetailScreenState
                 Row(
                   children: [
                     UIText(
-                      title: "Dịch vụ:",
+                      title: context.serviceL,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w300,
                       titleColor: UIColors.title,
                     ),
                     SizedBox(width: UISizes.width.w4),
                     UIText(
-                      title: "Massage dầu 30 phút",
+                      title:context.oilMassage30Minutes,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.title,
@@ -295,7 +293,7 @@ class _CustomerReferralDetailScreenState
                 Row(
                   children: [
                     UIText(
-                      title: "Trạng thái:",
+                      title: context.statusL,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w300,
                       titleColor: UIColors.title,
@@ -303,7 +301,7 @@ class _CustomerReferralDetailScreenState
                     ),
                     SizedBox(width: UISizes.width.w4),
                     UIText(
-                      title: "Hoàn thành",
+                      title: context.completed,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.green500,
                       fontStyle: FontStyle.italic,

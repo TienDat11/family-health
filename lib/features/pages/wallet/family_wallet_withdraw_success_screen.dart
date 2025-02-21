@@ -38,7 +38,7 @@ class _FamilyWalletWithdrawSuccessScreenState
           ),
           SizedBox(height: UISizes.height.h16),
           UIText(
-            title: "Giao dịch thành công",
+            title: context.transactionSuccessful,
             titleSize: UISizes.font.sp16,
             fontWeight: FontWeight.w600,
             titleColor: UIColors.text,
@@ -57,7 +57,7 @@ class _FamilyWalletWithdrawSuccessScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Mã giao dịch:",
+                    title:context.transactionCode,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w400,
                     titleColor: UIColors.title,
@@ -76,7 +76,7 @@ class _FamilyWalletWithdrawSuccessScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Dịch vụ:",
+                    title: context.serviceL,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w400,
                     titleColor: UIColors.title,
@@ -84,7 +84,7 @@ class _FamilyWalletWithdrawSuccessScreenState
                   const Spacer(),
                   SizedBox(width: UISizes.width.w16),
                   UIText(
-                    title: "Rút tiền",
+                    title: context.withdrawMoney,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
                     titleColor: UIColors.text,
@@ -95,7 +95,7 @@ class _FamilyWalletWithdrawSuccessScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Tài khoản nhận:",
+                    title: context.recipientAccount,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w400,
                     titleColor: UIColors.title,
@@ -121,7 +121,7 @@ class _FamilyWalletWithdrawSuccessScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Thời gian:",
+                    title: context.time,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w400,
                     titleColor: UIColors.title,
@@ -147,7 +147,7 @@ class _FamilyWalletWithdrawSuccessScreenState
                   style: AppButtonStyle.primaryOutlineButtonStyle,
                   isFullWidth: true,
                   child: UIText(
-                    title: "Về trang chủ",
+                    title: context.backToHome,
                     titleColor: UIColors.primary,
                     titleSize: UISizes.font.sp12,
                     fontWeight: FontWeight.w500,
@@ -161,7 +161,7 @@ class _FamilyWalletWithdrawSuccessScreenState
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(
-                    title: "Tiếp tục rút",
+                    title: context.continueWithdrawal,
                     titleColor: UIColors.white,
                     fontWeight: FontWeight.w500,
                   ),

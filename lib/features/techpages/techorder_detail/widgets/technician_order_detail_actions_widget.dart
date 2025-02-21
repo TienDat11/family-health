@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -9,7 +8,6 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
-import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
@@ -111,7 +109,7 @@ class TechnicianOrderDetailActionsWidget extends StatelessWidget {
           isFullWidth: true,
           backgroundColor: UIColors.primary,
           child: UIText(
-            title: "Xác nhận hoàn thành!",
+            title: context.confirmationCompleted,
             titleColor: UIColors.white,
             fontWeight: FontWeight.w500,
           ),
@@ -131,7 +129,7 @@ class TechnicianOrderDetailActionsWidget extends StatelessWidget {
           isFullWidth: true,
           backgroundColor: UIColors.primary,
           child: UIText(
-            title: "Xác nhận thực hiện",
+            title: context.confirmExecution,
             titleColor: UIColors.white,
             fontWeight: FontWeight.w500,
           ),
@@ -172,7 +170,7 @@ class TechnicianOrderDetailActionsWidget extends StatelessWidget {
               isFullWidth: true,
               backgroundColor: UIColors.primary,
               child: UIText(
-                title: "Xác nhận thực hiện",
+                title:context.confirmExecution,
                 titleColor: UIColors.white,
                 fontWeight: FontWeight.w500,
               ),

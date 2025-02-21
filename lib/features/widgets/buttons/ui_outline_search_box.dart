@@ -43,7 +43,7 @@ class UIOutlineSearchBox extends StatelessWidget {
                 width: UISizes.square.r20,
               ),
               UIText(
-                title: "Tìm kiếm",
+                title: context.search,
                 fontStyle: FontStyle.italic,
                 titleColor: UIColors.hint,
                 titleSize: UISizes.font.sp14,

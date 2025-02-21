@@ -4,6 +4,7 @@ import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
 import 'package:glasses/features/pages/accumulated_point/widgets/accumulate_list_page_view.dart';
 import 'package:glasses/features/pages/accumulated_point/widgets/accumulate_list_tab_bar.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 
@@ -34,7 +35,9 @@ class _AccumulatedPointScreenState extends State<AccumulatedPointScreen>
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: const BackTitleHeader(title: "Điểm tích luỹ"),
+      header: BackTitleHeader(
+        title:context.accumulatedPoints,
+      ),
       body: Column(
         children: [
           AccumulateListTabBar(
