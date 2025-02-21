@@ -1,9 +1,8 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/generated/l10n.dart';
 
 extension AppTexts on BuildContext {
-  String get helloWorld => S.of(this).helloWorld;
   String get login => S.of(this).login;
   String get register => S.of(this).register;
   String get registration => S.of(this).registration;
@@ -213,9 +212,6 @@ extension AppTexts on BuildContext {
   String get addNewConfirm => S.of(this).addNewConfirm;
   String get deleteAddress => S.of(this).deleteAddress;
   String get saveEdit => S.of(this).saveEdit;
-
-  //Hoàng flutter
-
   String get setService => S.of(this).setService;
   String get setPayment => S.of(this).setPayment;
   String get customerUsedVoucher => S.of(this).customerUsedVoucher;
@@ -342,9 +338,9 @@ extension AppTexts on BuildContext {
           .of(this)
           .systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService;
 
-  String get Q7km => S.of(this).Q7km;
+  String get Q7km => S.of(this).q7km;
 
-  String get Q100000VNDPerKm => S.of(this).Q100000VNDPerKm;
+  String get Q100000VNDPerKm => S.of(this).q100000VNDPerKm;
 
   String get notPaid => S.of(this).notPaid;
 
@@ -586,7 +582,7 @@ extension AppTexts on BuildContext {
   String get areYouSureYouWantToLeaveYourAccountGroup =>
       S.of(this).areYouSureYouWantToLeaveYourAccountGroup;
 
-  String get confirmPaymentt => S.of(this).confirmPaymentt;
+  String get confirmOrdered => S.of(this).confirmOrdered;
 
   String get areYouSureYouWantToPayForThisOrder =>
       S.of(this).areYouSureYouWantToPayForThisOrder;
@@ -640,7 +636,7 @@ extension AppTexts on BuildContext {
 
   String get contactInformation => S.of(this).contactInformation;
 
-  String get defaultt => S.of(this).defaultt;
+  String get defaultKey => S.of(this).defaultKey;
 
   String get discountCode => S.of(this).discountCode;
 
@@ -728,9 +724,7 @@ extension AppTexts on BuildContext {
   String get pleaseLoginForBetterService =>
       S.of(this).pleaseLoginForBetterService;
 
-// ghép
   String entityRating(ComboEntity file) => S.of(this).entityRating(file);
-
   String serveTimed(String file) => S.of(this).serveTimed(file);
   String packageTitlee(String file) => S.of(this).packageTitlee(file);
   String numOfOption(int file) => S.of(this).numOfOption(file);
@@ -738,36 +732,34 @@ extension AppTexts on BuildContext {
       S.of(this).mondayToFriday(monday, friday);
   String weekend(String saturday, String sunday) =>
       S.of(this).weekend(saturday, sunday);
-
-String percent(int file) => S.of(this).percent(file);
-String percentt(int file) => S.of(this).percent(file);
-String technicianNumber(int file) => S.of(this).technicianNumber(file);
-String numOfItems(int file) => S.of(this).numOfItems(file);
-String usageTime(int file) => S.of(this).usageTime(file);
-String promotionCode(String file) => S.of(this).promotionCode(file);
-String quantityy(int file) => S.of(this).quantityy(file);
-String serveTimeFormatted(String file1, String file2) =>
-    S.of(this).serveTimeFormatted(file1, file2);
-String ratingg(double file) => S.of(this).ratingg(file);
-String extraProfileImages(int file) => S.of(this).extraProfileImages(file);
-String numOfTimes(int file) => S.of(this).numOfTimes(file);
-String percentage(int file) => S.of(this).percentage(file);
-
-String selectedText(String file) => S.of(this).selectedText(file);
-String selectedCount(int file1, int file2) => S.of(this).selectedCount(file1, file2);
-String usageTimeFormatted(List<int> file) => S.of(this).usageTimeFormatted(file);
-String numOfOptionFormatted(int file) => S.of(this).numOfOptionFormatted(file);
-String quantityFormatted(int file) => S.of(this).quantityFormatted(file);
-String greeting(String file) => S.of(this).greeting(file);
-String statusText(String file) => S.of(this).statusText(file);
-String voucherText(String file) => S.of(this).voucherText(file);
-String entitiesLength(int file) => S.of(this).entitiesLength(file);
-String provinceName(String file) => S.of(this).provinceName(file);
-String statusValue(String file) => S.of(this).statusValue(file);
-String provinceNamed(String file) => S.of(this).provinceNamed(file);
-String addToCartMessage(String file) => S.of(this).addToCartMessage(file);
-String updateCartMessage(String file) => S.of(this).updateCartMessage(file);
-
-
-      
+  String percent(int file) => S.of(this).percent(file);
+  String percentt(int file) => S.of(this).percent(file);
+  String technicianNumber(int file) => S.of(this).technicianNumber(file);
+  String numOfItems(int file) => S.of(this).numOfItems(file);
+  String usageTime(int file) => S.of(this).usageTime(file);
+  String promotionCode(String file) => S.of(this).promotionCode(file);
+  String quantityy(int file) => S.of(this).quantityy(file);
+  String serveTimeFormatted(String file1, String file2) =>
+      S.of(this).serveTimeFormatted(file1, file2);
+  String ratingg(double file) => S.of(this).ratingg(file);
+  String extraProfileImages(int file) => S.of(this).extraProfileImages(file);
+  String numOfTimes(int file) => S.of(this).numOfTimes(file);
+  String percentage(int file) => S.of(this).percentage(file);
+  String selectedText(String file) => S.of(this).selectedText(file);
+  String selectedCount(int file1, int file2) =>
+      S.of(this).selectedCount(file1, file2);
+  String usageTimeFormatted(List<int> file) =>
+      S.of(this).usageTimeFormatted(file);
+  String numOfOptionFormatted(int file) =>
+      S.of(this).numOfOptionFormatted(file);
+  String quantityFormatted(int file) => S.of(this).quantityFormatted(file);
+  String greeting(String file) => S.of(this).greeting(file);
+  String statusText(String file) => S.of(this).statusText(file);
+  String voucherText(String file) => S.of(this).voucherText(file);
+  String entitiesLength(int file) => S.of(this).entitiesLength(file);
+  String provinceName(String file) => S.of(this).provinceName(file);
+  String statusValue(String file) => S.of(this).statusValue(file);
+  String provinceNamed(String file) => S.of(this).provinceNamed(file);
+  String addToCartMessage(String file) => S.of(this).addToCartMessage(file);
+  String updateCartMessage(String file) => S.of(this).updateCartMessage(file);
 }

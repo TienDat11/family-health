@@ -29,55 +29,129 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m2(tel03) =>
       "登録するために、電話番号\n******${tel03} に送信されたOTPコードを入力してください。";
 
-  static String m3(field) => "入力してください ${field}。";
+  static String m3(file) => "\$${file} (320)";
 
-  static String m5(time) => "${time} 分:";
+  static String m4(field) => "入力してください ${field}。";
 
-  static String m6(numOfReviews) => "${numOfReviews} 件のレビュー";
+  static String m5(monday, friday) => "\$${monday} - \$${friday}";
 
-  static String m7(numOfServices) => "${numOfServices} サービス";
+  static String m6(numOfItems) => "${numOfItems} 個が使用されました";
 
-  static String m8(field) => "送信済み ${field}";
+  static String m7(time) => "${time} 分:";
 
-  static String m9(field) => "${field}時間前に送";
+  static String m8(numOfReviews) => "${numOfReviews} 件のレビュー";
 
-  static String m10(field) => "${field}分前に送信";
+  static String m9(numOfServices) => "${numOfServices} サービス";
 
-  static String m11(numOfMoney) => "${numOfMoney} đ";
+  static String m10(file) => "\$${file}:";
+
+  static String m11(field) => "送信済み ${field}";
+
+  static String m12(field) => "${field}時間前に送";
+
+  static String m13(field) => "${field}分前に送信";
+
+  static String m14(file) => "\$${file}:";
+
+  static String m15(numOfMoney) => "${numOfMoney} đ";
+
+  static String m16(saturday, sunday) => "\$${saturday}, \$${sunday}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("アカウント"),
+        "accountRegistrationFailed":
+            MessageLookupByLibrary.simpleMessage("アカウント登録に失敗しました"),
+        "accountRegistrationSuccessful":
+            MessageLookupByLibrary.simpleMessage("アカウント登録に成功しました"),
         "accountSettings": MessageLookupByLibrary.simpleMessage("アカウント設定"),
+        "accumulate4DiscountsGet5thFree": MessageLookupByLibrary.simpleMessage(
+            "4回の割引を累積すると、5回目のサービスが無料になります。"),
+        "accumulatedEachTimeYouDoNotUseThisPromotion":
+            MessageLookupByLibrary.simpleMessage("このプロモーションを使用しないたびに累積されます。"),
         "accumulatedPoints": MessageLookupByLibrary.simpleMessage("累積ポイント"),
         "active": MessageLookupByLibrary.simpleMessage("アクティブ"),
+        "addAddressFailed":
+            MessageLookupByLibrary.simpleMessage("住所の追加に失敗しました！"),
+        "addAddressSuccessful":
+            MessageLookupByLibrary.simpleMessage("住所が正常に追加されました！"),
+        "addBank": MessageLookupByLibrary.simpleMessage("銀行を追加"),
+        "addBankAccount": MessageLookupByLibrary.simpleMessage("銀行口座を追加"),
+        "addCreditCard": MessageLookupByLibrary.simpleMessage("クレジットカードを追加"),
         "addNewAddress": MessageLookupByLibrary.simpleMessage("新しい住所を追加"),
+        "addNewCard": MessageLookupByLibrary.simpleMessage("新しいカードを追加"),
         "addNewConfirm": MessageLookupByLibrary.simpleMessage("追加を確認"),
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("新しい支払い方法を追加"),
+        "addToCart": MessageLookupByLibrary.simpleMessage("カートに追加"),
+        "addToCartMessage":
+            MessageLookupByLibrary.simpleMessage("\$file をカートに追加しました。"),
+        "addToCartSuccessful":
+            MessageLookupByLibrary.simpleMessage("カートに追加されました！"),
+        "addWalletInformation":
+            MessageLookupByLibrary.simpleMessage("ウォレット情報を追加"),
         "additionalChargeFree": m0,
         "address": MessageLookupByLibrary.simpleMessage("住所"),
+        "address120NguyenVanLinhHaiChauDaNang":
+            MessageLookupByLibrary.simpleMessage(
+                "120 Nguyen Van Linh, Hai Chau, Da Nang"),
+        "address35ThaiPhienPhuocNinhHaiChauDaNang":
+            MessageLookupByLibrary.simpleMessage(
+                "35 Thai Phien, Phuoc Ninh, Hai Chau, Da Nang"),
+        "addressNotSet": MessageLookupByLibrary.simpleMessage("住所が設定されていません"),
+        "afterConfirmation": MessageLookupByLibrary.simpleMessage(
+            "この注文を確定すると、同時刻の保留中の注文はキャンセルされます。確定しますか？"),
         "all": MessageLookupByLibrary.simpleMessage("すべて"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("アカウントをお持ちですか？"),
+        "amountToBePaid": MessageLookupByLibrary.simpleMessage("支払額："),
+        "amountToDeposit": MessageLookupByLibrary.simpleMessage("入金額"),
+        "appCost": MessageLookupByLibrary.simpleMessage("アプリ料金"),
+        "appliesToOrdersBookedMoreThan3DaysInAdvance":
+            MessageLookupByLibrary.simpleMessage("3日以上前に予約された注文に適用されます。"),
         "apply": MessageLookupByLibrary.simpleMessage("適用"),
         "areUSureCancelOrder":
             MessageLookupByLibrary.simpleMessage("この注文をキャンセルしてもよろしいですか?"),
+        "areYouSureYouWantToLeaveYourAccountGroup":
+            MessageLookupByLibrary.simpleMessage("アカウントグループを退会しますか？"),
+        "areYouSureYouWantToPayForThisOrder":
+            MessageLookupByLibrary.simpleMessage("この注文の支払いを行いますか？"),
+        "areYouSureYouWantToProceedWithThisTransaction":
+            MessageLookupByLibrary.simpleMessage("この取引を進めてもよろしいですか？"),
+        "availableBalance": MessageLookupByLibrary.simpleMessage("利用可能残高"),
         "back": MessageLookupByLibrary.simpleMessage("戻ってくる"),
         "backToHome": MessageLookupByLibrary.simpleMessage("ホームに戻る"),
+        "balance": MessageLookupByLibrary.simpleMessage("残高: "),
         "bank": MessageLookupByLibrary.simpleMessage("銀行"),
+        "bankAccount": MessageLookupByLibrary.simpleMessage("銀行口座"),
+        "becomeFamilyHealthTechnician":
+            MessageLookupByLibrary.simpleMessage("FAMILY HEALTH の技術者になろう"),
+        "becomePartnerWithFamilyHealth":
+            MessageLookupByLibrary.simpleMessage("Family Healthのパートナーになりませんか？"),
+        "birthYear": MessageLookupByLibrary.simpleMessage("生年"),
         "birthday": MessageLookupByLibrary.simpleMessage("生年月日"),
+        "bookNow": MessageLookupByLibrary.simpleMessage("今すぐ予約"),
+        "buyNow": MessageLookupByLibrary.simpleMessage("今すぐ購入"),
+        "cVVCode": MessageLookupByLibrary.simpleMessage("CVVコード"),
+        "cancel": MessageLookupByLibrary.simpleMessage("キャンセル"),
         "cancelOrder": MessageLookupByLibrary.simpleMessage("注文をキャンセル"),
         "cancelOrderForm": MessageLookupByLibrary.simpleMessage("注文をキャンセル"),
         "cancelOrderReason": MessageLookupByLibrary.simpleMessage("キャンセルの理由"),
         "cancelOrderSucceed": MessageLookupByLibrary.simpleMessage(
             "注文を正常にキャンセルしました！\n支払った金額は、24営業時間以内にFamily Healthウォレットに返金されます！"),
         "cancelled": MessageLookupByLibrary.simpleMessage("キャンセル済み"),
+        "cannotCombineWithOtherOffers":
+            MessageLookupByLibrary.simpleMessage("他のオファーと併用不可"),
         "cardAccountNumber": MessageLookupByLibrary.simpleMessage("口座番号"),
+        "cardHolderName": MessageLookupByLibrary.simpleMessage("カード名義人"),
         "cardholderName": MessageLookupByLibrary.simpleMessage("カード名義人"),
         "cart": MessageLookupByLibrary.simpleMessage("カート"),
         "cashPayment": MessageLookupByLibrary.simpleMessage("現金払い"),
+        "certifiedByFamilyHealth":
+            MessageLookupByLibrary.simpleMessage("ファミリーヘルス認定"),
         "changeCoupon": MessageLookupByLibrary.simpleMessage("サービス/クーポンを変更したい"),
+        "changeCurrentAddress":
+            MessageLookupByLibrary.simpleMessage("現在の住所を変更"),
         "changePaymentMethod": MessageLookupByLibrary.simpleMessage("支払い方法を変更"),
         "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
             "パスワードが正常に変更されました！\nサービスを利用するためにログインしてください。"),
@@ -85,67 +159,174 @@ class MessageLookup extends MessageLookupByLibrary {
         "chatWithKTV": MessageLookupByLibrary.simpleMessage("技術者とチャットする"),
         "choose": MessageLookupByLibrary.simpleMessage("選択"),
         "choosePaymentMethod": MessageLookupByLibrary.simpleMessage("支払い方法を選択"),
+        "citizenIDNumber": MessageLookupByLibrary.simpleMessage("市民ID番号"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "市民IDカードの表と裏の画像を2枚アップロードしてください。"),
         "citizenIdImage": MessageLookupByLibrary.simpleMessage("市民ID画像"),
         "cityOfWork": MessageLookupByLibrary.simpleMessage("勤務する都市"),
         "clearAllFilter": MessageLookupByLibrary.simpleMessage("クリア"),
         "client": MessageLookupByLibrary.simpleMessage("クライアント"),
+        "close": MessageLookupByLibrary.simpleMessage("閉じる"),
         "collaborator": MessageLookupByLibrary.simpleMessage("協力者"),
         "commissionPolicy": MessageLookupByLibrary.simpleMessage("コミッションポリシー"),
+        "commissionReceived75LNR":
+            MessageLookupByLibrary.simpleMessage("受取手数料 (75% LNR)"),
+        "commissionRewardStatus":
+            MessageLookupByLibrary.simpleMessage("手数料報酬のステータス"),
+        "commissionWallet": MessageLookupByLibrary.simpleMessage("手数料ウォレット"),
+        "commissionWalletBalance":
+            MessageLookupByLibrary.simpleMessage("手数料ウォレット残高"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("この注文についてクレームをつける"),
+        "complaintManagement": MessageLookupByLibrary.simpleMessage("クレーム管理"),
+        "completeRegistration": MessageLookupByLibrary.simpleMessage("登録を完了"),
         "completed": MessageLookupByLibrary.simpleMessage("完了"),
         "completedOrder": MessageLookupByLibrary.simpleMessage("注文完了"),
         "confirm": MessageLookupByLibrary.simpleMessage("確認"),
         "confirmCancelOrder":
-            MessageLookupByLibrary.simpleMessage("注文のキャンセルを確認"),
+            MessageLookupByLibrary.simpleMessage("注文をキャンセルしますか？"),
+        "confirmDeleteAddress":
+            MessageLookupByLibrary.simpleMessage("この住所を削除しますか？"),
         "confirmDeleteConversationDescription":
             MessageLookupByLibrary.simpleMessage("この会話を削除してもよろしいですか？"),
         "confirmDeleteConversationTitle":
             MessageLookupByLibrary.simpleMessage("会話を削除する"),
+        "confirmDiscardSave":
+            MessageLookupByLibrary.simpleMessage("保存を破棄しますか？"),
+        "confirmExecution": MessageLookupByLibrary.simpleMessage("実行を確認"),
+        "confirmLogoutMessage":
+            MessageLookupByLibrary.simpleMessage("ログアウトしますか？"),
         "confirmOTPCode": MessageLookupByLibrary.simpleMessage("OTPコードを確認"),
+        "confirmOrder": MessageLookupByLibrary.simpleMessage("注文を確定"),
+        "confirmOrderCancellationWithPenalty":
+            MessageLookupByLibrary.simpleMessage(
+                "この注文をキャンセルしますか？キャンセル料が発生します！"),
+        "confirmOrdered": MessageLookupByLibrary.simpleMessage("注文を確認"),
         "confirmPassword": MessageLookupByLibrary.simpleMessage("パスワードを確認"),
-        "confirmPayment": MessageLookupByLibrary.simpleMessage("注文を確認"),
+        "confirmPayment": MessageLookupByLibrary.simpleMessage("支払いを確認"),
+        "confirmRemoveSavedService":
+            MessageLookupByLibrary.simpleMessage("このサービスを保存リストから削除しますか？"),
+        "confirmationCompleted": MessageLookupByLibrary.simpleMessage("確認完了！"),
+        "contactInformation": MessageLookupByLibrary.simpleMessage("連絡先情報"),
         "continuation": MessageLookupByLibrary.simpleMessage("続ける"),
         "continueCancelOrder":
             MessageLookupByLibrary.simpleMessage("キャンセルを続ける"),
+        "continueDeposit": MessageLookupByLibrary.simpleMessage("入金を続ける"),
+        "continueWithdrawal": MessageLookupByLibrary.simpleMessage("出金を続ける"),
+        "copy": MessageLookupByLibrary.simpleMessage("コピー"),
+        "copySuccessful": MessageLookupByLibrary.simpleMessage("コピーが成功しました"),
+        "country": MessageLookupByLibrary.simpleMessage("国"),
+        "creditDebitCard":
+            MessageLookupByLibrary.simpleMessage("クレジット/デビットカード"),
         "currentAddress": MessageLookupByLibrary.simpleMessage("現在の住所"),
+        "currentPassword": MessageLookupByLibrary.simpleMessage("現在のパスワード"),
+        "currentPoints": MessageLookupByLibrary.simpleMessage("現在のポイント"),
+        "customerInformation": MessageLookupByLibrary.simpleMessage("顧客情報"),
+        "customerReferralCommissionRate":
+            MessageLookupByLibrary.simpleMessage("顧客紹介手数料率"),
+        "customerReferralDetails":
+            MessageLookupByLibrary.simpleMessage("顧客紹介の詳細"),
+        "customerReferralList": MessageLookupByLibrary.simpleMessage("紹介顧客リスト"),
         "customerReview": MessageLookupByLibrary.simpleMessage("顧客のレビュー"),
+        "customerUsedVoucher":
+            MessageLookupByLibrary.simpleMessage("お客様がバウチャーを使用しました"),
+        "defaultKey": MessageLookupByLibrary.simpleMessage("デフォルト"),
         "delete": MessageLookupByLibrary.simpleMessage("削除"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("住所を削除"),
         "depositForPreOrder": m1,
+        "depositMoney": MessageLookupByLibrary.simpleMessage("入金"),
+        "depositMoneyIntoFamilyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレットに入金"),
+        "depositMoneyIntoWallet":
+            MessageLookupByLibrary.simpleMessage("ウォレットに入金"),
+        "depositPayment": MessageLookupByLibrary.simpleMessage("入金支払い"),
+        "depositPaymentSuccessful":
+            MessageLookupByLibrary.simpleMessage("デポジットの支払いが成功しました！"),
         "description": MessageLookupByLibrary.simpleMessage("説明"),
+        "details": MessageLookupByLibrary.simpleMessage("詳細"),
         "didNotReceiveTheOTPCode":
             MessageLookupByLibrary.simpleMessage("OTPコードを受け取りませんでしたか？"),
+        "discountCode": MessageLookupByLibrary.simpleMessage("割引コード"),
         "districtOfWork": MessageLookupByLibrary.simpleMessage("勤務する区"),
+        "districtOrCounty": MessageLookupByLibrary.simpleMessage("地区/郡"),
         "dontHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("アカウントをお持ちではありませんか？"),
         "dontWannaUseService":
             MessageLookupByLibrary.simpleMessage("このサービスをもう使用したくない"),
+        "downloadQRCode": MessageLookupByLibrary.simpleMessage("QRコードをダウンロード"),
         "email": MessageLookupByLibrary.simpleMessage("メール"),
+        "emailNotFound": MessageLookupByLibrary.simpleMessage("メールが見つかりません"),
+        "enterDiscountCodeVoucher":
+            MessageLookupByLibrary.simpleMessage("割引コード（バウチャー）を入力"),
         "enterMessage": MessageLookupByLibrary.simpleMessage("メッセージを入力"),
+        "enterOTPCodeSentToYourEmailForRegistration":
+            MessageLookupByLibrary.simpleMessage(
+                "登録のためにメールに送信されたOTPコードを入力してください。"),
+        "enterReferralCode": MessageLookupByLibrary.simpleMessage("紹介コードを入力"),
+        "enterReferralCodeSuccessful":
+            MessageLookupByLibrary.simpleMessage("紹介コードが正常に入力されました"),
         "enterTheCorrectOTPCode": MessageLookupByLibrary.simpleMessage(
             "OTPを正常に確認しました。\n サービスを利用するにはログインしてください。"),
         "enterTheOTPCode": m2,
         "enterYourPhoneNumberToReceiveCode":
             MessageLookupByLibrary.simpleMessage(
                 "パスワードリセットのOTPを受け取るために、登録済みの電話番号を入力してください。"),
-        "errorEmpty": m3,
+        "entitiesLength":
+            MessageLookupByLibrary.simpleMessage("_entities.length: \$file"),
+        "entityRating": m3,
+        "errorEmpty": m4,
+        "exampleProgressiveDiscounts": MessageLookupByLibrary.simpleMessage(
+            "例: 初回に10%の割引を使用しなかった場合、次回は20%の割引、次に30%、40%、そして5回目は無料になります。"),
+        "executionHistory": MessageLookupByLibrary.simpleMessage("実行履歴"),
+        "expectedDrawDate": MessageLookupByLibrary.simpleMessage("抽選予定日:"),
         "expertise": MessageLookupByLibrary.simpleMessage("専門知識"),
+        "expertiseL": MessageLookupByLibrary.simpleMessage("専門分野:"),
+        "expirationDate": MessageLookupByLibrary.simpleMessage("有効期限"),
+        "expirationDate17122024":
+            MessageLookupByLibrary.simpleMessage("有効期限: 2024/12/17"),
+        "extraProfileImages": MessageLookupByLibrary.simpleMessage("+\$file"),
+        "failed": MessageLookupByLibrary.simpleMessage("失敗"),
+        "familyHealthPartner":
+            MessageLookupByLibrary.simpleMessage("ファミリーヘルスパートナー"),
         "familyHealthWallet":
             MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレット"),
+        "familyHealthWalletBalance":
+            MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレット残高"),
         "filter": MessageLookupByLibrary.simpleMessage("フィルター"),
+        "filterBy": MessageLookupByLibrary.simpleMessage("フィルター"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),
         "forgotYourPassword":
             MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),
+        "forty": MessageLookupByLibrary.simpleMessage("40"),
+        "free": MessageLookupByLibrary.simpleMessage("無料"),
         "friday": MessageLookupByLibrary.simpleMessage("金曜日"),
+        "from100To249Customers":
+            MessageLookupByLibrary.simpleMessage("100 - 249名の顧客"),
+        "from1to99Customers":
+            MessageLookupByLibrary.simpleMessage("1 - 99名の顧客"),
+        "fullBodyMassage": MessageLookupByLibrary.simpleMessage("全身マッサージ"),
         "fullName": MessageLookupByLibrary.simpleMessage("氏名"),
+        "fundsTransferAfterOrderCompletion":
+            MessageLookupByLibrary.simpleMessage("注文完了後にウォレットへ振替されます。"),
         "gender": MessageLookupByLibrary.simpleMessage("性別"),
         "goBack": MessageLookupByLibrary.simpleMessage("戻る"),
-        "helloWorld": MessageLookupByLibrary.simpleMessage("おはよう!"),
+        "goToLoginPage": MessageLookupByLibrary.simpleMessage("ログインページへ"),
+        "greeting": MessageLookupByLibrary.simpleMessage("こんにちは、\$file"),
+        "guideIntroduction": MessageLookupByLibrary.simpleMessage("紹介ガイド"),
+        "guideRedeemPointsForVoucher":
+            MessageLookupByLibrary.simpleMessage("ポイントをバウチャーに交換するガイド"),
+        "healthNotGuaranteed":
+            MessageLookupByLibrary.simpleMessage("健康が保証されていない"),
+        "helpCenter": MessageLookupByLibrary.simpleMessage("ヘルプセンター"),
         "home": MessageLookupByLibrary.simpleMessage("ホーム"),
+        "imageSizeLimit5MB":
+            MessageLookupByLibrary.simpleMessage("- 画像サイズは5MB以下にしてください"),
         "inProgress": MessageLookupByLibrary.simpleMessage("進行中"),
+        "incorrectCurrentPasswordPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage(
+                "現在のパスワードが間違っています。\nもう一度お試しください！"),
+        "incorrectPassword":
+            MessageLookupByLibrary.simpleMessage("パスワードが間違っています"),
         "infoNContact": MessageLookupByLibrary.simpleMessage("情報 & 連絡先"),
         "invalidCredentials":
             MessageLookupByLibrary.simpleMessage("ユーザー名またはパスワードが間違っています。"),
@@ -155,39 +336,99 @@ class MessageLookup extends MessageLookupByLibrary {
             "パスワードには、大文字、数字、特殊文字を含む少なくとも 8 文字が必要です。"),
         "invalidPhone":
             MessageLookupByLibrary.simpleMessage("電話番号が無効です。再入力してください。"),
+        "inviteSuccessful": MessageLookupByLibrary.simpleMessage("招待に成功しました"),
+        "latest": MessageLookupByLibrary.simpleMessage("最新"),
+        "leaveGroup": MessageLookupByLibrary.simpleMessage("グループを退出"),
+        "liveStreamingPlatform":
+            MessageLookupByLibrary.simpleMessage("ライブ配信プラットフォーム"),
         "login": MessageLookupByLibrary.simpleMessage("ログイン"),
         "loginNow": MessageLookupByLibrary.simpleMessage("今すぐログイン"),
+        "loginToUseService":
+            MessageLookupByLibrary.simpleMessage("サービスを利用するにはログインしてください"),
         "logout": MessageLookupByLibrary.simpleMessage("ログアウト"),
         "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("ラッキースピン"),
         "luckyNumberManagement":
             MessageLookupByLibrary.simpleMessage("ラッキーナンバー管理"),
+        "luckySpinCount": MessageLookupByLibrary.simpleMessage("ラッキースピン回数"),
+        "massage": MessageLookupByLibrary.simpleMessage("マッサージ"),
+        "massageTechnician": MessageLookupByLibrary.simpleMessage("マッサージ技術者"),
         "messages": MessageLookupByLibrary.simpleMessage("メッセージ"),
         "monday": MessageLookupByLibrary.simpleMessage("月曜日"),
+        "mondayToFriday": m5,
+        "moneyDepositedIntoFamilyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレットに入金されました"),
         "monthlyCombo": MessageLookupByLibrary.simpleMessage("月間コンボ"),
+        "monthlyComboNormal60":
+            MessageLookupByLibrary.simpleMessage("月額コンボ ノーマル60"),
+        "moreCustomers250Or": MessageLookupByLibrary.simpleMessage("250名以上の顧客"),
+        "navigateToRedeemPointsForVoucherPage":
+            MessageLookupByLibrary.simpleMessage("ポイントをバウチャーに交換するページへ移動"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新しいパスワード"),
+        "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
+            "- 仮想や不適切な写真をアップロードしないでください。顔がはっきり写った鮮明でプロフェッショナルな写真を使用してください。"),
+        "notAvailable": MessageLookupByLibrary.simpleMessage("利用できません..."),
         "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
             "住所が追加されていません。\n新しい住所を追加してください！"),
+        "notPaid": MessageLookupByLibrary.simpleMessage("未払い"),
         "note": MessageLookupByLibrary.simpleMessage("注意:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
+        "noteOnlyAddExpertiseYouProvide":
+            MessageLookupByLibrary.simpleMessage("注意: 提供できる専門知識のみ追加してください"),
+        "noteReferredCustomerMustCompleteServiceWithoutVoucher":
+            MessageLookupByLibrary.simpleMessage(
+                "*注意:* バウチャーを使用せずにサービスを正常に利用した紹介顧客のみが成功とみなされます！"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
-        "numOfMinutes": m5,
-        "numOfReviews": m6,
-        "numOfSelectedServices": m7,
+        "numOfItems": MessageLookupByLibrary.simpleMessage("\$file"),
+        "numOfItemsUsed": m6,
+        "numOfMinutes": m7,
+        "numOfOption": MessageLookupByLibrary.simpleMessage("x\$file"),
+        "numOfOptionFormatted":
+            MessageLookupByLibrary.simpleMessage("数量: \$file"),
+        "numOfReviews": m8,
+        "numOfSelectedServices": m9,
+        "numOfTimes": MessageLookupByLibrary.simpleMessage("\$file 回"),
+        "oilMassage30Minutes":
+            MessageLookupByLibrary.simpleMessage("オイルマッサージ 30分"),
+        "oilMassage60mX1":
+            MessageLookupByLibrary.simpleMessage("オイルマッサージ 60分 x1"),
+        "onlyApplicableWithAdvanceBookingDiscount":
+            MessageLookupByLibrary.simpleMessage("事前予約割引にのみ適用されます。"),
         "onlyFrom": MessageLookupByLibrary.simpleMessage("からのみ"),
+        "optOut": MessageLookupByLibrary.simpleMessage("オプトアウト"),
         "or": MessageLookupByLibrary.simpleMessage("または以下でログイン"),
+        "orderBeingPrepared": MessageLookupByLibrary.simpleMessage("注文準備中"),
+        "orderCancellationLimitWarning": MessageLookupByLibrary.simpleMessage(
+            "月に3回以上キャンセルすると、アカウントが停止されます！"),
         "orderCode": MessageLookupByLibrary.simpleMessage("注文コード"),
+        "orderCompleted": MessageLookupByLibrary.simpleMessage("注文完了"),
+        "orderCompletionFailedPleaseCheckAgain":
+            MessageLookupByLibrary.simpleMessage("注文完了に失敗しました。もう一度確認してください！"),
         "orderConfirm": MessageLookupByLibrary.simpleMessage("注文確認"),
+        "orderConfirmedCompletedFundsWillBeTransferredToYourWallet":
+            MessageLookupByLibrary.simpleMessage(
+                "注文が完了として確認されました。資金はウォレットに振り込まれます。"),
         "orderDetail": MessageLookupByLibrary.simpleMessage("注文詳細"),
+        "orderInProgress": MessageLookupByLibrary.simpleMessage("注文進行中"),
         "orderInfo": MessageLookupByLibrary.simpleMessage("注文情報"),
         "orderJourney": MessageLookupByLibrary.simpleMessage("注文の進捗"),
         "orderManagement": MessageLookupByLibrary.simpleMessage("注文管理"),
         "orderTime": MessageLookupByLibrary.simpleMessage("注文時間"),
+        "orderType": MessageLookupByLibrary.simpleMessage("注文タイプ"),
         "ordered": MessageLookupByLibrary.simpleMessage("注文済み"),
         "orders": MessageLookupByLibrary.simpleMessage("注文"),
         "other": MessageLookupByLibrary.simpleMessage("その他"),
+        "otherReason": MessageLookupByLibrary.simpleMessage("その他の理由"),
+        "ownerName": MessageLookupByLibrary.simpleMessage("所有者の名前"),
+        "package": MessageLookupByLibrary.simpleMessage("パッケージ"),
+        "packageNotSelected":
+            MessageLookupByLibrary.simpleMessage("パッケージが選択されていません"),
+        "packageTitlee": m10,
+        "paid": MessageLookupByLibrary.simpleMessage("支払い済み"),
         "password": MessageLookupByLibrary.simpleMessage("パスワード"),
+        "passwordChangedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("パスワードが正常に変更されました！"),
         "passwordNotMatching":
             MessageLookupByLibrary.simpleMessage("パスワードと確認用パスワードが一致しません。"),
         "pay": MessageLookupByLibrary.simpleMessage("支払う"),
@@ -198,90 +439,272 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("前払いが必要です"),
         "paymentManagement": MessageLookupByLibrary.simpleMessage("支払い管理"),
         "paymentMethod": MessageLookupByLibrary.simpleMessage("支払方法"),
+        "penaltyAmount": MessageLookupByLibrary.simpleMessage("違約金："),
+        "pending": MessageLookupByLibrary.simpleMessage("保留中"),
+        "pendingConfirmation": MessageLookupByLibrary.simpleMessage("確認待ち"),
+        "percent": MessageLookupByLibrary.simpleMessage("\$file%"),
+        "percent10DiscountForSelectedPackage":
+            MessageLookupByLibrary.simpleMessage("選択したパッケージの10%割引"),
+        "percentDiscountForAdvanceBooking10":
+            MessageLookupByLibrary.simpleMessage("事前予約で10%割引"),
+        "percentPackageDiscountCode10":
+            MessageLookupByLibrary.simpleMessage("10% 割引パッケージコード"),
+        "percentage": MessageLookupByLibrary.simpleMessage("\$file%"),
         "personalImageWarning":
             MessageLookupByLibrary.simpleMessage("少なくとも2枚の画像を追加してください"),
         "personalImages": MessageLookupByLibrary.simpleMessage("個人の画像を追加"),
         "personalNSecurity":
             MessageLookupByLibrary.simpleMessage("個人 & セキュリティ"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("電話番号"),
+        "phoneNumberAlreadyRegisteredPleaseEnterAnother":
+            MessageLookupByLibrary.simpleMessage(
+                "この電話番号はすでに登録されています。\n別の番号を入力してください！"),
+        "pleaseAddIDCardImage":
+            MessageLookupByLibrary.simpleMessage("IDカードの画像を追加してください。"),
+        "pleaseAddSelfImage":
+            MessageLookupByLibrary.simpleMessage("本人画像を追加してください。"),
+        "pleaseConfirmEmail":
+            MessageLookupByLibrary.simpleMessage("メールを確認してください！"),
+        "pleaseEnterCorrectReferralCode":
+            MessageLookupByLibrary.simpleMessage("正しい紹介コードを入力してください"),
+        "pleaseEnterReferralCode":
+            MessageLookupByLibrary.simpleMessage("紹介コードを入力してください"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("入力してください"),
+        "pleaseFillAllRequiredFields":
+            MessageLookupByLibrary.simpleMessage("すべての必須項目を入力してください！"),
+        "pleaseLoginForBetterService":
+            MessageLookupByLibrary.simpleMessage("より良いサービスのためにログインしてください"),
+        "pleaseLoginToUseTheService":
+            MessageLookupByLibrary.simpleMessage("サービスを利用するにはログインしてください！"),
+        "pleaseMakePartialDepositForPreorder":
+            MessageLookupByLibrary.simpleMessage("事前注文のため、部分的な入金を行ってください！"),
         "pleaseReEnterTheNewPassword":
             MessageLookupByLibrary.simpleMessage("アカウントの新しいパスワードを再入力してください！"),
+        "pleaseSelectAllFields":
+            MessageLookupByLibrary.simpleMessage("すべての必須項目を選択してください！"),
+        "pleaseSelectDistrictOrCounty":
+            MessageLookupByLibrary.simpleMessage("地区/郡を選択してください。"),
+        "pleaseSelectProvinceOrCity":
+            MessageLookupByLibrary.simpleMessage("都道府県を選択してください。"),
+        "pleaseSelectService":
+            MessageLookupByLibrary.simpleMessage("サービスを選択してください。"),
         "prepare": MessageLookupByLibrary.simpleMessage("準備中"),
         "priceList": MessageLookupByLibrary.simpleMessage("料金表"),
+        "processing": MessageLookupByLibrary.simpleMessage("処理中"),
         "profile": MessageLookupByLibrary.simpleMessage("プロフィール"),
+        "profilePicture": MessageLookupByLibrary.simpleMessage("プロフィール写真"),
+        "programDuration": MessageLookupByLibrary.simpleMessage("プログラム期間"),
         "promotion": MessageLookupByLibrary.simpleMessage("プロモーション"),
+        "promotionCode": MessageLookupByLibrary.simpleMessage("#\$file"),
+        "promotionOrDiscountProgram":
+            MessageLookupByLibrary.simpleMessage("プロモーション/割引プログラム"),
         "promotionPrice": MessageLookupByLibrary.simpleMessage("プロモーション"),
+        "provinceName": MessageLookupByLibrary.simpleMessage("\$file"),
+        "provinceNamed": MessageLookupByLibrary.simpleMessage("\$file"),
+        "provinceOrCity": MessageLookupByLibrary.simpleMessage("都道府県"),
+        "q100000VNDPerKm":
+            MessageLookupByLibrary.simpleMessage("*100,000 VND/km*"),
+        "q7km": MessageLookupByLibrary.simpleMessage("*7km*"),
         "qrCode": MessageLookupByLibrary.simpleMessage("QRコード"),
         "qrCodeManagement": MessageLookupByLibrary.simpleMessage("個人QRコード管理"),
+        "quantity": MessageLookupByLibrary.simpleMessage("x\$file"),
+        "quantityFormatted": MessageLookupByLibrary.simpleMessage("x\$file"),
+        "raffleNumber": MessageLookupByLibrary.simpleMessage("抽選番号:"),
+        "rating": MessageLookupByLibrary.simpleMessage("\$file"),
         "reOrder": MessageLookupByLibrary.simpleMessage("再注文"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("発生した問題の詳細"),
         "received": MessageLookupByLibrary.simpleMessage("受信済み"),
+        "recipientAccount": MessageLookupByLibrary.simpleMessage("受取アカウント："),
+        "redeemPoints": MessageLookupByLibrary.simpleMessage("ポイント交換"),
         "referralCode": MessageLookupByLibrary.simpleMessage("紹介コード（あれば）"),
+        "referralCodeAlreadyUsed":
+            MessageLookupByLibrary.simpleMessage("この紹介コードはすでに使用されています。"),
+        "referralCodeCanOnlyBeEnteredOncePerAccount":
+            MessageLookupByLibrary.simpleMessage("紹介コードはアカウントごとに1回のみ入力可能です！"),
+        "referralCodeEnteredSuccessfully":
+            MessageLookupByLibrary.simpleMessage("紹介コードが正常に登録されました"),
+        "referralCodee": MessageLookupByLibrary.simpleMessage("紹介コード："),
         "register": MessageLookupByLibrary.simpleMessage("登録"),
+        "registerExpertise": MessageLookupByLibrary.simpleMessage("専門知識を登録"),
         "registration": MessageLookupByLibrary.simpleMessage("登録"),
+        "registrationSuccessfulPleaseProceedToAccountVerification":
+            MessageLookupByLibrary.simpleMessage("登録成功、アカウント認証を行ってください。"),
+        "remainingUses07": MessageLookupByLibrary.simpleMessage("残り: 07 回"),
         "resendCodeNow": MessageLookupByLibrary.simpleMessage("今すぐコードを再送信！"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("パスワードをリセット"),
+        "reviewManagement": MessageLookupByLibrary.simpleMessage("レビュー管理"),
         "reviewed": MessageLookupByLibrary.simpleMessage("レビュー済み"),
+        "sameTime": MessageLookupByLibrary.simpleMessage("同じ時間"),
         "saturday": MessageLookupByLibrary.simpleMessage("土曜日"),
         "save": MessageLookupByLibrary.simpleMessage("保存"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("編集を保存"),
         "saved": MessageLookupByLibrary.simpleMessage("保存済み"),
+        "savedService": MessageLookupByLibrary.simpleMessage("保存されたサービス"),
+        "savedStaff": MessageLookupByLibrary.simpleMessage("保存されたスタッフ"),
         "savingTitle": MessageLookupByLibrary.simpleMessage("小さな貯金が大きくなる"),
+        "scanQRCode": MessageLookupByLibrary.simpleMessage("QRコードをスキャン"),
+        "scheduleIssue": MessageLookupByLibrary.simpleMessage("スケジュールの問題"),
         "search": MessageLookupByLibrary.simpleMessage("検索"),
         "seeMoreComments": MessageLookupByLibrary.simpleMessage("コメントをもっと見る"),
         "selectCalendar": MessageLookupByLibrary.simpleMessage("カレンダーを選択"),
+        "selectCreditCardType":
+            MessageLookupByLibrary.simpleMessage("クレジットカードの種類を選択"),
+        "selectMinute": MessageLookupByLibrary.simpleMessage("分を選択"),
+        "selectPackage": MessageLookupByLibrary.simpleMessage("パッケージを選択"),
+        "selectPackageInCombo":
+            MessageLookupByLibrary.simpleMessage("コンボ内のパッケージを選択"),
+        "selectPackageNow": MessageLookupByLibrary.simpleMessage("パッケージを選択"),
+        "selectPaymentMethod": MessageLookupByLibrary.simpleMessage("支払い方法を選択"),
         "selectPromotion": MessageLookupByLibrary.simpleMessage("プロモーションを選択"),
+        "selectService": MessageLookupByLibrary.simpleMessage("サービスを選択"),
+        "selectSpecificServiceTime":
+            MessageLookupByLibrary.simpleMessage("特定のサービス時間を選択"),
+        "selectTechnician": MessageLookupByLibrary.simpleMessage("技術者を選択"),
+        "selectTime": MessageLookupByLibrary.simpleMessage("時間を選択"),
         "selected": MessageLookupByLibrary.simpleMessage("選択済み"),
+        "selectedCount":
+            MessageLookupByLibrary.simpleMessage("\$file1/\$file2"),
+        "selectedText": MessageLookupByLibrary.simpleMessage("\$file:"),
         "sendYourInformation": MessageLookupByLibrary.simpleMessage("情報を送信する"),
         "sent": MessageLookupByLibrary.simpleMessage("送信済み"),
-        "sentDate": m8,
-        "sentHoursAgo": m9,
-        "sentMinutesAgo": m10,
+        "sentDate": m11,
+        "sentHoursAgo": m12,
+        "sentMinutesAgo": m13,
         "serveTime": MessageLookupByLibrary.simpleMessage("サービス時間"),
+        "serveTimeFormatted":
+            MessageLookupByLibrary.simpleMessage("\$file1 \$file2"),
+        "serveTimed": m14,
         "service": MessageLookupByLibrary.simpleMessage("サービス"),
+        "serviceBookingSuccessfulNotification":
+            MessageLookupByLibrary.simpleMessage(
+                "サービスの予約が成功しました！\n技術者の準備ができ次第お知らせします。"),
+        "serviceBookingTime": MessageLookupByLibrary.simpleMessage("サービス予約時間"),
+        "serviceFee": MessageLookupByLibrary.simpleMessage("サービス料金"),
+        "serviceL": MessageLookupByLibrary.simpleMessage("サービス:"),
         "servicePrice": MessageLookupByLibrary.simpleMessage("サービス料金合計"),
+        "serviceRegistrationFailedPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage("サービス登録に失敗しました。もう一度お試しください！"),
         "serviceUsedTime": MessageLookupByLibrary.simpleMessage("サービス利用時間"),
         "services": MessageLookupByLibrary.simpleMessage("サービス"),
+        "servicesInPackage":
+            MessageLookupByLibrary.simpleMessage("パッケージ内のサービス"),
+        "setAsDefaultAddress":
+            MessageLookupByLibrary.simpleMessage("デフォルトの住所として設定"),
+        "setAsDefaultPaymentAccount":
+            MessageLookupByLibrary.simpleMessage("デフォルトの支払いアカウントとして設定"),
+        "setPayment": MessageLookupByLibrary.simpleMessage("支払いを行う"),
+        "setService": MessageLookupByLibrary.simpleMessage("サービスを設定"),
+        "setServiceSuccessful":
+            MessageLookupByLibrary.simpleMessage("サービスの設定が成功しました"),
         "signIn": MessageLookupByLibrary.simpleMessage("ログイン"),
         "signInNow": MessageLookupByLibrary.simpleMessage("今すぐログイン！"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("今すぐ登録！"),
+        "skip": MessageLookupByLibrary.simpleMessage("スキップ"),
+        "sorryNoMatchingDataAvailable":
+            MessageLookupByLibrary.simpleMessage("申し訳ありませんが、一致するデータがありません。"),
+        "specificAddress": MessageLookupByLibrary.simpleMessage("詳細な住所"),
         "staff": MessageLookupByLibrary.simpleMessage("スタッフ"),
+        "statistics": MessageLookupByLibrary.simpleMessage("統計"),
         "status": MessageLookupByLibrary.simpleMessage("ステータス"),
+        "statusL": MessageLookupByLibrary.simpleMessage("ステータス:"),
+        "statusText": MessageLookupByLibrary.simpleMessage("\$file:"),
+        "statusValue": MessageLookupByLibrary.simpleMessage("ステータス::: \$file"),
         "succeed": MessageLookupByLibrary.simpleMessage("成功"),
+        "success": MessageLookupByLibrary.simpleMessage("成功！"),
+        "successfulCustomerReferrals":
+            MessageLookupByLibrary.simpleMessage("成功した顧客紹介"),
+        "successfulTechnicianReferrals":
+            MessageLookupByLibrary.simpleMessage("成功した技術者紹介"),
         "sunday": MessageLookupByLibrary.simpleMessage("日曜日"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("追加料金"),
+        "systemAllocation": MessageLookupByLibrary.simpleMessage("システム割り当て"),
+        "systemRecorded": MessageLookupByLibrary.simpleMessage(
+            "技術者登録がシステムに記録されました。審査のうえ、できるだけ早くご連絡いたします！\n詳細はホットラインへお問い合わせください：\n*0989 898709*"),
+        "systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService":
+            MessageLookupByLibrary.simpleMessage(
+                "技術者が選択されていない場合、システムが自動的に技術者を割り当てます。"),
         "takeReview": MessageLookupByLibrary.simpleMessage("レビューを書く"),
+        "technicalExpertise": MessageLookupByLibrary.simpleMessage("技術的専門知識"),
         "technician": MessageLookupByLibrary.simpleMessage("技術者"),
+        "technicianDetails": MessageLookupByLibrary.simpleMessage("技術者の詳細"),
         "technicianInProgressed":
             MessageLookupByLibrary.simpleMessage("技術者が進行中です"),
+        "technicianNotSelected":
+            MessageLookupByLibrary.simpleMessage("技術者が選択されていません"),
+        "technicianNumber": MessageLookupByLibrary.simpleMessage("技術者"),
         "technicianReceived":
             MessageLookupByLibrary.simpleMessage("技術者が注文を受け取りました"),
+        "technicianReferralDetails":
+            MessageLookupByLibrary.simpleMessage("技術者紹介の詳細"),
+        "technicianReferralList":
+            MessageLookupByLibrary.simpleMessage("技術者紹介リスト"),
+        "techniciansNearYou": MessageLookupByLibrary.simpleMessage("近くの技術者"),
         "thursday": MessageLookupByLibrary.simpleMessage("木曜日"),
         "time": MessageLookupByLibrary.simpleMessage("時間"),
+        "timeNotSelected": MessageLookupByLibrary.simpleMessage("時間が選択されていません"),
+        "topUpNow": MessageLookupByLibrary.simpleMessage("今すぐチャージ！"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("合計金額"),
+        "totalNetReceived": MessageLookupByLibrary.simpleMessage("受取総額"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("合計支払い"),
+        "totalReferrals": MessageLookupByLibrary.simpleMessage("総紹介数"),
+        "transactionCode": MessageLookupByLibrary.simpleMessage("取引コード："),
         "transactionHistories": MessageLookupByLibrary.simpleMessage("取引履歴"),
         "transactionHistory": MessageLookupByLibrary.simpleMessage("取引履歴"),
+        "transactionOverview": MessageLookupByLibrary.simpleMessage("取引概要"),
+        "transactionSuccessful": MessageLookupByLibrary.simpleMessage("取引成功"),
         "tuesday": MessageLookupByLibrary.simpleMessage("火曜日"),
+        "turn": MessageLookupByLibrary.simpleMessage("回"),
+        "updateCartMessage":
+            MessageLookupByLibrary.simpleMessage("\$file をカートに更新しました。"),
+        "updateInformationFailed":
+            MessageLookupByLibrary.simpleMessage("情報の更新に失敗しました"),
+        "updateInformationSuccessful":
+            MessageLookupByLibrary.simpleMessage("情報の更新が成功しました"),
+        "updateOrderJourney": MessageLookupByLibrary.simpleMessage("注文状況を更新"),
+        "upgradeAccount": MessageLookupByLibrary.simpleMessage("アカウントをアップグレード"),
         "urgent": MessageLookupByLibrary.simpleMessage("緊急"),
+        "usageTime": MessageLookupByLibrary.simpleMessage("\$file 分/回"),
+        "usageTimeFormatted":
+            MessageLookupByLibrary.simpleMessage("\$file 分/回"),
+        "useMonthlyComboNormal60ForThisService":
+            MessageLookupByLibrary.simpleMessage("このサービスに月額コンボ ノーマル60を使用"),
+        "useNow": MessageLookupByLibrary.simpleMessage("今すぐ使用"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "この電話番号はすでに使用されています。再入力してください。"),
         "username": MessageLookupByLibrary.simpleMessage("ユーザー名"),
         "viewAll": MessageLookupByLibrary.simpleMessage("すべて表示"),
+        "viewManagementWallet":
+            MessageLookupByLibrary.simpleMessage("管理ウォレットを見る"),
         "viewOrder": MessageLookupByLibrary.simpleMessage("注文を確認"),
         "viewOrderJourney": MessageLookupByLibrary.simpleMessage("注文の進捗を見る"),
+        "viewOrderJourneyy": MessageLookupByLibrary.simpleMessage("注文履歴を表示"),
         "viewed": MessageLookupByLibrary.simpleMessage("閲覧済み"),
-        "vnd": m11,
+        "vnd": m15,
         "voucher": MessageLookupByLibrary.simpleMessage("バウチャー"),
+        "voucherDetails": MessageLookupByLibrary.simpleMessage("バウチャーの詳細"),
         "voucherManagement": MessageLookupByLibrary.simpleMessage("バウチャー管理"),
+        "voucherText":
+            MessageLookupByLibrary.simpleMessage("\$file - お得なパッケージ"),
+        "walletManagement": MessageLookupByLibrary.simpleMessage("ウォレット管理"),
+        "wardOrCommune": MessageLookupByLibrary.simpleMessage("町/村"),
         "wednesday": MessageLookupByLibrary.simpleMessage("水曜日"),
+        "weekend": m16,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("あなたは誰ですか？"),
+        "withdrawMoney": MessageLookupByLibrary.simpleMessage("出金"),
+        "withdrawToWallet": MessageLookupByLibrary.simpleMessage("ウォレットへ出金"),
+        "withdrawalAmount": MessageLookupByLibrary.simpleMessage("出金額"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("間違ったOTPコード"),
         "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(
             "間違ったOTPコードを入力しました。もう一度確認してください！"),
+        "youGot10PercentDiscount": MessageLookupByLibrary.simpleMessage(
+            "ご利用ごとに10%のサービス割引を受けられます。今回割引を使用しなかった場合、次回のサービス利用時に累積されます。"),
+        "youHaveSuccessfullyPaidTheDepositForTheOrder":
+            MessageLookupByLibrary.simpleMessage("注文のデポジットの支払いが完了しました。"),
         "yourApplicationHasBeenSubmitted": MessageLookupByLibrary.simpleMessage(
             "技術者としての申請が送信されました。申請が承認され次第、通知いたします。"),
+        "yourPersonalInformationHasBeenSavedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("個人情報が正常に保存されました！"),
+        "yourWalletBalance": MessageLookupByLibrary.simpleMessage("ウォレット残高"),
         "yourselfDescription": MessageLookupByLibrary.simpleMessage("自己紹介")
       };
 }
