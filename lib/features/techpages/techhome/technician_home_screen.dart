@@ -3,7 +3,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/data/models/user_model.dart';
-import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -67,7 +66,7 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
             child: UIText(
-              title: "Đối tác của Family Health",
+              title: context.familyHealthPartner,
               titleSize: UISizes.font.sp12,
               titleColor: UIColors.primaryColor,
             ),

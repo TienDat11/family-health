@@ -15,7 +15,7 @@ class ServiceServeTime extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         UIText(
-          title: "${context.serveTime}:",
+          title: context.serveTimed(context.serveTime),
           titleColor: UIColors.text,
           fontWeight: FontWeight.w700,
           titleSize: UISizes.font.sp16,
@@ -31,7 +31,8 @@ class ServiceServeTime extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "${context.monday} - ${context.friday}",
+                      title: context.mondayToFriday(
+                          context.monday, context.friday),
                       titleColor: UIColors.title,
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp12,
@@ -55,7 +56,7 @@ class ServiceServeTime extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "${context.saturday}, ${context.sunday}",
+                      title: context.weekend(context.saturday, context.sunday),
                       titleColor: UIColors.title,
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp12,

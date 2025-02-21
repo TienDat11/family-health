@@ -117,7 +117,7 @@ class CustomerReviewItem extends StatelessWidget {
               SizedBox(height: UISizes.height.h12),
               UIText(
                 title:
-                    "Editor pencil asset device create effect export team. Thumbnail draft edit draft overflow create bullet distribute.",
+                    context.pencilAssetEditor,
                 titleColor: UIColors.title,
                 fontWeight: FontWeight.w400,
                 titleSize: UISizes.font.sp12,

@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class WalletCommissionChart extends StatefulWidget {
@@ -138,7 +139,8 @@ class _Badge extends StatelessWidget {
       padding: EdgeInsets.all(size * .15),
       child: Center(
         child: UIText(
-          title: "$value%",
+          title: context.percentage(value as int),
+
           titleSize: UISizes.font.sp14,
           titleColor: UIColors.text,
           fontWeight: FontWeight.w600,

@@ -6,6 +6,7 @@ import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/address/payment_address_item.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
@@ -75,7 +76,7 @@ class ProfileAddressListContentWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
       alignment: Alignment.center,
       child: UIText(
-        title: "Rất tiếc, hiện không có dữ liệu nào phù hợp.",
+        title: context.sorryNoMatchingDataAvailable,
         titleColor: UIColors.text,
         titleSize: UISizes.font.sp14,
       ),

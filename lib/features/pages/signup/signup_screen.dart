@@ -138,7 +138,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
           runSpacing: UISizes.height.h8,
           children: [
             UIRequiredText(
-              title: "Quốc gia",
+              title: context.country,
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
@@ -326,7 +326,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   void onRegisterFailure() {
     ToastUtils.show(
       context,
-      message: "Số điện thoại đã đăng ký trước đó. \nVui lòng nhập số khác!",
+      message: context.phoneNumberAlreadyRegisteredPleaseEnterAnother,
     );
   }
 
@@ -334,8 +334,8 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   void onRegisterSuccess() {
     ToastUtils.show(
       context,
-      title: "Thành công!",
-      message: "Vui lòng xác nhận Email!",
+      title: context.success,
+      message: context.pleaseConfirmEmail,
       bgColor: UIColors.green300,
       prColor: UIColors.green500,
     );
@@ -381,7 +381,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
   String? _onNationValidate(String s) {
     String errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
-      errorMessage = context.errorEmpty("Quốc gia".toLowerCase());
+      errorMessage = context.errorEmpty(context.country.toLowerCase());
     }
     _bloc.add(ValidateChanged(nationMessage: errorMessage));
     return errorMessage;

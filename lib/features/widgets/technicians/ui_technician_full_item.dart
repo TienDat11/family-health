@@ -43,7 +43,7 @@ class UITechnicianFullItem extends StatelessWidget {
                 Row(
                   children: [
                     UIText(
-                      title: "Massage",
+                      title: context.massage ,
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp10,
                       titleColor: UIColors.text,

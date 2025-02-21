@@ -8,7 +8,6 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/generated/l10n.dart';
 
 mixin SucceedRegisterPasswordDelegate {
   void onDialogRegisterConfirmPressed();

@@ -178,7 +178,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
                         ),
                         SizedBox(height: UISizes.height.h8),
                         UIText(
-                          title: "Đăng ký",
+                          title: context.register,
                           titleColor: (entity.isRegistration)
                               ? UIColors.primary
                               : UIColors.title,
@@ -207,7 +207,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
                         ),
                         SizedBox(height: UISizes.height.h8),
                         UIText(
-                          title: "Đặt dịch vụ",
+                          title: context.setService,
                           titleColor: (entity.isOrdered)
                               ? UIColors.primary
                               : UIColors.title,
@@ -236,7 +236,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
                         ),
                         SizedBox(height: UISizes.height.h8),
                         UIText(
-                          title: "Thanh toán đơn",
+                          title: context.setPayment,
                           titleColor: (entity.isCheckedOut)
                               ? UIColors.primary
                               : UIColors.title,
@@ -252,7 +252,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
           SizedBox(height: UISizes.height.h16),
           if (entity.hasUsingVoucher)
             UIText(
-              title: "Khách hàng đã sử dụng voucher",
+              title: context.customerUsedVoucher,
               titleSize: UISizes.font.sp14,
               titleColor: UIColors.red500,
               fontStyle: FontStyle.italic,
@@ -287,7 +287,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: UIText(
-                    title: "Hướng dẫn giới thiệu",
+                    title: context.guideIntroduction,
                     titleSize: UISizes.font.sp16,
                     fontWeight: FontWeight.w500,
                     titleColor: UIColors.text,
@@ -324,7 +324,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: UIText(
-                    title: "Hướng dẫn đổi điểm lấy voucher",
+                    title: context.guideRedeemPointsForVoucher,
                     titleSize: UISizes.font.sp16,
                     fontWeight: FontWeight.w500,
                     titleColor: UIColors.text,
@@ -361,7 +361,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: UIText(
-                    title: "Thời gian diễn ra chương trình",
+                    title: context.programDuration,
                     titleSize: UISizes.font.sp16,
                     fontWeight: FontWeight.w500,
                     titleColor: UIColors.text,
@@ -398,7 +398,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           UIText(
-            title: "Nhập mã giới thiệu",
+            title: context.enterReferralCode,
             titleSize: UISizes.square.r14,
             fontWeight: FontWeight.w600,
             titleColor: UIColors.primary,
@@ -424,7 +424,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
           SizedBox(height: UISizes.height.h12),
           UIRichText(
             title:
-                "Mã giới thiệu chỉ được nhập 1 lần duy nhất cho 1 tài khoản!",
+                context.referralCodeCanOnlyBeEnteredOncePerAccount,
             titleSize: UISizes.square.r12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,
@@ -446,7 +446,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
           SizedBox(height: UISizes.height.h16),
           UIRichText(
             title:
-                "*Lưu ý:* Chỉ khách hàng được giới thiệu sử dụng dịch vụ thành công và không dùng bất cứ voucher nào mới tính là giới thiệu thành công!",
+                context.noteReferredCustomerMustCompleteServiceWithoutVoucher,
             titleColor: UIColors.red500,
             fontWeight: FontWeight.w400,
             titleSize: UISizes.font.sp14,
@@ -462,7 +462,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
     return Column(
       children: [
         UIText(
-          title: "Điểm hiện tại",
+          title: context.currentPoints,
           titleColor: UIColors.title,
           fontWeight: FontWeight.w400,
           titleSize: UISizes.font.sp14,
@@ -472,7 +472,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             UIText(
-              title: "40",
+              title: context.forty,
               titleColor: UIColors.yellow500,
               fontWeight: FontWeight.w700,
               titleSize: UISizes.font.sp18,
@@ -487,7 +487,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
     return Column(
       children: [
         UIText(
-          title: "Mời thành công",
+          title: context.inviteSuccessful,
           titleColor: UIColors.title,
           fontWeight: FontWeight.w400,
           titleSize: UISizes.font.sp14,
@@ -497,14 +497,14 @@ class AccumulateHistoriesWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             UIText(
-              title: "40",
+              title: context.forty,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w700,
               titleSize: UISizes.font.sp18,
             ),
             SizedBox(width: UISizes.width.w8),
             UIText(
-              title: "lượt",
+              title: context.turn,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w300,
               titleSize: UISizes.font.sp18,
@@ -519,7 +519,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
     return Column(
       children: [
         UIText(
-          title: "Đang chờ",
+          title: context.pending,
           titleColor: UIColors.title,
           fontWeight: FontWeight.w400,
           titleSize: UISizes.font.sp14,
@@ -529,14 +529,14 @@ class AccumulateHistoriesWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             UIText(
-              title: "40",
+              title: context.forty,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w700,
               titleSize: UISizes.font.sp18,
             ),
             SizedBox(width: UISizes.width.w8),
             UIText(
-              title: "lượt",
+              title: context.turn,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w300,
               titleSize: UISizes.font.sp18,

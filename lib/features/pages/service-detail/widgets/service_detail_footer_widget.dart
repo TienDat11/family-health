@@ -106,7 +106,7 @@ class ServiceDetailFooterWidget extends StatelessWidget {
             child: Row(
               children: [
                 UIText(
-                  title: "Đặt ngay",
+                  title: context.bookNow,
                   titleColor: UIColors.white,
                   fontWeight: FontWeight.w500,
                   titleSize: UISizes.font.sp13,

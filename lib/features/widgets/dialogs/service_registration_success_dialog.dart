@@ -28,7 +28,7 @@ class ServiceRegistrationSuccessDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Thành công",
+              title: context.succeed,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
@@ -36,7 +36,7 @@ class ServiceRegistrationSuccessDialog extends BaseDialog {
             SizedBox(height: UISizes.height.h16),
             UIRichText(
               title:
-                  "Hệ thống đã ghi nhận đơn đăng ký làm Kỹ thuật viên của bạn. Chúng tôi sẽ kiểm tra và phản hồi đến bạn trong thời gian sớm nhất!\n Mọi chi tiết vui lòng liên hệ hotline:\n*0989 898709*",
+                 context.systemRecorded ,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -51,7 +51,7 @@ class ServiceRegistrationSuccessDialog extends BaseDialog {
               isFullWidth: true,
               backgroundColor: UIColors.primary,
               child: UIText(
-                title: "Về trang Đăng nhập",
+                title: context.goToLoginPage ,
                 titleColor: UIColors.white,
                 fontWeight: FontWeight.w500,
               ),

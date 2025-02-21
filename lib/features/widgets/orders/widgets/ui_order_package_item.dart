@@ -68,7 +68,8 @@ class UIOrderPackageItem extends StatelessWidget {
                             ),
                             SizedBox(width: UISizes.square.r8),
                             UIText(
-                              title: "x${serviceType.quantity}",
+                              title: context.quantityFormatted(serviceType.quantity),
+
                               titleColor: UIColors.title,
                               titleSize: UISizes.font.sp12,
                               fontWeight: FontWeight.w500,
@@ -89,12 +90,15 @@ class UIOrderPackageItem extends StatelessWidget {
                             serviceType.serveTime != null) ...[
                           SizedBox(height: UISizes.square.r8),
                           UIText(
-                            title: "${DatetimeUtils.serveTime(
-                              schedule: serviceType.schedule!,
-                              serveTime: serviceType.serveTime!,
-                              durationMinutes: serviceType.serviceOption.title
-                                  .extractNumber(),
-                            )} ${DatetimeUtils.toDate(serviceType.schedule!)}",
+                            title: context.serveTimeFormatted(
+                              DatetimeUtils.serveTime(
+                                schedule: serviceType.schedule!,
+                                serveTime: serviceType.serveTime!,
+                                durationMinutes: serviceType.serviceOption.title
+                                    .extractNumber(),
+                              ),
+                              DatetimeUtils.toDate(serviceType.schedule!),
+                            ),
                             titleColor: UIColors.title,
                             titleSize: UISizes.font.sp12,
                             fontWeight: FontWeight.w500,

@@ -33,7 +33,7 @@ class CartServiceItemSelectTechnicianDialog extends BaseDialog {
           children: [
             Expanded(
               child: UIText(
-                title: "Chọn kỹ thuật viên",
+                title: context.selectTechnician,
                 titleSize: UISizes.font.sp16,
                 fontWeight: FontWeight.w600,
                 titleColor: UIColors.text,
@@ -85,7 +85,7 @@ class CartServiceItemSelectTechnicianDialog extends BaseDialog {
                   } else {
                     ToastUtils.show(
                       context,
-                      message: "Vui lòng chọn đủ các trường!",
+                      message: context.pleaseSelectAllFields,
                     );
                   }
                 },
@@ -204,14 +204,16 @@ class _UICartServiceTechniciansWidgetState
                   ),
                   const Spacer(),
                   UIText(
-                    title: "${context.selected}:",
+                    title: context.selectedText(context.selected),
+
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w300,
                     titleColor: UIColors.title,
                   ),
                   SizedBox(width: UISizes.width.w12),
                   UIText(
-                    title: "${selectedIds.length}/${widget.limited}",
+                    title: context.selectedCount(selectedIds.length, widget.limited),
+
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
                     titleColor: UIColors.text,
@@ -220,7 +222,7 @@ class _UICartServiceTechniciansWidgetState
               ),
               SizedBox(height: UISizes.height.h12),
               UIText(
-                title: "35  Thái Phiên, Phước Ninh, Hải Châu, Đà Nẵng",
+                title: context.address35ThaiPhienPhuocNinhHaiChauDaNang,
                 titleSize: UISizes.font.sp12,
                 fontWeight: FontWeight.w400,
                 titleColor: UIColors.title,
@@ -291,7 +293,7 @@ class _UICartServiceTechniciansWidgetState
           padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
           child: UIText(
             title:
-                "Hệ thống sẽ tự động phân bổ KTV nếu quý khách không chọn KTV cho dịch vụ.",
+                context.systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService,
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,
@@ -302,7 +304,7 @@ class _UICartServiceTechniciansWidgetState
         Padding(
           padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
           child: UIRichText(
-            title: context.additionalChargeFree("*7km*", "*100.000 đ/km*"),
+            title: context.additionalChargeFree(context.Q7km, context.Q100000VNDPerKm),
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,

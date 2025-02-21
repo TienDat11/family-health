@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
@@ -24,27 +25,29 @@ class _WalletListManagementScreenState
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header: const BackTitleHeader(title: "Quản lý ví"),
+      header: BackTitleHeader(
+        title: context.walletManagement,
+      ),
       body: Container(
         margin: EdgeInsets.symmetric(vertical: UISizes.height.h16),
         child: Column(
           children: [
             _buildNavigationWidget(
-              title: "Ví Family Health",
+              title: context.familyHealthWallet,
               svgIcon: UISvgs.familyHealthWalletSvg,
               onPressed: () {
                 context.router.push(const WalletFamilyManagementRoute());
               },
             ),
             _buildNavigationWidget(
-              title: "Ví hoa hồng",
+              title: context.commissionWallet,
               svgIcon: UISvgs.handMoneySvg,
               onPressed: () {
                 context.router.push(const WalletCommissionManagementRoute());
               },
             ),
             _buildNavigationWidget(
-              title: "Thanh toán tiền mặt",
+              title: context.cashPayment,
               svgIcon: UISvgs.paymentManagementSvg,
               onPressed: () {},
             ),

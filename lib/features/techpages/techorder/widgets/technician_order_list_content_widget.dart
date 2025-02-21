@@ -6,6 +6,7 @@ import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/techpages/techorder/widgets/technician_order_item.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -93,7 +94,7 @@ class TechnicianOrderListContentWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: UISizes.height.h54),
         children: [
           UIText(
-            title: "Rất tiếc, hiện không có dữ liệu nào phù hợp.",
+            title: context.sorryNoMatchingDataAvailable,
             titleColor: UIColors.text,
             titleSize: UISizes.font.sp14,
             textAlign: TextAlign.center,

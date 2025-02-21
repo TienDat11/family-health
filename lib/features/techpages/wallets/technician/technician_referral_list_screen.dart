@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_with_actions_header.dart';
@@ -26,7 +27,7 @@ class _TechnicianReferralListScreenState
   Widget build(BuildContext context) {
     return BaseView(
       header: BackTitleWithActionsHeader(
-        title: "Danh sách giới thiệu KTV",
+        title: context.technicianReferralList,
         actions: buildHeaderActions(),
       ),
       body: ListView.separated(
@@ -102,14 +103,14 @@ class _TechnicianReferralListScreenState
                   Row(
                     children: [
                       UIText(
-                        title: "Chuyên môn:",
+                        title: context.expertiseL,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w300,
                         titleColor: UIColors.title,
                       ),
                       SizedBox(width: UISizes.width.w4),
                       UIText(
-                        title: "Massage body",
+                        title: context.fullBodyMassage,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
                         titleColor: UIColors.title,
@@ -120,7 +121,7 @@ class _TechnicianReferralListScreenState
                   Row(
                     children: [
                       UIText(
-                        title: "Trạng thái:",
+                        title: context.statusL,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w300,
                         titleColor: UIColors.title,
@@ -128,7 +129,7 @@ class _TechnicianReferralListScreenState
                       ),
                       SizedBox(width: UISizes.width.w4),
                       UIText(
-                        title: "Hoàn thành",
+                        title: context.completed,
                         titleSize: UISizes.font.sp14,
                         titleColor: UIColors.green500,
                         fontStyle: FontStyle.italic,

@@ -26,7 +26,7 @@ class TechnicianListFilterDialog extends BaseDialog with OrderStatusMixin {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: "Bộ lọc",
+              title: context.filter,
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.text,
@@ -58,7 +58,7 @@ class TechnicianListFilterDialog extends BaseDialog with OrderStatusMixin {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: "Thời gian:",
+                title: context.time,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w400,
                 titleColor: UIColors.title,
@@ -72,14 +72,14 @@ class TechnicianListFilterDialog extends BaseDialog with OrderStatusMixin {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: "Lọc theo",
+                title: context.filterBy,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w400,
                 titleColor: UIColors.title,
               ),
               SizedBox(height: UISizes.height.h8),
-              const UITechnicianSelectField(
-                text: "Mới nhất",
+               UITechnicianSelectField(
+                text: context.latest,
               ),
             ],
           ),
@@ -88,14 +88,14 @@ class TechnicianListFilterDialog extends BaseDialog with OrderStatusMixin {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: "Gói",
+                title: context.package,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w400,
                 titleColor: UIColors.title,
               ),
               SizedBox(height: UISizes.height.h8),
-              const UITechnicianSelectField(
-                text: "Chọn gói",
+               UITechnicianSelectField(
+                text: context.selectPackage,
               ),
             ],
           ),
@@ -104,14 +104,14 @@ class TechnicianListFilterDialog extends BaseDialog with OrderStatusMixin {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: "Dịch vụ",
+                title: context.services,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w400,
                 titleColor: UIColors.title,
               ),
               SizedBox(height: UISizes.height.h8),
-              const UITechnicianSelectField(
-                text: "Chọn dịch vụ",
+               UITechnicianSelectField(
+                text: context.selectService,
               ),
             ],
           ),
@@ -123,7 +123,7 @@ class TechnicianListFilterDialog extends BaseDialog with OrderStatusMixin {
                   onPressed: () {},
                   style: AppButtonStyle.cancelOutlineButtonStyle,
                   child: UIText(
-                    title: "Xoá hết bộ lọc",
+                    title: context.clearAllFilter,
                     titleColor: UIColors.red500,
                     fontWeight: FontWeight.w500,
                   ),

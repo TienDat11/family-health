@@ -22,14 +22,14 @@ class ProfileChangePasswordFailureDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Mật khẩu sai",
+              title: context.incorrectPassword,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Bạn đã nhập sai mật khẩu hiện tại.\nVui lòng thử lại!",
+              title: context.incorrectCurrentPasswordPleaseTryAgain,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -43,7 +43,7 @@ class ProfileChangePasswordFailureDialog extends BaseDialog {
               isFullWidth: true,
               backgroundColor: UIColors.primary,
               child: UIText(
-                title: "Đóng",
+                title: context.close,
                 titleColor: UIColors.white,
                 fontWeight: FontWeight.w500,
               ),

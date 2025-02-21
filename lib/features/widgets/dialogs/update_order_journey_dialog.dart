@@ -14,7 +14,7 @@ class UpdateOrderJourneyDialog extends BaseDialog {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: "Hành trình đơn hàng",
+              title: context.orderJourney,
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.text,
@@ -49,12 +49,12 @@ class UpdateOrderJourneyDialog extends BaseDialog {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "Xác nhận đơn hàng",
+                      title: context.orderConfirm,
                       fontWeight: FontWeight.w600,
                       titleSize: UISizes.font.sp14,
                     ),
                     UIText(
-                      title: "Xác nhận đơn hàng",
+                      title: context.orderConfirm,
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.title,
@@ -77,12 +77,12 @@ class UpdateOrderJourneyDialog extends BaseDialog {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "Đang chuẩn bị",
+                      title: context.prepare,
                       fontWeight: FontWeight.w600,
                       titleSize: UISizes.font.sp14,
                     ),
                     UIText(
-                      title: "Đơn hàng đang được chuẩn bị",
+                      title: context.orderBeingPrepared,
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.title,
@@ -104,12 +104,12 @@ class UpdateOrderJourneyDialog extends BaseDialog {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "Đang thực hiện",
+                      title: context.inProgress,
                       fontWeight: FontWeight.w600,
                       titleSize: UISizes.font.sp14,
                     ),
                     UIText(
-                      title: "Đơn hàng đang được thực hiện",
+                      title: context.orderInProgress,
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.title,
@@ -130,12 +130,12 @@ class UpdateOrderJourneyDialog extends BaseDialog {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "Hoàn thành",
+                      title: context.completed,
                       fontWeight: FontWeight.w600,
                       titleSize: UISizes.font.sp14,
                     ),
                     UIText(
-                      title: "Đơn hàng đã hoàn thành",
+                      title: context.orderCompleted,
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.title,

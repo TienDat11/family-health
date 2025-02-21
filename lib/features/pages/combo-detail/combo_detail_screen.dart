@@ -19,6 +19,7 @@ import 'package:glasses/features/pages/service-detail/widgets/service_serve_time
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
@@ -208,8 +209,8 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
       onSuccess: () {
         ToastUtils.show(
           context,
-          title: "Thêm vào giỏ hàng thành công!",
-          message: "${entity.title.toUpperCase()} đã được thêm vào giỏ hàng.",
+          title: context.addToCartSuccessful,
+          message: context.addToCartMessage(entity.title.toUpperCase()),
           bgColor: UIColors.green300,
           prColor: UIColors.green500,
         );
@@ -217,9 +218,10 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
       onFailure: () {
         ToastUtils.show(
           context,
-          title: "Thêm vào giỏ hàng thành công!",
+          title: context.addToCartSuccessful,
           message:
-              "${entity.title.toUpperCase()} đã được cập nhật trong giỏ hàng.",
+           context.updateCartMessage(entity.title.toUpperCase()),
+
           bgColor: UIColors.orange300,
           prColor: UIColors.orange500,
         );
@@ -245,8 +247,8 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
       onSuccess: () {
         ToastUtils.show(
           context,
-          title: "Thêm vào giỏ hàng thành công!",
-          message: "${entity.title.toUpperCase()} đã được thêm vào giỏ hàng.",
+          title: context.addToCartSuccessful,
+          message: context.addToCartMessage(entity.title.toUpperCase()),
           bgColor: UIColors.green300,
           prColor: UIColors.green500,
         );
@@ -254,9 +256,9 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
       onFailure: () {
         ToastUtils.show(
           context,
-          title: "Thêm vào giỏ hàng thành công!",
+          title: context.addToCartSuccessful,
           message:
-              "${entity.title.toUpperCase()} đã được cập nhật trong giỏ hàng.",
+              context.updateCartMessage(entity.title.toUpperCase()),
           bgColor: UIColors.orange300,
           prColor: UIColors.orange500,
         );

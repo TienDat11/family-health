@@ -2,7 +2,6 @@ import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
-import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
@@ -33,14 +32,14 @@ class PaymentDepositSuccessScreen extends StatelessWidget {
           ),
           SizedBox(height: UISizes.height.h16),
           UIText(
-            title: "Thanh toán cọc thành công!",
+            title: context.depositPaymentSuccessful,
             titleSize: UISizes.font.sp16,
             fontWeight: FontWeight.w600,
             titleColor: UIColors.text,
           ),
           SizedBox(height: UISizes.height.h16),
           UIText(
-            title: "Bạn đã thanh toán cọc cho đơn hàng thành công.",
+            title: context.youHaveSuccessfullyPaidTheDepositForTheOrder,
             textAlign: TextAlign.center,
             titleColor: UIColors.title,
             titleSize: UISizes.font.sp14,
@@ -54,7 +53,7 @@ class PaymentDepositSuccessScreen extends StatelessWidget {
                   style: AppButtonStyle.primaryOutlineButtonStyle,
                   isFullWidth: true,
                   child: UIText(
-                    title: "Xem ví quản lý",
+                    title: context.viewManagementWallet,
                     titleColor: UIColors.primary,
                     titleSize: UISizes.font.sp12,
                     fontWeight: FontWeight.w500,
@@ -68,7 +67,7 @@ class PaymentDepositSuccessScreen extends StatelessWidget {
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(
-                    title: "Xem đơn hàng",
+                    title: context.viewOrder,
                     titleColor: UIColors.white,
                     fontWeight: FontWeight.w500,
                   ),

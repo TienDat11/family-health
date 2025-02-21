@@ -19,6 +19,7 @@ import 'package:glasses/features/pages/home/widgets/home_promotion_list.dart';
 import 'package:glasses/features/pages/home/widgets/home_service_list.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
@@ -73,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
             child: UIText(
-              title: "Trở thành đối tác của Family Health!",
+              title: context.becomePartnerWithFamilyHealth,
               titleSize: UISizes.font.sp12,
               titleColor: UIColors.primaryColor,
             ),

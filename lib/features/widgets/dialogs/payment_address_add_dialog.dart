@@ -121,7 +121,7 @@ class PaymentAddressAddDialog extends BaseDialog
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 UIText(
-                                  title: "Tỉnh/Thành phố",
+                                  title: context.provinceOrCity,
                                   titleColor: UIColors.title,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -142,7 +142,7 @@ class PaymentAddressAddDialog extends BaseDialog
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 UIText(
-                                  title: "Quận/Huyện",
+                                  title: context.districtOrCounty,
                                   titleColor: UIColors.title,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -152,7 +152,8 @@ class PaymentAddressAddDialog extends BaseDialog
                                       ctx.select<AddressCreatedBloc, String?>(
                                     (b) => b.state.district,
                                   ),
-                                  onPressed: onDistrictSelectFieldPressed,
+                                  onPressed: () =>
+                                      onDistrictSelectFieldPressed,
                                 ),
                               ],
                             ),
@@ -171,7 +172,7 @@ class PaymentAddressAddDialog extends BaseDialog
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 UIText(
-                                  title: "Phường/Xã",
+                                  title: context.wardOrCommune,
                                   titleColor: UIColors.title,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -192,7 +193,7 @@ class PaymentAddressAddDialog extends BaseDialog
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 UIText(
-                                  title: "Địa chỉ cụ thể",
+                                  title: context.specificAddress,
                                   titleColor: UIColors.title,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -234,7 +235,7 @@ class PaymentAddressAddDialog extends BaseDialog
                       ),
                       SizedBox(width: UISizes.square.r8),
                       UIText(
-                        title: "Đặt làm địa chỉ mặc định",
+                        title: context.setAsDefaultAddress,
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                         titleSize: UISizes.font.sp14,
@@ -291,7 +292,7 @@ class PaymentAddressAddDialog extends BaseDialog
         delegate?.onReload();
         ToastUtils.show(
           contextParent,
-          title: "Thêm địa chỉ thành công!",
+          title: contextParent.addAddressSuccessful,
           message:
               "Địa chỉ ${_fullNameController.text} đã được thêm thành công.",
           bgColor: UIColors.green300,
@@ -301,7 +302,7 @@ class PaymentAddressAddDialog extends BaseDialog
       onCreateFailure: () {
         ToastUtils.show(
           contextParent,
-          title: "Thêm địa chỉ không thành công!",
+          title: contextParent.addAddressFailed,
           message:
               "Địa chỉ ${_fullNameController.text} được thêm không thành công.",
         );
@@ -312,7 +313,10 @@ class PaymentAddressAddDialog extends BaseDialog
   @override
   void onDistrictSelectFieldPressed() {
     if (_bloc.state.province == null) {
-      ToastUtils.show(contextParent, message: "Vui lòng chọn Tỉnh/Thành phố.");
+      ToastUtils.show(
+        contextParent,
+        message: contextParent.pleaseSelectProvinceOrCity,
+      );
       return;
     }
     AddressDialog(
@@ -335,11 +339,17 @@ class PaymentAddressAddDialog extends BaseDialog
   @override
   void onWardSelectFieldPressed() {
     if (_bloc.state.province == null) {
-      ToastUtils.show(contextParent, message: "Vui lòng chọn Tỉnh/Thành phố.");
+      ToastUtils.show(
+        contextParent,
+        message: contextParent.pleaseSelectProvinceOrCity,
+      );
       return;
     }
     if (_bloc.state.district == null) {
-      ToastUtils.show(contextParent, message: "Vui lòng chọn Quận/Huyện.");
+      ToastUtils.show(
+        contextParent,
+        message: contextParent.pleaseSelectDistrictOrCounty,
+      );
       return;
     }
     AddressDialog(
@@ -363,6 +373,8 @@ class PaymentAddressAddDialog extends BaseDialog
   @override
   void onProvinceConfirm(ProvinceModel? province) {
     LogUtils.methodIn(message: "${province?.name}");
+    //context.provinceName(province?.name),
+
     if (province?.name == null || province!.name.isEmpty) {
       return;
     }

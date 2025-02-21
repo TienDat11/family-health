@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/domain/entities/cart_entity.dart';
-import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
-import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -174,7 +171,7 @@ class TechnicianOrderDetailInformationWidget extends StatelessWidget
                 onPressed: onUpdateOrderJourney,
                 backgroundColor: UIColors.primary,
                 child: UIText(
-                  title: "Cập nhập hành trình đơn hàng",
+                  title: context.updateOrderJourney,
                   titleColor: UIColors.white,
                   fontWeight: FontWeight.w500,
                   titleSize: UISizes.font.sp13,

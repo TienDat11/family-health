@@ -128,7 +128,7 @@ class PaymentAddressWidget extends StatelessWidget {
           Row(
             children: [
               UIText(
-                title: "Địa chỉ chưa được thiết lập",
+                title: context.addressNotSet,
                 titleColor: UIColors.text,
                 fontWeight: FontWeight.w400,
                 titleSize: UISizes.font.sp14,

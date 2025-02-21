@@ -11,8 +11,8 @@ import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
-import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -178,7 +178,7 @@ class _SplashScreenState extends State<SplashScreen>
                                     onPressed: onLoginPressed,
                                     isFullWidth: true,
                                     child: UIText(
-                                      title: S.of(context).login,
+                                      title: context.login,
                                       titleColor: UIColors.primary,
                                     ),
                                   ),
@@ -221,7 +221,7 @@ class _SplashScreenState extends State<SplashScreen>
                               ),
                               isFullWidth: true,
                               child: UIText(
-                                title: "Bỏ qua",
+                                title: context.skip,
                                 titleColor: UIColors.white,
                               ),
                             ),

@@ -16,7 +16,7 @@ class PaymentDepositDialog extends BaseDialog {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: "Thanh toán cọc",
+              title: context.depositPayment,
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.text,
@@ -46,7 +46,7 @@ class PaymentDepositDialog extends BaseDialog {
         children: [
           UIText(
             title:
-                "Vui lòng thanh toán một phần tiền cọc cho Đơn hàng đặt trước!",
+               context.pleaseMakePartialDepositForPreorder,
             titleSize: UISizes.font.sp14,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.text,
@@ -55,7 +55,7 @@ class PaymentDepositDialog extends BaseDialog {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: "Số tiền cần thanh toán:",
+                title: context.amountToBePaid,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w400,
                 titleColor: UIColors.title,
@@ -78,7 +78,7 @@ class PaymentDepositDialog extends BaseDialog {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: "Chọn hình thức thanh toán",
+                title: context.selectPaymentMethod,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w600,
                 titleColor: UIColors.text,

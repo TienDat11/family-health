@@ -29,14 +29,14 @@ class FamilyWalletConfirmDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Xác nhận thanh toán",
+              title: context.confirmPaymentt,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
             ),
             SizedBox(height: UISizes.height.h8),
             UIText(
-              title: "Bạn có chắc chắn muốn thực hiện giao dịch này không?",
+              title: context.areYouSureYouWantToProceedWithThisTransaction,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -46,7 +46,7 @@ class FamilyWalletConfirmDialog extends BaseDialog {
             Row(
               children: [
                 UIText(
-                  title: "Tiền nạp vào ví Family Health",
+                  title: context.moneyDepositedIntoFamilyHealthWallet,
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w400,
                   titleColor: UIColors.title,
@@ -67,7 +67,7 @@ class FamilyWalletConfirmDialog extends BaseDialog {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UIText(
-                  title: "Hình thức thanh toán",
+                  title: context.paymentMethod,
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w400,
                   titleColor: UIColors.title,

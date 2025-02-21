@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
@@ -21,7 +22,9 @@ class _AddCreditPaymentScreenState extends State<AddCreditPaymentScreen> {
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header: const BackTitleHeader(title: "Thêm thẻ tín dụng"),
+      header:  BackTitleHeader(
+        title: context.addCreditCard,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(UISizes.square.r16),
         child: Wrap(
@@ -32,7 +35,7 @@ class _AddCreditPaymentScreenState extends State<AddCreditPaymentScreen> {
               spacing: UISizes.height.h8,
               children: [
                 UIText(
-                  title: "Chọn loại thẻ tín dụng",
+                  title: context.selectCreditCardType,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,
@@ -103,7 +106,7 @@ class _AddCreditPaymentScreenState extends State<AddCreditPaymentScreen> {
               runSpacing: UISizes.height.h8,
               children: [
                 UIText(
-                  title: "Số thẻ",
+                  title: context.cardNumber,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
@@ -119,7 +122,7 @@ class _AddCreditPaymentScreenState extends State<AddCreditPaymentScreen> {
                     runSpacing: UISizes.height.h8,
                     children: [
                       UIText(
-                        title: "Ngày hết hạn",
+                        title: context.expirationDate,
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                         titleSize: UISizes.font.sp14,
@@ -135,7 +138,7 @@ class _AddCreditPaymentScreenState extends State<AddCreditPaymentScreen> {
                     runSpacing: UISizes.height.h8,
                     children: [
                       UIText(
-                        title: "Mã CCV",
+                        title: context.cVVCode,
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                         titleSize: UISizes.font.sp14,
@@ -150,7 +153,7 @@ class _AddCreditPaymentScreenState extends State<AddCreditPaymentScreen> {
               runSpacing: UISizes.height.h8,
               children: [
                 UIText(
-                  title: "Họ và tên chủ thẻ",
+                  title: context.cardHolderName,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
@@ -168,7 +171,7 @@ class _AddCreditPaymentScreenState extends State<AddCreditPaymentScreen> {
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,
                 child: UIText(
-                  title: "Xác nhận thêm",
+                  title: context.addNewConfirm,
                   titleColor: UIColors.white,
                   fontWeight: FontWeight.w500,
                 ),

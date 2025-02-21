@@ -125,7 +125,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                         isEnabled: true,
                         backgroundColor: UIColors.primary,
                         child: UIText(
-                          title: "Đăng nhập ngay!",
+                          title: context.signInNow,
                           titleColor: UIColors.white,
                           fontWeight: FontWeight.w500,
                         ),
@@ -156,7 +156,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   if (localStorage.getAccessToken() == null ||
                       localStorage.getAccessToken()!.isEmpty)
                     UIText(
-                      title: "Vui lòng đăng nhập để sử dụng dịch vụ!",
+                      title: context.pleaseLoginToUseTheService,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.black,
                       fontWeight: FontWeight.w400,
@@ -187,7 +187,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     ),
                   SizedBox(height: UISizes.height.h12),
                   UIText(
-                    title: "Trở thành đối tác của Family Health!",
+                    title:  context.becomePartnerWithFamilyHealth,
                     titleSize: UISizes.font.sp14,
                     titleColor: UIColors.primary,
                     fontWeight: FontWeight.w400,
@@ -287,7 +287,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               ),
               UINavigationLabel(
                 icon: UISvgs.deleteSvg,
-                title: "Rời hội",
+                title: context.leaveGroup,
                 onPressed: withdraw,
                 hasBottomBorder: false,
               ),
@@ -315,7 +315,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               ),
               UINavigationLabel.navigate(
                 icon: UISvgs.luckyManagementSvg,
-                title: "Nâng cấp tài khoản",
+                title: context.upgradeAccount,
                 onNavigate: () {},
               ),
               UINavigationLabel.navigate(
@@ -325,7 +325,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               ),
               UINavigationLabel.navigate(
                 icon: UISvgs.commissionPolicySvg,
-                title: "Trung tâm trợ giúp",
+                title: context.helpCenter,
                 onNavigate: () {},
               ),
               UINavigationLabel(

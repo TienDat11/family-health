@@ -48,19 +48,19 @@ class ServicePromotionWidget extends StatelessWidget {
                     PromotionItemLine(
                       dotColor: UIColors.savingDot,
                       promotionContent:
-                          "Bạn được khuyến mãi 10% giá dịch vụ cho mỗi lần sử dụng. Nếu không sử dụng khuyến mãi ở lần sử dụng dịch vụ này, khuyến mãi sẽ tự động cộng dồn vào lần dùng dịch vụ tiếp theo.",
+                           context.youGot10PercentDiscount,
                     ),
                     SizedBox(height: UISizes.height.h12),
                     PromotionItemLine(
                       dotColor: UIColors.savingDot,
                       promotionContent:
-                          "Tích trữ 4 lần khuyến mãi sẽ được MIỄN PHÍ gói dịch vụ cho lần sử dụng thứ 5.",
+                           context.accumulate4DiscountsGet5thFree,
                     ),
                     SizedBox(height: UISizes.height.h12),
                     PromotionItemLine(
                       dotColor: UIColors.savingDot,
                       promotionContent:
-                          "Ví dụ: Lần 1 bạn không dùng khuyến mãi 10% trên giá gói. Lần tiếp theo bạn sẽ được khuyến mãi 20%, tương tự 30%, 40% cho các lần tiếp theo. Lần thứ 5 được Miễn phí gói dịch vụ.",
+                          context.exampleProgressiveDiscounts,
                     ),
                   ],
                 ),

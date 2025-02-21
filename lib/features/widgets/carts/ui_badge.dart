@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_fonts.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class UIBadge extends StatelessWidget {
@@ -29,7 +30,8 @@ class UIBadge extends StatelessWidget {
         ),
         padding: EdgeInsets.symmetric(horizontal: UISizes.square.r4),
         child: UIText(
-          title: "$numOfItems",
+         title: context.numOfItems(numOfItems),
+
           titleSize: UISizes.font.sp10,
           fontWeight: FontWeight.w500,
           titleColor: UIColors.white,

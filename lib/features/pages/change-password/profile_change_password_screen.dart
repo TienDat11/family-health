@@ -61,7 +61,7 @@ class _ProfileChangePasswordScreenState
               runSpacing: UISizes.square.r8,
               children: [
                 UIText(
-                  title: "Mật khẩu hiện tại",
+                  title: context.currentPassword,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,

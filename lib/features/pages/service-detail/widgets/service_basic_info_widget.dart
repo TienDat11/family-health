@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -76,7 +77,7 @@ class ServiceBasicInfoWidget extends StatelessWidget {
                 }
 
                 return UIText(
-                  title: "${entity?.rating} (320)",
+                  title: context.entityRating(entity?.rating as ComboEntity),
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,

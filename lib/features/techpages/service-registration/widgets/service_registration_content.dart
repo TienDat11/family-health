@@ -40,14 +40,14 @@ class ServiceRegistrationContent extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 UIText(
-                  title: "Chuyên môn kỹ thuật",
+                  title: context.technicalExpertise,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
                 ),
                 SizedBox(height: UISizes.height.h8),
                 UIText(
-                  title: "Lưu ý: Chỉ thêm chuyên môn mà bạn cung cấp",
+                  title: context.noteOnlyAddExpertiseYouProvide,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.red500,
@@ -98,14 +98,14 @@ class ServiceRegistrationContent extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               UIText(
-                title: "Chuyên môn kỹ thuật",
+                title: context.technicalExpertise,
                 fontWeight: FontWeight.w600,
                 titleSize: UISizes.font.sp14,
                 titleColor: UIColors.text,
               ),
               SizedBox(height: UISizes.height.h8),
               UIText(
-                title: "Lưu ý: Chỉ thêm chuyên môn mà bạn cung cấp",
+                title: context.noteOnlyAddExpertiseYouProvide,
                 fontWeight: FontWeight.w400,
                 titleSize: UISizes.font.sp14,
                 titleColor: UIColors.red500,
@@ -208,7 +208,7 @@ class ServiceRegistrationContent extends StatelessWidget {
                                     SvgPicture.asset(UISvgs.commission),
                                     SizedBox(width: UISizes.width.w8),
                                     UIText(
-                                      title: "${e.percent}%",
+                                      title: context.percent(e.percent),
                                       fontWeight: FontWeight.w600,
                                       titleSize: UISizes.font.sp14,
                                       titleColor: UIColors.text,

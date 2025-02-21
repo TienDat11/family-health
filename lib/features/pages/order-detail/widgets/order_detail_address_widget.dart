@@ -62,7 +62,7 @@ class OrderDetailAddressWidget extends StatelessWidget {
             ),
             SizedBox(height: UISizes.square.r12),
             UIText(
-              title: "Địa chỉ chưa được thiết lập",
+              title: context.addressNotSet,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w400,
               titleSize: UISizes.font.sp14,

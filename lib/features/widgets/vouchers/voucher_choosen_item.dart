@@ -57,7 +57,7 @@ class VoucherChoosenItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Mã giảm 10% gói",
+                          title: context.percentPackageDiscountCode10,
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.green500,
                           fontWeight: FontWeight.w600,
@@ -73,7 +73,7 @@ class VoucherChoosenItem extends StatelessWidget {
                   SizedBox(height: UISizes.height.h4),
                   UIText(
                     title:
-                        "Cộng dồn cho mỗi lần bạn không dùng khuyến mãi này.",
+                       context.accumulatedEachTimeYouDoNotUseThisPromotion,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -129,7 +129,7 @@ class VoucherChoosenItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Số vòng quay may mắn",
+                          title: context.luckySpinCount,
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.yellow500,
                           fontWeight: FontWeight.w600,
@@ -144,7 +144,7 @@ class VoucherChoosenItem extends StatelessWidget {
                   ),
                   SizedBox(height: UISizes.height.h4),
                   UIText(
-                    title: "Chỉ áp dụng đồng thời với ưu đãi đặt lịch trước.",
+                    title: context.onlyApplicableWithAdvanceBookingDiscount,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -187,7 +187,7 @@ class VoucherChoosenItem extends StatelessWidget {
         child: Row(
           children: [
             UIText(
-              title: "FREE",
+              title: context.free ,
               titleSize: UISizes.font.sp20,
               fontFamily: UIFonts.oswald,
               fontWeight: FontWeight.w600,
@@ -202,7 +202,7 @@ class VoucherChoosenItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: UIText(
-                          title: "Combo tháng Normal 60",
+                          title: context.monthlyComboNormal60,
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.cyan500,
                           fontWeight: FontWeight.w600,
@@ -218,13 +218,13 @@ class VoucherChoosenItem extends StatelessWidget {
                   SizedBox(height: UISizes.height.h4),
                   UIText(
                     title:
-                        "Sử dụng Combo tháng Normal 60 để dùng cho dịch vụ này.",
+                       context.useMonthlyComboNormal60ForThisService,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
                   UIText(
-                    title: "Còn lại: 07 lần sử dụng",
+                    title: context.remainingUses07,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -279,7 +279,7 @@ class VoucherChoosenItem extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "Giảm 10% đặt lịch trước",
+                        title: context.percentDiscountForAdvanceBooking10,
                         titleSize: UISizes.font.sp14,
                         titleColor: UIColors.green500,
                         fontWeight: FontWeight.w600,
@@ -294,7 +294,7 @@ class VoucherChoosenItem extends StatelessWidget {
                 ),
                 SizedBox(height: UISizes.height.h4),
                 UIText(
-                  title: "Áp dụng cho đơn hàng đặt trước >3 ngày.",
+                  title: context.appliesToOrdersBookedMoreThan3DaysInAdvance,
                   titleSize: UISizes.font.sp12,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,

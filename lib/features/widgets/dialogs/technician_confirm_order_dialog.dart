@@ -34,7 +34,7 @@ class TechnicianConfirmOrderDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Xác nhận đơn",
+              title: context.confirmOrder,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
@@ -42,7 +42,7 @@ class TechnicianConfirmOrderDialog extends BaseDialog {
             SizedBox(height: UISizes.height.h8),
             UIText(
               title:
-                  "Sau khi bạn xác nhận đơn này, tất cả đơn hàng đang chờ xác nhận cùng thời gian sẽ bị huỷ đơn. Bạn có chắc chắn muốn nhận đơn này không?",
+                 context.afterConfirmation,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,

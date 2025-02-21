@@ -84,7 +84,7 @@ class _ProfileAddressScreenState extends State<ProfileAddressScreen> {
           SvgPicture.asset(UISvgs.mapSvg),
           SizedBox(height: UISizes.height.h16),
           UIText(
-            title: "Bạn chưa thêm địa chỉ nào.\nVui lòng thêm mới!",
+            title: context.notHaveAddressNPleaseAddNewOne,
             titleColor: UIColors.title,
             titleSize: UISizes.font.sp16,
             fontWeight: FontWeight.w400,

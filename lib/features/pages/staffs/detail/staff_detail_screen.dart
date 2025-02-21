@@ -46,8 +46,8 @@ class _StaffDetailScreenState extends State<StaffDetailScreen> {
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: const BackTitleHeader(
-        title: "Chi tiết kỹ thuật viên",
+      header:  BackTitleHeader(
+        title:context.technicianDetails,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(UISizes.square.r16),
@@ -205,7 +205,7 @@ class _StaffDetailScreenState extends State<StaffDetailScreen> {
                 ),
                 SizedBox(width: UISizes.width.w8),
                 UIText(
-                  title: "Đã được cấp chứng nhận từ Family Health",
+                  title: context.certifiedByFamilyHealth,
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w400,
                   titleColor: UIColors.green500,
@@ -214,7 +214,7 @@ class _StaffDetailScreenState extends State<StaffDetailScreen> {
             ),
             SizedBox(height: UISizes.height.h12),
             UIText(
-              title: "Mô tả:",
+              title: context.description,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.primary,

@@ -28,7 +28,7 @@ class WithdrawConfirmDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Bạn có chắc chắn muốn rời hội tài khoản của bạn?",
+              title: context.areYouSureYouWantToLeaveYourAccountGroup,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,

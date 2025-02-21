@@ -17,7 +17,7 @@ class PaymentNoteWidget extends StatelessWidget {
       child: Row(
         children: [
           UIText(
-            title: "Ghi chú",
+            title: context.note,
             titleSize: UISizes.font.sp16,
             fontWeight: FontWeight.w600,
             titleColor: UIColors.primaryColor,
@@ -25,7 +25,7 @@ class PaymentNoteWidget extends StatelessWidget {
           SizedBox(width: UISizes.width.w4),
           const Spacer(),
           UIText(
-            title: "Không có...",
+            title: context.notAvailable,
             titleSize: UISizes.font.sp14,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.hint,

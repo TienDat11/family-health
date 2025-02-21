@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
@@ -23,7 +24,7 @@ class ProfilePaymentMethodEmpty extends StatelessWidget {
               runSpacing: UISizes.height.h12,
               children: [
                 UIText(
-                  title: "Thẻ tín dụng/Ghi nợ",
+                  title: context.creditDebitCard,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w600,
@@ -46,7 +47,7 @@ class ProfilePaymentMethodEmpty extends StatelessWidget {
                     ),
                     SizedBox(width: UISizes.width.w4),
                     UIText(
-                      title: "Thêm thẻ mới",
+                      title: context.addNewCard,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.primary,
                       fontWeight: FontWeight.w500,
@@ -63,7 +64,7 @@ class ProfilePaymentMethodEmpty extends StatelessWidget {
               runSpacing: UISizes.height.h12,
               children: [
                 UIText(
-                  title: "Tài khoản ngân hàng",
+                  title: context.bankAccount,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w600,
@@ -86,7 +87,7 @@ class ProfilePaymentMethodEmpty extends StatelessWidget {
                     ),
                     SizedBox(width: UISizes.width.w4),
                     UIText(
-                      title: "Thêm tài khoản ngân hàng",
+                      title: context.addBankAccount,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.primary,
                       fontWeight: FontWeight.w500,
@@ -103,7 +104,7 @@ class ProfilePaymentMethodEmpty extends StatelessWidget {
               runSpacing: UISizes.height.h12,
               children: [
                 UIText(
-                  title: "Ví Family Health",
+                  title: context.familyHealthWallet,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w600,
@@ -126,7 +127,7 @@ class ProfilePaymentMethodEmpty extends StatelessWidget {
                     ),
                     SizedBox(width: UISizes.width.w4),
                     UIText(
-                      title: "Thêm thông tin ví",
+                      title: context.addWalletInformation,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.primary,
                       fontWeight: FontWeight.w500,

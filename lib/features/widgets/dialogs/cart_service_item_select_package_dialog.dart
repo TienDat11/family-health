@@ -141,7 +141,7 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
                   } else {
                     ToastUtils.show(
                       context,
-                      message: "Vui lòng chọn đủ các trường!",
+                      message: context.pleaseSelectAllFields,
                     );
                   }
                 },
