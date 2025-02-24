@@ -15,7 +15,7 @@ class DefaultChip extends StatelessWidget {
         vertical: UISizes.square.r4,
       ),
       child: UIText(
-        title: context.defaultt,
+        title: context.defaultKey,
         titleColor: UIColors.orange500,
         titleSize: UISizes.font.sp12,
         fontWeight: FontWeight.w500,

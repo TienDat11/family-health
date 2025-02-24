@@ -20,59 +20,184 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(distance, price) =>
+  static String m0(file) => "${file} has been added to the cart.";
+
+  static String m1(distance, price) =>
       "For technicians more than ${distance} away, an additional charge of ${price} will be applied";
 
-  static String m1(percent) =>
+  static String m2(percent) =>
       "For pre-orders (more than 3 days ahead of the current date), a deposit of ${percent} on the total payment is required.";
 
-  static String m2(tel03) =>
+  static String m3(tel03) =>
       "Enter the OTP Code sent to your phone number\n******${tel03} to register.";
 
-  static String m3(field) => "Please enter ${field}.";
+  static String m4(file) => "_entities.length: ${file}";
 
-  static String m4(numOfItems) => "${numOfItems} used";
+  static String m5(file) => "${file} (320)";
 
-  static String m5(time) => "${time} minutes:";
+  static String m6(field) => "Please enter ${field}.";
 
-  static String m6(numOfReviews) => "${numOfReviews} reviews";
+  static String m7(file) => "+${file}";
 
-  static String m7(numOfServices) => "${numOfServices} services";
+  static String m8(file) => "Hi, ${file}";
 
-  static String m8(field) => "Sent ${field}";
+  static String m9(monday, friday) => "${monday} - ${friday}";
 
-  static String m9(field) => "Sent ${field} hours ago";
+  static String m10(file) => "${file}";
 
-  static String m10(field) => "Sent ${field} minutes ago";
+  static String m11(numOfItems) => "${numOfItems} used";
 
-  static String m11(numOfMoney) => "${numOfMoney} đ";
+  static String m12(time) => "${time} minutes:";
+
+  static String m13(field) => "x${field}";
+
+  static String m14(file) => "Qty: ${file}";
+
+  static String m15(numOfReviews) => "${numOfReviews} reviews";
+
+  static String m16(numOfServices) => "${numOfServices} services";
+
+  static String m17(file) => "${file} times";
+
+  static String m18(file) => "${file}:";
+
+  static String m19(file) => "${file}%";
+
+  static String m20(file) => "${file}%";
+
+  static String m21(file) => "#${file}";
+
+  static String m22(file) => "${file}";
+
+  static String m23(file) => "${file}";
+
+  static String m24(file) => "x${file}";
+
+  static String m25(file) => "x${file}";
+
+  static String m26(file) => "${file}";
+
+  static String m27(file1, file2) => "${file1}/${file2}";
+
+  static String m28(file) => "${file}:";
+
+  static String m29(field) => "Sent ${field}";
+
+  static String m30(field) => "Sent ${field} hours ago";
+
+  static String m31(field) => "Sent ${field} minutes ago";
+
+  static String m32(file1, file2) => "${file1} ${file2}";
+
+  static String m33(file) => "${file}:";
+
+  static String m34(file) => "${file}:";
+
+  static String m35(file) => "Status::: ${file}";
+
+  static String m36(file) => "${file} has been updated in the cart.";
+
+  static String m37(file) => "${file} min/time";
+
+  static String m38(file) => "${file} minutes/time";
+
+  static String m39(numOfMoney) => "${numOfMoney} đ";
+
+  static String m40(file) => "${file} - Affordable Package";
+
+  static String m41(saturday, sunday) => "${saturday}, ${sunday}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("Account"),
+        "accountRegistrationFailed":
+            MessageLookupByLibrary.simpleMessage("Account registration failed"),
+        "accountRegistrationSuccessful": MessageLookupByLibrary.simpleMessage(
+            "Account registration successful"),
         "accountSettings":
             MessageLookupByLibrary.simpleMessage("Account Settings"),
+        "accumulate4DiscountsGet5thFree": MessageLookupByLibrary.simpleMessage(
+            "Accumulate 4 discounts to get the 5th service for FREE."),
+        "accumulatedEachTimeYouDoNotUseThisPromotion":
+            MessageLookupByLibrary.simpleMessage(
+                "Accumulated each time you do not use this promotion."),
         "accumulatedPoints":
             MessageLookupByLibrary.simpleMessage("Accumulated Points"),
         "active": MessageLookupByLibrary.simpleMessage("Active"),
+        "addAddressFailed":
+            MessageLookupByLibrary.simpleMessage("Adding address failed!"),
+        "addAddressSuccessful":
+            MessageLookupByLibrary.simpleMessage("Address added successfully!"),
+        "addBank": MessageLookupByLibrary.simpleMessage("Add bank"),
+        "addBankAccount":
+            MessageLookupByLibrary.simpleMessage("Add bank account"),
+        "addCreditCard":
+            MessageLookupByLibrary.simpleMessage("Add credit card"),
         "addNewAddress":
             MessageLookupByLibrary.simpleMessage("Add New Address"),
+        "addNewCard": MessageLookupByLibrary.simpleMessage("Add new card"),
         "addNewConfirm":
             MessageLookupByLibrary.simpleMessage("Confirm Addition"),
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("Add Payment Method"),
-        "additionalChargeFree": m0,
+        "addToCart": MessageLookupByLibrary.simpleMessage("Add to cart"),
+        "addToCartMessage": m0,
+        "addToCartSuccessful":
+            MessageLookupByLibrary.simpleMessage("Added to cart successfully!"),
+        "addWalletInformation":
+            MessageLookupByLibrary.simpleMessage("Add wallet information"),
+        "additionalChargeFree": m1,
         "address": MessageLookupByLibrary.simpleMessage("Address"),
+        "address120NguyenVanLinhHaiChauDaNang":
+            MessageLookupByLibrary.simpleMessage(
+                "120 Nguyen Van Linh, Hai Chau, Da Nang"),
+        "address35ThaiPhienPhuocNinhHaiChauDaNang":
+            MessageLookupByLibrary.simpleMessage(
+                "35 Thai Phien, Phuoc Ninh, Hai Chau, Da Nang"),
+        "addressNotSet":
+            MessageLookupByLibrary.simpleMessage("Address not set"),
+        "afterConfirmation": MessageLookupByLibrary.simpleMessage(
+            "After confirming this order, all pending orders at the same time will be canceled. Are you sure you want to accept this order?"),
         "all": MessageLookupByLibrary.simpleMessage("All"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
+        "amountToBePaid":
+            MessageLookupByLibrary.simpleMessage("Amount to be paid:"),
+        "amountToDeposit":
+            MessageLookupByLibrary.simpleMessage("Amount to deposit"),
+        "appCost": MessageLookupByLibrary.simpleMessage("App cost"),
+        "appliesToOrdersBookedMoreThan3DaysInAdvance":
+            MessageLookupByLibrary.simpleMessage(
+                "Applies to orders booked more than 3 days in advance."),
         "apply": MessageLookupByLibrary.simpleMessage("Apply"),
         "areUSureCancelOrder": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to cancel this order?"),
+        "areYouSureYouWantToLeaveYourAccountGroup":
+            MessageLookupByLibrary.simpleMessage(
+                "Are you sure you want to leave your account group?"),
+        "areYouSureYouWantToPayForThisOrder":
+            MessageLookupByLibrary.simpleMessage(
+                "Are you sure you want to pay for this order?"),
+        "areYouSureYouWantToProceedWithThisTransaction":
+            MessageLookupByLibrary.simpleMessage(
+                "Are you sure you want to proceed with this transaction?"),
+        "availableBalance":
+            MessageLookupByLibrary.simpleMessage("Available balance"),
         "back": MessageLookupByLibrary.simpleMessage("Back"),
         "backToHome": MessageLookupByLibrary.simpleMessage("Back to Home"),
+        "balance": MessageLookupByLibrary.simpleMessage("Balance: "),
         "bank": MessageLookupByLibrary.simpleMessage("Bank"),
+        "bankAccount": MessageLookupByLibrary.simpleMessage("Bank account"),
+        "becomeFamilyHealthTechnician": MessageLookupByLibrary.simpleMessage(
+            "BECOME A FAMILY HEALTH TECHNICIAN"),
+        "becomePartnerWithFamilyHealth": MessageLookupByLibrary.simpleMessage(
+            "Become a partner with Family Health!"),
+        "birthYear": MessageLookupByLibrary.simpleMessage("Birth year"),
         "birthday": MessageLookupByLibrary.simpleMessage("Birthday"),
+        "bookNow": MessageLookupByLibrary.simpleMessage("Book now"),
+        "buyNow": MessageLookupByLibrary.simpleMessage("Buy now"),
+        "cVVCode": MessageLookupByLibrary.simpleMessage("CVV code"),
+        "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "cancelOrder": MessageLookupByLibrary.simpleMessage("Cancel Order"),
         "cancelOrderForm": MessageLookupByLibrary.simpleMessage("Cancel Order"),
         "cancelOrderReason":
@@ -80,14 +205,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelOrderSucceed": MessageLookupByLibrary.simpleMessage(
             "You have successfully canceled this order!\nThe amount paid will be refunded to your Family Health wallet within 24 working hours!"),
         "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
+        "cannotCombineWithOtherOffers": MessageLookupByLibrary.simpleMessage(
+            "Cannot be combined with other offers"),
         "cardAccountNumber":
             MessageLookupByLibrary.simpleMessage("Account Number"),
+        "cardHolderName":
+            MessageLookupByLibrary.simpleMessage("Cardholder name"),
+        "cardNumber": MessageLookupByLibrary.simpleMessage("Card Number"),
         "cardholderName":
             MessageLookupByLibrary.simpleMessage("Cardholder Name"),
         "cart": MessageLookupByLibrary.simpleMessage("Cart"),
         "cashPayment": MessageLookupByLibrary.simpleMessage("Cash Payment"),
+        "certifiedByFamilyHealth":
+            MessageLookupByLibrary.simpleMessage("Certified by Family Health"),
         "changeCoupon": MessageLookupByLibrary.simpleMessage(
             "Need to Change Service/Coupon"),
+        "changeCurrentAddress":
+            MessageLookupByLibrary.simpleMessage("Change current address"),
         "changePaymentMethod":
             MessageLookupByLibrary.simpleMessage("Change Payment Method"),
         "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
@@ -98,6 +232,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "choose": MessageLookupByLibrary.simpleMessage("Choose"),
         "choosePaymentMethod":
             MessageLookupByLibrary.simpleMessage("Choose Payment Method"),
+        "citizenIDNumber":
+            MessageLookupByLibrary.simpleMessage("Citizen ID number"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "Please upload 2 images of the front and back of your Citizen ID card."),
         "citizenIdImage":
@@ -105,68 +241,197 @@ class MessageLookup extends MessageLookupByLibrary {
         "cityOfWork": MessageLookupByLibrary.simpleMessage("City of Work"),
         "clearAllFilter": MessageLookupByLibrary.simpleMessage("Clear All"),
         "client": MessageLookupByLibrary.simpleMessage("Client"),
+        "close": MessageLookupByLibrary.simpleMessage("Close"),
         "collaborator": MessageLookupByLibrary.simpleMessage("Collaborator"),
         "commissionPolicy":
             MessageLookupByLibrary.simpleMessage("Commission Policy"),
+        "commissionReceived75LNR": MessageLookupByLibrary.simpleMessage(
+            "Commission received (75% LNR)"),
+        "commissionRewardStatus":
+            MessageLookupByLibrary.simpleMessage("Commission reward status"),
+        "commissionWallet":
+            MessageLookupByLibrary.simpleMessage("Commission wallet"),
+        "commissionWalletBalance":
+            MessageLookupByLibrary.simpleMessage("Commission wallet balance"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("Complain About This Order"),
+        "complaintManagement":
+            MessageLookupByLibrary.simpleMessage("Complaint management"),
+        "completeRegistration":
+            MessageLookupByLibrary.simpleMessage("Complete registration"),
         "completed": MessageLookupByLibrary.simpleMessage("Completed"),
         "completedOrder":
             MessageLookupByLibrary.simpleMessage("Order Completed"),
         "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
         "confirmCancelOrder":
             MessageLookupByLibrary.simpleMessage("Confirm Order Cancellation"),
+        "confirmDeleteAddress": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to delete this address?"),
         "confirmDeleteConversationDescription":
             MessageLookupByLibrary.simpleMessage(
                 "Are you sure you want to delete this conversation?"),
         "confirmDeleteConversationTitle":
             MessageLookupByLibrary.simpleMessage("Delete conversation"),
+        "confirmDiscardSave":
+            MessageLookupByLibrary.simpleMessage("Confirm discard save"),
+        "confirmExecution":
+            MessageLookupByLibrary.simpleMessage("Confirm execution"),
+        "confirmLogoutMessage": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to log out of your account?"),
         "confirmOTPCode":
             MessageLookupByLibrary.simpleMessage("Confirm OTP Code"),
+        "confirmOrder": MessageLookupByLibrary.simpleMessage("Confirm order"),
+        "confirmOrderCancellationWithPenalty": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to cancel this order? A cancellation fee will apply!"),
+        "confirmOrdered": MessageLookupByLibrary.simpleMessage("Confirm Order"),
         "confirmPassword":
             MessageLookupByLibrary.simpleMessage("Confirm Password"),
-        "confirmPayment": MessageLookupByLibrary.simpleMessage("Confirm Order"),
+        "confirmPayment":
+            MessageLookupByLibrary.simpleMessage("Confirm payment"),
+        "confirmRemoveSavedService": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to remove this service from your saved list?"),
+        "confirmationCompleted":
+            MessageLookupByLibrary.simpleMessage("Confirmation completed!"),
+        "contactInformation":
+            MessageLookupByLibrary.simpleMessage("Contact information"),
         "continuation": MessageLookupByLibrary.simpleMessage("Continue"),
         "continueCancelOrder": MessageLookupByLibrary.simpleMessage("Continue"),
+        "continueDeposit":
+            MessageLookupByLibrary.simpleMessage("Continue deposit"),
+        "continueWithdrawal":
+            MessageLookupByLibrary.simpleMessage("Continue withdrawal"),
+        "copy": MessageLookupByLibrary.simpleMessage("Copy"),
+        "copySuccessful":
+            MessageLookupByLibrary.simpleMessage("Copied successfully"),
+        "country": MessageLookupByLibrary.simpleMessage("Country"),
+        "creditDebitCard":
+            MessageLookupByLibrary.simpleMessage("Credit/Debit Card"),
         "currentAddress":
             MessageLookupByLibrary.simpleMessage("Current Address"),
+        "currentPassword":
+            MessageLookupByLibrary.simpleMessage("Current password"),
+        "currentPoints": MessageLookupByLibrary.simpleMessage("Current points"),
+        "customerInformation":
+            MessageLookupByLibrary.simpleMessage("Customer information"),
+        "customerReferralCommissionRate": MessageLookupByLibrary.simpleMessage(
+            "Customer referral commission rate"),
+        "customerReferralDetails":
+            MessageLookupByLibrary.simpleMessage("Customer referral details"),
+        "customerReferralList":
+            MessageLookupByLibrary.simpleMessage("Customer referral list"),
         "customerReview":
             MessageLookupByLibrary.simpleMessage("Customer Reviews"),
+        "customerUsedVoucher":
+            MessageLookupByLibrary.simpleMessage("Customer has used a voucher"),
+        "defaultKey": MessageLookupByLibrary.simpleMessage("Default"),
         "delete": MessageLookupByLibrary.simpleMessage("Delete"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("Delete Address"),
-        "depositForPreOrder": m1,
+        "depositForPreOrder": m2,
+        "depositMoney": MessageLookupByLibrary.simpleMessage("Deposit money"),
+        "depositMoneyIntoFamilyHealthWallet":
+            MessageLookupByLibrary.simpleMessage(
+                "Deposit money into Family Health wallet"),
+        "depositMoneyIntoWallet":
+            MessageLookupByLibrary.simpleMessage("Deposit money into wallet"),
+        "depositPayment":
+            MessageLookupByLibrary.simpleMessage("Deposit payment"),
+        "depositPaymentSuccessful":
+            MessageLookupByLibrary.simpleMessage("Deposit payment successful!"),
         "description": MessageLookupByLibrary.simpleMessage("Description"),
+        "details": MessageLookupByLibrary.simpleMessage("Details"),
         "didNotReceiveTheOTPCode": MessageLookupByLibrary.simpleMessage(
             "Didn\'t receive the OTP code?"),
+        "discountCode": MessageLookupByLibrary.simpleMessage("Discount code"),
         "districtOfWork":
             MessageLookupByLibrary.simpleMessage("District of Work"),
+        "districtOrCounty":
+            MessageLookupByLibrary.simpleMessage("District/County"),
         "dontHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Don\'t have an account?"),
         "dontWannaUseService": MessageLookupByLibrary.simpleMessage(
             "Don\'t Want to Use This Service Anymore"),
+        "downloadQRCode":
+            MessageLookupByLibrary.simpleMessage("Download QR code"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "emailNotFound":
+            MessageLookupByLibrary.simpleMessage("Email not found"),
+        "enterDiscountCodeVoucher": MessageLookupByLibrary.simpleMessage(
+            "Enter discount code (voucher)"),
         "enterMessage": MessageLookupByLibrary.simpleMessage("Enter message"),
+        "enterOTPCodeSentToYourEmailForRegistration":
+            MessageLookupByLibrary.simpleMessage(
+                "Enter the OTP code sent to your email for registration."),
+        "enterReferralCode":
+            MessageLookupByLibrary.simpleMessage("Enter referral code"),
+        "enterReferralCodeSuccessful": MessageLookupByLibrary.simpleMessage(
+            "Referral code entered successfully"),
         "enterTheCorrectOTPCode": MessageLookupByLibrary.simpleMessage(
             "You have successfully verified the OTP.\n Log in to use the service."),
-        "enterTheOTPCode": m2,
+        "enterTheOTPCode": m3,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Enter your registered phone number below to receive the OTP for password reset."),
-        "errorEmpty": m3,
+        "entitiesLength": m4,
+        "entityRating": m5,
+        "errorEmpty": m6,
+        "exampleProgressiveDiscounts": MessageLookupByLibrary.simpleMessage(
+            "Example: If you don’t use the 10% discount on the first time, you will get a 20% discount the next time, then 30%, 40%, and finally the 5th time will be free."),
+        "executionHistory":
+            MessageLookupByLibrary.simpleMessage("Execution history"),
+        "expectedDrawDate":
+            MessageLookupByLibrary.simpleMessage("Expected draw date:"),
         "expertise": MessageLookupByLibrary.simpleMessage("Expertise"),
+        "expertiseL": MessageLookupByLibrary.simpleMessage("Expertise:"),
+        "expirationDate":
+            MessageLookupByLibrary.simpleMessage("Expiration date"),
+        "expirationDate17122024":
+            MessageLookupByLibrary.simpleMessage("Expiration date: 17/12/2024"),
+        "extraProfileImages": m7,
+        "failed": MessageLookupByLibrary.simpleMessage("Failed"),
+        "familyHealthPartner":
+            MessageLookupByLibrary.simpleMessage("Family Health partner"),
         "familyHealthWallet":
             MessageLookupByLibrary.simpleMessage("Family Health Wallet"),
+        "familyHealthWalletBalance": MessageLookupByLibrary.simpleMessage(
+            "Family Health wallet balance"),
         "filter": MessageLookupByLibrary.simpleMessage("Filter"),
+        "filterBy": MessageLookupByLibrary.simpleMessage("Filter by"),
         "forgotPassword":
             MessageLookupByLibrary.simpleMessage("Forgot Password?"),
         "forgotYourPassword":
             MessageLookupByLibrary.simpleMessage("Forgot your password?"),
+        "forty": MessageLookupByLibrary.simpleMessage("40"),
+        "free": MessageLookupByLibrary.simpleMessage("FREE"),
         "friday": MessageLookupByLibrary.simpleMessage("Friday"),
+        "from100To249Customers":
+            MessageLookupByLibrary.simpleMessage("From 100 - 249 customers"),
+        "from1to99Customers":
+            MessageLookupByLibrary.simpleMessage("From 1 - 99 customers"),
+        "fullBodyMassage":
+            MessageLookupByLibrary.simpleMessage("Full-body massage"),
         "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
+        "fundsTransferAfterOrderCompletion": MessageLookupByLibrary.simpleMessage(
+            "Funds will be transferred to the wallet after order completion."),
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
         "goBack": MessageLookupByLibrary.simpleMessage("Go back"),
-        "helloWorld": MessageLookupByLibrary.simpleMessage("Hello World!"),
+        "goToLoginPage":
+            MessageLookupByLibrary.simpleMessage("Go to login page"),
+        "greeting": m8,
+        "guideIntroduction":
+            MessageLookupByLibrary.simpleMessage("Introduction guide"),
+        "guideRedeemPointsForVoucher": MessageLookupByLibrary.simpleMessage(
+            "Guide to redeem points for vouchers"),
+        "healthNotGuaranteed":
+            MessageLookupByLibrary.simpleMessage("Health not guaranteed"),
+        "helpCenter": MessageLookupByLibrary.simpleMessage("Help center"),
         "home": MessageLookupByLibrary.simpleMessage("Home"),
+        "imageSizeLimit5MB": MessageLookupByLibrary.simpleMessage(
+            "- Image size must not exceed 5MB"),
         "inProgress": MessageLookupByLibrary.simpleMessage("In Progress"),
+        "incorrectCurrentPasswordPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage(
+                "You have entered the wrong current password.\nPlease try again!"),
+        "incorrectPassword":
+            MessageLookupByLibrary.simpleMessage("Incorrect password"),
         "infoNContact":
             MessageLookupByLibrary.simpleMessage("Information & Contact"),
         "invalidCredentials": MessageLookupByLibrary.simpleMessage(
@@ -177,43 +442,113 @@ class MessageLookup extends MessageLookupByLibrary {
             "Password must be at least 8 characters, including uppercase letters, numbers and special characters."),
         "invalidPhone": MessageLookupByLibrary.simpleMessage(
             "Invalid phone number. Please re-enter."),
+        "inviteSuccessful":
+            MessageLookupByLibrary.simpleMessage("Invitation successful"),
+        "latest": MessageLookupByLibrary.simpleMessage("Latest"),
+        "leaveGroup": MessageLookupByLibrary.simpleMessage("Leave group"),
+        "liveStreamingPlatform":
+            MessageLookupByLibrary.simpleMessage("Live streaming platform"),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "loginNow": MessageLookupByLibrary.simpleMessage("Log in now"),
+        "loginToUseService":
+            MessageLookupByLibrary.simpleMessage("Log in to use the service"),
         "logout": MessageLookupByLibrary.simpleMessage("Logout"),
         "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("Lucky Spin"),
         "luckyNumberManagement":
             MessageLookupByLibrary.simpleMessage("Lucky Number Management"),
+        "luckySpinCount":
+            MessageLookupByLibrary.simpleMessage("Lucky spin count"),
+        "massage": MessageLookupByLibrary.simpleMessage("Massage"),
+        "massageTechnician":
+            MessageLookupByLibrary.simpleMessage("Massage technician"),
         "messages": MessageLookupByLibrary.simpleMessage("Messages"),
         "monday": MessageLookupByLibrary.simpleMessage("Monday"),
+        "mondayToFriday": m9,
+        "moneyDepositedIntoFamilyHealthWallet":
+            MessageLookupByLibrary.simpleMessage(
+                "Money deposited into Family Health wallet"),
         "monthlyCombo":
             MessageLookupByLibrary.simpleMessage("Your Monthly Combo"),
+        "monthlyComboNormal60":
+            MessageLookupByLibrary.simpleMessage("Monthly Combo Normal 60"),
+        "moreCustomers250Or": MessageLookupByLibrary.simpleMessage(
+            "From 250 customers and above"),
+        "navigateToRedeemPointsForVoucherPage":
+            MessageLookupByLibrary.simpleMessage(
+                "Go to the redeem points for voucher page"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
+        "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
+            "- Do not upload virtual, inappropriate photos. The photo should clearly show your face, be sharp, and look professional."),
+        "notAvailable":
+            MessageLookupByLibrary.simpleMessage("Not available..."),
         "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
             "You haven\'t added any addresses.\nPlease add a new one!"),
+        "notPaid": MessageLookupByLibrary.simpleMessage("Not paid"),
         "note": MessageLookupByLibrary.simpleMessage("Note:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
+        "noteOnlyAddExpertiseYouProvide": MessageLookupByLibrary.simpleMessage(
+            "Note: Only add expertise that you provide"),
+        "noteReferredCustomerMustCompleteServiceWithoutVoucher":
+            MessageLookupByLibrary.simpleMessage(
+                "*Note:* Only referred customers who successfully use the service without using any voucher will be considered a successful referral!"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
-        "numOfItemsUsed": m4,
-        "numOfMinutes": m5,
-        "numOfReviews": m6,
-        "numOfSelectedServices": m7,
+        "numOfItems": m10,
+        "numOfItemsUsed": m11,
+        "numOfMinutes": m12,
+        "numOfOption": m13,
+        "numOfOptionFormatted": m14,
+        "numOfReviews": m15,
+        "numOfSelectedServices": m16,
+        "numOfTimes": m17,
+        "oilMassage30Minutes":
+            MessageLookupByLibrary.simpleMessage("Oil massage 30 minutes"),
+        "oilMassage60mX1":
+            MessageLookupByLibrary.simpleMessage("Oil massage 60m x1"),
+        "onlyApplicableWithAdvanceBookingDiscount":
+            MessageLookupByLibrary.simpleMessage(
+                "Only applicable with advance booking discount."),
         "onlyFrom": MessageLookupByLibrary.simpleMessage("Only from"),
+        "optOut": MessageLookupByLibrary.simpleMessage("Opt-out"),
         "or": MessageLookupByLibrary.simpleMessage("Or sign in with"),
+        "orderBeingPrepared":
+            MessageLookupByLibrary.simpleMessage("Order being prepared"),
+        "orderCancellationLimitWarning": MessageLookupByLibrary.simpleMessage(
+            "Canceling an order more than *3 times per month* will result in account suspension!"),
         "orderCode": MessageLookupByLibrary.simpleMessage("Order Code"),
+        "orderCompleted":
+            MessageLookupByLibrary.simpleMessage("Order completed"),
+        "orderCompletionFailedPleaseCheckAgain":
+            MessageLookupByLibrary.simpleMessage(
+                "Order completion failed. Please check again!"),
         "orderConfirm":
             MessageLookupByLibrary.simpleMessage("Order Confirmation"),
+        "orderConfirmedCompletedFundsWillBeTransferredToYourWallet":
+            MessageLookupByLibrary.simpleMessage(
+                "Order has been confirmed as completed. Funds will be transferred to your wallet."),
         "orderDetail": MessageLookupByLibrary.simpleMessage("Order Details"),
+        "orderInProgress":
+            MessageLookupByLibrary.simpleMessage("Order in progress"),
         "orderInfo": MessageLookupByLibrary.simpleMessage("Order Information"),
         "orderJourney": MessageLookupByLibrary.simpleMessage("Order Journey"),
         "orderManagement":
             MessageLookupByLibrary.simpleMessage("Order Management"),
         "orderTime": MessageLookupByLibrary.simpleMessage("Order Time"),
+        "orderType": MessageLookupByLibrary.simpleMessage("Order type"),
         "ordered": MessageLookupByLibrary.simpleMessage("Ordered"),
         "orders": MessageLookupByLibrary.simpleMessage("Orders"),
         "other": MessageLookupByLibrary.simpleMessage("Other"),
+        "otherReason": MessageLookupByLibrary.simpleMessage("Other reason"),
+        "ownerName": MessageLookupByLibrary.simpleMessage("Owner\'s name"),
+        "package": MessageLookupByLibrary.simpleMessage("Package"),
+        "packageNotSelected":
+            MessageLookupByLibrary.simpleMessage("Package not selected"),
+        "packageTitle": m18,
+        "paid": MessageLookupByLibrary.simpleMessage("Paid"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
+        "passwordChangedSuccessfully": MessageLookupByLibrary.simpleMessage(
+            "Your password has been changed successfully!"),
         "passwordNotMatching": MessageLookupByLibrary.simpleMessage(
             "Password and confirm password do not match."),
         "pay": MessageLookupByLibrary.simpleMessage("Pay"),
@@ -226,6 +561,21 @@ class MessageLookup extends MessageLookupByLibrary {
         "paymentManagement":
             MessageLookupByLibrary.simpleMessage("Payment Management"),
         "paymentMethod": MessageLookupByLibrary.simpleMessage("Payment Method"),
+        "penaltyAmount":
+            MessageLookupByLibrary.simpleMessage("Penalty amount: "),
+        "pending": MessageLookupByLibrary.simpleMessage("Pending"),
+        "pendingConfirmation":
+            MessageLookupByLibrary.simpleMessage("Pending confirmation"),
+        "percent": m19,
+        "percent10DiscountForSelectedPackage":
+            MessageLookupByLibrary.simpleMessage(
+                "10% discount for the selected package"),
+        "percentDiscountForAdvanceBooking10":
+            MessageLookupByLibrary.simpleMessage(
+                "10% discount for advance booking"),
+        "percentPackageDiscountCode10":
+            MessageLookupByLibrary.simpleMessage("10% discount package code"),
+        "percentage": m20,
         "personalImageWarning": MessageLookupByLibrary.simpleMessage(
             "Please add at least 2 images"),
         "personalImages":
@@ -233,98 +583,301 @@ class MessageLookup extends MessageLookupByLibrary {
         "personalNSecurity":
             MessageLookupByLibrary.simpleMessage("Personal & Security"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
+        "phoneNumberAlreadyRegisteredPleaseEnterAnother":
+            MessageLookupByLibrary.simpleMessage(
+                "This phone number has already been registered.\nPlease enter another number!"),
+        "pleaseAddIDCardImage": MessageLookupByLibrary.simpleMessage(
+            "Please add an ID card image."),
+        "pleaseAddSelfImage": MessageLookupByLibrary.simpleMessage(
+            "Please add a personal image."),
+        "pleaseConfirmEmail":
+            MessageLookupByLibrary.simpleMessage("Please confirm your email!"),
+        "pleaseEnterCorrectReferralCode": MessageLookupByLibrary.simpleMessage(
+            "Please enter the correct referral code"),
+        "pleaseEnterReferralCode": MessageLookupByLibrary.simpleMessage(
+            "Please enter a referral code"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Please enter"),
+        "pleaseFillAllRequiredFields": MessageLookupByLibrary.simpleMessage(
+            "Please fill in all required fields!"),
+        "pleaseLoginForBetterService": MessageLookupByLibrary.simpleMessage(
+            "Please log in for better service"),
+        "pleaseLoginToUseTheService": MessageLookupByLibrary.simpleMessage(
+            "Please log in to use the service!"),
+        "pleaseMakePartialDepositForPreorder":
+            MessageLookupByLibrary.simpleMessage(
+                "Please make a partial deposit for the pre-order!"),
         "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
             "Please re-enter the new password for your account!"),
+        "pleaseSelectAllFields": MessageLookupByLibrary.simpleMessage(
+            "Please select all required fields!"),
+        "pleaseSelectDistrictOrCounty": MessageLookupByLibrary.simpleMessage(
+            "Please select a district/county."),
+        "pleaseSelectProvinceOrCity": MessageLookupByLibrary.simpleMessage(
+            "Please select a province/city."),
+        "pleaseSelectService":
+            MessageLookupByLibrary.simpleMessage("Please select a service."),
         "prepare": MessageLookupByLibrary.simpleMessage("In prepare"),
         "priceList": MessageLookupByLibrary.simpleMessage("Price List"),
+        "processing": MessageLookupByLibrary.simpleMessage("Processing"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+        "profilePicture":
+            MessageLookupByLibrary.simpleMessage("Profile picture"),
+        "programDuration":
+            MessageLookupByLibrary.simpleMessage("Program duration"),
         "promotion": MessageLookupByLibrary.simpleMessage("Promotion"),
+        "promotionCode": m21,
+        "promotionOrDiscountProgram":
+            MessageLookupByLibrary.simpleMessage("Promotion/Discount program"),
         "promotionPrice": MessageLookupByLibrary.simpleMessage("Promotion"),
+        "provinceName": m22,
+        "provinceNamed": m23,
+        "provinceOrCity": MessageLookupByLibrary.simpleMessage("Province/City"),
+        "q100000VNDPerKm":
+            MessageLookupByLibrary.simpleMessage("*100,000 VND/km*"),
+        "q7km": MessageLookupByLibrary.simpleMessage("*7km*"),
         "qrCode": MessageLookupByLibrary.simpleMessage("QR Code"),
         "qrCodeManagement":
             MessageLookupByLibrary.simpleMessage("Personal QR Code Management"),
+        "quantity": m24,
+        "quantityFormatted": m25,
+        "raffleNumber": MessageLookupByLibrary.simpleMessage("Raffle number:"),
+        "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Details of the Issue"),
         "received": MessageLookupByLibrary.simpleMessage("Received"),
+        "recipientAccount":
+            MessageLookupByLibrary.simpleMessage("Recipient account:"),
+        "redeemPoints": MessageLookupByLibrary.simpleMessage("Redeem points"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Referral Code (if any)"),
+        "referralCodeAlreadyUsed": MessageLookupByLibrary.simpleMessage(
+            "Referral code has already been used."),
+        "referralCodeCanOnlyBeEnteredOncePerAccount":
+            MessageLookupByLibrary.simpleMessage(
+                "The referral code can only be entered once per account!"),
+        "referralCodeEnteredSuccessfully": MessageLookupByLibrary.simpleMessage(
+            "Referral code has been successfully entered"),
+        "referralCodee":
+            MessageLookupByLibrary.simpleMessage("Referral code: "),
         "register": MessageLookupByLibrary.simpleMessage("Register"),
+        "registerExpertise":
+            MessageLookupByLibrary.simpleMessage("Register expertise"),
         "registration": MessageLookupByLibrary.simpleMessage("REGISTRATION"),
+        "registrationSuccessfulPleaseProceedToAccountVerification":
+            MessageLookupByLibrary.simpleMessage(
+                "Registration successful, please proceed with account verification."),
+        "remainingUses07":
+            MessageLookupByLibrary.simpleMessage("Remaining: 07 uses"),
         "resendCodeNow":
             MessageLookupByLibrary.simpleMessage("Resend code now!"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("Reset Password"),
+        "reviewManagement":
+            MessageLookupByLibrary.simpleMessage("Review management"),
         "reviewed": MessageLookupByLibrary.simpleMessage("Reviewed"),
+        "sameTime": MessageLookupByLibrary.simpleMessage("Same time"),
         "saturday": MessageLookupByLibrary.simpleMessage("Saturday"),
         "save": MessageLookupByLibrary.simpleMessage("Save"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("Save Edit"),
         "saved": MessageLookupByLibrary.simpleMessage("Saved"),
+        "savedService": MessageLookupByLibrary.simpleMessage("Saved service"),
+        "savedStaff": MessageLookupByLibrary.simpleMessage("Saved staff"),
         "savingTitle":
             MessageLookupByLibrary.simpleMessage("Small Savings Add Up"),
+        "scanQRCode": MessageLookupByLibrary.simpleMessage("Scan QR code"),
+        "scheduleIssue": MessageLookupByLibrary.simpleMessage("Schedule issue"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "seeMoreComments":
             MessageLookupByLibrary.simpleMessage("See More Comments"),
         "selectCalendar":
             MessageLookupByLibrary.simpleMessage("Select Calendar"),
+        "selectCreditCardType":
+            MessageLookupByLibrary.simpleMessage("Select credit card type"),
+        "selectMinute": MessageLookupByLibrary.simpleMessage("Select minute"),
+        "selectPackage": MessageLookupByLibrary.simpleMessage("Select package"),
+        "selectPackageInCombo": MessageLookupByLibrary.simpleMessage(
+            "Select a package in the combo"),
+        "selectPackageNow":
+            MessageLookupByLibrary.simpleMessage("Select package now"),
+        "selectPaymentMethod":
+            MessageLookupByLibrary.simpleMessage("Select payment method"),
         "selectPromotion":
             MessageLookupByLibrary.simpleMessage("Select Promotion"),
+        "selectService": MessageLookupByLibrary.simpleMessage("Select service"),
+        "selectSpecificServiceTime": MessageLookupByLibrary.simpleMessage(
+            "Select a specific service time"),
+        "selectTechnician":
+            MessageLookupByLibrary.simpleMessage("Select technician"),
+        "selectTime": MessageLookupByLibrary.simpleMessage("Select time"),
         "selected": MessageLookupByLibrary.simpleMessage("Selected"),
+        "selectedCount": m27,
+        "selectedText": m28,
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Submit information"),
         "sent": MessageLookupByLibrary.simpleMessage("Sent"),
-        "sentDate": m8,
-        "sentHoursAgo": m9,
-        "sentMinutesAgo": m10,
+        "sentDate": m29,
+        "sentHoursAgo": m30,
+        "sentMinutesAgo": m31,
         "serveTime": MessageLookupByLibrary.simpleMessage("Service Hours"),
+        "serveTimeFormatted": m32,
+        "serveTimed": m33,
         "service": MessageLookupByLibrary.simpleMessage("Services"),
+        "serviceBookingSuccessfulNotification":
+            MessageLookupByLibrary.simpleMessage(
+                "You have successfully booked the service!\nWe will notify you when the technician is ready."),
+        "serviceBookingTime":
+            MessageLookupByLibrary.simpleMessage("Service booking time"),
+        "serviceFee": MessageLookupByLibrary.simpleMessage("Service fee"),
+        "serviceL": MessageLookupByLibrary.simpleMessage("Service:"),
         "servicePrice":
             MessageLookupByLibrary.simpleMessage("Total Service Fees"),
+        "serviceRegistrationFailedPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage(
+                "Service registration failed. Please try again!"),
         "serviceUsedTime":
             MessageLookupByLibrary.simpleMessage("Service Used Time"),
         "services": MessageLookupByLibrary.simpleMessage("Services"),
+        "servicesInPackage":
+            MessageLookupByLibrary.simpleMessage("Services in package"),
+        "setAsDefaultAddress":
+            MessageLookupByLibrary.simpleMessage("Set as default address"),
+        "setAsDefaultPaymentAccount": MessageLookupByLibrary.simpleMessage(
+            "Set as default payment account"),
+        "setPayment": MessageLookupByLibrary.simpleMessage("Make payment"),
+        "setService": MessageLookupByLibrary.simpleMessage("Set service"),
+        "setServiceSuccessful":
+            MessageLookupByLibrary.simpleMessage("Service set successfully"),
         "signIn": MessageLookupByLibrary.simpleMessage("SIGN IN"),
         "signInNow": MessageLookupByLibrary.simpleMessage("Sign in now!"),
         "signUpNow": MessageLookupByLibrary.simpleMessage("Sign up now!"),
+        "skip": MessageLookupByLibrary.simpleMessage("Skip"),
+        "sorryNoMatchingDataAvailable": MessageLookupByLibrary.simpleMessage(
+            "Sorry, no matching data available."),
+        "specificAddress":
+            MessageLookupByLibrary.simpleMessage("Specific address"),
         "staff": MessageLookupByLibrary.simpleMessage("Staff"),
+        "statistics": MessageLookupByLibrary.simpleMessage("Statistics"),
         "status": MessageLookupByLibrary.simpleMessage("Status"),
+        "statusL": MessageLookupByLibrary.simpleMessage("Status:"),
+        "statusText": m34,
+        "statusValue": m35,
         "succeed": MessageLookupByLibrary.simpleMessage("Success"),
+        "success": MessageLookupByLibrary.simpleMessage("Success!"),
+        "successfulCustomerReferrals": MessageLookupByLibrary.simpleMessage(
+            "Successful customer referrals."),
+        "successfulTechnicianReferrals": MessageLookupByLibrary.simpleMessage(
+            "Successful technician referrals."),
         "sunday": MessageLookupByLibrary.simpleMessage("Sunday"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("Surcharge"),
+        "systemAllocation":
+            MessageLookupByLibrary.simpleMessage("System allocation"),
+        "systemRecorded": MessageLookupByLibrary.simpleMessage(
+            "The system has recorded your technician registration. We will review it and respond as soon as possible!\nFor more details, please contact the hotline:\n*0989 898709*"),
+        "systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService":
+            MessageLookupByLibrary.simpleMessage(
+                "The system will automatically assign a technician if none is selected for the service."),
         "takeReview": MessageLookupByLibrary.simpleMessage("Leave a Review"),
+        "technicalExpertise":
+            MessageLookupByLibrary.simpleMessage("Technical expertise"),
         "technician": MessageLookupByLibrary.simpleMessage("Technician"),
+        "technicianDetails":
+            MessageLookupByLibrary.simpleMessage("Technician details"),
         "technicianInProgressed":
             MessageLookupByLibrary.simpleMessage("Technician In Progress"),
+        "technicianNotSelected":
+            MessageLookupByLibrary.simpleMessage("Technician not selected"),
+        "technicianNumber": MessageLookupByLibrary.simpleMessage("Technician"),
         "technicianReceived": MessageLookupByLibrary.simpleMessage(
             "Technician Received the Order"),
+        "technicianReferralDetails":
+            MessageLookupByLibrary.simpleMessage("Technician referral details"),
+        "technicianReferralList":
+            MessageLookupByLibrary.simpleMessage("Technician referral list"),
+        "techniciansNearYou":
+            MessageLookupByLibrary.simpleMessage("Technicians near you"),
         "thursday": MessageLookupByLibrary.simpleMessage("Thursday"),
         "time": MessageLookupByLibrary.simpleMessage("Time"),
+        "timeNotSelected":
+            MessageLookupByLibrary.simpleMessage("Time not selected"),
+        "topUpNow": MessageLookupByLibrary.simpleMessage("Top up now!"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("Total Amount"),
+        "totalNetReceived":
+            MessageLookupByLibrary.simpleMessage("Total net received"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("Total Payment"),
+        "totalReferrals":
+            MessageLookupByLibrary.simpleMessage("Total referrals"),
+        "transactionCode":
+            MessageLookupByLibrary.simpleMessage("Transaction code:"),
         "transactionHistories":
             MessageLookupByLibrary.simpleMessage("Transaction Histories"),
         "transactionHistory":
             MessageLookupByLibrary.simpleMessage("Transaction history"),
+        "transactionOverview":
+            MessageLookupByLibrary.simpleMessage("Transaction overview"),
+        "transactionSuccessful":
+            MessageLookupByLibrary.simpleMessage("Transaction successful"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
+        "turn": MessageLookupByLibrary.simpleMessage("turn"),
+        "updateCartMessage": m36,
+        "updateInformationFailed":
+            MessageLookupByLibrary.simpleMessage("Update information failed"),
+        "updateInformationSuccessful": MessageLookupByLibrary.simpleMessage(
+            "Update information successful"),
+        "updateOrderJourney":
+            MessageLookupByLibrary.simpleMessage("Update order journey"),
+        "upgradeAccount":
+            MessageLookupByLibrary.simpleMessage("Upgrade account"),
         "urgent": MessageLookupByLibrary.simpleMessage("Urgent"),
+        "usageTime": m37,
+        "usageTimeFormatted": m38,
+        "useMonthlyComboNormal60ForThisService":
+            MessageLookupByLibrary.simpleMessage(
+                "Use Monthly Combo Normal 60 for this service."),
+        "useNow": MessageLookupByLibrary.simpleMessage("Use now"),
         "usedPhone": MessageLookupByLibrary.simpleMessage(
             "This phone number is already in use. Please re-enter."),
         "username": MessageLookupByLibrary.simpleMessage("Username"),
         "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
+        "viewManagementWallet":
+            MessageLookupByLibrary.simpleMessage("View management wallet"),
         "viewOrder": MessageLookupByLibrary.simpleMessage("View Order"),
         "viewOrderJourney":
             MessageLookupByLibrary.simpleMessage("View Order Journey"),
+        "viewOrderJourneyy":
+            MessageLookupByLibrary.simpleMessage("View order journey"),
         "viewed": MessageLookupByLibrary.simpleMessage("Viewed"),
-        "vnd": m11,
+        "vnd": m39,
         "voucher": MessageLookupByLibrary.simpleMessage("Voucher"),
+        "voucherDetails":
+            MessageLookupByLibrary.simpleMessage("Voucher details"),
         "voucherManagement": MessageLookupByLibrary.simpleMessage("Voucher"),
+        "voucherText": m40,
+        "walletManagement":
+            MessageLookupByLibrary.simpleMessage("Wallet management"),
+        "wardOrCommune": MessageLookupByLibrary.simpleMessage("Ward/Commune"),
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
+        "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
+        "withdrawMoney": MessageLookupByLibrary.simpleMessage("Withdraw money"),
+        "withdrawToWallet":
+            MessageLookupByLibrary.simpleMessage("Withdraw to wallet"),
+        "withdrawalAmount":
+            MessageLookupByLibrary.simpleMessage("Withdrawal amount"),
         "wrongOTPCode": MessageLookupByLibrary.simpleMessage("Wrong OTP Code"),
         "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(
             "You entered the wrong OTP code. Please check again!"),
+        "youGot10PercentDiscount": MessageLookupByLibrary.simpleMessage(
+            "You get a 10% service discount for each use. If you don’t use the discount this time, it will be accumulated for the next service use."),
+        "youHaveSuccessfullyPaidTheDepositForTheOrder":
+            MessageLookupByLibrary.simpleMessage(
+                "You have successfully paid the deposit for the order."),
         "yourApplicationHasBeenSubmitted": MessageLookupByLibrary.simpleMessage(
             "Your application to become a technician has been submitted. We will notify you once your application is approved."),
+        "yourPersonalInformationHasBeenSavedSuccessfully":
+            MessageLookupByLibrary.simpleMessage(
+                "Your personal information has been saved successfully!"),
+        "yourWalletBalance":
+            MessageLookupByLibrary.simpleMessage("Your wallet balance"),
         "yourselfDescription":
             MessageLookupByLibrary.simpleMessage("Describe Yourself")
       };

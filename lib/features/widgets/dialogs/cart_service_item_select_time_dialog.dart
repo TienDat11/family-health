@@ -136,7 +136,7 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
                 child: UIText(
-                  title: context.selectSpecificServiceTime ,
+                  title: context.selectSpecificServiceTime,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w700,
                   titleSize: UISizes.font.sp16,
@@ -389,7 +389,6 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
               const Spacer(),
               UIText(
                 title: context.numOfOptionFormatted(entity.numOfOption),
-
                 titleSize: UISizes.font.sp16,
                 fontWeight: FontWeight.w500,
                 titleColor: UIColors.title,
@@ -564,7 +563,7 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
       height: UISizes.height.h24,
       child: Row(children: [
         UIText(
-         title: context.technicianNumber(idx!),
+          title: "${context.technicianNumber} ${idx! + 1}",
           titleSize: UISizes.font.sp14,
           fontWeight: FontWeight.w400,
           titleColor: UIColors.title,

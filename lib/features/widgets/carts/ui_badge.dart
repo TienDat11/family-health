@@ -30,8 +30,7 @@ class UIBadge extends StatelessWidget {
         ),
         padding: EdgeInsets.symmetric(horizontal: UISizes.square.r4),
         child: UIText(
-         title: context.numOfItems(numOfItems),
-
+          title: "$numOfItems",
           titleSize: UISizes.font.sp10,
           fontWeight: FontWeight.w500,
           titleColor: UIColors.white,

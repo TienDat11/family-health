@@ -49,8 +49,7 @@ class RegisterUseCase extends UseCaseParams<void, RegisterCredentials> {
   @override
   Future<void> exec() async {
     LogUtils.methodIn();
-    ApiRegisterResponse response = await repository.register(credentials);
-    LogUtils.methodOut(message:context.resetPasswordResponse(response.toString()),);
+    await repository.register(credentials);
   }
 
   @override

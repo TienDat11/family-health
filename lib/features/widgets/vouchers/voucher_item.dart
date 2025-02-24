@@ -56,8 +56,7 @@ class VoucherItem extends StatelessWidget {
                   ),
                   SizedBox(height: UISizes.height.h4),
                   UIText(
-                    title:
-                        context.accumulatedEachTimeYouDoNotUseThisPromotion,
+                    title: context.accumulatedEachTimeYouDoNotUseThisPromotion,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -91,14 +90,14 @@ class VoucherItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   UIText(
-                    title:context.luckySpinCount,
+                    title: context.luckySpinCount,
                     titleSize: UISizes.font.sp14,
                     titleColor: UIColors.yellow500,
                     fontWeight: FontWeight.w600,
                   ),
                   SizedBox(height: UISizes.height.h4),
                   UIText(
-                    title:context.onlyApplicableWithAdvanceBookingDiscount,
+                    title: context.onlyApplicableWithAdvanceBookingDiscount,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -122,7 +121,7 @@ class VoucherItem extends StatelessWidget {
         child: Row(
           children: [
             UIText(
-              title: context.free ,
+              title: context.free,
               titleSize: UISizes.font.sp20,
               fontFamily: UIFonts.oswald,
               fontWeight: FontWeight.w600,
@@ -141,14 +140,13 @@ class VoucherItem extends StatelessWidget {
                   ),
                   SizedBox(height: UISizes.height.h4),
                   UIText(
-                    title:
-                        context.useMonthlyComboNormal60ForThisService,
+                    title: context.useMonthlyComboNormal60ForThisService,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
                   UIText(
-                    title:  context.remainingUses07,
+                    title: context.remainingUses07,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -171,8 +169,7 @@ class VoucherItem extends StatelessWidget {
       child: Row(
         children: [
           UIText(
-            title: context.percentt(entity?.percent ?? 0),
-
+            title: context.percent(entity?.percent ?? 0),
             titleSize: UISizes.font.sp20,
             fontFamily: UIFonts.oswald,
             fontWeight: FontWeight.w600,
@@ -222,7 +219,7 @@ class VoucherItem extends StatelessWidget {
                     GestureDetector(
                       onTap: () {},
                       child: UIText(
-                        title:  context.useNow,
+                        title: context.useNow,
                         titleSize: UISizes.font.sp12,
                         titleColor: UIColors.primary,
                         fontWeight: FontWeight.w600,

@@ -100,8 +100,7 @@ class UIServiceHalfItem extends StatelessWidget {
                         width: UISizes.square.r12,
                       ),
                       UIText(
-                       title: context.ratingg(entity.rating),
-
+                        title: context.rating(entity.rating),
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp10,
                         fontWeight: FontWeight.w400,

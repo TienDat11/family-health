@@ -116,8 +116,7 @@ class CustomerReviewItem extends StatelessWidget {
               ]),
               SizedBox(height: UISizes.height.h12),
               UIText(
-                title:
-                    context.pencilAssetEditor,
+                title: "pencilAssetEditor",
                 titleColor: UIColors.title,
                 fontWeight: FontWeight.w400,
                 titleSize: UISizes.font.sp12,
