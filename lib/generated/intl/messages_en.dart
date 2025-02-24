@@ -20,42 +20,92 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(distance, price) =>
+  static String m0(file) => "\$${file} has been added to the cart.";
+
+  static String m1(distance, price) =>
       "For technicians more than ${distance} away, an additional charge of ${price} will be applied";
 
-  static String m1(percent) =>
+  static String m2(percent) =>
       "For pre-orders (more than 3 days ahead of the current date), a deposit of ${percent} on the total payment is required.";
 
-  static String m2(tel03) =>
+  static String m3(tel03) =>
       "Enter the OTP Code sent to your phone number\n******${tel03} to register.";
 
-  static String m3(file) => "\$${file} (320)";
+  static String m4(file) => "_entities.length: \$${file}";
 
-  static String m4(field) => "Please enter ${field}.";
+  static String m5(file) => "\$${file} (320)";
 
-  static String m5(monday, friday) => "\$${monday} - \$${friday}";
+  static String m6(field) => "Please enter ${field}.";
 
-  static String m6(numOfItems) => "${numOfItems} used";
+  static String m7(file) => "+\$${file}";
 
-  static String m7(time) => "${time} minutes:";
+  static String m8(file) => "Hi, \$${file}";
 
-  static String m8(numOfReviews) => "${numOfReviews} reviews";
+  static String m9(monday, friday) => "\$${monday} - \$${friday}";
 
-  static String m9(numOfServices) => "${numOfServices} services";
+  static String m10(file) => "\$${file}";
 
-  static String m10(file) => "\$${file}:";
+  static String m11(numOfItems) => "${numOfItems} used";
 
-  static String m11(field) => "Sent ${field}";
+  static String m12(time) => "${time} minutes:";
 
-  static String m12(field) => "Sent ${field} hours ago";
+  static String m13(field) => "x\$${field}";
 
-  static String m13(field) => "Sent ${field} minutes ago";
+  static String m14(file) => "Qty: \$${file}";
 
-  static String m14(file) => "\$${file}:";
+  static String m15(numOfReviews) => "${numOfReviews} reviews";
 
-  static String m15(numOfMoney) => "${numOfMoney} đ";
+  static String m16(numOfServices) => "${numOfServices} services";
 
-  static String m16(saturday, sunday) => "\$${saturday}, \$${sunday}";
+  static String m17(file) => "\$${file} times";
+
+  static String m18(file) => "\$${file}:";
+
+  static String m19(file) => "\$${file}%";
+
+  static String m20(file) => "\$${file}%";
+
+  static String m21(file) => "#\$${file}";
+
+  static String m22(file) => "\$${file}";
+
+  static String m23(file) => "\$${file}";
+
+  static String m24(file) => "x\$${file}";
+
+  static String m25(file) => "x\$${file}";
+
+  static String m26(file) => "\$${file}";
+
+  static String m27(file1, file2) => "\$${file1}/\$${file2}";
+
+  static String m28(file) => "\$${file}:";
+
+  static String m29(field) => "Sent ${field}";
+
+  static String m30(field) => "Sent ${field} hours ago";
+
+  static String m31(field) => "Sent ${field} minutes ago";
+
+  static String m32(file1, file2) => "\$${file1} \$${file2}";
+
+  static String m33(file) => "\$${file}:";
+
+  static String m34(file) => "\$${file}:";
+
+  static String m35(file) => "Status::: \$${file}";
+
+  static String m36(file) => "\$${file} has been updated in the cart.";
+
+  static String m37(file) => "\$${file} min/time";
+
+  static String m38(file) => "\$${file} minutes/time";
+
+  static String m39(numOfMoney) => "${numOfMoney} đ";
+
+  static String m40(file) => "\$${file} - Affordable Package";
+
+  static String m41(saturday, sunday) => "\$${saturday}, \$${sunday}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -91,13 +141,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("Add Payment Method"),
         "addToCart": MessageLookupByLibrary.simpleMessage("Add to cart"),
-        "addToCartMessage": MessageLookupByLibrary.simpleMessage(
-            "\$file has been added to the cart."),
+        "addToCartMessage": m0,
         "addToCartSuccessful":
             MessageLookupByLibrary.simpleMessage("Added to cart successfully!"),
         "addWalletInformation":
             MessageLookupByLibrary.simpleMessage("Add wallet information"),
-        "additionalChargeFree": m0,
+        "additionalChargeFree": m1,
         "address": MessageLookupByLibrary.simpleMessage("Address"),
         "address120NguyenVanLinhHaiChauDaNang":
             MessageLookupByLibrary.simpleMessage(
@@ -162,6 +211,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Account Number"),
         "cardHolderName":
             MessageLookupByLibrary.simpleMessage("Cardholder name"),
+        "cardNumber": MessageLookupByLibrary.simpleMessage("Card Number"),
         "cardholderName":
             MessageLookupByLibrary.simpleMessage("Cardholder Name"),
         "cart": MessageLookupByLibrary.simpleMessage("Cart"),
@@ -276,7 +326,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "defaultKey": MessageLookupByLibrary.simpleMessage("Default"),
         "delete": MessageLookupByLibrary.simpleMessage("Delete"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("Delete Address"),
-        "depositForPreOrder": m1,
+        "depositForPreOrder": m2,
         "depositMoney": MessageLookupByLibrary.simpleMessage("Deposit money"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage(
@@ -317,13 +367,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "Referral code entered successfully"),
         "enterTheCorrectOTPCode": MessageLookupByLibrary.simpleMessage(
             "You have successfully verified the OTP.\n Log in to use the service."),
-        "enterTheOTPCode": m2,
+        "enterTheOTPCode": m3,
         "enterYourPhoneNumberToReceiveCode": MessageLookupByLibrary.simpleMessage(
             "Enter your registered phone number below to receive the OTP for password reset."),
-        "entitiesLength":
-            MessageLookupByLibrary.simpleMessage("_entities.length: \$file"),
-        "entityRating": m3,
-        "errorEmpty": m4,
+        "entitiesLength": m4,
+        "entityRating": m5,
+        "errorEmpty": m6,
         "exampleProgressiveDiscounts": MessageLookupByLibrary.simpleMessage(
             "Example: If you don’t use the 10% discount on the first time, you will get a 20% discount the next time, then 30%, 40%, and finally the 5th time will be free."),
         "executionHistory":
@@ -336,7 +385,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Expiration date"),
         "expirationDate17122024":
             MessageLookupByLibrary.simpleMessage("Expiration date: 17/12/2024"),
-        "extraProfileImages": MessageLookupByLibrary.simpleMessage("+\$file"),
+        "extraProfileImages": m7,
         "failed": MessageLookupByLibrary.simpleMessage("Failed"),
         "familyHealthPartner":
             MessageLookupByLibrary.simpleMessage("Family Health partner"),
@@ -366,7 +415,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goBack": MessageLookupByLibrary.simpleMessage("Go back"),
         "goToLoginPage":
             MessageLookupByLibrary.simpleMessage("Go to login page"),
-        "greeting": MessageLookupByLibrary.simpleMessage("Hi, \$file"),
+        "greeting": m8,
         "guideIntroduction":
             MessageLookupByLibrary.simpleMessage("Introduction guide"),
         "guideRedeemPointsForVoucher": MessageLookupByLibrary.simpleMessage(
@@ -414,7 +463,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Massage technician"),
         "messages": MessageLookupByLibrary.simpleMessage("Messages"),
         "monday": MessageLookupByLibrary.simpleMessage("Monday"),
-        "mondayToFriday": m5,
+        "mondayToFriday": m9,
         "moneyDepositedIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage(
                 "Money deposited into Family Health wallet"),
@@ -445,15 +494,14 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*Note:* Only referred customers who successfully use the service without using any voucher will be considered a successful referral!"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
-        "numOfItems": MessageLookupByLibrary.simpleMessage("\$file"),
-        "numOfItemsUsed": m6,
-        "numOfMinutes": m7,
-        "numOfOption": MessageLookupByLibrary.simpleMessage("x\$file"),
-        "numOfOptionFormatted":
-            MessageLookupByLibrary.simpleMessage("Qty: \$file"),
-        "numOfReviews": m8,
-        "numOfSelectedServices": m9,
-        "numOfTimes": MessageLookupByLibrary.simpleMessage("\$file times"),
+        "numOfItems": m10,
+        "numOfItemsUsed": m11,
+        "numOfMinutes": m12,
+        "numOfOption": m13,
+        "numOfOptionFormatted": m14,
+        "numOfReviews": m15,
+        "numOfSelectedServices": m16,
+        "numOfTimes": m17,
         "oilMassage30Minutes":
             MessageLookupByLibrary.simpleMessage("Oil massage 30 minutes"),
         "oilMassage60mX1":
@@ -496,7 +544,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "package": MessageLookupByLibrary.simpleMessage("Package"),
         "packageNotSelected":
             MessageLookupByLibrary.simpleMessage("Package not selected"),
-        "packageTitlee": m10,
+        "packageTitle": m18,
         "paid": MessageLookupByLibrary.simpleMessage("Paid"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "passwordChangedSuccessfully": MessageLookupByLibrary.simpleMessage(
@@ -518,7 +566,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pending": MessageLookupByLibrary.simpleMessage("Pending"),
         "pendingConfirmation":
             MessageLookupByLibrary.simpleMessage("Pending confirmation"),
-        "percent": MessageLookupByLibrary.simpleMessage("\$file%"),
+        "percent": m19,
         "percent10DiscountForSelectedPackage":
             MessageLookupByLibrary.simpleMessage(
                 "10% discount for the selected package"),
@@ -527,7 +575,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "10% discount for advance booking"),
         "percentPackageDiscountCode10":
             MessageLookupByLibrary.simpleMessage("10% discount package code"),
-        "percentage": MessageLookupByLibrary.simpleMessage("\$file%"),
+        "percentage": m20,
         "personalImageWarning": MessageLookupByLibrary.simpleMessage(
             "Please add at least 2 images"),
         "personalImages":
@@ -577,12 +625,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "programDuration":
             MessageLookupByLibrary.simpleMessage("Program duration"),
         "promotion": MessageLookupByLibrary.simpleMessage("Promotion"),
-        "promotionCode": MessageLookupByLibrary.simpleMessage("#\$file"),
+        "promotionCode": m21,
         "promotionOrDiscountProgram":
             MessageLookupByLibrary.simpleMessage("Promotion/Discount program"),
         "promotionPrice": MessageLookupByLibrary.simpleMessage("Promotion"),
-        "provinceName": MessageLookupByLibrary.simpleMessage("\$file"),
-        "provinceNamed": MessageLookupByLibrary.simpleMessage("\$file"),
+        "provinceName": m22,
+        "provinceNamed": m23,
         "provinceOrCity": MessageLookupByLibrary.simpleMessage("Province/City"),
         "q100000VNDPerKm":
             MessageLookupByLibrary.simpleMessage("*100,000 VND/km*"),
@@ -590,10 +638,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "qrCode": MessageLookupByLibrary.simpleMessage("QR Code"),
         "qrCodeManagement":
             MessageLookupByLibrary.simpleMessage("Personal QR Code Management"),
-        "quantity": MessageLookupByLibrary.simpleMessage("x\$file"),
-        "quantityFormatted": MessageLookupByLibrary.simpleMessage("x\$file"),
+        "quantity": m24,
+        "quantityFormatted": m25,
         "raffleNumber": MessageLookupByLibrary.simpleMessage("Raffle number:"),
-        "rating": MessageLookupByLibrary.simpleMessage("\$file"),
+        "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Details of the Issue"),
@@ -662,19 +710,17 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Select technician"),
         "selectTime": MessageLookupByLibrary.simpleMessage("Select time"),
         "selected": MessageLookupByLibrary.simpleMessage("Selected"),
-        "selectedCount":
-            MessageLookupByLibrary.simpleMessage("\$file1/\$file2"),
-        "selectedText": MessageLookupByLibrary.simpleMessage("\$file:"),
+        "selectedCount": m27,
+        "selectedText": m28,
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Submit information"),
         "sent": MessageLookupByLibrary.simpleMessage("Sent"),
-        "sentDate": m11,
-        "sentHoursAgo": m12,
-        "sentMinutesAgo": m13,
+        "sentDate": m29,
+        "sentHoursAgo": m30,
+        "sentMinutesAgo": m31,
         "serveTime": MessageLookupByLibrary.simpleMessage("Service Hours"),
-        "serveTimeFormatted":
-            MessageLookupByLibrary.simpleMessage("\$file1 \$file2"),
-        "serveTimed": m14,
+        "serveTimeFormatted": m32,
+        "serveTimed": m33,
         "service": MessageLookupByLibrary.simpleMessage("Services"),
         "serviceBookingSuccessfulNotification":
             MessageLookupByLibrary.simpleMessage(
@@ -713,8 +759,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "statistics": MessageLookupByLibrary.simpleMessage("Statistics"),
         "status": MessageLookupByLibrary.simpleMessage("Status"),
         "statusL": MessageLookupByLibrary.simpleMessage("Status:"),
-        "statusText": MessageLookupByLibrary.simpleMessage("\$file:"),
-        "statusValue": MessageLookupByLibrary.simpleMessage("Status::: \$file"),
+        "statusText": m34,
+        "statusValue": m35,
         "succeed": MessageLookupByLibrary.simpleMessage("Success"),
         "success": MessageLookupByLibrary.simpleMessage("Success!"),
         "successfulCustomerReferrals": MessageLookupByLibrary.simpleMessage(
@@ -772,8 +818,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Transaction successful"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
         "turn": MessageLookupByLibrary.simpleMessage("turn"),
-        "updateCartMessage": MessageLookupByLibrary.simpleMessage(
-            "\$file has been updated in the cart."),
+        "updateCartMessage": m36,
         "updateInformationFailed":
             MessageLookupByLibrary.simpleMessage("Update information failed"),
         "updateInformationSuccessful": MessageLookupByLibrary.simpleMessage(
@@ -783,9 +828,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "upgradeAccount":
             MessageLookupByLibrary.simpleMessage("Upgrade account"),
         "urgent": MessageLookupByLibrary.simpleMessage("Urgent"),
-        "usageTime": MessageLookupByLibrary.simpleMessage("\$file min/time"),
-        "usageTimeFormatted":
-            MessageLookupByLibrary.simpleMessage("\$file minutes/time"),
+        "usageTime": m37,
+        "usageTimeFormatted": m38,
         "useMonthlyComboNormal60ForThisService":
             MessageLookupByLibrary.simpleMessage(
                 "Use Monthly Combo Normal 60 for this service."),
@@ -802,18 +846,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "viewOrderJourneyy":
             MessageLookupByLibrary.simpleMessage("View order journey"),
         "viewed": MessageLookupByLibrary.simpleMessage("Viewed"),
-        "vnd": m15,
+        "vnd": m39,
         "voucher": MessageLookupByLibrary.simpleMessage("Voucher"),
         "voucherDetails":
             MessageLookupByLibrary.simpleMessage("Voucher details"),
         "voucherManagement": MessageLookupByLibrary.simpleMessage("Voucher"),
-        "voucherText":
-            MessageLookupByLibrary.simpleMessage("\$file - Affordable Package"),
+        "voucherText": m40,
         "walletManagement":
             MessageLookupByLibrary.simpleMessage("Wallet management"),
         "wardOrCommune": MessageLookupByLibrary.simpleMessage("Ward/Commune"),
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
-        "weekend": m16,
+        "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("Withdraw money"),
         "withdrawToWallet":

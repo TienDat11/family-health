@@ -36,7 +36,7 @@ class PaymentConfirmDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: context.confirmPaymentt,
+              title: context.confirmPayment,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,

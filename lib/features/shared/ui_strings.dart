@@ -670,8 +670,6 @@ extension AppTexts on BuildContext {
 
   String get statistics => S.of(this).statistics;
 
-  String get pencilAssetEditor => S.of(this).pencilAssetEditor;
-
   String get confirmLogoutMessage => S.of(this).confirmLogoutMessage;
 
   String get selectMinute => S.of(this).selectMinute;
@@ -726,22 +724,21 @@ extension AppTexts on BuildContext {
 
   String entityRating(ComboEntity file) => S.of(this).entityRating(file);
   String serveTimed(String file) => S.of(this).serveTimed(file);
-  String packageTitlee(String file) => S.of(this).packageTitlee(file);
+  String packageTitle(String file) => S.of(this).packageTitle(file);
   String numOfOption(int file) => S.of(this).numOfOption(file);
   String mondayToFriday(String monday, String friday) =>
       S.of(this).mondayToFriday(monday, friday);
   String weekend(String saturday, String sunday) =>
       S.of(this).weekend(saturday, sunday);
   String percent(int file) => S.of(this).percent(file);
-  String percentt(int file) => S.of(this).percent(file);
-  String technicianNumber(int file) => S.of(this).technicianNumber(file);
+  String get technicianNumber => S.of(this).technicianNumber;
   String numOfItems(int file) => S.of(this).numOfItems(file);
   String usageTime(int file) => S.of(this).usageTime(file);
   String promotionCode(String file) => S.of(this).promotionCode(file);
-  String quantityy(int file) => S.of(this).quantityy(file);
+  String quantity(int file) => S.of(this).quantity(file);
   String serveTimeFormatted(String file1, String file2) =>
       S.of(this).serveTimeFormatted(file1, file2);
-  String ratingg(double file) => S.of(this).ratingg(file);
+  String rating(double file) => S.of(this).rating(file);
   String extraProfileImages(int file) => S.of(this).extraProfileImages(file);
   String numOfTimes(int file) => S.of(this).numOfTimes(file);
   String percentage(int file) => S.of(this).percentage(file);

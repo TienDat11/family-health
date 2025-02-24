@@ -69,7 +69,7 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                         ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: context.quantityy(option.quantity),
+                          title: context.quantity(option.quantity),
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,

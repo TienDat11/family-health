@@ -228,7 +228,7 @@ class ComboBasicInfoWidget extends StatelessWidget {
                     ),
                     SizedBox(width: UISizes.width.w8),
                     UIText(
-                      title: context.packageTitlee(package.title),
+                      title: context.packageTitle(package.title),
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w600,
                       titleSize: UISizes.font.sp14,

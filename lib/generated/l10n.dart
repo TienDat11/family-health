@@ -3100,6 +3100,16 @@ class S {
     );
   }
 
+  /// `Card Number`
+  String get cardNumber {
+    return Intl.message(
+      'Card Number',
+      name: 'cardNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Expiration date`
   String get expirationDate {
     return Intl.message(
@@ -4541,22 +4551,22 @@ class S {
   }
 
   /// `${file}:`
-  String packageTitlee(Object file) {
+  String packageTitle(Object file) {
     return Intl.message(
       '\$$file:',
-      name: 'packageTitlee',
+      name: 'packageTitle',
       desc: '',
       args: [file],
     );
   }
 
-  /// `x$file`
-  String get numOfOption {
+  /// `x${field}`
+  String numOfOption(int field) {
     return Intl.message(
-      'x\$file',
+      'x\$$field',
       name: 'numOfOption',
       desc: '',
-      args: [],
+      args: [field],
     );
   }
 
@@ -4580,13 +4590,13 @@ class S {
     );
   }
 
-  /// `$file%`
-  String get percent {
+  /// `${file}%`
+  String percent(Object file) {
     return Intl.message(
-      '\$file%',
+      '\$$file%',
       name: 'percent',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
@@ -4600,233 +4610,233 @@ class S {
     );
   }
 
-  /// `$file`
-  String get numOfItems {
+  /// `${file}`
+  String numOfItems(Object file) {
     return Intl.message(
-      '\$file',
+      '\$$file',
       name: 'numOfItems',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file min/time`
-  String get usageTime {
+  /// `${file} min/time`
+  String usageTime(Object file) {
     return Intl.message(
-      '\$file min/time',
+      '\$$file min/time',
       name: 'usageTime',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `#$file`
-  String get promotionCode {
+  /// `#${file}`
+  String promotionCode(Object file) {
     return Intl.message(
-      '#\$file',
+      '#\$$file',
       name: 'promotionCode',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `x$file`
-  String get quantity {
+  /// `x${file}`
+  String quantity(Object file) {
     return Intl.message(
-      'x\$file',
+      'x\$$file',
       name: 'quantity',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file1 $file2`
-  String get serveTimeFormatted {
+  /// `${file1} ${file2}`
+  String serveTimeFormatted(Object file1, Object file2) {
     return Intl.message(
-      '\$file1 \$file2',
+      '\$$file1 \$$file2',
       name: 'serveTimeFormatted',
       desc: '',
-      args: [],
+      args: [file1, file2],
     );
   }
 
-  /// `$file`
-  String get rating {
+  /// `${file}`
+  String rating(Object file) {
     return Intl.message(
-      '\$file',
+      '\$$file',
       name: 'rating',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `+$file`
-  String get extraProfileImages {
+  /// `+${file}`
+  String extraProfileImages(Object file) {
     return Intl.message(
-      '+\$file',
+      '+\$$file',
       name: 'extraProfileImages',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file times`
-  String get numOfTimes {
+  /// `${file} times`
+  String numOfTimes(Object file) {
     return Intl.message(
-      '\$file times',
+      '\$$file times',
       name: 'numOfTimes',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file%`
-  String get percentage {
+  /// `${file}%`
+  String percentage(Object file) {
     return Intl.message(
-      '\$file%',
+      '\$$file%',
       name: 'percentage',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file:`
-  String get selectedText {
+  /// `${file}:`
+  String selectedText(Object file) {
     return Intl.message(
-      '\$file:',
+      '\$$file:',
       name: 'selectedText',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file1/$file2`
-  String get selectedCount {
+  /// `${file1}/${file2}`
+  String selectedCount(Object file1, Object file2) {
     return Intl.message(
-      '\$file1/\$file2',
+      '\$$file1/\$$file2',
       name: 'selectedCount',
       desc: '',
-      args: [],
+      args: [file1, file2],
     );
   }
 
-  /// `$file minutes/time`
-  String get usageTimeFormatted {
+  /// `${file} minutes/time`
+  String usageTimeFormatted(Object file) {
     return Intl.message(
-      '\$file minutes/time',
+      '\$$file minutes/time',
       name: 'usageTimeFormatted',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `Qty: $file`
-  String get numOfOptionFormatted {
+  /// `Qty: ${file}`
+  String numOfOptionFormatted(Object file) {
     return Intl.message(
-      'Qty: \$file',
+      'Qty: \$$file',
       name: 'numOfOptionFormatted',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `x$file`
-  String get quantityFormatted {
+  /// `x${file}`
+  String quantityFormatted(Object file) {
     return Intl.message(
-      'x\$file',
+      'x\$$file',
       name: 'quantityFormatted',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `Hi, $file`
-  String get greeting {
+  /// `Hi, ${file}`
+  String greeting(Object file) {
     return Intl.message(
-      'Hi, \$file',
+      'Hi, \$$file',
       name: 'greeting',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file:`
-  String get statusText {
+  /// `${file}:`
+  String statusText(Object file) {
     return Intl.message(
-      '\$file:',
+      '\$$file:',
       name: 'statusText',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file - Affordable Package`
-  String get voucherText {
+  /// `${file} - Affordable Package`
+  String voucherText(Object file) {
     return Intl.message(
-      '\$file - Affordable Package',
+      '\$$file - Affordable Package',
       name: 'voucherText',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `_entities.length: $file`
-  String get entitiesLength {
+  /// `_entities.length: ${file}`
+  String entitiesLength(Object file) {
     return Intl.message(
-      '_entities.length: \$file',
+      '_entities.length: \$$file',
       name: 'entitiesLength',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file`
-  String get provinceName {
+  /// `${file}`
+  String provinceName(Object file) {
     return Intl.message(
-      '\$file',
+      '\$$file',
       name: 'provinceName',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `Status::: $file`
-  String get statusValue {
+  /// `Status::: ${file}`
+  String statusValue(Object file) {
     return Intl.message(
-      'Status::: \$file',
+      'Status::: \$$file',
       name: 'statusValue',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file`
-  String get provinceNamed {
+  /// `${file}`
+  String provinceNamed(Object file) {
     return Intl.message(
-      '\$file',
+      '\$$file',
       name: 'provinceNamed',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file has been added to the cart.`
-  String get addToCartMessage {
+  /// `${file} has been added to the cart.`
+  String addToCartMessage(Object file) {
     return Intl.message(
-      '\$file has been added to the cart.',
+      '\$$file has been added to the cart.',
       name: 'addToCartMessage',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 
-  /// `$file has been updated in the cart.`
-  String get updateCartMessage {
+  /// `${file} has been updated in the cart.`
+  String updateCartMessage(Object file) {
     return Intl.message(
-      '\$file has been updated in the cart.',
+      '\$$file has been updated in the cart.',
       name: 'updateCartMessage',
       desc: '',
-      args: [],
+      args: [file],
     );
   }
 }
