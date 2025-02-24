@@ -39,7 +39,7 @@ class HomeNearbyTechnicianList extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   UIText(
-                    title: "120 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+                    title: context.address120NguyenVanLinhHaiChauDaNang,
                     titleColor: UIColors.title,
                     titleSize: UISizes.font.sp12,
                     fontStyle: FontStyle.italic,
@@ -65,12 +65,12 @@ class HomeNearbyTechnicianList extends StatelessWidget {
           ),
         ),
         SizedBox(height: UISizes.height.h12),
-        _buildContent(),
+        _buildContent(context),
       ],
     );
   }
 
-  Widget _buildContent() {
+  Widget _buildContent(BuildContext context) {
     if (isInitialLoading) {
       return SizedBox(
         height: UISizes.height.h190,
@@ -129,7 +129,7 @@ class HomeNearbyTechnicianList extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
       alignment: Alignment.center,
       child: UIText(
-        title: "Rất tiếc, hiện không có dữ liệu nào phù hợp.",
+        title: context.sorryNoMatchingDataAvailable,
         titleColor: UIColors.text,
         titleSize: UISizes.font.sp14,
       ),
@@ -142,7 +142,7 @@ class HomeNearbyTechnicianList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         UIText(
-          title: "Kỹ thuật viên gần bạn",
+          title: context.techniciansNearYou,
           titleSize: UISizes.font.sp14,
           fontWeight: FontWeight.w600,
           titleColor: UIColors.text,

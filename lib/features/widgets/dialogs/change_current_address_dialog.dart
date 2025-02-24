@@ -10,7 +10,7 @@ class ChangeCurrentAddressDialog extends BaseDialog {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: "Thay đổi địa chỉ hiện tại",
+              title: context.changeCurrentAddress,
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.text,
@@ -46,7 +46,7 @@ class ChangeCurrentAddressDialog extends BaseDialog {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       UIText(
-                        title: "Tỉnh/Thành phố",
+                        title:context.provinceOrCity,
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
@@ -61,7 +61,7 @@ class ChangeCurrentAddressDialog extends BaseDialog {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       UIText(
-                        title: "Quận/Huyện",
+                        title:context.districtOrCounty,
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
@@ -80,7 +80,7 @@ class ChangeCurrentAddressDialog extends BaseDialog {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       UIText(
-                        title: "Phường/Xã",
+                        title: context.wardOrCommune,
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
@@ -95,7 +95,7 @@ class ChangeCurrentAddressDialog extends BaseDialog {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       UIText(
-                        title: "Địa chỉ cụ thể",
+                        title: context.specificAddress,
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
                       ),
@@ -121,7 +121,7 @@ class ChangeCurrentAddressDialog extends BaseDialog {
                 ),
                 SizedBox(width: UISizes.square.r8),
                 UIText(
-                  title: "Đặt làm địa chỉ mặc định",
+                  title: context.setAsDefaultAddress,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,

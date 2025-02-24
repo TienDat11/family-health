@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
-import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -13,8 +12,6 @@ import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/orders/order_status_mixin.dart';
-import 'package:glasses/features/widgets/orders/widgets/ui_order_combo_service_item.dart';
-import 'package:glasses/features/widgets/orders/widgets/ui_order_package_item.dart';
 
 mixin TechnicianOrderItemInterface {
   void onTakeReview();
@@ -222,7 +219,7 @@ class TechnicianOrderItem extends StatelessWidget
     //           child: Row(
     //             children: [
     //               UIText(
-    //                 title: "${context.status}:",
+    //                 title: context.statusText(context.status),
     //                 titleColor: UIColors.title,
     //                 fontWeight: FontWeight.w500,
     //                 titleSize: UISizes.font.sp12,

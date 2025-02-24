@@ -27,7 +27,7 @@ class DatetimePickerDialog extends BaseDialog {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: "Chọn lịch",
+              title: context.selectCalendar,
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.primaryColor,
@@ -77,7 +77,7 @@ class DatetimePickerDialog extends BaseDialog {
                   isFullWidth: true,
                   style: AppButtonStyle.cancelOutlineButtonStyle,
                   child: UIText(
-                    title: "Huỷ bỏ",
+                    title: context.cancel ,
                     titleColor: UIColors.red500,
                     fontWeight: FontWeight.w500,
                   ),

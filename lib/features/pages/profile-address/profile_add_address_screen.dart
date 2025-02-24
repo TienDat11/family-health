@@ -118,7 +118,7 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   UIText(
-                                    title: "Tỉnh/Thành phố",
+                                    title: context.provinceOrCity,
                                     titleColor: UIColors.title,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -139,7 +139,7 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   UIText(
-                                    title: "Quận/Huyện",
+                                    title: context.districtOrCounty,
                                     titleColor: UIColors.title,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -168,7 +168,7 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   UIText(
-                                    title: "Phường/Xã",
+                                    title: context.wardOrCommune,
                                     titleColor: UIColors.title,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -189,7 +189,7 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   UIText(
-                                    title: "Địa chỉ cụ thể",
+                                    title: context.specificAddress,
                                     titleColor: UIColors.title,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -231,7 +231,7 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
                         ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
-                          title: "Đặt làm địa chỉ mặc định",
+                          title: context.setAsDefaultAddress,
                           titleColor: UIColors.title,
                           fontWeight: FontWeight.w400,
                           titleSize: UISizes.font.sp14,
@@ -288,7 +288,7 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
         onCreateSuccess: () {
           ToastUtils.show(
             context,
-            title: "Thêm địa chỉ thành công!",
+            title: context.addAddressSuccessful,
             message:
                 "Địa chỉ ${_fullNameController.text} đã được thêm thành công.",
             bgColor: UIColors.green300,
@@ -299,7 +299,7 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
         onCreateFailure: () {
           ToastUtils.show(
             context,
-            title: "Thêm địa chỉ không thành công!",
+            title: context.addAddressFailed,
             message:
                 "Địa chỉ ${_fullNameController.text} được thêm không thành công.",
           );
@@ -310,7 +310,10 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
 
   void onDistrictSelectFieldPressed() {
     if (_bloc.state.province == null) {
-      ToastUtils.show(context, message: "Vui lòng chọn Tỉnh/Thành phố.");
+      ToastUtils.show(
+        context,
+        message: context.pleaseSelectProvinceOrCity,
+      );
       return;
     }
     AddressDialog(
@@ -331,11 +334,17 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
 
   void onWardSelectFieldPressed() {
     if (_bloc.state.province == null) {
-      ToastUtils.show(context, message: "Vui lòng chọn Tỉnh/Thành phố.");
+      ToastUtils.show(
+        context,
+        message: context.pleaseSelectProvinceOrCity,
+      );
       return;
     }
     if (_bloc.state.district == null) {
-      ToastUtils.show(context, message: "Vui lòng chọn Quận/Huyện.");
+      ToastUtils.show(
+        context,
+        message: context.pleaseSelectDistrictOrCounty,
+      );
       return;
     }
     AddressDialog(
@@ -359,6 +368,7 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
   @override
   void onProvinceConfirm(ProvinceModel? province) {
     LogUtils.methodIn(message: "${province?.name}");
+    //context.provinceName(province?.name),
     if (province?.name == null || province!.name.isEmpty) {
       return;
     }
@@ -402,7 +412,7 @@ class _ProfileAddAddressScreenState extends State<ProfileAddAddressScreen>
     String errorMessage = Constants.kEmpty;
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(
-        "Địa chỉ".toLowerCase(),
+        context.address.toLowerCase(),
       );
     }
     _bloc.add(ValidateChanged(streetMessage: errorMessage));

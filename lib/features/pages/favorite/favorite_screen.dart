@@ -1,16 +1,13 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:glasses/features/pages/service-detail/widgets/service_package_widget.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/widgets/services/services.dart';
-import 'package:glasses/features/widgets/services/ui_service_half_item.dart';
-import 'package:glasses/features/widgets/technicians/technicians.dart';
+
 
 @RoutePage()
 class FavoriteScreen extends StatefulWidget {
@@ -22,11 +19,11 @@ class FavoriteScreen extends StatefulWidget {
 
 class _FavoriteScreenState extends State<FavoriteScreen> {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context ) {
     return BaseView(
       safeArea: true,
-      header: const BackTitleHeader(
-        title: "Đã lưu",
+      header:  BackTitleHeader(
+        title: context.saved,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
@@ -37,7 +34,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             UIText(
-              title: "Dịch vụ đã lưu",
+              title: context.savedService,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w600,
               titleSize: UISizes.font.sp14,
@@ -75,7 +72,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Nhân viên đã lưu",
+              // title: context.savedStaff,
+              title: context.save,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w600,
               titleSize: UISizes.font.sp14,
@@ -128,4 +126,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
       ..initialize(context: context)
       ..show();
   }
+}
+
+extension on BuildContext {
+  get savedStaff => null;
 }

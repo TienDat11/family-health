@@ -27,7 +27,9 @@ class _FamilyWalletWithdrawScreenState
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header: const BackTitleHeader(title: "Rút tiền"),
+      header: BackTitleHeader(
+        title: context.withdrawMoney,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: UISizes.height.h16),
         child: Wrap(
@@ -43,7 +45,7 @@ class _FamilyWalletWithdrawScreenState
                 runSpacing: UISizes.height.h8,
                 children: [
                   UIText(
-                    title: "Số tiền cần rút",
+                    title: context.withdrawalAmount,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                     titleSize: UISizes.font.sp14,
@@ -64,7 +66,7 @@ class _FamilyWalletWithdrawScreenState
                   child: Row(
                     children: [
                       UIText(
-                        title: "Rút về ví",
+                        title: context.withdrawToWallet,
                         titleColor: UIColors.primary,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -92,7 +94,7 @@ class _FamilyWalletWithdrawScreenState
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,
                 child: UIText(
-                  title: "Rút tiền",
+                  title: context.withdrawMoney,
                   titleColor: UIColors.white,
                   fontWeight: FontWeight.w500,
                 ),

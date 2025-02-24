@@ -11,7 +11,6 @@ import 'package:glasses/features/pages/chat/widgets/chat_list_item.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
-import 'package:glasses/features/widgets/app_bar/common_app_bar.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
@@ -69,7 +68,7 @@ class _ChatScreenState extends State<ChatScreen>
               trailingActions: [
                 SwipeAction(
                   widthSpace: UISizes.width.w56,
-                  title: "Xoá",
+                  title: context.delete,
                   style: TextStyle(
                     fontSize: UISizes.font.sp14,
                     color: UIColors.white,

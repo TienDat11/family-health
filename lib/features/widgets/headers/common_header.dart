@@ -13,6 +13,7 @@ import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/carts/ui_badge.dart';
@@ -98,7 +99,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                             AutoRouter.of(context).push(const SignInRoute());
                           },
                           child: UIText(
-                            title: "Đăng nhập ngay!",
+                            title:context.signInNow,
                             titleColor: UIColors.primary,
                             titleSize: UISizes.font.sp16,
                             fontWeight: FontWeight.w800,
@@ -108,7 +109,8 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                       }
 
                       return UIText(
-                        title: "Hi, ${profile?.fullName}",
+                       title: context.greeting(profile!.fullName),
+
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp16,
                         fontWeight: FontWeight.w800,
@@ -127,7 +129,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
 
                       if (profile == null) {
                         return UIText(
-                          title: "Đăng nhập để sử dụng dịch vụ",
+                          title: context.loginToUseService,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w400,
@@ -138,7 +140,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                       return Row(
                         children: [
                           UIText(
-                            title: "Mã giới thiệu: ",
+                            title: context.referralCodee,
                             titleColor: UIColors.title,
                             titleSize: UISizes.font.sp12,
                             fontWeight: FontWeight.w400,
@@ -162,7 +164,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                               )).then((_) {
                                 ToastUtils.show(
                                   context,
-                                  title: "Sao chép thành công",
+                                  title: context.copySuccessful,
                                   message:
                                       "Mã giới thiệu (${accumulate!.referralCode}) đã được sao chép!",
                                   bgColor: UIColors.green300,

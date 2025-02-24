@@ -33,7 +33,7 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Xác nhận",
+              title: context.confirm,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
@@ -41,14 +41,14 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
             SizedBox(height: UISizes.height.h8),
             UIText(
               title:
-                  "Bạn chắc chắn muốn huỷ đơn hàng này? Nếu hủy đơn hàng sẽ bị phạt!",
+                context.confirmOrderCancellationWithPenalty,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
               textAlign: TextAlign.center,
             ),
             UIRichText(
-              title: "Huỷ đơn quá *3 lần/tháng* sẽ bị khoá tài khoản!",
+              title: context.orderCancellationLimitWarning,
               titleColor: UIColors.red500,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -67,7 +67,7 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
                     style: AppButtonStyle.cancelOutlineButtonStyle,
                     isFullWidth: true,
                     child: UIText(
-                      title: "Tiếp tục huỷ",
+                      title: context.continueCancelOrder,
                       titleColor: UIColors.red500,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,
@@ -83,7 +83,7 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
                     isFullWidth: true,
                     backgroundColor: UIColors.primary,
                     child: UIText(
-                      title: "Quay lại",
+                      title: context.goBack,
                       titleColor: UIColors.white,
                       fontWeight: FontWeight.w500,
                     ),

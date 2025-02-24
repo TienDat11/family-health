@@ -1,17 +1,14 @@
 import 'dart:math';
-
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/service-registration/bloc/service_registration_bloc.dart';
 import 'package:glasses/features/techpages/service-registration/widgets/service_registration_content.dart';
-import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
@@ -51,7 +48,9 @@ class _ServiceRegistrationScreenState extends State<ServiceRegistrationScreen>
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: const TitleHeader(title: "Đăng ký chuyên môn"),
+      header: TitleHeader(
+        title: context.registerExpertise,
+      ),
       body: Column(
         children: [
           Expanded(child: ServiceRegistrationContent(bloc: _bloc)),
@@ -76,7 +75,7 @@ class _ServiceRegistrationScreenState extends State<ServiceRegistrationScreen>
               backgroundColor: UIColors.primary,
               isFullWidth: true,
               child: UIText(
-                title: "Hoàn thành đăng ký",
+                title: context.completeRegistration,
                 titleColor: UIColors.white,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w500,
@@ -98,7 +97,7 @@ class _ServiceRegistrationScreenState extends State<ServiceRegistrationScreen>
   void _onRegisterServiceFailure() {
     ToastUtils.show(
       context,
-      message: "Đăng kí dịch vụ thất bại. Xin vui lòng thử lại!",
+      message: context.serviceRegistrationFailedPleaseTryAgain,
     );
   }
 

@@ -24,14 +24,14 @@ class AddressDeleteConfirmDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Xoá địa chỉ",
+              title: context.deleteAddress,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
             ),
             SizedBox(height: UISizes.height.h8),
             UIText(
-              title: "Bạn có chắc chắn muốn xoá địa chỉ này không?",
+              title: context.confirmDeleteAddress,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -66,7 +66,7 @@ class AddressDeleteConfirmDialog extends BaseDialog {
                     isFullWidth: true,
                     backgroundColor: UIColors.red500,
                     child: UIText(
-                      title: "Xoá",
+                      title: context.delete,
                       titleColor: UIColors.white,
                       fontWeight: FontWeight.w500,
                     ),

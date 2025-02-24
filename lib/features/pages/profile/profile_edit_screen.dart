@@ -101,7 +101,9 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: const BackTitleHeader(title: "Thông tin liên hệ"),
+      header: BackTitleHeader(
+        title: context.contactInformation ,
+      ),
       body: FlexibleScrollView(
         child: Padding(
           padding: EdgeInsets.all(UISizes.square.r16),
@@ -406,15 +408,18 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   }
 
   void onRegisterFailure() {
-    ToastUtils.show(context, message: "Cập nhật thông tin thất bại");
+    ToastUtils.show(
+      context,
+      message: context.updateInformationFailed,
+    );
   }
 
   void onRegisterSuccess() {
     featureLocator.get<HomeBloc>().add(UpdateProfileEvent());
     ToastUtils.show(
       context,
-      title: "Thành công!",
-      message: "Cập nhật thông tin thành công",
+      title: context.success,
+      message: context.updateInformationSuccessful,
       bgColor: UIColors.green300,
       prColor: UIColors.green500,
     );

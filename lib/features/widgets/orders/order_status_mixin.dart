@@ -58,11 +58,13 @@ mixin OrderStatusMixin {
   }
 
   Widget getTechnicianOrderStatus(BuildContext context, OrderStatus status) {
-    LogUtils.methodIn(message: "Status::: ${status.value}");
+    LogUtils.methodIn(
+      message:context.statusValue(status.value),
+    );
     switch (status) {
       case OrderStatus.ordered:
         return UIText(
-          title: "Chờ xác nhận",
+          title: context.pendingConfirmation,
           titleColor: UIColors.yellow500,
           fontWeight: FontWeight.w600,
           titleSize: UISizes.font.sp14,

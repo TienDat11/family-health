@@ -112,7 +112,8 @@ class OrderItem extends StatelessWidget
                 child: Row(
                   children: [
                     UIText(
-                      title: "${context.status}:",
+                     title: context.statusText(context.status),
+
                       titleColor: UIColors.title,
                       fontWeight: FontWeight.w500,
                       titleSize: UISizes.font.sp13,
@@ -200,7 +201,8 @@ class OrderItem extends StatelessWidget
               child: Row(
                 children: [
                   UIText(
-                    title: "${context.status}:",
+                   title: context.statusText(context.status),
+
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w500,
                     titleSize: UISizes.font.sp12,

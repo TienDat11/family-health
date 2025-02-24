@@ -5,6 +5,7 @@ import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
@@ -25,7 +26,9 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header: const BackTitleHeader(title: "Ví Family Health"),
+      header:  BackTitleHeader(
+        title: context.familyHealthWallet,
+      ),
       body: Container(
         margin: EdgeInsets.only(top: UISizes.height.h40),
         padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
@@ -38,7 +41,7 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Số dư ví của bạn",
+              title: context.yourWalletBalance,
               titleSize: UISizes.font.sp14,
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
@@ -63,7 +66,7 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
                     isFullWidth: true,
                     style: AppButtonStyle.primaryOutlineButtonStyle,
                     child: UIText(
-                      title: "Rút tiền",
+                      title: context.withdrawMoney,
                       titleColor: UIColors.primary,
                       fontWeight: FontWeight.w500,
                     ),
@@ -81,7 +84,7 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
                     isFullWidth: true,
                     backgroundColor: UIColors.primary,
                     child: UIText(
-                      title: "Nạp tiền vào ví",
+                      title: context.depositMoneyIntoWallet,
                       titleColor: UIColors.white,
                       fontWeight: FontWeight.w500,
                     ),

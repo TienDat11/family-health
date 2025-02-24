@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
-import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
-import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -65,7 +63,7 @@ class ComboBasicInfoWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 UIText(
-                  title: "Chỉ từ",
+                  title: context.onlyFrom,
                   titleColor: UIColors.discountPrice,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp16,
@@ -134,7 +132,7 @@ class ComboBasicInfoWidget extends StatelessWidget {
                 }
 
                 return UIText(
-                  title: "${entity?.rating} (320)",
+                  title: context.entityRating(entity?.rating as ComboEntity),
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
@@ -230,7 +228,7 @@ class ComboBasicInfoWidget extends StatelessWidget {
                     ),
                     SizedBox(width: UISizes.width.w8),
                     UIText(
-                      title: "${package.title}:",
+                      title: context.packageTitle(package.title),
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w600,
                       titleSize: UISizes.font.sp14,

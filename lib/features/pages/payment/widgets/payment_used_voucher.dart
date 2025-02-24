@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -70,13 +71,13 @@ class PaymentUsedVoucher extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: "Mã giảm 10% gói đã chọn",
+                      title: context.percent10DiscountForSelectedPackage,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.green500,
                     ),
                     UIText(
-                      title: "Không áp dụng đồng thời các yêu đãi khác",
+                      title: context.cannotCombineWithOtherOffers,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w400,
                       titleColor: UIColors.title,

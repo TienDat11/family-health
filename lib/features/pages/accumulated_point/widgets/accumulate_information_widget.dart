@@ -71,7 +71,7 @@ class _AccumulateInformationWidgetState
               isEnabled: true,
               backgroundColor: UIColors.primary,
               child: UIText(
-                title: "Đến trang đổi điểm lấy voucher",
+                title: context.navigateToRedeemPointsForVoucherPage,
                 titleColor: UIColors.white,
                 fontWeight: FontWeight.w500,
               ),
@@ -107,7 +107,7 @@ class _AccumulateInformationWidgetState
               children: [
                 Expanded(
                   child: UIText(
-                    title: "Hướng dẫn giới thiệu",
+                    title: context.guideIntroduction,
                     titleSize: UISizes.font.sp16,
                     fontWeight: FontWeight.w500,
                     titleColor: UIColors.text,
@@ -144,7 +144,7 @@ class _AccumulateInformationWidgetState
               children: [
                 Expanded(
                   child: UIText(
-                    title: "Hướng dẫn đổi điểm lấy voucher",
+                    title: context.guideRedeemPointsForVoucher,
                     titleSize: UISizes.font.sp16,
                     fontWeight: FontWeight.w500,
                     titleColor: UIColors.text,
@@ -181,7 +181,7 @@ class _AccumulateInformationWidgetState
               children: [
                 Expanded(
                   child: UIText(
-                    title: "Thời gian diễn ra chương trình",
+                    title: context.programDuration,
                     titleSize: UISizes.font.sp16,
                     fontWeight: FontWeight.w500,
                     titleColor: UIColors.text,
@@ -218,7 +218,7 @@ class _AccumulateInformationWidgetState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           UIText(
-            title: "Nhập mã giới thiệu",
+            title: context.enterReferralCode,
             titleSize: UISizes.square.r14,
             fontWeight: FontWeight.w600,
             titleColor: UIColors.primary,
@@ -246,7 +246,7 @@ class _AccumulateInformationWidgetState
           SizedBox(height: UISizes.height.h12),
           UIRichText(
             title:
-                "Mã giới thiệu chỉ được nhập *1 lần duy nhất* cho *1 tài khoản*!",
+                context.referralCodeCanOnlyBeEnteredOncePerAccount,
             titleSize: UISizes.square.r12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,
@@ -259,13 +259,13 @@ class _AccumulateInformationWidgetState
 
   void _onSubmitAccumulate() {
     if (_codeController.text.isEmpty) {
-      ToastUtils.show(context, message: "Vui lòng nhập mã giới thiệu");
+      ToastUtils.show(context, message: context.pleaseEnterReferralCode);
       return;
     }
 
     if (_codeController.text.trim() ==
         widget.bloc.state.accumulate?.referralCode) {
-      ToastUtils.show(context, message: "Vui lòng nhập đúng mã giới thiệu");
+      ToastUtils.show(context, message: context.pleaseEnterCorrectReferralCode);
       return;
     }
 
@@ -275,20 +275,20 @@ class _AccumulateInformationWidgetState
         if (errorMessage == "HistoryAccumulateExisted") {
           ToastUtils.show(
             context,
-            message: "Mã giới thiệu đã được sử dụng.",
+            message: context.referralCodeAlreadyUsed,
           );
         } else {
           ToastUtils.show(
             context,
-            message: "Vui lòng nhập đúng mã giới thiệu.",
+            message: context.pleaseEnterCorrectReferralCode,
           );
         }
       },
       onSuccess: () {
         ToastUtils.show(
           context,
-          title: "Nhập mã giới thiệu thành công",
-          message: "Mã giới thiệu đã được nhập thành công",
+          title: context.enterReferralCodeSuccessful,
+          message: context.referralCodeEnteredSuccessfully,
           bgColor: UIColors.green300,
           prColor: UIColors.green500,
         );
@@ -359,7 +359,7 @@ class _AccumulateInformationWidgetState
                     Column(
                       children: [
                         UIText(
-                          title: "Mã giới thiệu",
+                          title: context.referralCode,
                           titleColor: UIColors.white,
                           titleSize: UISizes.font.sp14,
                         ),
@@ -392,7 +392,7 @@ class _AccumulateInformationWidgetState
                               )).then((_) {
                                 ToastUtils.show(
                                   context,
-                                  title: "Sao chép thành công",
+                                  title: context.copySuccessful,
                                   message:
                                       "Mã giới thiệu (${accumulate.referralCode}) đã được sao chép!",
                                   bgColor: UIColors.green300,
@@ -404,7 +404,7 @@ class _AccumulateInformationWidgetState
                             isEnabled: true,
                             backgroundColor: UIColors.white,
                             child: UIText(
-                              title: "Sao chép",
+                              title: context.copy,
                               titleColor: UIColors.primary,
                               fontWeight: FontWeight.w500,
                             ),
@@ -426,7 +426,7 @@ class _AccumulateInformationWidgetState
     return Column(
       children: [
         UIText(
-          title: "Điểm hiện tại",
+          title: context.currentPoints,
           titleColor: UIColors.title,
           fontWeight: FontWeight.w400,
           titleSize: UISizes.font.sp14,
@@ -462,7 +462,7 @@ class _AccumulateInformationWidgetState
     return Column(
       children: [
         UIText(
-          title: "Mời thành công",
+          title: context.inviteSuccessful,
           titleColor: UIColors.title,
           fontWeight: FontWeight.w400,
           titleSize: UISizes.font.sp14,
@@ -483,7 +483,7 @@ class _AccumulateInformationWidgetState
             ),
             SizedBox(width: UISizes.width.w8),
             UIText(
-              title: "lượt",
+              title: context.turn,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w300,
               titleSize: UISizes.font.sp18,
@@ -498,7 +498,7 @@ class _AccumulateInformationWidgetState
     return Column(
       children: [
         UIText(
-          title: "Đang chờ",
+          title:context.pending,
           titleColor: UIColors.title,
           fontWeight: FontWeight.w400,
           titleSize: UISizes.font.sp14,
@@ -519,7 +519,7 @@ class _AccumulateInformationWidgetState
             ),
             SizedBox(width: UISizes.width.w8),
             UIText(
-              title: "lượt",
+              title: context.turn,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w300,
               titleSize: UISizes.font.sp18,

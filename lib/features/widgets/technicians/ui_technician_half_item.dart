@@ -118,7 +118,7 @@ class UITechnicianHalfItem extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "Massage",
+                        title: context.massage ,
                         fontWeight: FontWeight.w400,
                         titleSize: UISizes.font.sp10,
                         titleColor: UIColors.text,
@@ -157,7 +157,7 @@ class UITechnicianHalfItem extends StatelessWidget {
                       GestureDetector(
                         onTap: onDetailPressed,
                         child: UIText(
-                          title: "Chi tiết",
+                          title: context.details ,
                           fontWeight: FontWeight.w500,
                           titleSize: UISizes.font.sp12,
                           titleColor: UIColors.primaryColor,

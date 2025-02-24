@@ -74,6 +74,7 @@ class CartRepositoryImpl extends CartRepository {
     CartItemOptionEntity option,
   ) async {
     LogUtils.methodIn(message: "_entities.length: ${_entities.length}");
+    //message: context.entitiesLength(_entities.length ),
     final idx = _entities.indexWhere((e) => e.id == entity.id);
     if (idx != -1 && option.uuid != null) {
       await db.deleteCartItem(
@@ -92,6 +93,7 @@ class CartRepositoryImpl extends CartRepository {
   @override
   Future<void> deleteComboFromCart(CartEntity entity) async {
     LogUtils.methodIn(message: "_entities.length: ${_entities.length}");
+    //message: context.entitiesLength(_entities.length ),
     final idx = _entities.indexWhere((e) => e.id == entity.id);
     if (idx != -1) {
       await db.deleteCart(entity.id);

@@ -49,7 +49,8 @@ class UIOrderComboServiceItem extends StatelessWidget {
                 Row(
                   children: [
                     UIText(
-                      title: "${entity.usageTime}p/lần",
+                     title: context.usageTime(entity.usageTime),
+
                       titleColor: UIColors.title,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,

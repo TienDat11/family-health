@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
-import 'package:glasses/domain/entities/service_entity.dart';
-import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -74,7 +71,7 @@ class ComboDetailFooterWidget extends StatelessWidget {
                   ),
                   SizedBox(width: UISizes.width.w4),
                   UIText(
-                    title: "Thêm vào giỏ",
+                    title: context.addToCart,
                     titleColor: UIColors.primary,
                     fontWeight: FontWeight.w500,
                     titleSize: UISizes.font.sp13,
@@ -102,7 +99,7 @@ class ComboDetailFooterWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   UIText(
-                    title: "Chọn gói ngay",
+                    title: context.selectPackageNow,
                     titleColor: UIColors.white,
                     fontWeight: FontWeight.w500,
                     titleSize: UISizes.font.sp13,

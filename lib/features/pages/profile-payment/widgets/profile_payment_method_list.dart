@@ -5,6 +5,7 @@ import 'package:glasses/features/pages/profile-payment/widgets/profile_payment_c
 import 'package:glasses/features/pages/profile-payment/widgets/profile_payment_wallet_item.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
@@ -36,7 +37,7 @@ class ProfilePaymentMethodList extends StatelessWidget {
                 Row(
                   children: [
                     UIText(
-                      title: "Thẻ tín dụng/Ghi nợ",
+                      title: context.creditDebitCard,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w600,
@@ -69,7 +70,7 @@ class ProfilePaymentMethodList extends StatelessWidget {
                 Row(
                   children: [
                     UIText(
-                      title: "Tài khoản ngân hàng",
+                      title: context.bankAccount,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w600,
@@ -101,7 +102,7 @@ class ProfilePaymentMethodList extends StatelessWidget {
                 Row(
                   children: [
                     UIText(
-                      title: "Ví Family Health",
+                      title: context.familyHealthWallet,
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w600,

@@ -16,7 +16,8 @@ class PaymentVoucherDialog extends BaseDialog {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: "${context.voucher} - Gói Affordable",
+               title: context.voucherText(context.voucher),
+
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.text,

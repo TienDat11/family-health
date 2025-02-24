@@ -31,7 +31,7 @@ class TechnicianSucceedOngoingOrderDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Hoàn thành",
+              title: context.completed,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
@@ -39,7 +39,7 @@ class TechnicianSucceedOngoingOrderDialog extends BaseDialog {
             SizedBox(height: UISizes.height.h8),
             UIText(
               title:
-                  "Đơn hàng đã được xác nhận hoàn thành. Tiền sẽ được chuyển về ví của bạn.",
+                  context.orderConfirmedCompletedFundsWillBeTransferredToYourWallet,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -56,7 +56,7 @@ class TechnicianSucceedOngoingOrderDialog extends BaseDialog {
                     style: AppButtonStyle.primaryOutlineButtonStyle,
                     isFullWidth: true,
                     child: UIText(
-                      title: "Về trang chủ",
+                      title: context.backToHome,
                       titleColor: UIColors.primary,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,
@@ -72,7 +72,7 @@ class TechnicianSucceedOngoingOrderDialog extends BaseDialog {
                     isFullWidth: true,
                     backgroundColor: UIColors.primary,
                     child: UIText(
-                      title: "Xem đơn hàng",
+                      title: context.viewOrder,
                       titleColor: UIColors.white,
                       fontWeight: FontWeight.w500,
                     ),

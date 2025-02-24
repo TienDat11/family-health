@@ -27,7 +27,7 @@ class ChooseComboPackageDialog extends BaseDialog {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: "Chọn gói trong Combo",
+              title: context.selectPackageInCombo,
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.text,
@@ -115,7 +115,7 @@ class ChooseComboPackageDialog extends BaseDialog {
                             ),
                             SizedBox(width: UISizes.width.w4),
                             UIText(
-                              title: "Thêm vào giỏ",
+                              title: context.addToCart,
                               titleColor: UIColors.primary,
                               fontWeight: FontWeight.w500,
                               titleSize: UISizes.font.sp13,
@@ -147,7 +147,7 @@ class ChooseComboPackageDialog extends BaseDialog {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             UIText(
-                              title: "Mua ngay",
+                              title: context.buyNow,
                               titleColor: UIColors.white,
                               fontWeight: FontWeight.w500,
                               titleSize: UISizes.font.sp13,
@@ -249,7 +249,8 @@ class ChooseComboPackageDialog extends BaseDialog {
                 ),
                 const Spacer(),
                 UIText(
-                  title: "${bloc.state.entity?.usageTime} phút/lần",
+                  title: context.usageTimeFormatted(
+                      bloc.state.entity?.usageTime as List<int>),
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w400,

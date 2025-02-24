@@ -42,15 +42,14 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
           ),
           SizedBox(height: UISizes.height.h16),
           UIText(
-            title: "Đặt dịch vụ thành công",
+            title: context.setServiceSuccessful,
             titleSize: UISizes.font.sp16,
             fontWeight: FontWeight.w600,
             titleColor: UIColors.text,
           ),
           SizedBox(height: UISizes.height.h16),
           UIText(
-            title:
-                "Bạn đã đặt dịch vụ thành công!\nChúng tôi sẽ gửi thông báo đến bạn khi Kỹ thuật viên sẵn sàng.",
+            title: context.serviceBookingSuccessfulNotification,
             textAlign: TextAlign.center,
             titleColor: UIColors.title,
             titleSize: UISizes.font.sp14,
@@ -62,7 +61,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                 Row(
                   children: [
                     UIText(
-                      title: "Mã số dự thưởng:",
+                      title: context.raffleNumber,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w400,
                       titleColor: UIColors.title,
@@ -70,7 +69,8 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                     const Spacer(),
                     SizedBox(width: UISizes.width.w16),
                     UIText(
-                      title: "#${widget.entity.promotionCode}",
+                      title: context.promotionCode(
+                          widget.entity.promotionCode.toString()),
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.text,
@@ -83,7 +83,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                 Row(
                   children: [
                     UIText(
-                      title: "Ngày quay số dự kiến:",
+                      title: context.expectedDrawDate,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w400,
                       titleColor: UIColors.title,
@@ -113,7 +113,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
               Row(
                 children: [
                   UIText(
-                    title: "Nền tảng phát trực tiếp",
+                    title: context.liveStreamingPlatform,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w400,
                     titleColor: UIColors.title,
@@ -174,7 +174,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                   style: AppButtonStyle.primaryOutlineButtonStyle,
                   isFullWidth: true,
                   child: UIText(
-                    title: "Xem ví quản lý",
+                    title: context.viewManagementWallet,
                     titleColor: UIColors.primary,
                     titleSize: UISizes.font.sp12,
                     fontWeight: FontWeight.w500,
@@ -188,7 +188,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(
-                    title: "Xem hành trình đơn",
+                    title: context.viewOrderJourneyy,
                     titleColor: UIColors.white,
                     fontWeight: FontWeight.w500,
                   ),

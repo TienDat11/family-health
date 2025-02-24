@@ -59,7 +59,7 @@ class _SavingVoucherListPageViewState extends State<SavingVoucherListPageView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: "Nhập mã giảm giá (voucher)",
+                title:context.enterDiscountCodeVoucher,
                 titleColor: UIColors.primary,
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w600,

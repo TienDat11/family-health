@@ -1,5 +1,4 @@
 import 'dart:math';
-
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
@@ -31,7 +30,9 @@ class _WalletFamilyManagementScreenState
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header: const BackTitleHeader(title: "Ví Family Health"),
+      header: BackTitleHeader(
+        title: context.familyHealthWallet,
+      ),
       body: SingleChildScrollView(
         child: Container(
           margin: EdgeInsets.only(top: UISizes.height.h40),
@@ -68,7 +69,7 @@ class _WalletFamilyManagementScreenState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             UIText(
-                              title: "Số dư ví Family Health",
+                              title: context.familyHealthWalletBalance,
                               titleSize: UISizes.font.sp14,
                               titleColor: UIColors.title,
                               fontWeight: FontWeight.w400,
@@ -87,7 +88,7 @@ class _WalletFamilyManagementScreenState
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             UIText(
-                              title: "Số dư khả dụng",
+                              title: context.availableBalance,
                               titleSize: UISizes.font.sp14,
                               titleColor: UIColors.title,
                               fontWeight: FontWeight.w400,
@@ -112,7 +113,7 @@ class _WalletFamilyManagementScreenState
                       isFullWidth: true,
                       backgroundColor: UIColors.primary,
                       child: UIText(
-                        title: "Nạp tiền ngay!",
+                        title: context.topUpNow,
                         titleColor: UIColors.white,
                         fontWeight: FontWeight.w500,
                       ),
@@ -163,7 +164,7 @@ class _WalletFamilyManagementScreenState
               style: AppButtonStyle.primaryOutlineButtonStyle,
               isFullWidth: true,
               child: UIText(
-                title: "Lịch sử giao dịch",
+                title: context.transactionHistory,
                 titleColor: UIColors.primary,
                 titleSize: UISizes.font.sp12,
                 fontWeight: FontWeight.w500,
@@ -180,7 +181,7 @@ class _WalletFamilyManagementScreenState
               isFullWidth: true,
               backgroundColor: UIColors.primary,
               child: UIText(
-                title: "Rút tiền",
+                title: context.withdrawMoney,
                 titleColor: UIColors.white,
                 fontWeight: FontWeight.w500,
               ),
@@ -212,7 +213,7 @@ class _WalletFamilyManagementScreenState
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           UIText(
-            title: "Tỉ lệ hoa hồng giới thiệu khách hàng",
+            title: context.customerReferralCommissionRate,
             titleSize: UISizes.font.sp14,
             titleColor: UIColors.text,
             fontWeight: FontWeight.w600,
@@ -223,7 +224,7 @@ class _WalletFamilyManagementScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Từ 1 - 99 khách hàng",
+                    title: context.from1to99Customers,
                     titleSize: UISizes.font.sp14,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -241,7 +242,7 @@ class _WalletFamilyManagementScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Từ 100 - 249 khách hàng",
+                    title:  context.from100To249Customers,
                     titleSize: UISizes.font.sp14,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -259,7 +260,7 @@ class _WalletFamilyManagementScreenState
               Row(
                 children: [
                   UIText(
-                    title: "Từ 250 khách hàng trở lên",
+                    title:  context.moreCustomers250Or,
                     titleSize: UISizes.font.sp14,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -288,7 +289,7 @@ class _WalletFamilyManagementScreenState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         UIText(
-          title: "Tổng lượt giới thiệu",
+          title: context.totalReferrals,
           titleSize: UISizes.font.sp14,
           titleColor: UIColors.text,
           fontWeight: FontWeight.w600,
@@ -317,7 +318,7 @@ class _WalletFamilyManagementScreenState
                   child: Column(
                     children: [
                       UIText(
-                        title: "Khách hàng",
+                        title: context.client,
                         titleSize: UISizes.font.sp14,
                         titleColor: UIColors.text,
                         fontWeight: FontWeight.w600,
@@ -331,7 +332,7 @@ class _WalletFamilyManagementScreenState
                       ),
                       SizedBox(height: UISizes.height.h12),
                       UIText(
-                        title: "Lượt giới thiệu khách hàng thành công.",
+                        title: context.successfulCustomerReferrals,
                         titleSize: UISizes.font.sp10,
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
@@ -364,7 +365,7 @@ class _WalletFamilyManagementScreenState
                   child: Column(
                     children: [
                       UIText(
-                        title: "Kỹ thuật viên",
+                        title: context.technician,
                         titleSize: UISizes.font.sp14,
                         titleColor: UIColors.text,
                         fontWeight: FontWeight.w600,
@@ -378,7 +379,7 @@ class _WalletFamilyManagementScreenState
                       ),
                       SizedBox(height: UISizes.height.h12),
                       UIText(
-                        title: "Lượt giới thiệu kỹ thuật viên thành công.",
+                        title: context.successfulTechnicianReferrals,
                         titleSize: UISizes.font.sp10,
                         titleColor: UIColors.title,
                         fontWeight: FontWeight.w400,
@@ -416,7 +417,7 @@ class _WalletFamilyManagementScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           UIText(
-            title: "Tổng quan giao dịch",
+            title: context.transactionOverview,
             titleSize: UISizes.font.sp14,
             titleColor: UIColors.text,
             fontWeight: FontWeight.w600,
@@ -440,19 +441,19 @@ class _WalletFamilyManagementScreenState
                   children: [
                     _buildAnnotation(
                       color: UIColors.primary,
-                      title: "Thành công",
+                      title: context.succeed,
                       numOfTimes: 100,
                     ),
                     SizedBox(height: UISizes.height.h16),
                     _buildAnnotation(
                       color: UIColors.cyan500,
-                      title: "Đang xử lý",
+                      title: context.processing,
                       numOfTimes: 100,
                     ),
                     SizedBox(height: UISizes.height.h16),
                     _buildAnnotation(
                       color: UIColors.red500,
-                      title: "Thất bại",
+                      title: context.failed,
                       numOfTimes: 100,
                     )
                   ],
@@ -492,7 +493,8 @@ class _WalletFamilyManagementScreenState
             ),
             SizedBox(height: UISizes.height.h8),
             UIText(
-              title: "$numOfTimes lượt",
+             title: context.numOfTimes(numOfTimes),
+
               titleColor: UIColors.text,
               fontWeight: FontWeight.w500,
               titleSize: UISizes.font.sp14,

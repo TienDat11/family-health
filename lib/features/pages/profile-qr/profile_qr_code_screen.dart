@@ -81,7 +81,7 @@ class _ProfileQrCodeScreenState extends State<ProfileQrCodeScreen> {
                       ),
                       SizedBox(height: UISizes.height.h4),
                       UIText(
-                        title: "Kỹ thuật viên Massage",
+                        title: context.massageTechnician,
                         titleColor: UIColors.white,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w400,
@@ -114,7 +114,7 @@ class _ProfileQrCodeScreenState extends State<ProfileQrCodeScreen> {
                           SvgPicture.asset(UISvgs.qrDownloadSvg),
                           SizedBox(width: UISizes.width.w4),
                           UIText(
-                            title: "Tải xuống mã QR",
+                            title:context.downloadQRCode,
                             titleColor: UIColors.primary,
                             titleSize: UISizes.font.sp12,
                             fontWeight: FontWeight.w500,
@@ -135,7 +135,7 @@ class _ProfileQrCodeScreenState extends State<ProfileQrCodeScreen> {
                           SvgPicture.asset(UISvgs.qrScanSvg),
                           SizedBox(width: UISizes.width.w4),
                           UIText(
-                            title: "Quét mã QR",
+                            title: context.scanQRCode,
                             titleColor: UIColors.white,
                             fontWeight: FontWeight.w500,
                           ),

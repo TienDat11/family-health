@@ -26,12 +26,12 @@ class HomePromotionList extends StatelessWidget {
           child: _buildTitle(context),
         ),
         SizedBox(height: UISizes.height.h12),
-        _buildContent(),
+        _buildContent(context),
       ],
     );
   }
 
-  Widget _buildContent() {
+  Widget _buildContent(BuildContext context) {
     if (isInitialLoading) {
       return SizedBox(
         height: UISizes.height.h190,
@@ -79,7 +79,7 @@ class HomePromotionList extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
         alignment: Alignment.center,
         child: UIText(
-          title: "Rất tiếc, hiện không có dữ liệu nào phù hợp.",
+          title: context.sorryNoMatchingDataAvailable,
           titleColor: UIColors.text,
           titleSize: UISizes.font.sp14,
         ),
@@ -93,7 +93,7 @@ class HomePromotionList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         UIText(
-          title: "Khuyến mãi/Chương trình ưu đãi",
+          title: context.promotionOrDiscountProgram,
           titleSize: UISizes.font.sp14,
           fontWeight: FontWeight.w600,
           titleColor: UIColors.text,

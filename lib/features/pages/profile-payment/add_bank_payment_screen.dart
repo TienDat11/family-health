@@ -1,7 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
-import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
@@ -23,7 +22,9 @@ class _AddBankPaymentScreenState extends State<AddBankPaymentScreen> {
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header: const BackTitleHeader(title: "Thêm ngân hàng"),
+      header:  BackTitleHeader(
+        title: context.addBank,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(UISizes.square.r16),
         child: Wrap(
@@ -76,7 +77,7 @@ class _AddBankPaymentScreenState extends State<AddBankPaymentScreen> {
                 ),
                 SizedBox(width: UISizes.square.r8),
                 UIText(
-                  title: "Đặt làm tài khoản thanh toán mặc định",
+                  title: context.setAsDefaultPaymentAccount,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
@@ -90,7 +91,7 @@ class _AddBankPaymentScreenState extends State<AddBankPaymentScreen> {
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,
                 child: UIText(
-                  title: "Xác nhận thêm",
+                  title: context.addNewConfirm,
                   titleColor: UIColors.white,
                   fontWeight: FontWeight.w500,
                 ),

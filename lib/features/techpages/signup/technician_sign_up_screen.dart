@@ -147,7 +147,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     return Column(
       children: [
         UIText(
-          title: 'TRỞ THÀNH KỸ THUẬT VIÊN FAMILY HEALTH',
+          title: context.becomeFamilyHealthTechnician,
           titleColor: UIColors.primary,
           titleSize: UISizes.font.sp17,
           fontWeight: FontWeight.w700,
@@ -157,7 +157,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
           alignment: Alignment.centerLeft,
           child: UIText(
             titleSize: UISizes.font.sp15,
-            title: "Ảnh bản thân",
+            title: context.profilePicture,
             titleColor: UIColors.title,
             fontWeight: FontWeight.w700,
           ),
@@ -206,7 +206,8 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                           ),
                           alignment: Alignment.center,
                           child: UIText(
-                            title: "+${profileImages.length - 5}",
+                            title: context
+                                .extraProfileImages(profileImages.length - 5),
                             titleColor: UIColors.white,
                             fontWeight: FontWeight.w700,
                             titleSize: UISizes.font.sp24,
@@ -242,7 +243,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
           alignment: Alignment.centerLeft,
           child: UIText(
             titleSize: UISizes.font.sp15,
-            title: "Lưu ý:",
+            title: context.note,
             titleColor: UIColors.red400,
             fontWeight: FontWeight.w400,
           ),
@@ -251,8 +252,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
           alignment: Alignment.centerLeft,
           child: UIText(
             titleSize: UISizes.font.sp15,
-            title:
-                "- Không đăng ảnh ảo, hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc",
+            title: context.noSelfPhoto,
             titleColor: UIColors.red400,
             fontWeight: FontWeight.w400,
           ),
@@ -261,7 +261,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
           alignment: Alignment.centerLeft,
           child: UIText(
             titleSize: UISizes.font.sp15,
-            title: "- Kích thước ảnh không quá 5Mb",
+            title: context.imageSizeLimit5MB,
             titleColor: UIColors.red400,
             fontWeight: FontWeight.w400,
           ),
@@ -318,7 +318,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                 runSpacing: UISizes.height.h8,
                 children: [
                   UIRequiredText(
-                    title: "Năm sinh",
+                    title: context.birthYear,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
@@ -343,7 +343,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                 runSpacing: UISizes.height.h8,
                 children: [
                   UIRequiredText(
-                    title: "Giới tính",
+                    title: context.gender,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
@@ -382,7 +382,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
           runSpacing: UISizes.height.h8,
           children: [
             UIRequiredText(
-              title: "Email",
+              title: context.email,
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
@@ -404,7 +404,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
           runSpacing: UISizes.height.h8,
           children: [
             UIText(
-              title: "Mô tả bản thân",
+              title: context.yourselfDescription,
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
@@ -420,7 +420,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
           alignment: Alignment.centerLeft,
           child: UIText(
             titleSize: UISizes.font.sp15,
-            title: "Địa chỉ hiện tại",
+            title: context.currentAddress,
             titleColor: UIColors.title,
             fontWeight: FontWeight.w700,
           ),
@@ -433,7 +433,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                 runSpacing: UISizes.height.h8,
                 children: [
                   UIRequiredText(
-                    title: "Tỉnh/Thành phố",
+                    title: context.provinceOrCity,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
@@ -456,7 +456,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                 runSpacing: UISizes.height.h8,
                 children: [
                   UIRequiredText(
-                    title: "Quận/Huyện",
+                    title: context.districtOrCounty,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
@@ -483,7 +483,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                 runSpacing: UISizes.height.h8,
                 children: [
                   UIRequiredText(
-                    title: "Phường/Xã",
+                    title: context.wardOrCommune,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
@@ -506,7 +506,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                 runSpacing: UISizes.height.h8,
                 children: [
                   UIRequiredText(
-                    title: "Địa chỉ cụ thể",
+                    title: context.specificAddress,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
@@ -546,7 +546,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
         Align(
           alignment: Alignment.centerLeft,
           child: UIText(
-            title: "Ảnh CCCD",
+            title: context.citizenIdImage,
             titleSize: UISizes.font.sp15,
             titleColor: UIColors.title,
             fontWeight: FontWeight.w700,
@@ -639,8 +639,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
           alignment: Alignment.centerLeft,
           child: UIText(
             titleSize: UISizes.font.sp15,
-            title:
-                "Vui lòng tải lên 2 hình ảnh mặt trước và sau thẻ căn cước công dân của bạn.",
+            title: context.citizenIdHint,
             titleColor: UIColors.gray400,
             fontWeight: FontWeight.w400,
           ),
@@ -769,7 +768,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
         _bloc.state.backCccdImage == null) {
       ToastUtils.show(
         context,
-        message: "Vui lòng thêm hình ảnh căn cước công dân.",
+        message: context.pleaseAddIDCardImage,
       );
       return;
     }
@@ -777,7 +776,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     if (_bloc.state.profileImages.isEmpty) {
       ToastUtils.show(
         context,
-        message: "Vui lòng thêm hình ảnh bản thân.",
+        message: context.pleaseAddSelfImage,
       );
       return;
     }
@@ -817,14 +816,17 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
   }
 
   void onRegisterFailure() {
-    ToastUtils.show(context, message: "Đăng kí tài khoản thất bại");
+    ToastUtils.show(
+      context,
+      message: context.accountRegistrationFailed,
+    );
   }
 
   void onRegisterSuccess(String id) {
     ToastUtils.show(
       context,
-      title: "Đăng kí tài khoản thành công",
-      message: "Đăng kí thành công, tiếp tục tiến hành xác thực tài khoản.",
+      title: context.accountRegistrationSuccessful,
+      message: context.registrationSuccessfulPleaseProceedToAccountVerification,
       bgColor: UIColors.green300,
       prColor: UIColors.green500,
     );
@@ -929,7 +931,10 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
 
   void onDistrictSelectFieldPressed() {
     if (_bloc.state.province == null) {
-      ToastUtils.show(context, message: "Vui lòng chọn Tỉnh/Thành phố.");
+      ToastUtils.show(
+        context,
+        message: context.pleaseSelectProvinceOrCity,
+      );
       return;
     }
     AddressDialog(
@@ -950,11 +955,17 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
 
   void onWardSelectFieldPressed() {
     if (_bloc.state.province == null) {
-      ToastUtils.show(context, message: "Vui lòng chọn Tỉnh/Thành phố.");
+      ToastUtils.show(
+        context,
+        message: context.pleaseSelectProvinceOrCity,
+      );
       return;
     }
     if (_bloc.state.district == null) {
-      ToastUtils.show(context, message: "Vui lòng chọn Quận/Huyện.");
+      ToastUtils.show(
+        context,
+        message: context.pleaseSelectDistrictOrCounty,
+      );
       return;
     }
     AddressDialog(
@@ -977,7 +988,9 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
 
   @override
   void onProvinceConfirm(ProvinceModel? province) {
-    LogUtils.methodIn(message: "${province?.name}");
+    LogUtils.methodIn(
+      message: context.provinceName(province!.name),
+    );
     if (province?.name == null || province!.name.isEmpty) {
       return;
     }

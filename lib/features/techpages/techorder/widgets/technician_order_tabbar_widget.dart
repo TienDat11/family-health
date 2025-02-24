@@ -152,7 +152,7 @@ class OrderTabItem extends StatelessWidget {
   String _statusTitle(BuildContext context) {
     return switch (status) {
       OrderStatus.all => context.all,
-      OrderStatus.ordered => "Chờ xác nhận",
+      OrderStatus.ordered => context.pendingConfirmation,
       OrderStatus.received => context.received,
       OrderStatus.prepare => context.prepare,
       OrderStatus.progress => context.inProgress,

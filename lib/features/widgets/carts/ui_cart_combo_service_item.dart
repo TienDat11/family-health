@@ -46,7 +46,8 @@ class UiCartComboServiceItem extends StatelessWidget {
                 ),
                 SizedBox(height: UISizes.height.h4),
                 UIText(
-                  title: "${entity.usageTime}p/lần",
+                  title: context.usageTime(entity.usageTime),
+
                   titleColor: UIColors.title,
                   titleSize: UISizes.font.sp12,
                   fontWeight: FontWeight.w500,
