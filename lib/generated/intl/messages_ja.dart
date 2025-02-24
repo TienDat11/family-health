@@ -20,7 +20,7 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ja';
 
-  static String m0(file) => "\$${file} をカートに追加しました。";
+  static String m0(file) => "${file} をカートに追加しました。";
 
   static String m1(distance, price) =>
       "${distance}以上離れた技術者には追加料金として${price}がかかります";
@@ -31,55 +31,55 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m3(tel03) =>
       "登録するために、電話番号\n******${tel03} に送信されたOTPコードを入力してください。";
 
-  static String m4(file) => "_entities.length: \$${file}";
+  static String m4(file) => "_entities.length: ${file}";
 
-  static String m5(file) => "\$${file} (320)";
+  static String m5(file) => "${file} (320)";
 
   static String m6(field) => "入力してください ${field}。";
 
-  static String m7(file) => "+\$${file}";
+  static String m7(file) => "+${file}";
 
-  static String m8(file) => "こんにちは、\$${file}";
+  static String m8(file) => "こんにちは、${file}";
 
-  static String m9(monday, friday) => "\$${monday} - \$${friday}";
+  static String m9(monday, friday) => "${monday} - ${friday}";
 
-  static String m10(file) => "\$${file}";
+  static String m10(file) => "${file}";
 
   static String m11(numOfItems) => "${numOfItems} 個が使用されました";
 
   static String m12(time) => "${time} 分:";
 
-  static String m13(field) => "x\$${field}";
+  static String m13(field) => "x${field}";
 
-  static String m14(file) => "数量: \$${file}";
+  static String m14(file) => "数量: ${file}";
 
   static String m15(numOfReviews) => "${numOfReviews} 件のレビュー";
 
   static String m16(numOfServices) => "${numOfServices} サービス";
 
-  static String m17(file) => "\$${file} 回";
+  static String m17(file) => "${file} 回";
 
-  static String m18(file) => "\$${file}:";
+  static String m18(file) => "${file}:";
 
-  static String m19(file) => "\$${file}%";
+  static String m19(file) => "${file}%";
 
-  static String m20(file) => "\$${file}%";
+  static String m20(file) => "${file}%";
 
-  static String m21(file) => "#\$${file}";
+  static String m21(file) => "#${file}";
 
-  static String m22(file) => "\$${file}";
+  static String m22(file) => "${file}";
 
-  static String m23(file) => "\$${file}";
+  static String m23(file) => "${file}";
 
-  static String m24(file) => "x\$${file}";
+  static String m24(file) => "x${file}";
 
-  static String m25(file) => "x\$${file}";
+  static String m25(file) => "x${file}";
 
-  static String m26(file) => "\$${file}";
+  static String m26(file) => "${file}";
 
-  static String m27(file1, file2) => "\$${file1}/\$${file2}";
+  static String m27(file1, file2) => "${file1}/${file2}";
 
-  static String m28(file) => "\$${file}:";
+  static String m28(file) => "${file}:";
 
   static String m29(field) => "送信済み ${field}";
 
@@ -87,25 +87,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m31(field) => "${field}分前に送信";
 
-  static String m32(file1, file2) => "\$${file1} \$${file2}";
+  static String m32(file1, file2) => "${file1} ${file2}";
 
-  static String m33(file) => "\$${file}:";
+  static String m33(file) => "${file}:";
 
-  static String m34(file) => "\$${file}:";
+  static String m34(file) => "${file}:";
 
-  static String m35(file) => "ステータス::: \$${file}";
+  static String m35(file) => "ステータス::: ${file}";
 
-  static String m36(file) => "\$${file} をカートに更新しました。";
+  static String m36(file) => "${file} をカートに更新しました。";
 
-  static String m37(file) => "\$${file} 分/回";
+  static String m37(file) => "${file} 分/回";
 
-  static String m38(file) => "\$${file} 分/回";
+  static String m38(file) => "${file} 分/回";
 
   static String m39(numOfMoney) => "${numOfMoney} đ";
 
-  static String m40(file) => "\$${file} - お得なパッケージ";
+  static String m40(file) => "${file} - お得なパッケージ";
 
-  static String m41(saturday, sunday) => "\$${saturday}, \$${sunday}";
+  static String m41(saturday, sunday) => "${saturday}, ${sunday}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{

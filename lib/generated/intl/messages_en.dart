@@ -20,7 +20,7 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(file) => "\$${file} has been added to the cart.";
+  static String m0(file) => "${file} has been added to the cart.";
 
   static String m1(distance, price) =>
       "For technicians more than ${distance} away, an additional charge of ${price} will be applied";
@@ -31,55 +31,55 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m3(tel03) =>
       "Enter the OTP Code sent to your phone number\n******${tel03} to register.";
 
-  static String m4(file) => "_entities.length: \$${file}";
+  static String m4(file) => "_entities.length: ${file}";
 
-  static String m5(file) => "\$${file} (320)";
+  static String m5(file) => "${file} (320)";
 
   static String m6(field) => "Please enter ${field}.";
 
-  static String m7(file) => "+\$${file}";
+  static String m7(file) => "+${file}";
 
-  static String m8(file) => "Hi, \$${file}";
+  static String m8(file) => "Hi, ${file}";
 
-  static String m9(monday, friday) => "\$${monday} - \$${friday}";
+  static String m9(monday, friday) => "${monday} - ${friday}";
 
-  static String m10(file) => "\$${file}";
+  static String m10(file) => "${file}";
 
   static String m11(numOfItems) => "${numOfItems} used";
 
   static String m12(time) => "${time} minutes:";
 
-  static String m13(field) => "x\$${field}";
+  static String m13(field) => "x${field}";
 
-  static String m14(file) => "Qty: \$${file}";
+  static String m14(file) => "Qty: ${file}";
 
   static String m15(numOfReviews) => "${numOfReviews} reviews";
 
   static String m16(numOfServices) => "${numOfServices} services";
 
-  static String m17(file) => "\$${file} times";
+  static String m17(file) => "${file} times";
 
-  static String m18(file) => "\$${file}:";
+  static String m18(file) => "${file}:";
 
-  static String m19(file) => "\$${file}%";
+  static String m19(file) => "${file}%";
 
-  static String m20(file) => "\$${file}%";
+  static String m20(file) => "${file}%";
 
-  static String m21(file) => "#\$${file}";
+  static String m21(file) => "#${file}";
 
-  static String m22(file) => "\$${file}";
+  static String m22(file) => "${file}";
 
-  static String m23(file) => "\$${file}";
+  static String m23(file) => "${file}";
 
-  static String m24(file) => "x\$${file}";
+  static String m24(file) => "x${file}";
 
-  static String m25(file) => "x\$${file}";
+  static String m25(file) => "x${file}";
 
-  static String m26(file) => "\$${file}";
+  static String m26(file) => "${file}";
 
-  static String m27(file1, file2) => "\$${file1}/\$${file2}";
+  static String m27(file1, file2) => "${file1}/${file2}";
 
-  static String m28(file) => "\$${file}:";
+  static String m28(file) => "${file}:";
 
   static String m29(field) => "Sent ${field}";
 
@@ -87,25 +87,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m31(field) => "Sent ${field} minutes ago";
 
-  static String m32(file1, file2) => "\$${file1} \$${file2}";
+  static String m32(file1, file2) => "${file1} ${file2}";
 
-  static String m33(file) => "\$${file}:";
+  static String m33(file) => "${file}:";
 
-  static String m34(file) => "\$${file}:";
+  static String m34(file) => "${file}:";
 
-  static String m35(file) => "Status::: \$${file}";
+  static String m35(file) => "Status::: ${file}";
 
-  static String m36(file) => "\$${file} has been updated in the cart.";
+  static String m36(file) => "${file} has been updated in the cart.";
 
-  static String m37(file) => "\$${file} min/time";
+  static String m37(file) => "${file} min/time";
 
-  static String m38(file) => "\$${file} minutes/time";
+  static String m38(file) => "${file} minutes/time";
 
   static String m39(numOfMoney) => "${numOfMoney} đ";
 
-  static String m40(file) => "\$${file} - Affordable Package";
+  static String m40(file) => "${file} - Affordable Package";
 
-  static String m41(saturday, sunday) => "\$${saturday}, \$${sunday}";
+  static String m41(saturday, sunday) => "${saturday}, ${sunday}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
