@@ -58,6 +58,7 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
   final List<PageRouteInfo<dynamic>> technicianRoutes = [
     const TechnicianHomeRoute(),
     const TechnicianOrderRoute(),
+    const ChatRoute(),
     const ProfileRoute()
   ];
 
@@ -97,6 +98,11 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
                   activeIcon: SvgPicture.asset(UISvgs.bagOnSvg),
                   icon: SvgPicture.asset(UISvgs.bagOffSvg),
                   label: context.orders,
+                ),
+                BottomNavigationBarItem(
+                  activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
+                  icon: SvgPicture.asset(UISvgs.chatOffSvg),
+                  label: context.chat,
                 ),
                 BottomNavigationBarItem(
                   activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),

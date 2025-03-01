@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:glasses/domain/entities/chat_list_item_entity.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/chat/widgets/chat_user_avatar.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:intl/intl.dart';
 
 class ChatListItem extends StatefulWidget {
-  final ChatListItemEntity chatListItemEntity;
-  final Function(String id) onDeleted;
+  final ChatListItemEntity entity;
   final Function(ChatListItemEntity chatListItemEntity) onTap;
   const ChatListItem({
     super.key,
-    required this.chatListItemEntity,
-    required this.onDeleted,
+    required this.entity,
     required this.onTap,
   });
 
@@ -21,8 +23,24 @@ class ChatListItem extends StatefulWidget {
 }
 
 class _ChatListItemState extends State<ChatListItem> {
+  late String? profileId;
+  late StorageRepository storage;
+  @override
+  void initState() {
+    storage = featureLocator.get();
+    profileId = storage.getProfileId();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
+    ChatUserEntity? receiver;
+    int idx = widget.entity.users.indexWhere((e) {
+      return e.id != profileId;
+    });
+    if (idx != -1) {
+      receiver = widget.entity.users.elementAt(idx);
+    }
     return Container(
       color: UIColors.white,
       padding: EdgeInsets.symmetric(
@@ -34,15 +52,15 @@ class _ChatListItemState extends State<ChatListItem> {
           Expanded(
             child: Row(
               children: [
-                _buildAvatar(),
+                _buildAvatar(receiver: receiver),
                 SizedBox(width: UISizes.width.w12),
-                Expanded(child: _buildChatInfo(context)),
+                Expanded(child: _buildChatInfo(context, receiver: receiver)),
                 SizedBox(width: UISizes.width.w12),
               ],
             ),
           ),
           Visibility(
-            visible: !widget.chatListItemEntity.isRead,
+            visible: false,
             child: _buildActiveIcon(),
           ),
         ],
@@ -50,40 +68,37 @@ class _ChatListItemState extends State<ChatListItem> {
     );
   }
 
-  Widget _buildAvatar() {
+  Widget _buildAvatar({ChatUserEntity? receiver}) {
     return Stack(
       alignment: Alignment.bottomRight,
       children: [
-        CircleAvatar(
-          radius: UISizes.width.w24,
-          backgroundColor: UIColors.white,
-          backgroundImage: NetworkImage(
-            widget.chatListItemEntity.profileImageUrl,
-          ),
+        ChatUserAvatar(
+          avatarUrl: receiver?.avatar,
+          fullName: receiver?.fullName ?? "A",
         ),
-        Visibility(
-          visible: widget.chatListItemEntity.isOnline,
-          child: CircleAvatar(
-            radius: UISizes.width.w6,
-            backgroundColor: UIColors.white,
-            child: CircleAvatar(
-              radius: UISizes.width.w4,
-              backgroundColor: UIColors.green400,
-            ),
-          ),
-        )
+        // Visibility(
+        //   visible: widget.chatListItemEntity.isOnline,
+        //   child: CircleAvatar(
+        //     radius: UISizes.width.w6,
+        //     backgroundColor: UIColors.white,
+        //     child: CircleAvatar(
+        //       radius: UISizes.width.w4,
+        //       backgroundColor: UIColors.green400,
+        //     ),
+        //   ),
+        // )
       ],
     );
   }
 
-  Widget _buildChatInfo(BuildContext context) {
+  Widget _buildChatInfo(BuildContext context, {ChatUserEntity? receiver}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         UIText(
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          title: widget.chatListItemEntity.senderName,
+          title: receiver?.fullName ?? Constants.kEmpty,
           fontWeight: FontWeight.w600,
           titleSize: UISizes.font.sp16,
         ),
@@ -91,23 +106,23 @@ class _ChatListItemState extends State<ChatListItem> {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Flexible(
-              child: UIText(
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                titleColor: UIColors.title,
-                title: widget.chatListItemEntity.message,
-                fontWeight: widget.chatListItemEntity.isRead
-                    ? FontWeight.w400
-                    : FontWeight.w600,
-                titleSize: UISizes.font.sp14,
-              ),
-            ),
+            // Flexible(
+            //   child: UIText(
+            //     maxLines: 1,
+            //     overflow: TextOverflow.ellipsis,
+            //     titleColor: UIColors.title,
+            //     title: widget.chatListItemEntity.message,
+            //     fontWeight: widget.chatListItemEntity.isRead
+            //         ? FontWeight.w400
+            //         : FontWeight.w600,
+            //     titleSize: UISizes.font.sp14,
+            //   ),
+            // ),
             SizedBox(width: UISizes.width.w2),
             UIText(
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              title: formatDateTime(context, widget.chatListItemEntity.time),
+              title: formatDateTime(context, widget.entity.updatedAt),
               titleColor: UIColors.hint,
               fontWeight: FontWeight.w400,
               fontStyle: FontStyle.italic,

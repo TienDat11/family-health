@@ -1,19 +1,27 @@
 class ChatListItemEntity {
   final String id;
-  final String senderName;
-  final String message;
-  final DateTime time;
-  final bool isRead;
-  final bool isOnline;
-  final String profileImageUrl;
+  final String status;
+  final List<ChatUserEntity> users;
+  final DateTime updatedAt;
 
   ChatListItemEntity({
     required this.id,
-    required this.senderName,
-    required this.message,
-    required this.time,
-    this.isRead = false,
-    this.isOnline = false,
-    required this.profileImageUrl,
+    required this.status,
+    this.users = const [],
+    required this.updatedAt,
+  });
+}
+
+class ChatUserEntity {
+  final String id;
+  final String fullName;
+  final String username;
+  final String? avatar;
+
+  ChatUserEntity({
+    required this.id,
+    required this.fullName,
+    required this.username,
+    this.avatar,
   });
 }

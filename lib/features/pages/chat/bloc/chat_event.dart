@@ -9,7 +9,7 @@ class OnSearch extends ChatEvent {
   OnSearch({required this.keyword});
 }
 
-class OnDeleteConversation extends ChatEvent {
-  final String conversationId;
-  OnDeleteConversation({required this.conversationId});
+class OnDeleteRoom extends ChatEvent {
+  final String roomId;
+  OnDeleteRoom({required this.roomId});
 }

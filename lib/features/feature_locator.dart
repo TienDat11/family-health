@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/domain_locator.dart';
+import 'package:glasses/features/common/languages/language_bloc.dart';
 import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/chat/bloc/chat_bloc.dart';
@@ -123,7 +124,7 @@ void setupFeatureLocator() {
     ),
   );
 
-  featureLocator.registerFactory<ChatBloc>(
+  featureLocator.registerCachedFactory<ChatBloc>(
     () => ChatBloc(
       fetchChatListUseCase: domainLocator(),
       deleteConversationUseCase: domainLocator(),
@@ -242,6 +243,12 @@ void setupFeatureLocator() {
       fetchReferralCode: domainLocator(),
       localStorage: dataLocator(),
       addReferralCode: domainLocator(),
+    );
+  });
+
+  featureLocator.registerCachedFactory<LanguageBloc>(() {
+    return LanguageBloc(
+      storage: dataLocator(),
     );
   });
 }

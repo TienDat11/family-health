@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/common/languages/language_bloc.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -17,6 +18,7 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/generated/l10n.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'splash_screen_mixin.dart';
 
@@ -31,10 +33,12 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SplashScreenMixin, WidgetsBindingObserver {
   late SplashBloc _bloc;
+  late LanguageBloc _languageBloc;
   @override
   void initState() {
     super.initState();
     _bloc = featureLocator();
+    _languageBloc = featureLocator();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(SplashInitialEvent(
         onInitialSuccess: onNavigateToMainScreen,
@@ -60,78 +64,92 @@ class _SplashScreenState extends State<SplashScreen>
         child: SafeArea(
           child: Stack(
             children: [
-              Positioned(
-                top: UISizes.height.h16,
-                right: UISizes.width.w8,
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton2(
-                    customButton: Container(
-                      height: 40,
-                      width: UISizes.width.w94,
-                      padding: EdgeInsets.symmetric(
-                        vertical: UISizes.height.h4,
-                        horizontal: UISizes.width.w8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: UIColors.white,
-                        borderRadius: BorderRadius.circular(UISizes.square.r8),
-                      ),
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(
-                            MenuItems.items.first.icon,
-                            width: UISizes.square.r24,
-                            height: UISizes.square.r24,
+              BlocBuilder<LanguageBloc, LanguageState>(
+                builder: (context, state) {
+                  MenuItem selectedItem = MenuItems.items.firstWhere(
+                    (e) => e.locale == state.locale,
+                    orElse: () => MenuItems.vi,
+                  );
+                  return Positioned(
+                    top: UISizes.height.h16,
+                    right: UISizes.width.w8,
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton2(
+                        customButton: Container(
+                          height: 40,
+                          width: UISizes.width.w94,
+                          padding: EdgeInsets.symmetric(
+                            vertical: UISizes.height.h4,
+                            horizontal: UISizes.width.w8,
                           ),
-                          SizedBox(width: UISizes.width.w8),
-                          Expanded(
-                            child: UIText(
-                              title: MenuItems.items.first.title,
-                              titleSize: UISizes.font.sp14,
-                            ),
+                          decoration: BoxDecoration(
+                            color: UIColors.white,
+                            borderRadius:
+                                BorderRadius.circular(UISizes.square.r8),
                           ),
-                          RotatedBox(
-                            quarterTurns: 1,
-                            child: Container(
-                              width: UISizes.square.r24,
-                              height: UISizes.square.r24,
-                              padding: EdgeInsets.all(UISizes.square.r4),
-                              child: SvgPicture.asset(
-                                UISvgs.arrowRightSvg,
-                                colorFilter: ColorFilter.mode(
-                                  UIColors.text,
-                                  BlendMode.srcIn,
+                          child: Row(
+                            children: [
+                              SvgPicture.asset(
+                                selectedItem.icon,
+                                width: UISizes.square.r24,
+                                height: UISizes.square.r24,
+                              ),
+                              SizedBox(width: UISizes.width.w8),
+                              Expanded(
+                                child: UIText(
+                                  title: selectedItem.title,
+                                  titleSize: UISizes.font.sp14,
                                 ),
                               ),
+                              RotatedBox(
+                                quarterTurns: 1,
+                                child: Container(
+                                  width: UISizes.square.r24,
+                                  height: UISizes.square.r24,
+                                  padding: EdgeInsets.all(UISizes.square.r4),
+                                  child: SvgPicture.asset(
+                                    UISvgs.arrowRightSvg,
+                                    colorFilter: ColorFilter.mode(
+                                      UIColors.text,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        items: [
+                          ...MenuItems.items.map(
+                            (item) => DropdownMenuItem<MenuItem>(
+                              value: item,
+                              child: MenuItems.buildItem(item),
                             ),
                           ),
                         ],
-                      ),
-                    ),
-                    items: [
-                      ...MenuItems.items.map(
-                        (item) => DropdownMenuItem<MenuItem>(
-                          value: item,
-                          child: MenuItems.buildItem(item),
+                        onChanged: (MenuItem? value) {
+                          if (value != null) {
+                            _languageBloc
+                                .add(LanguageChanged(locale: value.locale));
+                          }
+                        },
+                        dropdownStyleData: DropdownStyleData(
+                          width: UISizes.width.w94,
+                          decoration: BoxDecoration(
+                            color: UIColors.white,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          offset: const Offset(0, -4),
+                        ),
+                        menuItemStyleData: MenuItemStyleData(
+                          customHeights: [
+                            ...List<double>.filled(MenuItems.items.length, 40),
+                          ],
                         ),
                       ),
-                    ],
-                    onChanged: (value) {},
-                    dropdownStyleData: DropdownStyleData(
-                      width: UISizes.width.w94,
-                      decoration: BoxDecoration(
-                        color: UIColors.white,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      offset: const Offset(0, -4),
                     ),
-                    menuItemStyleData: MenuItemStyleData(
-                      customHeights: [
-                        ...List<double>.filled(MenuItems.items.length, 40),
-                      ],
-                    ),
-                  ),
-                ),
+                  );
+                },
               ),
               Column(
                 children: [
@@ -273,7 +291,7 @@ class MenuItem {
 }
 
 abstract class MenuItems {
-  static const List<MenuItem> items = [vi, en, ko];
+  static const List<MenuItem> items = [vi, en, ko, ja, cn];
 
   static const vi = MenuItem(
     title: 'VI',
@@ -289,6 +307,16 @@ abstract class MenuItems {
     title: 'KO',
     icon: UISvgs.ko,
     locale: Locale('ko'),
+  );
+  static const ja = MenuItem(
+    title: 'JA',
+    icon: UISvgs.ja,
+    locale: Locale('ja'),
+  );
+  static const cn = MenuItem(
+    title: 'ZH',
+    icon: UISvgs.cn,
+    locale: Locale('zh'),
   );
 
   static Widget buildItem(MenuItem item) {

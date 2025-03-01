@@ -26,5 +26,8 @@ class ChatState extends BaseBlocState {
 }
 
 class InitialState extends ChatState {
-  InitialState({super.chatList = const []});
+  InitialState({
+    super.chatList = const [],
+    super.isInitialLoading = true,
+  });
 }

@@ -1,4 +1,5 @@
 {
+  "@@locale": "en",
   "login": "Login",
   "register": "Register",
   "whoAreYou": "Who are you?",
