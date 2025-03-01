@@ -1,0 +1,695 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a zh locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'zh';
+
+  static String m0(file) => "${file} 已添加到购物车。";
+
+  static String m1(distance, price) => "技师距离超过 ${distance} 时，将额外收取 ${price}。";
+
+  static String m2(percent) => "对于预订单（提前 3 天以上），需要支付订单总额的 ${percent} 作为定金。";
+
+  static String m3(tel03) => "请输入发送到您的手机号\n******${tel03} 的 OTP 代码以完成注册。";
+
+  static String m4(file) => "_entities.length: ${file}";
+
+  static String m5(file) => "${file} (320)";
+
+  static String m6(field) => "请输入 ${field}。";
+
+  static String m7(file) => "+${file}";
+
+  static String m8(file) => "您好，${file}";
+
+  static String m9(monday, friday) => "${monday} - ${friday}";
+
+  static String m10(file) => "${file}";
+
+  static String m11(numOfItems) => "已使用 ${numOfItems} 个";
+
+  static String m12(time) => "${time} 分钟：";
+
+  static String m13(field) => "x${field}";
+
+  static String m14(file) => "数量：${file}";
+
+  static String m15(numOfReviews) => "${numOfReviews} 条评价";
+
+  static String m16(numOfServices) => "已选 ${numOfServices} 个服务";
+
+  static String m17(file) => "${file} 次";
+
+  static String m18(file) => "${file}：";
+
+  static String m19(file) => "${file}%";
+
+  static String m20(file) => "${file}%";
+
+  static String m21(file) => "#${file}";
+
+  static String m22(file) => "${file}";
+
+  static String m23(file) => "${file}";
+
+  static String m24(file) => "x${file}";
+
+  static String m25(file) => "x${file}";
+
+  static String m26(file) => "${file}";
+
+  static String m27(file1, file2) => "${file1}/${file2}";
+
+  static String m28(file) => "${file}：";
+
+  static String m29(field) => "发送于 ${field}";
+
+  static String m30(field) => "${field} 小时前发送";
+
+  static String m31(field) => "${field} 分钟前发送";
+
+  static String m32(file1, file2) => "${file1} ${file2}";
+
+  static String m33(file) => "${file}：";
+
+  static String m34(file) => "${file}：";
+
+  static String m35(file) => "状态::: ${file}";
+
+  static String m36(file) => "${file} 已更新到购物车。";
+
+  static String m37(file) => "${file} 分钟/次";
+
+  static String m38(file) => "${file} 分钟/次";
+
+  static String m39(numOfMoney) => "${numOfMoney} đ";
+
+  static String m40(file) => "${file} - 超值套餐";
+
+  static String m41(saturday, sunday) => "${saturday}, ${sunday}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "account": MessageLookupByLibrary.simpleMessage("账户"),
+        "accountRegistrationFailed":
+            MessageLookupByLibrary.simpleMessage("账户注册失败"),
+        "accountRegistrationSuccessful":
+            MessageLookupByLibrary.simpleMessage("账户注册成功"),
+        "accountSettings": MessageLookupByLibrary.simpleMessage("账户设置"),
+        "accumulate4DiscountsGet5thFree":
+            MessageLookupByLibrary.simpleMessage("累计 4 次折扣，第 5 次服务免费。"),
+        "accumulatedEachTimeYouDoNotUseThisPromotion":
+            MessageLookupByLibrary.simpleMessage("每次未使用此优惠都会累积。"),
+        "accumulatedPoints": MessageLookupByLibrary.simpleMessage("累计积分"),
+        "active": MessageLookupByLibrary.simpleMessage("活跃"),
+        "addAddressFailed": MessageLookupByLibrary.simpleMessage("添加地址失败！"),
+        "addAddressSuccessful": MessageLookupByLibrary.simpleMessage("地址添加成功！"),
+        "addBank": MessageLookupByLibrary.simpleMessage("添加银行"),
+        "addBankAccount": MessageLookupByLibrary.simpleMessage("添加银行账户"),
+        "addCreditCard": MessageLookupByLibrary.simpleMessage("添加信用卡"),
+        "addNewAddress": MessageLookupByLibrary.simpleMessage("添加新地址"),
+        "addNewCard": MessageLookupByLibrary.simpleMessage("添加新卡"),
+        "addNewConfirm": MessageLookupByLibrary.simpleMessage("确认添加"),
+        "addNewPaymentMethod": MessageLookupByLibrary.simpleMessage("添加支付方式"),
+        "addToCart": MessageLookupByLibrary.simpleMessage("加入购物车"),
+        "addToCartMessage": m0,
+        "addToCartSuccessful":
+            MessageLookupByLibrary.simpleMessage("已成功加入购物车！"),
+        "addWalletInformation": MessageLookupByLibrary.simpleMessage("添加钱包信息"),
+        "additionalChargeFree": m1,
+        "address": MessageLookupByLibrary.simpleMessage("地址"),
+        "address120NguyenVanLinhHaiChauDaNang":
+            MessageLookupByLibrary.simpleMessage(
+                "120 Nguyen Van Linh, Hải Châu, Da Nang"),
+        "address35ThaiPhienPhuocNinhHaiChauDaNang":
+            MessageLookupByLibrary.simpleMessage(
+                "35 Thai Phien, Phuoc Ninh, Hai Chau, Da Nang"),
+        "addressNotSet": MessageLookupByLibrary.simpleMessage("地址未设置"),
+        "afterConfirmation": MessageLookupByLibrary.simpleMessage(
+            "确认订单后，所有同时段的待处理订单将被取消。您确定要接受此订单吗？"),
+        "all": MessageLookupByLibrary.simpleMessage("全部"),
+        "alreadyHaveAnAccount": MessageLookupByLibrary.simpleMessage("已有账号？"),
+        "amountToBePaid": MessageLookupByLibrary.simpleMessage("需支付金额："),
+        "amountToDeposit": MessageLookupByLibrary.simpleMessage("存款金额"),
+        "appCost": MessageLookupByLibrary.simpleMessage("应用成本"),
+        "appliesToOrdersBookedMoreThan3DaysInAdvance":
+            MessageLookupByLibrary.simpleMessage("适用于提前 3 天以上预订的订单。"),
+        "apply": MessageLookupByLibrary.simpleMessage("应用"),
+        "areUSureCancelOrder":
+            MessageLookupByLibrary.simpleMessage("您确定要取消此订单吗？"),
+        "areYouSureYouWantToLeaveYourAccountGroup":
+            MessageLookupByLibrary.simpleMessage("您确定要离开您的账户组吗？"),
+        "areYouSureYouWantToPayForThisOrder":
+            MessageLookupByLibrary.simpleMessage("您确定要支付此订单吗？"),
+        "areYouSureYouWantToProceedWithThisTransaction":
+            MessageLookupByLibrary.simpleMessage("您确定要继续进行此交易吗？"),
+        "availableBalance": MessageLookupByLibrary.simpleMessage("可用余额"),
+        "back": MessageLookupByLibrary.simpleMessage("返回"),
+        "backToHome": MessageLookupByLibrary.simpleMessage("返回主页"),
+        "balance": MessageLookupByLibrary.simpleMessage("余额："),
+        "bank": MessageLookupByLibrary.simpleMessage("银行"),
+        "bankAccount": MessageLookupByLibrary.simpleMessage("银行账户"),
+        "becomeFamilyHealthTechnician":
+            MessageLookupByLibrary.simpleMessage("成为家庭健康技师"),
+        "becomePartnerWithFamilyHealth":
+            MessageLookupByLibrary.simpleMessage("成为 Family Health 合作伙伴！"),
+        "birthYear": MessageLookupByLibrary.simpleMessage("出生年份"),
+        "birthday": MessageLookupByLibrary.simpleMessage("生日"),
+        "bookNow": MessageLookupByLibrary.simpleMessage("立即预订"),
+        "buyNow": MessageLookupByLibrary.simpleMessage("立即购买"),
+        "cVVCode": MessageLookupByLibrary.simpleMessage("CVV 代码"),
+        "cancel": MessageLookupByLibrary.simpleMessage("取消"),
+        "cancelOrder": MessageLookupByLibrary.simpleMessage("取消订单"),
+        "cancelOrderForm": MessageLookupByLibrary.simpleMessage("取消订单"),
+        "cancelOrderReason": MessageLookupByLibrary.simpleMessage("取消原因"),
+        "cancelOrderSucceed": MessageLookupByLibrary.simpleMessage(
+            "您已成功取消订单！\n已支付金额将在 24 个工作小时内退还到您的家庭健康钱包！"),
+        "cancelled": MessageLookupByLibrary.simpleMessage("已取消"),
+        "cannotCombineWithOtherOffers":
+            MessageLookupByLibrary.simpleMessage("不能与其他优惠叠加使用"),
+        "cardAccountNumber": MessageLookupByLibrary.simpleMessage("账户号码"),
+        "cardHolderName": MessageLookupByLibrary.simpleMessage("持卡人姓名"),
+        "cardNumber": MessageLookupByLibrary.simpleMessage("卡号"),
+        "cardholderName": MessageLookupByLibrary.simpleMessage("持卡人姓名"),
+        "cart": MessageLookupByLibrary.simpleMessage("购物车"),
+        "cashPayment": MessageLookupByLibrary.simpleMessage("现金支付"),
+        "certifiedByFamilyHealth":
+            MessageLookupByLibrary.simpleMessage("由 Family Health 认证"),
+        "changeCoupon": MessageLookupByLibrary.simpleMessage("需要更改服务/优惠券"),
+        "changeCurrentAddress": MessageLookupByLibrary.simpleMessage("更改当前地址"),
+        "changePaymentMethod": MessageLookupByLibrary.simpleMessage("更改支付方式"),
+        "changedPasswordSucceed":
+            MessageLookupByLibrary.simpleMessage("您已成功更改密码！\n请登录使用服务。"),
+        "chat": MessageLookupByLibrary.simpleMessage("聊天"),
+        "chatWithKTV": MessageLookupByLibrary.simpleMessage("与技师聊天"),
+        "choose": MessageLookupByLibrary.simpleMessage("选择"),
+        "choosePaymentMethod": MessageLookupByLibrary.simpleMessage("选择支付方式"),
+        "citizenIDNumber": MessageLookupByLibrary.simpleMessage("公民身份证号码"),
+        "citizenIdHint": MessageLookupByLibrary.simpleMessage("请上传身份证的正反面照片。"),
+        "citizenIdImage": MessageLookupByLibrary.simpleMessage("身份证照片"),
+        "cityOfWork": MessageLookupByLibrary.simpleMessage("工作城市"),
+        "clearAllFilter": MessageLookupByLibrary.simpleMessage("清除所有"),
+        "client": MessageLookupByLibrary.simpleMessage("客户"),
+        "close": MessageLookupByLibrary.simpleMessage("关闭"),
+        "collaborator": MessageLookupByLibrary.simpleMessage("合作者"),
+        "commissionPolicy": MessageLookupByLibrary.simpleMessage("佣金政策"),
+        "commissionReceived75LNR":
+            MessageLookupByLibrary.simpleMessage("收到佣金（75% LNR）"),
+        "commissionRewardStatus":
+            MessageLookupByLibrary.simpleMessage("佣金奖励状态"),
+        "commissionWallet": MessageLookupByLibrary.simpleMessage("佣金钱包"),
+        "commissionWalletBalance":
+            MessageLookupByLibrary.simpleMessage("佣金钱包余额"),
+        "complainAboutOrder": MessageLookupByLibrary.simpleMessage("投诉此订单"),
+        "complaintManagement": MessageLookupByLibrary.simpleMessage("投诉管理"),
+        "completeRegistration": MessageLookupByLibrary.simpleMessage("完成注册"),
+        "completed": MessageLookupByLibrary.simpleMessage("已完成"),
+        "completedOrder": MessageLookupByLibrary.simpleMessage("订单已完成"),
+        "confirm": MessageLookupByLibrary.simpleMessage("确认"),
+        "confirmCancelOrder": MessageLookupByLibrary.simpleMessage("确认取消订单"),
+        "confirmDeleteAddress":
+            MessageLookupByLibrary.simpleMessage("您确定要删除此地址吗？"),
+        "confirmDeleteConversationDescription":
+            MessageLookupByLibrary.simpleMessage("您确定要删除此对话吗？"),
+        "confirmDeleteConversationTitle":
+            MessageLookupByLibrary.simpleMessage("删除对话"),
+        "confirmDiscardSave": MessageLookupByLibrary.simpleMessage("确认放弃保存"),
+        "confirmExecution": MessageLookupByLibrary.simpleMessage("确认执行"),
+        "confirmLogoutMessage":
+            MessageLookupByLibrary.simpleMessage("您确定要退出账户吗？"),
+        "confirmOTPCode": MessageLookupByLibrary.simpleMessage("确认 OTP 代码"),
+        "confirmOrder": MessageLookupByLibrary.simpleMessage("确认订单"),
+        "confirmOrderCancellationWithPenalty":
+            MessageLookupByLibrary.simpleMessage("您确定要取消此订单吗？取消订单将收取一定费用！"),
+        "confirmOrdered": MessageLookupByLibrary.simpleMessage("确认订单"),
+        "confirmPassword": MessageLookupByLibrary.simpleMessage("确认密码"),
+        "confirmPayment": MessageLookupByLibrary.simpleMessage("确认支付"),
+        "confirmRemoveSavedService":
+            MessageLookupByLibrary.simpleMessage("您确定要从收藏列表中移除此服务吗？"),
+        "confirmationCompleted": MessageLookupByLibrary.simpleMessage("确认完成！"),
+        "contactInformation": MessageLookupByLibrary.simpleMessage("联系信息"),
+        "continuation": MessageLookupByLibrary.simpleMessage("继续"),
+        "continueCancelOrder": MessageLookupByLibrary.simpleMessage("继续"),
+        "continueDeposit": MessageLookupByLibrary.simpleMessage("继续存款"),
+        "continueWithdrawal": MessageLookupByLibrary.simpleMessage("继续提款"),
+        "copy": MessageLookupByLibrary.simpleMessage("复制"),
+        "copySuccessful": MessageLookupByLibrary.simpleMessage("复制成功"),
+        "country": MessageLookupByLibrary.simpleMessage("国家"),
+        "creditDebitCard": MessageLookupByLibrary.simpleMessage("信用/借记卡"),
+        "currentAddress": MessageLookupByLibrary.simpleMessage("当前地址"),
+        "currentPassword": MessageLookupByLibrary.simpleMessage("当前密码"),
+        "currentPoints": MessageLookupByLibrary.simpleMessage("当前积分"),
+        "customerInformation": MessageLookupByLibrary.simpleMessage("客户信息"),
+        "customerReferralCommissionRate":
+            MessageLookupByLibrary.simpleMessage("客户推荐佣金率"),
+        "customerReferralDetails":
+            MessageLookupByLibrary.simpleMessage("客户推荐详情"),
+        "customerReferralList": MessageLookupByLibrary.simpleMessage("客户推荐列表"),
+        "customerReview": MessageLookupByLibrary.simpleMessage("客户评价"),
+        "customerUsedVoucher": MessageLookupByLibrary.simpleMessage("客户已使用优惠券"),
+        "defaultKey": MessageLookupByLibrary.simpleMessage("默认"),
+        "delete": MessageLookupByLibrary.simpleMessage("删除"),
+        "deleteAddress": MessageLookupByLibrary.simpleMessage("删除地址"),
+        "depositForPreOrder": m2,
+        "depositMoney": MessageLookupByLibrary.simpleMessage("存款"),
+        "depositMoneyIntoFamilyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("存入 Family Health 钱包"),
+        "depositMoneyIntoWallet": MessageLookupByLibrary.simpleMessage("存入钱包"),
+        "depositPayment": MessageLookupByLibrary.simpleMessage("预付款"),
+        "depositPaymentSuccessful":
+            MessageLookupByLibrary.simpleMessage("存款支付成功！"),
+        "description": MessageLookupByLibrary.simpleMessage("描述"),
+        "details": MessageLookupByLibrary.simpleMessage("详情"),
+        "didNotReceiveTheOTPCode":
+            MessageLookupByLibrary.simpleMessage("未收到 OTP 代码？"),
+        "discountCode": MessageLookupByLibrary.simpleMessage("折扣码"),
+        "districtOfWork": MessageLookupByLibrary.simpleMessage("工作区域"),
+        "districtOrCounty": MessageLookupByLibrary.simpleMessage("区/县"),
+        "dontHaveAnAccount": MessageLookupByLibrary.simpleMessage("没有账号？"),
+        "dontWannaUseService": MessageLookupByLibrary.simpleMessage("不想再使用此服务"),
+        "downloadQRCode": MessageLookupByLibrary.simpleMessage("下载二维码"),
+        "email": MessageLookupByLibrary.simpleMessage("电子邮件"),
+        "emailNotFound": MessageLookupByLibrary.simpleMessage("未找到电子邮件"),
+        "enterDiscountCodeVoucher":
+            MessageLookupByLibrary.simpleMessage("输入折扣码（代金券）"),
+        "enterMessage": MessageLookupByLibrary.simpleMessage("输入消息"),
+        "enterOTPCodeSentToYourEmailForRegistration":
+            MessageLookupByLibrary.simpleMessage("请输入发送至您电子邮件的 OTP 代码进行注册。"),
+        "enterReferralCode": MessageLookupByLibrary.simpleMessage("输入推荐码"),
+        "enterReferralCodeSuccessful":
+            MessageLookupByLibrary.simpleMessage("推荐码输入成功"),
+        "enterTheCorrectOTPCode":
+            MessageLookupByLibrary.simpleMessage("您已成功验证 OTP。\n请登录使用服务。"),
+        "enterTheOTPCode": m3,
+        "enterYourPhoneNumberToReceiveCode":
+            MessageLookupByLibrary.simpleMessage("请输入您的注册手机号以接收密码重置的 OTP。"),
+        "entitiesLength": m4,
+        "entityRating": m5,
+        "errorEmpty": m6,
+        "exampleProgressiveDiscounts": MessageLookupByLibrary.simpleMessage(
+            "示例：如果您首次未使用 10% 折扣，则下次可享受 20% 折扣，依次递增至 30%、40%，第 5 次则免费。"),
+        "executionHistory": MessageLookupByLibrary.simpleMessage("执行历史"),
+        "expectedDrawDate": MessageLookupByLibrary.simpleMessage("预计开奖日期："),
+        "expertise": MessageLookupByLibrary.simpleMessage("专长"),
+        "expertiseL": MessageLookupByLibrary.simpleMessage("专业技能："),
+        "expirationDate": MessageLookupByLibrary.simpleMessage("有效期"),
+        "expirationDate17122024":
+            MessageLookupByLibrary.simpleMessage("有效期至：17/12/2024"),
+        "extraProfileImages": m7,
+        "failed": MessageLookupByLibrary.simpleMessage("失败"),
+        "familyHealthPartner":
+            MessageLookupByLibrary.simpleMessage("Family Health 合作伙伴"),
+        "familyHealthWallet": MessageLookupByLibrary.simpleMessage("家庭健康钱包"),
+        "familyHealthWalletBalance":
+            MessageLookupByLibrary.simpleMessage("Family Health 钱包余额"),
+        "filter": MessageLookupByLibrary.simpleMessage("筛选"),
+        "filterBy": MessageLookupByLibrary.simpleMessage("筛选方式"),
+        "forgotPassword": MessageLookupByLibrary.simpleMessage("忘记密码？"),
+        "forgotYourPassword": MessageLookupByLibrary.simpleMessage("忘记您的密码？"),
+        "forty": MessageLookupByLibrary.simpleMessage("40"),
+        "free": MessageLookupByLibrary.simpleMessage("免费"),
+        "friday": MessageLookupByLibrary.simpleMessage("星期五"),
+        "fullBodyMassage": MessageLookupByLibrary.simpleMessage("全身按摩"),
+        "fullName": MessageLookupByLibrary.simpleMessage("全名"),
+        "fundsTransferAfterOrderCompletion":
+            MessageLookupByLibrary.simpleMessage("订单完成后，资金将转入钱包。"),
+        "gender": MessageLookupByLibrary.simpleMessage("性别"),
+        "goBack": MessageLookupByLibrary.simpleMessage("返回"),
+        "goToLoginPage": MessageLookupByLibrary.simpleMessage("前往登录页面"),
+        "greeting": m8,
+        "guideIntroduction": MessageLookupByLibrary.simpleMessage("使用指南"),
+        "guideRedeemPointsForVoucher":
+            MessageLookupByLibrary.simpleMessage("积分兑换优惠券指南"),
+        "healthNotGuaranteed": MessageLookupByLibrary.simpleMessage("健康状况不佳"),
+        "helpCenter": MessageLookupByLibrary.simpleMessage("帮助中心"),
+        "home": MessageLookupByLibrary.simpleMessage("主页"),
+        "imageSizeLimit5MB":
+            MessageLookupByLibrary.simpleMessage("- 图片大小不得超过 5MB"),
+        "inProgress": MessageLookupByLibrary.simpleMessage("进行中"),
+        "incorrectCurrentPasswordPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage("当前密码错误。\n请重试！"),
+        "incorrectPassword": MessageLookupByLibrary.simpleMessage("密码错误"),
+        "infoNContact": MessageLookupByLibrary.simpleMessage("信息与联系方式"),
+        "invalidCredentials": MessageLookupByLibrary.simpleMessage("用户名或密码错误。"),
+        "invalidEmail": MessageLookupByLibrary.simpleMessage("无效的电子邮件，请重新输入。"),
+        "invalidPassword": MessageLookupByLibrary.simpleMessage(
+            "密码必须至少包含 8 个字符，包括大写字母、数字和特殊字符。"),
+        "invalidPhone": MessageLookupByLibrary.simpleMessage("无效的电话号码，请重新输入。"),
+        "inviteSuccessful": MessageLookupByLibrary.simpleMessage("邀请成功"),
+        "latest": MessageLookupByLibrary.simpleMessage("最新"),
+        "leaveGroup": MessageLookupByLibrary.simpleMessage("退出群组"),
+        "liveStreamingPlatform": MessageLookupByLibrary.simpleMessage("直播平台"),
+        "login": MessageLookupByLibrary.simpleMessage("登录"),
+        "loginNow": MessageLookupByLibrary.simpleMessage("立即登录"),
+        "loginToUseService": MessageLookupByLibrary.simpleMessage("登录以使用服务"),
+        "logout": MessageLookupByLibrary.simpleMessage("退出登录"),
+        "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("幸运转盘"),
+        "luckyNumberManagement": MessageLookupByLibrary.simpleMessage("幸运号码管理"),
+        "luckySpinCount": MessageLookupByLibrary.simpleMessage("幸运抽奖次数"),
+        "massage": MessageLookupByLibrary.simpleMessage("按摩"),
+        "massageTechnician": MessageLookupByLibrary.simpleMessage("按摩技师"),
+        "messages": MessageLookupByLibrary.simpleMessage("消息"),
+        "monday": MessageLookupByLibrary.simpleMessage("星期一"),
+        "mondayToFriday": m9,
+        "moneyDepositedIntoFamilyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("资金已存入 Family Health 钱包"),
+        "monthlyCombo": MessageLookupByLibrary.simpleMessage("您的月度套餐"),
+        "monthlyComboNormal60":
+            MessageLookupByLibrary.simpleMessage("每月套餐 Normal 60"),
+        "navigateToRedeemPointsForVoucherPage":
+            MessageLookupByLibrary.simpleMessage("前往积分兑换优惠券页面"),
+        "newPassword": MessageLookupByLibrary.simpleMessage("新密码"),
+        "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
+            "- 请勿上传虚拟、不适当的照片。照片应清晰显示您的面部，画质清晰且专业。"),
+        "notAvailable": MessageLookupByLibrary.simpleMessage("暂无..."),
+        "notHaveAddressNPleaseAddNewOne":
+            MessageLookupByLibrary.simpleMessage("您尚未添加地址。\n请添加新地址！"),
+        "notPaid": MessageLookupByLibrary.simpleMessage("未支付"),
+        "note": MessageLookupByLibrary.simpleMessage("注意："),
+        "noteOne":
+            MessageLookupByLibrary.simpleMessage("请勿上传暴露的照片。图片应清晰、光线充足且专业。"),
+        "noteOnlyAddExpertiseYouProvide":
+            MessageLookupByLibrary.simpleMessage("注意：仅添加您提供的专业技能"),
+        "noteReferredCustomerMustCompleteServiceWithoutVoucher":
+            MessageLookupByLibrary.simpleMessage(
+                "*注意：* 仅成功使用服务且未使用任何优惠券的推荐客户才被视为有效推荐！"),
+        "noteTwo":
+            MessageLookupByLibrary.simpleMessage("请勿上传暴露的照片。图片应清晰、光线充足且专业。"),
+        "numOfItems": m10,
+        "numOfItemsUsed": m11,
+        "numOfMinutes": m12,
+        "numOfOption": m13,
+        "numOfOptionFormatted": m14,
+        "numOfReviews": m15,
+        "numOfSelectedServices": m16,
+        "numOfTimes": m17,
+        "oilMassage30Minutes":
+            MessageLookupByLibrary.simpleMessage("精油按摩 30 分钟"),
+        "oilMassage60mX1":
+            MessageLookupByLibrary.simpleMessage("精油按摩 60 分钟 x1"),
+        "onlyApplicableWithAdvanceBookingDiscount":
+            MessageLookupByLibrary.simpleMessage("仅适用于提前预订折扣。"),
+        "onlyFrom": MessageLookupByLibrary.simpleMessage("仅从"),
+        "optOut": MessageLookupByLibrary.simpleMessage("退出"),
+        "or": MessageLookupByLibrary.simpleMessage("或者使用以下方式登录"),
+        "orderBeingPrepared": MessageLookupByLibrary.simpleMessage("订单准备中"),
+        "orderCancellationLimitWarning":
+            MessageLookupByLibrary.simpleMessage("每月取消订单超过 *3 次*，将导致账户被暂停使用！"),
+        "orderCode": MessageLookupByLibrary.simpleMessage("订单编号"),
+        "orderCompleted": MessageLookupByLibrary.simpleMessage("订单已完成"),
+        "orderCompletionFailedPleaseCheckAgain":
+            MessageLookupByLibrary.simpleMessage("订单完成失败。请再检查一次！"),
+        "orderConfirm": MessageLookupByLibrary.simpleMessage("订单确认"),
+        "orderConfirmedCompletedFundsWillBeTransferredToYourWallet":
+            MessageLookupByLibrary.simpleMessage("订单已确认完成，资金将转入您的钱包。"),
+        "orderDetail": MessageLookupByLibrary.simpleMessage("订单详情"),
+        "orderInProgress": MessageLookupByLibrary.simpleMessage("订单进行中"),
+        "orderInfo": MessageLookupByLibrary.simpleMessage("订单信息"),
+        "orderJourney": MessageLookupByLibrary.simpleMessage("订单进度"),
+        "orderManagement": MessageLookupByLibrary.simpleMessage("订单管理"),
+        "orderTime": MessageLookupByLibrary.simpleMessage("下单时间"),
+        "orderType": MessageLookupByLibrary.simpleMessage("订单类型"),
+        "ordered": MessageLookupByLibrary.simpleMessage("已下单"),
+        "orders": MessageLookupByLibrary.simpleMessage("订单"),
+        "other": MessageLookupByLibrary.simpleMessage("其他"),
+        "otherReason": MessageLookupByLibrary.simpleMessage("其他原因"),
+        "ownerName": MessageLookupByLibrary.simpleMessage("所有者姓名"),
+        "package": MessageLookupByLibrary.simpleMessage("套餐"),
+        "packageNotSelected": MessageLookupByLibrary.simpleMessage("未选择套餐"),
+        "packageTitle": m18,
+        "paid": MessageLookupByLibrary.simpleMessage("已支付"),
+        "password": MessageLookupByLibrary.simpleMessage("密码"),
+        "passwordChangedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("您的密码已成功更改！"),
+        "passwordNotMatching":
+            MessageLookupByLibrary.simpleMessage("密码与确认密码不匹配。"),
+        "pay": MessageLookupByLibrary.simpleMessage("支付"),
+        "payAfterUsingTheService":
+            MessageLookupByLibrary.simpleMessage("服务后付款"),
+        "paymentDetail": MessageLookupByLibrary.simpleMessage("支付详情"),
+        "paymentInAdvanceRequired":
+            MessageLookupByLibrary.simpleMessage("需要预付款"),
+        "paymentManagement": MessageLookupByLibrary.simpleMessage("支付管理"),
+        "paymentMethod": MessageLookupByLibrary.simpleMessage("支付方式"),
+        "penaltyAmount": MessageLookupByLibrary.simpleMessage("罚款金额："),
+        "pending": MessageLookupByLibrary.simpleMessage("待处理"),
+        "pendingConfirmation": MessageLookupByLibrary.simpleMessage("待确认"),
+        "percent": m19,
+        "percent10DiscountForSelectedPackage":
+            MessageLookupByLibrary.simpleMessage("选定套餐 10% 折扣"),
+        "percentDiscountForAdvanceBooking10":
+            MessageLookupByLibrary.simpleMessage("提前预订 10% 折扣"),
+        "percentPackageDiscountCode10":
+            MessageLookupByLibrary.simpleMessage("10% 折扣套餐代码"),
+        "percentage": m20,
+        "personalImageWarning":
+            MessageLookupByLibrary.simpleMessage("请至少添加 2 张照片"),
+        "personalImages": MessageLookupByLibrary.simpleMessage("添加个人照片"),
+        "personalNSecurity": MessageLookupByLibrary.simpleMessage("个人与安全"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("电话号码"),
+        "phoneNumberAlreadyRegisteredPleaseEnterAnother":
+            MessageLookupByLibrary.simpleMessage("此电话号码已注册。\n请输入另一个号码！"),
+        "pleaseAddIDCardImage":
+            MessageLookupByLibrary.simpleMessage("请添加身份证照片。"),
+        "pleaseAddSelfImage": MessageLookupByLibrary.simpleMessage("请添加个人照片。"),
+        "pleaseConfirmEmail":
+            MessageLookupByLibrary.simpleMessage("请确认您的电子邮件！"),
+        "pleaseEnterCorrectReferralCode":
+            MessageLookupByLibrary.simpleMessage("请输入正确的推荐码"),
+        "pleaseEnterReferralCode":
+            MessageLookupByLibrary.simpleMessage("请输入推荐码"),
+        "pleaseEntering": MessageLookupByLibrary.simpleMessage("请输入"),
+        "pleaseFillAllRequiredFields":
+            MessageLookupByLibrary.simpleMessage("请填写所有必填字段！"),
+        "pleaseLoginForBetterService":
+            MessageLookupByLibrary.simpleMessage("请登录以获得更好的服务"),
+        "pleaseLoginToUseTheService":
+            MessageLookupByLibrary.simpleMessage("请登录以使用服务！"),
+        "pleaseMakePartialDepositForPreorder":
+            MessageLookupByLibrary.simpleMessage("请为预订单支付部分定金！"),
+        "pleaseReEnterTheNewPassword":
+            MessageLookupByLibrary.simpleMessage("请重新输入您的新密码！"),
+        "pleaseSelectAllFields":
+            MessageLookupByLibrary.simpleMessage("请填写所有必填字段！"),
+        "pleaseSelectDistrictOrCounty":
+            MessageLookupByLibrary.simpleMessage("请选择区/县。"),
+        "pleaseSelectProvinceOrCity":
+            MessageLookupByLibrary.simpleMessage("请选择省/市。"),
+        "pleaseSelectService": MessageLookupByLibrary.simpleMessage("请选择服务。"),
+        "prepare": MessageLookupByLibrary.simpleMessage("准备中"),
+        "priceList": MessageLookupByLibrary.simpleMessage("价格表"),
+        "processing": MessageLookupByLibrary.simpleMessage("处理中"),
+        "profile": MessageLookupByLibrary.simpleMessage("个人资料"),
+        "profilePicture": MessageLookupByLibrary.simpleMessage("头像"),
+        "programDuration": MessageLookupByLibrary.simpleMessage("活动持续时间"),
+        "promotion": MessageLookupByLibrary.simpleMessage("促销"),
+        "promotionCode": m21,
+        "promotionOrDiscountProgram":
+            MessageLookupByLibrary.simpleMessage("促销/折扣活动"),
+        "promotionPrice": MessageLookupByLibrary.simpleMessage("促销"),
+        "provinceName": m22,
+        "provinceNamed": m23,
+        "provinceOrCity": MessageLookupByLibrary.simpleMessage("省/市"),
+        "q100000VNDPerKm":
+            MessageLookupByLibrary.simpleMessage("*100,000越南盾/公里*"),
+        "q7km": MessageLookupByLibrary.simpleMessage("*7公里*"),
+        "qrCode": MessageLookupByLibrary.simpleMessage("二维码"),
+        "qrCodeManagement": MessageLookupByLibrary.simpleMessage("个人二维码管理"),
+        "quantity": m24,
+        "quantityFormatted": m25,
+        "raffleNumber": MessageLookupByLibrary.simpleMessage("抽奖编号："),
+        "rating": m26,
+        "reOrder": MessageLookupByLibrary.simpleMessage("重新下单"),
+        "reasonDetail": MessageLookupByLibrary.simpleMessage("问题详情"),
+        "received": MessageLookupByLibrary.simpleMessage("已接收"),
+        "recipientAccount": MessageLookupByLibrary.simpleMessage("收款账户："),
+        "redeemPoints": MessageLookupByLibrary.simpleMessage("兑换积分"),
+        "referralCode": MessageLookupByLibrary.simpleMessage("推荐码（如果有）"),
+        "referralCodeAlreadyUsed":
+            MessageLookupByLibrary.simpleMessage("推荐码已被使用。"),
+        "referralCodeCanOnlyBeEnteredOncePerAccount":
+            MessageLookupByLibrary.simpleMessage("推荐码每个账户仅能输入一次！"),
+        "referralCodeEnteredSuccessfully":
+            MessageLookupByLibrary.simpleMessage("推荐码已成功输入"),
+        "referralCodee": MessageLookupByLibrary.simpleMessage("推荐码："),
+        "register": MessageLookupByLibrary.simpleMessage("注册"),
+        "registerExpertise": MessageLookupByLibrary.simpleMessage("注册专业技能"),
+        "registration": MessageLookupByLibrary.simpleMessage("注册"),
+        "registrationSuccessfulPleaseProceedToAccountVerification":
+            MessageLookupByLibrary.simpleMessage("注册成功，请进行账户验证。"),
+        "remainingUses07": MessageLookupByLibrary.simpleMessage("剩余次数：07"),
+        "resendCodeNow": MessageLookupByLibrary.simpleMessage("立即重新发送！"),
+        "resetPassword": MessageLookupByLibrary.simpleMessage("重置密码"),
+        "reviewManagement": MessageLookupByLibrary.simpleMessage("评价管理"),
+        "reviewed": MessageLookupByLibrary.simpleMessage("已评价"),
+        "sameTime": MessageLookupByLibrary.simpleMessage("相同时间"),
+        "saturday": MessageLookupByLibrary.simpleMessage("星期六"),
+        "save": MessageLookupByLibrary.simpleMessage("保存"),
+        "saveEdit": MessageLookupByLibrary.simpleMessage("保存编辑"),
+        "saved": MessageLookupByLibrary.simpleMessage("已保存"),
+        "savedService": MessageLookupByLibrary.simpleMessage("已保存的服务"),
+        "savedStaff": MessageLookupByLibrary.simpleMessage("已保存的技师"),
+        "savingTitle": MessageLookupByLibrary.simpleMessage("积少成多"),
+        "scanQRCode": MessageLookupByLibrary.simpleMessage("扫描二维码"),
+        "scheduleIssue": MessageLookupByLibrary.simpleMessage("时间安排问题"),
+        "search": MessageLookupByLibrary.simpleMessage("搜索"),
+        "seeMoreComments": MessageLookupByLibrary.simpleMessage("查看更多评论"),
+        "selectCalendar": MessageLookupByLibrary.simpleMessage("选择日历"),
+        "selectCreditCardType": MessageLookupByLibrary.simpleMessage("选择信用卡类型"),
+        "selectMinute": MessageLookupByLibrary.simpleMessage("选择分钟"),
+        "selectPackage": MessageLookupByLibrary.simpleMessage("选择套餐"),
+        "selectPackageInCombo":
+            MessageLookupByLibrary.simpleMessage("选择套餐中的服务"),
+        "selectPackageNow": MessageLookupByLibrary.simpleMessage("立即选择套餐"),
+        "selectPaymentMethod": MessageLookupByLibrary.simpleMessage("选择支付方式"),
+        "selectPromotion": MessageLookupByLibrary.simpleMessage("选择促销"),
+        "selectService": MessageLookupByLibrary.simpleMessage("选择服务"),
+        "selectSpecificServiceTime":
+            MessageLookupByLibrary.simpleMessage("选择具体服务时间"),
+        "selectTechnician": MessageLookupByLibrary.simpleMessage("选择技师"),
+        "selectTime": MessageLookupByLibrary.simpleMessage("选择时间"),
+        "selected": MessageLookupByLibrary.simpleMessage("已选择"),
+        "selectedCount": m27,
+        "selectedText": m28,
+        "sendYourInformation": MessageLookupByLibrary.simpleMessage("提交信息"),
+        "sent": MessageLookupByLibrary.simpleMessage("已发送"),
+        "sentDate": m29,
+        "sentHoursAgo": m30,
+        "sentMinutesAgo": m31,
+        "serveTime": MessageLookupByLibrary.simpleMessage("服务时间"),
+        "serveTimeFormatted": m32,
+        "serveTimed": m33,
+        "service": MessageLookupByLibrary.simpleMessage("服务"),
+        "serviceBookingSuccessfulNotification":
+            MessageLookupByLibrary.simpleMessage("您已成功预约服务！\n技师准备就绪后，我们会通知您。"),
+        "serviceBookingTime": MessageLookupByLibrary.simpleMessage("服务预约时间"),
+        "serviceFee": MessageLookupByLibrary.simpleMessage("服务费用"),
+        "serviceL": MessageLookupByLibrary.simpleMessage("服务："),
+        "servicePrice": MessageLookupByLibrary.simpleMessage("服务总费用"),
+        "serviceRegistrationFailedPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage("服务注册失败，请重试！"),
+        "serviceUsedTime": MessageLookupByLibrary.simpleMessage("服务使用时间"),
+        "services": MessageLookupByLibrary.simpleMessage("服务"),
+        "servicesInPackage": MessageLookupByLibrary.simpleMessage("套餐内的服务"),
+        "setAsDefaultAddress": MessageLookupByLibrary.simpleMessage("设为默认地址"),
+        "setAsDefaultPaymentAccount":
+            MessageLookupByLibrary.simpleMessage("设为默认支付账户"),
+        "setPayment": MessageLookupByLibrary.simpleMessage("进行支付"),
+        "setService": MessageLookupByLibrary.simpleMessage("设置服务"),
+        "setServiceSuccessful": MessageLookupByLibrary.simpleMessage("服务设置成功"),
+        "signIn": MessageLookupByLibrary.simpleMessage("登录"),
+        "signInNow": MessageLookupByLibrary.simpleMessage("立即登录！"),
+        "signUpNow": MessageLookupByLibrary.simpleMessage("立即注册！"),
+        "skip": MessageLookupByLibrary.simpleMessage("跳过"),
+        "sorryNoMatchingDataAvailable":
+            MessageLookupByLibrary.simpleMessage("对不起，暂无匹配数据。"),
+        "specificAddress": MessageLookupByLibrary.simpleMessage("具体地址"),
+        "staff": MessageLookupByLibrary.simpleMessage("员工"),
+        "statistics": MessageLookupByLibrary.simpleMessage("统计"),
+        "status": MessageLookupByLibrary.simpleMessage("状态"),
+        "statusL": MessageLookupByLibrary.simpleMessage("状态："),
+        "statusText": m34,
+        "statusValue": m35,
+        "succeed": MessageLookupByLibrary.simpleMessage("成功"),
+        "success": MessageLookupByLibrary.simpleMessage("成功！"),
+        "sunday": MessageLookupByLibrary.simpleMessage("星期日"),
+        "surchargePrice": MessageLookupByLibrary.simpleMessage("附加费用"),
+        "systemAllocation": MessageLookupByLibrary.simpleMessage("系统分配"),
+        "systemRecorded": MessageLookupByLibrary.simpleMessage(
+            "系统已记录您的技师注册信息。我们将尽快审核并回复您！\n如需更多详情，请联系热线：\n*0989 898709*"),
+        "systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService":
+            MessageLookupByLibrary.simpleMessage("如果未选择技师，系统将自动分配。"),
+        "takeReview": MessageLookupByLibrary.simpleMessage("留下评价"),
+        "technicalExpertise": MessageLookupByLibrary.simpleMessage("技术专长"),
+        "technician": MessageLookupByLibrary.simpleMessage("技术员"),
+        "technicianDetails": MessageLookupByLibrary.simpleMessage("技师详情"),
+        "technicianInProgressed":
+            MessageLookupByLibrary.simpleMessage("技师正在处理"),
+        "technicianNotSelected": MessageLookupByLibrary.simpleMessage("未选择技师"),
+        "technicianNumber": MessageLookupByLibrary.simpleMessage("技师"),
+        "technicianReceived": MessageLookupByLibrary.simpleMessage("技师已接单"),
+        "technicianReferralDetails":
+            MessageLookupByLibrary.simpleMessage("技师推荐详情"),
+        "technicianReferralList":
+            MessageLookupByLibrary.simpleMessage("技师推荐列表"),
+        "techniciansNearYou": MessageLookupByLibrary.simpleMessage("附近的技师"),
+        "thursday": MessageLookupByLibrary.simpleMessage("星期四"),
+        "time": MessageLookupByLibrary.simpleMessage("时间"),
+        "timeNotSelected": MessageLookupByLibrary.simpleMessage("未选择时间"),
+        "topUpNow": MessageLookupByLibrary.simpleMessage("立即充值！"),
+        "totalAmount": MessageLookupByLibrary.simpleMessage("总金额"),
+        "totalNetReceived": MessageLookupByLibrary.simpleMessage("总净收入"),
+        "totalPrice": MessageLookupByLibrary.simpleMessage("总支付金额"),
+        "totalReferrals": MessageLookupByLibrary.simpleMessage("总推荐人数"),
+        "transactionCode": MessageLookupByLibrary.simpleMessage("交易代码："),
+        "transactionHistories": MessageLookupByLibrary.simpleMessage("交易记录"),
+        "transactionHistory": MessageLookupByLibrary.simpleMessage("交易记录"),
+        "transactionOverview": MessageLookupByLibrary.simpleMessage("交易概览"),
+        "transactionSuccessful": MessageLookupByLibrary.simpleMessage("交易成功"),
+        "tuesday": MessageLookupByLibrary.simpleMessage("星期二"),
+        "turn": MessageLookupByLibrary.simpleMessage("次"),
+        "updateCartMessage": m36,
+        "updateInformationFailed":
+            MessageLookupByLibrary.simpleMessage("更新信息失败"),
+        "updateInformationSuccessful":
+            MessageLookupByLibrary.simpleMessage("更新信息成功"),
+        "updateOrderJourney": MessageLookupByLibrary.simpleMessage("更新订单进度"),
+        "upgradeAccount": MessageLookupByLibrary.simpleMessage("升级账户"),
+        "urgent": MessageLookupByLibrary.simpleMessage("紧急"),
+        "usageTime": m37,
+        "usageTimeFormatted": m38,
+        "useMonthlyComboNormal60ForThisService":
+            MessageLookupByLibrary.simpleMessage("使用每月套餐 Normal 60 进行此服务。"),
+        "useNow": MessageLookupByLibrary.simpleMessage("立即使用"),
+        "usedPhone": MessageLookupByLibrary.simpleMessage("此电话号码已被使用，请重新输入。"),
+        "username": MessageLookupByLibrary.simpleMessage("用户名"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("查看全部"),
+        "viewManagementWallet": MessageLookupByLibrary.simpleMessage("查看管理钱包"),
+        "viewOrder": MessageLookupByLibrary.simpleMessage("查看订单"),
+        "viewOrderJourney": MessageLookupByLibrary.simpleMessage("查看订单进度"),
+        "viewOrderJourneyy": MessageLookupByLibrary.simpleMessage("查看订单进度"),
+        "viewed": MessageLookupByLibrary.simpleMessage("已查看"),
+        "vnd": m39,
+        "voucher": MessageLookupByLibrary.simpleMessage("优惠券"),
+        "voucherDetails": MessageLookupByLibrary.simpleMessage("优惠券详情"),
+        "voucherManagement": MessageLookupByLibrary.simpleMessage("优惠券管理"),
+        "voucherText": m40,
+        "walletManagement": MessageLookupByLibrary.simpleMessage("钱包管理"),
+        "wardOrCommune": MessageLookupByLibrary.simpleMessage("街道/乡镇"),
+        "wednesday": MessageLookupByLibrary.simpleMessage("星期三"),
+        "weekend": m41,
+        "whoAreYou": MessageLookupByLibrary.simpleMessage("你是谁？"),
+        "withdrawMoney": MessageLookupByLibrary.simpleMessage("提款"),
+        "withdrawToWallet": MessageLookupByLibrary.simpleMessage("提现到钱包"),
+        "withdrawalAmount": MessageLookupByLibrary.simpleMessage("提款金额"),
+        "wrongOTPCode": MessageLookupByLibrary.simpleMessage("OTP 代码错误"),
+        "wrongOTPCodePleaseCheckAgain":
+            MessageLookupByLibrary.simpleMessage("您输入的 OTP 代码错误，请检查后重试！"),
+        "youGot10PercentDiscount": MessageLookupByLibrary.simpleMessage(
+            "每次使用可享受 10% 服务折扣。如果此次未使用折扣，将累计至下次服务使用。"),
+        "youHaveSuccessfullyPaidTheDepositForTheOrder":
+            MessageLookupByLibrary.simpleMessage("您已成功支付订单的订金。"),
+        "yourApplicationHasBeenSubmitted":
+            MessageLookupByLibrary.simpleMessage("您的技师申请已提交。申请通过后，我们会通知您。"),
+        "yourPersonalInformationHasBeenSavedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("您的个人信息已成功保存！"),
+        "yourWalletBalance": MessageLookupByLibrary.simpleMessage("您的钱包余额"),
+        "yourselfDescription": MessageLookupByLibrary.simpleMessage("自我描述")
+      };
+}

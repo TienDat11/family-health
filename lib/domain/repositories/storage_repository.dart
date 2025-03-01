@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 
 abstract class StorageRepository {
@@ -14,4 +15,6 @@ abstract class StorageRepository {
   void setProfileRole(UserType type);
   void clearProfileRole();
   void clear();
+  void setLocale(String locale);
+  Locale getLocale();
 }

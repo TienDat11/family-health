@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:glasses/app_flavor_config.dart';
 import 'package:glasses/application.dart';
+import 'package:glasses/features/common/languages/language_bloc.dart';
+import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/firebase_options.dart';
 import 'package:glasses/setup_locator.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -38,7 +41,13 @@ Future<void> main() async {
     );
   }
 
-  runApp(GlassesApplication());
+  late LanguageBloc language = featureLocator.get<LanguageBloc>();
+  language.add(LanguageInitial());
+
+  runApp(BlocProvider.value(
+    value: language,
+    child: GlassesApplication(),
+  ));
   // runApp(DevicePreview(
   //   enabled: !kReleaseMode && RemoteConfig().kPreviewEnabled,
   //   builder: (_) => GlassesApplication(),

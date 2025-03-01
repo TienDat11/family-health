@@ -1,0 +1,713 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a ko locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'ko';
+
+  static String m0(file) => "${file}이(가) 장바구니에 추가되었습니다.";
+
+  static String m1(distance, price) =>
+      "${distance} 이상 떨어진 기술자의 경우 추가 요금 ${price}가 부과됩니다.";
+
+  static String m2(percent) =>
+      "사전 예약(현재 날짜보다 3일 이상 앞선 예약)의 경우 총 결제 금액의 ${percent}를 선결제해야 합니다.";
+
+  static String m3(tel03) => "등록을 위해 휴대폰 번호 ******${tel03}로 전송된 OTP 코드를 입력하세요.";
+
+  static String m4(file) => "_entities.length: ${file}";
+
+  static String m5(file) => "${file} (320)";
+
+  static String m6(field) => "${field}을(를) 입력해주세요.";
+
+  static String m7(file) => "+${file}";
+
+  static String m8(file) => "안녕하세요, ${file}";
+
+  static String m9(monday, friday) => "${monday} - ${friday}";
+
+  static String m10(file) => "${file}";
+
+  static String m11(numOfItems) => "${numOfItems}개 사용됨";
+
+  static String m12(time) => "${time}분:";
+
+  static String m13(field) => "x${field}";
+
+  static String m14(file) => "수량: ${file}";
+
+  static String m15(numOfReviews) => "${numOfReviews}개 리뷰";
+
+  static String m16(numOfServices) => "${numOfServices}개 서비스";
+
+  static String m17(file) => "${file} 회";
+
+  static String m18(file) => "${file}:";
+
+  static String m19(file) => "${file}%";
+
+  static String m20(file) => "${file}%";
+
+  static String m21(file) => "#${file}";
+
+  static String m22(file) => "${file}";
+
+  static String m23(file) => "${file}";
+
+  static String m24(file) => "x${file}";
+
+  static String m25(file) => "x${file}";
+
+  static String m26(file) => "${file}";
+
+  static String m27(file1, file2) => "${file1}/${file2}";
+
+  static String m28(file) => "${file}:";
+
+  static String m29(field) => "${field}에 보냄";
+
+  static String m30(field) => "${field}시간 전에 보냄";
+
+  static String m31(field) => "${field}분 전에 보냄";
+
+  static String m32(file1, file2) => "${file1} ${file2}";
+
+  static String m33(file) => "${file}:";
+
+  static String m34(file) => "${file}:";
+
+  static String m35(file) => "상태::: ${file}";
+
+  static String m36(file) => "${file}이(가) 장바구니에서 업데이트되었습니다.";
+
+  static String m37(file) => "${file} 분/회";
+
+  static String m38(file) => "${file} 분/회";
+
+  static String m39(numOfMoney) => "${numOfMoney} 원";
+
+  static String m40(file) => "${file} - 합리적인 패키지";
+
+  static String m41(saturday, sunday) => "${saturday}, ${sunday}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "account": MessageLookupByLibrary.simpleMessage("계정"),
+        "accountRegistrationFailed":
+            MessageLookupByLibrary.simpleMessage("계정 등록 실패"),
+        "accountRegistrationSuccessful":
+            MessageLookupByLibrary.simpleMessage("계정 등록 성공"),
+        "accountSettings": MessageLookupByLibrary.simpleMessage("계정 설정"),
+        "accumulate4DiscountsGet5thFree":
+            MessageLookupByLibrary.simpleMessage("할인을 4번 누적하면 5번째 서비스가 무료입니다."),
+        "accumulatedEachTimeYouDoNotUseThisPromotion":
+            MessageLookupByLibrary.simpleMessage("이 프로모션을 사용하지 않을 때마다 적립됩니다."),
+        "accumulatedPoints": MessageLookupByLibrary.simpleMessage("누적 포인트"),
+        "active": MessageLookupByLibrary.simpleMessage("활성"),
+        "addAddressFailed": MessageLookupByLibrary.simpleMessage("주소 추가 실패!"),
+        "addAddressSuccessful":
+            MessageLookupByLibrary.simpleMessage("주소가 성공적으로 추가되었습니다!"),
+        "addBank": MessageLookupByLibrary.simpleMessage("은행 추가"),
+        "addBankAccount": MessageLookupByLibrary.simpleMessage("은행 계좌 추가"),
+        "addCreditCard": MessageLookupByLibrary.simpleMessage("신용카드 추가"),
+        "addNewAddress": MessageLookupByLibrary.simpleMessage("새 주소 추가"),
+        "addNewCard": MessageLookupByLibrary.simpleMessage("새 카드 추가"),
+        "addNewConfirm": MessageLookupByLibrary.simpleMessage("추가 확인"),
+        "addNewPaymentMethod": MessageLookupByLibrary.simpleMessage("결제 방법 추가"),
+        "addToCart": MessageLookupByLibrary.simpleMessage("장바구니에 추가"),
+        "addToCartMessage": m0,
+        "addToCartSuccessful":
+            MessageLookupByLibrary.simpleMessage("장바구니에 성공적으로 추가되었습니다!"),
+        "addWalletInformation":
+            MessageLookupByLibrary.simpleMessage("지갑 정보 추가"),
+        "additionalChargeFree": m1,
+        "address": MessageLookupByLibrary.simpleMessage("주소"),
+        "address120NguyenVanLinhHaiChauDaNang":
+            MessageLookupByLibrary.simpleMessage(
+                "120 Nguyen Van Linh, Hai Chau, Da Nang"),
+        "address35ThaiPhienPhuocNinhHaiChauDaNang":
+            MessageLookupByLibrary.simpleMessage("35 타이 피엔, 푸옥닌, 하이쩌우, 다낭"),
+        "addressNotSet": MessageLookupByLibrary.simpleMessage("주소가 설정되지 않았습니다"),
+        "afterConfirmation": MessageLookupByLibrary.simpleMessage(
+            "이 주문을 확인하면 동일한 시간대의 모든 대기 중인 주문이 취소됩니다. 계속하시겠습니까?"),
+        "all": MessageLookupByLibrary.simpleMessage("전체"),
+        "alreadyHaveAnAccount":
+            MessageLookupByLibrary.simpleMessage("이미 계정이 있으신가요?"),
+        "amountToBePaid": MessageLookupByLibrary.simpleMessage("결제할 금액:"),
+        "amountToDeposit": MessageLookupByLibrary.simpleMessage("입금 금액"),
+        "appCost": MessageLookupByLibrary.simpleMessage("앱 비용"),
+        "appliesToOrdersBookedMoreThan3DaysInAdvance":
+            MessageLookupByLibrary.simpleMessage("3일 이상 사전 예약한 주문에 적용됩니다."),
+        "apply": MessageLookupByLibrary.simpleMessage("적용"),
+        "areUSureCancelOrder":
+            MessageLookupByLibrary.simpleMessage("이 주문을 취소하시겠습니까?"),
+        "availableBalance": MessageLookupByLibrary.simpleMessage("사용 가능한 잔액"),
+        "back": MessageLookupByLibrary.simpleMessage("뒤로"),
+        "backToHome": MessageLookupByLibrary.simpleMessage("홈으로 돌아가기"),
+        "balance": MessageLookupByLibrary.simpleMessage("잔액: "),
+        "bank": MessageLookupByLibrary.simpleMessage("은행"),
+        "bankAccount": MessageLookupByLibrary.simpleMessage("은행 계좌"),
+        "becomeFamilyHealthTechnician":
+            MessageLookupByLibrary.simpleMessage("패밀리 헬스 테크니션 되기"),
+        "becomePartnerWithFamilyHealth":
+            MessageLookupByLibrary.simpleMessage("Family Health와 파트너가 되세요!"),
+        "birthYear": MessageLookupByLibrary.simpleMessage("출생 연도"),
+        "birthday": MessageLookupByLibrary.simpleMessage("생년월일"),
+        "bookNow": MessageLookupByLibrary.simpleMessage("지금 예약"),
+        "buyNow": MessageLookupByLibrary.simpleMessage("바로 구매"),
+        "cVVCode": MessageLookupByLibrary.simpleMessage("CVV 코드"),
+        "cancel": MessageLookupByLibrary.simpleMessage("취소"),
+        "cancelOrder": MessageLookupByLibrary.simpleMessage("주문 취소"),
+        "cancelOrderForm": MessageLookupByLibrary.simpleMessage("주문 취소"),
+        "cancelOrderReason": MessageLookupByLibrary.simpleMessage("취소 사유"),
+        "cancelOrderSucceed": MessageLookupByLibrary.simpleMessage(
+            "주문이 성공적으로 취소되었습니다!\n결제 금액은 24시간 이내에 Family Health 지갑으로 환불됩니다."),
+        "cancelled": MessageLookupByLibrary.simpleMessage("취소됨"),
+        "cannotCombineWithOtherOffers":
+            MessageLookupByLibrary.simpleMessage("다른 혜택과 중복 적용 불가"),
+        "cardAccountNumber": MessageLookupByLibrary.simpleMessage("계좌 번호"),
+        "cardHolderName": MessageLookupByLibrary.simpleMessage("카드 소유자 이름"),
+        "cardNumber": MessageLookupByLibrary.simpleMessage("카드 번호"),
+        "cardholderName": MessageLookupByLibrary.simpleMessage("카드 소유자 이름"),
+        "cart": MessageLookupByLibrary.simpleMessage("장바구니"),
+        "cashPayment": MessageLookupByLibrary.simpleMessage("현금 결제"),
+        "certifiedByFamilyHealth":
+            MessageLookupByLibrary.simpleMessage("패밀리 헬스 인증"),
+        "changeCoupon": MessageLookupByLibrary.simpleMessage("서비스/쿠폰 변경 필요"),
+        "changeCurrentAddress":
+            MessageLookupByLibrary.simpleMessage("현재 주소 변경"),
+        "changePaymentMethod": MessageLookupByLibrary.simpleMessage("결제 방법 변경"),
+        "changedPasswordSucceed": MessageLookupByLibrary.simpleMessage(
+            "비밀번호가 성공적으로 변경되었습니다!\n로그인하여 서비스를 이용하세요."),
+        "chat": MessageLookupByLibrary.simpleMessage("채팅"),
+        "chatWithKTV": MessageLookupByLibrary.simpleMessage("기술자와 채팅"),
+        "choose": MessageLookupByLibrary.simpleMessage("선택"),
+        "choosePaymentMethod": MessageLookupByLibrary.simpleMessage("결제 방법 선택"),
+        "citizenIDNumber": MessageLookupByLibrary.simpleMessage("주민등록번호"),
+        "citizenIdHint": MessageLookupByLibrary.simpleMessage(
+            "주민등록증 앞면과 뒷면 사진을 각각 업로드해주세요."),
+        "citizenIdImage": MessageLookupByLibrary.simpleMessage("주민등록증 사진"),
+        "cityOfWork": MessageLookupByLibrary.simpleMessage("근무 도시"),
+        "clearAllFilter": MessageLookupByLibrary.simpleMessage("모두 지우기"),
+        "client": MessageLookupByLibrary.simpleMessage("고객"),
+        "close": MessageLookupByLibrary.simpleMessage("닫기"),
+        "collaborator": MessageLookupByLibrary.simpleMessage("협력자"),
+        "commissionPolicy": MessageLookupByLibrary.simpleMessage("커미션 정책"),
+        "commissionReceived75LNR":
+            MessageLookupByLibrary.simpleMessage("커미션 수령 (75% LNR)"),
+        "commissionRewardStatus":
+            MessageLookupByLibrary.simpleMessage("커미션 보상 상태"),
+        "commissionWallet": MessageLookupByLibrary.simpleMessage("수수료 지갑"),
+        "commissionWalletBalance":
+            MessageLookupByLibrary.simpleMessage("수수료 지갑 잔액"),
+        "complainAboutOrder":
+            MessageLookupByLibrary.simpleMessage("이 주문에 대해 불만 제기"),
+        "complaintManagement": MessageLookupByLibrary.simpleMessage("불만 관리"),
+        "completeRegistration": MessageLookupByLibrary.simpleMessage("등록 완료"),
+        "completed": MessageLookupByLibrary.simpleMessage("완료됨"),
+        "completedOrder": MessageLookupByLibrary.simpleMessage("주문 완료"),
+        "confirm": MessageLookupByLibrary.simpleMessage("확인"),
+        "confirmCancelOrder": MessageLookupByLibrary.simpleMessage("주문 취소 확인"),
+        "confirmDeleteAddress":
+            MessageLookupByLibrary.simpleMessage("이 주소를 삭제하시겠습니까?"),
+        "confirmDeleteConversationDescription":
+            MessageLookupByLibrary.simpleMessage("이 대화를 삭제하시겠습니까?"),
+        "confirmDeleteConversationTitle":
+            MessageLookupByLibrary.simpleMessage("대화 삭제"),
+        "confirmDiscardSave": MessageLookupByLibrary.simpleMessage("저장 취소 확인"),
+        "confirmLogoutMessage":
+            MessageLookupByLibrary.simpleMessage("로그아웃하시겠습니까?"),
+        "confirmOTPCode": MessageLookupByLibrary.simpleMessage("OTP 코드 확인"),
+        "confirmOrder": MessageLookupByLibrary.simpleMessage("주문 확인"),
+        "confirmOrderCancellationWithPenalty":
+            MessageLookupByLibrary.simpleMessage(
+                "이 주문을 취소하시겠습니까? 취소 수수료가 부과됩니다!"),
+        "confirmOrdered": MessageLookupByLibrary.simpleMessage("주문 확인"),
+        "confirmPassword": MessageLookupByLibrary.simpleMessage("비밀번호 확인"),
+        "confirmRemoveSavedService":
+            MessageLookupByLibrary.simpleMessage("이 서비스를 저장 목록에서 제거하시겠습니까?"),
+        "contactInformation": MessageLookupByLibrary.simpleMessage("연락처 정보"),
+        "continuation": MessageLookupByLibrary.simpleMessage("계속"),
+        "continueCancelOrder": MessageLookupByLibrary.simpleMessage("계속"),
+        "continueDeposit": MessageLookupByLibrary.simpleMessage("입금 계속하기"),
+        "continueWithdrawal": MessageLookupByLibrary.simpleMessage("출금 계속하기"),
+        "copy": MessageLookupByLibrary.simpleMessage("복사"),
+        "copySuccessful": MessageLookupByLibrary.simpleMessage("복사 완료"),
+        "country": MessageLookupByLibrary.simpleMessage("국가"),
+        "creditDebitCard": MessageLookupByLibrary.simpleMessage("신용/직불 카드"),
+        "currentAddress": MessageLookupByLibrary.simpleMessage("현재 주소"),
+        "currentPassword": MessageLookupByLibrary.simpleMessage("현재 비밀번호"),
+        "currentPoints": MessageLookupByLibrary.simpleMessage("현재 포인트"),
+        "customerInformation": MessageLookupByLibrary.simpleMessage("고객 정보"),
+        "customerReferralCommissionRate":
+            MessageLookupByLibrary.simpleMessage("고객 추천 수수료율"),
+        "customerReferralDetails":
+            MessageLookupByLibrary.simpleMessage("고객 추천 내역"),
+        "customerReferralList":
+            MessageLookupByLibrary.simpleMessage("고객 추천 목록"),
+        "customerReview": MessageLookupByLibrary.simpleMessage("고객 리뷰"),
+        "customerUsedVoucher":
+            MessageLookupByLibrary.simpleMessage("고객이 바우처를 사용함"),
+        "defaultKey": MessageLookupByLibrary.simpleMessage("기본"),
+        "delete": MessageLookupByLibrary.simpleMessage("삭제"),
+        "deleteAddress": MessageLookupByLibrary.simpleMessage("주소 삭제"),
+        "depositForPreOrder": m2,
+        "depositMoney": MessageLookupByLibrary.simpleMessage("입금하기"),
+        "depositMoneyIntoWallet":
+            MessageLookupByLibrary.simpleMessage("지갑에 입금"),
+        "depositPayment": MessageLookupByLibrary.simpleMessage("보증금 결제"),
+        "depositPaymentSuccessful":
+            MessageLookupByLibrary.simpleMessage("입금 결제가 성공적으로 완료되었습니다!"),
+        "description": MessageLookupByLibrary.simpleMessage("설명"),
+        "details": MessageLookupByLibrary.simpleMessage("세부 정보"),
+        "didNotReceiveTheOTPCode":
+            MessageLookupByLibrary.simpleMessage("OTP 코드를 받지 못하셨나요?"),
+        "discountCode": MessageLookupByLibrary.simpleMessage("할인 코드"),
+        "districtOfWork": MessageLookupByLibrary.simpleMessage("근무 지역"),
+        "districtOrCounty": MessageLookupByLibrary.simpleMessage("구/군"),
+        "dontHaveAnAccount": MessageLookupByLibrary.simpleMessage("계정이 없으신가요?"),
+        "dontWannaUseService":
+            MessageLookupByLibrary.simpleMessage("더 이상 이 서비스를 이용하지 않음"),
+        "downloadQRCode": MessageLookupByLibrary.simpleMessage("QR 코드 다운로드"),
+        "email": MessageLookupByLibrary.simpleMessage("이메일"),
+        "emailNotFound": MessageLookupByLibrary.simpleMessage("이메일을 찾을 수 없습니다"),
+        "enterDiscountCodeVoucher":
+            MessageLookupByLibrary.simpleMessage("할인 코드 (바우처) 입력"),
+        "enterMessage": MessageLookupByLibrary.simpleMessage("메시지 입력"),
+        "enterOTPCodeSentToYourEmailForRegistration":
+            MessageLookupByLibrary.simpleMessage(
+                "등록을 위해 이메일로 발송된 OTP 코드를 입력하세요."),
+        "enterReferralCode": MessageLookupByLibrary.simpleMessage("추천 코드 입력"),
+        "enterReferralCodeSuccessful":
+            MessageLookupByLibrary.simpleMessage("추천 코드 입력 성공"),
+        "enterTheCorrectOTPCode": MessageLookupByLibrary.simpleMessage(
+            "OTP가 성공적으로 확인되었습니다.\n로그인하여 서비스를 이용하세요."),
+        "enterTheOTPCode": m3,
+        "enterYourPhoneNumberToReceiveCode":
+            MessageLookupByLibrary.simpleMessage(
+                "비밀번호 재설정을 위해 등록된 전화번호를 입력하세요."),
+        "entitiesLength": m4,
+        "entityRating": m5,
+        "errorEmpty": m6,
+        "exampleProgressiveDiscounts": MessageLookupByLibrary.simpleMessage(
+            "예: 첫 번째 사용 시 10% 할인을 사용하지 않으면, 다음 사용 시 20%, 그다음 30%, 40%까지 증가하며, 5번째 사용 시 무료가 됩니다."),
+        "executionHistory": MessageLookupByLibrary.simpleMessage("실행 내역"),
+        "expectedDrawDate": MessageLookupByLibrary.simpleMessage("예상 추첨일:"),
+        "expertise": MessageLookupByLibrary.simpleMessage("전문 분야"),
+        "expertiseL": MessageLookupByLibrary.simpleMessage("전문 기술:"),
+        "expirationDate": MessageLookupByLibrary.simpleMessage("유효 기간"),
+        "expirationDate17122024":
+            MessageLookupByLibrary.simpleMessage("유효기간: 2024년 12월 17일"),
+        "extraProfileImages": m7,
+        "failed": MessageLookupByLibrary.simpleMessage("실패"),
+        "familyHealthPartner":
+            MessageLookupByLibrary.simpleMessage("패밀리 헬스 파트너"),
+        "familyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("Family Health 지갑"),
+        "familyHealthWalletBalance":
+            MessageLookupByLibrary.simpleMessage("패밀리 헬스 지갑 잔액"),
+        "filter": MessageLookupByLibrary.simpleMessage("필터"),
+        "filterBy": MessageLookupByLibrary.simpleMessage("필터 기준"),
+        "forgotPassword": MessageLookupByLibrary.simpleMessage("비밀번호를 잊으셨나요?"),
+        "forgotYourPassword":
+            MessageLookupByLibrary.simpleMessage("비밀번호를 잊으셨나요?"),
+        "forty": MessageLookupByLibrary.simpleMessage("40"),
+        "free": MessageLookupByLibrary.simpleMessage("무료"),
+        "friday": MessageLookupByLibrary.simpleMessage("금요일"),
+        "fullBodyMassage": MessageLookupByLibrary.simpleMessage("전신 마사지"),
+        "fullName": MessageLookupByLibrary.simpleMessage("성명"),
+        "fundsTransferAfterOrderCompletion":
+            MessageLookupByLibrary.simpleMessage("주문 완료 후 지갑으로 금액이 이체됩니다."),
+        "gender": MessageLookupByLibrary.simpleMessage("성별"),
+        "goBack": MessageLookupByLibrary.simpleMessage("뒤로 가기"),
+        "goToLoginPage": MessageLookupByLibrary.simpleMessage("로그인 페이지로 이동"),
+        "greeting": m8,
+        "guideIntroduction": MessageLookupByLibrary.simpleMessage("이용 안내"),
+        "guideRedeemPointsForVoucher":
+            MessageLookupByLibrary.simpleMessage("포인트를 바우처로 교환하는 방법"),
+        "helpCenter": MessageLookupByLibrary.simpleMessage("도움말 센터"),
+        "home": MessageLookupByLibrary.simpleMessage("홈"),
+        "imageSizeLimit5MB":
+            MessageLookupByLibrary.simpleMessage("- 이미지 크기는 5MB를 초과할 수 없습니다."),
+        "inProgress": MessageLookupByLibrary.simpleMessage("진행 중"),
+        "incorrectPassword": MessageLookupByLibrary.simpleMessage("잘못된 비밀번호"),
+        "infoNContact": MessageLookupByLibrary.simpleMessage("정보 및 연락처"),
+        "invalidCredentials":
+            MessageLookupByLibrary.simpleMessage("잘못된 사용자 이름 또는 비밀번호입니다."),
+        "invalidEmail":
+            MessageLookupByLibrary.simpleMessage("잘못된 이메일입니다. 다시 입력해주세요."),
+        "invalidPassword": MessageLookupByLibrary.simpleMessage(
+            "비밀번호는 대문자, 숫자, 특수문자를 포함하여 최소 8자 이상이어야 합니다."),
+        "invalidPhone":
+            MessageLookupByLibrary.simpleMessage("잘못된 전화번호입니다. 다시 입력해주세요."),
+        "inviteSuccessful": MessageLookupByLibrary.simpleMessage("초대 성공"),
+        "latest": MessageLookupByLibrary.simpleMessage("최신"),
+        "leaveGroup": MessageLookupByLibrary.simpleMessage("그룹 나가기"),
+        "liveStreamingPlatform":
+            MessageLookupByLibrary.simpleMessage("라이브 스트리밍 플랫폼"),
+        "login": MessageLookupByLibrary.simpleMessage("로그인"),
+        "loginNow": MessageLookupByLibrary.simpleMessage("지금 로그인"),
+        "loginToUseService":
+            MessageLookupByLibrary.simpleMessage("서비스 이용을 위해 로그인하세요"),
+        "logout": MessageLookupByLibrary.simpleMessage("로그아웃"),
+        "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("행운의 룰렛"),
+        "luckyNumberManagement":
+            MessageLookupByLibrary.simpleMessage("행운 번호 관리"),
+        "luckySpinCount": MessageLookupByLibrary.simpleMessage("행운의 룰렛 횟수"),
+        "massage": MessageLookupByLibrary.simpleMessage("마사지"),
+        "massageTechnician": MessageLookupByLibrary.simpleMessage("마사지 테크니션"),
+        "messages": MessageLookupByLibrary.simpleMessage("메시지"),
+        "monday": MessageLookupByLibrary.simpleMessage("월요일"),
+        "mondayToFriday": m9,
+        "monthlyCombo": MessageLookupByLibrary.simpleMessage("월간 콤보"),
+        "monthlyComboNormal60":
+            MessageLookupByLibrary.simpleMessage("월간 콤보 노멀 60"),
+        "navigateToRedeemPointsForVoucherPage":
+            MessageLookupByLibrary.simpleMessage("포인트 교환 페이지로 이동"),
+        "newPassword": MessageLookupByLibrary.simpleMessage("새 비밀번호"),
+        "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
+            "- 가상 또는 부적절한 사진을 업로드하지 마세요. 얼굴이 잘 보이고 선명하며 전문적인 사진을 사용하세요."),
+        "notAvailable": MessageLookupByLibrary.simpleMessage("이용 불가..."),
+        "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
+            "등록된 주소가 없습니다.\n새로운 주소를 추가해 주세요!"),
+        "notPaid": MessageLookupByLibrary.simpleMessage("미결제"),
+        "note": MessageLookupByLibrary.simpleMessage("참고:"),
+        "noteOne": MessageLookupByLibrary.simpleMessage(
+            "노출이 심한 사진을 업로드하지 마세요. 사진은 선명하고 밝으며 전문적이어야 합니다."),
+        "noteOnlyAddExpertiseYouProvide":
+            MessageLookupByLibrary.simpleMessage("참고: 제공하는 기술만 추가하세요."),
+        "noteReferredCustomerMustCompleteServiceWithoutVoucher":
+            MessageLookupByLibrary.simpleMessage(
+                "*주의:* 추천 고객이 바우처 없이 서비스를 성공적으로 이용해야 추천이 완료됩니다!"),
+        "noteTwo": MessageLookupByLibrary.simpleMessage(
+            "노출이 심한 사진을 업로드하지 마세요. 사진은 선명하고 밝으며 전문적이어야 합니다."),
+        "numOfItems": m10,
+        "numOfItemsUsed": m11,
+        "numOfMinutes": m12,
+        "numOfOption": m13,
+        "numOfOptionFormatted": m14,
+        "numOfReviews": m15,
+        "numOfSelectedServices": m16,
+        "numOfTimes": m17,
+        "oilMassage30Minutes":
+            MessageLookupByLibrary.simpleMessage("오일 마사지 30분"),
+        "oilMassage60mX1":
+            MessageLookupByLibrary.simpleMessage("오일 마사지 60분 x1"),
+        "onlyApplicableWithAdvanceBookingDiscount":
+            MessageLookupByLibrary.simpleMessage("사전 예약 할인과 함께 적용 가능."),
+        "onlyFrom": MessageLookupByLibrary.simpleMessage("최소"),
+        "or": MessageLookupByLibrary.simpleMessage("또는"),
+        "orderBeingPrepared": MessageLookupByLibrary.simpleMessage("주문 준비 중"),
+        "orderCancellationLimitWarning": MessageLookupByLibrary.simpleMessage(
+            "한 달에 *3번 이상 주문 취소* 시 계정이 정지됩니다!"),
+        "orderCode": MessageLookupByLibrary.simpleMessage("주문 코드"),
+        "orderCompleted": MessageLookupByLibrary.simpleMessage("주문 완료"),
+        "orderCompletionFailedPleaseCheckAgain":
+            MessageLookupByLibrary.simpleMessage("주문 완료에 실패했습니다. 다시 확인해주세요!"),
+        "orderConfirm": MessageLookupByLibrary.simpleMessage("주문 확인"),
+        "orderConfirmedCompletedFundsWillBeTransferredToYourWallet":
+            MessageLookupByLibrary.simpleMessage(
+                "주문이 완료되었습니다. 자금이 귀하의 지갑으로 이체됩니다."),
+        "orderDetail": MessageLookupByLibrary.simpleMessage("주문 상세"),
+        "orderInProgress": MessageLookupByLibrary.simpleMessage("진행 중인 주문"),
+        "orderInfo": MessageLookupByLibrary.simpleMessage("주문 정보"),
+        "orderJourney": MessageLookupByLibrary.simpleMessage("주문 진행 과정"),
+        "orderManagement": MessageLookupByLibrary.simpleMessage("주문 관리"),
+        "orderTime": MessageLookupByLibrary.simpleMessage("주문 시간"),
+        "orderType": MessageLookupByLibrary.simpleMessage("주문 유형"),
+        "ordered": MessageLookupByLibrary.simpleMessage("주문됨"),
+        "orders": MessageLookupByLibrary.simpleMessage("주문"),
+        "other": MessageLookupByLibrary.simpleMessage("기타"),
+        "otherReason": MessageLookupByLibrary.simpleMessage("기타 사유"),
+        "ownerName": MessageLookupByLibrary.simpleMessage("소유자 이름"),
+        "package": MessageLookupByLibrary.simpleMessage("패키지"),
+        "packageNotSelected":
+            MessageLookupByLibrary.simpleMessage("패키지가 선택되지 않았습니다"),
+        "packageTitle": m18,
+        "paid": MessageLookupByLibrary.simpleMessage("결제 완료"),
+        "password": MessageLookupByLibrary.simpleMessage("비밀번호"),
+        "passwordChangedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("비밀번호가 성공적으로 변경되었습니다!"),
+        "passwordNotMatching":
+            MessageLookupByLibrary.simpleMessage("비밀번호와 확인 비밀번호가 일치하지 않습니다."),
+        "pay": MessageLookupByLibrary.simpleMessage("결제"),
+        "payAfterUsingTheService":
+            MessageLookupByLibrary.simpleMessage("서비스 이용 후 결제"),
+        "paymentDetail": MessageLookupByLibrary.simpleMessage("결제 상세"),
+        "paymentInAdvanceRequired":
+            MessageLookupByLibrary.simpleMessage("선결제 필요"),
+        "paymentManagement": MessageLookupByLibrary.simpleMessage("결제 관리"),
+        "paymentMethod": MessageLookupByLibrary.simpleMessage("결제 방법"),
+        "penaltyAmount": MessageLookupByLibrary.simpleMessage("위약금: "),
+        "pending": MessageLookupByLibrary.simpleMessage("보류 중"),
+        "pendingConfirmation": MessageLookupByLibrary.simpleMessage("확인 대기 중"),
+        "percent": m19,
+        "percent10DiscountForSelectedPackage":
+            MessageLookupByLibrary.simpleMessage("선택한 패키지 10% 할인"),
+        "percentDiscountForAdvanceBooking10":
+            MessageLookupByLibrary.simpleMessage("사전 예약 10% 할인"),
+        "percentPackageDiscountCode10":
+            MessageLookupByLibrary.simpleMessage("10% 할인 패키지 코드"),
+        "percentage": m20,
+        "personalImageWarning":
+            MessageLookupByLibrary.simpleMessage("최소 2장의 사진을 추가해주세요."),
+        "personalImages": MessageLookupByLibrary.simpleMessage("개인 사진 추가"),
+        "personalNSecurity": MessageLookupByLibrary.simpleMessage("개인 정보 및 보안"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("전화번호"),
+        "phoneNumberAlreadyRegisteredPleaseEnterAnother":
+            MessageLookupByLibrary.simpleMessage(
+                "이 전화번호는 이미 등록되었습니다.\n다른 번호를 입력해주세요!"),
+        "pleaseAddIDCardImage":
+            MessageLookupByLibrary.simpleMessage("신분증 사진을 추가해주세요."),
+        "pleaseAddSelfImage":
+            MessageLookupByLibrary.simpleMessage("본인 사진을 추가해주세요."),
+        "pleaseConfirmEmail":
+            MessageLookupByLibrary.simpleMessage("이메일을 확인해주세요!"),
+        "pleaseEnterCorrectReferralCode":
+            MessageLookupByLibrary.simpleMessage("올바른 추천 코드를 입력하세요"),
+        "pleaseEnterReferralCode":
+            MessageLookupByLibrary.simpleMessage("추천 코드를 입력하세요"),
+        "pleaseEntering": MessageLookupByLibrary.simpleMessage("입력해주세요"),
+        "pleaseFillAllRequiredFields":
+            MessageLookupByLibrary.simpleMessage("모든 필수 필드를 입력해주세요!"),
+        "pleaseLoginForBetterService":
+            MessageLookupByLibrary.simpleMessage("더 나은 서비스를 위해 로그인하세요"),
+        "pleaseLoginToUseTheService":
+            MessageLookupByLibrary.simpleMessage("서비스를 이용하려면 로그인해주세요!"),
+        "pleaseMakePartialDepositForPreorder":
+            MessageLookupByLibrary.simpleMessage("사전 주문을 위해 일부 보증금을 결제해주세요!"),
+        "pleaseReEnterTheNewPassword":
+            MessageLookupByLibrary.simpleMessage("새로운 비밀번호를 다시 입력하세요!"),
+        "pleaseSelectAllFields":
+            MessageLookupByLibrary.simpleMessage("모든 필수 필드를 선택하세요!"),
+        "pleaseSelectDistrictOrCounty":
+            MessageLookupByLibrary.simpleMessage("구/군을 선택해주세요."),
+        "pleaseSelectProvinceOrCity":
+            MessageLookupByLibrary.simpleMessage("도/시를 선택해주세요."),
+        "pleaseSelectService":
+            MessageLookupByLibrary.simpleMessage("서비스를 선택하세요."),
+        "prepare": MessageLookupByLibrary.simpleMessage("준비 중"),
+        "priceList": MessageLookupByLibrary.simpleMessage("가격표"),
+        "processing": MessageLookupByLibrary.simpleMessage("처리 중"),
+        "profile": MessageLookupByLibrary.simpleMessage("프로필"),
+        "profilePicture": MessageLookupByLibrary.simpleMessage("프로필 사진"),
+        "programDuration": MessageLookupByLibrary.simpleMessage("프로그램 기간"),
+        "promotion": MessageLookupByLibrary.simpleMessage("프로모션"),
+        "promotionCode": m21,
+        "promotionOrDiscountProgram":
+            MessageLookupByLibrary.simpleMessage("프로모션/할인 프로그램"),
+        "promotionPrice": MessageLookupByLibrary.simpleMessage("프로모션"),
+        "provinceName": m22,
+        "provinceNamed": m23,
+        "provinceOrCity": MessageLookupByLibrary.simpleMessage("도/시"),
+        "q100000VNDPerKm":
+            MessageLookupByLibrary.simpleMessage("*100,000 VND/km*"),
+        "q7km": MessageLookupByLibrary.simpleMessage("*7km*"),
+        "qrCode": MessageLookupByLibrary.simpleMessage("QR 코드"),
+        "qrCodeManagement": MessageLookupByLibrary.simpleMessage("개인 QR 코드 관리"),
+        "quantity": m24,
+        "quantityFormatted": m25,
+        "raffleNumber": MessageLookupByLibrary.simpleMessage("추첨 번호:"),
+        "rating": m26,
+        "reOrder": MessageLookupByLibrary.simpleMessage("재주문"),
+        "reasonDetail": MessageLookupByLibrary.simpleMessage("문제 상세 내용"),
+        "received": MessageLookupByLibrary.simpleMessage("접수됨"),
+        "recipientAccount": MessageLookupByLibrary.simpleMessage("수취인 계좌:"),
+        "redeemPoints": MessageLookupByLibrary.simpleMessage("포인트 사용"),
+        "referralCode": MessageLookupByLibrary.simpleMessage("추천 코드 (있다면)"),
+        "referralCodeAlreadyUsed":
+            MessageLookupByLibrary.simpleMessage("추천 코드가 이미 사용되었습니다."),
+        "referralCodeCanOnlyBeEnteredOncePerAccount":
+            MessageLookupByLibrary.simpleMessage("추천 코드는 계정당 한 번만 입력할 수 있습니다!"),
+        "referralCodeEnteredSuccessfully":
+            MessageLookupByLibrary.simpleMessage("추천 코드가 성공적으로 입력되었습니다."),
+        "referralCodee": MessageLookupByLibrary.simpleMessage("추천 코드: "),
+        "register": MessageLookupByLibrary.simpleMessage("회원가입"),
+        "registerExpertise": MessageLookupByLibrary.simpleMessage("전문 기술 등록"),
+        "registration": MessageLookupByLibrary.simpleMessage("회원가입"),
+        "registrationSuccessfulPleaseProceedToAccountVerification":
+            MessageLookupByLibrary.simpleMessage("등록이 완료되었습니다. 계정 인증을 진행해주세요."),
+        "remainingUses07":
+            MessageLookupByLibrary.simpleMessage("남은 사용 횟수: 07회"),
+        "resendCodeNow": MessageLookupByLibrary.simpleMessage("코드 다시 보내기!"),
+        "resetPassword": MessageLookupByLibrary.simpleMessage("비밀번호 재설정"),
+        "reviewManagement": MessageLookupByLibrary.simpleMessage("리뷰 관리"),
+        "reviewed": MessageLookupByLibrary.simpleMessage("리뷰 작성됨"),
+        "sameTime": MessageLookupByLibrary.simpleMessage("동일한 시간"),
+        "saturday": MessageLookupByLibrary.simpleMessage("토요일"),
+        "save": MessageLookupByLibrary.simpleMessage("저장"),
+        "saveEdit": MessageLookupByLibrary.simpleMessage("수정 저장"),
+        "saved": MessageLookupByLibrary.simpleMessage("저장됨"),
+        "savedService": MessageLookupByLibrary.simpleMessage("저장된 서비스"),
+        "savedStaff": MessageLookupByLibrary.simpleMessage("저장된 직원"),
+        "savingTitle": MessageLookupByLibrary.simpleMessage("작은 절약이 쌓입니다"),
+        "scanQRCode": MessageLookupByLibrary.simpleMessage("QR 코드 스캔"),
+        "search": MessageLookupByLibrary.simpleMessage("검색"),
+        "seeMoreComments": MessageLookupByLibrary.simpleMessage("더 많은 댓글 보기"),
+        "selectCalendar": MessageLookupByLibrary.simpleMessage("캘린더 선택"),
+        "selectCreditCardType":
+            MessageLookupByLibrary.simpleMessage("신용카드 유형 선택"),
+        "selectMinute": MessageLookupByLibrary.simpleMessage("분 선택"),
+        "selectPackage": MessageLookupByLibrary.simpleMessage("패키지 선택"),
+        "selectPackageInCombo":
+            MessageLookupByLibrary.simpleMessage("콤보에서 패키지 선택"),
+        "selectPackageNow": MessageLookupByLibrary.simpleMessage("지금 패키지 선택"),
+        "selectPaymentMethod": MessageLookupByLibrary.simpleMessage("결제 방법 선택"),
+        "selectPromotion": MessageLookupByLibrary.simpleMessage("프로모션 선택"),
+        "selectService": MessageLookupByLibrary.simpleMessage("서비스 선택"),
+        "selectSpecificServiceTime":
+            MessageLookupByLibrary.simpleMessage("특정 서비스 시간을 선택하세요"),
+        "selectTechnician": MessageLookupByLibrary.simpleMessage("기술자 선택"),
+        "selectTime": MessageLookupByLibrary.simpleMessage("시간 선택"),
+        "selected": MessageLookupByLibrary.simpleMessage("선택됨"),
+        "selectedCount": m27,
+        "selectedText": m28,
+        "sendYourInformation": MessageLookupByLibrary.simpleMessage("정보 제출"),
+        "sent": MessageLookupByLibrary.simpleMessage("보냄"),
+        "sentDate": m29,
+        "sentHoursAgo": m30,
+        "sentMinutesAgo": m31,
+        "serveTime": MessageLookupByLibrary.simpleMessage("서비스 시간"),
+        "serveTimeFormatted": m32,
+        "serveTimed": m33,
+        "service": MessageLookupByLibrary.simpleMessage("서비스"),
+        "serviceBookingSuccessfulNotification":
+            MessageLookupByLibrary.simpleMessage(
+                "서비스가 성공적으로 예약되었습니다!\n기술자가 준비되면 알려드리겠습니다."),
+        "serviceBookingTime": MessageLookupByLibrary.simpleMessage("서비스 예약 시간"),
+        "serviceFee": MessageLookupByLibrary.simpleMessage("서비스 요금"),
+        "serviceL": MessageLookupByLibrary.simpleMessage("서비스:"),
+        "servicePrice": MessageLookupByLibrary.simpleMessage("총 서비스 요금"),
+        "serviceRegistrationFailedPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage("서비스 등록 실패. 다시 시도하세요!"),
+        "serviceUsedTime": MessageLookupByLibrary.simpleMessage("서비스 이용 시간"),
+        "services": MessageLookupByLibrary.simpleMessage("서비스"),
+        "servicesInPackage": MessageLookupByLibrary.simpleMessage("패키지 내 서비스"),
+        "setAsDefaultAddress":
+            MessageLookupByLibrary.simpleMessage("기본 주소로 설정"),
+        "setAsDefaultPaymentAccount":
+            MessageLookupByLibrary.simpleMessage("기본 결제 계정으로 설정"),
+        "setPayment": MessageLookupByLibrary.simpleMessage("결제 진행"),
+        "setService": MessageLookupByLibrary.simpleMessage("서비스 설정"),
+        "setServiceSuccessful":
+            MessageLookupByLibrary.simpleMessage("서비스 설정 완료"),
+        "signIn": MessageLookupByLibrary.simpleMessage("로그인"),
+        "signInNow": MessageLookupByLibrary.simpleMessage("지금 로그인하세요!"),
+        "signUpNow": MessageLookupByLibrary.simpleMessage("지금 가입하세요!"),
+        "skip": MessageLookupByLibrary.simpleMessage("건너뛰기"),
+        "sorryNoMatchingDataAvailable":
+            MessageLookupByLibrary.simpleMessage("죄송합니다. 일치하는 데이터가 없습니다."),
+        "specificAddress": MessageLookupByLibrary.simpleMessage("상세 주소"),
+        "staff": MessageLookupByLibrary.simpleMessage("직원"),
+        "statistics": MessageLookupByLibrary.simpleMessage("통계"),
+        "status": MessageLookupByLibrary.simpleMessage("상태"),
+        "statusL": MessageLookupByLibrary.simpleMessage("상태:"),
+        "statusText": m34,
+        "statusValue": m35,
+        "succeed": MessageLookupByLibrary.simpleMessage("성공"),
+        "success": MessageLookupByLibrary.simpleMessage("성공!"),
+        "sunday": MessageLookupByLibrary.simpleMessage("일요일"),
+        "surchargePrice": MessageLookupByLibrary.simpleMessage("추가 요금"),
+        "systemAllocation": MessageLookupByLibrary.simpleMessage("시스템 배정"),
+        "systemRecorded": MessageLookupByLibrary.simpleMessage(
+            "시스템에서 귀하의 기술자 등록을 기록했습니다. 검토 후 최대한 빨리 응답하겠습니다!\n자세한 내용은 핫라인으로 문의해주세요:\n*0989 898709*"),
+        "systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService":
+            MessageLookupByLibrary.simpleMessage(
+                "기술자를 선택하지 않으면 시스템에서 자동으로 배정합니다."),
+        "takeReview": MessageLookupByLibrary.simpleMessage("리뷰 작성"),
+        "technicalExpertise": MessageLookupByLibrary.simpleMessage("전문 기술"),
+        "technician": MessageLookupByLibrary.simpleMessage("기술자"),
+        "technicianDetails": MessageLookupByLibrary.simpleMessage("기술자 세부 정보"),
+        "technicianInProgressed":
+            MessageLookupByLibrary.simpleMessage("기술자가 작업 중"),
+        "technicianNotSelected":
+            MessageLookupByLibrary.simpleMessage("기술자가 선택되지 않았습니다"),
+        "technicianNumber": MessageLookupByLibrary.simpleMessage("기술자"),
+        "technicianReceived":
+            MessageLookupByLibrary.simpleMessage("기술자가 주문을 접수함"),
+        "technicianReferralDetails":
+            MessageLookupByLibrary.simpleMessage("기술자 추천 세부 정보"),
+        "technicianReferralList":
+            MessageLookupByLibrary.simpleMessage("기술자 추천 목록"),
+        "techniciansNearYou": MessageLookupByLibrary.simpleMessage("내 주변 기술자"),
+        "thursday": MessageLookupByLibrary.simpleMessage("목요일"),
+        "time": MessageLookupByLibrary.simpleMessage("시간"),
+        "timeNotSelected":
+            MessageLookupByLibrary.simpleMessage("시간이 선택되지 않았습니다"),
+        "topUpNow": MessageLookupByLibrary.simpleMessage("충전하기!"),
+        "totalAmount": MessageLookupByLibrary.simpleMessage("총 금액"),
+        "totalNetReceived": MessageLookupByLibrary.simpleMessage("총 순수익"),
+        "totalPrice": MessageLookupByLibrary.simpleMessage("총 결제 금액"),
+        "totalReferrals": MessageLookupByLibrary.simpleMessage("총 추천 수"),
+        "transactionCode": MessageLookupByLibrary.simpleMessage("거래 코드:"),
+        "transactionHistories": MessageLookupByLibrary.simpleMessage("거래 내역"),
+        "transactionHistory": MessageLookupByLibrary.simpleMessage("거래 내역"),
+        "transactionOverview": MessageLookupByLibrary.simpleMessage("거래 개요"),
+        "transactionSuccessful": MessageLookupByLibrary.simpleMessage("거래 성공"),
+        "tuesday": MessageLookupByLibrary.simpleMessage("화요일"),
+        "turn": MessageLookupByLibrary.simpleMessage("회차"),
+        "updateCartMessage": m36,
+        "updateInformationFailed":
+            MessageLookupByLibrary.simpleMessage("정보 업데이트 실패"),
+        "updateInformationSuccessful":
+            MessageLookupByLibrary.simpleMessage("정보 업데이트 성공"),
+        "upgradeAccount": MessageLookupByLibrary.simpleMessage("계정 업그레이드"),
+        "urgent": MessageLookupByLibrary.simpleMessage("긴급"),
+        "usageTime": m37,
+        "usageTimeFormatted": m38,
+        "useMonthlyComboNormal60ForThisService":
+            MessageLookupByLibrary.simpleMessage("이 서비스에 월간 콤보 노멀 60 사용"),
+        "useNow": MessageLookupByLibrary.simpleMessage("지금 사용"),
+        "usedPhone": MessageLookupByLibrary.simpleMessage(
+            "이미 사용 중인 전화번호입니다. 다시 입력해주세요."),
+        "username": MessageLookupByLibrary.simpleMessage("사용자 이름"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("전체 보기"),
+        "viewManagementWallet":
+            MessageLookupByLibrary.simpleMessage("관리 지갑 보기"),
+        "viewOrder": MessageLookupByLibrary.simpleMessage("주문 보기"),
+        "viewOrderJourney": MessageLookupByLibrary.simpleMessage("주문 진행 과정 보기"),
+        "viewOrderJourneyy":
+            MessageLookupByLibrary.simpleMessage("주문 진행 과정 보기"),
+        "viewed": MessageLookupByLibrary.simpleMessage("확인함"),
+        "vnd": m39,
+        "voucher": MessageLookupByLibrary.simpleMessage("바우처"),
+        "voucherDetails": MessageLookupByLibrary.simpleMessage("바우처 세부정보"),
+        "voucherManagement": MessageLookupByLibrary.simpleMessage("바우처 관리"),
+        "voucherText": m40,
+        "walletManagement": MessageLookupByLibrary.simpleMessage("지갑 관리"),
+        "wardOrCommune": MessageLookupByLibrary.simpleMessage("동/읍"),
+        "wednesday": MessageLookupByLibrary.simpleMessage("수요일"),
+        "weekend": m41,
+        "whoAreYou": MessageLookupByLibrary.simpleMessage("당신은 누구입니까?"),
+        "withdrawMoney": MessageLookupByLibrary.simpleMessage("출금"),
+        "withdrawToWallet": MessageLookupByLibrary.simpleMessage("지갑으로 출금"),
+        "withdrawalAmount": MessageLookupByLibrary.simpleMessage("출금 금액"),
+        "wrongOTPCode": MessageLookupByLibrary.simpleMessage("잘못된 OTP 코드"),
+        "wrongOTPCodePleaseCheckAgain":
+            MessageLookupByLibrary.simpleMessage("잘못된 OTP 코드입니다. 다시 확인해주세요!"),
+        "youGot10PercentDiscount": MessageLookupByLibrary.simpleMessage(
+            "서비스를 이용할 때마다 10% 할인 혜택을 받을 수 있습니다. 이번에 사용하지 않으면 다음 서비스 이용 시 할인 금액이 누적됩니다."),
+        "youHaveSuccessfullyPaidTheDepositForTheOrder":
+            MessageLookupByLibrary.simpleMessage("주문 보증금을 성공적으로 결제하였습니다."),
+        "yourApplicationHasBeenSubmitted": MessageLookupByLibrary.simpleMessage(
+            "기술자로 등록 신청이 접수되었습니다. 승인되면 알림을 보내드립니다."),
+        "yourWalletBalance": MessageLookupByLibrary.simpleMessage("지갑 잔액"),
+        "yourselfDescription": MessageLookupByLibrary.simpleMessage("자기 소개")
+      };
+}

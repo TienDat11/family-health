@@ -87,6 +87,8 @@ class UISvgs {
   static const String vi = "assets/svgs/vi.svg";
   static const String en = "assets/svgs/en.svg";
   static const String ko = "assets/svgs/ko.svg";
+  static const String ja = "assets/svgs/ja.svg";
+  static const String cn = "assets/svgs/cn.svg";
 
   //Ktv
   static const String ktvBodyImage = "assets/svgs/ktv_body_image.svg";

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/shared/constants/constants.dart';
@@ -17,6 +19,8 @@ class StorageRepositoryImpl extends StorageRepository {
   final String kRefreshTokenKey = 'REFRESH_TOKEN_KEY';
   // profile_id
   final String kProfileIdKey = 'PROFILE_ID_KEY';
+
+  final String kLocaleKey = 'LOCALE_KEY';
 
   @override
   String? getAccessToken() {
@@ -91,5 +95,19 @@ class StorageRepositoryImpl extends StorageRepository {
   @override
   void setProfileRole(UserType type) {
     preferences.setString(kProfileRoleKey, type.value);
+  }
+
+  @override
+  Locale getLocale() {
+    final String? savedLocale = preferences.getString(kLocaleKey);
+    if (savedLocale.isNullOrEmpty) {
+      return const Locale('vi');
+    }
+    return Locale(savedLocale!);
+  }
+
+  @override
+  void setLocale(String locale) {
+    preferences.setString(kLocaleKey, locale);
   }
 }
