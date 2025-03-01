@@ -325,6 +325,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "forty": MessageLookupByLibrary.simpleMessage("40"),
         "free": MessageLookupByLibrary.simpleMessage("免费"),
         "friday": MessageLookupByLibrary.simpleMessage("星期五"),
+        "from100To249Customers":
+            MessageLookupByLibrary.simpleMessage("100 至 249 位客户"),
+        "from1to99Customers":
+            MessageLookupByLibrary.simpleMessage("1 至 99 位客户"),
         "fullBodyMassage": MessageLookupByLibrary.simpleMessage("全身按摩"),
         "fullName": MessageLookupByLibrary.simpleMessage("全名"),
         "fundsTransferAfterOrderCompletion":
@@ -372,6 +376,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "monthlyCombo": MessageLookupByLibrary.simpleMessage("您的月度套餐"),
         "monthlyComboNormal60":
             MessageLookupByLibrary.simpleMessage("每月套餐 Normal 60"),
+        "moreCustomers250Or":
+            MessageLookupByLibrary.simpleMessage("250 位客户及以上"),
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage("前往积分兑换优惠券页面"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新密码"),
@@ -608,6 +614,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "statusValue": m35,
         "succeed": MessageLookupByLibrary.simpleMessage("成功"),
         "success": MessageLookupByLibrary.simpleMessage("成功！"),
+        "successfulCustomerReferrals":
+            MessageLookupByLibrary.simpleMessage("成功推荐客户。"),
+        "successfulTechnicianReferrals":
+            MessageLookupByLibrary.simpleMessage("成功推荐技术人员。"),
         "sunday": MessageLookupByLibrary.simpleMessage("星期日"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("附加费用"),
         "systemAllocation": MessageLookupByLibrary.simpleMessage("系统分配"),

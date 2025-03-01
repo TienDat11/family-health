@@ -157,6 +157,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "apply": MessageLookupByLibrary.simpleMessage("적용"),
         "areUSureCancelOrder":
             MessageLookupByLibrary.simpleMessage("이 주문을 취소하시겠습니까?"),
+        "areYouSureYouWantToLeaveYourAccountGroup":
+            MessageLookupByLibrary.simpleMessage("계정 그룹을 탈퇴하시겠습니까?"),
+        "areYouSureYouWantToPayForThisOrder":
+            MessageLookupByLibrary.simpleMessage("이 주문을 결제하시겠습니까?"),
+        "areYouSureYouWantToProceedWithThisTransaction":
+            MessageLookupByLibrary.simpleMessage("이 거래를 진행하시겠습니까?"),
         "availableBalance": MessageLookupByLibrary.simpleMessage("사용 가능한 잔액"),
         "back": MessageLookupByLibrary.simpleMessage("뒤로"),
         "backToHome": MessageLookupByLibrary.simpleMessage("홈으로 돌아가기"),
@@ -231,6 +237,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmDeleteConversationTitle":
             MessageLookupByLibrary.simpleMessage("대화 삭제"),
         "confirmDiscardSave": MessageLookupByLibrary.simpleMessage("저장 취소 확인"),
+        "confirmExecution": MessageLookupByLibrary.simpleMessage("실행 확인"),
         "confirmLogoutMessage":
             MessageLookupByLibrary.simpleMessage("로그아웃하시겠습니까?"),
         "confirmOTPCode": MessageLookupByLibrary.simpleMessage("OTP 코드 확인"),
@@ -240,8 +247,10 @@ class MessageLookup extends MessageLookupByLibrary {
                 "이 주문을 취소하시겠습니까? 취소 수수료가 부과됩니다!"),
         "confirmOrdered": MessageLookupByLibrary.simpleMessage("주문 확인"),
         "confirmPassword": MessageLookupByLibrary.simpleMessage("비밀번호 확인"),
+        "confirmPayment": MessageLookupByLibrary.simpleMessage("결제 확인"),
         "confirmRemoveSavedService":
             MessageLookupByLibrary.simpleMessage("이 서비스를 저장 목록에서 제거하시겠습니까?"),
+        "confirmationCompleted": MessageLookupByLibrary.simpleMessage("확인 완료!"),
         "contactInformation": MessageLookupByLibrary.simpleMessage("연락처 정보"),
         "continuation": MessageLookupByLibrary.simpleMessage("계속"),
         "continueCancelOrder": MessageLookupByLibrary.simpleMessage("계속"),
@@ -269,6 +278,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "deleteAddress": MessageLookupByLibrary.simpleMessage("주소 삭제"),
         "depositForPreOrder": m2,
         "depositMoney": MessageLookupByLibrary.simpleMessage("입금하기"),
+        "depositMoneyIntoFamilyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("가족 건강 지갑에 돈 입금"),
         "depositMoneyIntoWallet":
             MessageLookupByLibrary.simpleMessage("지갑에 입금"),
         "depositPayment": MessageLookupByLibrary.simpleMessage("보증금 결제"),
@@ -330,6 +341,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "forty": MessageLookupByLibrary.simpleMessage("40"),
         "free": MessageLookupByLibrary.simpleMessage("무료"),
         "friday": MessageLookupByLibrary.simpleMessage("금요일"),
+        "from100To249Customers":
+            MessageLookupByLibrary.simpleMessage("100 - 249명의 고객"),
+        "from1to99Customers":
+            MessageLookupByLibrary.simpleMessage("1 - 99명의 고객"),
         "fullBodyMassage": MessageLookupByLibrary.simpleMessage("전신 마사지"),
         "fullName": MessageLookupByLibrary.simpleMessage("성명"),
         "fundsTransferAfterOrderCompletion":
@@ -341,11 +356,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "guideIntroduction": MessageLookupByLibrary.simpleMessage("이용 안내"),
         "guideRedeemPointsForVoucher":
             MessageLookupByLibrary.simpleMessage("포인트를 바우처로 교환하는 방법"),
+        "healthNotGuaranteed":
+            MessageLookupByLibrary.simpleMessage("건강 보장되지 않음"),
         "helpCenter": MessageLookupByLibrary.simpleMessage("도움말 센터"),
         "home": MessageLookupByLibrary.simpleMessage("홈"),
         "imageSizeLimit5MB":
             MessageLookupByLibrary.simpleMessage("- 이미지 크기는 5MB를 초과할 수 없습니다."),
         "inProgress": MessageLookupByLibrary.simpleMessage("진행 중"),
+        "incorrectCurrentPasswordPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage(
+                "현재 비밀번호가 잘못되었습니다.\n다시 시도해 주세요!"),
         "incorrectPassword": MessageLookupByLibrary.simpleMessage("잘못된 비밀번호"),
         "infoNContact": MessageLookupByLibrary.simpleMessage("정보 및 연락처"),
         "invalidCredentials":
@@ -375,9 +395,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "messages": MessageLookupByLibrary.simpleMessage("메시지"),
         "monday": MessageLookupByLibrary.simpleMessage("월요일"),
         "mondayToFriday": m9,
+        "moneyDepositedIntoFamilyHealthWallet":
+            MessageLookupByLibrary.simpleMessage("가족 건강 지갑에 입금된 금액"),
         "monthlyCombo": MessageLookupByLibrary.simpleMessage("월간 콤보"),
         "monthlyComboNormal60":
             MessageLookupByLibrary.simpleMessage("월간 콤보 노멀 60"),
+        "moreCustomers250Or":
+            MessageLookupByLibrary.simpleMessage("250명 이상의 고객"),
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage("포인트 교환 페이지로 이동"),
         "newPassword": MessageLookupByLibrary.simpleMessage("새 비밀번호"),
@@ -412,6 +436,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onlyApplicableWithAdvanceBookingDiscount":
             MessageLookupByLibrary.simpleMessage("사전 예약 할인과 함께 적용 가능."),
         "onlyFrom": MessageLookupByLibrary.simpleMessage("최소"),
+        "optOut": MessageLookupByLibrary.simpleMessage("옵트아웃"),
         "or": MessageLookupByLibrary.simpleMessage("또는"),
         "orderBeingPrepared": MessageLookupByLibrary.simpleMessage("주문 준비 중"),
         "orderCancellationLimitWarning": MessageLookupByLibrary.simpleMessage(
@@ -558,6 +583,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "savedStaff": MessageLookupByLibrary.simpleMessage("저장된 직원"),
         "savingTitle": MessageLookupByLibrary.simpleMessage("작은 절약이 쌓입니다"),
         "scanQRCode": MessageLookupByLibrary.simpleMessage("QR 코드 스캔"),
+        "scheduleIssue": MessageLookupByLibrary.simpleMessage("일정 문제"),
         "search": MessageLookupByLibrary.simpleMessage("검색"),
         "seeMoreComments": MessageLookupByLibrary.simpleMessage("더 많은 댓글 보기"),
         "selectCalendar": MessageLookupByLibrary.simpleMessage("캘린더 선택"),
@@ -622,6 +648,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "statusValue": m35,
         "succeed": MessageLookupByLibrary.simpleMessage("성공"),
         "success": MessageLookupByLibrary.simpleMessage("성공!"),
+        "successfulCustomerReferrals":
+            MessageLookupByLibrary.simpleMessage("성공적인 고객 추천."),
+        "successfulTechnicianReferrals":
+            MessageLookupByLibrary.simpleMessage("성공적인 기술자 추천."),
         "sunday": MessageLookupByLibrary.simpleMessage("일요일"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("추가 요금"),
         "systemAllocation": MessageLookupByLibrary.simpleMessage("시스템 배정"),
@@ -667,6 +697,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("정보 업데이트 실패"),
         "updateInformationSuccessful":
             MessageLookupByLibrary.simpleMessage("정보 업데이트 성공"),
+        "updateOrderJourney":
+            MessageLookupByLibrary.simpleMessage("주문 여정 업데이트"),
         "upgradeAccount": MessageLookupByLibrary.simpleMessage("계정 업그레이드"),
         "urgent": MessageLookupByLibrary.simpleMessage("긴급"),
         "usageTime": m37,
@@ -707,6 +739,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("주문 보증금을 성공적으로 결제하였습니다."),
         "yourApplicationHasBeenSubmitted": MessageLookupByLibrary.simpleMessage(
             "기술자로 등록 신청이 접수되었습니다. 승인되면 알림을 보내드립니다."),
+        "yourPersonalInformationHasBeenSavedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("개인 정보가 성공적으로 저장되었습니다!"),
         "yourWalletBalance": MessageLookupByLibrary.simpleMessage("지갑 잔액"),
         "yourselfDescription": MessageLookupByLibrary.simpleMessage("자기 소개")
       };
