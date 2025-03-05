@@ -157,7 +157,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
-                          const ServiceBasicInfoWidget(),
+                          // const ServiceBasicInfoWidget(), // lỗi kích thước
                           SizedBox(height: UISizes.height.h24),
                           const ServiceServeTime(),
                           SizedBox(height: UISizes.height.h24),
@@ -225,8 +225,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
         ToastUtils.show(
           context,
           title: context.addToCartSuccessful,
-          message:
-             context.updateCartMessage(entity.title.toUpperCase()),
+          message: context.updateCartMessage(entity.title.toUpperCase()),
           bgColor: UIColors.orange300,
           prColor: UIColors.orange500,
         );
@@ -289,8 +288,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
         ToastUtils.show(
           context,
           title: context.addToCartSuccessful,
-          message:
-              context.updateCartMessage(entity.title.toUpperCase()),
+          message: context.updateCartMessage(entity.title.toUpperCase()),
           bgColor: UIColors.orange300,
           prColor: UIColors.orange500,
         );

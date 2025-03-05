@@ -168,13 +168,22 @@ class VoucherItem extends StatelessWidget {
       padding: EdgeInsets.all(UISizes.square.r12),
       child: Row(
         children: [
-          UIText(
-            title: context.percent(entity?.percent ?? 0),
-            titleSize: UISizes.font.sp20,
-            fontFamily: UIFonts.oswald,
-            fontWeight: FontWeight.w600,
-            titleColor: UIColors.green500,
-          ),
+          if (type == VoucherType.preorder)
+            Image.asset(
+              UIImages.discount,
+              height: UISizes.square.r40,
+              width: UISizes.square.r40,
+            ),
+          if (type == VoucherType.discount &&
+              type == VoucherType.lucky &&
+              type == VoucherType.free)
+            UIText(
+              title: context.percent(entity?.percent ?? 0),
+              titleSize: UISizes.font.sp20,
+              fontFamily: UIFonts.oswald,
+              fontWeight: FontWeight.w600,
+              titleColor: UIColors.green500,
+            ),
           SizedBox(width: UISizes.width.w12),
           Expanded(
             child: Column(

@@ -43,7 +43,7 @@ class _VoucherListScreenState extends State<VoucherListScreen>
           VoucherListTabbar(
             tabController: _tabController,
             tabItems: [
-              context.savedStaff,
+              context.saved,
               context.redeemPoints,
             ],
           ),

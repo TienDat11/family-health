@@ -15,4 +15,5 @@ enum VoucherType {
   lucky,
   preorder,
   free,
+  exchangeVouchers,
 }
