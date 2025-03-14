@@ -1,6 +1,8 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -8,13 +10,15 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
 
 @RoutePage()
 class CustomerReferralDetailScreen extends StatefulWidget {
-  final String id;
+  final AccumulateHistoryEntity entity;
   const CustomerReferralDetailScreen({
     super.key,
-    required this.id,
+    required this.entity,
   });
 
   @override
@@ -27,8 +31,8 @@ class _CustomerReferralDetailScreenState
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header:  BackTitleHeader(
-        title: context.customerReferralDetails ,
+      header: BackTitleHeader(
+        title: context.customerReferralDetails,
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -45,20 +49,16 @@ class _CustomerReferralDetailScreenState
                 border: Border.all(color: UIColors.primary, width: 2),
               ),
               padding: EdgeInsets.all(UISizes.square.r4),
-              child: ClipOval(
-                clipBehavior: Clip.hardEdge,
-                child: CachedNetworkImage(
-                  imageUrl:
-                      "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-                  height: UISizes.square.r88,
-                  width: UISizes.square.r88,
-                  fit: BoxFit.cover,
-                ),
+              child: BorderImage.network(
+                url: widget.entity.user?.avatar,
+                borderRadius: UISizes.square.r44,
+                widthImage: UISizes.square.r88,
+                heightImage: UISizes.square.r88,
               ),
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: "Nguyễn Thị Thu Hồng",
+              title: widget.entity.user?.fullName ?? Constants.kEmpty,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
             ),
@@ -73,31 +73,13 @@ class _CustomerReferralDetailScreenState
                     children: [
                       Expanded(
                         child: UIText(
-                          title:context.orderCode,
-                          titleColor: UIColors.title,
-                          titleSize: UISizes.font.sp14,
-                        ),
-                      ),
-                      UIText(
-                        title: "#D455812",
-                        titleColor: UIColors.text,
-                        titleSize: UISizes.font.sp14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: UISizes.height.h16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: UIText(
                           title: context.orderCode,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp14,
                         ),
                       ),
                       UIText(
-                        title: "#D455812",
+                        title: "#${widget.entity.order?.code}",
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -115,7 +97,8 @@ class _CustomerReferralDetailScreenState
                         ),
                       ),
                       UIText(
-                        title: "0329166652",
+                        title:
+                            widget.entity.user?.phoneNumber ?? Constants.kEmpty,
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -133,7 +116,9 @@ class _CustomerReferralDetailScreenState
                         ),
                       ),
                       UIText(
-                        title: "12:45, 16/08/2024",
+                        title: DatetimeUtils.formatDateTime(
+                          date: widget.entity.createdAt,
+                        ),
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -151,7 +136,8 @@ class _CustomerReferralDetailScreenState
                         ),
                       ),
                       UIText(
-                        title: context.oilMassage60mX1 ,
+                        title: widget.entity.orderService?.name ??
+                            Constants.kEmpty,
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -169,7 +155,10 @@ class _CustomerReferralDetailScreenState
                         ),
                       ),
                       UIText(
-                        title: "300.000 đ",
+                        title: context.vnd(MoneyUtils.getServiceMoney(
+                          price: widget.entity.serviceAmount,
+                          discount: 0,
+                        )),
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -186,8 +175,10 @@ class _CustomerReferralDetailScreenState
                           titleSize: UISizes.font.sp14,
                         ),
                       ),
-                      const UIText(
-                        title: "#D455812",
+                      getCommissionAmount(
+                        context,
+                        widget.entity.status,
+                        widget.entity.commissionAmount,
                       ),
                     ],
                   ),
@@ -201,8 +192,9 @@ class _CustomerReferralDetailScreenState
                           titleSize: UISizes.font.sp14,
                         ),
                       ),
-                      UIText(
-                        title: "#D455812",
+                      getCommissionStatus(
+                        context,
+                        widget.entity.status,
                       ),
                     ],
                   ),
@@ -228,91 +220,152 @@ class _CustomerReferralDetailScreenState
     );
   }
 
-  Widget _buildCustomerItem() {
-    return Container(
-      decoration: BoxDecoration(
-        color: UIColors.white,
-        borderRadius: BorderRadius.circular(UISizes.square.r8),
-        boxShadow: [
-          BoxShadow(
-            color: UIColors.black.withOpacity(0.04),
-            blurRadius: UISizes.square.r12,
-            offset: const Offset(0, -4),
+  Widget getCommissionAmount(BuildContext context, String status, int amount) {
+    switch (status) {
+      case "thanhCong":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: widget.entity.commissionAmount,
+            discount: 0,
+          )),
+          titleColor: UIColors.yellow500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      case "hoanThanh":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: widget.entity.commissionAmount,
+            discount: 0,
+          )),
+          titleColor: UIColors.green500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      case "dangXuly":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: widget.entity.commissionAmount,
+            discount: 0,
+          )),
+          titleColor: UIColors.lightBlue500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      case "thatBai":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: widget.entity.commissionAmount,
+            discount: 0,
+          )),
+          titleColor: UIColors.red500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      case "loi":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: widget.entity.commissionAmount,
+            discount: 0,
+          )),
+          titleColor: UIColors.red500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      default:
+        return const SizedBox.shrink();
+    }
+  }
+
+  Widget getCommissionStatus(BuildContext context, String status) {
+    switch (status) {
+      case "thanhCong":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
           ),
-        ],
-      ),
-      padding: EdgeInsets.all(UISizes.square.r12),
-      child: Row(
-        children: [
-          BorderImage.network(
-            url: null,
-            widthImage: UISizes.square.r60,
-            heightImage: UISizes.square.r60,
-            borderRadius: UISizes.square.r30,
+          decoration: BoxDecoration(
+            color: UIColors.yellow50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
           ),
-          SizedBox(width: UISizes.square.r12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    UIText(
-                      title: "Nguyễn Thị Thu Hồng",
-                      titleSize: UISizes.font.sp16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    SizedBox(width: UISizes.width.w4),
-                    UIText(
-                      title: "(16/08/2024)",
-                      titleSize: UISizes.font.sp12,
-                      fontWeight: FontWeight.w400,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ],
-                ),
-                SizedBox(height: UISizes.height.h4),
-                Row(
-                  children: [
-                    UIText(
-                      title: context.serviceL,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w300,
-                      titleColor: UIColors.title,
-                    ),
-                    SizedBox(width: UISizes.width.w4),
-                    UIText(
-                      title:context.oilMassage30Minutes,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w600,
-                      titleColor: UIColors.title,
-                    ),
-                  ],
-                ),
-                SizedBox(height: UISizes.height.h4),
-                Row(
-                  children: [
-                    UIText(
-                      title: context.statusL,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w300,
-                      titleColor: UIColors.title,
-                      fontStyle: FontStyle.italic,
-                    ),
-                    SizedBox(width: UISizes.width.w4),
-                    UIText(
-                      title: context.completed,
-                      titleSize: UISizes.font.sp14,
-                      titleColor: UIColors.green500,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ],
-                )
-              ],
-            ),
+          child: UIText(
+            title: context.pendingConfirmation,
+            titleColor: UIColors.yellow500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
           ),
-        ],
-      ),
-    );
+        );
+      case "hoanThanh":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
+          ),
+          decoration: BoxDecoration(
+            color: UIColors.green50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
+          ),
+          child: UIText(
+            title: context.completed,
+            titleColor: UIColors.green500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
+          ),
+        );
+      case "dangXuly":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
+          ),
+          decoration: BoxDecoration(
+            color: UIColors.lightBlue50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
+          ),
+          child: UIText(
+            title: context.inProgress,
+            titleColor: UIColors.lightBlue500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
+          ),
+        );
+      case "thatBai":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
+          ),
+          decoration: BoxDecoration(
+            color: UIColors.red50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
+          ),
+          child: UIText(
+            title: context.cancelled,
+            titleColor: UIColors.red500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
+          ),
+        );
+      case "loi":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
+          ),
+          decoration: BoxDecoration(
+            color: UIColors.red50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
+          ),
+          child: UIText(
+            title: context.cancelled,
+            titleColor: UIColors.red500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
+          ),
+        );
+      default:
+        return const SizedBox.shrink();
+    }
   }
 }

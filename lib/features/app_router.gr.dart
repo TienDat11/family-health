@@ -10,10 +10,11 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i59;
 import 'package:flutter/material.dart' as _i60;
-import 'package:glasses/domain/entities/cart_entity.dart' as _i63;
+import 'package:glasses/domain/entities/accumulate_entity.dart' as _i62;
+import 'package:glasses/domain/entities/cart_entity.dart' as _i64;
 import 'package:glasses/domain/entities/chat_list_item_entity.dart' as _i61;
-import 'package:glasses/domain/entities/order_created_entity.dart' as _i64;
-import 'package:glasses/features/enums/enums.dart' as _i62;
+import 'package:glasses/domain/entities/order_created_entity.dart' as _i65;
+import 'package:glasses/features/enums/enums.dart' as _i63;
 import 'package:glasses/features/pages/accumulated_point/accumulated_point_screen.dart'
     as _i1;
 import 'package:glasses/features/pages/cart/cart_screen.dart' as _i5;
@@ -329,13 +330,13 @@ class CustomerReferralDetailRoute
     extends _i59.PageRouteInfo<CustomerReferralDetailRouteArgs> {
   CustomerReferralDetailRoute({
     _i60.Key? key,
-    required String id,
+    required _i62.AccumulateHistoryEntity entity,
     List<_i59.PageRouteInfo>? children,
   }) : super(
           CustomerReferralDetailRoute.name,
           args: CustomerReferralDetailRouteArgs(
             key: key,
-            id: id,
+            entity: entity,
           ),
           initialChildren: children,
         );
@@ -348,7 +349,7 @@ class CustomerReferralDetailRoute
       final args = data.argsAs<CustomerReferralDetailRouteArgs>();
       return _i9.CustomerReferralDetailScreen(
         key: args.key,
-        id: args.id,
+        entity: args.entity,
       );
     },
   );
@@ -357,16 +358,16 @@ class CustomerReferralDetailRoute
 class CustomerReferralDetailRouteArgs {
   const CustomerReferralDetailRouteArgs({
     this.key,
-    required this.id,
+    required this.entity,
   });
 
   final _i60.Key? key;
 
-  final String id;
+  final _i62.AccumulateHistoryEntity entity;
 
   @override
   String toString() {
-    return 'CustomerReferralDetailRouteArgs{key: $key, id: $id}';
+    return 'CustomerReferralDetailRouteArgs{key: $key, entity: $entity}';
   }
 }
 
@@ -394,7 +395,7 @@ class CustomerReferralListRoute extends _i59.PageRouteInfo<void> {
 class EnterOTPRoute extends _i59.PageRouteInfo<EnterOTPRouteArgs> {
   EnterOTPRoute({
     _i60.Key? key,
-    required _i62.OTPScreenType screenType,
+    required _i63.OTPScreenType screenType,
     String? id,
     String? email,
     String? phoneNumber,
@@ -439,7 +440,7 @@ class EnterOTPRouteArgs {
 
   final _i60.Key? key;
 
-  final _i62.OTPScreenType screenType;
+  final _i63.OTPScreenType screenType;
 
   final String? id;
 
@@ -817,7 +818,7 @@ class PaymentMethodRoute extends _i59.PageRouteInfo<void> {
 class PaymentRoute extends _i59.PageRouteInfo<PaymentRouteArgs> {
   PaymentRoute({
     _i60.Key? key,
-    List<_i63.CartEntity>? entities,
+    List<_i64.CartEntity>? entities,
     List<_i59.PageRouteInfo>? children,
   }) : super(
           PaymentRoute.name,
@@ -851,7 +852,7 @@ class PaymentRouteArgs {
 
   final _i60.Key? key;
 
-  final List<_i63.CartEntity>? entities;
+  final List<_i64.CartEntity>? entities;
 
   @override
   String toString() {
@@ -864,7 +865,7 @@ class PaymentRouteArgs {
 class PaymentSuccessRoute extends _i59.PageRouteInfo<PaymentSuccessRouteArgs> {
   PaymentSuccessRoute({
     _i60.Key? key,
-    required _i64.OrderCreatedEntity entity,
+    required _i65.OrderCreatedEntity entity,
     List<_i59.PageRouteInfo>? children,
   }) : super(
           PaymentSuccessRoute.name,
@@ -897,7 +898,7 @@ class PaymentSuccessRouteArgs {
 
   final _i60.Key? key;
 
-  final _i64.OrderCreatedEntity entity;
+  final _i65.OrderCreatedEntity entity;
 
   @override
   String toString() {
@@ -1482,13 +1483,13 @@ class TechnicianReferralDetailRoute
     extends _i59.PageRouteInfo<TechnicianReferralDetailRouteArgs> {
   TechnicianReferralDetailRoute({
     _i60.Key? key,
-    required String id,
+    required _i62.AccumulateHistoryEntity entity,
     List<_i59.PageRouteInfo>? children,
   }) : super(
           TechnicianReferralDetailRoute.name,
           args: TechnicianReferralDetailRouteArgs(
             key: key,
-            id: id,
+            entity: entity,
           ),
           initialChildren: children,
         );
@@ -1501,7 +1502,7 @@ class TechnicianReferralDetailRoute
       final args = data.argsAs<TechnicianReferralDetailRouteArgs>();
       return _i51.TechnicianReferralDetailScreen(
         key: args.key,
-        id: args.id,
+        entity: args.entity,
       );
     },
   );
@@ -1510,16 +1511,16 @@ class TechnicianReferralDetailRoute
 class TechnicianReferralDetailRouteArgs {
   const TechnicianReferralDetailRouteArgs({
     this.key,
-    required this.id,
+    required this.entity,
   });
 
   final _i60.Key? key;
 
-  final String id;
+  final _i62.AccumulateHistoryEntity entity;
 
   @override
   String toString() {
-    return 'TechnicianReferralDetailRouteArgs{key: $key, id: $id}';
+    return 'TechnicianReferralDetailRouteArgs{key: $key, entity: $entity}';
   }
 }
 

@@ -205,15 +205,14 @@ class _UICartServiceTechniciansWidgetState
                   const Spacer(),
                   UIText(
                     title: context.selectedText(context.selected),
-
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w300,
                     titleColor: UIColors.title,
                   ),
                   SizedBox(width: UISizes.width.w12),
                   UIText(
-                    title: context.selectedCount(selectedIds.length, widget.limited),
-
+                    title: context.selectedCount(
+                        selectedIds.length, widget.limited),
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
                     titleColor: UIColors.text,
@@ -292,8 +291,8 @@ class _UICartServiceTechniciansWidgetState
         Padding(
           padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
           child: UIText(
-            title:
-                context.systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService,
+            title: context
+                .systemWillAutomaticallyAssignTechnicianIfNoneIsSelectedForService,
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,
@@ -304,7 +303,8 @@ class _UICartServiceTechniciansWidgetState
         Padding(
           padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
           child: UIRichText(
-            title: context.additionalChargeFree(context.Q7km, context.Q100000VNDPerKm),
+            title: context.additionalChargeFree(
+                context.Q7km, context.Q100000VNDPerKm),
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,

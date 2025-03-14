@@ -9,13 +9,15 @@ class UserModel with _$UserModel {
   factory UserModel({
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'fullName') required String fullName,
+    @JsonKey(name: 'code') required String? code,
+    @JsonKey(name: 'serviceNumber') required int? serviceNumber,
     @JsonKey(name: 'role') required String role,
     @JsonKey(name: 'email') required String email,
     @JsonKey(name: 'phone') required String phone,
     @JsonKey(name: 'address') required String? address,
     @JsonKey(name: 'referralCode') required String? referralCode,
-    @JsonKey(name: 'createdAt') required String? createdAt,
-    @JsonKey(name: 'updatedAt') required String? updatedAt,
+    @JsonKey(name: 'createdAt') required DateTime createdAt,
+    @JsonKey(name: 'updatedAt') required DateTime updatedAt,
     @JsonKey(name: 'gender') required String gender,
     @JsonKey(name: 'username') required String username,
     @JsonKey(name: 'isVerify') required bool isVerify,
@@ -32,9 +34,12 @@ extension UserModelExtension on UserModel {
   UserEntity toEntity() {
     return UserEntity(
       id: id,
+      code: code,
+      serviceNumber: serviceNumber,
       fullName: fullName,
       phoneNumber: phone,
       avatar: avatar,
+      createdAt: createdAt,
     );
   }
 }

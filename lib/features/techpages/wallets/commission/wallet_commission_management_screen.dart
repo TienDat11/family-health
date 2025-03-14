@@ -5,17 +5,24 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/accumulate_commission_statistic_entity.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/techpages/wallets/commission/bloc/wallet_commission_bloc.dart';
 import 'package:glasses/features/techpages/wallets/widgets/wallet_commission_chart.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 @RoutePage()
 class WalletCommissionManagementScreen extends StatefulWidget {
@@ -28,9 +35,20 @@ class WalletCommissionManagementScreen extends StatefulWidget {
 
 class _WalletCommissionManagementScreenState
     extends State<WalletCommissionManagementScreen> {
+  late WalletCommissionBloc _bloc;
+  @override
+  void initState() {
+    _bloc = featureLocator.get();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(WalletCommissionInitialEvent());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       header: BackTitleHeader(
         title: context.commissionWallet,
       ),
@@ -53,11 +71,29 @@ class _WalletCommissionManagementScreenState
                 fontWeight: FontWeight.w400,
               ),
               SizedBox(height: UISizes.height.h8),
-              UIText(
-                title: "500.000 VND",
-                titleSize: UISizes.font.sp32,
-                titleColor: UIColors.primary,
-                fontWeight: FontWeight.w700,
+              BlocSelector<WalletCommissionBloc, WalletCommissionState,
+                  AccumulateCommissionStatisticEntity?>(
+                selector: (state) => state.statistic,
+                builder: (context, entity) {
+                  final isLoading = context.select<WalletCommissionBloc, bool>(
+                    (bloc) => bloc.state.isInitialLoading,
+                  );
+                  if (isLoading) {
+                    return LoadingSkeleton(
+                      height: UISizes.height.h45,
+                      width: UISizes.width.w100,
+                    );
+                  }
+                  return UIText(
+                    title: context.vnd(MoneyUtils.getServiceMoney(
+                      price: entity?.amount ?? 0,
+                      discount: 0,
+                    )),
+                    titleSize: UISizes.font.sp32,
+                    titleColor: UIColors.primary,
+                    fontWeight: FontWeight.w700,
+                  );
+                },
               ),
               SizedBox(height: UISizes.height.h16),
               _buildCommissionChart(),
@@ -157,63 +193,79 @@ class _WalletCommissionManagementScreenState
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: UISizes.height.h12),
-          Column(
-            children: [
-              Row(
+          BlocSelector<WalletCommissionBloc, WalletCommissionState,
+              AccumulateCommissionStatisticEntity?>(
+            selector: (state) => state.statistic,
+            builder: (context, entity) {
+              final isLoading = context.select<WalletCommissionBloc, bool>(
+                (bloc) => bloc.state.isInitialLoading,
+              );
+              if (isLoading) {
+                return LoadingSkeleton(
+                  height: UISizes.height.h204,
+                  width: double.maxFinite,
+                  borderRadius: UISizes.square.r16,
+                );
+              }
+              return Column(
                 children: [
-                  UIText(
-                    title: context.from1to99Customers,
-                    titleSize: UISizes.font.sp14,
-                    titleColor: UIColors.title,
-                    fontWeight: FontWeight.w400,
+                  Row(
+                    children: [
+                      UIText(
+                        title: context.from1to99Customers,
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      const Spacer(),
+                      UIText(
+                        title: entity?.rateClient_1_99 ?? '0%',
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ],
                   ),
-                  const Spacer(),
-                  UIText(
-                    title: "55%",
-                    titleSize: UISizes.font.sp14,
-                    titleColor: UIColors.title,
-                    fontWeight: FontWeight.w600,
+                  SizedBox(height: UISizes.square.r12),
+                  Row(
+                    children: [
+                      UIText(
+                        title: context.from100To249Customers,
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      const Spacer(),
+                      UIText(
+                        title: entity?.rateClient_100_249 ?? '0%',
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: UISizes.square.r12),
+                  Row(
+                    children: [
+                      UIText(
+                        title: context.moreCustomers250Or,
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      const Spacer(),
+                      UIText(
+                        title: entity?.rateClient_250_plus ?? '0%',
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ],
                   ),
                 ],
-              ),
-              SizedBox(height: UISizes.square.r12),
-              Row(
-                children: [
-                  UIText(
-                    title: context.from100To249Customers,
-                    titleSize: UISizes.font.sp14,
-                    titleColor: UIColors.title,
-                    fontWeight: FontWeight.w400,
-                  ),
-                  const Spacer(),
-                  UIText(
-                    title: "60%",
-                    titleSize: UISizes.font.sp14,
-                    titleColor: UIColors.title,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ],
-              ),
-              SizedBox(height: UISizes.square.r12),
-              Row(
-                children: [
-                  UIText(
-                    title:  context.moreCustomers250Or,
-                    titleSize: UISizes.font.sp14,
-                    titleColor: UIColors.title,
-                    fontWeight: FontWeight.w400,
-                  ),
-                  const Spacer(),
-                  UIText(
-                    title: "65%",
-                    titleSize: UISizes.font.sp14,
-                    titleColor: UIColors.title,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ],
-              ),
-            ],
-          )
+              );
+            },
+          ),
         ],
       ),
     );
@@ -233,102 +285,118 @@ class _WalletCommissionManagementScreenState
           fontWeight: FontWeight.w600,
         ),
         SizedBox(height: UISizes.height.h12),
-        Row(
-          children: [
-            Flexible(
-              child: GestureDetector(
-                onTap: onCustomerList,
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: UISizes.height.h12,
-                    horizontal: UISizes.width.w24,
-                  ),
-                  decoration: BoxDecoration(
-                    color: UIColors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: UIColors.black.withOpacity(0.04),
-                        blurRadius: UISizes.square.r12,
+        BlocSelector<WalletCommissionBloc, WalletCommissionState,
+            AccumulateCommissionStatisticEntity?>(
+          selector: (state) => state.statistic,
+          builder: (context, entity) {
+            final isLoading = context.select<WalletCommissionBloc, bool>(
+              (bloc) => bloc.state.isInitialLoading,
+            );
+            if (isLoading) {
+              return LoadingSkeleton(
+                height: UISizes.height.h204,
+                width: double.maxFinite,
+                borderRadius: UISizes.square.r16,
+              );
+            }
+            return Row(
+              children: [
+                Flexible(
+                  child: GestureDetector(
+                    onTap: onCustomerList,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: UISizes.height.h12,
+                        horizontal: UISizes.width.w24,
                       ),
-                    ],
-                    borderRadius: BorderRadius.circular(UISizes.square.r12),
-                  ),
-                  child: Column(
-                    children: [
-                      UIText(
-                        title:context.client,
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.text,
-                        fontWeight: FontWeight.w600,
+                      decoration: BoxDecoration(
+                        color: UIColors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: UIColors.black.withOpacity(0.04),
+                            blurRadius: UISizes.square.r12,
+                          ),
+                        ],
+                        borderRadius: BorderRadius.circular(UISizes.square.r12),
                       ),
-                      SizedBox(height: UISizes.height.h12),
-                      UIText(
-                        title: "500",
-                        titleSize: UISizes.font.sp32,
-                        titleColor: UIColors.primary,
-                        fontWeight: FontWeight.w700,
+                      child: Column(
+                        children: [
+                          UIText(
+                            title: context.client,
+                            titleSize: UISizes.font.sp14,
+                            titleColor: UIColors.text,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          SizedBox(height: UISizes.height.h12),
+                          UIText(
+                            title: "${entity?.countClient ?? 0}",
+                            titleSize: UISizes.font.sp32,
+                            titleColor: UIColors.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          SizedBox(height: UISizes.height.h12),
+                          UIText(
+                            title: context.successfulCustomerReferrals,
+                            titleSize: UISizes.font.sp10,
+                            titleColor: UIColors.title,
+                            fontWeight: FontWeight.w400,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
-                      SizedBox(height: UISizes.height.h12),
-                      UIText(
-                        title:  context.successfulCustomerReferrals,
-                        titleSize: UISizes.font.sp10,
-                        titleColor: UIColors.title,
-                        fontWeight: FontWeight.w400,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(width: UISizes.width.w14),
-            Flexible(
-              child: GestureDetector(
-                onTap: onTechnicianList,
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: UISizes.height.h12,
-                    horizontal: UISizes.width.w24,
-                  ),
-                  decoration: BoxDecoration(
-                    color: UIColors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: UIColors.black.withOpacity(0.04),
-                        blurRadius: UISizes.square.r12,
-                      ),
-                    ],
-                    borderRadius: BorderRadius.circular(UISizes.square.r12),
-                  ),
-                  child: Column(
-                    children: [
-                      UIText(
-                        title: context.technician,
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.text,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      SizedBox(height: UISizes.height.h12),
-                      UIText(
-                        title: "10",
-                        titleSize: UISizes.font.sp32,
-                        titleColor: UIColors.primary,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      SizedBox(height: UISizes.height.h12),
-                      UIText(
-                        title:  context.successfulTechnicianReferrals,
-                        titleSize: UISizes.font.sp10,
-                        titleColor: UIColors.title,
-                        fontWeight: FontWeight.w400,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ],
+                SizedBox(width: UISizes.width.w14),
+                Flexible(
+                  child: GestureDetector(
+                    onTap: onTechnicianList,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: UISizes.height.h12,
+                        horizontal: UISizes.width.w24,
+                      ),
+                      decoration: BoxDecoration(
+                        color: UIColors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: UIColors.black.withOpacity(0.04),
+                            blurRadius: UISizes.square.r12,
+                          ),
+                        ],
+                        borderRadius: BorderRadius.circular(UISizes.square.r12),
+                      ),
+                      child: Column(
+                        children: [
+                          UIText(
+                            title: context.technician,
+                            titleSize: UISizes.font.sp14,
+                            titleColor: UIColors.text,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          SizedBox(height: UISizes.height.h12),
+                          UIText(
+                            title: "${entity?.countTechnician ?? 0}",
+                            titleSize: UISizes.font.sp32,
+                            titleColor: UIColors.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          SizedBox(height: UISizes.height.h12),
+                          UIText(
+                            title: context.successfulTechnicianReferrals,
+                            titleSize: UISizes.font.sp10,
+                            titleColor: UIColors.title,
+                            fontWeight: FontWeight.w400,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ],
     );
@@ -361,43 +429,60 @@ class _WalletCommissionManagementScreenState
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: UISizes.height.h12),
-          Row(
-            children: [
-              SizedBox(
-                height: UISizes.height.h204,
-                child: WalletCommissionChart(
-                  size: UISizes.square.r158,
-                ),
-              ),
-              const Spacer(),
-              Container(
-                constraints: BoxConstraints(
-                  minWidth: UISizes.width.w100,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildAnnotation(
-                      color: UIColors.primary,
-                      title: context.succeed,
-                      numOfTimes: 100,
+          BlocSelector<WalletCommissionBloc, WalletCommissionState,
+              AccumulateCommissionStatisticEntity?>(
+            selector: (state) => state.statistic,
+            builder: (context, entity) {
+              final isLoading = context.select<WalletCommissionBloc, bool>(
+                (bloc) => bloc.state.isInitialLoading,
+              );
+              if (isLoading) {
+                return LoadingSkeleton(
+                  height: UISizes.height.h204,
+                  width: double.maxFinite,
+                  borderRadius: UISizes.square.r16,
+                );
+              }
+              return Row(
+                children: [
+                  SizedBox(
+                    height: UISizes.height.h204,
+                    child: WalletCommissionChart(
+                      size: UISizes.square.r158,
+                      entity: entity,
                     ),
-                    SizedBox(height: UISizes.height.h16),
-                    _buildAnnotation(
-                      color: UIColors.cyan500,
-                      title: context.processing,
-                      numOfTimes: 100,
+                  ),
+                  const Spacer(),
+                  Container(
+                    constraints: BoxConstraints(
+                      minWidth: UISizes.width.w100,
                     ),
-                    SizedBox(height: UISizes.height.h16),
-                    _buildAnnotation(
-                      color: UIColors.red500,
-                      title: context.failed,
-                      numOfTimes: 100,
-                    )
-                  ],
-                ),
-              ),
-            ],
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildAnnotation(
+                          color: UIColors.primary,
+                          title: context.succeed,
+                          numOfTimes: entity?.countStatusSuccess ?? 0,
+                        ),
+                        SizedBox(height: UISizes.height.h16),
+                        _buildAnnotation(
+                          color: UIColors.cyan500,
+                          title: context.processing,
+                          numOfTimes: entity?.countStatusProcessing ?? 0,
+                        ),
+                        SizedBox(height: UISizes.height.h16),
+                        _buildAnnotation(
+                          color: UIColors.red500,
+                          title: context.failed,
+                          numOfTimes: entity?.countStatusFailed ?? 0,
+                        )
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ),
@@ -431,8 +516,7 @@ class _WalletCommissionManagementScreenState
             ),
             SizedBox(height: UISizes.height.h8),
             UIText(
-             title: context.numOfTimes(numOfTimes),
-
+              title: context.numOfTimes(numOfTimes),
               titleColor: UIColors.text,
               fontWeight: FontWeight.w500,
               titleSize: UISizes.font.sp14,

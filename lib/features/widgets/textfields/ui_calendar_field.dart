@@ -4,6 +4,7 @@ class UICalendarField extends StatefulWidget {
   final OnDateTimeSelected? onChanged;
   final OnValidated? validator;
   final DateTime? selectedDate;
+  final DateTime? startDate;
   final TextEditingController? controller;
 
   const UICalendarField({
@@ -12,6 +13,7 @@ class UICalendarField extends StatefulWidget {
     this.validator,
     this.controller,
     this.selectedDate,
+    this.startDate,
   });
 
   @override
@@ -90,7 +92,8 @@ class _UICalendarFieldState extends State<UICalendarField>
 
   void _showDatePicker() {
     DatetimePickerDialog(
-      initialSelectedDate: widget.selectedDate ?? DateTime(1970, 01, 01),
+      initialSelectedDate:
+          widget.selectedDate ?? widget.startDate ?? DateTime(1970, 01, 01),
       enablePastDates: true,
     )
       ..initialize(context: context)

@@ -31,6 +31,9 @@ import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.d
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
+import 'package:glasses/features/techpages/wallets/commission/bloc/wallet_commission_bloc.dart';
+import 'package:glasses/features/techpages/wallets/customer/bloc/wallet_commission_customer_bloc.dart';
+import 'package:glasses/features/techpages/wallets/technician/bloc/wallet_commission_technician_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 
@@ -60,6 +63,28 @@ void setupFeatureLocator() {
     () => TechnicianHomeBloc(
       fetchOrders: domainLocator(),
       fetchProfile: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<WalletCommissionBloc>(
+    () => WalletCommissionBloc(
+      fetchReferralCode: domainLocator(),
+      fetchAccumulateCommissionStatistic: domainLocator(),
+      localStorage: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<WalletCommissionCustomerBloc>(
+    () => WalletCommissionCustomerBloc(
+      fetchAccumulateHistories: domainLocator(),
+      localStorage: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<WalletCommissionTechnicianBloc>(
+    () => WalletCommissionTechnicianBloc(
+      fetchAccumulateHistories: domainLocator(),
+      localStorage: domainLocator(),
     ),
   );
 

@@ -4,7 +4,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -15,6 +18,7 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 @RoutePage()
 class WalletFamilyManagementScreen extends StatefulWidget {
@@ -75,12 +79,28 @@ class _WalletFamilyManagementScreenState
                               fontWeight: FontWeight.w400,
                             ),
                             SizedBox(height: UISizes.height.h4),
-                            UIText(
-                              title: "500.000 VND",
-                              titleSize: UISizes.font.sp18,
-                              titleColor: UIColors.text,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            // BlocSelector<WalletCommissionBloc,
+                            //     WalletCommissionState, AccumulateEntity?>(
+                            //   selector: (state) => state.accumulate,
+                            //   builder: (_, entity) {
+                            //     final isLoading =
+                            //         context.select<WalletCommissionBloc, bool>(
+                            //       (bloc) => bloc.state.isInitialLoading,
+                            //     );
+                            //     if (isLoading) {
+                            //       return LoadingSkeleton(
+                            //         height: UISizes.height.h30,
+                            //         width: UISizes.width.w224,
+                            //       );
+                            //     }
+                            //     return UIText(
+                            //       title: ".000 VND",
+                            //       titleSize: UISizes.font.sp18,
+                            //       titleColor: UIColors.text,
+                            //       fontWeight: FontWeight.w700,
+                            //     );
+                            //   },
+                            // ),
                           ],
                         ),
                         const Spacer(),
@@ -242,7 +262,7 @@ class _WalletFamilyManagementScreenState
               Row(
                 children: [
                   UIText(
-                    title:  context.from100To249Customers,
+                    title: context.from100To249Customers,
                     titleSize: UISizes.font.sp14,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -260,7 +280,7 @@ class _WalletFamilyManagementScreenState
               Row(
                 children: [
                   UIText(
-                    title:  context.moreCustomers250Or,
+                    title: context.moreCustomers250Or,
                     titleSize: UISizes.font.sp14,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -493,8 +513,7 @@ class _WalletFamilyManagementScreenState
             ),
             SizedBox(height: UISizes.height.h8),
             UIText(
-             title: context.numOfTimes(numOfTimes),
-
+              title: context.numOfTimes(numOfTimes),
               titleColor: UIColors.text,
               fontWeight: FontWeight.w500,
               titleSize: UISizes.font.sp14,

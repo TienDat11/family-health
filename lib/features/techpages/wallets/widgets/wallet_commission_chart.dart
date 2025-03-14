@@ -1,5 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/accumulate_commission_statistic_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -7,10 +8,12 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class WalletCommissionChart extends StatefulWidget {
   final double size;
+  final AccumulateCommissionStatisticEntity? entity;
 
   const WalletCommissionChart({
     super.key,
     required this.size,
+    this.entity,
   });
 
   @override
@@ -65,11 +68,11 @@ class _WalletCommissionChartState extends State<WalletCommissionChart> {
         case 0:
           return PieChartSectionData(
             color: UIColors.red500,
-            value: 15,
+            value: widget.entity?.rateStatusFailed,
             radius: radius,
             showTitle: false,
             badgeWidget: _Badge(
-              "15",
+              "${widget.entity?.rateStatusFailed.toInt() ?? 0}",
               size: UISizes.square.r55,
               borderColor: UIColors.cyan50,
             ),
@@ -78,11 +81,11 @@ class _WalletCommissionChartState extends State<WalletCommissionChart> {
         case 1:
           return PieChartSectionData(
             color: UIColors.cyan500,
-            value: 20,
+            value: widget.entity?.rateStatusProcessing,
             radius: radius,
             showTitle: false,
             badgeWidget: _Badge(
-              "20",
+              "${widget.entity?.rateStatusProcessing.toInt() ?? 0}",
               size: UISizes.square.r55,
               borderColor: UIColors.cyan50,
             ),
@@ -91,11 +94,11 @@ class _WalletCommissionChartState extends State<WalletCommissionChart> {
         case 2:
           return PieChartSectionData(
             color: UIColors.primary,
-            value: 65,
+            value: widget.entity?.rateStatusSuccess,
             radius: radius,
             showTitle: false,
             badgeWidget: _Badge(
-              "65",
+              "${widget.entity?.rateStatusSuccess.toInt() ?? 0}",
               size: UISizes.square.r55,
               borderColor: UIColors.cyan50,
             ),
@@ -139,8 +142,7 @@ class _Badge extends StatelessWidget {
       padding: EdgeInsets.all(size * .15),
       child: Center(
         child: UIText(
-          title: context.percentage(value as int),
-
+          title: context.percentage(value),
           titleSize: UISizes.font.sp14,
           titleColor: UIColors.text,
           fontWeight: FontWeight.w600,

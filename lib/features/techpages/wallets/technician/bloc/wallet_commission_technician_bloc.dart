@@ -1,0 +1,55 @@
+import 'dart:async';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/core/base_bloc.dart';
+import 'package:glasses/core/base_event.dart';
+import 'package:glasses/core/base_state.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
+import 'package:glasses/domain/usecases/accumulate_usecases.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
+
+part 'wallet_commission_technician_event.dart';
+part 'wallet_commission_technician_state.dart';
+
+class WalletCommissionTechnicianBloc extends BaseBloc<
+    WalletCommissionTechnicianEvent, WalletCommissionTechnicianState> {
+  final GetAccumulateHistoryUseCase fetchAccumulateHistories;
+  final StorageRepository localStorage;
+
+  WalletCommissionTechnicianBloc({
+    required this.fetchAccumulateHistories,
+    required this.localStorage,
+  }) : super(WalletCommissionTechnicianState.initialize()) {
+    on<WalletCommissionTechnicianInitialEvent>(_onWalletCommissionInitial);
+  }
+
+  FutureOr<void> _onWalletCommissionInitial(
+    WalletCommissionTechnicianInitialEvent event,
+    Emitter<WalletCommissionTechnicianState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      final String? profileId = localStorage.getProfileId();
+      if (profileId != null) {
+        emit(state.copyWith(isInitialLoading: true));
+        fetchAccumulateHistories.setParams(profileId);
+        fetchAccumulateHistories.setRole("technician");
+        fetchAccumulateHistories.setDateTime(event.datetime);
+        fetchAccumulateHistories.setStatus(event.status);
+        List<AccumulateHistoryEntity> histories =
+            await fetchAccumulateHistories.exec();
+        emit(state.copyWith(
+          isInitialLoading: false,
+          datetime: event.datetime,
+          status: event.status,
+          histories: histories,
+        ));
+      }
+    } catch (e) {
+      LogUtils.e("msg:: ${e.toString()}");
+      emit(state.copyWith(isInitialLoading: false));
+    }
+    LogUtils.methodOut();
+  }
+}
