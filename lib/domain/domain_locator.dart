@@ -311,6 +311,18 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<GetAccumulateCommissionStatisticUseCase>(() {
+    return GetAccumulateCommissionStatisticUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<GetAccumulateHistoryUseCase>(() {
+    return GetAccumulateHistoryUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<AddReferralCodeUseCase>(() {
     return AddReferralCodeUseCase(
       repository: dataLocator(),

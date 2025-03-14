@@ -741,7 +741,7 @@ extension AppTexts on BuildContext {
   String rating(double file) => S.of(this).rating(file);
   String extraProfileImages(int file) => S.of(this).extraProfileImages(file);
   String numOfTimes(int file) => S.of(this).numOfTimes(file);
-  String percentage(int file) => S.of(this).percentage(file);
+  String percentage(String file) => S.of(this).percentage(file);
   String selectedText(String file) => S.of(this).selectedText(file);
   String selectedCount(int file1, int file2) =>
       S.of(this).selectedCount(file1, file2);

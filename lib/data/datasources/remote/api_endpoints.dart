@@ -34,6 +34,9 @@ class ApiEndpoints {
   static const String users = "/users";
   static const String disableUsers = "/users/disable";
   static const String accumulate = "/accumulate";
+  static const String historyAccumulate = "/accumulate/histories";
+  static String statisticAccumulate(String userId) =>
+      "/accumulate/wallet-comission/statistical?userId=$userId";
   static const String addAccumulate = "/accumulate/introduce";
   static String changePassword(String userId) => "/users/$userId/password";
   static String changeAvatar(String userId) => "/users/$userId/upload-image";

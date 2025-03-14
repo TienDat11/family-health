@@ -89,6 +89,7 @@ part 'technician_succeed_ongoing_order_dialog.dart';
 part 'technician_confirm_order_dialog.dart';
 part 'update_order_journey_dialog.dart';
 part 'technician_cancel_order_form_dialog.dart';
+part 'accumulate_list_filter_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;

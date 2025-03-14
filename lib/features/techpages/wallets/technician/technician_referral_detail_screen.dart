@@ -1,5 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -7,14 +9,16 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
 
 @RoutePage()
 class TechnicianReferralDetailScreen extends StatefulWidget {
-  final String id;
+  final AccumulateHistoryEntity entity;
 
   const TechnicianReferralDetailScreen({
     super.key,
-    required this.id,
+    required this.entity,
   });
 
   @override
@@ -27,98 +31,338 @@ class _TechnicianReferralDetailScreenState
   @override
   Widget build(BuildContext context) {
     return BaseView(
-      header:  BackTitleHeader(
+      header: BackTitleHeader(
         title: context.technicianReferralDetails,
       ),
-      body: Container(),
+      body: Container(
+        decoration: BoxDecoration(
+          color: UIColors.white,
+        ),
+        margin: EdgeInsets.symmetric(
+          vertical: UISizes.height.h16,
+        ),
+        child: Column(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: UIColors.primary, width: 2),
+              ),
+              padding: EdgeInsets.all(UISizes.square.r4),
+              child: BorderImage.network(
+                url: widget.entity.user?.avatar,
+                borderRadius: UISizes.square.r44,
+                widthImage: UISizes.square.r88,
+                heightImage: UISizes.square.r88,
+              ),
+            ),
+            SizedBox(height: UISizes.height.h16),
+            UIText(
+              title: widget.entity.user?.fullName ?? Constants.kEmpty,
+              titleSize: UISizes.font.sp18,
+              fontWeight: FontWeight.w700,
+            ),
+            SizedBox(height: UISizes.height.h24),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: UISizes.width.w16,
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: UIText(
+                          title: "Mã nhân viên",
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp14,
+                        ),
+                      ),
+                      UIText(
+                        title: "#${widget.entity.user?.code}",
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: UISizes.height.h16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: UIText(
+                          title: "Số điện thoại",
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp14,
+                        ),
+                      ),
+                      UIText(
+                        title:
+                            widget.entity.user?.phoneNumber ?? Constants.kEmpty,
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: UISizes.height.h16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: UIText(
+                          title: "Thời gian đăng kí",
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp14,
+                        ),
+                      ),
+                      UIText(
+                        title: DatetimeUtils.formatDateTime(
+                          date: widget.entity.user?.createdAt ?? DateTime.now(),
+                        ),
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: UISizes.height.h16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: UIText(
+                          title: "Chuyên môn",
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp14,
+                        ),
+                      ),
+                      UIText(
+                        title:
+                            widget.entity.expertise?.name ?? Constants.kEmpty,
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: UISizes.height.h16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: UIText(
+                          title: "Tổng số tour",
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp14,
+                        ),
+                      ),
+                      UIText(
+                        title: "${widget.entity.user?.serviceNumber ?? 0}",
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: UISizes.height.h16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: UIText(
+                          title: "Tổng tiền hoa hồng",
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp14,
+                        ),
+                      ),
+                      _getCommissionAmount(
+                        context,
+                        widget.entity.status,
+                        widget.entity.commissionAmount,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: UISizes.height.h16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: UIText(
+                          title: context.commissionRewardStatus,
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp14,
+                        ),
+                      ),
+                      _getCommissionStatus(
+                        context,
+                        widget.entity.status,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: UISizes.height.h24),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: UISizes.width.w16,
+              ),
+              child: UIText(
+                title:
+                    "Lưu ý: Tiền hoa hồng sẽ được thanh toán mỗi lần 20.000 VND (không cộng dồn) vào ví hoa hồng sau mỗi tour KTV hoàn thành. ",
+                titleColor: UIColors.red500,
+                titleSize: UISizes.font.sp12,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
-  Widget _buildTechnicianItem() {
-    return Container(
-      decoration: BoxDecoration(
-        color: UIColors.white,
-        borderRadius: BorderRadius.circular(UISizes.square.r8),
-        boxShadow: [
-          BoxShadow(
-            color: UIColors.black.withOpacity(0.04),
-            blurRadius: UISizes.square.r12,
-            offset: const Offset(0, -4),
+  Widget _getCommissionAmount(BuildContext context, String status, int amount) {
+    switch (status) {
+      case "thanhCong":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: amount,
+            discount: 0,
+          )),
+          titleColor: UIColors.yellow500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      case "hoanThanh":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: amount,
+            discount: 0,
+          )),
+          titleColor: UIColors.green500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      case "dangXuly":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: amount,
+            discount: 0,
+          )),
+          titleColor: UIColors.lightBlue500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      case "thatBai":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: amount,
+            discount: 0,
+          )),
+          titleColor: UIColors.red500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      case "loi":
+        return UIText(
+          title: context.vnd(MoneyUtils.getServiceMoney(
+            price: amount,
+            discount: 0,
+          )),
+          titleColor: UIColors.red500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      default:
+        return const SizedBox.shrink();
+    }
+  }
+
+  Widget _getCommissionStatus(BuildContext context, String status) {
+    switch (status) {
+      case "thanhCong":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
           ),
-        ],
-      ),
-      padding: EdgeInsets.all(UISizes.square.r12),
-      child: Row(
-        children: [
-          BorderImage.network(
-            url: null,
-            widthImage: UISizes.square.r60,
-            heightImage: UISizes.square.r60,
-            borderRadius: UISizes.square.r30,
+          decoration: BoxDecoration(
+            color: UIColors.yellow50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
           ),
-          SizedBox(width: UISizes.square.r12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    UIText(
-                      title: "Nguyễn Thị Thu Hồng",
-                      titleSize: UISizes.font.sp16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    SizedBox(width: UISizes.width.w4),
-                    UIText(
-                      title: "(16/08/2024)",
-                      titleSize: UISizes.font.sp12,
-                      fontWeight: FontWeight.w400,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ],
-                ),
-                SizedBox(height: UISizes.height.h4),
-                Row(
-                  children: [
-                    UIText(
-                      title: context.expertiseL,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w300,
-                      titleColor: UIColors.title,
-                    ),
-                    SizedBox(width: UISizes.width.w4),
-                    UIText(
-                      title: context.fullBodyMassage,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w600,
-                      titleColor: UIColors.title,
-                    ),
-                  ],
-                ),
-                SizedBox(height: UISizes.height.h4),
-                Row(
-                  children: [
-                    UIText(
-                      title: context.status ,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w300,
-                      titleColor: UIColors.title,
-                      fontStyle: FontStyle.italic,
-                    ),
-                    SizedBox(width: UISizes.width.w4),
-                    UIText(
-                      title: context.completed,
-                      titleSize: UISizes.font.sp14,
-                      titleColor: UIColors.green500,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ],
-                )
-              ],
-            ),
+          child: UIText(
+            title: context.pendingConfirmation,
+            titleColor: UIColors.yellow500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
           ),
-        ],
-      ),
-    );
+        );
+      case "hoanThanh":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
+          ),
+          decoration: BoxDecoration(
+            color: UIColors.green50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
+          ),
+          child: UIText(
+            title: context.completed,
+            titleColor: UIColors.green500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
+          ),
+        );
+      case "dangXuly":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
+          ),
+          decoration: BoxDecoration(
+            color: UIColors.lightBlue50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
+          ),
+          child: UIText(
+            title: context.inProgress,
+            titleColor: UIColors.lightBlue500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
+          ),
+        );
+      case "thatBai":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
+          ),
+          decoration: BoxDecoration(
+            color: UIColors.red50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
+          ),
+          child: UIText(
+            title: context.cancelled,
+            titleColor: UIColors.red500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
+          ),
+        );
+      case "loi":
+        return Container(
+          padding: EdgeInsets.symmetric(
+            vertical: UISizes.square.r8,
+            horizontal: UISizes.square.r16,
+          ),
+          decoration: BoxDecoration(
+            color: UIColors.red50,
+            borderRadius: BorderRadius.circular(UISizes.square.r100),
+          ),
+          child: UIText(
+            title: context.failed,
+            titleColor: UIColors.red500,
+            fontWeight: FontWeight.w600,
+            titleSize: UISizes.font.sp14,
+          ),
+        );
+      default:
+        return const SizedBox.shrink();
+    }
   }
 }
