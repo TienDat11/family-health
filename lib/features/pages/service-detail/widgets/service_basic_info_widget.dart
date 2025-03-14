@@ -53,7 +53,7 @@ class ServiceBasicInfoWidget extends StatelessWidget {
                   );
                 }
                 return UIText(
-                  title: context.used(entity?.numOfUsed ?? 0),
+                  title: context.used(entity?.numOfUsed.toInt() ?? 0),
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w300,
                   titleSize: UISizes.font.sp14,
@@ -77,7 +77,7 @@ class ServiceBasicInfoWidget extends StatelessWidget {
                 }
 
                 return UIText(
-                  title: context.entityRating(entity?.rating as ComboEntity),
+                  title: context.entityRating(entity?.rating ?? 0),
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,

@@ -249,8 +249,8 @@ class ChooseComboPackageDialog extends BaseDialog {
                 ),
                 const Spacer(),
                 UIText(
-                  title: context.usageTimeFormatted(
-                      bloc.state.entity?.usageTime as List<int>),
+                  title: context
+                      .usageTimeFormatted(bloc.state.entity?.usageTime ?? 0),
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w400,

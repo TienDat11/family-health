@@ -187,7 +187,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     ),
                   SizedBox(height: UISizes.height.h12),
                   UIText(
-                    title:  context.becomePartnerWithFamilyHealth,
+                    title: context.becomePartnerWithFamilyHealth,
                     titleSize: UISizes.font.sp14,
                     titleColor: UIColors.primary,
                     fontWeight: FontWeight.w400,
@@ -258,13 +258,15 @@ class _ProfileScreenState extends State<ProfileScreen>
                   context.router.push(const AccumulatedPointRoute());
                 },
               ),
-              // if (localStorage.getAccessToken() != null &&
-              //     localStorage.getAccessToken()!.isNotEmpty)
-              //   UINavigationLabel.navigate(
-              //     icon: UISvgs.voucherManagementSvg,
-              //     title: context.voucherManagement,
-              //     onNavigate: () {},
-              //   ),
+              if (localStorage.getAccessToken() != null &&
+                  localStorage.getAccessToken()!.isNotEmpty)
+                UINavigationLabel.navigate(
+                  icon: UISvgs.voucherManagementSvg,
+                  title: context.voucherManagement,
+                  onNavigate: () {
+                    context.router.push(const VoucherListRoute());
+                  },
+                ),
               // if (localStorage.getAccessToken() != null &&
               //     localStorage.getAccessToken()!.isNotEmpty)
               //   UINavigationLabel.navigate(

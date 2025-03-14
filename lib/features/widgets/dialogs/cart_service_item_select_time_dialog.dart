@@ -563,7 +563,7 @@ class UIServiceUpdateTechnicianWidget extends StatelessWidget {
       height: UISizes.height.h24,
       child: Row(children: [
         UIText(
-          title: "${context.technicianNumber} ${idx! + 1}",
+          title: "${context.technicianNumber} ${(idx ?? 0) + 1}",
           titleSize: UISizes.font.sp14,
           fontWeight: FontWeight.w400,
           titleColor: UIColors.title,

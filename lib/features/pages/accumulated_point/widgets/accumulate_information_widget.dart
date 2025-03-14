@@ -245,8 +245,7 @@ class _AccumulateInformationWidgetState
           ),
           SizedBox(height: UISizes.height.h12),
           UIRichText(
-            title:
-                context.referralCodeCanOnlyBeEnteredOncePerAccount,
+            title: context.referralCodeCanOnlyBeEnteredOncePerAccount,
             titleSize: UISizes.square.r12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,
@@ -331,22 +330,24 @@ class _AccumulateInformationWidgetState
                 padding: EdgeInsets.all(UISizes.square.r16),
                 child: Row(
                   children: [
-                    Container(
-                      height: UISizes.square.r160,
-                      width: UISizes.square.r160,
-                      decoration: BoxDecoration(
-                        color: UIColors.white,
-                        borderRadius: BorderRadius.circular(
-                          UISizes.square.r12,
+                    Expanded(
+                      child: Container(
+                        height: UISizes.square.r160,
+                        width: UISizes.square.r160,
+                        decoration: BoxDecoration(
+                          color: UIColors.white,
+                          borderRadius: BorderRadius.circular(
+                            UISizes.square.r12,
+                          ),
                         ),
-                      ),
-                      child: BlocSelector<AccumulatePointBloc,
-                          AccumulatePointState, AccumulateEntity?>(
-                        selector: (state) => state.accumulate,
-                        builder: (_, accumulate) => QrImageView(
-                          data: accumulate?.referralCode ?? Constants.kEmpty,
-                          version: QrVersions.auto,
-                          size: 200.0,
+                        child: BlocSelector<AccumulatePointBloc,
+                            AccumulatePointState, AccumulateEntity?>(
+                          selector: (state) => state.accumulate,
+                          builder: (_, accumulate) => QrImageView(
+                            data: accumulate?.referralCode ?? Constants.kEmpty,
+                            version: QrVersions.auto,
+                            size: 200.0,
+                          ),
                         ),
                       ),
                     ),
@@ -498,7 +499,7 @@ class _AccumulateInformationWidgetState
     return Column(
       children: [
         UIText(
-          title:context.pending,
+          title: context.pending,
           titleColor: UIColors.title,
           fontWeight: FontWeight.w400,
           titleSize: UISizes.font.sp14,

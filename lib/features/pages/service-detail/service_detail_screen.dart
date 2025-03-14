@@ -225,8 +225,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
         ToastUtils.show(
           context,
           title: context.addToCartSuccessful,
-          message:
-             context.updateCartMessage(entity.title.toUpperCase()),
+          message: context.updateCartMessage(entity.title.toUpperCase()),
           bgColor: UIColors.orange300,
           prColor: UIColors.orange500,
         );
@@ -289,8 +288,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
         ToastUtils.show(
           context,
           title: context.addToCartSuccessful,
-          message:
-              context.updateCartMessage(entity.title.toUpperCase()),
+          message: context.updateCartMessage(entity.title.toUpperCase()),
           bgColor: UIColors.orange300,
           prColor: UIColors.orange500,
         );

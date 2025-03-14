@@ -82,6 +82,8 @@ class UISvgs {
   static const String greenDoubleCheck = "assets/svgs/green_double_check.svg";
   static const String redXClose = "assets/svgs/red_x_close.svg";
   static const String coin = "assets/svgs/coin.svg";
+  static const String icGroup = "assets/svgs/ic_group.svg";
+  static const String icRectangle = "assets/svgs/ic-rectangle.svg";
 
   // Country Flag
   static const String vi = "assets/svgs/vi.svg";

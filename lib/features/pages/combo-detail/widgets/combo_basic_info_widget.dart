@@ -132,7 +132,7 @@ class ComboBasicInfoWidget extends StatelessWidget {
                 }
 
                 return UIText(
-                  title: context.entityRating(entity?.rating as ComboEntity),
+                  title: context.entityRating(entity?.rating ?? 0),
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
