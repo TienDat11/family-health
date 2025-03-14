@@ -157,7 +157,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
-                          // const ServiceBasicInfoWidget(), // lỗi kích thước
+                          const ServiceBasicInfoWidget(),
                           SizedBox(height: UISizes.height.h24),
                           const ServiceServeTime(),
                           SizedBox(height: UISizes.height.h24),

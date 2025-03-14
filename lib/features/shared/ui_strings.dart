@@ -722,7 +722,7 @@ extension AppTexts on BuildContext {
   String get pleaseLoginForBetterService =>
       S.of(this).pleaseLoginForBetterService;
 
-  String entityRating(ComboEntity file) => S.of(this).entityRating(file);
+  String entityRating(double file) => S.of(this).entityRating(file);
   String serveTimed(String file) => S.of(this).serveTimed(file);
   String packageTitle(String file) => S.of(this).packageTitle(file);
   String numOfOption(int file) => S.of(this).numOfOption(file);
