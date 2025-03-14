@@ -745,8 +745,7 @@ extension AppTexts on BuildContext {
   String selectedText(String file) => S.of(this).selectedText(file);
   String selectedCount(int file1, int file2) =>
       S.of(this).selectedCount(file1, file2);
-  String usageTimeFormatted(List<int> file) =>
-      S.of(this).usageTimeFormatted(file);
+  String usageTimeFormatted(int file) => S.of(this).usageTimeFormatted(file);
   String numOfOptionFormatted(int file) =>
       S.of(this).numOfOptionFormatted(file);
   String quantityFormatted(int file) => S.of(this).quantityFormatted(file);
