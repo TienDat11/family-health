@@ -1,7 +1,7 @@
 part of 'payment_method_item_widget.dart';
 
-class PaymentMethodCredit extends StatelessWidget {
-  const PaymentMethodCredit({super.key});
+class PaymentMethodCreditCard extends StatelessWidget {
+  const PaymentMethodCreditCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +17,11 @@ class PaymentMethodCredit extends StatelessWidget {
         children: [
           const UIRadioButton(isSelected: false),
           SizedBox(width: UISizes.square.r12),
-          Image.asset(UIImages.credit),
+          Image.asset(
+            UIImages.creditCard,
+            height: UISizes.square.r48,
+            width: UISizes.square.r48,
+          ),
           SizedBox(width: UISizes.square.r12),
           Expanded(
             child: Column(
@@ -28,7 +32,7 @@ class PaymentMethodCredit extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "************226",
+                        title: "Chuyển khoản",
                         titleColor: UIColors.text,
                         fontWeight: FontWeight.w600,
                         titleSize: UISizes.font.sp14,
@@ -48,7 +52,7 @@ class PaymentMethodCredit extends StatelessWidget {
                 ),
                 SizedBox(height: UISizes.square.r8),
                 UIText(
-                  title: "Thu Duyên Nguyễn",
+                  title: "Bằng tài khoản ngân hàng",
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,

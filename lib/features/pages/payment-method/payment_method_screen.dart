@@ -11,7 +11,12 @@ import 'package:glasses/features/widgets/headers/back_title_header.dart';
 
 @RoutePage()
 class PaymentMethodScreen extends StatefulWidget {
-  const PaymentMethodScreen({super.key});
+  final PaymentMethod type;
+
+  const PaymentMethodScreen({
+    super.key,
+    required this.type,
+  });
 
   @override
   State<PaymentMethodScreen> createState() => _PaymentMethodScreenState();
@@ -27,12 +32,12 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
       body: ListView(
         padding: EdgeInsets.symmetric(vertical: UISizes.height.h16),
         children: [
-          const PaymentMethodItemWidget(method: PaymentMethod.techcombank),
+          // const PaymentMethodItemWidget(method: PaymentMethod.techcombank),
           const PaymentMethodItemWidget.cash(),
-          const PaymentMethodItemWidget.wallet(),
-          const PaymentMethodItemWidget.momo(),
+          // const PaymentMethodItemWidget.wallet(),
+          // const PaymentMethodItemWidget.momo(),
           const PaymentMethodItemWidget.credit(),
-          AddNewPaymentMethodButton(onAddMethodPressed: onAddMethodPressed),
+          // AddNewPaymentMethodButton(onAddMethodPressed: onAddMethodPressed),
         ],
       ),
     );

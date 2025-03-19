@@ -13,7 +13,7 @@ part 'payment_method_cash.dart';
 part 'payment_method_wallet.dart';
 part 'payment_method_momo.dart';
 part 'payment_method_bank.dart';
-part 'payment_method_credit.dart';
+part 'payment_method_credit_card.dart';
 
 class PaymentMethodItemWidget extends StatelessWidget {
   final PaymentMethod method;
@@ -58,7 +58,7 @@ class PaymentMethodItemWidget extends StatelessWidget {
     }
 
     if (method == PaymentMethod.credit) {
-      return const PaymentMethodCredit();
+      return const PaymentMethodCreditCard();
     }
 
     return const PaymentMethodBank(isSelected: true);

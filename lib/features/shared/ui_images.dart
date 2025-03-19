@@ -6,6 +6,7 @@ class UIImages {
   static const String luckyBackground = "assets/images/lucky_bg.png";
   static const String savingBackground = "assets/images/saving_bg.png";
   static const String credit = "assets/images/credit.png";
+  static const String creditCard = "assets/images/credit_card.png";
   static const String cash = "assets/images/cash.png";
   static const String wallet = "assets/images/fh_wallet.png";
   static const String momo = "assets/images/momo.png";
