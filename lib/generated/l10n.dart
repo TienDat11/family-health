@@ -4839,6 +4839,116 @@ class S {
       args: [file],
     );
   }
+
+  /// `Scan QR Code to Pay`
+  String get scanQRCodeToPay {
+    return Intl.message(
+      'Scan QR Code to Pay',
+      name: 'scanQRCodeToPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remaining Valid Time`
+  String get availableTime {
+    return Intl.message(
+      'Remaining Valid Time',
+      name: 'availableTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account Number`
+  String get accountNumber {
+    return Intl.message(
+      'Account Number',
+      name: 'accountNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bank`
+  String get bankTitle {
+    return Intl.message(
+      'Bank',
+      name: 'bankTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account Holder`
+  String get accountOwner {
+    return Intl.message(
+      'Account Holder',
+      name: 'accountOwner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Amount`
+  String get orderAmount {
+    return Intl.message(
+      'Order Amount',
+      name: 'orderAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Transfer Content`
+  String get payContent {
+    return Intl.message(
+      'Transfer Content',
+      name: 'payContent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan the QR code to pay for the order`
+  String get scanQRCodeMessage {
+    return Intl.message(
+      'Scan the QR code to pay for the order',
+      name: 'scanQRCodeMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `After successfully transferring the amount, please click Confirm Transfer. The system will verify and confirm your transaction!`
+  String get scanQRCodeToPayMessage {
+    return Intl.message(
+      'After successfully transferring the amount, please click Confirm Transfer. The system will verify and confirm your transaction!',
+      name: 'scanQRCodeToPayMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm Transfer`
+  String get confirmScanQRToPay {
+    return Intl.message(
+      'Confirm Transfer',
+      name: 'confirmScanQRToPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save QR Code`
+  String get saveQRCode {
+    return Intl.message(
+      'Save QR Code',
+      name: 'saveQRCode',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

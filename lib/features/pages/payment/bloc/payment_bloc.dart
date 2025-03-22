@@ -9,6 +9,7 @@ import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/order_created_entity.dart';
 import 'package:glasses/domain/entities/user_bank_entity.dart';
+import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
@@ -38,6 +39,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }) : super(PaymentState.initialize()) {
     on<InitialPaymentEvent>(_onInitialPayment);
     on<SelectPaymentAddressEvent>(_onSelectPaymentAddress);
+    on<SelectPaymentMethodEvent>(_onSelectPaymentMethod);
     on<CheckoutPaymentEvent>(_onCheckoutPayment);
   }
 
@@ -112,6 +114,15 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     LogUtils.methodOut();
   }
 
+  FutureOr<void> _onSelectPaymentMethod(
+    SelectPaymentMethodEvent event,
+    Emitter<PaymentState> emit,
+  ) {
+    LogUtils.methodIn();
+    emit(state.copyWith(paymentMethod: event.method));
+    LogUtils.methodOut();
+  }
+
   FutureOr<void> _onCheckoutPayment(
     CheckoutPaymentEvent event,
     Emitter<PaymentState> emit,
@@ -127,7 +138,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
       emit(state.loading());
 
-      final String? bankId = state.bank?.id;
+      final PaymentMethod? method = state.paymentMethod;
       const String note = Constants.kEmpty;
 
       List<OrderPackageParams> orderPackages = [];
@@ -195,8 +206,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       OrderParams params = OrderParams(
         clientId: profileId!,
         addressId: addressId!,
-        userBankId: bankId,
-        isCashPayment: (bankId == null),
+        userBankId: null,
+        isCashPayment: (method == PaymentMethod.cash),
         note: note,
         orderPackages: orderPackages,
         orderMonthCombos: orderMonthCombos,

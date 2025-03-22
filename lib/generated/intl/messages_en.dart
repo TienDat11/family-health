@@ -110,6 +110,8 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("Account"),
+        "accountNumber": MessageLookupByLibrary.simpleMessage("Account Number"),
+        "accountOwner": MessageLookupByLibrary.simpleMessage("Account Holder"),
         "accountRegistrationFailed":
             MessageLookupByLibrary.simpleMessage("Account registration failed"),
         "accountRegistrationSuccessful": MessageLookupByLibrary.simpleMessage(
@@ -183,11 +185,14 @@ class MessageLookup extends MessageLookupByLibrary {
                 "Are you sure you want to proceed with this transaction?"),
         "availableBalance":
             MessageLookupByLibrary.simpleMessage("Available balance"),
+        "availableTime":
+            MessageLookupByLibrary.simpleMessage("Remaining Valid Time"),
         "back": MessageLookupByLibrary.simpleMessage("Back"),
         "backToHome": MessageLookupByLibrary.simpleMessage("Back to Home"),
         "balance": MessageLookupByLibrary.simpleMessage("Balance: "),
         "bank": MessageLookupByLibrary.simpleMessage("Bank"),
         "bankAccount": MessageLookupByLibrary.simpleMessage("Bank account"),
+        "bankTitle": MessageLookupByLibrary.simpleMessage("Bank"),
         "becomeFamilyHealthTechnician": MessageLookupByLibrary.simpleMessage(
             "BECOME A FAMILY HEALTH TECHNICIAN"),
         "becomePartnerWithFamilyHealth": MessageLookupByLibrary.simpleMessage(
@@ -290,6 +295,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Confirm payment"),
         "confirmRemoveSavedService": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to remove this service from your saved list?"),
+        "confirmScanQRToPay":
+            MessageLookupByLibrary.simpleMessage("Confirm Transfer"),
         "confirmationCompleted":
             MessageLookupByLibrary.simpleMessage("Confirmation completed!"),
         "contactInformation":
@@ -512,6 +519,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onlyFrom": MessageLookupByLibrary.simpleMessage("Only from"),
         "optOut": MessageLookupByLibrary.simpleMessage("Opt-out"),
         "or": MessageLookupByLibrary.simpleMessage("Or sign in with"),
+        "orderAmount": MessageLookupByLibrary.simpleMessage("Order Amount"),
         "orderBeingPrepared":
             MessageLookupByLibrary.simpleMessage("Order being prepared"),
         "orderCancellationLimitWarning": MessageLookupByLibrary.simpleMessage(
@@ -554,6 +562,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pay": MessageLookupByLibrary.simpleMessage("Pay"),
         "payAfterUsingTheService":
             MessageLookupByLibrary.simpleMessage("Pay After Using the Service"),
+        "payContent": MessageLookupByLibrary.simpleMessage("Transfer Content"),
         "paymentDetail":
             MessageLookupByLibrary.simpleMessage("Payment Details"),
         "paymentInAdvanceRequired":
@@ -679,12 +688,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "saturday": MessageLookupByLibrary.simpleMessage("Saturday"),
         "save": MessageLookupByLibrary.simpleMessage("Save"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("Save Edit"),
+        "saveQRCode": MessageLookupByLibrary.simpleMessage("Save QR Code"),
         "saved": MessageLookupByLibrary.simpleMessage("Saved"),
         "savedService": MessageLookupByLibrary.simpleMessage("Saved service"),
         "savedStaff": MessageLookupByLibrary.simpleMessage("Saved staff"),
         "savingTitle":
             MessageLookupByLibrary.simpleMessage("Small Savings Add Up"),
         "scanQRCode": MessageLookupByLibrary.simpleMessage("Scan QR code"),
+        "scanQRCodeMessage": MessageLookupByLibrary.simpleMessage(
+            "Scan the QR code to pay for the order"),
+        "scanQRCodeToPay":
+            MessageLookupByLibrary.simpleMessage("Scan QR Code to Pay"),
+        "scanQRCodeToPayMessage": MessageLookupByLibrary.simpleMessage(
+            "After successfully transferring the amount, please click Confirm Transfer. The system will verify and confirm your transaction!"),
         "scheduleIssue": MessageLookupByLibrary.simpleMessage("Schedule issue"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "seeMoreComments":

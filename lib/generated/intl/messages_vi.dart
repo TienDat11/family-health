@@ -110,6 +110,8 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("Tài khoản"),
+        "accountNumber": MessageLookupByLibrary.simpleMessage("Số tài khoản"),
+        "accountOwner": MessageLookupByLibrary.simpleMessage("Chủ tài khoản"),
         "accountRegistrationFailed":
             MessageLookupByLibrary.simpleMessage("Đăng kí tài khoản thất bại"),
         "accountRegistrationSuccessful": MessageLookupByLibrary.simpleMessage(
@@ -182,12 +184,15 @@ class MessageLookup extends MessageLookupByLibrary {
                 "Bạn có chắc chắn muốn thực hiện giao dịch này không?"),
         "availableBalance":
             MessageLookupByLibrary.simpleMessage("Số dư khả dụng"),
+        "availableTime":
+            MessageLookupByLibrary.simpleMessage("Thời gian hiệu lực còn"),
         "back": MessageLookupByLibrary.simpleMessage("Quay lại"),
         "backToHome": MessageLookupByLibrary.simpleMessage("Về trang chủ"),
         "balance": MessageLookupByLibrary.simpleMessage("Số dư: "),
         "bank": MessageLookupByLibrary.simpleMessage("Ngân hàng"),
         "bankAccount":
             MessageLookupByLibrary.simpleMessage("Tài khoản ngân hàng"),
+        "bankTitle": MessageLookupByLibrary.simpleMessage("Ngân hàng"),
         "becomeFamilyHealthTechnician": MessageLookupByLibrary.simpleMessage(
             "TRỞ THÀNH KỸ THUẬT VIÊN FAMILY HEALTH"),
         "becomePartnerWithFamilyHealth": MessageLookupByLibrary.simpleMessage(
@@ -288,6 +293,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Xác nhận thanh toán"),
         "confirmRemoveSavedService": MessageLookupByLibrary.simpleMessage(
             "Bạn có chắc chắn muốn bỏ lưu dịch vụ này khỏi mục đã lưu?"),
+        "confirmScanQRToPay":
+            MessageLookupByLibrary.simpleMessage("Xác nhận đã CK"),
         "confirmationCompleted":
             MessageLookupByLibrary.simpleMessage("Xác nhận hoàn thành!"),
         "contactInformation":
@@ -509,6 +516,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onlyFrom": MessageLookupByLibrary.simpleMessage("Chỉ từ"),
         "optOut": MessageLookupByLibrary.simpleMessage("Không muốn nhận"),
         "or": MessageLookupByLibrary.simpleMessage("Hoặc đăng nhập với"),
+        "orderAmount": MessageLookupByLibrary.simpleMessage("Số tiền đơn hàng"),
         "orderBeingPrepared":
             MessageLookupByLibrary.simpleMessage("Đơn hàng đang được chuẩn bị"),
         "orderCancellationLimitWarning": MessageLookupByLibrary.simpleMessage(
@@ -553,6 +561,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pay": MessageLookupByLibrary.simpleMessage("Thanh toán"),
         "payAfterUsingTheService": MessageLookupByLibrary.simpleMessage(
             "Thanh toán sau khi sử dụng dịch vụ"),
+        "payContent": MessageLookupByLibrary.simpleMessage("Nội dung CK"),
         "paymentDetail":
             MessageLookupByLibrary.simpleMessage("Chi tiết thanh toán"),
         "paymentInAdvanceRequired":
@@ -678,12 +687,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "saturday": MessageLookupByLibrary.simpleMessage("Thứ 7"),
         "save": MessageLookupByLibrary.simpleMessage("Lưu"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("Lưu chỉnh sửa"),
+        "saveQRCode": MessageLookupByLibrary.simpleMessage("Lưu mã QR"),
         "saved": MessageLookupByLibrary.simpleMessage("Đã lưu"),
         "savedService": MessageLookupByLibrary.simpleMessage("Dịch vụ đã lưu"),
         "savedStaff": MessageLookupByLibrary.simpleMessage("Nhân viên đã lưu"),
         "savingTitle":
             MessageLookupByLibrary.simpleMessage("TÍCH TIỂU THÀNH ĐẠI"),
         "scanQRCode": MessageLookupByLibrary.simpleMessage("Quét mã QR"),
+        "scanQRCodeMessage": MessageLookupByLibrary.simpleMessage(
+            "Quét mã QR để thanh toán đơn hàng"),
+        "scanQRCodeToPay":
+            MessageLookupByLibrary.simpleMessage("Quét mã QR thanh toán"),
+        "scanQRCodeToPayMessage": MessageLookupByLibrary.simpleMessage(
+            "Sau khi đã chuyển khoản thành công, vui lòng bấm Xác nhận đã chuyển khoản. Hệ thống sẽ kiểm tra và xác nhận giao dịch của bạn!"),
         "scheduleIssue":
             MessageLookupByLibrary.simpleMessage("Sự cố về lịch trình"),
         "search": MessageLookupByLibrary.simpleMessage("Tìm kiếm"),

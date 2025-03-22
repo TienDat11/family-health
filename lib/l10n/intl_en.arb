@@ -529,5 +529,16 @@
   "statusValue": "Status::: {file}",
   "provinceNamed": "{file}",
   "addToCartMessage": "{file} has been added to the cart.",
-  "updateCartMessage": "{file} has been updated in the cart."
+  "updateCartMessage": "{file} has been updated in the cart.",
+  "scanQRCodeToPay": "Scan QR Code to Pay",
+  "availableTime": "Remaining Valid Time",
+  "accountNumber": "Account Number",
+  "bankTitle": "Bank",
+  "accountOwner": "Account Holder",
+  "orderAmount": "Order Amount",
+  "payContent": "Transfer Content",
+  "scanQRCodeMessage": "Scan the QR code to pay for the order",
+  "scanQRCodeToPayMessage": "After successfully transferring the amount, please click Confirm Transfer. The system will verify and confirm your transaction!",
+  "confirmScanQRToPay": "Confirm Transfer",
+  "saveQRCode": "Save QR Code"
 }

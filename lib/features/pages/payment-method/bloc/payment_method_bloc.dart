@@ -33,138 +33,16 @@ class PaymentMethodBloc
     Emitter<PaymentMethodState> emit,
   ) async {
     LogUtils.methodIn();
-    try {} catch (e) {
-      LogUtils.e(e.toString());
-      emit(state.copyWith(isInitialLoading: false));
-    }
+    emit(state.copyWith(isInitialLoading: false, type: event.type));
     LogUtils.methodOut();
   }
 
   FutureOr<void> _onSelectPaymentAddress(
-    SelectPaymentAddressEvent event,
-    Emitter<PaymentState> emit,
+    SelectPaymentMethodEvent event,
+    Emitter<PaymentMethodState> emit,
   ) {
     LogUtils.methodIn();
-    emit(state.copyWith(address: event.entity));
-    LogUtils.methodOut();
-  }
-
-  FutureOr<void> _onCheckoutPayment(
-    CheckoutPaymentEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
-    LogUtils.methodIn();
-    try {
-      final String? profileId = localStorage.getProfileId();
-      final String? addressId = state.address?.id;
-      if (profileId.isNullOrEmpty || addressId.isNullOrEmpty) {
-        event.onFailure?.call();
-        return;
-      }
-
-      emit(state.loading());
-
-      final String? bankId = state.bank?.id;
-      const String note = Constants.kEmpty;
-
-      List<OrderPackageParams> orderPackages = [];
-      List<OrderMonthComboParams> orderMonthCombos = [];
-
-      for (var cartEntity in state.cartEntities) {
-        List<OrderServiceParams> orderServices = [];
-
-        if (cartEntity.type == CartType.package) {
-          for (var item in cartEntity.items) {
-            List<OrderServiceTypeParams> orderServiceTypes = [];
-
-            for (var option in item.selectedOptions) {
-              List<OrderServiceTechnicianParams> listOrderTechnicians = [];
-
-              for (var technician in (option.technicians ?? [])) {
-                final orderTechnicianParams = OrderServiceTechnicianParams(
-                  serveTime: option.time!,
-                  schedule: option.date!,
-                  technicianId: technician.id,
-                );
-
-                listOrderTechnicians.add(orderTechnicianParams);
-              }
-
-              orderServiceTypes.add(OrderServiceTypeParams(
-                serviceTypeId: option.id,
-                comboPackageId: null,
-                quantity: option.numOfOption ?? 0,
-                isAddSurcharge: false,
-                listOrderTechnician: listOrderTechnicians,
-              ));
-            }
-
-            OrderServiceParams orderServiceParams = OrderServiceParams(
-              serviceId: item.id,
-              orderServiceTypes: orderServiceTypes,
-            );
-
-            orderServices.add(orderServiceParams);
-          }
-
-          OrderPackageParams orderPackageParams = OrderPackageParams(
-            packageId: cartEntity.id,
-            voucherId: null,
-            orderServices: orderServices,
-          );
-
-          orderPackages.add(orderPackageParams);
-        } else if (cartEntity.type == CartType.combo) {
-          List<OrderComboPackageParams> orderComboPackages = [];
-          for (var item in cartEntity.items) {
-            orderComboPackages.add(OrderComboPackageParams(
-              comboPackageId: item.id,
-              quantity: item.numberUse + item.giveMore,
-            ));
-          }
-          orderMonthCombos.add(OrderMonthComboParams(
-            monthComboId: cartEntity.id,
-            orderComboPackages: orderComboPackages,
-          ));
-        }
-      }
-
-      OrderParams params = OrderParams(
-        clientId: profileId!,
-        addressId: addressId!,
-        userBankId: bankId,
-        isCashPayment: (bankId == null),
-        note: note,
-        orderPackages: orderPackages,
-        orderMonthCombos: orderMonthCombos,
-      );
-
-      postCheckout.setParams(params);
-      final OrderCreatedEntity result = await postCheckout.exec();
-
-      for (var cartEntity in state.cartEntities) {
-        if (cartEntity.type == CartType.package) {
-          for (var item in cartEntity.items) {
-            for (var option
-                in item.selectedOptions.where((e) => e.isSelected)) {
-              deleteItemFromCart.setParams(cartEntity);
-              deleteItemFromCart.setItemParams(item);
-              deleteItemFromCart.setItemOptionParams(option);
-              await deleteItemFromCart.exec();
-            }
-          }
-        } else if (cartEntity.type == CartType.combo) {
-          deleteComboFromCart.setParams(cartEntity);
-          await deleteComboFromCart.exec();
-        }
-      }
-      emit(state.unloading());
-      event.onSuccess?.call(result);
-    } catch (e) {
-      LogUtils.e("msg: ${e.toString()}");
-      emit(state.unloading());
-      event.onFailure?.call();
-    }
+    emit(state.copyWith(type: event.type));
     LogUtils.methodOut();
   }
 }

@@ -8,18 +8,19 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i59;
-import 'package:flutter/material.dart' as _i60;
-import 'package:glasses/domain/entities/accumulate_entity.dart' as _i62;
-import 'package:glasses/domain/entities/cart_entity.dart' as _i64;
-import 'package:glasses/domain/entities/chat_list_item_entity.dart' as _i61;
+import 'package:auto_route/auto_route.dart' as _i60;
+import 'package:flutter/material.dart' as _i61;
+import 'package:glasses/domain/entities/accumulate_entity.dart' as _i63;
+import 'package:glasses/domain/entities/cart_entity.dart' as _i67;
+import 'package:glasses/domain/entities/chat_list_item_entity.dart' as _i62;
 import 'package:glasses/domain/entities/order_created_entity.dart' as _i65;
-import 'package:glasses/features/enums/enums.dart' as _i63;
+import 'package:glasses/domain/enums/payment_method.dart' as _i66;
+import 'package:glasses/features/enums/enums.dart' as _i64;
 import 'package:glasses/features/pages/accumulated_point/accumulated_point_screen.dart'
     as _i1;
 import 'package:glasses/features/pages/cart/cart_screen.dart' as _i5;
 import 'package:glasses/features/pages/change-password/profile_change_password_screen.dart'
-    as _i32;
+    as _i33;
 import 'package:glasses/features/pages/chat/chat_screen.dart' as _i6;
 import 'package:glasses/features/pages/combo-detail/combo_detail_screen.dart'
     as _i7;
@@ -36,20 +37,22 @@ import 'package:glasses/features/pages/order-detail/order_detail_screen.dart'
     as _i23;
 import 'package:glasses/features/pages/orders/order_screen.dart' as _i24;
 import 'package:glasses/features/pages/otp/enter_otp_screen.dart' as _i11;
-import 'package:glasses/features/pages/otp/succeed_otp_screen.dart' as _i47;
+import 'package:glasses/features/pages/otp/succeed_otp_screen.dart' as _i48;
 import 'package:glasses/features/pages/payment-address/payment_address_screen.dart'
-    as _i25;
-import 'package:glasses/features/pages/payment-deposit-success/payment_deposit_success_screen.dart'
     as _i26;
-import 'package:glasses/features/pages/payment-done/payment_success_screen.dart'
-    as _i29;
-import 'package:glasses/features/pages/payment-method/payment_method_screen.dart'
+import 'package:glasses/features/pages/payment-deposit-success/payment_deposit_success_screen.dart'
     as _i27;
-import 'package:glasses/features/pages/payment/payment_screen.dart' as _i28;
-import 'package:glasses/features/pages/profile-address/profile_add_address_screen.dart'
+import 'package:glasses/features/pages/payment-done/payment_success_screen.dart'
     as _i30;
+import 'package:glasses/features/pages/payment-method/payment_method_screen.dart'
+    as _i28;
+import 'package:glasses/features/pages/payment/pay_for_order_screen.dart'
+    as _i25;
+import 'package:glasses/features/pages/payment/payment_screen.dart' as _i29;
+import 'package:glasses/features/pages/profile-address/profile_add_address_screen.dart'
+    as _i31;
 import 'package:glasses/features/pages/profile-address/profile_edit_address_screen.dart'
-    as _i33;
+    as _i34;
 import 'package:glasses/features/pages/profile-payment/add_bank_payment_screen.dart'
     as _i2;
 import 'package:glasses/features/pages/profile-payment/add_credit_payment_screen.dart'
@@ -57,32 +60,32 @@ import 'package:glasses/features/pages/profile-payment/add_credit_payment_screen
 import 'package:glasses/features/pages/profile-payment/add_wallet_payment_screen.dart'
     as _i4;
 import 'package:glasses/features/pages/profile-payment/profile_payment_method_screen.dart'
-    as _i35;
-import 'package:glasses/features/pages/profile-qr/profile_qr_code_screen.dart'
     as _i36;
+import 'package:glasses/features/pages/profile-qr/profile_qr_code_screen.dart'
+    as _i37;
 import 'package:glasses/features/pages/profile/profile_address_screen.dart'
-    as _i31;
+    as _i32;
 import 'package:glasses/features/pages/profile/profile_edit_screen.dart'
-    as _i34;
-import 'package:glasses/features/pages/profile/profile_screen.dart' as _i37;
+    as _i35;
+import 'package:glasses/features/pages/profile/profile_screen.dart' as _i38;
 import 'package:glasses/features/pages/profile/profile_settings_screen.dart'
-    as _i38;
-import 'package:glasses/features/pages/reset-password/reset_password_screen.dart'
     as _i39;
-import 'package:glasses/features/pages/service-detail/service_detail_screen.dart'
+import 'package:glasses/features/pages/reset-password/reset_password_screen.dart'
     as _i40;
-import 'package:glasses/features/pages/service/service_list_screen.dart'
+import 'package:glasses/features/pages/service-detail/service_detail_screen.dart'
     as _i41;
-import 'package:glasses/features/pages/signin/signin_screen.dart' as _i43;
-import 'package:glasses/features/pages/signup/signup_screen.dart' as _i44;
-import 'package:glasses/features/pages/splash/splash_screen.dart' as _i45;
+import 'package:glasses/features/pages/service/service_list_screen.dart'
+    as _i42;
+import 'package:glasses/features/pages/signin/signin_screen.dart' as _i44;
+import 'package:glasses/features/pages/signup/signup_screen.dart' as _i45;
+import 'package:glasses/features/pages/splash/splash_screen.dart' as _i46;
 import 'package:glasses/features/pages/staffs/detail/staff_detail_screen.dart'
-    as _i46;
+    as _i47;
 import 'package:glasses/features/pages/transaction/histories_transaction_screen.dart'
     as _i19;
-import 'package:glasses/features/pages/usertype/user_type_screen.dart' as _i54;
+import 'package:glasses/features/pages/usertype/user_type_screen.dart' as _i55;
 import 'package:glasses/features/pages/vouchers/voucher_list_screen.dart'
-    as _i55;
+    as _i56;
 import 'package:glasses/features/pages/wallet/family_wallet_deposit_screen.dart'
     as _i12;
 import 'package:glasses/features/pages/wallet/family_wallet_deposit_success_screen.dart'
@@ -94,34 +97,34 @@ import 'package:glasses/features/pages/wallet/family_wallet_withdraw_screen.dart
 import 'package:glasses/features/pages/wallet/family_wallet_withdraw_success_screen.dart'
     as _i16;
 import 'package:glasses/features/techpages/service-registration/service_registration_screen.dart'
-    as _i42;
+    as _i43;
 import 'package:glasses/features/techpages/signup/technician_sign_up_screen.dart'
-    as _i53;
+    as _i54;
 import 'package:glasses/features/techpages/techhome/technician_home_screen.dart'
-    as _i48;
-import 'package:glasses/features/techpages/techorder/technician_order_screen.dart'
-    as _i50;
-import 'package:glasses/features/techpages/techorder_detail/technician_order_detail_screen.dart'
     as _i49;
+import 'package:glasses/features/techpages/techorder/technician_order_screen.dart'
+    as _i51;
+import 'package:glasses/features/techpages/techorder_detail/technician_order_detail_screen.dart'
+    as _i50;
 import 'package:glasses/features/techpages/wallets/commission/wallet_commission_management_screen.dart'
-    as _i56;
+    as _i57;
 import 'package:glasses/features/techpages/wallets/customer/customer_referral_detail_screen.dart'
     as _i9;
 import 'package:glasses/features/techpages/wallets/customer/customer_referral_list_screen.dart'
     as _i10;
 import 'package:glasses/features/techpages/wallets/family/wallet_family_management_screen.dart'
-    as _i57;
-import 'package:glasses/features/techpages/wallets/list/wallet_list_management_screen.dart'
     as _i58;
+import 'package:glasses/features/techpages/wallets/list/wallet_list_management_screen.dart'
+    as _i59;
 import 'package:glasses/features/techpages/wallets/technician/technician_referral_detail_screen.dart'
-    as _i51;
-import 'package:glasses/features/techpages/wallets/technician/technician_referral_list_screen.dart'
     as _i52;
+import 'package:glasses/features/techpages/wallets/technician/technician_referral_list_screen.dart'
+    as _i53;
 
 /// generated route for
 /// [_i1.AccumulatedPointScreen]
-class AccumulatedPointRoute extends _i59.PageRouteInfo<void> {
-  const AccumulatedPointRoute({List<_i59.PageRouteInfo>? children})
+class AccumulatedPointRoute extends _i60.PageRouteInfo<void> {
+  const AccumulatedPointRoute({List<_i60.PageRouteInfo>? children})
       : super(
           AccumulatedPointRoute.name,
           initialChildren: children,
@@ -129,7 +132,7 @@ class AccumulatedPointRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'AccumulatedPointRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i1.AccumulatedPointScreen();
@@ -139,8 +142,8 @@ class AccumulatedPointRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.AddBankPaymentScreen]
-class AddBankPaymentRoute extends _i59.PageRouteInfo<void> {
-  const AddBankPaymentRoute({List<_i59.PageRouteInfo>? children})
+class AddBankPaymentRoute extends _i60.PageRouteInfo<void> {
+  const AddBankPaymentRoute({List<_i60.PageRouteInfo>? children})
       : super(
           AddBankPaymentRoute.name,
           initialChildren: children,
@@ -148,7 +151,7 @@ class AddBankPaymentRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'AddBankPaymentRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i2.AddBankPaymentScreen();
@@ -158,8 +161,8 @@ class AddBankPaymentRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.AddCreditPaymentScreen]
-class AddCreditPaymentRoute extends _i59.PageRouteInfo<void> {
-  const AddCreditPaymentRoute({List<_i59.PageRouteInfo>? children})
+class AddCreditPaymentRoute extends _i60.PageRouteInfo<void> {
+  const AddCreditPaymentRoute({List<_i60.PageRouteInfo>? children})
       : super(
           AddCreditPaymentRoute.name,
           initialChildren: children,
@@ -167,7 +170,7 @@ class AddCreditPaymentRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'AddCreditPaymentRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i3.AddCreditPaymentScreen();
@@ -177,8 +180,8 @@ class AddCreditPaymentRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i4.AddWalletPaymentScreen]
-class AddWalletPaymentRoute extends _i59.PageRouteInfo<void> {
-  const AddWalletPaymentRoute({List<_i59.PageRouteInfo>? children})
+class AddWalletPaymentRoute extends _i60.PageRouteInfo<void> {
+  const AddWalletPaymentRoute({List<_i60.PageRouteInfo>? children})
       : super(
           AddWalletPaymentRoute.name,
           initialChildren: children,
@@ -186,7 +189,7 @@ class AddWalletPaymentRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'AddWalletPaymentRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i4.AddWalletPaymentScreen();
@@ -196,8 +199,8 @@ class AddWalletPaymentRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i5.CartScreen]
-class CartRoute extends _i59.PageRouteInfo<void> {
-  const CartRoute({List<_i59.PageRouteInfo>? children})
+class CartRoute extends _i60.PageRouteInfo<void> {
+  const CartRoute({List<_i60.PageRouteInfo>? children})
       : super(
           CartRoute.name,
           initialChildren: children,
@@ -205,7 +208,7 @@ class CartRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'CartRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i5.CartScreen();
@@ -215,8 +218,8 @@ class CartRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i6.ChatScreen]
-class ChatRoute extends _i59.PageRouteInfo<void> {
-  const ChatRoute({List<_i59.PageRouteInfo>? children})
+class ChatRoute extends _i60.PageRouteInfo<void> {
+  const ChatRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ChatRoute.name,
           initialChildren: children,
@@ -224,7 +227,7 @@ class ChatRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ChatRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i6.ChatScreen();
@@ -234,11 +237,11 @@ class ChatRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i7.ComboDetailScreen]
-class ComboDetailRoute extends _i59.PageRouteInfo<ComboDetailRouteArgs> {
+class ComboDetailRoute extends _i60.PageRouteInfo<ComboDetailRouteArgs> {
   ComboDetailRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     required String id,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           ComboDetailRoute.name,
           args: ComboDetailRouteArgs(
@@ -250,7 +253,7 @@ class ComboDetailRoute extends _i59.PageRouteInfo<ComboDetailRouteArgs> {
 
   static const String name = 'ComboDetailRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ComboDetailRouteArgs>();
@@ -268,7 +271,7 @@ class ComboDetailRouteArgs {
     required this.id,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final String id;
 
@@ -280,11 +283,11 @@ class ComboDetailRouteArgs {
 
 /// generated route for
 /// [_i8.ConversationScreen]
-class ConversationRoute extends _i59.PageRouteInfo<ConversationRouteArgs> {
+class ConversationRoute extends _i60.PageRouteInfo<ConversationRouteArgs> {
   ConversationRoute({
-    _i60.Key? key,
-    required _i61.ChatListItemEntity chatListItemEntity,
-    List<_i59.PageRouteInfo>? children,
+    _i61.Key? key,
+    required _i62.ChatListItemEntity chatListItemEntity,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           ConversationRoute.name,
           args: ConversationRouteArgs(
@@ -296,7 +299,7 @@ class ConversationRoute extends _i59.PageRouteInfo<ConversationRouteArgs> {
 
   static const String name = 'ConversationRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ConversationRouteArgs>();
@@ -314,9 +317,9 @@ class ConversationRouteArgs {
     required this.chatListItemEntity,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
-  final _i61.ChatListItemEntity chatListItemEntity;
+  final _i62.ChatListItemEntity chatListItemEntity;
 
   @override
   String toString() {
@@ -327,11 +330,11 @@ class ConversationRouteArgs {
 /// generated route for
 /// [_i9.CustomerReferralDetailScreen]
 class CustomerReferralDetailRoute
-    extends _i59.PageRouteInfo<CustomerReferralDetailRouteArgs> {
+    extends _i60.PageRouteInfo<CustomerReferralDetailRouteArgs> {
   CustomerReferralDetailRoute({
-    _i60.Key? key,
-    required _i62.AccumulateHistoryEntity entity,
-    List<_i59.PageRouteInfo>? children,
+    _i61.Key? key,
+    required _i63.AccumulateHistoryEntity entity,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           CustomerReferralDetailRoute.name,
           args: CustomerReferralDetailRouteArgs(
@@ -343,7 +346,7 @@ class CustomerReferralDetailRoute
 
   static const String name = 'CustomerReferralDetailRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CustomerReferralDetailRouteArgs>();
@@ -361,9 +364,9 @@ class CustomerReferralDetailRouteArgs {
     required this.entity,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
-  final _i62.AccumulateHistoryEntity entity;
+  final _i63.AccumulateHistoryEntity entity;
 
   @override
   String toString() {
@@ -373,8 +376,8 @@ class CustomerReferralDetailRouteArgs {
 
 /// generated route for
 /// [_i10.CustomerReferralListScreen]
-class CustomerReferralListRoute extends _i59.PageRouteInfo<void> {
-  const CustomerReferralListRoute({List<_i59.PageRouteInfo>? children})
+class CustomerReferralListRoute extends _i60.PageRouteInfo<void> {
+  const CustomerReferralListRoute({List<_i60.PageRouteInfo>? children})
       : super(
           CustomerReferralListRoute.name,
           initialChildren: children,
@@ -382,7 +385,7 @@ class CustomerReferralListRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'CustomerReferralListRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i10.CustomerReferralListScreen();
@@ -392,14 +395,14 @@ class CustomerReferralListRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i11.EnterOTPScreen]
-class EnterOTPRoute extends _i59.PageRouteInfo<EnterOTPRouteArgs> {
+class EnterOTPRoute extends _i60.PageRouteInfo<EnterOTPRouteArgs> {
   EnterOTPRoute({
-    _i60.Key? key,
-    required _i63.OTPScreenType screenType,
+    _i61.Key? key,
+    required _i64.OTPScreenType screenType,
     String? id,
     String? email,
     String? phoneNumber,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           EnterOTPRoute.name,
           args: EnterOTPRouteArgs(
@@ -414,7 +417,7 @@ class EnterOTPRoute extends _i59.PageRouteInfo<EnterOTPRouteArgs> {
 
   static const String name = 'EnterOTPRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<EnterOTPRouteArgs>();
@@ -438,9 +441,9 @@ class EnterOTPRouteArgs {
     this.phoneNumber,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
-  final _i63.OTPScreenType screenType;
+  final _i64.OTPScreenType screenType;
 
   final String? id;
 
@@ -456,8 +459,8 @@ class EnterOTPRouteArgs {
 
 /// generated route for
 /// [_i12.FamilyWalletDepositScreen]
-class FamilyWalletDepositRoute extends _i59.PageRouteInfo<void> {
-  const FamilyWalletDepositRoute({List<_i59.PageRouteInfo>? children})
+class FamilyWalletDepositRoute extends _i60.PageRouteInfo<void> {
+  const FamilyWalletDepositRoute({List<_i60.PageRouteInfo>? children})
       : super(
           FamilyWalletDepositRoute.name,
           initialChildren: children,
@@ -465,7 +468,7 @@ class FamilyWalletDepositRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'FamilyWalletDepositRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i12.FamilyWalletDepositScreen();
@@ -475,8 +478,8 @@ class FamilyWalletDepositRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i13.FamilyWalletDepositSuccessScreen]
-class FamilyWalletDepositSuccessRoute extends _i59.PageRouteInfo<void> {
-  const FamilyWalletDepositSuccessRoute({List<_i59.PageRouteInfo>? children})
+class FamilyWalletDepositSuccessRoute extends _i60.PageRouteInfo<void> {
+  const FamilyWalletDepositSuccessRoute({List<_i60.PageRouteInfo>? children})
       : super(
           FamilyWalletDepositSuccessRoute.name,
           initialChildren: children,
@@ -484,7 +487,7 @@ class FamilyWalletDepositSuccessRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'FamilyWalletDepositSuccessRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i13.FamilyWalletDepositSuccessScreen();
@@ -494,8 +497,8 @@ class FamilyWalletDepositSuccessRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i14.FamilyWalletScreen]
-class FamilyWalletRoute extends _i59.PageRouteInfo<void> {
-  const FamilyWalletRoute({List<_i59.PageRouteInfo>? children})
+class FamilyWalletRoute extends _i60.PageRouteInfo<void> {
+  const FamilyWalletRoute({List<_i60.PageRouteInfo>? children})
       : super(
           FamilyWalletRoute.name,
           initialChildren: children,
@@ -503,7 +506,7 @@ class FamilyWalletRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'FamilyWalletRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i14.FamilyWalletScreen();
@@ -513,8 +516,8 @@ class FamilyWalletRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i15.FamilyWalletWithdrawScreen]
-class FamilyWalletWithdrawRoute extends _i59.PageRouteInfo<void> {
-  const FamilyWalletWithdrawRoute({List<_i59.PageRouteInfo>? children})
+class FamilyWalletWithdrawRoute extends _i60.PageRouteInfo<void> {
+  const FamilyWalletWithdrawRoute({List<_i60.PageRouteInfo>? children})
       : super(
           FamilyWalletWithdrawRoute.name,
           initialChildren: children,
@@ -522,7 +525,7 @@ class FamilyWalletWithdrawRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'FamilyWalletWithdrawRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i15.FamilyWalletWithdrawScreen();
@@ -532,8 +535,8 @@ class FamilyWalletWithdrawRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i16.FamilyWalletWithdrawSuccessScreen]
-class FamilyWalletWithdrawSuccessRoute extends _i59.PageRouteInfo<void> {
-  const FamilyWalletWithdrawSuccessRoute({List<_i59.PageRouteInfo>? children})
+class FamilyWalletWithdrawSuccessRoute extends _i60.PageRouteInfo<void> {
+  const FamilyWalletWithdrawSuccessRoute({List<_i60.PageRouteInfo>? children})
       : super(
           FamilyWalletWithdrawSuccessRoute.name,
           initialChildren: children,
@@ -541,7 +544,7 @@ class FamilyWalletWithdrawSuccessRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'FamilyWalletWithdrawSuccessRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i16.FamilyWalletWithdrawSuccessScreen();
@@ -551,8 +554,8 @@ class FamilyWalletWithdrawSuccessRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i17.FavoriteScreen]
-class FavoriteRoute extends _i59.PageRouteInfo<void> {
-  const FavoriteRoute({List<_i59.PageRouteInfo>? children})
+class FavoriteRoute extends _i60.PageRouteInfo<void> {
+  const FavoriteRoute({List<_i60.PageRouteInfo>? children})
       : super(
           FavoriteRoute.name,
           initialChildren: children,
@@ -560,7 +563,7 @@ class FavoriteRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'FavoriteRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i17.FavoriteScreen();
@@ -570,8 +573,8 @@ class FavoriteRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i18.ForgotPasswordScreen]
-class ForgotPasswordRoute extends _i59.PageRouteInfo<void> {
-  const ForgotPasswordRoute({List<_i59.PageRouteInfo>? children})
+class ForgotPasswordRoute extends _i60.PageRouteInfo<void> {
+  const ForgotPasswordRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ForgotPasswordRoute.name,
           initialChildren: children,
@@ -579,7 +582,7 @@ class ForgotPasswordRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ForgotPasswordRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i18.ForgotPasswordScreen();
@@ -589,8 +592,8 @@ class ForgotPasswordRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i19.HistoriesTransactionScreen]
-class HistoriesTransactionRoute extends _i59.PageRouteInfo<void> {
-  const HistoriesTransactionRoute({List<_i59.PageRouteInfo>? children})
+class HistoriesTransactionRoute extends _i60.PageRouteInfo<void> {
+  const HistoriesTransactionRoute({List<_i60.PageRouteInfo>? children})
       : super(
           HistoriesTransactionRoute.name,
           initialChildren: children,
@@ -598,7 +601,7 @@ class HistoriesTransactionRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'HistoriesTransactionRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i19.HistoriesTransactionScreen();
@@ -608,8 +611,8 @@ class HistoriesTransactionRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i20.HomeScreen]
-class HomeRoute extends _i59.PageRouteInfo<void> {
-  const HomeRoute({List<_i59.PageRouteInfo>? children})
+class HomeRoute extends _i60.PageRouteInfo<void> {
+  const HomeRoute({List<_i60.PageRouteInfo>? children})
       : super(
           HomeRoute.name,
           initialChildren: children,
@@ -617,7 +620,7 @@ class HomeRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'HomeRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i20.HomeScreen();
@@ -627,8 +630,8 @@ class HomeRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i21.MainScreen]
-class MainRoute extends _i59.PageRouteInfo<void> {
-  const MainRoute({List<_i59.PageRouteInfo>? children})
+class MainRoute extends _i60.PageRouteInfo<void> {
+  const MainRoute({List<_i60.PageRouteInfo>? children})
       : super(
           MainRoute.name,
           initialChildren: children,
@@ -636,7 +639,7 @@ class MainRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'MainRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i21.MainScreen();
@@ -646,8 +649,8 @@ class MainRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i22.NotificationScreen]
-class NotificationRoute extends _i59.PageRouteInfo<void> {
-  const NotificationRoute({List<_i59.PageRouteInfo>? children})
+class NotificationRoute extends _i60.PageRouteInfo<void> {
+  const NotificationRoute({List<_i60.PageRouteInfo>? children})
       : super(
           NotificationRoute.name,
           initialChildren: children,
@@ -655,7 +658,7 @@ class NotificationRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'NotificationRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i22.NotificationScreen();
@@ -665,11 +668,11 @@ class NotificationRoute extends _i59.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i23.OrderDetailScreen]
-class OrderDetailRoute extends _i59.PageRouteInfo<OrderDetailRouteArgs> {
+class OrderDetailRoute extends _i60.PageRouteInfo<OrderDetailRouteArgs> {
   OrderDetailRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     required String id,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           OrderDetailRoute.name,
           args: OrderDetailRouteArgs(
@@ -681,7 +684,7 @@ class OrderDetailRoute extends _i59.PageRouteInfo<OrderDetailRouteArgs> {
 
   static const String name = 'OrderDetailRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OrderDetailRouteArgs>();
@@ -699,7 +702,7 @@ class OrderDetailRouteArgs {
     required this.id,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final String id;
 
@@ -711,8 +714,8 @@ class OrderDetailRouteArgs {
 
 /// generated route for
 /// [_i24.OrderScreen]
-class OrderRoute extends _i59.PageRouteInfo<void> {
-  const OrderRoute({List<_i59.PageRouteInfo>? children})
+class OrderRoute extends _i60.PageRouteInfo<void> {
+  const OrderRoute({List<_i60.PageRouteInfo>? children})
       : super(
           OrderRoute.name,
           initialChildren: children,
@@ -720,7 +723,7 @@ class OrderRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'OrderRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       return const _i24.OrderScreen();
@@ -729,12 +732,64 @@ class OrderRoute extends _i59.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i25.PaymentAddressScreen]
-class PaymentAddressRoute extends _i59.PageRouteInfo<PaymentAddressRouteArgs> {
+/// [_i25.PayForOrderScreen]
+class PayForOrderRoute extends _i60.PageRouteInfo<PayForOrderRouteArgs> {
+  PayForOrderRoute({
+    _i61.Key? key,
+    required _i65.OrderCreatedEntity entity,
+    required _i66.PaymentMethod method,
+    List<_i60.PageRouteInfo>? children,
+  }) : super(
+          PayForOrderRoute.name,
+          args: PayForOrderRouteArgs(
+            key: key,
+            entity: entity,
+            method: method,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'PayForOrderRoute';
+
+  static _i60.PageInfo page = _i60.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<PayForOrderRouteArgs>();
+      return _i25.PayForOrderScreen(
+        key: args.key,
+        entity: args.entity,
+        method: args.method,
+      );
+    },
+  );
+}
+
+class PayForOrderRouteArgs {
+  const PayForOrderRouteArgs({
+    this.key,
+    required this.entity,
+    required this.method,
+  });
+
+  final _i61.Key? key;
+
+  final _i65.OrderCreatedEntity entity;
+
+  final _i66.PaymentMethod method;
+
+  @override
+  String toString() {
+    return 'PayForOrderRouteArgs{key: $key, entity: $entity, method: $method}';
+  }
+}
+
+/// generated route for
+/// [_i26.PaymentAddressScreen]
+class PaymentAddressRoute extends _i60.PageRouteInfo<PaymentAddressRouteArgs> {
   PaymentAddressRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     String? id,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           PaymentAddressRoute.name,
           args: PaymentAddressRouteArgs(
@@ -746,12 +801,12 @@ class PaymentAddressRoute extends _i59.PageRouteInfo<PaymentAddressRouteArgs> {
 
   static const String name = 'PaymentAddressRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PaymentAddressRouteArgs>(
           orElse: () => const PaymentAddressRouteArgs());
-      return _i25.PaymentAddressScreen(
+      return _i26.PaymentAddressScreen(
         key: args.key,
         id: args.id,
       );
@@ -765,7 +820,7 @@ class PaymentAddressRouteArgs {
     this.id,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final String? id;
 
@@ -776,9 +831,9 @@ class PaymentAddressRouteArgs {
 }
 
 /// generated route for
-/// [_i26.PaymentDepositSuccessScreen]
-class PaymentDepositSuccessRoute extends _i59.PageRouteInfo<void> {
-  const PaymentDepositSuccessRoute({List<_i59.PageRouteInfo>? children})
+/// [_i27.PaymentDepositSuccessScreen]
+class PaymentDepositSuccessRoute extends _i60.PageRouteInfo<void> {
+  const PaymentDepositSuccessRoute({List<_i60.PageRouteInfo>? children})
       : super(
           PaymentDepositSuccessRoute.name,
           initialChildren: children,
@@ -786,40 +841,67 @@ class PaymentDepositSuccessRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'PaymentDepositSuccessRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i26.PaymentDepositSuccessScreen();
+      return const _i27.PaymentDepositSuccessScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i27.PaymentMethodScreen]
-class PaymentMethodRoute extends _i59.PageRouteInfo<void> {
-  const PaymentMethodRoute({List<_i59.PageRouteInfo>? children})
-      : super(
+/// [_i28.PaymentMethodScreen]
+class PaymentMethodRoute extends _i60.PageRouteInfo<PaymentMethodRouteArgs> {
+  PaymentMethodRoute({
+    _i61.Key? key,
+    required _i66.PaymentMethod type,
+    List<_i60.PageRouteInfo>? children,
+  }) : super(
           PaymentMethodRoute.name,
+          args: PaymentMethodRouteArgs(
+            key: key,
+            type: type,
+          ),
           initialChildren: children,
         );
 
   static const String name = 'PaymentMethodRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i27.PaymentMethodScreen();
+      final args = data.argsAs<PaymentMethodRouteArgs>();
+      return _i28.PaymentMethodScreen(
+        key: args.key,
+        type: args.type,
+      );
     },
   );
 }
 
+class PaymentMethodRouteArgs {
+  const PaymentMethodRouteArgs({
+    this.key,
+    required this.type,
+  });
+
+  final _i61.Key? key;
+
+  final _i66.PaymentMethod type;
+
+  @override
+  String toString() {
+    return 'PaymentMethodRouteArgs{key: $key, type: $type}';
+  }
+}
+
 /// generated route for
-/// [_i28.PaymentScreen]
-class PaymentRoute extends _i59.PageRouteInfo<PaymentRouteArgs> {
+/// [_i29.PaymentScreen]
+class PaymentRoute extends _i60.PageRouteInfo<PaymentRouteArgs> {
   PaymentRoute({
-    _i60.Key? key,
-    List<_i64.CartEntity>? entities,
-    List<_i59.PageRouteInfo>? children,
+    _i61.Key? key,
+    List<_i67.CartEntity>? entities,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           PaymentRoute.name,
           args: PaymentRouteArgs(
@@ -831,12 +913,12 @@ class PaymentRoute extends _i59.PageRouteInfo<PaymentRouteArgs> {
 
   static const String name = 'PaymentRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args =
           data.argsAs<PaymentRouteArgs>(orElse: () => const PaymentRouteArgs());
-      return _i28.PaymentScreen(
+      return _i29.PaymentScreen(
         key: args.key,
         entities: args.entities,
       );
@@ -850,9 +932,9 @@ class PaymentRouteArgs {
     this.entities,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
-  final List<_i64.CartEntity>? entities;
+  final List<_i67.CartEntity>? entities;
 
   @override
   String toString() {
@@ -861,12 +943,12 @@ class PaymentRouteArgs {
 }
 
 /// generated route for
-/// [_i29.PaymentSuccessScreen]
-class PaymentSuccessRoute extends _i59.PageRouteInfo<PaymentSuccessRouteArgs> {
+/// [_i30.PaymentSuccessScreen]
+class PaymentSuccessRoute extends _i60.PageRouteInfo<PaymentSuccessRouteArgs> {
   PaymentSuccessRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     required _i65.OrderCreatedEntity entity,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           PaymentSuccessRoute.name,
           args: PaymentSuccessRouteArgs(
@@ -878,11 +960,11 @@ class PaymentSuccessRoute extends _i59.PageRouteInfo<PaymentSuccessRouteArgs> {
 
   static const String name = 'PaymentSuccessRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PaymentSuccessRouteArgs>();
-      return _i29.PaymentSuccessScreen(
+      return _i30.PaymentSuccessScreen(
         key: args.key,
         entity: args.entity,
       );
@@ -896,7 +978,7 @@ class PaymentSuccessRouteArgs {
     required this.entity,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final _i65.OrderCreatedEntity entity;
 
@@ -907,9 +989,9 @@ class PaymentSuccessRouteArgs {
 }
 
 /// generated route for
-/// [_i30.ProfileAddAddressScreen]
-class ProfileAddAddressRoute extends _i59.PageRouteInfo<void> {
-  const ProfileAddAddressRoute({List<_i59.PageRouteInfo>? children})
+/// [_i31.ProfileAddAddressScreen]
+class ProfileAddAddressRoute extends _i60.PageRouteInfo<void> {
+  const ProfileAddAddressRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ProfileAddAddressRoute.name,
           initialChildren: children,
@@ -917,18 +999,18 @@ class ProfileAddAddressRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ProfileAddAddressRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i30.ProfileAddAddressScreen();
+      return const _i31.ProfileAddAddressScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i31.ProfileAddressScreen]
-class ProfileAddressRoute extends _i59.PageRouteInfo<void> {
-  const ProfileAddressRoute({List<_i59.PageRouteInfo>? children})
+/// [_i32.ProfileAddressScreen]
+class ProfileAddressRoute extends _i60.PageRouteInfo<void> {
+  const ProfileAddressRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ProfileAddressRoute.name,
           initialChildren: children,
@@ -936,18 +1018,18 @@ class ProfileAddressRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ProfileAddressRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i31.ProfileAddressScreen();
+      return const _i32.ProfileAddressScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i32.ProfileChangePasswordScreen]
-class ProfileChangePasswordRoute extends _i59.PageRouteInfo<void> {
-  const ProfileChangePasswordRoute({List<_i59.PageRouteInfo>? children})
+/// [_i33.ProfileChangePasswordScreen]
+class ProfileChangePasswordRoute extends _i60.PageRouteInfo<void> {
+  const ProfileChangePasswordRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ProfileChangePasswordRoute.name,
           initialChildren: children,
@@ -955,18 +1037,18 @@ class ProfileChangePasswordRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ProfileChangePasswordRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i32.ProfileChangePasswordScreen();
+      return const _i33.ProfileChangePasswordScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i33.ProfileEditAddressScreen]
-class ProfileEditAddressRoute extends _i59.PageRouteInfo<void> {
-  const ProfileEditAddressRoute({List<_i59.PageRouteInfo>? children})
+/// [_i34.ProfileEditAddressScreen]
+class ProfileEditAddressRoute extends _i60.PageRouteInfo<void> {
+  const ProfileEditAddressRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ProfileEditAddressRoute.name,
           initialChildren: children,
@@ -974,18 +1056,18 @@ class ProfileEditAddressRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ProfileEditAddressRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i33.ProfileEditAddressScreen();
+      return const _i34.ProfileEditAddressScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i34.ProfileEditScreen]
-class ProfileEditRoute extends _i59.PageRouteInfo<void> {
-  const ProfileEditRoute({List<_i59.PageRouteInfo>? children})
+/// [_i35.ProfileEditScreen]
+class ProfileEditRoute extends _i60.PageRouteInfo<void> {
+  const ProfileEditRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ProfileEditRoute.name,
           initialChildren: children,
@@ -993,18 +1075,18 @@ class ProfileEditRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ProfileEditRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i34.ProfileEditScreen();
+      return const _i35.ProfileEditScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i35.ProfilePaymentMethodScreen]
-class ProfilePaymentMethodRoute extends _i59.PageRouteInfo<void> {
-  const ProfilePaymentMethodRoute({List<_i59.PageRouteInfo>? children})
+/// [_i36.ProfilePaymentMethodScreen]
+class ProfilePaymentMethodRoute extends _i60.PageRouteInfo<void> {
+  const ProfilePaymentMethodRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ProfilePaymentMethodRoute.name,
           initialChildren: children,
@@ -1012,18 +1094,18 @@ class ProfilePaymentMethodRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ProfilePaymentMethodRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i35.ProfilePaymentMethodScreen();
+      return const _i36.ProfilePaymentMethodScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i36.ProfileQrCodeScreen]
-class ProfileQrCodeRoute extends _i59.PageRouteInfo<void> {
-  const ProfileQrCodeRoute({List<_i59.PageRouteInfo>? children})
+/// [_i37.ProfileQrCodeScreen]
+class ProfileQrCodeRoute extends _i60.PageRouteInfo<void> {
+  const ProfileQrCodeRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ProfileQrCodeRoute.name,
           initialChildren: children,
@@ -1031,18 +1113,18 @@ class ProfileQrCodeRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ProfileQrCodeRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i36.ProfileQrCodeScreen();
+      return const _i37.ProfileQrCodeScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i37.ProfileScreen]
-class ProfileRoute extends _i59.PageRouteInfo<void> {
-  const ProfileRoute({List<_i59.PageRouteInfo>? children})
+/// [_i38.ProfileScreen]
+class ProfileRoute extends _i60.PageRouteInfo<void> {
+  const ProfileRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ProfileRoute.name,
           initialChildren: children,
@@ -1050,18 +1132,18 @@ class ProfileRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ProfileRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i37.ProfileScreen();
+      return const _i38.ProfileScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i38.ProfileSettingsScreen]
-class ProfileSettingsRoute extends _i59.PageRouteInfo<void> {
-  const ProfileSettingsRoute({List<_i59.PageRouteInfo>? children})
+/// [_i39.ProfileSettingsScreen]
+class ProfileSettingsRoute extends _i60.PageRouteInfo<void> {
+  const ProfileSettingsRoute({List<_i60.PageRouteInfo>? children})
       : super(
           ProfileSettingsRoute.name,
           initialChildren: children,
@@ -1069,21 +1151,21 @@ class ProfileSettingsRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'ProfileSettingsRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i38.ProfileSettingsScreen();
+      return const _i39.ProfileSettingsScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i39.ResetPasswordScreen]
-class ResetPasswordRoute extends _i59.PageRouteInfo<ResetPasswordRouteArgs> {
+/// [_i40.ResetPasswordScreen]
+class ResetPasswordRoute extends _i60.PageRouteInfo<ResetPasswordRouteArgs> {
   ResetPasswordRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     String? email,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           ResetPasswordRoute.name,
           args: ResetPasswordRouteArgs(
@@ -1095,12 +1177,12 @@ class ResetPasswordRoute extends _i59.PageRouteInfo<ResetPasswordRouteArgs> {
 
   static const String name = 'ResetPasswordRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ResetPasswordRouteArgs>(
           orElse: () => const ResetPasswordRouteArgs());
-      return _i39.ResetPasswordScreen(
+      return _i40.ResetPasswordScreen(
         key: args.key,
         email: args.email,
       );
@@ -1114,7 +1196,7 @@ class ResetPasswordRouteArgs {
     this.email,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final String? email;
 
@@ -1125,12 +1207,12 @@ class ResetPasswordRouteArgs {
 }
 
 /// generated route for
-/// [_i40.ServiceDetailScreen]
-class ServiceDetailRoute extends _i59.PageRouteInfo<ServiceDetailRouteArgs> {
+/// [_i41.ServiceDetailScreen]
+class ServiceDetailRoute extends _i60.PageRouteInfo<ServiceDetailRouteArgs> {
   ServiceDetailRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     required String id,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           ServiceDetailRoute.name,
           args: ServiceDetailRouteArgs(
@@ -1142,11 +1224,11 @@ class ServiceDetailRoute extends _i59.PageRouteInfo<ServiceDetailRouteArgs> {
 
   static const String name = 'ServiceDetailRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ServiceDetailRouteArgs>();
-      return _i40.ServiceDetailScreen(
+      return _i41.ServiceDetailScreen(
         key: args.key,
         id: args.id,
       );
@@ -1160,7 +1242,7 @@ class ServiceDetailRouteArgs {
     required this.id,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final String id;
 
@@ -1171,12 +1253,12 @@ class ServiceDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i41.ServiceListScreen]
-class ServiceListRoute extends _i59.PageRouteInfo<ServiceListRouteArgs> {
+/// [_i42.ServiceListScreen]
+class ServiceListRoute extends _i60.PageRouteInfo<ServiceListRouteArgs> {
   ServiceListRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     String? type,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           ServiceListRoute.name,
           args: ServiceListRouteArgs(
@@ -1188,12 +1270,12 @@ class ServiceListRoute extends _i59.PageRouteInfo<ServiceListRouteArgs> {
 
   static const String name = 'ServiceListRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ServiceListRouteArgs>(
           orElse: () => const ServiceListRouteArgs());
-      return _i41.ServiceListScreen(
+      return _i42.ServiceListScreen(
         key: args.key,
         type: args.type,
       );
@@ -1207,7 +1289,7 @@ class ServiceListRouteArgs {
     this.type,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final String? type;
 
@@ -1218,13 +1300,13 @@ class ServiceListRouteArgs {
 }
 
 /// generated route for
-/// [_i42.ServiceRegistrationScreen]
+/// [_i43.ServiceRegistrationScreen]
 class ServiceRegistrationRoute
-    extends _i59.PageRouteInfo<ServiceRegistrationRouteArgs> {
+    extends _i60.PageRouteInfo<ServiceRegistrationRouteArgs> {
   ServiceRegistrationRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     required String technicianId,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           ServiceRegistrationRoute.name,
           args: ServiceRegistrationRouteArgs(
@@ -1236,11 +1318,11 @@ class ServiceRegistrationRoute
 
   static const String name = 'ServiceRegistrationRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ServiceRegistrationRouteArgs>();
-      return _i42.ServiceRegistrationScreen(
+      return _i43.ServiceRegistrationScreen(
         key: args.key,
         technicianId: args.technicianId,
       );
@@ -1254,7 +1336,7 @@ class ServiceRegistrationRouteArgs {
     required this.technicianId,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final String technicianId;
 
@@ -1265,9 +1347,9 @@ class ServiceRegistrationRouteArgs {
 }
 
 /// generated route for
-/// [_i43.SignInScreen]
-class SignInRoute extends _i59.PageRouteInfo<void> {
-  const SignInRoute({List<_i59.PageRouteInfo>? children})
+/// [_i44.SignInScreen]
+class SignInRoute extends _i60.PageRouteInfo<void> {
+  const SignInRoute({List<_i60.PageRouteInfo>? children})
       : super(
           SignInRoute.name,
           initialChildren: children,
@@ -1275,18 +1357,18 @@ class SignInRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'SignInRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i43.SignInScreen();
+      return const _i44.SignInScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i44.SignUpScreen]
-class SignUpRoute extends _i59.PageRouteInfo<void> {
-  const SignUpRoute({List<_i59.PageRouteInfo>? children})
+/// [_i45.SignUpScreen]
+class SignUpRoute extends _i60.PageRouteInfo<void> {
+  const SignUpRoute({List<_i60.PageRouteInfo>? children})
       : super(
           SignUpRoute.name,
           initialChildren: children,
@@ -1294,18 +1376,18 @@ class SignUpRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'SignUpRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i44.SignUpScreen();
+      return const _i45.SignUpScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i45.SplashScreen]
-class SplashRoute extends _i59.PageRouteInfo<void> {
-  const SplashRoute({List<_i59.PageRouteInfo>? children})
+/// [_i46.SplashScreen]
+class SplashRoute extends _i60.PageRouteInfo<void> {
+  const SplashRoute({List<_i60.PageRouteInfo>? children})
       : super(
           SplashRoute.name,
           initialChildren: children,
@@ -1313,21 +1395,21 @@ class SplashRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'SplashRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i45.SplashScreen();
+      return const _i46.SplashScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i46.StaffDetailScreen]
-class StaffDetailRoute extends _i59.PageRouteInfo<StaffDetailRouteArgs> {
+/// [_i47.StaffDetailScreen]
+class StaffDetailRoute extends _i60.PageRouteInfo<StaffDetailRouteArgs> {
   StaffDetailRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     required String expertiseId,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           StaffDetailRoute.name,
           args: StaffDetailRouteArgs(
@@ -1339,11 +1421,11 @@ class StaffDetailRoute extends _i59.PageRouteInfo<StaffDetailRouteArgs> {
 
   static const String name = 'StaffDetailRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<StaffDetailRouteArgs>();
-      return _i46.StaffDetailScreen(
+      return _i47.StaffDetailScreen(
         key: args.key,
         expertiseId: args.expertiseId,
       );
@@ -1357,7 +1439,7 @@ class StaffDetailRouteArgs {
     required this.expertiseId,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final String expertiseId;
 
@@ -1368,9 +1450,9 @@ class StaffDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i47.SucceedOtpScreen]
-class SucceedOtpRoute extends _i59.PageRouteInfo<void> {
-  const SucceedOtpRoute({List<_i59.PageRouteInfo>? children})
+/// [_i48.SucceedOtpScreen]
+class SucceedOtpRoute extends _i60.PageRouteInfo<void> {
+  const SucceedOtpRoute({List<_i60.PageRouteInfo>? children})
       : super(
           SucceedOtpRoute.name,
           initialChildren: children,
@@ -1378,18 +1460,18 @@ class SucceedOtpRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'SucceedOtpRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i47.SucceedOtpScreen();
+      return const _i48.SucceedOtpScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i48.TechnicianHomeScreen]
-class TechnicianHomeRoute extends _i59.PageRouteInfo<void> {
-  const TechnicianHomeRoute({List<_i59.PageRouteInfo>? children})
+/// [_i49.TechnicianHomeScreen]
+class TechnicianHomeRoute extends _i60.PageRouteInfo<void> {
+  const TechnicianHomeRoute({List<_i60.PageRouteInfo>? children})
       : super(
           TechnicianHomeRoute.name,
           initialChildren: children,
@@ -1397,23 +1479,23 @@ class TechnicianHomeRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'TechnicianHomeRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i48.TechnicianHomeScreen();
+      return const _i49.TechnicianHomeScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i49.TechnicianOrderDetailScreen]
+/// [_i50.TechnicianOrderDetailScreen]
 class TechnicianOrderDetailRoute
-    extends _i59.PageRouteInfo<TechnicianOrderDetailRouteArgs> {
+    extends _i60.PageRouteInfo<TechnicianOrderDetailRouteArgs> {
   TechnicianOrderDetailRoute({
-    _i60.Key? key,
+    _i61.Key? key,
     required String orderId,
     required String technicianOrderId,
-    List<_i59.PageRouteInfo>? children,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           TechnicianOrderDetailRoute.name,
           args: TechnicianOrderDetailRouteArgs(
@@ -1426,11 +1508,11 @@ class TechnicianOrderDetailRoute
 
   static const String name = 'TechnicianOrderDetailRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<TechnicianOrderDetailRouteArgs>();
-      return _i49.TechnicianOrderDetailScreen(
+      return _i50.TechnicianOrderDetailScreen(
         key: args.key,
         orderId: args.orderId,
         technicianOrderId: args.technicianOrderId,
@@ -1446,7 +1528,7 @@ class TechnicianOrderDetailRouteArgs {
     required this.technicianOrderId,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
   final String orderId;
 
@@ -1459,9 +1541,9 @@ class TechnicianOrderDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i50.TechnicianOrderScreen]
-class TechnicianOrderRoute extends _i59.PageRouteInfo<void> {
-  const TechnicianOrderRoute({List<_i59.PageRouteInfo>? children})
+/// [_i51.TechnicianOrderScreen]
+class TechnicianOrderRoute extends _i60.PageRouteInfo<void> {
+  const TechnicianOrderRoute({List<_i60.PageRouteInfo>? children})
       : super(
           TechnicianOrderRoute.name,
           initialChildren: children,
@@ -1469,22 +1551,22 @@ class TechnicianOrderRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'TechnicianOrderRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i50.TechnicianOrderScreen();
+      return const _i51.TechnicianOrderScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i51.TechnicianReferralDetailScreen]
+/// [_i52.TechnicianReferralDetailScreen]
 class TechnicianReferralDetailRoute
-    extends _i59.PageRouteInfo<TechnicianReferralDetailRouteArgs> {
+    extends _i60.PageRouteInfo<TechnicianReferralDetailRouteArgs> {
   TechnicianReferralDetailRoute({
-    _i60.Key? key,
-    required _i62.AccumulateHistoryEntity entity,
-    List<_i59.PageRouteInfo>? children,
+    _i61.Key? key,
+    required _i63.AccumulateHistoryEntity entity,
+    List<_i60.PageRouteInfo>? children,
   }) : super(
           TechnicianReferralDetailRoute.name,
           args: TechnicianReferralDetailRouteArgs(
@@ -1496,11 +1578,11 @@ class TechnicianReferralDetailRoute
 
   static const String name = 'TechnicianReferralDetailRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<TechnicianReferralDetailRouteArgs>();
-      return _i51.TechnicianReferralDetailScreen(
+      return _i52.TechnicianReferralDetailScreen(
         key: args.key,
         entity: args.entity,
       );
@@ -1514,9 +1596,9 @@ class TechnicianReferralDetailRouteArgs {
     required this.entity,
   });
 
-  final _i60.Key? key;
+  final _i61.Key? key;
 
-  final _i62.AccumulateHistoryEntity entity;
+  final _i63.AccumulateHistoryEntity entity;
 
   @override
   String toString() {
@@ -1525,9 +1607,9 @@ class TechnicianReferralDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i52.TechnicianReferralListScreen]
-class TechnicianReferralListRoute extends _i59.PageRouteInfo<void> {
-  const TechnicianReferralListRoute({List<_i59.PageRouteInfo>? children})
+/// [_i53.TechnicianReferralListScreen]
+class TechnicianReferralListRoute extends _i60.PageRouteInfo<void> {
+  const TechnicianReferralListRoute({List<_i60.PageRouteInfo>? children})
       : super(
           TechnicianReferralListRoute.name,
           initialChildren: children,
@@ -1535,18 +1617,18 @@ class TechnicianReferralListRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'TechnicianReferralListRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i52.TechnicianReferralListScreen();
+      return const _i53.TechnicianReferralListScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i53.TechnicianSignUpScreen]
-class TechnicianSignUpRoute extends _i59.PageRouteInfo<void> {
-  const TechnicianSignUpRoute({List<_i59.PageRouteInfo>? children})
+/// [_i54.TechnicianSignUpScreen]
+class TechnicianSignUpRoute extends _i60.PageRouteInfo<void> {
+  const TechnicianSignUpRoute({List<_i60.PageRouteInfo>? children})
       : super(
           TechnicianSignUpRoute.name,
           initialChildren: children,
@@ -1554,18 +1636,18 @@ class TechnicianSignUpRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'TechnicianSignUpRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i53.TechnicianSignUpScreen();
+      return const _i54.TechnicianSignUpScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i54.UserTypeScreen]
-class UserTypeRoute extends _i59.PageRouteInfo<void> {
-  const UserTypeRoute({List<_i59.PageRouteInfo>? children})
+/// [_i55.UserTypeScreen]
+class UserTypeRoute extends _i60.PageRouteInfo<void> {
+  const UserTypeRoute({List<_i60.PageRouteInfo>? children})
       : super(
           UserTypeRoute.name,
           initialChildren: children,
@@ -1573,18 +1655,18 @@ class UserTypeRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'UserTypeRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i54.UserTypeScreen();
+      return const _i55.UserTypeScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i55.VoucherListScreen]
-class VoucherListRoute extends _i59.PageRouteInfo<void> {
-  const VoucherListRoute({List<_i59.PageRouteInfo>? children})
+/// [_i56.VoucherListScreen]
+class VoucherListRoute extends _i60.PageRouteInfo<void> {
+  const VoucherListRoute({List<_i60.PageRouteInfo>? children})
       : super(
           VoucherListRoute.name,
           initialChildren: children,
@@ -1592,18 +1674,18 @@ class VoucherListRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'VoucherListRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i55.VoucherListScreen();
+      return const _i56.VoucherListScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i56.WalletCommissionManagementScreen]
-class WalletCommissionManagementRoute extends _i59.PageRouteInfo<void> {
-  const WalletCommissionManagementRoute({List<_i59.PageRouteInfo>? children})
+/// [_i57.WalletCommissionManagementScreen]
+class WalletCommissionManagementRoute extends _i60.PageRouteInfo<void> {
+  const WalletCommissionManagementRoute({List<_i60.PageRouteInfo>? children})
       : super(
           WalletCommissionManagementRoute.name,
           initialChildren: children,
@@ -1611,18 +1693,18 @@ class WalletCommissionManagementRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'WalletCommissionManagementRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i56.WalletCommissionManagementScreen();
+      return const _i57.WalletCommissionManagementScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i57.WalletFamilyManagementScreen]
-class WalletFamilyManagementRoute extends _i59.PageRouteInfo<void> {
-  const WalletFamilyManagementRoute({List<_i59.PageRouteInfo>? children})
+/// [_i58.WalletFamilyManagementScreen]
+class WalletFamilyManagementRoute extends _i60.PageRouteInfo<void> {
+  const WalletFamilyManagementRoute({List<_i60.PageRouteInfo>? children})
       : super(
           WalletFamilyManagementRoute.name,
           initialChildren: children,
@@ -1630,18 +1712,18 @@ class WalletFamilyManagementRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'WalletFamilyManagementRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i57.WalletFamilyManagementScreen();
+      return const _i58.WalletFamilyManagementScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i58.WalletListManagementScreen]
-class WalletListManagementRoute extends _i59.PageRouteInfo<void> {
-  const WalletListManagementRoute({List<_i59.PageRouteInfo>? children})
+/// [_i59.WalletListManagementScreen]
+class WalletListManagementRoute extends _i60.PageRouteInfo<void> {
+  const WalletListManagementRoute({List<_i60.PageRouteInfo>? children})
       : super(
           WalletListManagementRoute.name,
           initialChildren: children,
@@ -1649,10 +1731,10 @@ class WalletListManagementRoute extends _i59.PageRouteInfo<void> {
 
   static const String name = 'WalletListManagementRoute';
 
-  static _i59.PageInfo page = _i59.PageInfo(
+  static _i60.PageInfo page = _i60.PageInfo(
     name,
     builder: (data) {
-      return const _i58.WalletListManagementScreen();
+      return const _i59.WalletListManagementScreen();
     },
   );
 }

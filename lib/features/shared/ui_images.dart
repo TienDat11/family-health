@@ -23,6 +23,7 @@ class UIImages {
   static const String jsbLogo = "assets/images/jcb.png";
   static const String bankLogo = "assets/images/noto_bank.png";
   static const String viettinLogo = "assets/images/viettinbank.png";
+  static const String paymentQR = "assets/images/payment-qr.png";
 
   // wallet
   static const String walletIcon = "assets/images/ic_wallet.png";

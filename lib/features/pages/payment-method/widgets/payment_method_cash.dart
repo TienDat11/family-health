@@ -2,8 +2,10 @@ part of 'payment_method_item_widget.dart';
 
 class PaymentMethodCash extends StatelessWidget {
   final bool? isSelected;
+  final OnRadioButtonChanged? onChanged;
   const PaymentMethodCash({
     super.key,
+    this.onChanged,
     this.isSelected,
   });
 
@@ -47,7 +49,10 @@ class PaymentMethodCash extends StatelessWidget {
       padding: EdgeInsets.all(UISizes.square.r16),
       child: Row(
         children: [
-          UIRadioButton(isSelected: isSelected!),
+          UIRadioButton(
+            isSelected: isSelected!,
+            onChanged: onChanged,
+          ),
           SizedBox(width: UISizes.square.r12),
           Image.asset(UIImages.cash),
           SizedBox(width: UISizes.square.r12),

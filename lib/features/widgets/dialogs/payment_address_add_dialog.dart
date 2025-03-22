@@ -152,8 +152,7 @@ class PaymentAddressAddDialog extends BaseDialog
                                       ctx.select<AddressCreatedBloc, String?>(
                                     (b) => b.state.district,
                                   ),
-                                  onPressed: () =>
-                                      onDistrictSelectFieldPressed,
+                                  onPressed: onDistrictSelectFieldPressed,
                                 ),
                               ],
                             ),
@@ -312,6 +311,7 @@ class PaymentAddressAddDialog extends BaseDialog
 
   @override
   void onDistrictSelectFieldPressed() {
+    LogUtils.d("_bloc.state.province:: ${_bloc.state.province}");
     if (_bloc.state.province == null) {
       ToastUtils.show(
         contextParent,

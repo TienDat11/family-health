@@ -758,4 +758,15 @@ extension AppTexts on BuildContext {
   String provinceNamed(String file) => S.of(this).provinceNamed(file);
   String addToCartMessage(String file) => S.of(this).addToCartMessage(file);
   String updateCartMessage(String file) => S.of(this).updateCartMessage(file);
+  String get scanQRCodeToPay => S.of(this).scanQRCodeToPay;
+  String get availableTime => S.of(this).availableTime;
+  String get accountNumber => S.of(this).accountNumber;
+  String get bankTitle => S.of(this).bankTitle;
+  String get accountOwner => S.of(this).accountOwner;
+  String get orderAmount => S.of(this).orderAmount;
+  String get payContent => S.of(this).payContent;
+  String get scanQRCodeMessage => S.of(this).scanQRCodeMessage;
+  String get scanQRCodeToPayMessage => S.of(this).scanQRCodeToPayMessage;
+  String get confirmScanQRToPay => S.of(this).confirmScanQRToPay;
+  String get saveQRCode => S.of(this).saveQRCode;
 }

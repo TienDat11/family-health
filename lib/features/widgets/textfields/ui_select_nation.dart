@@ -6,6 +6,8 @@ import 'package:glasses/features/shared/ui_fonts.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 typedef OnValidated = String? Function(String value);
 
@@ -55,9 +57,8 @@ class _UINationSelectFieldState extends State<UINationSelectField> {
         setState(
           () {
             widget.controller.text = country.name;
-            countryFlag = country.flagEmoji; // 🇻🇳 🇺🇸 🇯🇵
-            _errorMessage =
-                widget.validator?.call(country.name); // Gọi validator
+            countryFlag = country.flagEmoji;
+            _errorMessage = widget.validator?.call(country.name);
           },
         );
       },
@@ -72,7 +73,7 @@ class _UINationSelectFieldState extends State<UINationSelectField> {
         GestureDetector(
           onTap: _showCountryPicker,
           child: Container(
-            height: 48.0,
+            height: UISizes.height.h52,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
               color: Colors.white,
@@ -128,7 +129,7 @@ class _UINationSelectFieldState extends State<UINationSelectField> {
             ),
           ),
         ),
-        if (_errorMessage != null) // Hiển thị lỗi nếu có
+        if (!_errorMessage.isNullOrEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 4, left: 4),
             child: UIText(

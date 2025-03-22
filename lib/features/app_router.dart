@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/pages/payment/pay_for_order_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -21,6 +22,7 @@ class AppRouter extends RootStackRouter {
       AutoRoute(page: CartRoute.page, path: '/cart'),
       AutoRoute(page: OrderDetailRoute.page, path: '/order-detail'),
       AutoRoute(page: PaymentRoute.page, path: '/payment'),
+      AutoRoute(page: PayForOrderRoute.page, path: '/pay-for-order'),
       AutoRoute(page: PaymentMethodRoute.page, path: '/payment-method'),
       AutoRoute(page: PaymentSuccessRoute.page, path: '/payment-success'),
       AutoRoute(page: ProfileSettingsRoute.page, path: '/profile-settings'),
