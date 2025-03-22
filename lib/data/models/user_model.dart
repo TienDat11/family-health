@@ -24,6 +24,7 @@ class UserModel with _$UserModel {
     @JsonKey(name: 'lastLogin') required String? lastLogin,
     @JsonKey(name: 'avatar') required String? avatar,
     @JsonKey(name: 'birth') required String? birth,
+    @JsonKey(name: 'nationality') required String? nationality,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -40,6 +41,7 @@ extension UserModelExtension on UserModel {
       phoneNumber: phone,
       avatar: avatar,
       createdAt: createdAt,
+      countryCode: nationality,
     );
   }
 }

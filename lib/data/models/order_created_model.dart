@@ -36,6 +36,7 @@ extension OrderModelExtension on OrderCreatedModel {
       promotionCode: bonusCode,
       promotionDate:
           (dateBonus == null) ? null : DatetimeUtils.parseIsoDate(dateBonus!),
+      totalPrice: totalMoney,
     );
   }
 }

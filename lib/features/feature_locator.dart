@@ -14,6 +14,7 @@ import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart'
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/pages/otp/bloc/enter_otp_bloc.dart';
 import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc.dart';
+import 'package:glasses/features/pages/payment-method/bloc/payment_method_bloc.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
@@ -275,5 +276,9 @@ void setupFeatureLocator() {
     return LanguageBloc(
       storage: dataLocator(),
     );
+  });
+
+  featureLocator.registerFactory<PaymentMethodBloc>(() {
+    return PaymentMethodBloc();
   });
 }

@@ -98,6 +98,8 @@ dev_dependencies:
   toastification: ^2.3.0
   # qr generate => https://pub.dev/packages/qr_flutter
   qr_flutter: ^4.1.0
+  # country picker => https://pub.dev/packages/country_picker
+  country_picker: ^2.0.27
 
 flutter:
   generate: true

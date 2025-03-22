@@ -110,6 +110,8 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("アカウント"),
+        "accountNumber": MessageLookupByLibrary.simpleMessage("口座番号"),
+        "accountOwner": MessageLookupByLibrary.simpleMessage("口座名義"),
         "accountRegistrationFailed":
             MessageLookupByLibrary.simpleMessage("アカウント登録に失敗しました"),
         "accountRegistrationSuccessful":
@@ -168,11 +170,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "areYouSureYouWantToProceedWithThisTransaction":
             MessageLookupByLibrary.simpleMessage("この取引を進めてもよろしいですか？"),
         "availableBalance": MessageLookupByLibrary.simpleMessage("利用可能残高"),
+        "availableTime": MessageLookupByLibrary.simpleMessage("残りの有効時間"),
         "back": MessageLookupByLibrary.simpleMessage("戻ってくる"),
         "backToHome": MessageLookupByLibrary.simpleMessage("ホームに戻る"),
         "balance": MessageLookupByLibrary.simpleMessage("残高: "),
         "bank": MessageLookupByLibrary.simpleMessage("銀行"),
         "bankAccount": MessageLookupByLibrary.simpleMessage("銀行口座"),
+        "bankTitle": MessageLookupByLibrary.simpleMessage("銀行"),
         "becomeFamilyHealthTechnician":
             MessageLookupByLibrary.simpleMessage("FAMILY HEALTH の技術者になろう"),
         "becomePartnerWithFamilyHealth":
@@ -256,6 +260,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmPayment": MessageLookupByLibrary.simpleMessage("支払いを確認"),
         "confirmRemoveSavedService":
             MessageLookupByLibrary.simpleMessage("このサービスを保存リストから削除しますか？"),
+        "confirmScanQRToPay": MessageLookupByLibrary.simpleMessage("振込完了を確認"),
         "confirmationCompleted": MessageLookupByLibrary.simpleMessage("確認完了！"),
         "contactInformation": MessageLookupByLibrary.simpleMessage("連絡先情報"),
         "continuation": MessageLookupByLibrary.simpleMessage("続ける"),
@@ -446,6 +451,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onlyFrom": MessageLookupByLibrary.simpleMessage("からのみ"),
         "optOut": MessageLookupByLibrary.simpleMessage("オプトアウト"),
         "or": MessageLookupByLibrary.simpleMessage("または以下でログイン"),
+        "orderAmount": MessageLookupByLibrary.simpleMessage("注文金額"),
         "orderBeingPrepared": MessageLookupByLibrary.simpleMessage("注文準備中"),
         "orderCancellationLimitWarning": MessageLookupByLibrary.simpleMessage(
             "月に3回以上キャンセルすると、アカウントが停止されます！"),
@@ -482,6 +488,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pay": MessageLookupByLibrary.simpleMessage("支払う"),
         "payAfterUsingTheService":
             MessageLookupByLibrary.simpleMessage("サービス利用後に支払う"),
+        "payContent": MessageLookupByLibrary.simpleMessage("振込内容"),
         "paymentDetail": MessageLookupByLibrary.simpleMessage("支払い詳細"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("前払いが必要です"),
@@ -586,11 +593,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "saturday": MessageLookupByLibrary.simpleMessage("土曜日"),
         "save": MessageLookupByLibrary.simpleMessage("保存"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("編集を保存"),
+        "saveQRCode": MessageLookupByLibrary.simpleMessage("QRコードを保存"),
         "saved": MessageLookupByLibrary.simpleMessage("保存済み"),
         "savedService": MessageLookupByLibrary.simpleMessage("保存されたサービス"),
         "savedStaff": MessageLookupByLibrary.simpleMessage("保存されたスタッフ"),
         "savingTitle": MessageLookupByLibrary.simpleMessage("小さな貯金が大きくなる"),
         "scanQRCode": MessageLookupByLibrary.simpleMessage("QRコードをスキャン"),
+        "scanQRCodeMessage":
+            MessageLookupByLibrary.simpleMessage("注文の支払いのためにQRコードをスキャンしてください"),
+        "scanQRCodeToPay":
+            MessageLookupByLibrary.simpleMessage("QRコードをスキャンして支払う"),
+        "scanQRCodeToPayMessage": MessageLookupByLibrary.simpleMessage(
+            "振込が完了したら、「振込完了を確認」ボタンを押してください。システムが取引を確認します！"),
         "scheduleIssue": MessageLookupByLibrary.simpleMessage("スケジュールの問題"),
         "search": MessageLookupByLibrary.simpleMessage("検索"),
         "seeMoreComments": MessageLookupByLibrary.simpleMessage("コメントをもっと見る"),

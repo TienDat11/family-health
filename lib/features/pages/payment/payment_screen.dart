@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
@@ -80,7 +81,7 @@ class _PaymentScreenState extends State<PaymentScreen>
   void confirmCheckout() {
     PaymentConfirmDialog(
       totalPrice: _bloc.state.totalPrice,
-      bank: _bloc.state.bank,
+      method: _bloc.state.paymentMethod,
     )
       ..initialize(context: context)
       ..delegate = this
@@ -94,7 +95,12 @@ class _PaymentScreenState extends State<PaymentScreen>
   void onClosePressed() {
     _bloc.add(CheckoutPaymentEvent(
       onSuccess: (entity) {
-        context.router.replaceAll([PaymentSuccessRoute(entity: entity)]);
+        context.router.replaceAll([
+          PayForOrderRoute(
+            entity: entity,
+            method: _bloc.state.paymentMethod ?? PaymentMethod.cash,
+          )
+        ]);
       },
       onFailure: () {
         ToastUtils.show(

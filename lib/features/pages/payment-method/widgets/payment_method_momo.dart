@@ -1,7 +1,9 @@
 part of 'payment_method_item_widget.dart';
 
 class PaymentMethodMomo extends StatelessWidget {
-  const PaymentMethodMomo({super.key});
+  final bool? isSelected;
+  final OnRadioButtonChanged? onChanged;
+  const PaymentMethodMomo({super.key, this.isSelected, this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +17,7 @@ class PaymentMethodMomo extends StatelessWidget {
       padding: EdgeInsets.all(UISizes.square.r16),
       child: Row(
         children: [
-          const UIRadioButton(isSelected: false),
+          UIRadioButton(isSelected: isSelected!, onChanged: onChanged),
           SizedBox(width: UISizes.square.r12),
           Image.asset(UIImages.momo),
           SizedBox(width: UISizes.square.r12),

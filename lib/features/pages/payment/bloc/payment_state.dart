@@ -2,7 +2,7 @@ part of 'payment_bloc.dart';
 
 class PaymentState extends BaseBlocState {
   final AddressEntity? address;
-  final UserBankEntity? bank;
+  final PaymentMethod? paymentMethod;
   final List<CartEntity> cartEntities;
 
   // prices
@@ -17,7 +17,7 @@ class PaymentState extends BaseBlocState {
     super.isLoading,
     super.errorMessage,
     this.address,
-    this.bank,
+    this.paymentMethod = PaymentMethod.cash,
     this.cartEntities = const [],
     this.totalBeforePrice = 0,
     this.promotionPrice = 0,
@@ -35,7 +35,7 @@ class PaymentState extends BaseBlocState {
     bool? isLoading,
     String? errorMessage,
     AddressEntity? address,
-    UserBankEntity? bank,
+    PaymentMethod? paymentMethod,
     List<CartEntity>? cartEntities,
     int? totalBeforePrice,
     int? promotionPrice,
@@ -48,7 +48,7 @@ class PaymentState extends BaseBlocState {
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       address: address ?? this.address,
-      bank: bank ?? this.bank,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
       cartEntities: cartEntities ?? this.cartEntities,
       totalBeforePrice: totalBeforePrice ?? this.totalBeforePrice,
       promotionPrice: promotionPrice ?? this.promotionPrice,

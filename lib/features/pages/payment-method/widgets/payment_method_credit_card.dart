@@ -1,10 +1,45 @@
 part of 'payment_method_item_widget.dart';
 
-class PaymentMethodCredit extends StatelessWidget {
-  const PaymentMethodCredit({super.key});
+class PaymentMethodCreditCard extends StatelessWidget {
+  final bool? isSelected;
+  final OnRadioButtonChanged? onChanged;
+  const PaymentMethodCreditCard({super.key, this.isSelected, this.onChanged});
 
   @override
   Widget build(BuildContext context) {
+    if (isSelected == null) {
+      return Row(
+        children: [
+          Image.asset(
+            UIImages.creditCard,
+            height: UISizes.square.r48,
+            width: UISizes.square.r48,
+          ),
+          SizedBox(width: UISizes.square.r12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                UIText(
+                  title: "Chuyển khoản",
+                  titleColor: UIColors.text,
+                  fontWeight: FontWeight.w600,
+                  titleSize: UISizes.font.sp14,
+                ),
+                SizedBox(height: UISizes.square.r8),
+                UIText(
+                  title: "Bằng tài khoản ngân hàng",
+                  titleColor: UIColors.text,
+                  fontWeight: FontWeight.w400,
+                  titleSize: UISizes.font.sp14,
+                ),
+              ],
+            ),
+          )
+        ],
+      );
+    }
+
     return Container(
       decoration: BoxDecoration(
         color: UIColors.white,
@@ -15,9 +50,13 @@ class PaymentMethodCredit extends StatelessWidget {
       padding: EdgeInsets.all(UISizes.square.r16),
       child: Row(
         children: [
-          const UIRadioButton(isSelected: false),
+          UIRadioButton(isSelected: isSelected!, onChanged: onChanged),
           SizedBox(width: UISizes.square.r12),
-          Image.asset(UIImages.credit),
+          Image.asset(
+            UIImages.creditCard,
+            height: UISizes.square.r48,
+            width: UISizes.square.r48,
+          ),
           SizedBox(width: UISizes.square.r12),
           Expanded(
             child: Column(
@@ -28,7 +67,7 @@ class PaymentMethodCredit extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "************226",
+                        title: "Chuyển khoản",
                         titleColor: UIColors.text,
                         fontWeight: FontWeight.w600,
                         titleSize: UISizes.font.sp14,
@@ -48,7 +87,7 @@ class PaymentMethodCredit extends StatelessWidget {
                 ),
                 SizedBox(height: UISizes.square.r8),
                 UIText(
-                  title: "Thu Duyên Nguyễn",
+                  title: "Bằng tài khoản ngân hàng",
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,

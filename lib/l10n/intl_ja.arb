@@ -527,5 +527,16 @@
   "statusValue": "ステータス::: {file}",
   "provinceNamed": "{file}",
   "addToCartMessage": "{file} をカートに追加しました。",
-  "updateCartMessage": "{file} をカートに更新しました。"
+  "updateCartMessage": "{file} をカートに更新しました。",
+  "scanQRCodeToPay": "QRコードをスキャンして支払う",
+  "availableTime": "残りの有効時間",
+  "accountNumber": "口座番号",
+  "bankTitle": "銀行",
+  "accountOwner": "口座名義",
+  "orderAmount": "注文金額",
+  "payContent": "振込内容",
+  "scanQRCodeMessage": "注文の支払いのためにQRコードをスキャンしてください",
+  "scanQRCodeToPayMessage": "振込が完了したら、「振込完了を確認」ボタンを押してください。システムが取引を確認します！",
+  "confirmScanQRToPay": "振込完了を確認",
+  "saveQRCode": "QRコードを保存"
 }

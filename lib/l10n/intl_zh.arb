@@ -529,5 +529,16 @@
   "statusValue": "状态::: {file}",
   "provinceNamed": "{file}",
   "addToCartMessage": "{file} 已添加到购物车。",
-  "updateCartMessage": "{file} 已更新到购物车。"
+  "updateCartMessage": "{file} 已更新到购物车。",
+  "scanQRCodeToPay": "扫描二维码支付",
+  "availableTime": "剩余有效时间",
+  "accountNumber": "账号",
+  "bankTitle": "银行",
+  "accountOwner": "账户持有人",
+  "orderAmount": "订单金额",
+  "payContent": "转账备注",
+  "scanQRCodeMessage": "扫描二维码支付订单",
+  "scanQRCodeToPayMessage": "转账成功后，请点击“确认已转账”。系统将核实并确认您的交易！",
+  "confirmScanQRToPay": "确认已转账",
+  "saveQRCode": "保存二维码"
 }

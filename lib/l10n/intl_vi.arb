@@ -526,5 +526,16 @@
   "statusValue": "Status::: {file}",
   "provinceNamed": "{file}",
   "addToCartMessage": "{file} đã được thêm vào giỏ hàng.",
-  "updateCartMessage": "{file} đã được cập nhật trong giỏ hàng."
+  "updateCartMessage": "{file} đã được cập nhật trong giỏ hàng.",
+  "scanQRCodeToPay": "Quét mã QR thanh toán",
+  "availableTime": "Thời gian hiệu lực còn",
+  "accountNumber": "Số tài khoản",
+  "bankTitle": "Ngân hàng",
+  "accountOwner": "Chủ tài khoản",
+  "orderAmount": "Số tiền đơn hàng",
+  "payContent": "Nội dung CK",
+  "scanQRCodeMessage": "Quét mã QR để thanh toán đơn hàng",
+  "scanQRCodeToPayMessage": "Sau khi đã chuyển khoản thành công, vui lòng bấm Xác nhận đã chuyển khoản. Hệ thống sẽ kiểm tra và xác nhận giao dịch của bạn!",
+  "confirmScanQRToPay": "Xác nhận đã chuyển khoản",
+  "saveQRCode": "Lưu mã QR"
 }

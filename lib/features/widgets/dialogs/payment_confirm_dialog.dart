@@ -7,12 +7,12 @@ mixin PaymentConfirmDialogDelegate {
 
 class PaymentConfirmDialog extends BaseDialog {
   final int totalPrice;
-  final UserBankEntity? bank;
+  final PaymentMethod? method;
   PaymentConfirmDialogDelegate? delegate;
 
   PaymentConfirmDialog({
     required this.totalPrice,
-    this.bank,
+    this.method = PaymentMethod.cash,
   });
 
   @override
@@ -84,8 +84,12 @@ class PaymentConfirmDialog extends BaseDialog {
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: UISizes.height.h8),
-                if (bank == null) const PaymentMethodCash(),
-                if (bank != null) const PaymentMethodBank(),
+                if (method == PaymentMethod.cash) ...[
+                  const PaymentMethodCash(),
+                ],
+                if (method == PaymentMethod.credit) ...[
+                  const PaymentMethodCreditCard(),
+                ],
               ],
             ),
             SizedBox(height: UISizes.height.h32),

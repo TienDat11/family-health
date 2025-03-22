@@ -6,6 +6,7 @@ class UserEntity {
   final String phoneNumber;
   final String? avatar;
   final DateTime createdAt;
+  final String? countryCode;
 
   UserEntity({
     required this.id,
@@ -15,5 +16,6 @@ class UserEntity {
     required this.phoneNumber,
     required this.avatar,
     required this.createdAt,
+    this.countryCode,
   });
 }

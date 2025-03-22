@@ -13,54 +13,101 @@ part 'payment_method_cash.dart';
 part 'payment_method_wallet.dart';
 part 'payment_method_momo.dart';
 part 'payment_method_bank.dart';
-part 'payment_method_credit.dart';
+part 'payment_method_credit_card.dart';
 
 class PaymentMethodItemWidget extends StatelessWidget {
   final PaymentMethod method;
+  final bool isSelected;
+  final Function(PaymentMethod)? onSelected;
 
   const PaymentMethodItemWidget({
     super.key,
     this.method = PaymentMethod.credit,
+    this.isSelected = false,
+    this.onSelected,
   });
 
   const PaymentMethodItemWidget.wallet({
     super.key,
     this.method = PaymentMethod.familyHealthWallet,
+    this.isSelected = false,
+    this.onSelected,
   });
 
   const PaymentMethodItemWidget.cash({
     super.key,
     this.method = PaymentMethod.cash,
+    this.isSelected = false,
+    this.onSelected,
   });
 
   const PaymentMethodItemWidget.momo({
     super.key,
     this.method = PaymentMethod.momo,
+    this.isSelected = false,
+    this.onSelected,
   });
 
   const PaymentMethodItemWidget.credit({
     super.key,
     this.method = PaymentMethod.credit,
+    this.isSelected = false,
+    this.onSelected,
   });
 
   @override
   Widget build(BuildContext context) {
     if (method == PaymentMethod.cash) {
-      return const PaymentMethodCash(isSelected: false);
+      return PaymentMethodCash(
+        isSelected: isSelected,
+        onChanged: (newValue) {
+          if (newValue) {
+            onSelected?.call(PaymentMethod.cash);
+          }
+        },
+      );
     }
 
     if (method == PaymentMethod.familyHealthWallet) {
-      return const PaymentMethodWallet(isSelected: true);
+      return PaymentMethodWallet(
+        isSelected: isSelected,
+        onChanged: (newValue) {
+          if (newValue) {
+            onSelected?.call(PaymentMethod.familyHealthWallet);
+          }
+        },
+      );
     }
 
     if (method == PaymentMethod.momo) {
-      return const PaymentMethodMomo();
+      return PaymentMethodMomo(
+        isSelected: isSelected,
+        onChanged: (newValue) {
+          if (newValue) {
+            onSelected?.call(PaymentMethod.momo);
+          }
+        },
+      );
     }
 
     if (method == PaymentMethod.credit) {
-      return const PaymentMethodCredit();
+      return PaymentMethodCreditCard(
+        isSelected: isSelected,
+        onChanged: (newValue) {
+          if (newValue) {
+            onSelected?.call(PaymentMethod.credit);
+          }
+        },
+      );
     }
 
-    return const PaymentMethodBank(isSelected: true);
+    return PaymentMethodBank(
+      isSelected: isSelected,
+      onChanged: (newValue) {
+        if (newValue) {
+          onSelected?.call(PaymentMethod.techcombank);
+        }
+      },
+    );
   }
 }

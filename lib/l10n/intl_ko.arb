@@ -529,5 +529,17 @@
   "statusValue": "상태::: {file}",
   "provinceNamed": "{file}",
   "addToCartMessage": "{file}이(가) 장바구니에 추가되었습니다.",
-  "updateCartMessage": "{file}이(가) 장바구니에서 업데이트되었습니다."
+  "updateCartMessage": "{file}이(가) 장바구니에서 업데이트되었습니다.",
+  "scanQRCodeToPay": "QR 코드 스캔하여 결제",
+  "availableTime": "남은 유효 시간",
+  "accountNumber": "계좌번호",
+  "bankTitle": "은행",
+  "accountOwner": "예금주",
+  "orderAmount": "주문 금액",
+  "payContent": "송금 내용",
+  "scanQRCodeMessage": "주문 결제를 위해 QR 코드를 스캔하세요",
+  "scanQRCodeToPayMessage": "송금이 완료된 후 '송금 완료 확인' 버튼을 눌러 주세요. 시스템이 거래를 확인합니다!",
+  "confirmScanQRToPay": "송금 완료 확인",
+  "saveQRCode": "QR 코드 저장",
+
 }
