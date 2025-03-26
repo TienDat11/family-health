@@ -51,11 +51,12 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: BlocSelector<TechnicianHomeBloc, TechnicianHomeState, UserModel?>(
-        selector: (state) => state.profile,
-        builder: (context, profile) {
+      header: BlocConsumer<TechnicianHomeBloc, TechnicianHomeState>(
+        listener: (context, state) => state.isInitialLoading,
+        builder: (_, state) {
           return CommonHeader<TechnicianHomeBloc>(
-            profile: profile,
+            profile: state.profile,
+            accumulate: state.accumulate,
             onOpenNotification: openNotificationScreen,
           );
         },

@@ -10,7 +10,7 @@ class OrderServiceTypeModel with _$OrderServiceTypeModel {
   factory OrderServiceTypeModel({
     @JsonKey(name: "_id") required String id,
     @JsonKey(name: "orderServiceId") required String? orderServiceId,
-    @JsonKey(name: "serviceTypeId") required ServiceOptionModel serviceType,
+    @JsonKey(name: "serviceTypeId") required ServiceOptionModel? serviceType,
     @JsonKey(name: "quantity") required int quantity,
     @JsonKey(name: "listOrderTechnician")
     required List<OrderTechnicianModel>? orderTechnicians,

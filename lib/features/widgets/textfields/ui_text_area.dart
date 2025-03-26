@@ -44,6 +44,10 @@ class _UITextAreaState extends State<UITextArea> {
       _errorMessage = widget.errorMessage;
       setState(() {});
     }
+    if (oldWidget.controller != widget.controller) {
+      _controller = widget.controller ?? TextEditingController();
+      setState(() {});
+    }
   }
 
   @override

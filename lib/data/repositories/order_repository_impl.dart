@@ -154,4 +154,26 @@ class OrderRepositoryImpl extends OrderRepository {
         await client.get("${ApiEndpoints.technicianOrders}/$id");
     return TechnicianOrderModel.fromJson(response.data as Map<String, dynamic>);
   }
+
+  @override
+  Future<void> cancelOrder(
+    String orderId, {
+    String? reason,
+    String? description,
+  }) async {
+    LogUtils.methodIn(message: """
+{
+  "reason": $reason,
+  "description": $description
+}
+""");
+
+    client.patch(
+      ApiEndpoints.cancelOrders(orderId),
+      data: {
+        "reason": reason,
+        "description": description,
+      },
+    );
+  }
 }

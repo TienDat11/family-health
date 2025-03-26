@@ -62,7 +62,8 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                     Row(
                       children: [
                         UIText(
-                          title: option.serviceOption.title,
+                          title:
+                              option.serviceOption?.title ?? Constants.kEmpty,
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,
@@ -77,8 +78,8 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                         SizedBox(width: UISizes.square.r8),
                         UIText(
                           title: context.vnd(MoneyUtils.getServiceMoney(
-                            price: option.serviceOption.price,
-                            discount: option.serviceOption.discount,
+                            price: option.serviceOption?.price ?? 0,
+                            discount: option.serviceOption?.discount ?? 0,
                           )),
                           titleColor: UIColors.primaryColor,
                           titleSize: UISizes.font.sp12,
@@ -93,7 +94,7 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                           schedule: order.schedule,
                           serveTime: order.serveTime,
                           durationMinutes:
-                              option.serviceOption.title.extractNumber(),
+                              option.serviceOption?.title.extractNumber() ?? 0,
                         ),
                         DatetimeUtils.toDate(order.schedule),
                       ),

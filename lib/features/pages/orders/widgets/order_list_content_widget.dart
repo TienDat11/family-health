@@ -13,10 +13,12 @@ import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
 class OrderListContentWidget extends StatelessWidget {
   final RefreshCallback? onRefresh;
+  final Function(OrderEntity)? onCancelRequest;
 
   const OrderListContentWidget({
     super.key,
     this.onRefresh,
+    this.onCancelRequest,
   });
 
   Future<void> _onRefresh() async {
@@ -61,6 +63,9 @@ class OrderListContentWidget extends StatelessWidget {
               entity: entity,
               onItemPressed: () {
                 context.router.push(OrderDetailRoute(id: entity.id));
+              },
+              onItemCanceled: () {
+                onCancelRequest?.call(entity);
               },
             );
           },

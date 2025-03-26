@@ -107,6 +107,8 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("账户"),
+        "accountNumber": MessageLookupByLibrary.simpleMessage("账号"),
+        "accountOwner": MessageLookupByLibrary.simpleMessage("账户持有人"),
         "accountRegistrationFailed":
             MessageLookupByLibrary.simpleMessage("账户注册失败"),
         "accountRegistrationSuccessful":
@@ -160,11 +162,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "areYouSureYouWantToProceedWithThisTransaction":
             MessageLookupByLibrary.simpleMessage("您确定要继续进行此交易吗？"),
         "availableBalance": MessageLookupByLibrary.simpleMessage("可用余额"),
+        "availableTime": MessageLookupByLibrary.simpleMessage("剩余有效时间"),
         "back": MessageLookupByLibrary.simpleMessage("返回"),
         "backToHome": MessageLookupByLibrary.simpleMessage("返回主页"),
         "balance": MessageLookupByLibrary.simpleMessage("余额："),
         "bank": MessageLookupByLibrary.simpleMessage("银行"),
         "bankAccount": MessageLookupByLibrary.simpleMessage("银行账户"),
+        "bankTitle": MessageLookupByLibrary.simpleMessage("银行"),
         "becomeFamilyHealthTechnician":
             MessageLookupByLibrary.simpleMessage("成为家庭健康技师"),
         "becomePartnerWithFamilyHealth":
@@ -242,6 +246,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmPayment": MessageLookupByLibrary.simpleMessage("确认支付"),
         "confirmRemoveSavedService":
             MessageLookupByLibrary.simpleMessage("您确定要从收藏列表中移除此服务吗？"),
+        "confirmScanQRToPay": MessageLookupByLibrary.simpleMessage("确认已转账"),
         "confirmationCompleted": MessageLookupByLibrary.simpleMessage("确认完成！"),
         "contactInformation": MessageLookupByLibrary.simpleMessage("联系信息"),
         "continuation": MessageLookupByLibrary.simpleMessage("继续"),
@@ -414,6 +419,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onlyFrom": MessageLookupByLibrary.simpleMessage("仅从"),
         "optOut": MessageLookupByLibrary.simpleMessage("退出"),
         "or": MessageLookupByLibrary.simpleMessage("或者使用以下方式登录"),
+        "orderAmount": MessageLookupByLibrary.simpleMessage("订单金额"),
         "orderBeingPrepared": MessageLookupByLibrary.simpleMessage("订单准备中"),
         "orderCancellationLimitWarning":
             MessageLookupByLibrary.simpleMessage("每月取消订单超过 *3 次*，将导致账户被暂停使用！"),
@@ -448,6 +454,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pay": MessageLookupByLibrary.simpleMessage("支付"),
         "payAfterUsingTheService":
             MessageLookupByLibrary.simpleMessage("服务后付款"),
+        "payContent": MessageLookupByLibrary.simpleMessage("转账备注"),
         "paymentDetail": MessageLookupByLibrary.simpleMessage("支付详情"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("需要预付款"),
@@ -548,11 +555,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "saturday": MessageLookupByLibrary.simpleMessage("星期六"),
         "save": MessageLookupByLibrary.simpleMessage("保存"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("保存编辑"),
+        "saveQRCode": MessageLookupByLibrary.simpleMessage("保存二维码"),
         "saved": MessageLookupByLibrary.simpleMessage("已保存"),
         "savedService": MessageLookupByLibrary.simpleMessage("已保存的服务"),
         "savedStaff": MessageLookupByLibrary.simpleMessage("已保存的技师"),
         "savingTitle": MessageLookupByLibrary.simpleMessage("积少成多"),
         "scanQRCode": MessageLookupByLibrary.simpleMessage("扫描二维码"),
+        "scanQRCodeMessage": MessageLookupByLibrary.simpleMessage("扫描二维码支付订单"),
+        "scanQRCodeToPay": MessageLookupByLibrary.simpleMessage("扫描二维码支付"),
+        "scanQRCodeToPayMessage": MessageLookupByLibrary.simpleMessage(
+            "转账成功后，请点击“确认已转账”。系统将核实并确认您的交易！"),
         "scheduleIssue": MessageLookupByLibrary.simpleMessage("时间安排问题"),
         "search": MessageLookupByLibrary.simpleMessage("搜索"),
         "seeMoreComments": MessageLookupByLibrary.simpleMessage("查看更多评论"),

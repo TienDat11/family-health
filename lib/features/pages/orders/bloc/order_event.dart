@@ -11,3 +11,20 @@ class ChangedOrderStatusEvent extends OrderEvent {
 
   ChangedOrderStatusEvent({required this.status});
 }
+
+class CancelOrderStatusEvent extends OrderEvent {
+  final String orderId;
+  final String reason;
+  String? description;
+
+  final VoidCallback? onFailure;
+  final VoidCallback? onSuccess;
+
+  CancelOrderStatusEvent({
+    required this.orderId,
+    required this.reason,
+    this.description,
+    this.onFailure,
+    this.onSuccess,
+  });
+}

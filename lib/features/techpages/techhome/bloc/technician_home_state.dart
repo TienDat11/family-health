@@ -2,6 +2,7 @@ part of 'technician_home_bloc.dart';
 
 class TechnicianHomeState extends BaseBlocState {
   final UserModel? profile;
+  final AccumulateEntity? accumulate;
   final List<TechnicianOrderEntity> orders;
 
   TechnicianHomeState({
@@ -9,6 +10,7 @@ class TechnicianHomeState extends BaseBlocState {
     super.isInitialLoading,
     super.isLoading,
     this.profile,
+    this.accumulate,
     this.orders = const [],
   });
 
@@ -21,6 +23,7 @@ class TechnicianHomeState extends BaseBlocState {
     bool? isInitialLoading,
     bool? isLoading,
     UserModel? profile,
+    AccumulateEntity? accumulate,
     List<TechnicianOrderEntity>? orders,
   }) {
     return TechnicianHomeState(
@@ -28,6 +31,7 @@ class TechnicianHomeState extends BaseBlocState {
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       profile: profile ?? this.profile,
+      accumulate: accumulate ?? this.accumulate,
       orders: orders ?? this.orders,
     );
   }

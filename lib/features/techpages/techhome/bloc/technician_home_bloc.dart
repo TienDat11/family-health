@@ -5,11 +5,12 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
+import 'package:glasses/domain/usecases/accumulate_usecases.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
-import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'technician_home_event.dart';
@@ -19,10 +20,12 @@ class TechnicianHomeBloc
     extends BaseBloc<TechnicianHomeEvent, TechnicianHomeState> {
   final ProfileGetUseCase fetchProfile;
   final FetchTechnicianOrderListUseCase fetchOrders;
+  final GetReferralCodeUseCase fetchReferralCode;
 
   TechnicianHomeBloc({
     required this.fetchProfile,
     required this.fetchOrders,
+    required this.fetchReferralCode,
   }) : super(TechnicianHomeState.initialize()) {
     on<InitialTechnicianHomeEvent>(_onInitialTechnicianHome);
   }
@@ -35,16 +38,20 @@ class TechnicianHomeBloc
 
     try {
       UserModel profile = await fetchProfile.exec();
+      AccumulateEntity? accumulate;
 
       fetchOrders.setParams(OrderStatus.all);
       if (profile.id.isNotEmpty) {
         fetchOrders.setId(profile.id);
+        fetchReferralCode.setParams(profile.id);
+        accumulate = await fetchReferralCode.exec();
       }
       List<TechnicianOrderEntity> orders = await fetchOrders.exec();
 
       emit(state.copyWith(
         profile: profile,
         orders: orders,
+        accumulate: accumulate,
         isInitialLoading: false,
       ));
     } on Exception catch (e) {

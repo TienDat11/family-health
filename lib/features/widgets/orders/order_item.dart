@@ -24,11 +24,12 @@ class OrderItem extends StatelessWidget
     with OrderItemInterface, OrderStatusMixin {
   final OrderEntity entity;
   final VoidCallback? onItemPressed;
-
+  final VoidCallback? onItemCanceled;
   const OrderItem({
     super.key,
     required this.entity,
     this.onItemPressed,
+    this.onItemCanceled,
   });
 
   @override
@@ -112,8 +113,7 @@ class OrderItem extends StatelessWidget
                 child: Row(
                   children: [
                     UIText(
-                     title: context.statusText(context.status),
-
+                      title: context.statusText(context.status),
                       titleColor: UIColors.title,
                       fontWeight: FontWeight.w500,
                       titleSize: UISizes.font.sp13,
@@ -156,7 +156,7 @@ class OrderItem extends StatelessWidget
                   Expanded(
                     child: UIText(
                       maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      overflow: TextOverflow.ellipsis,
                       title: entity.title.toUpperCase(),
                       titleColor: UIColors.white,
                       fontWeight: FontWeight.w600,
@@ -201,8 +201,7 @@ class OrderItem extends StatelessWidget
               child: Row(
                 children: [
                   UIText(
-                   title: context.statusText(context.status),
-
+                    title: context.statusText(context.status),
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w500,
                     titleSize: UISizes.font.sp12,
@@ -226,7 +225,7 @@ class OrderItem extends StatelessWidget
 
   Widget _buildCancelActionButton(BuildContext context) {
     return UIOutlinedButton(
-      onPressed: onCancelOrder,
+      onPressed: onItemCanceled,
       style: OutlinedButton.styleFrom(
         fixedSize: Size(double.infinity, UISizes.height.h32),
       ).merge(AppButtonStyle.cancelOutlineButtonStyle),

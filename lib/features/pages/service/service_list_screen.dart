@@ -4,6 +4,7 @@ import 'package:glasses/domain/entities/combo_list_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
+import 'package:glasses/features/pages/service/service_list_screen_interface.dart';
 import 'package:glasses/features/pages/service/widgets/service_list_page_view.dart';
 import 'package:glasses/features/pages/service/widgets/service_list_tabbar.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -16,24 +17,25 @@ enum ServiceListTypeEnum {
 
   const ServiceListTypeEnum(this.value);
   final String value;
+
+  static ServiceListTypeEnum? fromString(String? value) {
+    return ServiceListTypeEnum.values.firstWhere(
+      (type) => type.value == value,
+      orElse: () => ServiceListTypeEnum.package,
+    );
+  }
 }
 
-@RoutePage()
 class ServiceListScreen extends StatefulWidget {
-  final String? type;
+  final ServiceListTypeEnum type;
 
   const ServiceListScreen({
     super.key,
-    this.type,
+    this.type = ServiceListTypeEnum.package,
   });
 
   @override
   State<ServiceListScreen> createState() => _ServiceListScreenState();
-}
-
-mixin ServiceListScreenInterface {
-  void openComboDetail(ComboListEntity entity);
-  void openPackageDetail(String id);
 }
 
 class _ServiceListScreenState extends State<ServiceListScreen>
@@ -41,21 +43,23 @@ class _ServiceListScreenState extends State<ServiceListScreen>
         SingleTickerProviderStateMixin,
         WidgetsBindingObserver,
         ServiceListScreenInterface {
-  late ServiceListBloc _bloc;
-  late TabController _tabController;
+  late final ServiceListBloc _bloc;
+  late final TabController _tabController;
 
   @override
   void initState() {
-    _bloc = featureLocator.get<ServiceListBloc>();
     super.initState();
+    _initializeControllers();
+    _initializeBloc();
+  }
+
+  void _initializeControllers() {
     _tabController = TabController(length: 2, vsync: this);
+    _tabController.index = widget.type == ServiceListTypeEnum.package ? 0 : 1;
+  }
 
-    if (widget.type == ServiceListTypeEnum.package.value) {
-      _tabController.index = 0;
-    } else if (widget.type == ServiceListTypeEnum.combo.value) {
-      _tabController.index = 1;
-    }
-
+  void _initializeBloc() {
+    _bloc = featureLocator.get<ServiceListBloc>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(ServiceListInitialize());
     });

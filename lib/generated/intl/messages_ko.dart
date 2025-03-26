@@ -109,6 +109,8 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account": MessageLookupByLibrary.simpleMessage("계정"),
+        "accountNumber": MessageLookupByLibrary.simpleMessage("계좌번호"),
+        "accountOwner": MessageLookupByLibrary.simpleMessage("예금주"),
         "accountRegistrationFailed":
             MessageLookupByLibrary.simpleMessage("계정 등록 실패"),
         "accountRegistrationSuccessful":
@@ -164,11 +166,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "areYouSureYouWantToProceedWithThisTransaction":
             MessageLookupByLibrary.simpleMessage("이 거래를 진행하시겠습니까?"),
         "availableBalance": MessageLookupByLibrary.simpleMessage("사용 가능한 잔액"),
+        "availableTime": MessageLookupByLibrary.simpleMessage("남은 유효 시간"),
         "back": MessageLookupByLibrary.simpleMessage("뒤로"),
         "backToHome": MessageLookupByLibrary.simpleMessage("홈으로 돌아가기"),
         "balance": MessageLookupByLibrary.simpleMessage("잔액: "),
         "bank": MessageLookupByLibrary.simpleMessage("은행"),
         "bankAccount": MessageLookupByLibrary.simpleMessage("은행 계좌"),
+        "bankTitle": MessageLookupByLibrary.simpleMessage("은행"),
         "becomeFamilyHealthTechnician":
             MessageLookupByLibrary.simpleMessage("패밀리 헬스 테크니션 되기"),
         "becomePartnerWithFamilyHealth":
@@ -250,6 +254,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmPayment": MessageLookupByLibrary.simpleMessage("결제 확인"),
         "confirmRemoveSavedService":
             MessageLookupByLibrary.simpleMessage("이 서비스를 저장 목록에서 제거하시겠습니까?"),
+        "confirmScanQRToPay": MessageLookupByLibrary.simpleMessage("송금 완료 확인"),
         "confirmationCompleted": MessageLookupByLibrary.simpleMessage("확인 완료!"),
         "contactInformation": MessageLookupByLibrary.simpleMessage("연락처 정보"),
         "continuation": MessageLookupByLibrary.simpleMessage("계속"),
@@ -438,6 +443,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onlyFrom": MessageLookupByLibrary.simpleMessage("최소"),
         "optOut": MessageLookupByLibrary.simpleMessage("옵트아웃"),
         "or": MessageLookupByLibrary.simpleMessage("또는"),
+        "orderAmount": MessageLookupByLibrary.simpleMessage("주문 금액"),
         "orderBeingPrepared": MessageLookupByLibrary.simpleMessage("주문 준비 중"),
         "orderCancellationLimitWarning": MessageLookupByLibrary.simpleMessage(
             "한 달에 *3번 이상 주문 취소* 시 계정이 정지됩니다!"),
@@ -474,6 +480,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pay": MessageLookupByLibrary.simpleMessage("결제"),
         "payAfterUsingTheService":
             MessageLookupByLibrary.simpleMessage("서비스 이용 후 결제"),
+        "payContent": MessageLookupByLibrary.simpleMessage("송금 내용"),
         "paymentDetail": MessageLookupByLibrary.simpleMessage("결제 상세"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("선결제 필요"),
@@ -578,11 +585,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "saturday": MessageLookupByLibrary.simpleMessage("토요일"),
         "save": MessageLookupByLibrary.simpleMessage("저장"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("수정 저장"),
+        "saveQRCode": MessageLookupByLibrary.simpleMessage("QR 코드 저장"),
         "saved": MessageLookupByLibrary.simpleMessage("저장됨"),
         "savedService": MessageLookupByLibrary.simpleMessage("저장된 서비스"),
         "savedStaff": MessageLookupByLibrary.simpleMessage("저장된 직원"),
         "savingTitle": MessageLookupByLibrary.simpleMessage("작은 절약이 쌓입니다"),
         "scanQRCode": MessageLookupByLibrary.simpleMessage("QR 코드 스캔"),
+        "scanQRCodeMessage":
+            MessageLookupByLibrary.simpleMessage("주문 결제를 위해 QR 코드를 스캔하세요"),
+        "scanQRCodeToPay":
+            MessageLookupByLibrary.simpleMessage("QR 코드 스캔하여 결제"),
+        "scanQRCodeToPayMessage": MessageLookupByLibrary.simpleMessage(
+            "송금이 완료된 후 \'송금 완료 확인\' 버튼을 눌러 주세요. 시스템이 거래를 확인합니다!"),
         "scheduleIssue": MessageLookupByLibrary.simpleMessage("일정 문제"),
         "search": MessageLookupByLibrary.simpleMessage("검색"),
         "seeMoreComments": MessageLookupByLibrary.simpleMessage("더 많은 댓글 보기"),

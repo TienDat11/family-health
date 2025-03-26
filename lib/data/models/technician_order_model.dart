@@ -79,7 +79,7 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
                 .map((e) {
                   return OrderServiceTypeEntity(
                     id: e.id,
-                    serviceOption: e.serviceType.toEntity(),
+                    serviceOption: e.serviceType?.toEntity(),
                     quantity: e.quantity,
                   );
                 })
