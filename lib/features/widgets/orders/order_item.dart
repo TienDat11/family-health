@@ -224,6 +224,10 @@ class OrderItem extends StatelessWidget
   }
 
   Widget _buildCancelActionButton(BuildContext context) {
+    if (entity.status == OrderStatus.cancelled) {
+      return SizedBox(height: UISizes.height.h48);
+    }
+
     return UIOutlinedButton(
       onPressed: onItemCanceled,
       style: OutlinedButton.styleFrom(

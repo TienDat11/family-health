@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/enums/order_status.dart';
+import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class OrderDetailActionsWidget extends StatelessWidget {
   final VoidCallback? openCancelOrderDialog;
@@ -16,6 +21,25 @@ class OrderDetailActionsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isInitialLoading = context.select<OrderDetailBloc, bool>(
+      (b) => b.state.isInitialLoading,
+    );
+
+    if (isInitialLoading) {
+      return const SizedBox.shrink();
+    }
+
+    final entity = context.select<OrderDetailBloc, OrderEntity?>(
+      (b) => b.state.entity,
+    );
+
+    if (entity == null) {
+      return const SizedBox.shrink();
+    }
+
+    if (entity.status == OrderStatus.cancelled) {
+      return const SizedBox.shrink();
+    }
     // return Container(
     //   margin: EdgeInsets.only(
     //     top: UISizes.square.r12,

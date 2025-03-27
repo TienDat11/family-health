@@ -101,7 +101,7 @@ class _OrderScreenState extends State<OrderScreen>
         );
       },
       onSuccess: () {
-        OrderCancelCompletedDialog()
+        OrderCancelCompletedDialog(type: OrderCancelCompletedDialogType.list)
           ..initialize(context: context)
           ..show();
       },

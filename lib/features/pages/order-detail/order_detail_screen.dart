@@ -1,6 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_actions_widget.dart';
