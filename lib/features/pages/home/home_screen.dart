@@ -71,15 +71,6 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-            child: UIText(
-              title: context.becomePartnerWithFamilyHealth,
-              titleSize: UISizes.font.sp12,
-              titleColor: UIColors.primaryColor,
-            ),
-          ),
-          SizedBox(height: UISizes.height.h8),
           BlocSelector<HomeBloc, HomeState, bool>(
             selector: (state) => state.isInitialLoading,
             builder: (_, isInitialLoading) {

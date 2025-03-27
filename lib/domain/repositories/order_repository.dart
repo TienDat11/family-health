@@ -36,4 +36,10 @@ abstract class OrderRepository {
     String? description,
     required int penaltyMoney,
   });
+
+  Future<void> cancelOrder(
+    String orderId, {
+    String? reason,
+    String? description,
+  });
 }

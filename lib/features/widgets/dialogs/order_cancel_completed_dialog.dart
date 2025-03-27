@@ -5,8 +5,19 @@ mixin OrderCancelCompletedDialogDelegate {
   void backToHome();
 }
 
+enum OrderCancelCompletedDialogType {
+  detail,
+  list,
+}
+
 class OrderCancelCompletedDialog extends BaseDialog {
   OrderCancelCompletedDialogDelegate? delegate;
+
+  late OrderCancelCompletedDialogType type;
+
+  OrderCancelCompletedDialog({
+    this.type = OrderCancelCompletedDialogType.detail,
+  });
 
   @override
   Dialog build(BuildContext context) {
@@ -43,42 +54,59 @@ class OrderCancelCompletedDialog extends BaseDialog {
               textAlign: TextAlign.center,
             ),
             SizedBox(height: UISizes.height.h32),
-            Row(
-              children: [
-                Flexible(
-                  child: UIOutlinedButton(
-                    onPressed: () {
-                      delegate?.backToHome();
-                      context.router.popForced();
-                    },
-                    style: AppButtonStyle.primaryOutlineButtonStyle,
-                    isFullWidth: true,
-                    child: UIText(
-                      title: context.backToHome,
-                      titleColor: UIColors.primary,
-                      titleSize: UISizes.font.sp12,
-                      fontWeight: FontWeight.w500,
+            if (type == OrderCancelCompletedDialogType.detail) ...[
+              Row(
+                children: [
+                  Flexible(
+                    child: UIOutlinedButton(
+                      onPressed: () {
+                        delegate?.backToHome();
+                        context.router.popForced();
+                      },
+                      style: AppButtonStyle.primaryOutlineButtonStyle,
+                      isFullWidth: true,
+                      child: UIText(
+                        title: context.backToHome,
+                        titleColor: UIColors.primary,
+                        titleSize: UISizes.font.sp12,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(width: UISizes.square.r16),
-                Flexible(
-                  child: UIFullFillButton(
-                    onPressed: () {
-                      delegate?.openOrder();
-                      context.router.popForced();
-                    },
-                    isFullWidth: true,
-                    backgroundColor: UIColors.primary,
-                    child: UIText(
-                      title: context.viewOrder,
-                      titleColor: UIColors.white,
-                      fontWeight: FontWeight.w500,
+                  SizedBox(width: UISizes.square.r16),
+                  Flexible(
+                    child: UIFullFillButton(
+                      onPressed: () {
+                        delegate?.openOrder();
+                        context.router.popForced();
+                      },
+                      isFullWidth: true,
+                      backgroundColor: UIColors.primary,
+                      child: UIText(
+                        title: context.viewOrder,
+                        titleColor: UIColors.white,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
+                ],
+              )
+            ],
+            if (type == OrderCancelCompletedDialogType.list) ...[
+              UIFullFillButton(
+                onPressed: () {
+                  delegate?.openOrder();
+                  context.router.popForced();
+                },
+                isFullWidth: true,
+                backgroundColor: UIColors.primary,
+                child: UIText(
+                  title: context.viewOrder,
+                  titleColor: UIColors.white,
+                  fontWeight: FontWeight.w500,
                 ),
-              ],
-            )
+              ),
+            ],
           ],
         ),
       ),

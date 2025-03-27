@@ -51,6 +51,7 @@ class AuthRepositoryImpl extends AuthRepository {
 
   @override
   Future<ApiTokenResponse> refresh(RefreshTokenCredentials credentials) async {
+    LogUtils.d("msg: ${credentials.toJson()}");
     Response response = await client.post(
       ApiEndpoints.refreshToken,
       data: credentials.toJson(),

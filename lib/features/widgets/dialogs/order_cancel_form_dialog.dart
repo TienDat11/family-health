@@ -1,11 +1,25 @@
 part of 'dialogs.dart';
 
 mixin OrderCancelFormDialogDelegate {
-  Future<void> onCancelOrderRequest();
+  void onCancelOrderRequest(OrderEntity entity, String reason);
+}
+
+class OrderCancelController extends ValueNotifier<String?> {
+  OrderCancelController() : super(null);
 }
 
 class OrderCancelFormDialog extends BaseDialog {
   OrderCancelFormDialogDelegate? delegate;
+
+  late OrderCancelController _controller;
+  late TextEditingController _otherReasonController;
+  late OrderEntity _entity;
+
+  OrderCancelFormDialog({required OrderEntity entity}) {
+    _entity = entity;
+    _controller = OrderCancelController();
+    _otherReasonController = TextEditingController();
+  }
 
   @override
   Dialog build(BuildContext context) {
@@ -62,7 +76,19 @@ class OrderCancelFormDialog extends BaseDialog {
                     ),
                     Row(
                       children: [
-                        const UICheckboxButton(isSelected: false),
+                        ValueListenableBuilder<String?>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) {
+                            return UICheckboxButton(
+                              isSelected: (_controller.value == context.urgent),
+                              onChanged: (isSelected) {
+                                if (isSelected) {
+                                  _controller.value = context.urgent;
+                                }
+                              },
+                            );
+                          },
+                        ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
                           title: context.urgent,
@@ -78,7 +104,21 @@ class OrderCancelFormDialog extends BaseDialog {
                     ),
                     Row(
                       children: [
-                        const UICheckboxButton(isSelected: true),
+                        ValueListenableBuilder<String?>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) {
+                            return UICheckboxButton(
+                              isSelected: (_controller.value ==
+                                  context.dontWannaUseService),
+                              onChanged: (isSelected) {
+                                if (isSelected) {
+                                  _controller.value =
+                                      context.dontWannaUseService;
+                                }
+                              },
+                            );
+                          },
+                        ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
                           title: context.dontWannaUseService,
@@ -94,7 +134,20 @@ class OrderCancelFormDialog extends BaseDialog {
                     ),
                     Row(
                       children: [
-                        const UICheckboxButton(isSelected: false),
+                        ValueListenableBuilder<String?>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) {
+                            return UICheckboxButton(
+                              isSelected:
+                                  (_controller.value == context.changeCoupon),
+                              onChanged: (isSelected) {
+                                if (isSelected) {
+                                  _controller.value = context.changeCoupon;
+                                }
+                              },
+                            );
+                          },
+                        ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
                           title: context.changeCoupon,
@@ -110,7 +163,23 @@ class OrderCancelFormDialog extends BaseDialog {
                     ),
                     Row(
                       children: [
-                        const UICheckboxButton(isSelected: false),
+                        ValueListenableBuilder<String?>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) {
+                            return UICheckboxButton(
+                              isSelected:
+                                  (_controller.value != context.changeCoupon &&
+                                      _controller.value != context.urgent &&
+                                      _controller.value !=
+                                          context.dontWannaUseService),
+                              onChanged: (isSelected) {
+                                if (isSelected) {
+                                  _controller.value = null;
+                                }
+                              },
+                            );
+                          },
+                        ),
                         SizedBox(width: UISizes.square.r8),
                         UIText(
                           title: context.other,
@@ -140,22 +209,49 @@ class OrderCancelFormDialog extends BaseDialog {
                       fontWeight: FontWeight.w400,
                     ),
                     SizedBox(height: UISizes.height.h8),
-                    const UITextArea(),
+                    ValueListenableBuilder<String?>(
+                      valueListenable: _controller,
+                      builder: (context, value, child) {
+                        LogUtils.d('value: $value');
+                        if (!(_controller.value != context.changeCoupon &&
+                            _controller.value != context.urgent &&
+                            _controller.value != context.dontWannaUseService)) {
+                          _otherReasonController = TextEditingController();
+                        }
+                        LogUtils.d(
+                            '_otherReasonController: ${_otherReasonController.text}');
+                        return UITextArea(
+                          controller: _otherReasonController,
+                          onChanged: (s) {
+                            _controller.value = s;
+                          },
+                        );
+                      },
+                    ),
                   ],
                 ),
                 SizedBox(height: UISizes.height.h28),
-                UIFullFillButton(
-                  onPressed: () {
-                    context.router.popForced();
-                    delegate?.onCancelOrderRequest();
+                ValueListenableBuilder<String?>(
+                  valueListenable: _controller,
+                  builder: (context, value, child) {
+                    return UIFullFillButton(
+                      onPressed: () {
+                        context.router.popForced();
+                        delegate?.onCancelOrderRequest(
+                          _entity,
+                          _controller.value!,
+                        );
+                      },
+                      isEnabled: !_controller.value.isNullOrEmpty,
+                      isFullWidth: true,
+                      backgroundColor: UIColors.red500,
+                      child: UIText(
+                        title: context.confirmCancelOrder,
+                        titleColor: UIColors.white,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    );
                   },
-                  isFullWidth: true,
-                  backgroundColor: UIColors.red500,
-                  child: UIText(
-                    title:context.confirmCancelOrder,
-                    titleColor: UIColors.white,
-                    fontWeight: FontWeight.w500,
-                  ),
                 ),
               ],
             ),

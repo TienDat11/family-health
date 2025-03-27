@@ -61,15 +61,16 @@ class UIOrderPackageItem extends StatelessWidget {
                         Row(
                           children: [
                             UIText(
-                              title: serviceType.serviceOption.title,
+                              title: serviceType.serviceOption?.title ??
+                                  Constants.kEmpty,
                               titleColor: UIColors.title,
                               titleSize: UISizes.font.sp12,
                               fontWeight: FontWeight.w500,
                             ),
                             SizedBox(width: UISizes.square.r8),
                             UIText(
-                              title: context.quantityFormatted(serviceType.quantity),
-
+                              title: context
+                                  .quantityFormatted(serviceType.quantity),
                               titleColor: UIColors.title,
                               titleSize: UISizes.font.sp12,
                               fontWeight: FontWeight.w500,
@@ -77,8 +78,9 @@ class UIOrderPackageItem extends StatelessWidget {
                             SizedBox(width: UISizes.square.r8),
                             UIText(
                               title: context.vnd(MoneyUtils.getServiceMoney(
-                                price: serviceType.serviceOption.price,
-                                discount: serviceType.serviceOption.discount,
+                                price: serviceType.serviceOption?.price ?? 0,
+                                discount:
+                                    serviceType.serviceOption?.discount ?? 0,
                               )),
                               titleColor: UIColors.primaryColor,
                               titleSize: UISizes.font.sp12,
@@ -94,8 +96,10 @@ class UIOrderPackageItem extends StatelessWidget {
                               DatetimeUtils.serveTime(
                                 schedule: serviceType.schedule!,
                                 serveTime: serviceType.serveTime!,
-                                durationMinutes: serviceType.serviceOption.title
-                                    .extractNumber(),
+                                durationMinutes: serviceType
+                                        .serviceOption?.title
+                                        .extractNumber() ??
+                                    0,
                               ),
                               DatetimeUtils.toDate(serviceType.schedule!),
                             ),

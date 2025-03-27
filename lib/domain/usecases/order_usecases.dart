@@ -197,3 +197,34 @@ class CancelTechnicianOrderUseCase extends UseCase {
     this.description = description;
   }
 }
+
+class CancelOrderUseCase extends UseCase {
+  final OrderRepository repository;
+
+  late String orderId;
+  late String reason;
+  String? description;
+
+  CancelOrderUseCase({
+    required this.repository,
+  });
+
+  @override
+  Future<void> exec() async {
+    return repository.cancelOrder(
+      orderId,
+      reason: reason,
+      description: description,
+    );
+  }
+
+  void setParams({
+    required String orderId,
+    required String reason,
+    String? description,
+  }) {
+    this.orderId = orderId;
+    this.reason = reason;
+    this.description = description;
+  }
+}

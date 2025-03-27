@@ -79,7 +79,7 @@ extension OrderModelExtension on OrderModel {
       return OrderEntity.package(
         id: id,
         orderCode: code,
-        title: orderPackageModel.package.name ?? Constants.kEmpty,
+        title: orderPackageModel.package?.name ?? Constants.kEmpty,
         status: orderStatus == null
             ? OrderStatus.cancelled
             : OrderStatus.fromValue(orderStatus!),
@@ -97,7 +97,7 @@ extension OrderModelExtension on OrderModel {
             serviceTypes: e.listOrderServiceType.map((e) {
               return OrderServiceTypeEntity(
                 id: e.id,
-                serviceOption: e.serviceType.toEntity(),
+                serviceOption: e.serviceType?.toEntity(),
                 quantity: e.quantity,
                 schedule: (e.orderTechnicians ?? []).isNotEmpty
                     ? e.orderTechnicians!.first.schedule

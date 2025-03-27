@@ -294,7 +294,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmRemoveSavedService": MessageLookupByLibrary.simpleMessage(
             "Bạn có chắc chắn muốn bỏ lưu dịch vụ này khỏi mục đã lưu?"),
         "confirmScanQRToPay":
-            MessageLookupByLibrary.simpleMessage("Xác nhận đã CK"),
+            MessageLookupByLibrary.simpleMessage("Xác nhận đã chuyển khoản"),
         "confirmationCompleted":
             MessageLookupByLibrary.simpleMessage("Xác nhận hoàn thành!"),
         "contactInformation":

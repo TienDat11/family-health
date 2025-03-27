@@ -185,14 +185,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                         );
                       },
                     ),
-                  SizedBox(height: UISizes.height.h12),
-                  UIText(
-                    title: context.becomePartnerWithFamilyHealth,
-                    titleSize: UISizes.font.sp14,
-                    titleColor: UIColors.primary,
-                    fontWeight: FontWeight.w400,
-                    decoration: TextDecoration.underline,
-                  ),
                 ],
               ),
             ),

@@ -15,7 +15,7 @@ class OrderPackageServiceEntity {
 
 class OrderServiceTypeEntity {
   final String id;
-  final PackageServiceOptionEntity serviceOption;
+  final PackageServiceOptionEntity? serviceOption;
   final int quantity;
   final DateTime? schedule;
   final String? serveTime;

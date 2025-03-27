@@ -2,6 +2,7 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
@@ -11,8 +12,10 @@ import 'package:glasses/features/pages/orders/widgets/order_tabbar_widget.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/dialogs/order_list_filter_dialog.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class OrderScreen extends StatefulWidget {
@@ -23,7 +26,7 @@ class OrderScreen extends StatefulWidget {
 }
 
 class _OrderScreenState extends State<OrderScreen>
-    with OrderListFilterDelegate {
+    with OrderListFilterDelegate, OrderCancelFormDialogDelegate {
   late OrderBloc _bloc;
 
   @override
@@ -63,6 +66,7 @@ class _OrderScreenState extends State<OrderScreen>
               onRefresh: () async {
                 _bloc.add(RefreshOrderListEvent());
               },
+              onCancelRequest: onCancelPressed,
             ),
           ),
         ],
@@ -70,10 +74,37 @@ class _OrderScreenState extends State<OrderScreen>
     );
   }
 
+  void onCancelPressed(OrderEntity entity) {
+    OrderCancelFormDialog(entity: entity)
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
   void onOrderFilterPressed() {
     OrderListFilterDialog()
       ..initialize(context: context)
       ..delegate = this
       ..show();
+  }
+
+  @override
+  void onCancelOrderRequest(OrderEntity entity, String reason) {
+    _bloc.add(CancelOrderStatusEvent(
+      orderId: entity.id,
+      reason: reason,
+      description: "",
+      onFailure: () {
+        ToastUtils.show(
+          context,
+          message: "Huỷ đơn hàng thất bại. Vui lòng thử lại!",
+        );
+      },
+      onSuccess: () {
+        OrderCancelCompletedDialog(type: OrderCancelCompletedDialogType.list)
+          ..initialize(context: context)
+          ..show();
+      },
+    ));
   }
 }
