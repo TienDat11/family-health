@@ -26,6 +26,7 @@ enum ServiceListTypeEnum {
   }
 }
 
+@RoutePage()
 class ServiceListScreen extends StatefulWidget {
   final ServiceListTypeEnum type;
 

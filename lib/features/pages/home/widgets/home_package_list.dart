@@ -98,7 +98,7 @@ class HomePackageList extends StatelessWidget {
         GestureDetector(
           onTap: () {
             context.router.navigate(ServiceListRoute(
-              type: ServiceListTypeEnum.combo.value,
+              type: ServiceListTypeEnum.combo,
             ));
           },
           child: UIText(

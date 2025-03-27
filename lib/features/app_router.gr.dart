@@ -1257,7 +1257,7 @@ class ServiceDetailRouteArgs {
 class ServiceListRoute extends _i60.PageRouteInfo<ServiceListRouteArgs> {
   ServiceListRoute({
     _i61.Key? key,
-    String? type,
+    _i42.ServiceListTypeEnum type = _i42.ServiceListTypeEnum.package,
     List<_i60.PageRouteInfo>? children,
   }) : super(
           ServiceListRoute.name,
@@ -1286,12 +1286,12 @@ class ServiceListRoute extends _i60.PageRouteInfo<ServiceListRouteArgs> {
 class ServiceListRouteArgs {
   const ServiceListRouteArgs({
     this.key,
-    this.type,
+    this.type = _i42.ServiceListTypeEnum.package,
   });
 
   final _i61.Key? key;
 
-  final String? type;
+  final _i42.ServiceListTypeEnum type;
 
   @override
   String toString() {
