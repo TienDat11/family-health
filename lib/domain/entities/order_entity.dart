@@ -21,6 +21,7 @@ class OrderEntity {
   final ComboEntity? combo;
   final PackageComboEntity? comboPackage;
   final List<OrderPackageServiceEntity>? services;
+  final String? cancelReason;
 
   OrderEntity.combo({
     required this.id,
@@ -34,6 +35,7 @@ class OrderEntity {
     this.technicianAmount,
     this.address,
     this.client,
+    this.cancelReason,
     required this.combo,
     required this.comboPackage,
   })  : type = CartType.combo,
@@ -51,6 +53,7 @@ class OrderEntity {
     this.technicianAmount,
     this.address,
     this.client,
+    this.cancelReason,
     required this.services,
   })  : type = CartType.package,
         combo = null,

@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/address_model.dart';
 import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/combo_package_model.dart';
+import 'package:glasses/data/models/order_cancel_model.dart';
 import 'package:glasses/data/models/order_combo_package_model.dart';
 import 'package:glasses/data/models/order_month_combo_model.dart';
 import 'package:glasses/data/models/order_package_model.dart';
@@ -13,6 +14,7 @@ import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/shared/constants/constants.dart';
 
 part 'order_model.freezed.dart';
@@ -42,6 +44,8 @@ class OrderModel with _$OrderModel {
     required List<OrderMonthComboModel>? orderMonthCombos,
     @JsonKey(name: 'listOrderPackage')
     required List<OrderPackageModel>? orderPackages,
+    @JsonKey(name: 'clientCancelOrderId')
+    required OrderCancelModel? orderCancel,
   }) = _OrderModel;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) =>
@@ -69,6 +73,7 @@ extension OrderModelExtension on OrderModel {
         orderDate: date,
         address: address?.toEntity(),
         client: client,
+        cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
       );
@@ -90,6 +95,7 @@ extension OrderModelExtension on OrderModel {
         technicianAmount: technicianAmount,
         address: address?.toEntity(),
         client: client,
+        cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
         services: orderPackageModel.orderServices?.map((e) {
           return OrderPackageServiceEntity(
             id: e.id,
@@ -127,6 +133,7 @@ extension OrderModelExtension on OrderModel {
       isPayment: false,
       status: OrderStatus.cancelled,
       services: [],
+      cancelReason: "",
     );
   }
 }

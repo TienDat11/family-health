@@ -38,7 +38,63 @@ class OrderDetailActionsWidget extends StatelessWidget {
     }
 
     if (entity.status == OrderStatus.cancelled) {
-      return const SizedBox.shrink();
+      return Container(
+        color: UIColors.white,
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.all(UISizes.square.r16),
+              child: Wrap(
+                runSpacing: UISizes.square.r12,
+                children: [
+                  UIText(
+                    title: "Chi tiết huỷ đơn",
+                    titleSize: UISizes.font.sp16,
+                    fontWeight: FontWeight.w600,
+                    titleColor: UIColors.text,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: UIText(
+                          title: context.cancelOrderReason,
+                          titleColor: UIColors.title,
+                          fontWeight: FontWeight.w400,
+                          titleSize: UISizes.font.sp14,
+                        ),
+                      ),
+                      UIText(
+                        title: entity.cancelReason ?? "",
+                        titleColor: UIColors.text,
+                        fontWeight: FontWeight.w600,
+                        titleSize: UISizes.font.sp14,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: UISizes.square.r12),
+            Container(
+              margin: EdgeInsets.only(
+                top: UISizes.square.r12,
+                bottom: MediaQuery.of(context).padding.bottom,
+              ),
+              padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+              child: UIFullFillButton(
+                onPressed: () {},
+                isFullWidth: true,
+                backgroundColor: UIColors.primary,
+                child: UIText(
+                  title: "Đặt lại",
+                  titleColor: UIColors.white,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            )
+          ],
+        ),
+      );
     }
     // return Container(
     //   margin: EdgeInsets.only(
