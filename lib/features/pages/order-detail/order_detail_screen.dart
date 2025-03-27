@@ -74,8 +74,8 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
             SizedBox(height: UISizes.height.h16),
             const OrderDetailPaymentDetail(),
             SizedBox(height: UISizes.height.h16),
-            const OrderDetailComplainWidget(),
-            SizedBox(height: UISizes.height.h16),
+            // const OrderDetailComplainWidget(),
+            // SizedBox(height: UISizes.height.h16),
             OrderDetailActionsWidget(
               openCancelOrderDialog: openCancelOrderDialog,
             ),
