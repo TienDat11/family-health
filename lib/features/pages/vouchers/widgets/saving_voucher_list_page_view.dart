@@ -16,6 +16,7 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/features/widgets/vouchers/vouchers.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class SavingVoucherListPageView extends StatefulWidget {
   final VoucherListBloc bloc;
@@ -33,59 +34,114 @@ class SavingVoucherListPageView extends StatefulWidget {
 class _SavingVoucherListPageViewState extends State<SavingVoucherListPageView> {
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          Container(
-            padding: EdgeInsets.only(
-              left: UISizes.width.w16,
-              right: UISizes.width.w16,
-              bottom: UISizes.height.h16,
-            ),
-            decoration: BoxDecoration(
-              color: UIColors.white,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                UIText(
-                  title: context.enterDiscountCodeVoucher,
-                  titleColor: UIColors.primary,
-                  titleSize: UISizes.font.sp14,
-                  fontWeight: FontWeight.w600,
-                ),
-                SizedBox(height: UISizes.height.h8),
-                Row(
-                  children: [
-                    const Expanded(child: UITextField()),
-                    SizedBox(width: UISizes.width.w16),
-                    UIOutlinedButton(
-                      onPressed: () {},
-                      style: AppButtonStyle.primaryOutlineButtonStyle,
-                      isFullWidth: false,
-                      child: UIText(
-                        title: context.confirm,
-                        titleColor: UIColors.primary,
-                        titleSize: UISizes.font.sp14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    )
-                  ],
-                ),
-              ],
-            ),
+    return Column(
+      children: [
+        Container(
+          padding: EdgeInsets.only(
+            left: UISizes.width.w16,
+            right: UISizes.width.w16,
+            bottom: UISizes.height.h16,
           ),
-          SizedBox(height: UISizes.height.h18),
-          const SavingVoucherListContent(),
-          SizedBox(height: UISizes.height.h10),
-          _buildGuideline(context),
-        ],
+          decoration: BoxDecoration(
+            color: UIColors.white,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              UIText(
+                title: context.enterDiscountCodeVoucher,
+                titleColor: UIColors.primary,
+                titleSize: UISizes.font.sp14,
+                fontWeight: FontWeight.w600,
+              ),
+              SizedBox(height: UISizes.height.h8),
+              Row(
+                children: [
+                  const Expanded(child: UITextField()),
+                  SizedBox(width: UISizes.width.w16),
+                  UIOutlinedButton(
+                    onPressed: () {},
+                    style: AppButtonStyle.primaryOutlineButtonStyle,
+                    isFullWidth: false,
+                    child: UIText(
+                      title: context.confirm,
+                      titleColor: UIColors.primary,
+                      titleSize: UISizes.font.sp14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  )
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SavingVoucherListContent(),
+      ],
+    );
+  }
+}
+
+class SavingVoucherListContent extends StatelessWidget {
+  const SavingVoucherListContent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isInitialLoading = context.select<VoucherListBloc, bool>(
+      (b) => b.state.isInitialLoading,
+    );
+
+    if (isInitialLoading) {
+      return ListView.separated(
+        padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+        itemBuilder: (_, idx) {
+          return LoadingSkeleton(
+            height: UISizes.height.h86,
+            width: double.infinity,
+            borderRadius: UISizes.square.r12,
+          );
+        },
+        itemCount: 10,
+      );
+    }
+
+    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
+      (b) => b.state.entities,
+    );
+
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            ListView.separated(
+              padding: EdgeInsets.all(UISizes.square.r16),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+              itemBuilder: (_, idx) {
+                final entity = entities.elementAt(idx);
+                return VoucherItem.preorder(
+                  entity: entity,
+                  onItemPressed: () {
+                    LogUtils.d("VouchersDetailsRoute");
+                    context.router.push(VouchersDetailsRoute(id: entity.id));
+                  },
+                );
+              },
+              itemCount: entities.length,
+            ),
+            _buildGuideline(context),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildGuideline(BuildContext context) {
     return Container(
+      margin: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       padding: EdgeInsets.all(UISizes.square.r16),
       width: double.maxFinite,
       decoration: BoxDecoration(
@@ -206,75 +262,6 @@ class _SavingVoucherListPageViewState extends State<SavingVoucherListPageView> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class SavingVoucherListContent extends StatelessWidget {
-  const SavingVoucherListContent({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final isInitialLoading = context.select<VoucherListBloc, bool>(
-      (b) => b.state.isInitialLoading,
-    );
-
-    if (isInitialLoading) {
-      return ListView.separated(
-        padding: EdgeInsets.all(UISizes.square.r16),
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
-        itemBuilder: (_, idx) {
-          return LoadingSkeleton(
-            height: UISizes.height.h86,
-            width: double.infinity,
-            borderRadius: UISizes.square.r12,
-          );
-        },
-        itemCount: 10,
-      );
-    }
-
-    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
-      (b) => b.state.entities,
-    );
-
-    return ListView.separated(
-      padding: EdgeInsets.all(UISizes.square.r16),
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
-      itemBuilder: (_, idx) {
-        final entity = entities.elementAt(idx);
-        return VoucherItem.preorder(
-          entity: entity,
-          onItemPressed: () {
-            context.router.push(VouchersDetailsRoute(id: entity.id));
-          },
-        );
-      },
-      itemCount: entities.length,
-    );
-  }
-}
-
-class SavingVoucherListContentChangePoint extends StatelessWidget {
-  const SavingVoucherListContentChangePoint({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
-      (b) => b.state.entities,
-    );
-
-    return ListView.separated(
-      shrinkWrap: true, // Cho phép danh sách thu gọn theo nội dung
-      physics: const NeverScrollableScrollPhysics(), // Tránh cuộn lồng nhau
-      padding: EdgeInsets.all(UISizes.square.r16),
-      separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
-      itemBuilder: (_, idx) => const VoucherChoosenItem.exchangeVouchers(),
-      itemCount: entities.length,
     );
   }
 }

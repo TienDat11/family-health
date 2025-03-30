@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
-import 'package:glasses/features/pages/vouchers/widgets/saving_voucher_list_page_view.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -12,6 +12,7 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/features/widgets/vouchers/vouchers.dart';
 
 class PointVoucherListPageView extends StatefulWidget {
   final VoucherListBloc bloc;
@@ -50,78 +51,78 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
       );
     }
 
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          Container(
-            padding: EdgeInsets.only(
-              left: UISizes.width.w16,
-              right: UISizes.width.w16,
-              bottom: UISizes.height.h16,
-            ),
-            decoration: BoxDecoration(
-              color: UIColors.white,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                UIText(
-                  title: context.enterDiscountCodeVoucher,
-                  titleColor: UIColors.primary,
-                  titleSize: UISizes.font.sp14,
-                  fontWeight: FontWeight.w600,
-                ),
-                SizedBox(height: UISizes.height.h8),
-                Row(
-                  children: [
-                    const Expanded(child: UITextField()),
-                    SizedBox(width: UISizes.width.w16),
-                    UIOutlinedButton(
-                      onPressed: () {},
-                      style: AppButtonStyle.primaryOutlineButtonStyle,
-                      isFullWidth: false,
-                      child: UIText(
-                        title: context.confirm,
-                        titleColor: UIColors.primary,
-                        titleSize: UISizes.font.sp14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: UISizes.height.h18),
-                Row(
-                  children: [
-                    UIText(
-                      title: "Điểm hiện tại:",
-                      titleColor: UIColors.text,
-                      titleSize: UISizes.font.sp17,
-                      fontWeight: FontWeight.w400,
-                    ),
-                    SizedBox(width: UISizes.width.w8),
-                    UIText(
-                      title: "40",
-                      titleSize: UISizes.font.sp17,
-                      titleColor: UIColors.orange400,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    SizedBox(width: UISizes.width.w2),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        bottom: UISizes.height.h4,
-                      ),
-                      child: SvgPicture.asset(
-                        UISvgs.icGroup,
-                        height: 15,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+    return Column(
+      children: [
+        Container(
+          padding: EdgeInsets.only(
+            left: UISizes.width.w16,
+            right: UISizes.width.w16,
+            bottom: UISizes.height.h16,
           ),
-          SizedBox(height: UISizes.height.h18),
-          Container(
+          decoration: BoxDecoration(
+            color: UIColors.white,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              UIText(
+                title: context.enterDiscountCodeVoucher,
+                titleColor: UIColors.primary,
+                titleSize: UISizes.font.sp14,
+                fontWeight: FontWeight.w600,
+              ),
+              SizedBox(height: UISizes.height.h8),
+              Row(
+                children: [
+                  const Expanded(child: UITextField()),
+                  SizedBox(width: UISizes.width.w16),
+                  UIOutlinedButton(
+                    onPressed: () {},
+                    style: AppButtonStyle.primaryOutlineButtonStyle,
+                    isFullWidth: false,
+                    child: UIText(
+                      title: context.confirm,
+                      titleColor: UIColors.primary,
+                      titleSize: UISizes.font.sp14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: UISizes.height.h18),
+              Row(
+                children: [
+                  UIText(
+                    title: "Điểm hiện tại:",
+                    titleColor: UIColors.text,
+                    titleSize: UISizes.font.sp17,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  SizedBox(width: UISizes.width.w8),
+                  UIText(
+                    title: "40",
+                    titleSize: UISizes.font.sp17,
+                    titleColor: UIColors.orange400,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  SizedBox(width: UISizes.width.w2),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      bottom: UISizes.height.h4,
+                    ),
+                    child: SvgPicture.asset(
+                      UISvgs.icGroup,
+                      height: 15,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: UISizes.height.h18),
+        Expanded(
+          child: Container(
             decoration: BoxDecoration(
               color: UIColors.white,
             ),
@@ -140,11 +141,37 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SavingVoucherListContentChangePoint(),
+                const Expanded(child: SavingVoucherListContentChangePoint()),
               ],
             ),
           ),
-          SizedBox(height: UISizes.height.h18),
+        ),
+      ],
+    );
+  }
+}
+
+class SavingVoucherListContentChangePoint extends StatelessWidget {
+  const SavingVoucherListContentChangePoint({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
+      (b) => b.state.entities,
+    );
+
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.all(UISizes.square.r16),
+            separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+            itemBuilder: (_, idx) =>
+                const VoucherChoosenItem.exchangeVouchers(),
+            itemCount: entities.length,
+          ),
           _buildGuideline(context),
         ],
       ),
@@ -153,6 +180,7 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
 
   Widget _buildGuideline(BuildContext context) {
     return Container(
+      margin: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       padding: EdgeInsets.all(UISizes.square.r16),
       width: double.maxFinite,
       decoration: BoxDecoration(

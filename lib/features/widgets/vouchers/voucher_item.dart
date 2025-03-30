@@ -164,7 +164,7 @@ class VoucherItem extends StatelessWidget {
       );
     }
 
-//voucher details
+    //voucher details
     return GestureDetector(
       onTap: onItemPressed,
       child: Container(

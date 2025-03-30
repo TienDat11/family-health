@@ -26,6 +26,7 @@ import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/pages/staffs/detail/bloc/staff_detail_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
+import 'package:glasses/features/pages/vouchers-details/bloc/voucher_details_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/techpages/service-registration/bloc/service_registration_bloc.dart';
 import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.dart';
@@ -239,6 +240,12 @@ void setupFeatureLocator() {
 
   featureLocator.registerLazySingleton<VoucherListBloc>(
     () => VoucherListBloc(fetchVouchers: domainLocator()),
+  );
+
+  featureLocator.registerLazySingleton<VoucherDetailsBloc>(
+    () => VoucherDetailsBloc(
+      fetchVoucherDetail: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<PaymentBloc>(() {
