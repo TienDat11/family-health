@@ -48,33 +48,29 @@ class _HistoriesTransactionScreenState
                   'Tháng 7/2024',
                   [
                     _buildTransactionItem(
-                      time: "18:30 20/07/2024",
-                      amount: "+100.00 VND",
-                      tradingType: TransactionHistoryType.receive,
-                      status: StatusTransactionHistoryType.successTransaction,
-                      context: context
-                    ),
+                        time: "18:30 20/07/2024",
+                        amount: "+100.00 VND",
+                        tradingType: TransactionHistoryType.receive,
+                        status: StatusTransactionHistoryType.successTransaction,
+                        context: context),
                     _buildTransactionItem(
                         time: "18:30 20/07/2024",
                         amount: "+100.00 VND",
                         tradingType: TransactionHistoryType.deposit,
                         status: StatusTransactionHistoryType.pendingTransaction,
-                        context: context
-                    ),
+                        context: context),
                     _buildTransactionItem(
                         time: "18:30 20/07/2024",
                         amount: "-350.00 VND",
                         tradingType: TransactionHistoryType.withdraw,
                         status: StatusTransactionHistoryType.successTransaction,
-                        context: context
-                    ),
+                        context: context),
                     _buildTransactionItem(
                         time: "18:30 20/07/2024",
                         amount: "-350.00 VND",
                         tradingType: TransactionHistoryType.withdraw,
                         status: StatusTransactionHistoryType.failureTransaction,
-                        context: context
-                    ),
+                        context: context),
                   ],
                 );
               },
@@ -109,7 +105,6 @@ class _HistoriesTransactionScreenState
           SizedBox(height: UISizes.width.w16),
           ListView.separated(
             shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
             itemCount: transactions.length,
             separatorBuilder: (context, index) =>
                 SizedBox(height: UISizes.width.w16),
