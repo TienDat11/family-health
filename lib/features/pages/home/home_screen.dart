@@ -157,7 +157,9 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
 
   void _onTechnicianItemPressed(TechnicianEntity entity) {
     if (entity.expertiseId != null) {
-      context.router.push(StaffDetailRoute(expertiseId: entity.expertiseId!));
+      context.router.push(TechnicianDetailRoute(
+        expertiseId: entity.expertiseId!,
+      ));
     }
   }
 

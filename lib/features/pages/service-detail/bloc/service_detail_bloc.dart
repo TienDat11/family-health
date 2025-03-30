@@ -6,7 +6,6 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
-import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
