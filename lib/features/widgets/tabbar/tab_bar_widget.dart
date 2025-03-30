@@ -6,16 +6,23 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 typedef OnTabBarChanged<T> = void Function(dynamic);
 
+enum TabBarType {
+  floating,
+  fixed,
+}
+
 class TabBarWidget<T> extends StatefulWidget {
   final List<T> tabItems;
   final T? selected;
   final OnTabBarChanged<T>? onChanged;
+  final TabBarType type;
 
   const TabBarWidget({
     super.key,
     required this.tabItems,
     this.selected,
     this.onChanged,
+    this.type = TabBarType.floating,
   });
 
   @override
@@ -83,6 +90,26 @@ class _TabBarWidgetState<T> extends State<TabBarWidget> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.type == TabBarType.fixed) {
+      return Container(
+        color: UIColors.white,
+        height: UISizes.height.h42,
+        padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+        child: Row(
+          children: widget.tabItems.asMap().entries.map((entry) {
+            return Expanded(
+              child: TabItem<T>(
+                key: _itemKeys[entry.key],
+                value: entry.value,
+                isSelected: entry.value == widget.selected,
+                onChanged: widget.onChanged,
+              ),
+            );
+          }).toList(),
+        ),
+      );
+    }
+
     return Container(
       color: UIColors.white,
       height: UISizes.height.h42,
