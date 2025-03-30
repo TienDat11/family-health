@@ -481,6 +481,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage(
                 "Đến trang đổi điểm lấy voucher"),
+        "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
         "newPassword": MessageLookupByLibrary.simpleMessage("Mật khẩu mới"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- Không đăng ảnh ảo, hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc"),

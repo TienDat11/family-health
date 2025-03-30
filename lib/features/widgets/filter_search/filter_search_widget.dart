@@ -5,10 +5,10 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 
-class OrderSearchWidget extends StatelessWidget {
+class FilterSearchWidget extends StatelessWidget {
   final VoidCallback? onFilterPressed;
 
-  const OrderSearchWidget({
+  const FilterSearchWidget({
     super.key,
     this.onFilterPressed,
   });

@@ -334,7 +334,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       }
     }
 
-    return SizedBox.shrink();
+    return const SizedBox.shrink();
   }
 
   void onLoginPressed() {

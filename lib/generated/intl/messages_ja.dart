@@ -417,6 +417,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "moreCustomers250Or": MessageLookupByLibrary.simpleMessage("250名以上の顧客"),
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage("ポイントをバウチャーに交換するページへ移動"),
+        "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新しいパスワード"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- 仮想や不適切な写真をアップロードしないでください。顔がはっきり写った鮮明でプロフェッショナルな写真を使用してください。"),

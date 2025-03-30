@@ -11,6 +11,7 @@ import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/technicians/technicians.dart';
 
 class HomeNearbyTechnicianList extends StatelessWidget {
+  final VoidCallback? onViewAll;
   final VoidCallback? onAddressChanged;
   final Function(TechnicianEntity)? onItemPressed;
   final List<TechnicianEntity> entities;
@@ -19,6 +20,7 @@ class HomeNearbyTechnicianList extends StatelessWidget {
   const HomeNearbyTechnicianList({
     super.key,
     this.onAddressChanged,
+    this.onViewAll,
     this.onItemPressed,
     this.entities = const [],
     required this.isInitialLoading,
@@ -147,11 +149,14 @@ class HomeNearbyTechnicianList extends StatelessWidget {
           fontWeight: FontWeight.w600,
           titleColor: UIColors.text,
         ),
-        UIText(
-          title: context.viewAll,
-          titleSize: UISizes.font.sp12,
-          fontWeight: FontWeight.w500,
-          titleColor: UIColors.primary,
+        GestureDetector(
+          onTap: onViewAll,
+          child: UIText(
+            title: context.viewAll,
+            titleSize: UISizes.font.sp12,
+            fontWeight: FontWeight.w500,
+            titleColor: UIColors.primary,
+          ),
         ),
       ],
     );

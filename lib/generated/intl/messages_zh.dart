@@ -385,6 +385,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("250 位客户及以上"),
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage("前往积分兑换优惠券页面"),
+        "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新密码"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- 请勿上传虚拟、不适当的照片。照片应清晰显示您的面部，画质清晰且专业。"),

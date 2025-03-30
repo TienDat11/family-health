@@ -4949,6 +4949,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Gần bạn`
+  String get nearby {
+    return Intl.message(
+      'Gần bạn',
+      name: 'nearby',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

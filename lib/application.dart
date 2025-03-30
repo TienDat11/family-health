@@ -6,12 +6,27 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:glasses/features/app_router.dart';
 import 'package:glasses/features/common/languages/language_bloc.dart';
 import 'package:glasses/generated/l10n.dart';
+import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/global_key_utils.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
-class GlassesApplication extends StatelessWidget {
+class GlassesApplication extends StatefulWidget {
+  GlassesApplication({super.key});
+
+  @override
+  State<GlassesApplication> createState() => _GlassesApplicationState();
+}
+
+class _GlassesApplicationState extends State<GlassesApplication> {
   final _appRouter = AppRouter();
 
-  GlassesApplication({super.key});
+  @override
+  void initState() {
+    super.initState();
+    LocationServices().requestLocationPermission().then((value) {
+      LocationServices().getCurrentLocation();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

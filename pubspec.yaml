@@ -101,6 +101,11 @@ dev_dependencies:
   # country picker => https://pub.dev/packages/country_picker
   country_picker: ^2.0.27
 
+  # for location => https://pub.dev/packages/geolocator
+  geolocator: ^13.0.2
+  # for geocoding => https://pub.dev/packages/geocoding
+  geocoding: ^3.0.0
+
 flutter:
   generate: true
   uses-material-design: true

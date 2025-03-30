@@ -1,3 +1,6 @@
+import 'package:flutter/cupertino.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
+
 enum UserType {
   client("client"),
   technician("technician"),
@@ -23,4 +26,23 @@ class GenderModel {
   String display;
 
   GenderModel({required this.data, required this.display});
+}
+
+mixin Localizable {
+  String localized(BuildContext context);
+}
+
+enum TechnicianMode with Localizable {
+  nearby,
+  favorite;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case TechnicianMode.nearby:
+        return context.nearby;
+      case TechnicianMode.favorite:
+        return context.saved;
+    }
+  }
 }

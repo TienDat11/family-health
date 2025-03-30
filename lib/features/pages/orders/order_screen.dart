@@ -7,7 +7,7 @@ import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/pages/orders/widgets/order_list_content_widget.dart';
-import 'package:glasses/features/pages/orders/widgets/order_search_widget.dart';
+import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/pages/orders/widgets/order_tabbar_widget.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -46,7 +46,7 @@ class _OrderScreenState extends State<OrderScreen>
       body: Column(
         children: [
           SizedBox(height: UISizes.height.h8),
-          OrderSearchWidget(
+          FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
           ),
           BlocSelector<OrderBloc, OrderState, OrderStatus>(

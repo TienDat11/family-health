@@ -540,5 +540,6 @@
   "scanQRCodeMessage": "扫描二维码支付订单",
   "scanQRCodeToPayMessage": "转账成功后，请点击“确认已转账”。系统将核实并确认您的交易！",
   "confirmScanQRToPay": "确认已转账",
-  "saveQRCode": "保存二维码"
+  "saveQRCode": "保存二维码",
+  "nearby": "Gần bạn"
 }
