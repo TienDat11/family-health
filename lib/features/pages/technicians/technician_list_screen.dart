@@ -1,13 +1,19 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/technicians/widget/expertise_technician_list_content_widget.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/pages/technicians/bloc/technician_list_bloc.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/tabbar/tab_bar_widget.dart';
 
 @RoutePage()
@@ -52,18 +58,58 @@ class _ExpertiseTechnicianListScreenState
               return TabBarWidget<TechnicianMode>(
                 selected: tabSelected,
                 tabItems: TechnicianMode.values,
-                onChanged: (newValue) {},
+                onChanged: (newValue) {
+                  _bloc.add(TabChangedEvent(newValue: newValue));
+                },
               );
             },
           ),
-          // Expanded(
-          //   child: OrderListContentWidget(
-          //     onRefresh: () async {
-          //       _bloc.add(RefreshOrderListEvent());
-          //     },
-          //     onCancelRequest: onCancelPressed,
-          //   ),
-          // ),
+          BlocSelector<ExpertiseTechnicianListBloc,
+              ExpertiseTechnicianListState, String?>(
+            selector: (state) => state.address,
+            builder: (_, address) {
+              if (address == null) {
+                return const SizedBox.shrink();
+              }
+              return Container(
+                margin: EdgeInsets.symmetric(vertical: UISizes.height.h16),
+                padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    UIText(
+                      title: address,
+                      titleColor: UIColors.title,
+                      titleSize: UISizes.font.sp12,
+                      fontStyle: FontStyle.italic,
+                    ),
+                    SizedBox(width: UISizes.width.w12),
+                    GestureDetector(
+                      onTap: () {},
+                      child: SizedBox(
+                        width: UISizes.square.r16,
+                        height: UISizes.square.r16,
+                        child: SvgPicture.asset(
+                          UISvgs.editSvg,
+                          colorFilter: ColorFilter.mode(
+                            UIColors.primary,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+          Expanded(
+            child: ExpertiseTechnicianListContentWidget(
+              onRefresh: () async {
+                _bloc.add(RefreshExpertiseTechnicianListEvent());
+              },
+            ),
+          ),
         ],
       ),
     );

@@ -2,7 +2,17 @@ part of 'technician_list_bloc.dart';
 
 class ExpertiseTechnicianListState extends BaseBlocState {
   final TechnicianMode tabSelected;
+  final String? address;
   final List<ExpertiseTechnicianEntity> technicians;
+
+  List<ExpertiseTechnicianEntity> get entities {
+    if (tabSelected == TechnicianMode.nearby) {
+      return technicians;
+    } else if (tabSelected == TechnicianMode.favorite) {
+      return technicians.where((e) => e.technician.isFavorite).toList();
+    }
+    return technicians;
+  }
 
   ExpertiseTechnicianListState({
     super.isInitialLoading,
@@ -10,6 +20,7 @@ class ExpertiseTechnicianListState extends BaseBlocState {
     super.errorMessage,
     this.technicians = const [],
     this.tabSelected = TechnicianMode.nearby,
+    this.address,
   });
 
   factory ExpertiseTechnicianListState.initial() {
@@ -20,6 +31,7 @@ class ExpertiseTechnicianListState extends BaseBlocState {
     bool? isInitialLoading,
     bool? isLoading,
     String? errorMessage,
+    String? address,
     TechnicianMode? tabSelected,
     List<ExpertiseTechnicianEntity>? technicians,
   }) {
@@ -27,6 +39,7 @@ class ExpertiseTechnicianListState extends BaseBlocState {
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
+      address: address ?? this.address,
       technicians: technicians ?? this.technicians,
       tabSelected: tabSelected ?? this.tabSelected,
     );
