@@ -769,4 +769,5 @@ extension AppTexts on BuildContext {
   String get scanQRCodeToPayMessage => S.of(this).scanQRCodeToPayMessage;
   String get confirmScanQRToPay => S.of(this).confirmScanQRToPay;
   String get saveQRCode => S.of(this).saveQRCode;
+  String get nearby => S.of(this).nearby;
 }

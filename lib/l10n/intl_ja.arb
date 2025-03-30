@@ -538,5 +538,6 @@
   "scanQRCodeMessage": "注文の支払いのためにQRコードをスキャンしてください",
   "scanQRCodeToPayMessage": "振込が完了したら、「振込完了を確認」ボタンを押してください。システムが取引を確認します！",
   "confirmScanQRToPay": "振込完了を確認",
-  "saveQRCode": "QRコードを保存"
+  "saveQRCode": "QRコードを保存",
+  "nearby": "Gần bạn"
 }

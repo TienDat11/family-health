@@ -540,5 +540,6 @@
   "scanQRCodeMessage": "Scan the QR code to pay for the order",
   "scanQRCodeToPayMessage": "After successfully transferring the amount, please click Confirm Transfer. The system will verify and confirm your transaction!",
   "confirmScanQRToPay": "Confirm Transfer",
-  "saveQRCode": "Save QR Code"
+  "saveQRCode": "Save QR Code",
+  "nearby": "Gần bạn"
 }

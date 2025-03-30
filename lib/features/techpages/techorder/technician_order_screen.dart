@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/feature_locator.dart';
-import 'package:glasses/features/pages/orders/widgets/order_search_widget.dart';
+import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
@@ -47,7 +47,7 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
       body: Column(
         children: [
           SizedBox(height: UISizes.height.h8),
-          OrderSearchWidget(
+          FilterSearchWidget(
             onFilterPressed: onTechnicianFilterPressed,
           ),
           BlocSelector<TechnicianOrderBloc, TechnicianOrderState, OrderStatus>(
