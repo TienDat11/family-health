@@ -34,12 +34,14 @@ class _HistoriesTransactionScreenState
             onFilterPressed: () {},
           ),
           TabBarWidget(
+            type: TabBarType.fixed,
             tabItems: TransactionTab.values,
             selected: TransactionTab.allHistoryTransactions,
             onChanged: (newValue) {},
           ),
           Expanded(
             child: ListView.separated(
+              padding: EdgeInsets.symmetric(vertical: UISizes.height.h16),
               itemBuilder: (context, index) {
                 return _buildMonthSection(
                   'Tháng 7/2024',
