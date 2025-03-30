@@ -153,6 +153,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "afterConfirmation": MessageLookupByLibrary.simpleMessage(
             "この注文を確定すると、同時刻の保留中の注文はキャンセルされます。確定しますか？"),
         "all": MessageLookupByLibrary.simpleMessage("すべて"),
+        "allHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("アカウントをお持ちですか？"),
         "amountToBePaid": MessageLookupByLibrary.simpleMessage("支払額："),
@@ -289,6 +291,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "delete": MessageLookupByLibrary.simpleMessage("削除"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("住所を削除"),
         "depositForPreOrder": m2,
+        "depositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền"),
         "depositMoney": MessageLookupByLibrary.simpleMessage("入金"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレットに入金"),
@@ -569,6 +573,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("再注文"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("発生した問題の詳細"),
+        "receiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền"),
         "received": MessageLookupByLibrary.simpleMessage("受信済み"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("受取アカウント："),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("ポイント交換"),
@@ -748,6 +754,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "wednesday": MessageLookupByLibrary.simpleMessage("水曜日"),
         "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("あなたは誰ですか？"),
+        "withdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("出金"),
         "withdrawToWallet": MessageLookupByLibrary.simpleMessage("ウォレットへ出金"),
         "withdrawalAmount": MessageLookupByLibrary.simpleMessage("出金額"),

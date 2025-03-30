@@ -161,6 +161,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "afterConfirmation": MessageLookupByLibrary.simpleMessage(
             "After confirming this order, all pending orders at the same time will be canceled. Are you sure you want to accept this order?"),
         "all": MessageLookupByLibrary.simpleMessage("All"),
+        "allHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
         "amountToBePaid":
@@ -334,6 +336,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "delete": MessageLookupByLibrary.simpleMessage("Delete"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("Delete Address"),
         "depositForPreOrder": m2,
+        "depositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền"),
         "depositMoney": MessageLookupByLibrary.simpleMessage("Deposit money"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage(
@@ -655,6 +659,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Details of the Issue"),
+        "receiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền"),
         "received": MessageLookupByLibrary.simpleMessage("Received"),
         "recipientAccount":
             MessageLookupByLibrary.simpleMessage("Recipient account:"),
@@ -875,6 +881,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
         "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
+        "withdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("Withdraw money"),
         "withdrawToWallet":
             MessageLookupByLibrary.simpleMessage("Withdraw to wallet"),

@@ -770,4 +770,8 @@ extension AppTexts on BuildContext {
   String get confirmScanQRToPay => S.of(this).confirmScanQRToPay;
   String get saveQRCode => S.of(this).saveQRCode;
   String get nearby => S.of(this).nearby;
+  String get allHistoryTransactions => S.of(this).allHistoryTransactions;
+  String get depositHistoryTransactions => S.of(this).depositHistoryTransactions;
+  String get withdrawHistoryTransactions => S.of(this).withdrawHistoryTransactions;
+  String get receiveHistoryTransactions => S.of(this).receiveHistoryTransactions;
 }

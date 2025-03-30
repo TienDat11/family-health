@@ -146,6 +146,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "afterConfirmation": MessageLookupByLibrary.simpleMessage(
             "确认订单后，所有同时段的待处理订单将被取消。您确定要接受此订单吗？"),
         "all": MessageLookupByLibrary.simpleMessage("全部"),
+        "allHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount": MessageLookupByLibrary.simpleMessage("已有账号？"),
         "amountToBePaid": MessageLookupByLibrary.simpleMessage("需支付金额："),
         "amountToDeposit": MessageLookupByLibrary.simpleMessage("存款金额"),
@@ -272,6 +274,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "delete": MessageLookupByLibrary.simpleMessage("删除"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("删除地址"),
         "depositForPreOrder": m2,
+        "depositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền"),
         "depositMoney": MessageLookupByLibrary.simpleMessage("存款"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage("存入 Family Health 钱包"),
@@ -531,6 +535,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("重新下单"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("问题详情"),
+        "receiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền"),
         "received": MessageLookupByLibrary.simpleMessage("已接收"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("收款账户："),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("兑换积分"),
@@ -698,6 +704,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "wednesday": MessageLookupByLibrary.simpleMessage("星期三"),
         "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("你是谁？"),
+        "withdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("提款"),
         "withdrawToWallet": MessageLookupByLibrary.simpleMessage("提现到钱包"),
         "withdrawalAmount": MessageLookupByLibrary.simpleMessage("提款金额"),

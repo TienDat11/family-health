@@ -4959,6 +4959,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Tất cả`
+  String get allHistoryTransactions {
+    return Intl.message(
+      'Tất cả',
+      name: 'allHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nạp tiền`
+  String get depositHistoryTransactions {
+    return Intl.message(
+      'Nạp tiền',
+      name: 'depositHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rút tiền`
+  String get withdrawHistoryTransactions {
+    return Intl.message(
+      'Rút tiền',
+      name: 'withdrawHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nhận tiền`
+  String get receiveHistoryTransactions {
+    return Intl.message(
+      'Nhận tiền',
+      name: 'receiveHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

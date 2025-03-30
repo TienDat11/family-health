@@ -149,6 +149,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "afterConfirmation": MessageLookupByLibrary.simpleMessage(
             "이 주문을 확인하면 동일한 시간대의 모든 대기 중인 주문이 취소됩니다. 계속하시겠습니까?"),
         "all": MessageLookupByLibrary.simpleMessage("전체"),
+        "allHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("이미 계정이 있으신가요?"),
         "amountToBePaid": MessageLookupByLibrary.simpleMessage("결제할 금액:"),
@@ -282,6 +284,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "delete": MessageLookupByLibrary.simpleMessage("삭제"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("주소 삭제"),
         "depositForPreOrder": m2,
+        "depositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền"),
         "depositMoney": MessageLookupByLibrary.simpleMessage("입금하기"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage("가족 건강 지갑에 돈 입금"),
@@ -560,6 +564,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("재주문"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("문제 상세 내용"),
+        "receiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền"),
         "received": MessageLookupByLibrary.simpleMessage("접수됨"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("수취인 계좌:"),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("포인트 사용"),
@@ -742,6 +748,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "wednesday": MessageLookupByLibrary.simpleMessage("수요일"),
         "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("당신은 누구입니까?"),
+        "withdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("출금"),
         "withdrawToWallet": MessageLookupByLibrary.simpleMessage("지갑으로 출금"),
         "withdrawalAmount": MessageLookupByLibrary.simpleMessage("출금 금액"),
