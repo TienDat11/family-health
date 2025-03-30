@@ -545,5 +545,11 @@
   "allHistoryTransactions": "Tất cả",
   "depositHistoryTransactions": "Nạp tiền",
   "withdrawHistoryTransactions": "Rút tiền",
-  "receiveHistoryTransactions": "Nhận tiền"
+  "receiveHistoryTransactions": "Nhận tiền",
+  "withdraw": "Thanh toán dịch vụ",
+  "deposit": "Nạp tiền vào ví",
+  "receive": "Nhận tiền hoa hồng",
+  "successTransaction": "Hoàn thành",
+  "failureTransaction": "Thất bại",
+  "pendingTransaction": "Đang xử lý"
 }

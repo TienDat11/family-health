@@ -1,7 +1,9 @@
 import 'package:auto_route/annotations.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_fonts.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -41,45 +43,37 @@ class _HistoriesTransactionScreenState
           ),
           Expanded(
             child: ListView.separated(
-              padding: EdgeInsets.symmetric(vertical: UISizes.height.h16),
               itemBuilder: (context, index) {
                 return _buildMonthSection(
                   'Tháng 7/2024',
                   [
                     _buildTransactionItem(
-                      icon: UISvgs.receiveCommission,
-                      title: "Nhận tiền hoa hồng",
                       time: "18:30 20/07/2024",
                       amount: "+100.00 VND",
-                      amountColor: UIColors.green500,
-                      status: "Hoàn Thành",
-                      statusColor: UIColors.green500,
+                      tradingType: TransactionHistoryType.receive,
+                      status: StatusTransactionHistoryType.successTransaction,
+                      context: context
                     ),
                     _buildTransactionItem(
-                        icon: UISvgs.addMoneyWallet,
-                        title: 'Nạp tiền vào ví',
                         time: "18:30 20/07/2024",
-                        amount: '+ 100.00 VND',
-                        amountColor: UIColors.green500,
-                        status: 'Đang xử lý',
-                        statusColor: UIColors.yellow500),
-                    _buildTransactionItem(
-                      icon: UISvgs.servicePayment,
-                      title: "Nạp tiền vào ví",
-                      time: "18:30 20/07/2024",
-                      amount: "-350.00 VND",
-                      amountColor: UIColors.red500,
-                      status: "Thất bại",
-                      statusColor: UIColors.red500,
+                        amount: "+100.00 VND",
+                        tradingType: TransactionHistoryType.deposit,
+                        status: StatusTransactionHistoryType.pendingTransaction,
+                        context: context
                     ),
                     _buildTransactionItem(
-                      icon: UISvgs.servicePayment,
-                      title: "Nhận tiền hoa hồng",
-                      time: "18:30 20/07/2024",
-                      amount: "-350.00 VND",
-                      amountColor: UIColors.red500,
-                      status: "Hoàn Thành",
-                      statusColor: UIColors.green500,
+                        time: "18:30 20/07/2024",
+                        amount: "-350.00 VND",
+                        tradingType: TransactionHistoryType.withdraw,
+                        status: StatusTransactionHistoryType.successTransaction,
+                        context: context
+                    ),
+                    _buildTransactionItem(
+                        time: "18:30 20/07/2024",
+                        amount: "-350.00 VND",
+                        tradingType: TransactionHistoryType.withdraw,
+                        status: StatusTransactionHistoryType.failureTransaction,
+                        context: context
                     ),
                   ],
                 );
@@ -98,11 +92,12 @@ class _HistoriesTransactionScreenState
   Widget _buildMonthSection(String monthTitle, List<Widget> transactions) {
     return Container(
       decoration: BoxDecoration(color: UIColors.white),
+      padding: EdgeInsets.all(UISizes.width.w16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.all(UISizes.width.w16),
+          Container(
+            padding: EdgeInsets.only(left: UISizes.width.w16),
             child: UIText(
               title: monthTitle,
               fontStyle: FontStyle.italic,
@@ -111,25 +106,74 @@ class _HistoriesTransactionScreenState
               fontWeight: FontWeight.w600,
             ),
           ),
-          Column(children: transactions),
+          SizedBox(height: UISizes.width.w16),
+          ListView.separated(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: transactions.length,
+            separatorBuilder: (context, index) =>
+                SizedBox(height: UISizes.width.w16),
+            itemBuilder: (context, index) => transactions[index],
+          ),
         ],
       ),
     );
   }
 
   Widget _buildTransactionItem({
-    required String icon,
-    required String title,
     required String time,
     required String amount,
-    required Color amountColor,
-    required String status,
-    required Color statusColor,
+    required TransactionHistoryType tradingType,
+    required StatusTransactionHistoryType status,
+    required BuildContext context,
   }) {
+    String icon;
+    String title;
+    switch (tradingType) {
+      case TransactionHistoryType.withdraw:
+        icon = UISvgs.servicePayment;
+        title = context.withdraw;
+        break;
+      case TransactionHistoryType.deposit:
+        icon = UISvgs.addMoneyWallet;
+        title = context.deposit;
+        break;
+      case TransactionHistoryType.receive:
+        icon = UISvgs.receiveCommission;
+        title = context.receive;
+        break;
+      default:
+        icon = '';
+        title = 'Không xác định';
+    }
+
+    Color amountColor;
+    Color statusColor;
+    String statusText;
+    switch (status) {
+      case StatusTransactionHistoryType.successTransaction:
+        amountColor = UIColors.green500;
+        statusColor = UIColors.green500;
+        statusText = context.successTransaction;
+        break;
+      case StatusTransactionHistoryType.pendingTransaction:
+        amountColor = UIColors.green500;
+        statusColor = UIColors.yellow500;
+        statusText = context.pendingTransaction;
+        break;
+      case StatusTransactionHistoryType.failureTransaction:
+        amountColor = UIColors.red500;
+        statusColor = UIColors.red500;
+        statusText = context.failureTransaction;
+        break;
+      default:
+        amountColor = UIColors.text;
+        statusColor = UIColors.text;
+        statusText = 'Không xác định';
+    }
+
     return Container(
-      margin: EdgeInsets.only(bottom: UISizes.square.r12),
-      padding: EdgeInsets.fromLTRB(
-          UISizes.width.w16, 0, UISizes.width.w16, UISizes.width.w16),
+      padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -137,12 +181,11 @@ class _HistoriesTransactionScreenState
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                width: 30,
+                width: 36,
                 height: 30,
-                alignment: Alignment.center,
+                alignment: Alignment.centerLeft,
                 child: SvgPicture.asset(icon, width: 24, height: 24),
               ),
-              SizedBox(width: UISizes.width.w12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -171,7 +214,7 @@ class _HistoriesTransactionScreenState
                 fontWeight: FontWeight.w600,
               ),
               UIText(
-                title: status,
+                title: statusText,
                 titleColor: statusColor,
                 titleSize: UISizes.font.sp12,
                 fontWeight: FontWeight.w400,

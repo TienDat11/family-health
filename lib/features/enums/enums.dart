@@ -18,3 +18,15 @@ enum TechnicianManagementType {
   wallet,
   statistic,
 }
+
+enum TransactionHistoryType  {
+  withdraw,
+  deposit,
+  receive
+}
+
+enum StatusTransactionHistoryType {
+  successTransaction,
+  failureTransaction,
+  pendingTransaction
+}
