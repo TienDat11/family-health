@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:glasses/domain/entities/service_list_entity.dart';
-import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
+import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
-import 'package:glasses/features/pages/vouchers/widgets/saving_voucher_list_page_view.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -12,10 +10,9 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/widgets/services/services.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
-import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/features/widgets/vouchers/vouchers.dart';
 
 class PointVoucherListPageView extends StatefulWidget {
   final VoucherListBloc bloc;
@@ -31,20 +28,6 @@ class PointVoucherListPageView extends StatefulWidget {
 }
 
 class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
-  // Scroll controller to detect end of the list
-  final ScrollController _scrollController = ScrollController();
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController.addListener(() {
-      final ScrollPosition position = _scrollController.position;
-      if (position.pixels >= position.maxScrollExtent - Constants.kThreshold) {
-        // widget.bloc.add(LoadMoreSinglePackageList());
-      }
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final isInitialLoading = context.select<VoucherListBloc, bool>(
@@ -67,8 +50,6 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
         itemCount: 10,
       );
     }
-
-    // return const SizedBox.shrink();
 
     return Column(
       children: [
@@ -140,8 +121,7 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
           ),
         ),
         SizedBox(height: UISizes.height.h18),
-        SizedBox(
-          height: 280,
+        Expanded(
           child: Container(
             decoration: BoxDecoration(
               color: UIColors.white,
@@ -161,37 +141,46 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const Expanded(
-                  child: SavingVoucherListContentChangePoint(),
-                ),
+                const Expanded(child: SavingVoucherListContentChangePoint()),
               ],
             ),
           ),
         ),
-        SizedBox(height: UISizes.height.h18),
-        _buildGuideline(context),
       ],
     );
+  }
+}
 
-    // return BlocSelector<ServiceListBloc, ServiceListState,
-    //     List<ServiceListEntity>>(
-    //   selector: (state) => state.packages,
-    //   builder: (_, packages) {
-    //     if (packages.isEmpty) {
-    //       return SinglePackageEmptyList(
-    //         onRefresh: widget.onSinglePackageRefresh,
-    //       );
-    //     }
-    //     return _buildSinglePackagePage(
-    //       onClicked: widget.onPackageClicked,
-    //       entities: PackageUtils.parseServiceRowList(entities: packages),
-    //     );
-    //   },
-    // );
+class SavingVoucherListContentChangePoint extends StatelessWidget {
+  const SavingVoucherListContentChangePoint({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
+      (b) => b.state.entities,
+    );
+
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.all(UISizes.square.r16),
+            separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+            itemBuilder: (_, idx) =>
+                const VoucherChoosenItem.exchangeVouchers(),
+            itemCount: entities.length,
+          ),
+          _buildGuideline(context),
+        ],
+      ),
+    );
   }
 
   Widget _buildGuideline(BuildContext context) {
     return Container(
+      margin: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       padding: EdgeInsets.all(UISizes.square.r16),
       width: double.maxFinite,
       decoration: BoxDecoration(
@@ -312,51 +301,6 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildSinglePackagePage({
-    required OnServiceItemClick? onClicked,
-    required List<ServiceListRowEntity> entities,
-  }) {
-    return ListView.separated(
-      controller: _scrollController,
-      padding: EdgeInsets.all(UISizes.square.r16),
-      separatorBuilder: (_, __) {
-        return SizedBox(height: UISizes.height.h12);
-      },
-      itemBuilder: (_, idx) {
-        if (idx == entities.length) {
-          // Last item: Load more indicator
-          return BlocSelector<ServiceListBloc, ServiceListState, bool>(
-            selector: (state) => state.hasPackageReachedEnd,
-            builder: (_, hasReachedEnd) {
-              if (!hasReachedEnd) {
-                return Row(children: [
-                  Flexible(
-                    child: LoadingSkeleton(
-                      height: UISizes.height.h196,
-                      width: double.infinity,
-                      borderRadius: UISizes.square.r16,
-                    ),
-                  ),
-                  SizedBox(width: UISizes.width.w12),
-                  Flexible(
-                    child: LoadingSkeleton(
-                      height: UISizes.height.h196,
-                      width: double.infinity,
-                      borderRadius: UISizes.square.r16,
-                    ),
-                  ),
-                ]);
-              } else {
-                return const SizedBox.shrink();
-              }
-            },
-          );
-        }
-      },
-      itemCount: entities.length,
     );
   }
 }

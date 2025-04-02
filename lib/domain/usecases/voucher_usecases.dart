@@ -15,3 +15,22 @@ class FetchVoucherListUseCase extends UseCase<List<VoucherEntity>> {
     return response.items.map((e) => e.toListEntity()).toList();
   }
 }
+
+class FetchVoucherDetailUseCase extends UseCaseParams<VoucherEntity, String> {
+  final VoucherRepository repository;
+
+  FetchVoucherDetailUseCase({required this.repository});
+
+  late String id;
+
+  @override
+  Future<VoucherEntity> exec() async {
+    final VoucherModel response = await repository.getVoucherBy(id: id);
+    return response.toListEntity(); //hoàng lỗi
+  }
+
+  @override
+  void setParams(String params) {
+    id = params;
+  }
+}

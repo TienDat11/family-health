@@ -310,6 +310,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<FetchVoucherDetailUseCase>(() {
+    return FetchVoucherDetailUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   // accumulate
   domainLocator.registerFactory<GetReferralCodeUseCase>(() {
     return GetReferralCodeUseCase(
