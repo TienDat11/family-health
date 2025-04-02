@@ -538,5 +538,15 @@
   "scanQRCodeToPayMessage": "Sau khi đã chuyển khoản thành công, vui lòng bấm Xác nhận đã chuyển khoản. Hệ thống sẽ kiểm tra và xác nhận giao dịch của bạn!",
   "confirmScanQRToPay": "Xác nhận đã chuyển khoản",
   "saveQRCode": "Lưu mã QR",
-  "nearby": "Gần bạn"
+  "nearby": "Gần bạn",
+  "allHistoryTransactions": "Tất cả",
+  "depositHistoryTransactions": "Nạp tiền",
+  "withdrawHistoryTransactions": "Rút tiền",
+  "receiveHistoryTransactions": "Nhận tiền",
+  "withdraw": "Thanh toán dịch vụ",
+  "deposit": "Nạp tiền vào ví",
+  "receive": "Nhận tiền hoa hồng",
+  "successTransaction": "Hoàn thành",
+  "failureTransaction": "Thất bại",
+  "pendingTransaction": "Đang xử lý"
 }

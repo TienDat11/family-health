@@ -4959,6 +4959,106 @@ class S {
       args: [],
     );
   }
+
+  /// `Tất cả`
+  String get allHistoryTransactions {
+    return Intl.message(
+      'Tất cả',
+      name: 'allHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nạp tiền`
+  String get depositHistoryTransactions {
+    return Intl.message(
+      'Nạp tiền',
+      name: 'depositHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rút tiền`
+  String get withdrawHistoryTransactions {
+    return Intl.message(
+      'Rút tiền',
+      name: 'withdrawHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nhận tiền`
+  String get receiveHistoryTransactions {
+    return Intl.message(
+      'Nhận tiền',
+      name: 'receiveHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thanh toán dịch vụ`
+  String get withdraw {
+    return Intl.message(
+      'Thanh toán dịch vụ',
+      name: 'withdraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nạp tiền vào ví`
+  String get deposit {
+    return Intl.message(
+      'Nạp tiền vào ví',
+      name: 'deposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nhận tiền hoa hồng`
+  String get receive {
+    return Intl.message(
+      'Nhận tiền hoa hồng',
+      name: 'receive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hoàn thành`
+  String get successTransaction {
+    return Intl.message(
+      'Hoàn thành',
+      name: 'successTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thất bại`
+  String get failureTransaction {
+    return Intl.message(
+      'Thất bại',
+      name: 'failureTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đang xử lý`
+  String get pendingTransaction {
+    return Intl.message(
+      'Đang xử lý',
+      name: 'pendingTransaction',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

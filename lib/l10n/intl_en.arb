@@ -541,5 +541,15 @@
   "scanQRCodeToPayMessage": "After successfully transferring the amount, please click Confirm Transfer. The system will verify and confirm your transaction!",
   "confirmScanQRToPay": "Confirm Transfer",
   "saveQRCode": "Save QR Code",
-  "nearby": "Gần bạn"
+  "nearby": "Gần bạn",
+  "allHistoryTransactions": "Tất cả",
+  "depositHistoryTransactions": "Nạp tiền",
+  "withdrawHistoryTransactions": "Rút tiền",
+  "receiveHistoryTransactions": "Nhận tiền",
+  "withdraw": "Thanh toán dịch vụ",
+  "deposit": "Nạp tiền vào ví",
+  "receive": "Nhận tiền hoa hồng",
+  "successTransaction": "Hoàn thành",
+  "failureTransaction": "Thất bại",
+  "pendingTransaction": "Đang xử lý"
 }

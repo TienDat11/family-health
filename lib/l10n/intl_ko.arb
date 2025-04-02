@@ -541,5 +541,15 @@
   "scanQRCodeToPayMessage": "송금이 완료된 후 '송금 완료 확인' 버튼을 눌러 주세요. 시스템이 거래를 확인합니다!",
   "confirmScanQRToPay": "송금 완료 확인",
   "saveQRCode": "QR 코드 저장",
-  "nearby": "Gần bạn"
+  "nearby": "Gần bạn",
+  "allHistoryTransactions": "Tất cả",
+  "depositHistoryTransactions": "Nạp tiền",
+  "withdrawHistoryTransactions": "Rút tiền",
+  "receiveHistoryTransactions": "Nhận tiền",
+  "withdraw": "Thanh toán dịch vụ",
+  "deposit": "Nạp tiền vào ví",
+  "receive": "Nhận tiền hoa hồng",
+  "successTransaction": "Hoàn thành",
+  "failureTransaction": "Thất bại",
+  "pendingTransaction": "Đang xử lý"
 }
