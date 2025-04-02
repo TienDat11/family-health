@@ -161,6 +161,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "afterConfirmation": MessageLookupByLibrary.simpleMessage(
             "After confirming this order, all pending orders at the same time will be canceled. Are you sure you want to accept this order?"),
         "all": MessageLookupByLibrary.simpleMessage("All"),
+        "allHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
         "amountToBePaid":
@@ -333,7 +335,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "defaultKey": MessageLookupByLibrary.simpleMessage("Default"),
         "delete": MessageLookupByLibrary.simpleMessage("Delete"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("Delete Address"),
+        "deposit": MessageLookupByLibrary.simpleMessage("Nạp tiền vào ví"),
         "depositForPreOrder": m2,
+        "depositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền"),
         "depositMoney": MessageLookupByLibrary.simpleMessage("Deposit money"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage(
@@ -394,6 +399,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Expiration date: 17/12/2024"),
         "extraProfileImages": m7,
         "failed": MessageLookupByLibrary.simpleMessage("Failed"),
+        "failureTransaction": MessageLookupByLibrary.simpleMessage("Thất bại"),
         "familyHealthPartner":
             MessageLookupByLibrary.simpleMessage("Family Health partner"),
         "familyHealthWallet":
@@ -483,6 +489,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage(
                 "Go to the redeem points for voucher page"),
+        "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- Do not upload virtual, inappropriate photos. The photo should clearly show your face, be sharp, and look professional."),
@@ -575,6 +582,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pending": MessageLookupByLibrary.simpleMessage("Pending"),
         "pendingConfirmation":
             MessageLookupByLibrary.simpleMessage("Pending confirmation"),
+        "pendingTransaction":
+            MessageLookupByLibrary.simpleMessage("Đang xử lý"),
         "percent": m19,
         "percent10DiscountForSelectedPackage":
             MessageLookupByLibrary.simpleMessage(
@@ -654,6 +663,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Details of the Issue"),
+        "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
+        "receiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền"),
         "received": MessageLookupByLibrary.simpleMessage("Received"),
         "recipientAccount":
             MessageLookupByLibrary.simpleMessage("Recipient account:"),
@@ -779,6 +791,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "statusValue": m35,
         "succeed": MessageLookupByLibrary.simpleMessage("Success"),
         "success": MessageLookupByLibrary.simpleMessage("Success!"),
+        "successTransaction":
+            MessageLookupByLibrary.simpleMessage("Hoàn thành"),
         "successfulCustomerReferrals": MessageLookupByLibrary.simpleMessage(
             "Successful customer referrals."),
         "successfulTechnicianReferrals": MessageLookupByLibrary.simpleMessage(
@@ -874,6 +888,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
         "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
+        "withdraw": MessageLookupByLibrary.simpleMessage("Thanh toán dịch vụ"),
+        "withdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("Withdraw money"),
         "withdrawToWallet":
             MessageLookupByLibrary.simpleMessage("Withdraw to wallet"),

@@ -540,5 +540,16 @@
   "scanQRCodeMessage": "扫描二维码支付订单",
   "scanQRCodeToPayMessage": "转账成功后，请点击“确认已转账”。系统将核实并确认您的交易！",
   "confirmScanQRToPay": "确认已转账",
-  "saveQRCode": "保存二维码"
+  "saveQRCode": "保存二维码",
+  "nearby": "Gần bạn",
+  "allHistoryTransactions": "Tất cả",
+  "depositHistoryTransactions": "Nạp tiền",
+  "withdrawHistoryTransactions": "Rút tiền",
+  "receiveHistoryTransactions": "Nhận tiền",
+  "withdraw": "Thanh toán dịch vụ",
+  "deposit": "Nạp tiền vào ví",
+  "receive": "Nhận tiền hoa hồng",
+  "successTransaction": "Hoàn thành",
+  "failureTransaction": "Thất bại",
+  "pendingTransaction": "Đang xử lý"
 }

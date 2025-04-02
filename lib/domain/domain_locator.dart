@@ -341,4 +341,10 @@ void setupDomainLocator() {
       storage: dataLocator(),
     );
   });
+
+  domainLocator.registerFactory<FetchExpertiseTechnicianListUseCase>(() {
+    return FetchExpertiseTechnicianListUseCase(
+      repository: dataLocator(),
+    );
+  });
 }

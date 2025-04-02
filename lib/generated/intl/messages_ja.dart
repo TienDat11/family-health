@@ -153,6 +153,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "afterConfirmation": MessageLookupByLibrary.simpleMessage(
             "この注文を確定すると、同時刻の保留中の注文はキャンセルされます。確定しますか？"),
         "all": MessageLookupByLibrary.simpleMessage("すべて"),
+        "allHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("アカウントをお持ちですか？"),
         "amountToBePaid": MessageLookupByLibrary.simpleMessage("支払額："),
@@ -288,7 +290,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "defaultKey": MessageLookupByLibrary.simpleMessage("デフォルト"),
         "delete": MessageLookupByLibrary.simpleMessage("削除"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("住所を削除"),
+        "deposit": MessageLookupByLibrary.simpleMessage("Nạp tiền vào ví"),
         "depositForPreOrder": m2,
+        "depositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền"),
         "depositMoney": MessageLookupByLibrary.simpleMessage("入金"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレットに入金"),
@@ -340,6 +345,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("有効期限: 2024/12/17"),
         "extraProfileImages": m7,
         "failed": MessageLookupByLibrary.simpleMessage("失敗"),
+        "failureTransaction": MessageLookupByLibrary.simpleMessage("Thất bại"),
         "familyHealthPartner":
             MessageLookupByLibrary.simpleMessage("ファミリーヘルスパートナー"),
         "familyHealthWallet":
@@ -417,6 +423,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "moreCustomers250Or": MessageLookupByLibrary.simpleMessage("250名以上の顧客"),
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage("ポイントをバウチャーに交換するページへ移動"),
+        "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新しいパスワード"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- 仮想や不適切な写真をアップロードしないでください。顔がはっきり写った鮮明でプロフェッショナルな写真を使用してください。"),
@@ -497,6 +504,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "penaltyAmount": MessageLookupByLibrary.simpleMessage("違約金："),
         "pending": MessageLookupByLibrary.simpleMessage("保留中"),
         "pendingConfirmation": MessageLookupByLibrary.simpleMessage("確認待ち"),
+        "pendingTransaction":
+            MessageLookupByLibrary.simpleMessage("Đang xử lý"),
         "percent": m19,
         "percent10DiscountForSelectedPackage":
             MessageLookupByLibrary.simpleMessage("選択したパッケージの10%割引"),
@@ -568,6 +577,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("再注文"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("発生した問題の詳細"),
+        "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
+        "receiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền"),
         "received": MessageLookupByLibrary.simpleMessage("受信済み"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("受取アカウント："),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("ポイント交換"),
@@ -671,6 +683,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "statusValue": m35,
         "succeed": MessageLookupByLibrary.simpleMessage("成功"),
         "success": MessageLookupByLibrary.simpleMessage("成功！"),
+        "successTransaction":
+            MessageLookupByLibrary.simpleMessage("Hoàn thành"),
         "successfulCustomerReferrals":
             MessageLookupByLibrary.simpleMessage("成功した顧客紹介"),
         "successfulTechnicianReferrals":
@@ -747,6 +761,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "wednesday": MessageLookupByLibrary.simpleMessage("水曜日"),
         "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("あなたは誰ですか？"),
+        "withdraw": MessageLookupByLibrary.simpleMessage("Thanh toán dịch vụ"),
+        "withdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("出金"),
         "withdrawToWallet": MessageLookupByLibrary.simpleMessage("ウォレットへ出金"),
         "withdrawalAmount": MessageLookupByLibrary.simpleMessage("出金額"),

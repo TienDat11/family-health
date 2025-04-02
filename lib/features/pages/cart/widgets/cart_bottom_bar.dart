@@ -39,6 +39,7 @@ class CartBottomBar extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: UIColors.white,
+        borderRadius: BorderRadius.circular(UISizes.square.r12),
         boxShadow: [
           BoxShadow(
             color: UIColors.black.withOpacity(0.04),
@@ -47,6 +48,7 @@ class CartBottomBar extends StatelessWidget {
           )
         ],
       ),
+
       child: Row(
         children: [
           Expanded(

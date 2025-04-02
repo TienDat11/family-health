@@ -97,4 +97,7 @@ class UISvgs {
   static const String ktvCccd = "assets/svgs/ktv_cccd.svg";
   static const String commission = "assets/svgs/commission.svg";
   static const String handMoneySvg = "assets/svgs/hand_money.svg";
+  static const String receiveCommission = "assets/svgs/receive_commission.svg";
+  static const String addMoneyWallet = "assets/svgs/add_money_wallet.svg";
+  static const String servicePayment = "assets/svgs/service_payment.svg";
 }
