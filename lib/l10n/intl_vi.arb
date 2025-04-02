@@ -130,7 +130,7 @@
   "takeReview": "Đánh giá",
   "status": "Trạng thái:",
   "all": "Tất cả",
-  "received": "Đã tiếp nhận",
+  "progress": "Đã tiếp nhận",
   "prepare": "Đang chuẩn bị",
   "inProgress": "Đang thực hiện",
   "completed": "Hoàn thành",
@@ -548,5 +548,6 @@
   "receive": "Nhận tiền hoa hồng",
   "successTransaction": "Hoàn thành",
   "failureTransaction": "Thất bại",
-  "pendingTransaction": "Đang xử lý"
+  "pendingTransaction": "Đang xử lý",
+  "tradingType": "Loại giao dịch"
 }

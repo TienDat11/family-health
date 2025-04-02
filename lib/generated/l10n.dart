@@ -5059,6 +5059,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Loại giao dịch`
+  String get tradingType {
+    return Intl.message(
+      'Loại giao dịch',
+      name: 'tradingType',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

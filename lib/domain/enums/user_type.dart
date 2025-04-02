@@ -67,3 +67,39 @@ enum TransactionTab with Localizable {
     }
   }
 }
+
+enum TransactionHistoryType with Localizable {
+  withdraw,
+  deposit,
+  receive;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case TransactionHistoryType.withdraw:
+        return context.withdraw;
+      case TransactionHistoryType.deposit:
+        return context.deposit;
+      case TransactionHistoryType.receive:
+        return context.receive;
+    }
+  }
+}
+
+enum StatusTransactionHistoryType with Localizable {
+  successTransaction,
+  failureTransaction,
+  pendingTransaction;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case StatusTransactionHistoryType.successTransaction:
+        return context.successTransaction;
+      case StatusTransactionHistoryType.failureTransaction:
+        return context.failureTransaction;
+      case StatusTransactionHistoryType.pendingTransaction:
+        return context.pendingTransaction;
+    }
+  }
+}

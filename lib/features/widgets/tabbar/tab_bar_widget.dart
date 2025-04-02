@@ -96,7 +96,7 @@ class _TabBarWidgetState<T> extends State<TabBarWidget> {
         height: UISizes.height.h42,
         padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
         child: Row(
-          children: widget.tabItems.asMap().entries.map((entry) {
+            children: widget.tabItems.asMap().entries.map((entry) {
             return Expanded(
               child: TabItem<T>(
                 key: _itemKeys[entry.key],

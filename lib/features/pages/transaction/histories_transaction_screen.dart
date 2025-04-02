@@ -3,13 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/enums/user_type.dart';
-import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
-import 'package:glasses/features/shared/ui_fonts.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/history_transaction_list_filter_dialog.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -34,7 +33,7 @@ class _HistoriesTransactionScreenState
       body: Column(
         children: <Widget>[
           FilterSearchWidget(
-            onFilterPressed: () {},
+            onFilterPressed: onOrderFilterPressed,
           ),
           TabBarWidget(
             type: TabBarType.fixed,
@@ -88,6 +87,12 @@ class _HistoriesTransactionScreenState
     );
   }
 
+  void onOrderFilterPressed() {
+    HistoryTransactionListFilterDialog()
+      ..initialize(context: context)
+      ..show();
+  }
+
   Widget _buildMonthSection(String monthTitle, List<Widget> transactions) {
     return Container(
       decoration: BoxDecoration(color: UIColors.white),
@@ -126,48 +131,38 @@ class _HistoriesTransactionScreenState
     required BuildContext context,
   }) {
     String icon;
-    String title;
     switch (tradingType) {
       case TransactionHistoryType.withdraw:
         icon = UISvgs.servicePayment;
-        title = context.withdraw;
         break;
       case TransactionHistoryType.deposit:
         icon = UISvgs.addMoneyWallet;
-        title = context.deposit;
         break;
       case TransactionHistoryType.receive:
         icon = UISvgs.receiveCommission;
-        title = context.receive;
         break;
       default:
         icon = '';
-        title = 'Không xác định';
     }
 
     Color amountColor;
     Color statusColor;
-    String statusText;
     switch (status) {
       case StatusTransactionHistoryType.successTransaction:
         amountColor = UIColors.green500;
         statusColor = UIColors.green500;
-        statusText = context.successTransaction;
         break;
       case StatusTransactionHistoryType.pendingTransaction:
         amountColor = UIColors.green500;
         statusColor = UIColors.yellow500;
-        statusText = context.pendingTransaction;
         break;
       case StatusTransactionHistoryType.failureTransaction:
         amountColor = UIColors.red500;
         statusColor = UIColors.red500;
-        statusText = context.failureTransaction;
         break;
       default:
         amountColor = UIColors.text;
         statusColor = UIColors.text;
-        statusText = 'Không xác định';
     }
 
     return Container(
@@ -188,7 +183,7 @@ class _HistoriesTransactionScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   UIText(
-                    title: title,
+                    title: tradingType.localized(context),
                     titleColor: UIColors.text,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
@@ -212,7 +207,7 @@ class _HistoriesTransactionScreenState
                 fontWeight: FontWeight.w600,
               ),
               UIText(
-                title: statusText,
+                title: status.localized(context),
                 titleColor: statusColor,
                 titleSize: UISizes.font.sp12,
                 fontWeight: FontWeight.w400,
