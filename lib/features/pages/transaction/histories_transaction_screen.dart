@@ -3,6 +3,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/features/enums/enums.dart';
+import 'package:glasses/features/pages/transaction/histories_transaction_item.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -40,7 +42,9 @@ class _HistoriesTransactionScreenState
             tabItems: TransactionTab.values,
             selected: currentValue,
             onChanged: (newValue) {
-              currentValue = newValue;
+              setState(() {
+                currentValue = newValue;
+              });
             },
           ),
           Expanded(
@@ -49,30 +53,34 @@ class _HistoriesTransactionScreenState
                 return _buildMonthSection(
                   'Tháng 7/2024',
                   [
-                    _buildTransactionItem(
-                        time: "18:30 20/07/2024",
-                        amount: "+100.00 VND",
-                        tradingType: TransactionHistoryType.receive,
-                        status: StatusTransactionHistoryType.successTransaction,
-                        context: context),
-                    _buildTransactionItem(
-                        time: "18:30 20/07/2024",
-                        amount: "+100.00 VND",
-                        tradingType: TransactionHistoryType.deposit,
-                        status: StatusTransactionHistoryType.pendingTransaction,
-                        context: context),
-                    _buildTransactionItem(
-                        time: "18:30 20/07/2024",
-                        amount: "-350.00 VND",
-                        tradingType: TransactionHistoryType.withdraw,
-                        status: StatusTransactionHistoryType.successTransaction,
-                        context: context),
-                    _buildTransactionItem(
-                        time: "18:30 20/07/2024",
-                        amount: "-350.00 VND",
-                        tradingType: TransactionHistoryType.withdraw,
-                        status: StatusTransactionHistoryType.failureTransaction,
-                        context: context),
+                    const HistoriesTransactionItem(
+                      time: "18:30 20/07/2024",
+                      amount: "+100.00 VND",
+                      tradingType: TransactionHistoryType.receive,
+                      status: StatusTransactionHistoryType.successTransaction,
+                      transactionCode: "#15321615562",
+                    ),
+                    const HistoriesTransactionItem(
+                      time: "18:30 20/07/2024",
+                      amount: "+100.00 VND",
+                      tradingType: TransactionHistoryType.deposit,
+                      status: StatusTransactionHistoryType.pendingTransaction,
+                      transactionCode: "#15321615562",
+                    ),
+                    const HistoriesTransactionItem(
+                      time: "18:30 20/07/2024",
+                      amount: "-350.00 VND",
+                      tradingType: TransactionHistoryType.withdraw,
+                      status: StatusTransactionHistoryType.successTransaction,
+                      transactionCode: "#15321615562",
+                    ),
+                    const HistoriesTransactionItem(
+                      time: "18:30 20/07/2024",
+                      amount: "-350.00 VND",
+                      tradingType: TransactionHistoryType.withdraw,
+                      status: StatusTransactionHistoryType.failureTransaction,
+                      transactionCode: "#15321615562",
+                    ),
                   ],
                 );
               },
@@ -117,102 +125,6 @@ class _HistoriesTransactionScreenState
             separatorBuilder: (context, index) =>
                 SizedBox(height: UISizes.width.w16),
             itemBuilder: (context, index) => transactions[index],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTransactionItem({
-    required String time,
-    required String amount,
-    required TransactionHistoryType tradingType,
-    required StatusTransactionHistoryType status,
-    required BuildContext context,
-  }) {
-    String icon;
-    switch (tradingType) {
-      case TransactionHistoryType.withdraw:
-        icon = UISvgs.servicePayment;
-        break;
-      case TransactionHistoryType.deposit:
-        icon = UISvgs.addMoneyWallet;
-        break;
-      case TransactionHistoryType.receive:
-        icon = UISvgs.receiveCommission;
-        break;
-      default:
-        icon = '';
-    }
-
-    Color amountColor;
-    Color statusColor;
-    switch (status) {
-      case StatusTransactionHistoryType.successTransaction:
-        amountColor = UIColors.green500;
-        statusColor = UIColors.green500;
-        break;
-      case StatusTransactionHistoryType.pendingTransaction:
-        amountColor = UIColors.green500;
-        statusColor = UIColors.yellow500;
-        break;
-      case StatusTransactionHistoryType.failureTransaction:
-        amountColor = UIColors.red500;
-        statusColor = UIColors.red500;
-        break;
-      default:
-        amountColor = UIColors.text;
-        statusColor = UIColors.text;
-    }
-
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 36,
-                height: 30,
-                alignment: Alignment.centerLeft,
-                child: SvgPicture.asset(icon, width: 24, height: 24),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  UIText(
-                    title: tradingType.localized(context),
-                    titleColor: UIColors.text,
-                    titleSize: UISizes.font.sp14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  UIText(
-                    title: time,
-                    titleColor: UIColors.title,
-                    titleSize: UISizes.font.sp12,
-                  ),
-                ],
-              ),
-            ],
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              UIText(
-                title: amount,
-                titleColor: amountColor,
-                titleSize: UISizes.font.sp14,
-                fontWeight: FontWeight.w600,
-              ),
-              UIText(
-                title: status.localized(context),
-                titleColor: statusColor,
-                titleSize: UISizes.font.sp12,
-                fontWeight: FontWeight.w400,
-              ),
-            ],
           ),
         ],
       ),

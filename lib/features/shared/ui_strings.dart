@@ -780,5 +780,6 @@ extension AppTexts on BuildContext {
   String get successTransaction => S.of(this).successTransaction;
   String get failureTransaction => S.of(this).failureTransaction;
   String get pendingTransaction => S.of(this).pendingTransaction;
+  String get successfullyTransaction => S.of(this).successfullyTransaction;
   String get tradingType => S.of(this).tradingType;
 }

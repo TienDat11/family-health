@@ -549,5 +549,6 @@
   "successTransaction": "Hoàn thành",
   "failureTransaction": "Thất bại",
   "pendingTransaction": "Đang xử lý",
+  "successfullyTransaction": "Giao dịch thành công",
   "tradingType": "Loại giao dịch"
 }
