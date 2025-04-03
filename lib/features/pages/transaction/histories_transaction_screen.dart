@@ -26,6 +26,7 @@ class HistoriesTransactionScreen extends StatefulWidget {
 
 class _HistoriesTransactionScreenState
     extends State<HistoriesTransactionScreen> {
+  TransactionTab currentValue = TransactionTab.allHistoryTransactions;
   @override
   Widget build(BuildContext context) {
     return BaseView(
@@ -38,8 +39,10 @@ class _HistoriesTransactionScreenState
           TabBarWidget(
             type: TabBarType.fixed,
             tabItems: TransactionTab.values,
-            selected: TransactionTab.allHistoryTransactions,
-            onChanged: (newValue) {},
+            selected: currentValue,
+            onChanged: (newValue) {
+              currentValue = newValue;
+            },
           ),
           Expanded(
             child: ListView.separated(
