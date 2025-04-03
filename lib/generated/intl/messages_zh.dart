@@ -673,6 +673,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalNetReceived": MessageLookupByLibrary.simpleMessage("总净收入"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("总支付金额"),
         "totalReferrals": MessageLookupByLibrary.simpleMessage("总推荐人数"),
+        "tradingType": MessageLookupByLibrary.simpleMessage("Loại giao dịch"),
         "transactionCode": MessageLookupByLibrary.simpleMessage("交易代码："),
         "transactionHistories": MessageLookupByLibrary.simpleMessage("交易记录"),
         "transactionHistory": MessageLookupByLibrary.simpleMessage("交易记录"),

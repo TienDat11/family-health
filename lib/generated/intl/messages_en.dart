@@ -836,6 +836,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalPrice": MessageLookupByLibrary.simpleMessage("Total Payment"),
         "totalReferrals":
             MessageLookupByLibrary.simpleMessage("Total referrals"),
+        "tradingType": MessageLookupByLibrary.simpleMessage("Loại giao dịch"),
         "transactionCode":
             MessageLookupByLibrary.simpleMessage("Transaction code:"),
         "transactionHistories":

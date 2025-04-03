@@ -551,5 +551,6 @@
   "receive": "Nhận tiền hoa hồng",
   "successTransaction": "Hoàn thành",
   "failureTransaction": "Thất bại",
-  "pendingTransaction": "Đang xử lý"
+  "pendingTransaction": "Đang xử lý",
+  "tradingType": "Loại giao dịch"
 }

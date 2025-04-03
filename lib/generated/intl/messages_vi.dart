@@ -664,7 +664,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
         "receiveHistoryTransactions":
             MessageLookupByLibrary.simpleMessage("Nhận tiền"),
-        "received": MessageLookupByLibrary.simpleMessage("Đã tiếp nhận"),
         "recipientAccount":
             MessageLookupByLibrary.simpleMessage("Tài khoản nhận:"),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("Đổi điểm"),
@@ -836,6 +835,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalPrice": MessageLookupByLibrary.simpleMessage("Tổng thanh toán"),
         "totalReferrals":
             MessageLookupByLibrary.simpleMessage("Tổng lượt giới thiệu"),
+        "tradingType": MessageLookupByLibrary.simpleMessage("Loại giao dịch"),
         "transactionCode":
             MessageLookupByLibrary.simpleMessage("Mã giao dịch:"),
         "transactionHistories":
