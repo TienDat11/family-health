@@ -585,6 +585,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "raffleNumber": MessageLookupByLibrary.simpleMessage("抽選番号:"),
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("再注文"),
+        "reason": MessageLookupByLibrary.simpleMessage("Vấn đề gặp phải"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("発生した問題の詳細"),
         "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
         "receiveHistoryTransactions":

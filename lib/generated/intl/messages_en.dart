@@ -670,6 +670,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "raffleNumber": MessageLookupByLibrary.simpleMessage("Raffle number:"),
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
+        "reason": MessageLookupByLibrary.simpleMessage("Vấn đề gặp phải"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Details of the Issue"),
         "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
