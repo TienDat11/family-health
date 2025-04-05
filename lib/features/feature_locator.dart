@@ -19,6 +19,7 @@ import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
+import 'package:glasses/features/pages/review/bloc/review_bloc.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
@@ -150,6 +151,12 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<ComboDetailBloc>(
     () => ComboDetailBloc(
       fetchCombo: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<ReviewBloc>(
+    () => ReviewBloc(
+      fetchOrderDetail: domainLocator(),
     ),
   );
 
