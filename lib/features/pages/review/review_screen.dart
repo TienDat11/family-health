@@ -83,11 +83,9 @@ class ReviewScreenContent extends StatelessWidget {
                 child: Wrap(
                   runSpacing: UISizes.square.r16,
                   children: [
-                    Column(
-                      children: (entity.services ?? []).map((e) {
-                        return ReviewItemWidget(entity: e);
-                      }).toList(),
-                    ),
+                    ...(entity.services ?? []).map((e) {
+                      return ReviewItemWidget(entity: e);
+                    }),
                     if (entity.combo != null) ...[
                       ReviewComboItemWidget(entity: entity),
                     ],
