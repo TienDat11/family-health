@@ -7,6 +7,7 @@ import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment/widgets/ui_payment_package_item.dart';
 import 'package:glasses/features/pages/review/bloc/review_bloc.dart';
+import 'package:glasses/features/pages/review/widgets/review_combo_item_widget.dart';
 import 'package:glasses/features/pages/review/widgets/review_item_widget.dart';
 import 'package:glasses/features/pages/review/widgets/review_screen_loading.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -79,13 +80,17 @@ class ReviewScreenContent extends StatelessWidget {
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(vertical: UISizes.square.r16),
-                child: Column(
+                child: Wrap(
+                  runSpacing: UISizes.square.r16,
                   children: [
                     Column(
                       children: (entity.services ?? []).map((e) {
                         return ReviewItemWidget(entity: e);
                       }).toList(),
                     ),
+                    if (entity.combo != null) ...[
+                      ReviewComboItemWidget(entity: entity),
+                    ],
                   ],
                 ),
               ),
