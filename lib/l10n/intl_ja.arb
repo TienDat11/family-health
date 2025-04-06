@@ -550,6 +550,7 @@
   "successTransaction": "Hoàn thành",
   "failureTransaction": "Thất bại",
   "pendingTransaction": "Đang xử lý",
+  "successfullyTransaction": "Giao dịch thành công",
   "tradingType": "Loại giao dịch",
   "unprofessional": "Kỹ thuật massage không chuyên nghiệp",
   "productNotOfGuaranteedQuality": "Sản phẩm sử dụng không đảm bảo chất lượng",

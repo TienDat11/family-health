@@ -806,6 +806,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Lượt giới thiệu khách hàng thành công."),
         "successfulTechnicianReferrals": MessageLookupByLibrary.simpleMessage(
             "Lượt giới thiệu kỹ thuật viên thành công."),
+        "successfullyTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("CN"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("Phụ thu"),
         "systemAllocation":

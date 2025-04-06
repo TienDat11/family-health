@@ -5060,6 +5060,16 @@ class S {
     );
   }
 
+  /// `Giao dịch thành công`
+  String get successfullyTransaction {
+    return Intl.message(
+      'Giao dịch thành công',
+      name: 'successfullyTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Loại giao dịch`
   String get tradingType {
     return Intl.message(

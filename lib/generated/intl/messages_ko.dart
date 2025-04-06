@@ -691,6 +691,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("성공적인 고객 추천."),
         "successfulTechnicianReferrals":
             MessageLookupByLibrary.simpleMessage("성공적인 기술자 추천."),
+        "successfullyTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("일요일"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("추가 요금"),
         "systemAllocation": MessageLookupByLibrary.simpleMessage("시스템 배정"),
