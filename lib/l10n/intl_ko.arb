@@ -552,5 +552,12 @@
   "successTransaction": "Hoàn thành",
   "failureTransaction": "Thất bại",
   "pendingTransaction": "Đang xử lý",
-  "tradingType": "Loại giao dịch"
+  "tradingType": "Loại giao dịch",
+  "unprofessional": "Kỹ thuật massage không chuyên nghiệp",
+  "productNotOfGuaranteedQuality": "Sản phẩm sử dụng không đảm bảo chất lượng",
+  "serviceTimeNotCorrect": "Thời gian thực hiện dịch vụ không đúng",
+  "notPerformAsAgreed": "Không thực hiện theo gói đã chọn",
+  "qualityOfService": "Chất lượng dịch vụ",
+  "detailOfIssues": "Chi tiết vấn đề gặp phải",
+  "issuesImage": "Hình ảnh vấn đề"
 }
