@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
+import 'package:glasses/features/pages/order-detail/widgets/order_detail_complain_widget.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -12,11 +13,17 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 class OrderDetailActionsWidget extends StatelessWidget {
+  final VoidCallback? onTakeReviewPressed;
   final VoidCallback? openCancelOrderDialog;
+  final VoidCallback? onComplainPressed;
+  final VoidCallback? onReOrderPressed;
 
   const OrderDetailActionsWidget({
     super.key,
     this.openCancelOrderDialog,
+    this.onTakeReviewPressed,
+    this.onComplainPressed,
+    this.onReOrderPressed,
   });
 
   @override
@@ -94,6 +101,54 @@ class OrderDetailActionsWidget extends StatelessWidget {
             )
           ],
         ),
+      );
+    }
+
+    if (entity.status != OrderStatus.completed) {
+      return Column(
+        children: [
+          OrderDetailComplainWidget(
+            onComplain: onComplainPressed,
+          ),
+          SizedBox(height: UISizes.height.h16),
+          Container(
+            margin: EdgeInsets.only(
+              top: UISizes.square.r12,
+              bottom: MediaQuery.of(context).padding.bottom,
+            ),
+            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+            child: Row(
+              children: [
+                Flexible(
+                  child: UIOutlinedButton(
+                    onPressed: onTakeReviewPressed,
+                    style: AppButtonStyle.primaryOutlineButtonStyle,
+                    isFullWidth: true,
+                    child: UIText(
+                      title: context.takeReview,
+                      titleColor: UIColors.primary,
+                      titleSize: UISizes.font.sp12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                SizedBox(width: UISizes.width.w16),
+                Flexible(
+                  child: UIFullFillButton(
+                    onPressed: onReOrderPressed,
+                    isFullWidth: true,
+                    backgroundColor: UIColors.primary,
+                    child: UIText(
+                      title: "Đặt lại",
+                      titleColor: UIColors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       );
     }
     // return Container(

@@ -5069,6 +5069,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Kỹ thuật massage không chuyên nghiệp`
+  String get unprofessional {
+    return Intl.message(
+      'Kỹ thuật massage không chuyên nghiệp',
+      name: 'unprofessional',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sản phẩm sử dụng không đảm bảo chất lượng`
+  String get productNotOfGuaranteedQuality {
+    return Intl.message(
+      'Sản phẩm sử dụng không đảm bảo chất lượng',
+      name: 'productNotOfGuaranteedQuality',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thời gian thực hiện dịch vụ không đúng`
+  String get serviceTimeNotCorrect {
+    return Intl.message(
+      'Thời gian thực hiện dịch vụ không đúng',
+      name: 'serviceTimeNotCorrect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Không thực hiện theo gói đã chọn`
+  String get notPerformAsAgreed {
+    return Intl.message(
+      'Không thực hiện theo gói đã chọn',
+      name: 'notPerformAsAgreed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chất lượng dịch vụ`
+  String get qualityOfService {
+    return Intl.message(
+      'Chất lượng dịch vụ',
+      name: 'qualityOfService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chi tiết vấn đề gặp phải`
+  String get detailOfIssues {
+    return Intl.message(
+      'Chi tiết vấn đề gặp phải',
+      name: 'detailOfIssues',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hình ảnh vấn đề`
+  String get issuesImage {
+    return Intl.message(
+      'Hình ảnh vấn đề',
+      name: 'issuesImage',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

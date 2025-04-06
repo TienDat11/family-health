@@ -103,3 +103,27 @@ enum StatusTransactionHistoryType with Localizable {
     }
   }
 }
+
+enum QualityOfServiceComplainType with Localizable {
+  unprofessional,
+  productNotOfGuaranteedQuality,
+  serviceTimeNotCorrect,
+  notPerformAsAgreed,
+  other;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case QualityOfServiceComplainType.unprofessional:
+        return context.unprofessional;
+      case QualityOfServiceComplainType.productNotOfGuaranteedQuality:
+        return context.productNotOfGuaranteedQuality;
+      case QualityOfServiceComplainType.serviceTimeNotCorrect:
+        return context.serviceTimeNotCorrect;
+      case QualityOfServiceComplainType.notPerformAsAgreed:
+        return context.notPerformAsAgreed;
+      case QualityOfServiceComplainType.other:
+        return context.other;
+    }
+  }
+}
