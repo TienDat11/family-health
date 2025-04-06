@@ -3,27 +3,32 @@ part of 'vouchers.dart';
 class VoucherItem extends StatelessWidget {
   final VoucherEntity? entity;
   final VoucherType type;
+  final VoidCallback? onItemPressed;
 
   const VoucherItem.discount({
     super.key,
     this.type = VoucherType.discount,
     this.entity,
+    this.onItemPressed,
   });
 
   const VoucherItem.lucky({
     super.key,
     this.type = VoucherType.lucky,
+    this.onItemPressed,
   }) : entity = null;
 
   const VoucherItem.preorder({
     super.key,
     this.type = VoucherType.preorder,
-    this.entity,
+    required this.entity,
+    this.onItemPressed,
   });
 
   const VoucherItem.free({
     super.key,
     this.type = VoucherType.free,
+    this.onItemPressed,
   }) : entity = null;
 
   @override
@@ -159,87 +164,91 @@ class VoucherItem extends StatelessWidget {
       );
     }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: UIColors.white,
-        borderRadius: BorderRadius.circular(UISizes.square.r12),
-        border: Border.all(color: UIColors.enableBorder),
-      ),
-      padding: EdgeInsets.all(UISizes.square.r12),
-      child: Row(
-        children: [
-          if (type == VoucherType.preorder)
-            Image.asset(
-              UIImages.discount,
-              height: UISizes.square.r40,
-              width: UISizes.square.r40,
-            ),
-          if (type == VoucherType.discount &&
-              type == VoucherType.lucky &&
-              type == VoucherType.free)
-            UIText(
-              title: context.percent(entity?.percent ?? 0),
-              titleSize: UISizes.font.sp20,
-              fontFamily: UIFonts.oswald,
-              fontWeight: FontWeight.w600,
-              titleColor: UIColors.green500,
-            ),
-          SizedBox(width: UISizes.width.w12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                UIText(
-                  title: entity?.name.capitalize() ?? Constants.kEmpty,
-                  titleSize: UISizes.font.sp14,
-                  titleColor: UIColors.green500,
-                  fontWeight: FontWeight.w600,
-                ),
-                SizedBox(height: UISizes.height.h4),
-                UIText(
-                  title: entity?.description ?? Constants.kEmpty,
-                  titleSize: UISizes.font.sp12,
-                  titleColor: UIColors.title,
-                  fontWeight: FontWeight.w400,
-                ),
-                SizedBox(height: UISizes.height.h8),
-                Row(
-                  children: [
-                    SizedBox(
-                      width: UISizes.square.r16,
-                      height: UISizes.square.r16,
-                      child: SvgPicture.asset(
-                        UISvgs.timerSvg,
-                        colorFilter: ColorFilter.mode(
-                          UIColors.title,
-                          BlendMode.srcIn,
+    //voucher details
+    return GestureDetector(
+      onTap: onItemPressed,
+      child: Container(
+        decoration: BoxDecoration(
+          color: UIColors.white,
+          borderRadius: BorderRadius.circular(UISizes.square.r12),
+          border: Border.all(color: UIColors.enableBorder),
+        ),
+        padding: EdgeInsets.all(UISizes.square.r12),
+        child: Row(
+          children: [
+            if (type == VoucherType.preorder)
+              Image.asset(
+                UIImages.discount,
+                height: UISizes.square.r40,
+                width: UISizes.square.r40,
+              ),
+            if (type == VoucherType.discount &&
+                type == VoucherType.lucky &&
+                type == VoucherType.free)
+              UIText(
+                title: context.percent(entity?.percent ?? 0),
+                titleSize: UISizes.font.sp20,
+                fontFamily: UIFonts.oswald,
+                fontWeight: FontWeight.w600,
+                titleColor: UIColors.green500,
+              ),
+            SizedBox(width: UISizes.width.w12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  UIText(
+                    title: entity?.name.capitalize() ?? Constants.kEmpty,
+                    titleSize: UISizes.font.sp14,
+                    titleColor: UIColors.green500,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  SizedBox(height: UISizes.height.h4),
+                  UIText(
+                    title: entity?.description ?? Constants.kEmpty,
+                    titleSize: UISizes.font.sp12,
+                    titleColor: UIColors.title,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  SizedBox(height: UISizes.height.h8),
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: UISizes.square.r16,
+                        height: UISizes.square.r16,
+                        child: SvgPicture.asset(
+                          UISvgs.timerSvg,
+                          colorFilter: ColorFilter.mode(
+                            UIColors.title,
+                            BlendMode.srcIn,
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(width: UISizes.width.w4),
-                    UIText(
-                      title: context.expirationDate17122024,
-                      titleSize: UISizes.font.sp12,
-                      titleColor: UIColors.title,
-                      fontStyle: FontStyle.italic,
-                      fontWeight: FontWeight.w400,
-                    ),
-                    const Spacer(),
-                    GestureDetector(
-                      onTap: () {},
-                      child: UIText(
-                        title: context.useNow,
+                      SizedBox(width: UISizes.width.w4),
+                      UIText(
+                        title: context.expirationDate17122024,
                         titleSize: UISizes.font.sp12,
-                        titleColor: UIColors.primary,
-                        fontWeight: FontWeight.w600,
+                        titleColor: UIColors.title,
+                        fontStyle: FontStyle.italic,
+                        fontWeight: FontWeight.w400,
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      const Spacer(),
+                      GestureDetector(
+                        onTap: () {},
+                        child: UIText(
+                          title: context.useNow,
+                          titleSize: UISizes.font.sp12,
+                          titleColor: UIColors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -146,6 +146,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "afterConfirmation": MessageLookupByLibrary.simpleMessage(
             "确认订单后，所有同时段的待处理订单将被取消。您确定要接受此订单吗？"),
         "all": MessageLookupByLibrary.simpleMessage("全部"),
+        "allHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount": MessageLookupByLibrary.simpleMessage("已有账号？"),
         "amountToBePaid": MessageLookupByLibrary.simpleMessage("需支付金额："),
         "amountToDeposit": MessageLookupByLibrary.simpleMessage("存款金额"),
@@ -271,7 +273,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "defaultKey": MessageLookupByLibrary.simpleMessage("默认"),
         "delete": MessageLookupByLibrary.simpleMessage("删除"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("删除地址"),
+        "deposit": MessageLookupByLibrary.simpleMessage("Nạp tiền vào ví"),
         "depositForPreOrder": m2,
+        "depositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền"),
         "depositMoney": MessageLookupByLibrary.simpleMessage("存款"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage("存入 Family Health 钱包"),
@@ -280,6 +285,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("存款支付成功！"),
         "description": MessageLookupByLibrary.simpleMessage("描述"),
+        "detailOfIssues":
+            MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
         "details": MessageLookupByLibrary.simpleMessage("详情"),
         "didNotReceiveTheOTPCode":
             MessageLookupByLibrary.simpleMessage("未收到 OTP 代码？"),
@@ -318,6 +325,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("有效期至：17/12/2024"),
         "extraProfileImages": m7,
         "failed": MessageLookupByLibrary.simpleMessage("失败"),
+        "failureTransaction": MessageLookupByLibrary.simpleMessage("Thất bại"),
         "familyHealthPartner":
             MessageLookupByLibrary.simpleMessage("Family Health 合作伙伴"),
         "familyHealthWallet": MessageLookupByLibrary.simpleMessage("家庭健康钱包"),
@@ -361,6 +369,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "密码必须至少包含 8 个字符，包括大写字母、数字和特殊字符。"),
         "invalidPhone": MessageLookupByLibrary.simpleMessage("无效的电话号码，请重新输入。"),
         "inviteSuccessful": MessageLookupByLibrary.simpleMessage("邀请成功"),
+        "issuesImage": MessageLookupByLibrary.simpleMessage("Hình ảnh vấn đề"),
         "latest": MessageLookupByLibrary.simpleMessage("最新"),
         "leaveGroup": MessageLookupByLibrary.simpleMessage("退出群组"),
         "liveStreamingPlatform": MessageLookupByLibrary.simpleMessage("直播平台"),
@@ -393,6 +402,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notHaveAddressNPleaseAddNewOne":
             MessageLookupByLibrary.simpleMessage("您尚未添加地址。\n请添加新地址！"),
         "notPaid": MessageLookupByLibrary.simpleMessage("未支付"),
+        "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
+            "Không thực hiện theo gói đã chọn"),
         "note": MessageLookupByLibrary.simpleMessage("注意："),
         "noteOne":
             MessageLookupByLibrary.simpleMessage("请勿上传暴露的照片。图片应清晰、光线充足且专业。"),
@@ -464,6 +475,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "penaltyAmount": MessageLookupByLibrary.simpleMessage("罚款金额："),
         "pending": MessageLookupByLibrary.simpleMessage("待处理"),
         "pendingConfirmation": MessageLookupByLibrary.simpleMessage("待确认"),
+        "pendingTransaction":
+            MessageLookupByLibrary.simpleMessage("Đang xử lý"),
         "percent": m19,
         "percent10DiscountForSelectedPackage":
             MessageLookupByLibrary.simpleMessage("选定套餐 10% 折扣"),
@@ -509,6 +522,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "prepare": MessageLookupByLibrary.simpleMessage("准备中"),
         "priceList": MessageLookupByLibrary.simpleMessage("价格表"),
         "processing": MessageLookupByLibrary.simpleMessage("处理中"),
+        "productNotOfGuaranteedQuality": MessageLookupByLibrary.simpleMessage(
+            "Sản phẩm sử dụng không đảm bảo chất lượng"),
         "profile": MessageLookupByLibrary.simpleMessage("个人资料"),
         "profilePicture": MessageLookupByLibrary.simpleMessage("头像"),
         "programDuration": MessageLookupByLibrary.simpleMessage("活动持续时间"),
@@ -525,12 +540,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "q7km": MessageLookupByLibrary.simpleMessage("*7公里*"),
         "qrCode": MessageLookupByLibrary.simpleMessage("二维码"),
         "qrCodeManagement": MessageLookupByLibrary.simpleMessage("个人二维码管理"),
+        "qualityOfService":
+            MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
         "quantity": m24,
         "quantityFormatted": m25,
         "raffleNumber": MessageLookupByLibrary.simpleMessage("抽奖编号："),
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("重新下单"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("问题详情"),
+        "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
+        "receiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền"),
         "received": MessageLookupByLibrary.simpleMessage("已接收"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("收款账户："),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("兑换积分"),
@@ -603,6 +623,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "servicePrice": MessageLookupByLibrary.simpleMessage("服务总费用"),
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("服务注册失败，请重试！"),
+        "serviceTimeNotCorrect": MessageLookupByLibrary.simpleMessage(
+            "Thời gian thực hiện dịch vụ không đúng"),
         "serviceUsedTime": MessageLookupByLibrary.simpleMessage("服务使用时间"),
         "services": MessageLookupByLibrary.simpleMessage("服务"),
         "servicesInPackage": MessageLookupByLibrary.simpleMessage("套餐内的服务"),
@@ -627,10 +649,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "statusValue": m35,
         "succeed": MessageLookupByLibrary.simpleMessage("成功"),
         "success": MessageLookupByLibrary.simpleMessage("成功！"),
+        "successTransaction":
+            MessageLookupByLibrary.simpleMessage("Hoàn thành"),
         "successfulCustomerReferrals":
             MessageLookupByLibrary.simpleMessage("成功推荐客户。"),
         "successfulTechnicianReferrals":
             MessageLookupByLibrary.simpleMessage("成功推荐技术人员。"),
+        "successfullyTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("星期日"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("附加费用"),
         "systemAllocation": MessageLookupByLibrary.simpleMessage("系统分配"),
@@ -660,6 +686,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalNetReceived": MessageLookupByLibrary.simpleMessage("总净收入"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("总支付金额"),
         "totalReferrals": MessageLookupByLibrary.simpleMessage("总推荐人数"),
+        "tradingType": MessageLookupByLibrary.simpleMessage("Loại giao dịch"),
         "transactionCode": MessageLookupByLibrary.simpleMessage("交易代码："),
         "transactionHistories": MessageLookupByLibrary.simpleMessage("交易记录"),
         "transactionHistory": MessageLookupByLibrary.simpleMessage("交易记录"),
@@ -667,6 +694,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "transactionSuccessful": MessageLookupByLibrary.simpleMessage("交易成功"),
         "tuesday": MessageLookupByLibrary.simpleMessage("星期二"),
         "turn": MessageLookupByLibrary.simpleMessage("次"),
+        "unprofessional": MessageLookupByLibrary.simpleMessage(
+            "Kỹ thuật massage không chuyên nghiệp"),
         "updateCartMessage": m36,
         "updateInformationFailed":
             MessageLookupByLibrary.simpleMessage("更新信息失败"),
@@ -698,6 +727,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "wednesday": MessageLookupByLibrary.simpleMessage("星期三"),
         "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("你是谁？"),
+        "withdraw": MessageLookupByLibrary.simpleMessage("Thanh toán dịch vụ"),
+        "withdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("提款"),
         "withdrawToWallet": MessageLookupByLibrary.simpleMessage("提现到钱包"),
         "withdrawalAmount": MessageLookupByLibrary.simpleMessage("提款金额"),

@@ -1,7 +1,8 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
-import 'package:glasses/domain/enums/order_status.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_actions_widget.dart';
@@ -74,9 +75,8 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
             SizedBox(height: UISizes.height.h16),
             const OrderDetailPaymentDetail(),
             SizedBox(height: UISizes.height.h16),
-            // const OrderDetailComplainWidget(),
-            // SizedBox(height: UISizes.height.h16),
             OrderDetailActionsWidget(
+              onComplainPressed: onComplainPressed,
               openCancelOrderDialog: openCancelOrderDialog,
             ),
             SizedBox(height: UISizes.height.h16),
@@ -84,6 +84,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
         ),
       ),
     );
+  }
+
+  void onComplainPressed() {
+    context.router.push(ComplainRoute(orderId: widget.id));
   }
 
   @override

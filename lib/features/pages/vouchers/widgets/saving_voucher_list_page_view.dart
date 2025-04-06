@@ -1,8 +1,10 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -14,7 +16,7 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/features/widgets/vouchers/vouchers.dart';
-import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class SavingVoucherListPageView extends StatefulWidget {
   final VoucherListBloc bloc;
@@ -30,20 +32,6 @@ class SavingVoucherListPageView extends StatefulWidget {
 }
 
 class _SavingVoucherListPageViewState extends State<SavingVoucherListPageView> {
-  // Scroll controller to detect end of the list
-  final ScrollController _scrollController = ScrollController();
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController.addListener(() {
-      final ScrollPosition position = _scrollController.position;
-      if (position.pixels >= position.maxScrollExtent - Constants.kThreshold) {
-        // widget.bloc.add(LoadMoreSinglePackageList());
-      }
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -87,24 +75,73 @@ class _SavingVoucherListPageViewState extends State<SavingVoucherListPageView> {
             ],
           ),
         ),
-        SizedBox(height: UISizes.height.h18),
-        SizedBox(
-          height: 248,
-          child: Container(
-            decoration: BoxDecoration(
-              color: UIColors.white,
-            ),
-            child: const SavingVoucherListContent(),
-          ),
-        ),
-        SizedBox(height: UISizes.height.h18),
-        _buildGuideline(context),
+        const SavingVoucherListContent(),
       ],
+    );
+  }
+}
+
+class SavingVoucherListContent extends StatelessWidget {
+  const SavingVoucherListContent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isInitialLoading = context.select<VoucherListBloc, bool>(
+      (b) => b.state.isInitialLoading,
+    );
+
+    if (isInitialLoading) {
+      return ListView.separated(
+        padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+        itemBuilder: (_, idx) {
+          return LoadingSkeleton(
+            height: UISizes.height.h86,
+            width: double.infinity,
+            borderRadius: UISizes.square.r12,
+          );
+        },
+        itemCount: 10,
+      );
+    }
+
+    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
+      (b) => b.state.entities,
+    );
+
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            ListView.separated(
+              padding: EdgeInsets.all(UISizes.square.r16),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+              itemBuilder: (_, idx) {
+                final entity = entities.elementAt(idx);
+                return VoucherItem.preorder(
+                  entity: entity,
+                  onItemPressed: () {
+                    LogUtils.d("VouchersDetailsRoute");
+                    context.router.push(VouchersDetailsRoute(id: entity.id));
+                  },
+                );
+              },
+              itemCount: entities.length,
+            ),
+            _buildGuideline(context),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _buildGuideline(BuildContext context) {
     return Container(
+      margin: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       padding: EdgeInsets.all(UISizes.square.r16),
       width: double.maxFinite,
       decoration: BoxDecoration(
@@ -225,73 +262,6 @@ class _SavingVoucherListPageViewState extends State<SavingVoucherListPageView> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class SavingVoucherListContent extends StatelessWidget {
-  const SavingVoucherListContent({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final isInitialLoading = context.select<VoucherListBloc, bool>(
-      (b) => b.state.isInitialLoading,
-    );
-
-    if (isInitialLoading) {
-      return ListView.separated(
-        padding: EdgeInsets.all(UISizes.square.r16),
-        separatorBuilder: (_, __) {
-          return SizedBox(height: UISizes.height.h12);
-        },
-        itemBuilder: (_, idx) {
-          return LoadingSkeleton(
-            height: UISizes.height.h86,
-            width: double.infinity,
-            borderRadius: UISizes.square.r12,
-          );
-        },
-        itemCount: 10,
-      );
-    }
-
-    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
-      (b) => b.state.entities,
-    );
-
-    return ListView.separated(
-      padding: EdgeInsets.all(UISizes.square.r16),
-      separatorBuilder: (_, __) {
-        return SizedBox(height: UISizes.height.h12);
-      },
-      itemBuilder: (_, idx) {
-        return VoucherItem.preorder(
-          entity: entities.elementAt(idx),
-        );
-      },
-      itemCount: entities.length,
-    );
-  }
-}
-
-class SavingVoucherListContentChangePoint extends StatelessWidget {
-  const SavingVoucherListContentChangePoint({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
-      (b) => b.state.entities,
-    );
-
-    return ListView.separated(
-      padding: EdgeInsets.all(UISizes.square.r16),
-      separatorBuilder: (_, __) {
-        return SizedBox(height: UISizes.height.h12);
-      },
-      itemBuilder: (_, idx) {
-        return const VoucherChoosenItem.exchangeVouchers();
-      },
-      itemCount: entities.length,
     );
   }
 }

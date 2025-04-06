@@ -149,6 +149,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "afterConfirmation": MessageLookupByLibrary.simpleMessage(
             "이 주문을 확인하면 동일한 시간대의 모든 대기 중인 주문이 취소됩니다. 계속하시겠습니까?"),
         "all": MessageLookupByLibrary.simpleMessage("전체"),
+        "allHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("이미 계정이 있으신가요?"),
         "amountToBePaid": MessageLookupByLibrary.simpleMessage("결제할 금액:"),
@@ -281,7 +283,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "defaultKey": MessageLookupByLibrary.simpleMessage("기본"),
         "delete": MessageLookupByLibrary.simpleMessage("삭제"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("주소 삭제"),
+        "deposit": MessageLookupByLibrary.simpleMessage("Nạp tiền vào ví"),
         "depositForPreOrder": m2,
+        "depositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền"),
         "depositMoney": MessageLookupByLibrary.simpleMessage("입금하기"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage("가족 건강 지갑에 돈 입금"),
@@ -291,6 +296,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("입금 결제가 성공적으로 완료되었습니다!"),
         "description": MessageLookupByLibrary.simpleMessage("설명"),
+        "detailOfIssues":
+            MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
         "details": MessageLookupByLibrary.simpleMessage("세부 정보"),
         "didNotReceiveTheOTPCode":
             MessageLookupByLibrary.simpleMessage("OTP 코드를 받지 못하셨나요?"),
@@ -332,6 +339,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("유효기간: 2024년 12월 17일"),
         "extraProfileImages": m7,
         "failed": MessageLookupByLibrary.simpleMessage("실패"),
+        "failureTransaction": MessageLookupByLibrary.simpleMessage("Thất bại"),
         "familyHealthPartner":
             MessageLookupByLibrary.simpleMessage("패밀리 헬스 파트너"),
         "familyHealthWallet":
@@ -382,6 +390,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "invalidPhone":
             MessageLookupByLibrary.simpleMessage("잘못된 전화번호입니다. 다시 입력해주세요."),
         "inviteSuccessful": MessageLookupByLibrary.simpleMessage("초대 성공"),
+        "issuesImage": MessageLookupByLibrary.simpleMessage("Hình ảnh vấn đề"),
         "latest": MessageLookupByLibrary.simpleMessage("최신"),
         "leaveGroup": MessageLookupByLibrary.simpleMessage("그룹 나가기"),
         "liveStreamingPlatform":
@@ -417,6 +426,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
             "등록된 주소가 없습니다.\n새로운 주소를 추가해 주세요!"),
         "notPaid": MessageLookupByLibrary.simpleMessage("미결제"),
+        "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
+            "Không thực hiện theo gói đã chọn"),
         "note": MessageLookupByLibrary.simpleMessage("참고:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "노출이 심한 사진을 업로드하지 마세요. 사진은 선명하고 밝으며 전문적이어야 합니다."),
@@ -490,6 +501,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "penaltyAmount": MessageLookupByLibrary.simpleMessage("위약금: "),
         "pending": MessageLookupByLibrary.simpleMessage("보류 중"),
         "pendingConfirmation": MessageLookupByLibrary.simpleMessage("확인 대기 중"),
+        "pendingTransaction":
+            MessageLookupByLibrary.simpleMessage("Đang xử lý"),
         "percent": m19,
         "percent10DiscountForSelectedPackage":
             MessageLookupByLibrary.simpleMessage("선택한 패키지 10% 할인"),
@@ -538,6 +551,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "prepare": MessageLookupByLibrary.simpleMessage("준비 중"),
         "priceList": MessageLookupByLibrary.simpleMessage("가격표"),
         "processing": MessageLookupByLibrary.simpleMessage("처리 중"),
+        "productNotOfGuaranteedQuality": MessageLookupByLibrary.simpleMessage(
+            "Sản phẩm sử dụng không đảm bảo chất lượng"),
         "profile": MessageLookupByLibrary.simpleMessage("프로필"),
         "profilePicture": MessageLookupByLibrary.simpleMessage("프로필 사진"),
         "programDuration": MessageLookupByLibrary.simpleMessage("프로그램 기간"),
@@ -554,12 +569,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "q7km": MessageLookupByLibrary.simpleMessage("*7km*"),
         "qrCode": MessageLookupByLibrary.simpleMessage("QR 코드"),
         "qrCodeManagement": MessageLookupByLibrary.simpleMessage("개인 QR 코드 관리"),
+        "qualityOfService":
+            MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
         "quantity": m24,
         "quantityFormatted": m25,
         "raffleNumber": MessageLookupByLibrary.simpleMessage("추첨 번호:"),
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("재주문"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("문제 상세 내용"),
+        "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
+        "receiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền"),
         "received": MessageLookupByLibrary.simpleMessage("접수됨"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("수취인 계좌:"),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("포인트 사용"),
@@ -637,6 +657,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "servicePrice": MessageLookupByLibrary.simpleMessage("총 서비스 요금"),
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("서비스 등록 실패. 다시 시도하세요!"),
+        "serviceTimeNotCorrect": MessageLookupByLibrary.simpleMessage(
+            "Thời gian thực hiện dịch vụ không đúng"),
         "serviceUsedTime": MessageLookupByLibrary.simpleMessage("서비스 이용 시간"),
         "services": MessageLookupByLibrary.simpleMessage("서비스"),
         "servicesInPackage": MessageLookupByLibrary.simpleMessage("패키지 내 서비스"),
@@ -663,10 +685,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "statusValue": m35,
         "succeed": MessageLookupByLibrary.simpleMessage("성공"),
         "success": MessageLookupByLibrary.simpleMessage("성공!"),
+        "successTransaction":
+            MessageLookupByLibrary.simpleMessage("Hoàn thành"),
         "successfulCustomerReferrals":
             MessageLookupByLibrary.simpleMessage("성공적인 고객 추천."),
         "successfulTechnicianReferrals":
             MessageLookupByLibrary.simpleMessage("성공적인 기술자 추천."),
+        "successfullyTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("일요일"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("추가 요금"),
         "systemAllocation": MessageLookupByLibrary.simpleMessage("시스템 배정"),
@@ -700,6 +726,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalNetReceived": MessageLookupByLibrary.simpleMessage("총 순수익"),
         "totalPrice": MessageLookupByLibrary.simpleMessage("총 결제 금액"),
         "totalReferrals": MessageLookupByLibrary.simpleMessage("총 추천 수"),
+        "tradingType": MessageLookupByLibrary.simpleMessage("Loại giao dịch"),
         "transactionCode": MessageLookupByLibrary.simpleMessage("거래 코드:"),
         "transactionHistories": MessageLookupByLibrary.simpleMessage("거래 내역"),
         "transactionHistory": MessageLookupByLibrary.simpleMessage("거래 내역"),
@@ -707,6 +734,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "transactionSuccessful": MessageLookupByLibrary.simpleMessage("거래 성공"),
         "tuesday": MessageLookupByLibrary.simpleMessage("화요일"),
         "turn": MessageLookupByLibrary.simpleMessage("회차"),
+        "unprofessional": MessageLookupByLibrary.simpleMessage(
+            "Kỹ thuật massage không chuyên nghiệp"),
         "updateCartMessage": m36,
         "updateInformationFailed":
             MessageLookupByLibrary.simpleMessage("정보 업데이트 실패"),
@@ -742,6 +771,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "wednesday": MessageLookupByLibrary.simpleMessage("수요일"),
         "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("당신은 누구입니까?"),
+        "withdraw": MessageLookupByLibrary.simpleMessage("Thanh toán dịch vụ"),
+        "withdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("출금"),
         "withdrawToWallet": MessageLookupByLibrary.simpleMessage("지갑으로 출금"),
         "withdrawalAmount": MessageLookupByLibrary.simpleMessage("출금 금액"),
