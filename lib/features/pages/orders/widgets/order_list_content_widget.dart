@@ -67,6 +67,9 @@ class OrderListContentWidget extends StatelessWidget {
               onItemCanceled: () {
                 onCancelRequest?.call(entity);
               },
+              onTakeReviewed: () {
+                context.router.push(ReviewRoute(orderId: entity.id));
+              },
             );
           },
           separatorBuilder: (_, __) {
