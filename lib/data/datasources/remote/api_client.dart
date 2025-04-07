@@ -60,14 +60,14 @@ class ApiClient {
 
   /// * POST
   Future<Response<dynamic>> post(
-    String uri, {
-    data,
-    Map<String, dynamic>? queryParameters,
-    Options? options,
-    CancelToken? cancelToken,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
+      String uri, {
+        data,
+        Map<String, dynamic>? queryParameters,
+        Options? options,
+        CancelToken? cancelToken,
+        ProgressCallback? onSendProgress,
+        ProgressCallback? onReceiveProgress,
+      }) async {
     LogUtils.methodIn();
     LogUtils.d("[POST]::[URL=$uri]");
     LogUtils.d("[POST]::[BASE_URL=${_dio.options.baseUrl}]");
@@ -83,8 +83,16 @@ class ApiClient {
         onSendProgress: onSendProgress,
         onReceiveProgress: onReceiveProgress,
       );
+      LogUtils.d("[POST]::[RESPONSE_STATUS=${response.statusCode}]");
+      LogUtils.d("[POST]::[RESPONSE_DATA=${response.data}]");
       return response;
-    } on DioException {
+    } on DioException catch (e) {
+      LogUtils.e("[POST]::[ERROR_TYPE=${e.type}]");
+      LogUtils.e("[POST]::[ERROR_MESSAGE=${e.message}]");
+      if (e.response != null) {
+        LogUtils.e("[POST]::[ERROR_RESPONSE_STATUS=${e.response?.statusCode}]");
+        LogUtils.e("[POST]::[ERROR_RESPONSE_DATA=${e.response?.data}]");
+      }
       rethrow;
     }
   }

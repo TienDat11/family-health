@@ -7,3 +7,8 @@ class InitialReviewEvent extends ReviewEvent {
 
   InitialReviewEvent(this.orderId);
 }
+
+class SubmitReviewEvent extends ReviewEvent {
+  final List<RatingEntity> ratings;
+  SubmitReviewEvent(this.ratings);
+}

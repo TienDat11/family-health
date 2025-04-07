@@ -2,11 +2,22 @@ part of 'review_bloc.dart';
 
 class ReviewState extends BaseBlocState {
   OrderEntity? entity;
+  final bool isSubmitting;
+  final bool submitSuccess;
+  final String? submitError;
+  final int successfulSubmissions;
+  final List<String> submissionErrors;
+
   ReviewState({
     super.isInitialLoading,
     super.isLoading,
     super.errorMessage,
     this.entity,
+    this.isSubmitting = false,
+    this.submitSuccess = false,
+    this.submitError,
+    this.successfulSubmissions = 0,
+    this.submissionErrors = const [],
   });
 
   factory ReviewState.initialize() {
@@ -14,22 +25,12 @@ class ReviewState extends BaseBlocState {
       isLoading: false,
       isInitialLoading: true,
       errorMessage: null,
-    );
-  }
-
-  ReviewState loading() {
-    return copyWith(isLoading: true);
-  }
-
-  ReviewState unloading() {
-    return copyWith(isLoading: false);
-  }
-
-  ReviewState error(String message) {
-    return copyWith(
-      isLoading: false,
-      isInitialLoading: false,
-      errorMessage: message,
+      entity: null,
+      isSubmitting: false,
+      submitSuccess: false,
+      submitError: null,
+      successfulSubmissions: 0,
+      submissionErrors: [],
     );
   }
 
@@ -38,12 +39,22 @@ class ReviewState extends BaseBlocState {
     bool? isLoading,
     String? errorMessage,
     OrderEntity? entity,
+    bool? isSubmitting,
+    bool? submitSuccess,
+    String? submitError,
+    int? successfulSubmissions,
+    List<String>? submissionErrors,
   }) {
     return ReviewState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       entity: entity ?? this.entity,
+      isSubmitting: isSubmitting ?? this.isSubmitting,
+      submitSuccess: submitSuccess ?? this.submitSuccess,
+      submitError: submitError ?? this.submitError,
+      successfulSubmissions: successfulSubmissions ?? this.successfulSubmissions,
+      submissionErrors: submissionErrors ?? this.submissionErrors,
     );
   }
 }

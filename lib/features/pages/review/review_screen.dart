@@ -4,6 +4,8 @@ import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/entities/order_package_service_entity.dart';
+import 'package:glasses/domain/entities/rating_entity.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment/widgets/ui_payment_package_item.dart';
 import 'package:glasses/features/pages/review/bloc/review_bloc.dart';
@@ -30,7 +32,6 @@ class ReviewScreen extends StatefulWidget {
   @override
   State<ReviewScreen> createState() => _ReviewScreenState();
 }
-
 class _ReviewScreenState extends State<ReviewScreen> {
   late ReviewBloc _bloc;
 
@@ -53,27 +54,60 @@ class _ReviewScreenState extends State<ReviewScreen> {
   }
 }
 
-class ReviewScreenContent extends StatelessWidget {
+class ReviewScreenContent extends StatefulWidget {
   const ReviewScreenContent({super.key});
 
   @override
+  State<ReviewScreenContent> createState() => _ReviewScreenContentState();
+}
+
+class _ReviewScreenContentState extends State<ReviewScreenContent> {
+  List<GlobalKey<ReviewItemWidgetState>> serviceKeys = [];
+  GlobalKey<ReviewComboItemWidgetState>? comboKey;
+
+  @override
   Widget build(BuildContext context) {
-    return BlocSelector<ReviewBloc, ReviewState, bool>(
-      selector: (state) => state.isInitialLoading,
-      builder: (_, isLoading) {
-        if (isLoading) {
+    return BlocConsumer<ReviewBloc, ReviewState>(
+      listener: (context, state) {
+        if (state.submitSuccess) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Gửi thành công ${state.successfulSubmissions} đánh giá!'),
+              backgroundColor: Colors.green,
+            ),
+          );
+          Navigator.of(context).pop();
+        } else if (state.submitError != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                '${state.submitError}\nChi tiết lỗi: ${state.submissionErrors.join(", ")}',
+              ),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      },
+      builder: (context, state) {
+        if (state.isInitialLoading) {
           return const ReviewScreenLoading();
         }
 
-        OrderEntity? entity = context.read<ReviewBloc>().state.entity;
-
-        if (entity == null) {
-          return Center(
-            child: Text(context.notAvailable),
-          );
+        if (state.isSubmitting) {
+          return const ReviewScreenLoading();
         }
 
-        LogUtils.i("entity.services.length::: ${entity.services?.length}");
+        OrderEntity? entity = state.entity;
+        if (entity == null) {
+          return Center(child: Text(context.notAvailable));
+        }
+
+        serviceKeys = (entity.services ?? [])
+            .map((_) => GlobalKey<ReviewItemWidgetState>())
+            .toList();
+        comboKey = entity.combo != null
+            ? GlobalKey<ReviewComboItemWidgetState>()
+            : null;
 
         return Column(
           children: [
@@ -83,12 +117,19 @@ class ReviewScreenContent extends StatelessWidget {
                 child: Wrap(
                   runSpacing: UISizes.square.r16,
                   children: [
-                    ...(entity.services ?? []).map((e) {
-                      return ReviewItemWidget(entity: e);
+                    ...entity.services!.asMap().entries.map((entry) {
+                      int index = entry.key;
+                      OrderPackageServiceEntity service = entry.value;
+                      return ReviewItemWidget(
+                        key: serviceKeys[index],
+                        entity: service,
+                      );
                     }),
-                    if (entity.combo != null) ...[
-                      ReviewComboItemWidget(entity: entity),
-                    ],
+                    if (entity.combo != null)
+                      ReviewComboItemWidget(
+                        key: comboKey,
+                        entity: entity,
+                      ),
                   ],
                 ),
               ),
@@ -107,11 +148,37 @@ class ReviewScreenContent extends StatelessWidget {
                 color: UIColors.white,
               ),
               child: UIFullFillButton(
-                onPressed: () {},
+                onPressed: state.isSubmitting
+                    ? null
+                    : () {
+                  List<RatingEntity> ratings = [];
+                  for (var key in serviceKeys) {
+                    final rating = key.currentState!.getRating();
+                    if (rating.star > 0) {
+                      ratings.add(rating);
+                    }
+                  }
+                  if (comboKey != null) {
+                    final rating = comboKey!.currentState!.getRating();
+                    if (rating.star > 0) {
+                      ratings.add(rating);
+                    }
+                  }
+                  if (ratings.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Vui lòng đánh giá ít nhất một mục!'),
+                        backgroundColor: Colors.orange,
+                      ),
+                    );
+                    return;
+                  }
+                  context.read<ReviewBloc>().add(SubmitReviewEvent(ratings));
+                },
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,
                 child: UIText(
-                  title: "Gửi đánh giá",
+                  title: state.isSubmitting ? "Đang gửi..." : "Gửi đánh giá",
                   titleColor: UIColors.white,
                   fontWeight: FontWeight.w500,
                 ),

@@ -10,6 +10,7 @@ import 'package:glasses/data/repositories/expertise_technician_repository_impl.d
 import 'package:glasses/data/repositories/order_repository_impl.dart';
 import 'package:glasses/data/repositories/package_service_repository_impl.dart';
 import 'package:glasses/data/repositories/province_repository_impl.dart';
+import 'package:glasses/data/repositories/rating_repository_impl.dart';
 import 'package:glasses/data/repositories/service_repository_impl.dart';
 import 'package:glasses/data/repositories/chat_repository_imp.dart';
 import 'package:glasses/data/repositories/storage_repository_impl.dart';
@@ -24,6 +25,7 @@ import 'package:glasses/domain/repositories/expertise_technician_repository.dart
 import 'package:glasses/domain/repositories/order_repository.dart';
 import 'package:glasses/domain/repositories/package_service_repository.dart';
 import 'package:glasses/domain/repositories/province_repository.dart';
+import 'package:glasses/domain/repositories/rating_repository.dart';
 import 'package:glasses/domain/repositories/service_repository.dart';
 import 'package:glasses/domain/repositories/chat_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
@@ -106,4 +108,11 @@ Future<void> setupDataLocator() async {
   dataLocator.registerLazySingleton<AccumulateRepository>(() {
     return AccumulateRepositoryImpl(client: dataLocator());
   });
+
+  dataLocator.registerLazySingleton<RatingRepository>(
+    () => RatingRepositoryImpl(
+      client: dataLocator(),
+    ),
+  );
+
 }
