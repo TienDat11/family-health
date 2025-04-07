@@ -285,6 +285,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("存款支付成功！"),
         "description": MessageLookupByLibrary.simpleMessage("描述"),
+        "detailOfIssues":
+            MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
         "details": MessageLookupByLibrary.simpleMessage("详情"),
         "didNotReceiveTheOTPCode":
             MessageLookupByLibrary.simpleMessage("未收到 OTP 代码？"),
@@ -367,6 +369,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "密码必须至少包含 8 个字符，包括大写字母、数字和特殊字符。"),
         "invalidPhone": MessageLookupByLibrary.simpleMessage("无效的电话号码，请重新输入。"),
         "inviteSuccessful": MessageLookupByLibrary.simpleMessage("邀请成功"),
+        "issuesImage": MessageLookupByLibrary.simpleMessage("Hình ảnh vấn đề"),
         "latest": MessageLookupByLibrary.simpleMessage("最新"),
         "leaveGroup": MessageLookupByLibrary.simpleMessage("退出群组"),
         "liveStreamingPlatform": MessageLookupByLibrary.simpleMessage("直播平台"),
@@ -399,6 +402,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notHaveAddressNPleaseAddNewOne":
             MessageLookupByLibrary.simpleMessage("您尚未添加地址。\n请添加新地址！"),
         "notPaid": MessageLookupByLibrary.simpleMessage("未支付"),
+        "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
+            "Không thực hiện theo gói đã chọn"),
         "note": MessageLookupByLibrary.simpleMessage("注意："),
         "noteOne":
             MessageLookupByLibrary.simpleMessage("请勿上传暴露的照片。图片应清晰、光线充足且专业。"),
@@ -517,6 +522,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "prepare": MessageLookupByLibrary.simpleMessage("准备中"),
         "priceList": MessageLookupByLibrary.simpleMessage("价格表"),
         "processing": MessageLookupByLibrary.simpleMessage("处理中"),
+        "productNotOfGuaranteedQuality": MessageLookupByLibrary.simpleMessage(
+            "Sản phẩm sử dụng không đảm bảo chất lượng"),
         "profile": MessageLookupByLibrary.simpleMessage("个人资料"),
         "profilePicture": MessageLookupByLibrary.simpleMessage("头像"),
         "programDuration": MessageLookupByLibrary.simpleMessage("活动持续时间"),
@@ -533,6 +540,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "q7km": MessageLookupByLibrary.simpleMessage("*7公里*"),
         "qrCode": MessageLookupByLibrary.simpleMessage("二维码"),
         "qrCodeManagement": MessageLookupByLibrary.simpleMessage("个人二维码管理"),
+        "qualityOfService":
+            MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
         "quantity": m24,
         "quantityFormatted": m25,
         "raffleNumber": MessageLookupByLibrary.simpleMessage("抽奖编号："),
@@ -614,6 +623,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "servicePrice": MessageLookupByLibrary.simpleMessage("服务总费用"),
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("服务注册失败，请重试！"),
+        "serviceTimeNotCorrect": MessageLookupByLibrary.simpleMessage(
+            "Thời gian thực hiện dịch vụ không đúng"),
         "serviceUsedTime": MessageLookupByLibrary.simpleMessage("服务使用时间"),
         "services": MessageLookupByLibrary.simpleMessage("服务"),
         "servicesInPackage": MessageLookupByLibrary.simpleMessage("套餐内的服务"),
@@ -644,6 +655,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("成功推荐客户。"),
         "successfulTechnicianReferrals":
             MessageLookupByLibrary.simpleMessage("成功推荐技术人员。"),
+        "successfullyTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("星期日"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("附加费用"),
         "systemAllocation": MessageLookupByLibrary.simpleMessage("系统分配"),
@@ -681,6 +694,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "transactionSuccessful": MessageLookupByLibrary.simpleMessage("交易成功"),
         "tuesday": MessageLookupByLibrary.simpleMessage("星期二"),
         "turn": MessageLookupByLibrary.simpleMessage("次"),
+        "unprofessional": MessageLookupByLibrary.simpleMessage(
+            "Kỹ thuật massage không chuyên nghiệp"),
         "updateCartMessage": m36,
         "updateInformationFailed":
             MessageLookupByLibrary.simpleMessage("更新信息失败"),

@@ -350,6 +350,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("Deposit payment successful!"),
         "description": MessageLookupByLibrary.simpleMessage("Description"),
+        "detailOfIssues":
+            MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
         "details": MessageLookupByLibrary.simpleMessage("Details"),
         "didNotReceiveTheOTPCode": MessageLookupByLibrary.simpleMessage(
             "Didn\'t receive the OTP code?"),
@@ -457,6 +459,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Invalid phone number. Please re-enter."),
         "inviteSuccessful":
             MessageLookupByLibrary.simpleMessage("Invitation successful"),
+        "issuesImage": MessageLookupByLibrary.simpleMessage("Hình ảnh vấn đề"),
         "latest": MessageLookupByLibrary.simpleMessage("Latest"),
         "leaveGroup": MessageLookupByLibrary.simpleMessage("Leave group"),
         "liveStreamingPlatform":
@@ -498,6 +501,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
             "You haven\'t added any addresses.\nPlease add a new one!"),
         "notPaid": MessageLookupByLibrary.simpleMessage("Not paid"),
+        "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
+            "Không thực hiện theo gói đã chọn"),
         "note": MessageLookupByLibrary.simpleMessage("Note:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
@@ -637,6 +642,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "prepare": MessageLookupByLibrary.simpleMessage("In prepare"),
         "priceList": MessageLookupByLibrary.simpleMessage("Price List"),
         "processing": MessageLookupByLibrary.simpleMessage("Processing"),
+        "productNotOfGuaranteedQuality": MessageLookupByLibrary.simpleMessage(
+            "Sản phẩm sử dụng không đảm bảo chất lượng"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "profilePicture":
             MessageLookupByLibrary.simpleMessage("Profile picture"),
@@ -656,6 +663,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "qrCode": MessageLookupByLibrary.simpleMessage("QR Code"),
         "qrCodeManagement":
             MessageLookupByLibrary.simpleMessage("Personal QR Code Management"),
+        "qualityOfService":
+            MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
         "quantity": m24,
         "quantityFormatted": m25,
         "raffleNumber": MessageLookupByLibrary.simpleMessage("Raffle number:"),
@@ -762,6 +771,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage(
                 "Service registration failed. Please try again!"),
+        "serviceTimeNotCorrect": MessageLookupByLibrary.simpleMessage(
+            "Thời gian thực hiện dịch vụ không đúng"),
         "serviceUsedTime":
             MessageLookupByLibrary.simpleMessage("Service Used Time"),
         "services": MessageLookupByLibrary.simpleMessage("Services"),
@@ -797,6 +808,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Successful customer referrals."),
         "successfulTechnicianReferrals": MessageLookupByLibrary.simpleMessage(
             "Successful technician referrals."),
+        "successfullyTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("Sunday"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("Surcharge"),
         "systemAllocation":
@@ -849,6 +862,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Transaction successful"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
         "turn": MessageLookupByLibrary.simpleMessage("turn"),
+        "unprofessional": MessageLookupByLibrary.simpleMessage(
+            "Kỹ thuật massage không chuyên nghiệp"),
         "updateCartMessage": m36,
         "updateInformationFailed":
             MessageLookupByLibrary.simpleMessage("Update information failed"),

@@ -303,6 +303,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("デポジットの支払いが成功しました！"),
         "description": MessageLookupByLibrary.simpleMessage("説明"),
+        "detailOfIssues":
+            MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
         "details": MessageLookupByLibrary.simpleMessage("詳細"),
         "didNotReceiveTheOTPCode":
             MessageLookupByLibrary.simpleMessage("OTPコードを受け取りませんでしたか？"),
@@ -397,6 +399,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "invalidPhone":
             MessageLookupByLibrary.simpleMessage("電話番号が無効です。再入力してください。"),
         "inviteSuccessful": MessageLookupByLibrary.simpleMessage("招待に成功しました"),
+        "issuesImage": MessageLookupByLibrary.simpleMessage("Hình ảnh vấn đề"),
         "latest": MessageLookupByLibrary.simpleMessage("最新"),
         "leaveGroup": MessageLookupByLibrary.simpleMessage("グループを退出"),
         "liveStreamingPlatform":
@@ -431,6 +434,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
             "住所が追加されていません。\n新しい住所を追加してください！"),
         "notPaid": MessageLookupByLibrary.simpleMessage("未払い"),
+        "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
+            "Không thực hiện theo gói đã chọn"),
         "note": MessageLookupByLibrary.simpleMessage("注意:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
@@ -555,6 +560,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "prepare": MessageLookupByLibrary.simpleMessage("準備中"),
         "priceList": MessageLookupByLibrary.simpleMessage("料金表"),
         "processing": MessageLookupByLibrary.simpleMessage("処理中"),
+        "productNotOfGuaranteedQuality": MessageLookupByLibrary.simpleMessage(
+            "Sản phẩm sử dụng không đảm bảo chất lượng"),
         "profile": MessageLookupByLibrary.simpleMessage("プロフィール"),
         "profilePicture": MessageLookupByLibrary.simpleMessage("プロフィール写真"),
         "programDuration": MessageLookupByLibrary.simpleMessage("プログラム期間"),
@@ -571,6 +578,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "q7km": MessageLookupByLibrary.simpleMessage("*7km*"),
         "qrCode": MessageLookupByLibrary.simpleMessage("QRコード"),
         "qrCodeManagement": MessageLookupByLibrary.simpleMessage("個人QRコード管理"),
+        "qualityOfService":
+            MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
         "quantity": m24,
         "quantityFormatted": m25,
         "raffleNumber": MessageLookupByLibrary.simpleMessage("抽選番号:"),
@@ -656,6 +665,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "servicePrice": MessageLookupByLibrary.simpleMessage("サービス料金合計"),
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("サービス登録に失敗しました。もう一度お試しください！"),
+        "serviceTimeNotCorrect": MessageLookupByLibrary.simpleMessage(
+            "Thời gian thực hiện dịch vụ không đúng"),
         "serviceUsedTime": MessageLookupByLibrary.simpleMessage("サービス利用時間"),
         "services": MessageLookupByLibrary.simpleMessage("サービス"),
         "servicesInPackage":
@@ -689,6 +700,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("成功した顧客紹介"),
         "successfulTechnicianReferrals":
             MessageLookupByLibrary.simpleMessage("成功した技術者紹介"),
+        "successfullyTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("日曜日"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("追加料金"),
         "systemAllocation": MessageLookupByLibrary.simpleMessage("システム割り当て"),
@@ -729,6 +742,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "transactionSuccessful": MessageLookupByLibrary.simpleMessage("取引成功"),
         "tuesday": MessageLookupByLibrary.simpleMessage("火曜日"),
         "turn": MessageLookupByLibrary.simpleMessage("回"),
+        "unprofessional": MessageLookupByLibrary.simpleMessage(
+            "Kỹ thuật massage không chuyên nghiệp"),
         "updateCartMessage": m36,
         "updateInformationFailed":
             MessageLookupByLibrary.simpleMessage("情報の更新に失敗しました"),

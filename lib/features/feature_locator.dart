@@ -8,6 +8,7 @@ import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_b
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/chat/bloc/chat_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
+import 'package:glasses/features/pages/complain/bloc/complain_bloc.dart';
 import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
@@ -157,7 +158,7 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<ReviewBloc>(
-        () => ReviewBloc(
+    () => ReviewBloc(
       fetchOrderDetail: domainLocator<FetchOrderDetailUseCase>(),
       ratingUseCase: domainLocator<RatingUseCase>(),
     ),
@@ -311,4 +312,7 @@ void setupFeatureLocator() {
     ),
   );
 
+  featureLocator.registerFactory<ComplainBloc>(() {
+    return ComplainBloc();
+  });
 }
