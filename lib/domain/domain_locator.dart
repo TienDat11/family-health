@@ -1,5 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:glasses/data/data_locator.dart';
+import 'package:glasses/data/repositories/rating_repository_impl.dart';
+import 'package:glasses/domain/repositories/rating_repository.dart';
 import 'package:glasses/domain/usecases/accumulate_usecases.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
@@ -9,6 +11,7 @@ import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
+import 'package:glasses/domain/usecases/rating_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
@@ -347,4 +350,10 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+
+ domainLocator.registerFactory<RatingUseCase>(() {
+   return RatingUseCase(
+     repository: dataLocator(),
+   );
+ });
 }
