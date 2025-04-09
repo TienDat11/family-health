@@ -3,6 +3,7 @@ part of 'service_detail_bloc.dart';
 class ServiceDetailState extends BaseBlocState {
   final ServiceEntity? entity;
   final List<PackageServiceEntity> selectedPackages;
+  final List<ServiceComboDetailRatingCountEntity> ratingCount;
 
   ServiceDetailState({
     super.isInitialLoading,
@@ -10,6 +11,7 @@ class ServiceDetailState extends BaseBlocState {
     super.isLoading,
     this.entity,
     this.selectedPackages = const [],
+    this.ratingCount = const [],
   });
 
   factory ServiceDetailState.initialize() {
@@ -22,6 +24,7 @@ class ServiceDetailState extends BaseBlocState {
     String? errorMessage,
     ServiceEntity? entity,
     List<PackageServiceEntity>? selectedPackages,
+    List<ServiceComboDetailRatingCountEntity>? ratingCounts,
   }) {
     return ServiceDetailState(
       isLoading: isLoading ?? this.isLoading,
@@ -29,6 +32,7 @@ class ServiceDetailState extends BaseBlocState {
       errorMessage: errorMessage ?? this.errorMessage,
       entity: entity ?? this.entity,
       selectedPackages: selectedPackages ?? this.selectedPackages,
+      ratingCount: ratingCounts ?? this.ratingCount,
     );
   }
 }

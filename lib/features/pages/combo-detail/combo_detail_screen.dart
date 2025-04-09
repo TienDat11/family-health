@@ -11,10 +11,10 @@ import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/widgets/combo_basic_info_widget.dart';
 import 'package:glasses/features/pages/combo-detail/widgets/combo_detail_footer_widget.dart';
+import 'package:glasses/features/pages/combo-detail/widgets/combo_review_widget.dart';
 import 'package:glasses/features/pages/combo-detail/widgets/combo_service_package_widget.dart';
 import 'package:glasses/features/pages/main/main_screen.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_promotion_widget.dart';
-import 'package:glasses/features/pages/service-detail/widgets/service_review_widget.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_serve_time.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
@@ -155,7 +155,7 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
                           SizedBox(height: UISizes.height.h24),
                           const ServicePromotionWidget(),
                           SizedBox(height: UISizes.height.h24),
-                          const ServiceReviewWidget(),
+                          ComboReviewWidget(bloc: _bloc,),
                           SizedBox(height: UISizes.height.h24),
                         ],
                       ),

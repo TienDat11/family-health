@@ -688,6 +688,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("申し訳ありませんが、一致するデータがありません。"),
         "specificAddress": MessageLookupByLibrary.simpleMessage("詳細な住所"),
         "staff": MessageLookupByLibrary.simpleMessage("スタッフ"),
+        "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("統計"),
         "status": MessageLookupByLibrary.simpleMessage("ステータス"),
         "statusL": MessageLookupByLibrary.simpleMessage("ステータス:"),

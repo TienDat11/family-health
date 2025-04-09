@@ -794,6 +794,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "specificAddress":
             MessageLookupByLibrary.simpleMessage("Địa chỉ cụ thể"),
         "staff": MessageLookupByLibrary.simpleMessage("Nhân viên"),
+        "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("Thống kê"),
         "status": MessageLookupByLibrary.simpleMessage("Trạng thái:"),
         "statusL": MessageLookupByLibrary.simpleMessage("Trạng thái:"),

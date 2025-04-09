@@ -148,12 +148,14 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<ServiceDetailBloc>(
     () => ServiceDetailBloc(
       fetchPackage: domainLocator(),
+      getRatingCountByStar: domainLocator(),
     ),
   );
 
   featureLocator.registerFactory<ComboDetailBloc>(
     () => ComboDetailBloc(
       fetchCombo: domainLocator(),
+      getRatingCountByStar: domainLocator(),
     ),
   );
 
