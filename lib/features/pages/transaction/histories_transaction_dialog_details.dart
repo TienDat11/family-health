@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/features/pages/transaction/histories_transaction_dialog_report.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -103,16 +104,14 @@ class HistoriesTransactionDialog extends BaseDialog {
             padding: EdgeInsets.zero,
             child: GestureDetector(
               onTap: () {
-                // Đóng dialog hiện tại
-                // context.router.pop();
-                // Chuyển hướng đến router mới
-                // context.router.push(const SupportTicketRoute());
+                context.router.popForced();
+                HistoriesTransactionDialogReport()
+                  ..initialize(context: context)..show();
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       UIText(
                         title: "Bạn gặp phải vấn đề trong quá trình giao dịch?",

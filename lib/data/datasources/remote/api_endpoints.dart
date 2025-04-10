@@ -42,4 +42,13 @@ class ApiEndpoints {
   static String changePassword(String userId) => "/users/$userId/password";
   static String changeAvatar(String userId) => "/users/$userId/upload-image";
   static String changeProfileApiEndpoints(String id) => "/users/$id";
+  static const String ratings = '/ratings';
+  static String ratingCountByStar({String? packageId, String? monthComboId}) {
+    if (packageId == null && monthComboId == null) {
+      throw ArgumentError("Phải cung cấp một trong hai tham số: packageId hoặc monthComboId");
+    }
+    return packageId != null
+        ? "/ratings/count-rating-by-star?packageId=$packageId"
+        : "/ratings/count-rating-by-star?monthComboId=$monthComboId";
+  }
 }

@@ -670,6 +670,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "raffleNumber": MessageLookupByLibrary.simpleMessage("Raffle number:"),
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
+        "reason": MessageLookupByLibrary.simpleMessage("Vấn đề gặp phải"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Details of the Issue"),
         "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
@@ -795,6 +796,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "specificAddress":
             MessageLookupByLibrary.simpleMessage("Specific address"),
         "staff": MessageLookupByLibrary.simpleMessage("Staff"),
+        "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("Statistics"),
         "status": MessageLookupByLibrary.simpleMessage("Status"),
         "statusL": MessageLookupByLibrary.simpleMessage("Status:"),

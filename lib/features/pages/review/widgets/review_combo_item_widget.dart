@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/entities/rating_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
@@ -8,13 +9,43 @@ import 'package:glasses/features/widgets/carts/ui_cart_combo_service_item.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 
-class ReviewComboItemWidget extends StatelessWidget {
+class ReviewComboItemWidget extends StatefulWidget {
   final OrderEntity entity;
 
   const ReviewComboItemWidget({
     super.key,
     required this.entity,
   });
+
+  @override
+  State<ReviewComboItemWidget> createState() => ReviewComboItemWidgetState();
+}
+
+class ReviewComboItemWidgetState extends State<ReviewComboItemWidget> {
+  int star = 0;
+  String content = '';
+
+  void setStar(int value) {
+    setState(() {
+      star = value;
+    });
+  }
+
+  void setContent(String value) {
+    setState(() {
+      content = value;
+    });
+  }
+
+  RatingEntity getRating() {
+    return RatingEntity(
+      star: star,
+      content: content,
+      serviceId: null,
+      type: 'combo',
+      monthComboId: widget.entity.combo!.id,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +58,8 @@ class ReviewComboItemWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           UiCartComboServiceItem(
-            entity: entity.combo!,
-            cartItem: entity.comboPackage,
+            entity: widget.entity.combo!,
+            cartItem: widget.entity.comboPackage,
           ),
           SizedBox(height: UISizes.height.h12),
           UIText(
@@ -41,11 +72,14 @@ class ReviewComboItemWidget extends StatelessWidget {
           Row(
             children: List.generate(
               5,
-              (index) {
-                return SvgPicture.asset(
-                  UISvgs.starSvg,
-                  height: UISizes.square.r24,
-                  width: UISizes.square.r24,
+                  (index) {
+                return GestureDetector(
+                  onTap: () => setStar(index + 1),
+                  child: SvgPicture.asset(
+                    UISvgs.starSvg,
+                    height: UISizes.square.r24,
+                    width: UISizes.square.r24,
+                  ),
                 );
               },
             ).toList(),
@@ -58,7 +92,9 @@ class ReviewComboItemWidget extends StatelessWidget {
             titleColor: UIColors.title,
           ),
           SizedBox(height: UISizes.height.h8),
-          UITextArea(),
+          UITextArea(
+            onChanged: setContent,
+          ),
         ],
       ),
     );

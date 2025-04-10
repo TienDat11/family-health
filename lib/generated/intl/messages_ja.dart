@@ -585,6 +585,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "raffleNumber": MessageLookupByLibrary.simpleMessage("抽選番号:"),
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("再注文"),
+        "reason": MessageLookupByLibrary.simpleMessage("Vấn đề gặp phải"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("発生した問題の詳細"),
         "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
         "receiveHistoryTransactions":
@@ -687,6 +688,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("申し訳ありませんが、一致するデータがありません。"),
         "specificAddress": MessageLookupByLibrary.simpleMessage("詳細な住所"),
         "staff": MessageLookupByLibrary.simpleMessage("スタッフ"),
+        "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("統計"),
         "status": MessageLookupByLibrary.simpleMessage("ステータス"),
         "statusL": MessageLookupByLibrary.simpleMessage("ステータス:"),

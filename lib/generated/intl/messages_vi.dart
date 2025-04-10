@@ -668,6 +668,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Mã số dự thưởng:"),
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("Đặt lại"),
+        "reason": MessageLookupByLibrary.simpleMessage("Vấn đề gặp phải"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
         "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
@@ -793,6 +794,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "specificAddress":
             MessageLookupByLibrary.simpleMessage("Địa chỉ cụ thể"),
         "staff": MessageLookupByLibrary.simpleMessage("Nhân viên"),
+        "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("Thống kê"),
         "status": MessageLookupByLibrary.simpleMessage("Trạng thái:"),
         "statusL": MessageLookupByLibrary.simpleMessage("Trạng thái:"),

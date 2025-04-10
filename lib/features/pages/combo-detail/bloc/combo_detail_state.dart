@@ -3,6 +3,7 @@ part of 'combo_detail_bloc.dart';
 class ComboDetailState extends BaseBlocState {
   final ComboEntity? entity;
   final PackageComboEntity? selectedPackage;
+  final List<ServiceComboDetailRatingCountEntity> ratingCounts;
 
   ComboDetailState({
     super.isInitialLoading,
@@ -10,6 +11,7 @@ class ComboDetailState extends BaseBlocState {
     super.isLoading,
     this.entity,
     this.selectedPackage,
+    this.ratingCounts = const [],
   });
 
   factory ComboDetailState.initialize() {
@@ -22,6 +24,7 @@ class ComboDetailState extends BaseBlocState {
     String? errorMessage,
     ComboEntity? entity,
     PackageComboEntity? selectedPackage,
+    List<ServiceComboDetailRatingCountEntity>? ratingCounts,
   }) {
     return ComboDetailState(
       isLoading: isLoading ?? this.isLoading,
@@ -29,6 +32,7 @@ class ComboDetailState extends BaseBlocState {
       errorMessage: errorMessage ?? this.errorMessage,
       entity: entity ?? this.entity,
       selectedPackage: selectedPackage ?? this.selectedPackage,
+      ratingCounts: ratingCounts ?? this.ratingCounts,
     );
   }
 }

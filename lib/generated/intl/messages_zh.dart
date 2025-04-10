@@ -547,6 +547,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "raffleNumber": MessageLookupByLibrary.simpleMessage("抽奖编号："),
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("重新下单"),
+        "reason": MessageLookupByLibrary.simpleMessage("Vấn đề gặp phải"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("问题详情"),
         "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
         "receiveHistoryTransactions":
@@ -642,6 +643,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("对不起，暂无匹配数据。"),
         "specificAddress": MessageLookupByLibrary.simpleMessage("具体地址"),
         "staff": MessageLookupByLibrary.simpleMessage("员工"),
+        "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("统计"),
         "status": MessageLookupByLibrary.simpleMessage("状态"),
         "statusL": MessageLookupByLibrary.simpleMessage("状态："),

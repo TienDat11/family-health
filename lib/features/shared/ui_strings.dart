@@ -793,4 +793,6 @@ extension AppTexts on BuildContext {
   String get qualityOfService => S.of(this).qualityOfService;
   String get detailOfIssues => S.of(this).detailOfIssues;
   String get issuesImage => S.of(this).issuesImage;
+  String get reason => S.of(this).reason;
+  String get starEvaluation => S.of(this).starEvaluation;
 }

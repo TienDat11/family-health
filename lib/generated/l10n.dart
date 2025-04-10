@@ -5149,6 +5149,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Vấn đề gặp phải`
+  String get reason {
+    return Intl.message(
+      'Vấn đề gặp phải',
+      name: 'reason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sao đánh giá`
+  String get starEvaluation {
+    return Intl.message(
+      'Sao đánh giá',
+      name: 'starEvaluation',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

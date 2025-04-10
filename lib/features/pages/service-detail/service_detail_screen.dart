@@ -174,7 +174,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
                           SizedBox(height: UISizes.height.h24),
                           const ServicePromotionWidget(),
                           SizedBox(height: UISizes.height.h24),
-                          const ServiceReviewWidget(),
+                          ServiceReviewWidget(bloc: _bloc),
                           SizedBox(height: UISizes.height.h24),
                         ],
                       ),

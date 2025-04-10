@@ -560,5 +560,7 @@
   "notPerformAsAgreed": "Không thực hiện theo gói đã chọn",
   "qualityOfService": "Chất lượng dịch vụ",
   "detailOfIssues": "Chi tiết vấn đề gặp phải",
-  "issuesImage": "Hình ảnh vấn đề"
+  "issuesImage": "Hình ảnh vấn đề",
+  "reason": "Vấn đề gặp phải",
+  "starEvaluation": "Sao đánh giá"
 }
