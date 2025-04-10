@@ -20,11 +20,14 @@ part 'technician_detail_state.dart';
 class TechnicianDetailBloc
     extends BaseBloc<TechnicianDetailEvent, TechnicianDetailState> {
   final FetchTechnicianUseCase fetchTechnician;
+  final List<PackageServiceEntity> selectedPackages;
 
   TechnicianDetailBloc({
     required this.fetchTechnician,
+    this.selectedPackages = const [],
   }) : super(TechnicianDetailState.initial()) {
     on<InitialStaffDetailEvent>(_onInitialStaffDetail);
+    on<OnPackageSelectedEvent>(_onPackageSelectedEvent);
   }
 
   List<PackageServiceEntity> covertToServices({
@@ -73,5 +76,18 @@ class TechnicianDetailBloc
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onPackageSelectedEvent(
+    OnPackageSelectedEvent event,
+    Emitter<TechnicianDetailState> emit,
+  ) async {
+    List<String> selectedServices = List.from(state.selectedServices);
+    if (!selectedServices.contains(event.id)) {
+      selectedServices.add(event.id);
+    } else {
+      selectedServices.remove(event.id);
+    }
+    emit(state.copyWith(selectedServices: selectedServices));
   }
 }

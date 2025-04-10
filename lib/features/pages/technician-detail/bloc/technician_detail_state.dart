@@ -3,6 +3,7 @@ part of 'technician_detail_bloc.dart';
 class TechnicianDetailState extends BaseBlocState {
   final TechnicianEntity? technician;
   final List<PackageServiceEntity> services;
+  final List<String> selectedServices;
 
   TechnicianDetailState({
     super.isInitialLoading,
@@ -10,6 +11,7 @@ class TechnicianDetailState extends BaseBlocState {
     super.errorMessage,
     this.technician,
     this.services = const [],
+    this.selectedServices = const [],
   });
 
   factory TechnicianDetailState.initial() {
@@ -22,6 +24,7 @@ class TechnicianDetailState extends BaseBlocState {
     String? errorMessage,
     TechnicianEntity? technician,
     List<PackageServiceEntity>? services,
+    List<String>? selectedServices,
   }) {
     return TechnicianDetailState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -29,6 +32,7 @@ class TechnicianDetailState extends BaseBlocState {
       errorMessage: errorMessage ?? this.errorMessage,
       technician: technician ?? this.technician,
       services: services ?? this.services,
+      selectedServices: selectedServices ?? this.selectedServices,
     );
   }
 }

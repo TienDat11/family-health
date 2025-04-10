@@ -6,3 +6,8 @@ class InitialStaffDetailEvent extends TechnicianDetailEvent {
   final String id;
   InitialStaffDetailEvent({required this.id});
 }
+
+class OnPackageSelectedEvent extends TechnicianDetailEvent {
+  final String id;
+  OnPackageSelectedEvent({required this.id});
+}
