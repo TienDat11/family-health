@@ -643,6 +643,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("对不起，暂无匹配数据。"),
         "specificAddress": MessageLookupByLibrary.simpleMessage("具体地址"),
         "staff": MessageLookupByLibrary.simpleMessage("员工"),
+        "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("统计"),
         "status": MessageLookupByLibrary.simpleMessage("状态"),
         "statusL": MessageLookupByLibrary.simpleMessage("状态："),

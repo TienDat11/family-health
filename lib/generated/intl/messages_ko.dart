@@ -679,6 +679,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("죄송합니다. 일치하는 데이터가 없습니다."),
         "specificAddress": MessageLookupByLibrary.simpleMessage("상세 주소"),
         "staff": MessageLookupByLibrary.simpleMessage("직원"),
+        "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("통계"),
         "status": MessageLookupByLibrary.simpleMessage("상태"),
         "statusL": MessageLookupByLibrary.simpleMessage("상태:"),

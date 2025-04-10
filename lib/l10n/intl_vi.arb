@@ -558,5 +558,6 @@
   "qualityOfService": "Chất lượng dịch vụ",
   "detailOfIssues": "Chi tiết vấn đề gặp phải",
   "issuesImage": "Hình ảnh vấn đề",
-  "reason": "Vấn đề gặp phải"
+  "reason": "Vấn đề gặp phải",
+  "starEvaluation": "Sao đánh giá"
 }

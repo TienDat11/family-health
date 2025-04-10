@@ -12,6 +12,7 @@ import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/rating_usecases.dart';
+import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecase.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
@@ -353,6 +354,12 @@ void setupDomainLocator() {
 
  domainLocator.registerFactory<RatingUseCase>(() {
    return RatingUseCase(
+     repository: dataLocator(),
+   );
+ });
+
+ domainLocator.registerFactory<ServiceComboDetailRatingCountUseCase>(() {
+   return ServiceComboDetailRatingCountUseCase(
      repository: dataLocator(),
    );
  });
