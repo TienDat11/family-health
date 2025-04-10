@@ -14,16 +14,20 @@ import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
-part 'staff_detail_event.dart';
-part 'staff_detail_state.dart';
+part 'technician_detail_event.dart';
+part 'technician_detail_state.dart';
 
-class StaffDetailBloc extends BaseBloc<StaffDetailEvent, StaffDetailState> {
+class TechnicianDetailBloc
+    extends BaseBloc<TechnicianDetailEvent, TechnicianDetailState> {
   final FetchTechnicianUseCase fetchTechnician;
+  final List<PackageServiceEntity> selectedPackages;
 
-  StaffDetailBloc({
+  TechnicianDetailBloc({
     required this.fetchTechnician,
-  }) : super(StaffDetailState.initial()) {
+    this.selectedPackages = const [],
+  }) : super(TechnicianDetailState.initial()) {
     on<InitialStaffDetailEvent>(_onInitialStaffDetail);
+    on<OnPackageSelectedEvent>(_onPackageSelectedEvent);
   }
 
   List<PackageServiceEntity> covertToServices({
@@ -52,7 +56,7 @@ class StaffDetailBloc extends BaseBloc<StaffDetailEvent, StaffDetailState> {
 
   FutureOr<void> _onInitialStaffDetail(
     InitialStaffDetailEvent event,
-    Emitter<StaffDetailState> emit,
+    Emitter<TechnicianDetailState> emit,
   ) async {
     LogUtils.methodIn();
     try {
@@ -72,5 +76,18 @@ class StaffDetailBloc extends BaseBloc<StaffDetailEvent, StaffDetailState> {
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onPackageSelectedEvent(
+    OnPackageSelectedEvent event,
+    Emitter<TechnicianDetailState> emit,
+  ) async {
+    List<String> selectedServices = List.from(state.selectedServices);
+    if (!selectedServices.contains(event.id)) {
+      selectedServices.add(event.id);
+    } else {
+      selectedServices.remove(event.id);
+    }
+    emit(state.copyWith(selectedServices: selectedServices));
   }
 }

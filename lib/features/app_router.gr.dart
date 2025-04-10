@@ -38,7 +38,7 @@ import 'package:glasses/features/pages/order-detail/order_detail_screen.dart'
     as _i25;
 import 'package:glasses/features/pages/orders/order_screen.dart' as _i26;
 import 'package:glasses/features/pages/otp/enter_otp_screen.dart' as _i12;
-import 'package:glasses/features/pages/otp/succeed_otp_screen.dart' as _i51;
+import 'package:glasses/features/pages/otp/succeed_otp_screen.dart' as _i50;
 import 'package:glasses/features/pages/payment-address/payment_address_screen.dart'
     as _i28;
 import 'package:glasses/features/pages/payment-deposit-success/payment_deposit_success_screen.dart'
@@ -81,8 +81,8 @@ import 'package:glasses/features/pages/service/service_list_screen.dart'
 import 'package:glasses/features/pages/signin/signin_screen.dart' as _i47;
 import 'package:glasses/features/pages/signup/signup_screen.dart' as _i48;
 import 'package:glasses/features/pages/splash/splash_screen.dart' as _i49;
-import 'package:glasses/features/pages/staffs/detail/staff_detail_screen.dart'
-    as _i50;
+import 'package:glasses/features/pages/technician-detail/technician_detail_screen.dart'
+    as _i51;
 import 'package:glasses/features/pages/technicians/technician_list_screen.dart'
     as _i13;
 import 'package:glasses/features/pages/transaction/histories_transaction_screen.dart'
@@ -1521,53 +1521,7 @@ class SplashRoute extends _i64.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i50.StaffDetailScreen]
-class StaffDetailRoute extends _i64.PageRouteInfo<StaffDetailRouteArgs> {
-  StaffDetailRoute({
-    _i65.Key? key,
-    required String expertiseId,
-    List<_i64.PageRouteInfo>? children,
-  }) : super(
-          StaffDetailRoute.name,
-          args: StaffDetailRouteArgs(
-            key: key,
-            expertiseId: expertiseId,
-          ),
-          initialChildren: children,
-        );
-
-  static const String name = 'StaffDetailRoute';
-
-  static _i64.PageInfo page = _i64.PageInfo(
-    name,
-    builder: (data) {
-      final args = data.argsAs<StaffDetailRouteArgs>();
-      return _i50.StaffDetailScreen(
-        key: args.key,
-        expertiseId: args.expertiseId,
-      );
-    },
-  );
-}
-
-class StaffDetailRouteArgs {
-  const StaffDetailRouteArgs({
-    this.key,
-    required this.expertiseId,
-  });
-
-  final _i65.Key? key;
-
-  final String expertiseId;
-
-  @override
-  String toString() {
-    return 'StaffDetailRouteArgs{key: $key, expertiseId: $expertiseId}';
-  }
-}
-
-/// generated route for
-/// [_i51.SucceedOtpScreen]
+/// [_i50.SucceedOtpScreen]
 class SucceedOtpRoute extends _i64.PageRouteInfo<void> {
   const SucceedOtpRoute({List<_i64.PageRouteInfo>? children})
       : super(
@@ -1580,9 +1534,56 @@ class SucceedOtpRoute extends _i64.PageRouteInfo<void> {
   static _i64.PageInfo page = _i64.PageInfo(
     name,
     builder: (data) {
-      return const _i51.SucceedOtpScreen();
+      return const _i50.SucceedOtpScreen();
     },
   );
+}
+
+/// generated route for
+/// [_i51.TechnicianDetailScreen]
+class TechnicianDetailRoute
+    extends _i64.PageRouteInfo<TechnicianDetailRouteArgs> {
+  TechnicianDetailRoute({
+    _i65.Key? key,
+    required String expertiseId,
+    List<_i64.PageRouteInfo>? children,
+  }) : super(
+          TechnicianDetailRoute.name,
+          args: TechnicianDetailRouteArgs(
+            key: key,
+            expertiseId: expertiseId,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'TechnicianDetailRoute';
+
+  static _i64.PageInfo page = _i64.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<TechnicianDetailRouteArgs>();
+      return _i51.TechnicianDetailScreen(
+        key: args.key,
+        expertiseId: args.expertiseId,
+      );
+    },
+  );
+}
+
+class TechnicianDetailRouteArgs {
+  const TechnicianDetailRouteArgs({
+    this.key,
+    required this.expertiseId,
+  });
+
+  final _i65.Key? key;
+
+  final String expertiseId;
+
+  @override
+  String toString() {
+    return 'TechnicianDetailRouteArgs{key: $key, expertiseId: $expertiseId}';
+  }
 }
 
 /// generated route for

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/expertise_technician_entity.dart';
@@ -11,10 +13,12 @@ import 'package:glasses/features/widgets/technicians/technicians.dart';
 
 class ExpertiseTechnicianListContentWidget extends StatelessWidget {
   final RefreshCallback? onRefresh;
+  final Function(ExpertiseTechnicianEntity)? onItemPressed;
 
   const ExpertiseTechnicianListContentWidget({
     super.key,
     this.onRefresh,
+    this.onItemPressed,
   });
 
   Future<void> _onRefresh() async {
@@ -62,13 +66,20 @@ class ExpertiseTechnicianListContentWidget extends StatelessWidget {
             crossAxisSpacing: UISizes.width.w16,
             mainAxisSpacing: UISizes.height.h16,
           ),
-          padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+          padding: EdgeInsets.only(
+            left: UISizes.square.r16,
+            right: UISizes.square.r16,
+            bottom: max(
+              MediaQuery.of(context).padding.bottom,
+              UISizes.square.r16,
+            ),
+          ),
           itemBuilder: (_, idx) {
             final entity = entities.elementAt(idx);
             return UITechnicianHalfItem(
               entity: entity.technician,
               onDetailPressed: () {
-                // onItemPressed?.call(entities.elementAt(idx));
+                onItemPressed?.call(entities.elementAt(idx));
               },
               isSelected: false,
             );
