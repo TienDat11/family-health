@@ -19,6 +19,7 @@ class VoucherModel with _$VoucherModel {
     required bool? isLocked,
     required int? point,
     required String? description,
+    required String? updatedAt,
   }) = _VoucherModel;
 
   factory VoucherModel.fromJson(Map<String, dynamic> json) =>
@@ -34,6 +35,9 @@ extension VoucherModelExtension on VoucherModel {
       name: name ?? Constants.kEmpty,
       percent: percent ?? 0,
       quantity: quantity ?? 0,
+      point: point ?? 0,
+      updatedAt:
+          updatedAt != null ? DateTime.parse(updatedAt!) : DateTime.now(),
     );
   }
 }

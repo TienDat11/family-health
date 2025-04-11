@@ -12,7 +12,7 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 
@@ -68,7 +68,7 @@ class _VouchersDetailsScreenState extends State<VouchersDetailsScreen> {
                       );
                     }
                     return UIText(
-                      title: entity.name, // Hiển thị tên voucher
+                      title: entity.name.capitalize() ?? Constants.kEmpty,
                       titleSize: UISizes.font.sp22,
                       fontWeight: FontWeight.w700,
                       titleColor: UIColors.green700,

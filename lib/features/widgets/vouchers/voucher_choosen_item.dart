@@ -4,24 +4,28 @@ class VoucherChoosenItem extends StatelessWidget {
   final VoucherType type;
   final VoidCallback? onChoose;
   final VoidCallback? onDetailInfo;
+  final VoucherEntity? entity;
 
   const VoucherChoosenItem.discount({
     super.key,
     this.type = VoucherType.discount,
     this.onChoose,
     this.onDetailInfo,
+    this.entity,
   });
   const VoucherChoosenItem.lucky({
     super.key,
     this.type = VoucherType.lucky,
     this.onChoose,
     this.onDetailInfo,
+    this.entity,
   });
   const VoucherChoosenItem.preorder({
     super.key,
     this.type = VoucherType.preorder,
     this.onChoose,
     this.onDetailInfo,
+    this.entity,
   });
 
   const VoucherChoosenItem.free({
@@ -29,6 +33,7 @@ class VoucherChoosenItem extends StatelessWidget {
     this.type = VoucherType.free,
     this.onChoose,
     this.onDetailInfo,
+    this.entity,
   });
 
   const VoucherChoosenItem.exchangeVouchers({
@@ -36,6 +41,7 @@ class VoucherChoosenItem extends StatelessWidget {
     this.type = VoucherType.exchangeVouchers,
     this.onChoose,
     this.onDetailInfo,
+    this.entity,
   });
   @override
   Widget build(BuildContext context) {
@@ -283,7 +289,7 @@ class VoucherChoosenItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: UIText(
-                          title: context.percentPackageDiscountCode10,
+                          title: entity?.name.capitalize() ?? Constants.kEmpty,
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.green500,
                           fontWeight: FontWeight.w600,
@@ -294,7 +300,7 @@ class VoucherChoosenItem extends StatelessWidget {
                   ),
                   SizedBox(height: UISizes.height.h4),
                   UIText(
-                    title: context.accumulatedEachTimeYouDoNotUseThisPromotion,
+                    title: entity?.description ?? Constants.kEmpty,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -303,7 +309,7 @@ class VoucherChoosenItem extends StatelessWidget {
                   Row(
                     children: [
                       UIText(
-                        title: "20",
+                        title: entity!.point.toString(),
                         titleSize: UISizes.font.sp14,
                         titleColor: UIColors.orange400,
                         fontWeight: FontWeight.w700,

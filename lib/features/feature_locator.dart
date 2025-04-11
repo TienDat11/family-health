@@ -239,7 +239,11 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerLazySingleton<VoucherListBloc>(
-    () => VoucherListBloc(fetchVouchers: domainLocator()),
+    () => VoucherListBloc(
+      fetchVouchers: domainLocator(),
+      fetchReferralCode: domainLocator(),
+      localStorage: domainLocator(),
+    ),
   );
 
   featureLocator.registerLazySingleton<VoucherDetailsBloc>(

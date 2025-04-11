@@ -2,12 +2,14 @@ part of 'voucher_list_bloc.dart';
 
 class VoucherListState extends BaseBlocState {
   final List<VoucherEntity> entities;
+  final AccumulateEntity? accumulate;
 
   VoucherListState({
     super.errorMessage,
     super.isInitialLoading,
     super.isLoading,
     this.entities = const [],
+    this.accumulate,
   });
 
   factory VoucherListState.initialize() {
@@ -19,12 +21,14 @@ class VoucherListState extends BaseBlocState {
     bool? isLoading,
     String? errorMessage,
     List<VoucherEntity>? entities,
+    AccumulateEntity? accumulate,
   }) {
     return VoucherListState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       entities: entities ?? this.entities,
+      accumulate: accumulate ?? this.accumulate,
     );
   }
 }

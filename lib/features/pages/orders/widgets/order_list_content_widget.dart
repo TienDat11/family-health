@@ -65,6 +65,7 @@ class OrderListContentWidget extends StatelessWidget {
                 context.router.push(OrderDetailRoute(id: entity.id));
               },
               onItemCanceled: () {
+                // màn hình trong suốt ở đây
                 onCancelRequest?.call(entity);
               },
             );

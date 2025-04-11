@@ -91,19 +91,23 @@ class SavingVoucherListContent extends StatelessWidget {
     );
 
     if (isInitialLoading) {
-      return ListView.separated(
-        padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
-        itemBuilder: (_, idx) {
-          return LoadingSkeleton(
-            height: UISizes.height.h86,
-            width: double.infinity,
-            borderRadius: UISizes.square.r12,
-          );
-        },
-        itemCount: 10,
+      return Expanded(
+        child: SingleChildScrollView(
+          child: ListView.separated(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+            itemBuilder: (_, idx) {
+              return LoadingSkeleton(
+                height: UISizes.height.h86,
+                width: double.infinity,
+                borderRadius: UISizes.square.r12,
+              );
+            },
+            itemCount: 10,
+          ),
+        ),
       );
     }
 
@@ -126,7 +130,9 @@ class SavingVoucherListContent extends StatelessWidget {
                   entity: entity,
                   onItemPressed: () {
                     LogUtils.d("VouchersDetailsRoute");
-                    context.router.push(VouchersDetailsRoute(id: entity.id));
+                    context.router.push(
+                      VouchersDetailsRoute(id: entity.id),
+                    );
                   },
                 );
               },

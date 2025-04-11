@@ -4,31 +4,41 @@ class VoucherItem extends StatelessWidget {
   final VoucherEntity? entity;
   final VoucherType type;
   final VoidCallback? onItemPressed;
+  final bool hasBorder;
+  final bool useImmediately;
 
   const VoucherItem.discount({
     super.key,
     this.type = VoucherType.discount,
     this.entity,
     this.onItemPressed,
+    this.hasBorder = true,
+    this.useImmediately = true,
   });
 
   const VoucherItem.lucky({
     super.key,
     this.type = VoucherType.lucky,
     this.onItemPressed,
+    this.hasBorder = true,
+    this.useImmediately = true,
   }) : entity = null;
 
   const VoucherItem.preorder({
     super.key,
     this.type = VoucherType.preorder,
-    required this.entity,
+    this.entity,
     this.onItemPressed,
+    this.hasBorder = true,
+    this.useImmediately = true,
   });
 
   const VoucherItem.free({
     super.key,
     this.type = VoucherType.free,
     this.onItemPressed,
+    this.hasBorder = true,
+    this.useImmediately = true,
   }) : entity = null;
 
   @override
@@ -171,7 +181,7 @@ class VoucherItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: UIColors.white,
           borderRadius: BorderRadius.circular(UISizes.square.r12),
-          border: Border.all(color: UIColors.enableBorder),
+          border: hasBorder ? Border.all(color: UIColors.enableBorder) : null,
         ),
         padding: EdgeInsets.all(UISizes.square.r12),
         child: Row(
@@ -211,39 +221,42 @@ class VoucherItem extends StatelessWidget {
                     fontWeight: FontWeight.w400,
                   ),
                   SizedBox(height: UISizes.height.h8),
-                  Row(
-                    children: [
-                      SizedBox(
-                        width: UISizes.square.r16,
-                        height: UISizes.square.r16,
-                        child: SvgPicture.asset(
-                          UISvgs.timerSvg,
-                          colorFilter: ColorFilter.mode(
-                            UIColors.title,
-                            BlendMode.srcIn,
-                          ),
+                  Row(children: [
+                    SizedBox(
+                      width: UISizes.square.r16,
+                      height: UISizes.square.r16,
+                      child: SvgPicture.asset(
+                        UISvgs.timerSvg,
+                        colorFilter: ColorFilter.mode(
+                          UIColors.title,
+                          BlendMode.srcIn,
                         ),
                       ),
-                      SizedBox(width: UISizes.width.w4),
-                      UIText(
-                        title: context.expirationDate17122024,
-                        titleSize: UISizes.font.sp12,
-                        titleColor: UIColors.title,
-                        fontStyle: FontStyle.italic,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      const Spacer(),
-                      GestureDetector(
-                        onTap: () {},
-                        child: UIText(
-                          title: context.useNow,
-                          titleSize: UISizes.font.sp12,
-                          titleColor: UIColors.primary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                    SizedBox(width: UISizes.width.w4),
+                    UIText(
+                      title:
+                          DatetimeUtils.toDate(entity!.updatedAt),
+                      titleSize: UISizes.font.sp12,
+                      titleColor: UIColors.title,
+                      fontStyle: FontStyle.italic,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    const Spacer(),
+                    ...useImmediately
+                        ? [
+                            GestureDetector(
+                              onTap: onItemPressed,
+                              child: UIText(
+                                title: context.useNow,
+                                titleSize: UISizes.font.sp12,
+                                titleColor: UIColors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ]
+                        : [],
+                  ]),
                 ],
               ),
             ),
