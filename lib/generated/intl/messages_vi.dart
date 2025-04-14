@@ -435,6 +435,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Sức khỏe không đảm bảo"),
         "helpCenter":
             MessageLookupByLibrary.simpleMessage("Trung tâm trợ giúp"),
+        "hide": MessageLookupByLibrary.simpleMessage("Ẩn bớt"),
         "home": MessageLookupByLibrary.simpleMessage("Trang chủ"),
         "imageSizeLimit5MB": MessageLookupByLibrary.simpleMessage(
             "- Kích thước ảnh không quá 5Mb"),

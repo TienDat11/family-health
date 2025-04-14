@@ -380,6 +380,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "healthNotGuaranteed":
             MessageLookupByLibrary.simpleMessage("健康が保証されていない"),
         "helpCenter": MessageLookupByLibrary.simpleMessage("ヘルプセンター"),
+        "hide": MessageLookupByLibrary.simpleMessage("Ẩn bớt"),
         "home": MessageLookupByLibrary.simpleMessage("ホーム"),
         "imageSizeLimit5MB":
             MessageLookupByLibrary.simpleMessage("- 画像サイズは5MB以下にしてください"),

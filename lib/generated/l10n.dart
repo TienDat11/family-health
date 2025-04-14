@@ -5169,6 +5169,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Ẩn bớt`
+  String get hide {
+    return Intl.message(
+      'Ẩn bớt',
+      name: 'hide',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
