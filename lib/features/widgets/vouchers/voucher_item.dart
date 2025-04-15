@@ -1,7 +1,7 @@
 part of 'vouchers.dart';
 
 class VoucherItem extends StatelessWidget {
-  final VoucherEntity? entity;
+  final UserVoucherEntity? entity;
   final VoucherType type;
   final VoidCallback? onItemPressed;
   final bool hasBorder;
@@ -196,7 +196,7 @@ class VoucherItem extends StatelessWidget {
                 type == VoucherType.lucky &&
                 type == VoucherType.free)
               UIText(
-                title: context.percent(entity?.percent ?? 0),
+                title: context.percent(entity?.voucher.percent ?? 0),
                 titleSize: UISizes.font.sp20,
                 fontFamily: UIFonts.oswald,
                 fontWeight: FontWeight.w600,
@@ -208,14 +208,15 @@ class VoucherItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   UIText(
-                    title: entity?.name.capitalize() ?? Constants.kEmpty,
+                    title:
+                        entity?.voucher.name.capitalize() ?? Constants.kEmpty,
                     titleSize: UISizes.font.sp14,
                     titleColor: UIColors.green500,
                     fontWeight: FontWeight.w600,
                   ),
                   SizedBox(height: UISizes.height.h4),
                   UIText(
-                    title: entity?.description ?? Constants.kEmpty,
+                    title: entity?.voucher.description ?? Constants.kEmpty,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -235,8 +236,7 @@ class VoucherItem extends StatelessWidget {
                     ),
                     SizedBox(width: UISizes.width.w4),
                     UIText(
-                      title:
-                          DatetimeUtils.toDate(entity!.updatedAt),
+                      title: DatetimeUtils.toDate(entity!.voucher.updatedAt),
                       titleSize: UISizes.font.sp12,
                       titleColor: UIColors.title,
                       fontStyle: FontStyle.italic,

@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:glasses/domain/entities/voucher_entity.dart';
+import 'package:glasses/domain/entities/voucher_user_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -111,7 +111,7 @@ class SavingVoucherListContent extends StatelessWidget {
       );
     }
 
-    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
+    final entities = context.select<VoucherListBloc, List<UserVoucherEntity>>(
       (b) => b.state.entities,
     );
 

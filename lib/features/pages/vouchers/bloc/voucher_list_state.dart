@@ -1,7 +1,7 @@
 part of 'voucher_list_bloc.dart';
 
 class VoucherListState extends BaseBlocState {
-  final List<VoucherEntity> entities;
+  final List<UserVoucherEntity> entities; 
   final AccumulateEntity? accumulate;
 
   VoucherListState({
@@ -20,7 +20,7 @@ class VoucherListState extends BaseBlocState {
     bool? isInitialLoading,
     bool? isLoading,
     String? errorMessage,
-    List<VoucherEntity>? entities,
+    List<UserVoucherEntity>? entities,
     AccumulateEntity? accumulate,
   }) {
     return VoucherListState(

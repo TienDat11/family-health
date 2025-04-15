@@ -1,7 +1,7 @@
 part of 'voucher_details_bloc.dart';
 
 class VoucherDetailsState extends BaseBlocState {
-  final VoucherEntity? entity;
+  final UserVoucherEntity? entity;
 
   VoucherDetailsState({
     super.isInitialLoading,
@@ -18,7 +18,7 @@ class VoucherDetailsState extends BaseBlocState {
     bool? isInitialLoading,
     bool? isLoading,
     String? errorMessage,
-    VoucherEntity? entity,
+    UserVoucherEntity? entity,
   }) {
     return VoucherDetailsState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,

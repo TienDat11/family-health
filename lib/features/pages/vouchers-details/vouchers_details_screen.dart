@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/domain/entities/voucher_entity.dart';
+import 'package:glasses/domain/entities/voucher_user_entity.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/vouchers-details/bloc/voucher_details_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -59,7 +59,7 @@ class _VouchersDetailsScreenState extends State<VouchersDetailsScreen> {
             child: Column(
               children: [
                 BlocSelector<VoucherDetailsBloc, VoucherDetailsState,
-                    VoucherEntity?>(
+                    UserVoucherEntity?>(
                   selector: (state) => state.entity,
                   builder: (_, entity) {
                     if (entity == null) {
@@ -68,7 +68,8 @@ class _VouchersDetailsScreenState extends State<VouchersDetailsScreen> {
                       );
                     }
                     return UIText(
-                      title: entity.name.capitalize() ?? Constants.kEmpty,
+                      title:
+                          entity.voucher.name.capitalize() ?? Constants.kEmpty,
                       titleSize: UISizes.font.sp22,
                       fontWeight: FontWeight.w700,
                       titleColor: UIColors.green700,
@@ -77,7 +78,7 @@ class _VouchersDetailsScreenState extends State<VouchersDetailsScreen> {
                 ),
                 SizedBox(height: UISizes.width.w12),
                 BlocSelector<VoucherDetailsBloc, VoucherDetailsState,
-                    VoucherEntity?>(
+                    UserVoucherEntity?>(
                   selector: (state) => state.entity,
                   builder: (_, entity) {
                     if (entity == null) {
@@ -86,7 +87,7 @@ class _VouchersDetailsScreenState extends State<VouchersDetailsScreen> {
                       );
                     }
                     return UIText(
-                      title: entity.description,
+                      title: entity.voucher.description,
                       titleSize: UISizes.font.sp15,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.text,
@@ -113,7 +114,7 @@ class _VouchersDetailsScreenState extends State<VouchersDetailsScreen> {
                 ),
                 SizedBox(height: UISizes.width.w12),
                 BlocSelector<VoucherDetailsBloc, VoucherDetailsState,
-                    VoucherEntity?>(
+                    UserVoucherEntity?>(
                   selector: (state) => state.entity,
                   builder: (_, entity) {
                     if (entity == null) {
@@ -122,7 +123,7 @@ class _VouchersDetailsScreenState extends State<VouchersDetailsScreen> {
                       );
                     }
                     return UIText(
-                      title: entity.code, // Hiển thị tên voucher
+                      title: entity.voucher.code, // Hiển thị tên voucher
                       titleSize: UISizes.font.sp22,
                       fontWeight: FontWeight.w700,
                       titleColor: UIColors.green700,
@@ -131,27 +132,28 @@ class _VouchersDetailsScreenState extends State<VouchersDetailsScreen> {
                 ),
                 SizedBox(height: UISizes.width.w14),
                 BlocSelector<VoucherDetailsBloc, VoucherDetailsState,
-                    VoucherEntity?>(
+                    UserVoucherEntity?>(
                   selector: (state) => state.entity,
                   builder: (_, entity) => UIFullFillButton(
                     onPressed: () async {
-                      if (entity == null || entity.code.isEmpty) {
+                      if (entity == null || entity.voucher.code.isEmpty) {
                         return;
                       }
                       Clipboard.setData(ClipboardData(
-                        text: entity.code,
+                        text: entity.voucher.code,
                       )).then((_) {
                         ToastUtils.show(
                           context,
                           title: context.copySuccessful,
-                          message: "Mã code (${entity.code}) đã được sao chép!",
+                          message:
+                              "Mã code (${entity.voucher.code}) đã được sao chép!",
                           bgColor: UIColors.green300,
                           prColor: UIColors.green500,
                         );
                       });
                     },
                     isFullWidth: true, // Bật toàn chiều rộng
-                    isEnabled: entity != null && entity.code.isNotEmpty,
+                    isEnabled: entity != null && entity.voucher.code.isNotEmpty,
                     backgroundColor: UIColors.green600,
                     child: UIText(
                       title: "Sao chép mã",

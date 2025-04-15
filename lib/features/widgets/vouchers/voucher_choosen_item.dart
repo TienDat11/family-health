@@ -4,7 +4,7 @@ class VoucherChoosenItem extends StatelessWidget {
   final VoucherType type;
   final VoidCallback? onChoose;
   final VoidCallback? onDetailInfo;
-  final VoucherEntity? entity;
+  final UserVoucherEntity? entity;
 
   const VoucherChoosenItem.discount({
     super.key,
@@ -289,7 +289,7 @@ class VoucherChoosenItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: UIText(
-                          title: entity?.name.capitalize() ?? Constants.kEmpty,
+                          title: entity?.voucher.name.capitalize() ?? Constants.kEmpty,
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.green500,
                           fontWeight: FontWeight.w600,
@@ -300,7 +300,7 @@ class VoucherChoosenItem extends StatelessWidget {
                   ),
                   SizedBox(height: UISizes.height.h4),
                   UIText(
-                    title: entity?.description ?? Constants.kEmpty,
+                    title: entity?.voucher.description ?? Constants.kEmpty,
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -309,7 +309,7 @@ class VoucherChoosenItem extends StatelessWidget {
                   Row(
                     children: [
                       UIText(
-                        title: entity!.point.toString(),
+                        title: entity!.voucher.point.toString(),
                         titleSize: UISizes.font.sp14,
                         titleColor: UIColors.orange400,
                         fontWeight: FontWeight.w700,

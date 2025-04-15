@@ -28,8 +28,8 @@ class ApiEndpoints {
       "/orders/order-technician-comfirm";
   static const String orders = "/orders";
   static String cancelOrders(String orderId) => "/orders/cancel-order/$orderId";
-  static const String vouchers = "/vouchers";
   static const String vouchersUsers = "/vouchers/users";
+  static const String vouchers = "/vouchers";
   static const String chat = "$api/chats/room";
   // Profile Endpoints
   static const String profile = "/users/me";

@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'voucher_model.dart'; // Đã có VoucherModel ở đây
+import 'voucher_model.dart';
+import 'package:glasses/domain/entities/voucher_user_entity.dart';
 
 part 'user_voucher_model.freezed.dart';
 part 'user_voucher_model.g.dart';
@@ -7,12 +8,19 @@ part 'user_voucher_model.g.dart';
 @freezed
 class UserVoucherModel with _$UserVoucherModel {
   const factory UserVoucherModel({
-    @JsonKey(name: '_id') required String id, 
+    required String id,
     required VoucherModel voucherId,
   }) = _UserVoucherModel;
 
   factory UserVoucherModel.fromJson(Map<String, dynamic> json) =>
-      _$UserVoucherModelFromJson(json);   
+      _$UserVoucherModelFromJson(json);
 }
 
-
+extension UserVoucherModelExt on UserVoucherModel {
+  UserVoucherEntity toEntity() {
+    return UserVoucherEntity(
+      id: id,
+      voucher: voucherId.toListEntity(),
+    );
+  }
+}
