@@ -21,12 +21,14 @@ class RatingEntity {
 class ClientEntity {
   final String id;
   final String username;
+  final String avatar;
   final String email;
   final String phone;
 
   ClientEntity({
     required this.id,
     required this.username,
+    required this.avatar,
     required this.email,
     required this.phone,
   });

@@ -5,7 +5,6 @@ import 'package:glasses/shared/constants/constants.dart';
 part 'list_rating_model.freezed.dart';
 part 'list_rating_model.g.dart';
 
-
 @freezed
 class ListRatingModel with _$ListRatingModel {
   factory ListRatingModel({
@@ -42,6 +41,7 @@ extension ListRatingModelExtension on ListRatingModel {
       client: ClientEntity(
         id: clientId!.id,
         username: clientId!.username ?? '',
+        avatar: clientId!.avatar ?? '',
         email: clientId!.email ?? '',
         phone: clientId!.phone ?? '',
       ),
@@ -57,6 +57,7 @@ class ListRatingClientModel with _$ListRatingClientModel {
     @JsonKey(name: 'username') String? username,
     @JsonKey(name: 'email') String? email,
     @JsonKey(name: 'phone') String? phone,
+    @JsonKey(name: 'avatar') String? avatar,
     @JsonKey(name: 'role') String? role,
     @JsonKey(name: 'isVerify') bool? isVerify,
     @JsonKey(name: 'gender') String? gender,

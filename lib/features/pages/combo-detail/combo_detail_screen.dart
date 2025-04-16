@@ -155,7 +155,7 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
                           SizedBox(height: UISizes.height.h24),
                           const ServicePromotionWidget(),
                           SizedBox(height: UISizes.height.h24),
-                          ComboReviewWidget(bloc: _bloc,),
+                          ComboReviewWidget(bloc: _bloc),
                           SizedBox(height: UISizes.height.h24),
                         ],
                       ),
@@ -219,9 +219,7 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
         ToastUtils.show(
           context,
           title: context.addToCartSuccessful,
-          message:
-           context.updateCartMessage(entity.title.toUpperCase()),
-
+          message: context.updateCartMessage(entity.title.toUpperCase()),
           bgColor: UIColors.orange300,
           prColor: UIColors.orange500,
         );
@@ -257,8 +255,7 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
         ToastUtils.show(
           context,
           title: context.addToCartSuccessful,
-          message:
-              context.updateCartMessage(entity.title.toUpperCase()),
+          message: context.updateCartMessage(entity.title.toUpperCase()),
           bgColor: UIColors.orange300,
           prColor: UIColors.orange500,
         );
