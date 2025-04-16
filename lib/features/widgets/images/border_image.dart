@@ -39,7 +39,8 @@ class BorderImage extends StatelessWidget {
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       clipBehavior: Clip.hardEdge,
-      child: CachedNetworkImage(
+      child: 
+      CachedNetworkImage(
         imageUrl: url!,
         height: heightImage,
         width: widthImage,

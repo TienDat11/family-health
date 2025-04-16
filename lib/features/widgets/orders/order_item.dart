@@ -121,7 +121,7 @@ class OrderItem extends StatelessWidget
                     SizedBox(width: UISizes.square.r4),
                     getOrderStatus(context, entity.status),
                     const Spacer(),
-                    _buildActionButton(context),
+                    _buildActionButton(context), //huỷ đơn hoàng
                   ],
                 ),
               ),
@@ -224,10 +224,11 @@ class OrderItem extends StatelessWidget
   }
 
   Widget _buildCancelActionButton(BuildContext context) {
+    //nếu đã huỷ thì hiện này
     if (entity.status == OrderStatus.cancelled) {
       return SizedBox(height: UISizes.height.h48);
     }
-
+    // nếu chưa huỷ
     return UIOutlinedButton(
       onPressed: onItemCanceled,
       style: OutlinedButton.styleFrom(

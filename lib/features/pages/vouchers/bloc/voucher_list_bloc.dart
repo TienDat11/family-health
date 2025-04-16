@@ -5,6 +5,7 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/entities/voucher_user_entity.dart'; // ✅ dùng đúng entity
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/accumulate_usecases.dart';
@@ -16,11 +17,13 @@ part 'voucher_list_state.dart';
 
 class VoucherListBloc extends BaseBloc<VoucherListEvent, VoucherListState> {
   final FetchVoucherListUseCase fetchVouchers;
+  final FetchVoucherByPointUseCase fetchVouchersByPoint;
   final StorageRepository localStorage;
   final GetReferralCodeUseCase fetchReferralCode;
 
   VoucherListBloc({
     required this.fetchVouchers,
+    required this.fetchVouchersByPoint,
     required this.fetchReferralCode,
     required this.localStorage,
   }) : super(VoucherListState.initialize()) {
@@ -33,11 +36,16 @@ class VoucherListBloc extends BaseBloc<VoucherListEvent, VoucherListState> {
   ) async {
     LogUtils.methodIn();
     try {
-      // ✅ Đã sửa: dùng UserVoucherEntity
-      List<UserVoucherEntity> entities = await fetchVouchers.exec();
+      //Voucher
+      List<UserVoucherEntity> userVoucherEntity = await fetchVouchers.exec();
+      emit(state.copyWith(userVoucherEntity: userVoucherEntity, isInitialLoading: false));
 
-      emit(state.copyWith(entities: entities, isInitialLoading: false));
+      //vouchher Mã giảm giá
+      List<VoucherEntity> voucherEntity = await fetchVouchersByPoint.exec();
+      emit(state.copyWith(
+          voucherEntity: voucherEntity, isInitialLoading: false));
 
+      //điểm tích lỹ
       final String? profileId = localStorage.getProfileId();
       if (profileId != null) {
         fetchReferralCode.setParams(profileId);

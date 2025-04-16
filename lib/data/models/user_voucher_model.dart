@@ -16,10 +16,11 @@ class UserVoucherModel with _$UserVoucherModel {
       _$UserVoucherModelFromJson(json);
 }
 
+
 extension UserVoucherModelExt on UserVoucherModel {
   UserVoucherEntity toEntity() {
     return UserVoucherEntity(
-      id: id,
+       id: voucherId.id,
       voucher: voucherId.toListEntity(),
     );
   }

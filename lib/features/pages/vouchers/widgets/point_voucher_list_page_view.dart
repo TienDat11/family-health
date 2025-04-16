@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
-import 'package:glasses/domain/entities/voucher_user_entity.dart';
+import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -149,7 +149,7 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
                   ),
                 ),
                 const Expanded(
-                  child: SavingVoucherListContentChangePoint(),
+                  child: PointVoucherListContentChangePoint(),
                 ),
               ],
             ),
@@ -160,8 +160,8 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
   }
 }
 
-class SavingVoucherListContentChangePoint extends StatelessWidget {
-  const SavingVoucherListContentChangePoint({super.key});
+class PointVoucherListContentChangePoint extends StatelessWidget {
+  const PointVoucherListContentChangePoint({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -189,8 +189,8 @@ class SavingVoucherListContentChangePoint extends StatelessWidget {
         ),
       );
     }
-    final entities = context.select<VoucherListBloc, List<UserVoucherEntity>>(
-      (b) => b.state.entities,
+    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
+      (b) => b.state.voucherEntity,
     );
 
     return SingleChildScrollView(
@@ -202,15 +202,15 @@ class SavingVoucherListContentChangePoint extends StatelessWidget {
             padding: EdgeInsets.all(UISizes.square.r16),
             separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
             itemBuilder: (_, idx) {
-              final entity = entities.elementAt(idx);
+              final voucherEntity = entities.elementAt(idx);
               return VoucherChoosenItem.exchangeVouchers(
-                entity: entity,
+                voucherEntity: voucherEntity,
                 onChoose: () {
                   showDialog(
                     context: context,
                     builder: (_) => ChangePointDialog(
-                      point: entity.voucher.point,
-                      entity: entity,
+                      point: voucherEntity.point,
+                      voucherEntity: voucherEntity,
                     ),
                   );
                 },

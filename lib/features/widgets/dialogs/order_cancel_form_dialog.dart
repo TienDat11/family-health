@@ -3,7 +3,7 @@ part of 'dialogs.dart';
 mixin OrderCancelFormDialogDelegate {
   void onCancelOrderRequest(OrderEntity entity, String reason);
 }
-
+//dialog huỷ đơn hàng
 class OrderCancelController extends ValueNotifier<String?> {
   OrderCancelController() : super(null);
 }

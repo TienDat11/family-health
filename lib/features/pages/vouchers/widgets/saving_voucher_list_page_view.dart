@@ -111,8 +111,8 @@ class SavingVoucherListContent extends StatelessWidget {
       );
     }
 
-    final entities = context.select<VoucherListBloc, List<UserVoucherEntity>>(
-      (b) => b.state.entities,
+    final userVoucherEntity = context.select<VoucherListBloc, List<UserVoucherEntity>>(
+      (b) => b.state.userVoucherEntity,
     );
 
     return Expanded(
@@ -125,18 +125,18 @@ class SavingVoucherListContent extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
               itemBuilder: (_, idx) {
-                final entity = entities.elementAt(idx);
+                final entity = userVoucherEntity.elementAt(idx);
                 return VoucherItem.preorder(
-                  entity: entity,
+                  userVoucherEntity: entity,
                   onItemPressed: () {
                     LogUtils.d("VouchersDetailsRoute");
                     context.router.push(
-                      VouchersDetailsRoute(id: entity.id),
+                      VouchersDetailsRoute(entity: entity),
                     );
                   },
                 );
               },
-              itemCount: entities.length,
+              itemCount: userVoucherEntity.length,
             ),
             _buildGuideline(context),
           ],
