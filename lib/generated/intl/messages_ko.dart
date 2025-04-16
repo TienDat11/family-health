@@ -372,6 +372,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "healthNotGuaranteed":
             MessageLookupByLibrary.simpleMessage("건강 보장되지 않음"),
         "helpCenter": MessageLookupByLibrary.simpleMessage("도움말 센터"),
+        "hide": MessageLookupByLibrary.simpleMessage("Ẩn bớt"),
         "home": MessageLookupByLibrary.simpleMessage("홈"),
         "imageSizeLimit5MB":
             MessageLookupByLibrary.simpleMessage("- 이미지 크기는 5MB를 초과할 수 없습니다."),

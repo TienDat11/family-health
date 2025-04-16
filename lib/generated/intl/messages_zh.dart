@@ -355,6 +355,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("积分兑换优惠券指南"),
         "healthNotGuaranteed": MessageLookupByLibrary.simpleMessage("健康状况不佳"),
         "helpCenter": MessageLookupByLibrary.simpleMessage("帮助中心"),
+        "hide": MessageLookupByLibrary.simpleMessage("Ẩn bớt"),
         "home": MessageLookupByLibrary.simpleMessage("主页"),
         "imageSizeLimit5MB":
             MessageLookupByLibrary.simpleMessage("- 图片大小不得超过 5MB"),

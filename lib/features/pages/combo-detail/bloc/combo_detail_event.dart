@@ -19,3 +19,16 @@ class SelectedPackageEvent extends ComboDetailEvent {
 
   SelectedPackageEvent({required this.entity});
 }
+
+class UpdateStarFilterEvent extends ComboDetailEvent {
+  final int? starFilter;
+
+  UpdateStarFilterEvent(this.starFilter);
+}
+
+class ToggleExpandedEvent extends ComboDetailEvent {
+  final bool isExpanded;
+
+  ToggleExpandedEvent(this.isExpanded);
+}
+

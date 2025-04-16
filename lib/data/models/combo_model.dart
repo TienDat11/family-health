@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/combo_package_model.dart';
+import 'package:glasses/data/models/list_rating_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
@@ -28,6 +29,7 @@ class ComboModel with _$ComboModel {
     @JsonKey(name: 'packageId') required PackageOrString? package,
     @JsonKey(name: 'listComboPackage')
     required List<ComboPackageModel>? listComboPackage,
+    @JsonKey(name: 'listRating') List<ListRatingModel>? listRating,
   }) = _ComboModel;
 
   factory ComboModel.fromJson(Map<String, dynamic> json) =>
@@ -65,6 +67,9 @@ extension ComboModelExtension on ComboModel {
       packages: (listComboPackage ?? []).map((e) => e.toEntity()).toList()
         ..sort((a, b) => a.title.compareTo(b.title)),
       service: package?.packageModel?.toEntity(),
+      listRatings: (listRating ?? [])
+          .map((rating) => rating.toEntity())
+          .toList(),
     );
   }
 }

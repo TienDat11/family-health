@@ -562,5 +562,6 @@
   "detailOfIssues": "Chi tiết vấn đề gặp phải",
   "issuesImage": "Hình ảnh vấn đề",
   "reason": "Vấn đề gặp phải",
-  "starEvaluation": "Sao đánh giá"
+  "starEvaluation": "Sao đánh giá",
+  "hide": "Ẩn bớt"
 }

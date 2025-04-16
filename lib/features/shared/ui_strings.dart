@@ -795,4 +795,5 @@ extension AppTexts on BuildContext {
   String get issuesImage => S.of(this).issuesImage;
   String get reason => S.of(this).reason;
   String get starEvaluation => S.of(this).starEvaluation;
+  String get hide => S.of(this).hide;
 }

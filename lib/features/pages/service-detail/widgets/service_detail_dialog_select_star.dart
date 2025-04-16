@@ -91,7 +91,7 @@ class ServiceDetailDialogSelectStar extends BaseDialog {
                         int count = 0;
                         if (ratingData.isNotEmpty) {
                           final ratingItem = ratingData.firstWhere(
-                            (item) => item.star == starCount,
+                                (item) => item.star == starCount,
                             orElse: () => ServiceComboDetailRatingCountEntity(
                                 star: starCount, count: 0),
                           );
@@ -116,9 +116,9 @@ class ServiceDetailDialogSelectStar extends BaseDialog {
                             Row(
                               children: List.generate(
                                 starCount,
-                                (starIndex) => Padding(
+                                    (starIndex) => Padding(
                                   padding:
-                                      EdgeInsets.only(right: UISizes.width.w5),
+                                  EdgeInsets.only(right: UISizes.width.w5),
                                   child: SvgPicture.asset(
                                     UISvgs.starSvg,
                                     height: UISizes.square.r24,
@@ -143,7 +143,12 @@ class ServiceDetailDialogSelectStar extends BaseDialog {
                       children: [
                         Expanded(
                           child: UIOutlinedButton(
-                            onPressed: () => () {},
+                            onPressed: () {
+                              setState(() {
+                                selectedStarFilter = null;
+                              });
+                              bloc.add(UpdateStarFilterEvent(null));
+                            },
                             style: AppButtonStyle.cancelOutlineButtonStyle,
                             child: UIText(
                               title: context.clearAllFilter,
@@ -155,7 +160,10 @@ class ServiceDetailDialogSelectStar extends BaseDialog {
                         SizedBox(width: UISizes.width.w16),
                         Expanded(
                           child: UIFullFillButton(
-                            onPressed: () => () {},
+                            onPressed: () {
+                              bloc.add(UpdateStarFilterEvent(selectedStarFilter));
+                              context.router.popForced();
+                            },
                             isFullWidth: true,
                             backgroundColor: UIColors.primary,
                             child: UIText(

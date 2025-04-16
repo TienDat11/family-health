@@ -4,12 +4,16 @@ class ComboDetailState extends BaseBlocState {
   final ComboEntity? entity;
   final PackageComboEntity? selectedPackage;
   final List<ServiceComboDetailRatingCountEntity> ratingCounts;
+  final int? selectedStarFilter;
+  final bool isExpanded;
 
   ComboDetailState({
     super.isInitialLoading,
     super.errorMessage,
     super.isLoading,
     this.entity,
+    this.isExpanded = false,
+    this.selectedStarFilter,
     this.selectedPackage,
     this.ratingCounts = const [],
   });
@@ -22,6 +26,8 @@ class ComboDetailState extends BaseBlocState {
     bool? isInitialLoading,
     bool? isLoading,
     String? errorMessage,
+    bool? isExpanded,
+    int? selectedStarFilter,
     ComboEntity? entity,
     PackageComboEntity? selectedPackage,
     List<ServiceComboDetailRatingCountEntity>? ratingCounts,
@@ -30,6 +36,8 @@ class ComboDetailState extends BaseBlocState {
       isLoading: isLoading ?? this.isLoading,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
+      isExpanded: isExpanded ?? this.isExpanded,
+      selectedStarFilter: selectedStarFilter ?? this.selectedStarFilter,
       entity: entity ?? this.entity,
       selectedPackage: selectedPackage ?? this.selectedPackage,
       ratingCounts: ratingCounts ?? this.ratingCounts,

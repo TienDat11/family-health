@@ -27,6 +27,12 @@ class ServiceDetailBloc
   }) : super(ServiceDetailState.initialize()) {
     on<FetchServiceDetailEvent>(_fetchServiceDetail);
     on<SelectedPackageEvent>(_onSelectedPackage);
+    on<UpdateStarFilterEvent>((event, emit) {
+      emit(state.copyWith(selectedStarFilter: event.starFilter));
+    });
+    on<ToggleExpandedEvent>((event, emit) {
+      emit(state.copyWith(isExpanded: event.isExpanded));
+    });
   }
 
   FutureOr<void> _fetchServiceDetail(

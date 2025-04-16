@@ -15,11 +15,11 @@ import 'package:glasses/features/widgets/buttons/ui_radio_button.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
-class ComboDetailDialogSelectStar extends BaseDialog {
+class ServiceDetailDialogSelectStar extends BaseDialog {
   final ComboDetailBloc bloc;
   int? selectedStarFilter;
 
-  ComboDetailDialogSelectStar({
+  ServiceDetailDialogSelectStar({
     required this.bloc,
     this.selectedStarFilter,
   });
@@ -61,117 +61,123 @@ class ComboDetailDialogSelectStar extends BaseDialog {
         builder: (context, state) {
           final ratingData = state.ratingCounts;
 
-          return SingleChildScrollView(
-            child: Container(
-              padding: EdgeInsets.all(UISizes.height.h16),
-              child: StatefulBuilder(
-                builder: (BuildContext context, StateSetter setState) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(left: UISizes.height.h8),
-                        child: UIText(
-                          title: context.starEvaluation,
-                          titleSize: UISizes.font.sp14,
-                          fontWeight: FontWeight.w400,
-                          titleColor: UIColors.title,
-                          lineHeight: 22 / 14,
-                        ),
+          return Container(
+            padding: EdgeInsets.all(UISizes.height.h16),
+            child: StatefulBuilder(
+              builder: (BuildContext context, StateSetter setState) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(left: UISizes.height.h8),
+                      child: UIText(
+                        title: context.starEvaluation,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w400,
+                        titleColor: UIColors.title,
+                        lineHeight: 22 / 14,
                       ),
-                      SizedBox(height: UISizes.height.h8),
-                      ListView.separated(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: 5,
-                        separatorBuilder: (_, __) =>
-                            SizedBox(height: UISizes.height.h12),
-                        itemBuilder: (context, index) {
-                          int starCount = 5 - index;
+                    ),
+                    SizedBox(height: UISizes.height.h8),
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: 5,
+                      separatorBuilder: (_, __) =>
+                          SizedBox(height: UISizes.height.h12),
+                      itemBuilder: (context, index) {
+                        int starCount = 5 - index;
 
-                          int count = 0;
-                          if (ratingData.isNotEmpty) {
-                            final ratingItem = ratingData.firstWhere(
-                                  (item) => item.star == starCount,
-                              orElse: () => ServiceComboDetailRatingCountEntity(
-                                  star: starCount, count: 0),
-                            );
-                            count = ratingItem.count;
-                          }
+                        int count = 0;
+                        if (ratingData.isNotEmpty) {
+                          final ratingItem = ratingData.firstWhere(
+                                (item) => item.star == starCount,
+                            orElse: () => ServiceComboDetailRatingCountEntity(
+                                star: starCount, count: 0),
+                          );
+                          count = ratingItem.count;
+                        }
 
-                          return Row(
-                            children: [
-                              UIRadioButton(
-                                isSelected: selectedStarFilter == starCount,
-                                onChanged: (newValue) {
-                                  setState(() {
-                                    if (newValue) {
-                                      selectedStarFilter = starCount;
-                                    } else {
-                                      selectedStarFilter = null;
-                                    }
-                                  });
-                                },
-                              ),
-                              SizedBox(width: UISizes.width.w3),
-                              Row(
-                                children: List.generate(
-                                  starCount,
-                                      (starIndex) => Padding(
-                                    padding:
-                                    EdgeInsets.only(right: UISizes.width.w5),
-                                    child: SvgPicture.asset(
-                                      UISvgs.starSvg,
-                                      height: UISizes.square.r24,
-                                      width: UISizes.square.r24,
-                                    ),
+                        return Row(
+                          children: [
+                            UIRadioButton(
+                              isSelected: selectedStarFilter == starCount,
+                              onChanged: (newValue) {
+                                setState(() {
+                                  if (newValue) {
+                                    selectedStarFilter = starCount;
+                                  } else {
+                                    selectedStarFilter = null;
+                                  }
+                                });
+                              },
+                            ),
+                            SizedBox(width: UISizes.width.w3),
+                            Row(
+                              children: List.generate(
+                                starCount,
+                                    (starIndex) => Padding(
+                                  padding:
+                                  EdgeInsets.only(right: UISizes.width.w5),
+                                  child: SvgPicture.asset(
+                                    UISvgs.starSvg,
+                                    height: UISizes.square.r24,
+                                    width: UISizes.square.r24,
                                   ),
                                 ),
                               ),
-                              SizedBox(width: UISizes.width.w8),
-                              UIText(
-                                title: '($count)',
-                                titleSize: UISizes.font.sp14,
-                                titleColor: UIColors.text,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-                      SizedBox(height: UISizes.height.h16),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: UIOutlinedButton(
-                              onPressed: () => () {},
-                              style: AppButtonStyle.cancelOutlineButtonStyle,
-                              child: UIText(
-                                title: context.clearAllFilter,
-                                titleColor: UIColors.red500,
-                                fontWeight: FontWeight.w500,
-                              ),
+                            ),
+                            SizedBox(width: UISizes.width.w8),
+                            UIText(
+                              title: '($count)',
+                              titleSize: UISizes.font.sp14,
+                              titleColor: UIColors.text,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                    SizedBox(height: UISizes.height.h16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: UIOutlinedButton(
+                            onPressed: () {
+                              setState(() {
+                                selectedStarFilter = null;
+                              });
+                              bloc.add(UpdateStarFilterEvent(null));
+                            },
+                            style: AppButtonStyle.cancelOutlineButtonStyle,
+                            child: UIText(
+                              title: context.clearAllFilter,
+                              titleColor: UIColors.red500,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
-                          SizedBox(width: UISizes.width.w16),
-                          Expanded(
-                            child: UIFullFillButton(
-                              onPressed: () => () {},
-                              isFullWidth: true,
-                              backgroundColor: UIColors.primary,
-                              child: UIText(
-                                title: context.apply,
-                                titleColor: UIColors.white,
-                                fontWeight: FontWeight.w500,
-                              ),
+                        ),
+                        SizedBox(width: UISizes.width.w16),
+                        Expanded(
+                          child: UIFullFillButton(
+                            onPressed: () {
+                              bloc.add(UpdateStarFilterEvent(selectedStarFilter));
+                              context.router.popForced();
+                            },
+                            isFullWidth: true,
+                            backgroundColor: UIColors.primary,
+                            child: UIText(
+                              title: context.apply,
+                              titleColor: UIColors.white,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
-                        ],
-                      ),
-                    ],
-                  );
-                },
-              ),
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+              },
             ),
           );
         },
