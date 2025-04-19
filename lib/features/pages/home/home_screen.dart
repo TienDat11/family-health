@@ -142,9 +142,9 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             );
           },
         ),
-        HomePromotionList(
-          isInitialLoading: isInitialLoading,
-        ),
+        // HomePromotionList(
+        //   isInitialLoading: isInitialLoading,
+        // ),
       ],
     );
   }

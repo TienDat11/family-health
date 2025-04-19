@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_detail_dialog_select_star.dart';
@@ -9,8 +10,10 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 class ServiceReviewWidget extends StatelessWidget {
   final ServiceDetailBloc _bloc;
@@ -30,7 +33,8 @@ class ServiceReviewWidget extends StatelessWidget {
           : ratings
               .where((rating) => rating.star == selectedStarFilter)
               .toList();
-      final displayRatings = isExpanded ? filteredRatings : filteredRatings.take(3).toList();
+      final displayRatings =
+          isExpanded ? filteredRatings : filteredRatings.take(3).toList();
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -86,6 +90,7 @@ class ServiceReviewWidget extends StatelessWidget {
           else
             ListView.separated(
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: displayRatings.length,
               separatorBuilder: (context, index) =>
@@ -118,7 +123,6 @@ class ServiceReviewWidget extends StatelessWidget {
               ],
             ),
           ),
-
         ],
       );
     });
@@ -135,18 +139,13 @@ class CustomerReviewItem extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.max,
       children: [
-        Container(
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: CachedNetworkImage(
-            imageUrl:
-                "https://images.unsplash.com/photo-1529927066849-79b791a69825?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MXx8fGVufDB8fHx8fA%3D%3D",
-            height: UISizes.square.r40,
-            width: UISizes.square.r40,
-            fit: BoxFit.cover,
-          ),
+        BorderImage.network(
+          url: (rating.client.avatar.isNullOrEmpty)
+              ? null
+              : "${RemoteConfig().kBaseURL}/${rating.client.avatar}",
+          widthImage: UISizes.square.r40,
+          heightImage: UISizes.square.r40,
+          borderRadius: UISizes.square.r20,
         ),
         SizedBox(width: UISizes.width.w12),
         Expanded(

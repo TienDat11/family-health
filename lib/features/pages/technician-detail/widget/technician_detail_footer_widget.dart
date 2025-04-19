@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
-import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/pages/technician-detail/bloc/technician_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -11,9 +10,10 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
-typedef AddToCartCallback = void Function(ServiceEntity);
-typedef PurchaseCallback = void Function(ServiceEntity);
+typedef AddToCartCallback = void Function();
+typedef PurchaseCallback = void Function();
 
 class TechnicianDetailFooterWidget extends StatelessWidget {
   final AddToCartCallback? onAddToCart;
@@ -56,8 +56,8 @@ class TechnicianDetailFooterWidget extends StatelessWidget {
                 ),
                 SizedBox(height: UISizes.height.h4),
                 BlocSelector<TechnicianDetailBloc, TechnicianDetailState,
-                    List<String>>(
-                  selector: (state) => state.selectedServices,
+                    List<PackageServiceEntity>>(
+                  selector: (state) => state.selectedPackages,
                   builder: (_, selectedPackages) {
                     return UIText(
                       title: context.numOfSelectedServices(
@@ -74,8 +74,8 @@ class TechnicianDetailFooterWidget extends StatelessWidget {
           ),
           UIFullFillButton(
             onPressed: () {
-              // if (entity == null) return;
-              // onAddToCart?.call(entity!);
+              LogUtils.methodIn(message: "onAddToCart");
+              onAddToCart?.call();
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: UIColors.white,
@@ -92,8 +92,7 @@ class TechnicianDetailFooterWidget extends StatelessWidget {
           SizedBox(width: UISizes.width.w8),
           UIFullFillButton(
             onPressed: () {
-              // if (entity == null) return;
-              // onPurchase?.call(entity!);
+              onPurchase?.call();
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: UIColors.primary,

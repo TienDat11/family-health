@@ -1,7 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/features/pages/technician-detail/bloc/technician_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -14,8 +17,22 @@ import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
-class TechnicianDetailInfoWidget extends StatelessWidget {
+class TechnicianDetailInfoWidget extends StatefulWidget {
   const TechnicianDetailInfoWidget({super.key});
+
+  @override
+  State<TechnicianDetailInfoWidget> createState() =>
+      _TechnicianDetailInfoWidgetState();
+}
+
+class _TechnicianDetailInfoWidgetState
+    extends State<TechnicianDetailInfoWidget> {
+  int _initialPage = 0;
+  @override
+  void initState() {
+    _initialPage = 0;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -131,46 +148,119 @@ class TechnicianDetailInfoWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Stack(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(UISizes.square.r16),
-                ),
-                clipBehavior: Clip.hardEdge,
-                child: (true)
-                    ? Image.asset(
+          BlocSelector<TechnicianDetailBloc, TechnicianDetailState,
+              TechnicianEntity?>(
+            selector: (state) => state.technician,
+            builder: (context, technician) {
+              return Stack(
+                children: [
+                  if (technician!.thumbnail.isNullOrEmpty) ...[
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(UISizes.square.r16),
+                      ),
+                      clipBehavior: Clip.hardEdge,
+                      child: Image.asset(
                         UIImages.defaultImage,
                         fit: BoxFit.cover,
-                      )
-                    : CachedNetworkImage(
-                        width: double.maxFinite,
-                        imageUrl: "",
-                        fit: BoxFit.cover,
                       ),
-              ),
-              Positioned(
-                right: UISizes.square.r12,
-                top: UISizes.square.r12,
-                child: Container(
-                  height: UISizes.square.r44,
-                  width: UISizes.square.r44,
-                  decoration: BoxDecoration(
-                    color: UIColors.black.withOpacity(0.8),
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: UIColors.black.withOpacity(0.04),
-                        blurRadius: UISizes.square.r12,
-                        offset: const Offset(0, -4),
+                    ),
+                  ],
+                  if (technician.thumbnail!.isNotEmpty) ...[
+                    Column(
+                      children: [
+                        CarouselSlider.builder(
+                          options: CarouselOptions(
+                            aspectRatio: 1.0,
+                            viewportFraction: 1.0,
+                            initialPage: _initialPage,
+                            enableInfiniteScroll: true,
+                            reverse: false,
+                            autoPlay: true,
+                            autoPlayInterval: const Duration(seconds: 3),
+                            autoPlayAnimationDuration:
+                                const Duration(milliseconds: 800),
+                            autoPlayCurve: Curves.fastOutSlowIn,
+                            enlargeCenterPage: true,
+                            enlargeFactor: 0.3,
+                            scrollDirection: Axis.horizontal,
+                            onPageChanged: (nextItemIndex, _) {
+                              _initialPage = nextItemIndex;
+                              setState(() {});
+                            },
+                          ),
+                          itemCount: technician.images.length,
+                          itemBuilder: (_, int itemIndex, int pageViewIndex) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.circular(UISizes.square.r16),
+                              ),
+                              clipBehavior: Clip.hardEdge,
+                              child: CachedNetworkImage(
+                                width: double.maxFinite,
+                                imageUrl:
+                                    technician.images.elementAt(itemIndex),
+                                fit: BoxFit.cover,
+                              ),
+                            );
+                          },
+                        ),
+                        DotsIndicator(
+                          dotsCount: technician.images.length,
+                          position: _initialPage,
+                          decorator: DotsDecorator(
+                            spacing: EdgeInsets.symmetric(
+                              horizontal: UISizes.square.r4,
+                              vertical: UISizes.height.h8,
+                            ),
+                            size: Size.square(UISizes.square.r6),
+                            activeSize:
+                                Size(UISizes.square.r16, UISizes.square.r6),
+                            activeShape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(UISizes.square.r6),
+                            ),
+                            activeColor: UIColors.primaryColor,
+                            color: UIColors.lightPrimaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                  Positioned(
+                    right: UISizes.square.r12,
+                    top: UISizes.square.r12,
+                    child: Container(
+                      height: UISizes.square.r44,
+                      width: UISizes.square.r44,
+                      decoration: BoxDecoration(
+                        color: UIColors.black.withOpacity(0.8),
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: UIColors.black.withOpacity(0.04),
+                            blurRadius: UISizes.square.r12,
+                            offset: const Offset(0, -4),
+                          ),
+                        ],
                       ),
-                    ],
+                      padding: EdgeInsets.all(UISizes.square.r10),
+                      child: SvgPicture.asset(UISvgs.heartSvg),
+                    ),
                   ),
-                  padding: EdgeInsets.all(UISizes.square.r10),
-                  child: SvgPicture.asset(UISvgs.heartSvg),
-                ),
-              ),
-            ],
+                ],
+              );
+            },
+          ),
+          BlocSelector<TechnicianDetailBloc, TechnicianDetailState,
+              TechnicianEntity?>(
+            selector: (state) => state.technician,
+            builder: (context, technician) {
+              return Stack(
+                children: [],
+              );
+            },
           ),
           SizedBox(height: UISizes.height.h12),
           Row(

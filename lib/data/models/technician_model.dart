@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -29,6 +30,8 @@ class TechnicianModel with _$TechnicianModel {
     @JsonKey(name: 'otp') required String? otp,
     @JsonKey(name: 'createdAt') required String? createdAt,
     @JsonKey(name: 'updatedAt') required String? updatedAt,
+    @JsonKey(name: 'listTechnicianImage')
+    required List<UserImageModel>? technicianImages,
   }) = _TechnicianModel;
 
   factory TechnicianModel.fromJson(Map<String, dynamic> json) =>
@@ -36,8 +39,17 @@ class TechnicianModel with _$TechnicianModel {
 }
 
 extension TechnicianModelExtension on TechnicianModel {
-  String? _getImageUrl(String? image) {
-    return !image.isNullOrEmpty ? '${RemoteConfig().kBaseURL}/$image' : null;
+  String? _getImageUrl(List<UserImageModel>? technicianImages) {
+    if (technicianImages == null) {
+      return null;
+    }
+    return technicianImages.isNotEmpty
+        ? '${RemoteConfig().kBaseURL}/${technicianImages.first.url}'
+        : null;
+  }
+
+  String _getTechnicianImageUrl(UserImageModel technicianImage) {
+    return '${RemoteConfig().kBaseURL}/${technicianImage.url}';
   }
 
   TechnicianEntity toListEntity({String? expertiseId}) {
@@ -50,7 +62,10 @@ extension TechnicianModelExtension on TechnicianModel {
       district: district,
       province: province,
       description: description,
-      thumbnail: _getImageUrl(image),
+      thumbnail: _getImageUrl(technicianImages),
+      images: (technicianImages ?? [])
+          .map((e) => _getTechnicianImageUrl(e))
+          .toList(),
     );
   }
 }
