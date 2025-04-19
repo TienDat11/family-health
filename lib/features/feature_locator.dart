@@ -206,7 +206,10 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<TechnicianSignUpBloc>(
-    () => TechnicianSignUpBloc(registerUseCase: domainLocator()),
+    () => TechnicianSignUpBloc(
+      registerUseCase: domainLocator(),
+      uploadPhotosUseCase: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<PaymentAddressBloc>(

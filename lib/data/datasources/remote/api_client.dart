@@ -60,14 +60,14 @@ class ApiClient {
 
   /// * POST
   Future<Response<dynamic>> post(
-      String uri, {
-        data,
-        Map<String, dynamic>? queryParameters,
-        Options? options,
-        CancelToken? cancelToken,
-        ProgressCallback? onSendProgress,
-        ProgressCallback? onReceiveProgress,
-      }) async {
+    String uri, {
+    data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
     LogUtils.methodIn();
     LogUtils.d("[POST]::[URL=$uri]");
     LogUtils.d("[POST]::[BASE_URL=${_dio.options.baseUrl}]");
@@ -184,6 +184,49 @@ class ApiClient {
       return response;
     } on DioException {
       rethrow;
+    }
+  }
+
+  /// * UPLOAD IMAGES
+  Future<Response<dynamic>> uploadImages(
+    String uri, {
+    required List<String> filePaths,
+    Map<String, dynamic>? additionalData,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    LogUtils.methodIn();
+    LogUtils.d("[UPLOAD IMAGE]::[URL=$uri]");
+    LogUtils.d("[UPLOAD IMAGE]::[BASE_URL=${_dio.options.baseUrl}]");
+    LogUtils.d("[UPLOAD IMAGE]::[HEADERS=${_dio.options.headers}]");
+
+    try {
+      _settingDefaultHeaders();
+
+      // Prepare form data
+      final formData = FormData.fromMap({
+        'files': await Future.wait(filePaths.map(
+          (e) => MultipartFile.fromFile(e, filename: e.split('/').last),
+        )),
+        if (additionalData != null) ...additionalData,
+      });
+
+      final response = await _dio.post(
+        uri,
+        data: formData,
+        options: options ?? Options(contentType: 'multipart/form-data'),
+        cancelToken: cancelToken,
+        onSendProgress: onSendProgress,
+        onReceiveProgress: onReceiveProgress,
+      );
+
+      return response;
+    } on DioException {
+      rethrow;
+    } finally {
+      LogUtils.methodOut();
     }
   }
 

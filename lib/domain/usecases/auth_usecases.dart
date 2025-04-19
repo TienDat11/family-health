@@ -58,6 +58,31 @@ class RegisterUseCase extends UseCaseParams<void, RegisterCredentials> {
   }
 }
 
+class UploadTechnicianPhotosUseCase
+    extends UseCaseParams<void, UploadPhotosParams> {
+  final AuthRepository repository;
+
+  UploadTechnicianPhotosUseCase({
+    required this.repository,
+  });
+
+  late UploadPhotosParams params;
+
+  @override
+  Future<void> exec() async {
+    LogUtils.methodIn();
+    await repository.uploadTechnicianPhotos(
+      params.id,
+      params.files,
+    );
+  }
+
+  @override
+  void setParams(UploadPhotosParams params) {
+    this.params = params;
+  }
+}
+
 class RegisterTechnicianUseCase extends UseCaseParams<ApiTechnicianRegisterData,
     TechnicianRegisterCredentials> {
   final AuthRepository repository;

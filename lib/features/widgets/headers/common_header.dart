@@ -9,6 +9,7 @@ import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -52,31 +53,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
         padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
         child: Row(
           children: <Widget>[
-            if (profile?.avatar != null && profile!.avatar!.isNotEmpty) ...[
-              Container(
-                height: UISizes.square.r44,
-                width: UISizes.square.r44,
-                decoration: BoxDecoration(
-                  color: UIColors.white,
-                  shape: BoxShape.circle,
-                ),
-                clipBehavior: Clip.hardEdge,
-                child: BorderImage.network(
-                  url: "${RemoteConfig().kBaseURL}/${profile!.avatar}",
-                ),
-              ),
-            ],
-            if (profile?.avatar == null || profile!.avatar!.isEmpty) ...[
-              Container(
-                height: UISizes.square.r44,
-                width: UISizes.square.r44,
-                decoration: BoxDecoration(
-                  color: UIColors.white,
-                  shape: BoxShape.circle,
-                ),
-                child: SvgPicture.asset(UISvgs.profileOffSvg),
-              ),
-            ],
+            _buildAvatar(),
             SizedBox(width: UISizes.width.w12),
             Expanded(
               child: Wrap(
@@ -99,7 +76,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                             AutoRouter.of(context).push(const SignInRoute());
                           },
                           child: UIText(
-                            title:context.signInNow,
+                            title: context.signInNow,
                             titleColor: UIColors.primary,
                             titleSize: UISizes.font.sp16,
                             fontWeight: FontWeight.w800,
@@ -109,8 +86,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                       }
 
                       return UIText(
-                       title: context.greeting(profile!.fullName),
-
+                        title: context.greeting(profile!.fullName),
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp16,
                         fontWeight: FontWeight.w800,
@@ -219,6 +195,52 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildAvatar() {
+    if (profile?.avatar != null &&
+        profile!.avatar!.isNotEmpty &&
+        profile?.role == UserType.client.value) {
+      return Container(
+        height: UISizes.square.r44,
+        width: UISizes.square.r44,
+        decoration: BoxDecoration(
+          color: UIColors.white,
+          shape: BoxShape.circle,
+        ),
+        clipBehavior: Clip.hardEdge,
+        child: BorderImage.network(
+          url: "${RemoteConfig().kBaseURL}/${profile!.avatar}",
+        ),
+      );
+    }
+
+    if ((profile?.technicianImages ?? []).isNotEmpty &&
+        profile?.role == UserType.technician.value) {
+      return Container(
+        height: UISizes.square.r44,
+        width: UISizes.square.r44,
+        decoration: BoxDecoration(
+          color: UIColors.white,
+          shape: BoxShape.circle,
+        ),
+        clipBehavior: Clip.hardEdge,
+        child: BorderImage.network(
+          url:
+              "${RemoteConfig().kBaseURL}/${profile?.technicianImages!.first.url}",
+        ),
+      );
+    }
+
+    return Container(
+      height: UISizes.square.r44,
+      width: UISizes.square.r44,
+      decoration: BoxDecoration(
+        color: UIColors.white,
+        shape: BoxShape.circle,
+      ),
+      child: SvgPicture.asset(UISvgs.profileOffSvg),
     );
   }
 }

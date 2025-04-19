@@ -58,6 +58,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<UploadTechnicianPhotosUseCase>(() {
+    return UploadTechnicianPhotosUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<RegisterTechnicianUseCase>(() {
     return RegisterTechnicianUseCase(
       repository: dataLocator(),
@@ -352,15 +358,15 @@ void setupDomainLocator() {
     );
   });
 
- domainLocator.registerFactory<RatingUseCase>(() {
-   return RatingUseCase(
-     repository: dataLocator(),
-   );
- });
+  domainLocator.registerFactory<RatingUseCase>(() {
+    return RatingUseCase(
+      repository: dataLocator(),
+    );
+  });
 
- domainLocator.registerFactory<ServiceComboDetailRatingCountUseCase>(() {
-   return ServiceComboDetailRatingCountUseCase(
-     repository: dataLocator(),
-   );
- });
+  domainLocator.registerFactory<ServiceComboDetailRatingCountUseCase>(() {
+    return ServiceComboDetailRatingCountUseCase(
+      repository: dataLocator(),
+    );
+  });
 }

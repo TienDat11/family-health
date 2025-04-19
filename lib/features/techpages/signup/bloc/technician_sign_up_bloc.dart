@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/data/requests/register_credentials.dart';
 import 'package:glasses/data/requests/technician_register_credentials.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -16,9 +17,11 @@ part 'technician_sign_up_state.dart';
 class TechnicianSignUpBloc
     extends BaseBloc<TechnicianSignUpEvent, TechnicianSignUpState> {
   final RegisterTechnicianUseCase registerUseCase;
+  final UploadTechnicianPhotosUseCase uploadPhotosUseCase;
 
   TechnicianSignUpBloc({
     required this.registerUseCase,
+    required this.uploadPhotosUseCase,
   }) : super(TechnicianSignUpState.initialize()) {
     on<SelectCCCDImageEvent>(_onSelectCCCDImage);
     on<SelectProfileImageEvent>(_onSelectProfileImages);
@@ -169,6 +172,16 @@ class TechnicianSignUpBloc
           referral: referral,
         ));
         final result = await registerUseCase.exec();
+
+        // upload image
+        uploadPhotosUseCase.setParams(UploadPhotosParams(
+          id: result.data!.id,
+          files: state.profileImages,
+        ));
+        await uploadPhotosUseCase.exec();
+
+        // upload cccd image
+
         event.onSignUpSuccess?.call(result.data!.id);
       } on Exception catch (e) {
         LogUtils.e(e.toString());
