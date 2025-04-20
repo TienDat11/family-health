@@ -4,6 +4,7 @@ class PaymentState extends BaseBlocState {
   final AddressEntity? address;
   final PaymentMethod? paymentMethod;
   final List<CartEntity> cartEntities;
+  final Map<String, VoucherEntity> cartVouchers;
 
   // prices
   final int totalBeforePrice;
@@ -19,6 +20,7 @@ class PaymentState extends BaseBlocState {
     this.address,
     this.paymentMethod = PaymentMethod.cash,
     this.cartEntities = const [],
+    this.cartVouchers = const {},
     this.totalBeforePrice = 0,
     this.promotionPrice = 0,
     this.surchargePrice = 0,
@@ -37,6 +39,7 @@ class PaymentState extends BaseBlocState {
     AddressEntity? address,
     PaymentMethod? paymentMethod,
     List<CartEntity>? cartEntities,
+    Map<String, VoucherEntity>? cartVouchers,
     int? totalBeforePrice,
     int? promotionPrice,
     int? surchargePrice,
@@ -50,6 +53,7 @@ class PaymentState extends BaseBlocState {
       address: address ?? this.address,
       paymentMethod: paymentMethod ?? this.paymentMethod,
       cartEntities: cartEntities ?? this.cartEntities,
+      cartVouchers: cartVouchers ?? this.cartVouchers,
       totalBeforePrice: totalBeforePrice ?? this.totalBeforePrice,
       promotionPrice: promotionPrice ?? this.promotionPrice,
       surchargePrice: surchargePrice ?? this.surchargePrice,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -9,6 +10,7 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
+import 'package:glasses/features/widgets/dialogs/change_point_dialog.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
@@ -99,11 +101,15 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
                     fontWeight: FontWeight.w400,
                   ),
                   SizedBox(width: UISizes.width.w8),
-                  UIText(
-                    title: "40",
-                    titleSize: UISizes.font.sp17,
-                    titleColor: UIColors.orange400,
-                    fontWeight: FontWeight.w700,
+                  BlocSelector<VoucherListBloc, VoucherListState,
+                      AccumulateEntity?>(
+                    selector: (state) => state.accumulate,
+                    builder: (_, accumulate) => UIText(
+                      title: (accumulate?.currentPoint ?? 0).toString(),
+                      titleColor: UIColors.orange400,
+                      fontWeight: FontWeight.w700,
+                      titleSize: UISizes.font.sp18,
+                    ),
                   ),
                   SizedBox(width: UISizes.width.w2),
                   Padding(
@@ -120,6 +126,7 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
             ],
           ),
         ),
+        //ở đây hoàng
         SizedBox(height: UISizes.height.h18),
         Expanded(
           child: Container(
@@ -141,7 +148,9 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const Expanded(child: SavingVoucherListContentChangePoint()),
+                const Expanded(
+                  child: PointVoucherListContentChangePoint(),
+                ),
               ],
             ),
           ),
@@ -151,13 +160,37 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
   }
 }
 
-class SavingVoucherListContentChangePoint extends StatelessWidget {
-  const SavingVoucherListContentChangePoint({super.key});
+class PointVoucherListContentChangePoint extends StatelessWidget {
+  const PointVoucherListContentChangePoint({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isInitialLoading = context.select<VoucherListBloc, bool>(
+      (b) => b.state.isInitialLoading,
+    );
+
+    if (isInitialLoading) {
+      return Expanded(
+        child: SingleChildScrollView(
+          child: ListView.separated(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+            itemBuilder: (_, idx) {
+              return LoadingSkeleton(
+                height: UISizes.height.h86,
+                width: double.infinity,
+                borderRadius: UISizes.square.r12,
+              );
+            },
+            itemCount: 10,
+          ),
+        ),
+      );
+    }
     final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
-      (b) => b.state.entities,
+      (b) => b.state.voucherEntity,
     );
 
     return SingleChildScrollView(
@@ -168,8 +201,21 @@ class SavingVoucherListContentChangePoint extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.all(UISizes.square.r16),
             separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
-            itemBuilder: (_, idx) =>
-                const VoucherChoosenItem.exchangeVouchers(),
+            itemBuilder: (_, idx) {
+              final voucherEntity = entities.elementAt(idx);
+              return VoucherChoosenItem.exchangeVouchers(
+                voucherEntity: voucherEntity,
+                onChoose: () {
+                  showDialog(
+                    context: context,
+                    builder: (_) => ChangePointDialog(
+                      point: voucherEntity.point,
+                      voucherEntity: voucherEntity,
+                    ),
+                  );
+                },
+              );
+            },
             itemCount: entities.length,
           ),
           _buildGuideline(context),
@@ -303,4 +349,11 @@ class SavingVoucherListContentChangePoint extends StatelessWidget {
       ),
     );
   }
+
+//   void onChange(BuildContext context) {
+//   showDialog(
+//     context: context,
+//     builder: (_) =>,
+//   );
+// }
 }

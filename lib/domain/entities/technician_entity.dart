@@ -9,6 +9,7 @@ class TechnicianEntity {
   final String? province;
   final String? description;
   final bool isFavorite;
+  final List<String> images;
 
   TechnicianEntity({
     this.expertiseId,
@@ -21,6 +22,7 @@ class TechnicianEntity {
     this.province,
     this.description,
     this.isFavorite = false,
+    this.images = const [],
   });
 
   Map<String, dynamic> toJson() {
@@ -30,6 +32,7 @@ class TechnicianEntity {
       "name": name,
       "thumbnail": thumbnail,
       "isFavorite": isFavorite,
+      "images": images,
     };
   }
 }

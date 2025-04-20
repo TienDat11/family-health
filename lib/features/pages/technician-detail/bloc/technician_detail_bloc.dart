@@ -5,6 +5,7 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/expertise_technician_model.dart';
+import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
@@ -20,14 +21,22 @@ part 'technician_detail_state.dart';
 class TechnicianDetailBloc
     extends BaseBloc<TechnicianDetailEvent, TechnicianDetailState> {
   final FetchTechnicianUseCase fetchTechnician;
-  final List<PackageServiceEntity> selectedPackages;
 
   TechnicianDetailBloc({
     required this.fetchTechnician,
-    this.selectedPackages = const [],
   }) : super(TechnicianDetailState.initial()) {
     on<InitialStaffDetailEvent>(_onInitialStaffDetail);
     on<OnPackageSelectedEvent>(_onPackageSelectedEvent);
+  }
+
+  List<ServiceEntity> covertToPackages({
+    required List<TechnicianServiceTypeModel> services,
+  }) {
+    List<ServiceEntity> results = [];
+    for (TechnicianServiceTypeModel e in services) {
+      results.add(e.package!.toEntity());
+    }
+    return results;
   }
 
   List<PackageServiceEntity> covertToServices({
@@ -66,10 +75,14 @@ class TechnicianDetailBloc
       List<PackageServiceEntity> services = covertToServices(
         services: model.technicianServices ?? [],
       );
+      List<ServiceEntity> packages = covertToPackages(
+        services: model.technicianServices ?? [],
+      );
       emit(state.copyWith(
         technician: technician,
         isInitialLoading: false,
         services: services,
+        packages: packages,
       ));
     } catch (e) {
       emit(state.copyWith(isInitialLoading: false));
@@ -82,12 +95,14 @@ class TechnicianDetailBloc
     OnPackageSelectedEvent event,
     Emitter<TechnicianDetailState> emit,
   ) async {
-    List<String> selectedServices = List.from(state.selectedServices);
-    if (!selectedServices.contains(event.id)) {
-      selectedServices.add(event.id);
+    List<PackageServiceEntity> selectedPackages =
+        List.from(state.selectedPackages);
+    List<PackageServiceEntity> packages = List.from(state.services);
+    if (!selectedPackages.map((e) => e.id).contains(event.id)) {
+      selectedPackages.add(packages.firstWhere((e) => e.id == event.id));
     } else {
-      selectedServices.remove(event.id);
+      selectedPackages.removeWhere((e) => e.id == event.id);
     }
-    emit(state.copyWith(selectedServices: selectedServices));
+    emit(state.copyWith(selectedPackages: selectedPackages));
   }
 }

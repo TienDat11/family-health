@@ -11,6 +11,7 @@ import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/data/models/voucher_model.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
@@ -37,6 +38,7 @@ class OrderModel with _$OrderModel {
     required String? orderStatus,
     required String? typeNewOld,
     required int totalMoney,
+    required int? depositMoney,
     required int technicianAmount,
     required DateTime? createdAt,
     required DateTime? updatedAt,
@@ -69,6 +71,7 @@ extension OrderModelExtension on OrderModel {
             ? OrderStatus.cancelled
             : OrderStatus.fromValue(orderStatus!),
         total: totalMoney,
+        deposit: depositMoney,
         technicianAmount: technicianAmount,
         orderDate: date,
         address: address?.toEntity(),
@@ -92,10 +95,12 @@ extension OrderModelExtension on OrderModel {
         isPayment: isPayment,
         isCashPayment: isCashPayment,
         total: totalMoney,
+        deposit: depositMoney,
         technicianAmount: technicianAmount,
         address: address?.toEntity(),
         client: client,
         cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
+        voucher: orderPackageModel.voucher?.toListEntity(),
         services: orderPackageModel.orderServices?.map((e) {
           return OrderPackageServiceEntity(
             id: e.id,

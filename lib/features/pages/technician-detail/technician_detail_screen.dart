@@ -1,36 +1,27 @@
 import 'package:auto_route/annotations.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/data/data_locator.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
-import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
-import 'package:glasses/features/pages/cart/widgets/cart_bottom_bar.dart';
 import 'package:glasses/features/pages/main/main_screen.dart';
-import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
-import 'package:glasses/features/pages/service-detail/widgets/service_detail_footer_widget.dart';
 import 'package:glasses/features/pages/technician-detail/bloc/technician_detail_bloc.dart';
 import 'package:glasses/features/pages/technician-detail/widget/technician_detail_footer_widget.dart';
 import 'package:glasses/features/pages/technician-detail/widget/technician_detail_info_widget.dart';
 import 'package:glasses/features/pages/technician-detail/widget/technician_detail_services_widget.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
-import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
-import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
-import 'package:glasses/features/widgets/images/border_image.dart';
-import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
-import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
+import 'package:uuid/uuid.dart';
 
 @RoutePage()
 class TechnicianDetailScreen extends StatefulWidget {
@@ -45,7 +36,10 @@ class TechnicianDetailScreen extends StatefulWidget {
 }
 
 class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
-    with DialogLoginMixin {
+    with
+        DialogLoginMixin,
+        CartServiceItemSelectPackageDialogDelegate,
+        CartServiceItemTimeDialogDelegate {
   late TechnicianDetailBloc _bloc;
 
   late CartBloc _cartBloc;
@@ -85,6 +79,7 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
           ),
           TechnicianDetailFooterWidget(
             onAddToCart: addComboToCart,
+            onPurchase: purchaseCombo,
           ),
         ],
       ),
@@ -98,36 +93,138 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
       ..show();
   }
 
-  void addComboToCart(ServiceEntity entity) {
+  void addComboToCart() {
     if (_storage.getAccessToken().isNullOrEmpty) {
       requestLogin();
       return;
     }
-    // if (_bloc.state.selectedPackages.isEmpty) {
-    //   ToastUtils.show(context, message: context.pleaseSelectService);
-    //   return;
-    // }
-    // _cartBloc.add(AddToCartEvent(
-    //   entity: entity,
-    //   items: _bloc.state.selectedPackages,
-    //   onSuccess: () {
-    //     ToastUtils.show(
-    //       context,
-    //       title: context.addToCartSuccessful,
-    //       message: context.addToCartMessage(entity.title.toUpperCase()),
-    //       bgColor: UIColors.green300,
-    //       prColor: UIColors.green500,
-    //     );
-    //   },
-    //   onFailure: () {
-    //     ToastUtils.show(
-    //       context,
-    //       title: context.addToCartSuccessful,
-    //       message: context.updateCartMessage(entity.title.toUpperCase()),
-    //       bgColor: UIColors.orange300,
-    //       prColor: UIColors.orange500,
-    //     );
-    //   },
-    // ));
+    if (_bloc.state.selectedPackages.isEmpty) {
+      ToastUtils.show(context, message: context.pleaseSelectService);
+      return;
+    }
+
+    List<ServiceEntity> selectedServices = List.from(_bloc.state.packages);
+    List<ServiceEntity> entities = [];
+    List<PackageServiceEntity> selectedPackages =
+        List.from(_bloc.state.selectedPackages);
+
+    for (final selectedPackage in selectedPackages) {
+      if (!entities.map((e) => e.id).contains(selectedPackage.packageId)) {
+        entities.add(selectedServices
+            .firstWhere((e) => e.id == selectedPackage.packageId));
+      }
+    }
+
+    for (final entity in entities) {
+      _cartBloc.add(AddToCartEvent(
+        entity: entity,
+        items: _bloc.state.selectedPackages,
+      ));
+    }
+
+    ToastUtils.show(
+      context,
+      title: context.addToCartSuccessful,
+      message: context.addToCartMessage(context.all),
+      bgColor: UIColors.green300,
+      prColor: UIColors.green500,
+    );
+  }
+
+  void purchaseCombo() {
+    if (_storage.getAccessToken().isNullOrEmpty) {
+      requestLogin();
+      return;
+    }
+    if (_bloc.state.selectedPackages.isEmpty) {
+      ToastUtils.show(context, message: context.pleaseSelectService);
+      return;
+    }
+
+    List<ServiceEntity> selectedServices = List.from(_bloc.state.packages);
+    List<ServiceEntity> entities = [];
+    List<PackageServiceEntity> selectedPackages =
+        List.from(_bloc.state.selectedPackages);
+
+    for (final selectedPackage in selectedPackages) {
+      if (!entities.map((e) => e.id).contains(selectedPackage.packageId)) {
+        entities.add(selectedServices
+            .firstWhere((e) => e.id == selectedPackage.packageId));
+      }
+    }
+
+    for (final entity in entities) {
+      _cartBloc.add(AddToCartEvent(
+        entity: entity,
+        items: _bloc.state.selectedPackages,
+      ));
+    }
+
+    ToastUtils.show(
+      context,
+      title: context.addToCartSuccessful,
+      message: context.addToCartMessage(context.all),
+      bgColor: UIColors.green300,
+      prColor: UIColors.green500,
+    );
+
+    for (final entity in entities) {
+      onEditPackages(entity, _bloc.state.selectedPackages);
+    }
+  }
+
+  void onEditPackages(
+    ServiceEntity cartEntity,
+    List<PackageServiceEntity> entities,
+  ) async {
+    for (CartItemEntity entity in entities) {
+      if (!mounted) return;
+      final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
+        ..initialize(context: context)
+        ..delegate = this;
+
+      final cartTimes = CartServiceItemSelectTimeDialog(
+        cartEntity: cartEntity,
+        entity: entity,
+      )
+        ..initialize(context: context)
+        ..delegate = this;
+
+      final result = await cartPackages.show();
+      if (result) {
+        await cartTimes.show();
+      }
+    }
+
+    if (mounted) {
+      // Safely access context after the loop
+      context.router.push(PaymentRoute(entities: [cartEntity]));
+    }
+  }
+
+  @override
+  void onConfirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> selectedOptions,
+    required Map<String, int> numOfOptions,
+  }) {
+    for (var option in selectedOptions) {
+      option.uuid = const Uuid().v4();
+      option.numOfOption = numOfOptions[option.id] ?? 0;
+    }
+    entity.selectedOptions = selectedOptions;
+    _cartBloc.add(UpdateCartItemEvent(entity: entity));
+  }
+
+  @override
+  void onTimeDialogConfirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> options,
+  }) {
+    for (var o in options) {
+      o.isSelected = true;
+    }
+    entity.selectedOptions = options;
+    _cartBloc.add(UpdateCartItemEvent(entity: entity));
   }
 }

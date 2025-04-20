@@ -3,6 +3,7 @@ import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
+import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 
 class OrderEntity {
@@ -16,11 +17,13 @@ class OrderEntity {
   final bool isCashPayment;
   final bool isPayment;
   final int total;
+  final int? deposit;
   final int? technicianAmount;
   final AddressEntity? address;
   final ComboEntity? combo;
   final PackageComboEntity? comboPackage;
   final List<OrderPackageServiceEntity>? services;
+  final VoucherEntity? voucher;
   final String? cancelReason;
 
   OrderEntity.combo({
@@ -32,9 +35,11 @@ class OrderEntity {
     required this.isPayment,
     required this.isCashPayment,
     required this.total,
+    this.deposit,
     this.technicianAmount,
     this.address,
     this.client,
+    this.voucher,
     this.cancelReason,
     required this.combo,
     required this.comboPackage,
@@ -50,9 +55,11 @@ class OrderEntity {
     required this.isPayment,
     required this.isCashPayment,
     required this.total,
+    this.deposit,
     this.technicianAmount,
     this.address,
     this.client,
+    this.voucher,
     this.cancelReason,
     required this.services,
   })  : type = CartType.package,

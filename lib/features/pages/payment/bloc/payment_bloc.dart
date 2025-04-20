@@ -9,11 +9,13 @@ import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/order_created_entity.dart';
 import 'package:glasses/domain/entities/user_bank_entity.dart';
+import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
+import 'package:glasses/plugins/countries/strings/en.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -40,6 +42,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     on<InitialPaymentEvent>(_onInitialPayment);
     on<SelectPaymentAddressEvent>(_onSelectPaymentAddress);
     on<SelectPaymentMethodEvent>(_onSelectPaymentMethod);
+    on<SelectVoucherEvent>(_onSelectVoucher);
+    on<RemoveVoucherEvent>(_onRemoveVoucher);
     on<CheckoutPaymentEvent>(_onCheckoutPayment);
   }
 
@@ -52,57 +56,82 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       final List<CartEntity> cartEntities =
           event.cartEntities ?? await fetchCart.exec();
       final AddressEntity? address = await fetchDefaultAddress.exec();
-
-      int totalBeforePrice = 0;
-      int promotionPrice = 0;
-      int surchargePrice = 0;
-      int depositPrice = 0;
-      int totalPrice = 0;
-
-      for (var e in cartEntities) {
-        if (e.type == CartType.package) {
-          final List<CartItemOptionEntity> options =
-              e.items.expand((e) => e.selectedOptions).toList();
-          for (var option in options) {
-            totalBeforePrice += option.price * (option.numOfOption ?? 0);
-            promotionPrice += option.price *
-                (option.numOfOption ?? 0) *
-                (option.discount) ~/
-                100;
-            print("option.timeSurcharge::: ${option.timeSurcharge}");
-            print("option.distanceSurcharge::: ${option.distanceSurcharge}");
-            if (option.timeSurcharge != -1) {
-              surchargePrice += option.timeSurcharge;
-            }
-            if (option.distanceSurcharge != -1) {
-              surchargePrice += option.distanceSurcharge;
-            }
-          }
-        } else if (e.type == CartType.combo) {
-          for (var item in e.items) {
-            totalBeforePrice += item.price;
-            promotionPrice += item.price * (item.discount) ~/ 100;
-          }
-        }
-      }
-      totalPrice =
-          totalBeforePrice - promotionPrice + surchargePrice - depositPrice;
-
       emit(state.copyWith(
         address: address,
         isInitialLoading: false,
-        cartEntities: cartEntities,
-        totalBeforePrice: totalBeforePrice,
-        promotionPrice: promotionPrice,
-        surchargePrice: surchargePrice,
-        depositPrice: depositPrice,
-        totalPrice: totalPrice,
       ));
+      _calculatePrice(cartEntities: cartEntities, cartVouchers: {}, emit: emit);
     } catch (e) {
       LogUtils.e(e.toString());
       emit(state.copyWith(isInitialLoading: false));
     }
     LogUtils.methodOut();
+  }
+
+  void _calculatePrice({
+    required List<CartEntity> cartEntities,
+    required Map<String, VoucherEntity> cartVouchers,
+    required Emitter<PaymentState> emit,
+  }) {
+    LogUtils.methodIn();
+    int totalBeforePrice = 0;
+    int promotionPrice = 0;
+    int surchargePrice = 0;
+    int depositPrice = 0;
+    int totalPrice = 0;
+
+    for (var e in cartEntities) {
+      if (e.type == CartType.package) {
+        final List<CartItemOptionEntity> options =
+            e.items.expand((e) => e.selectedOptions).toList();
+        int promotionEntityPrice = 0;
+        int totalEntityBeforePrice = 0;
+        for (var option in options) {
+          totalEntityBeforePrice += option.price * option.numOfOption;
+          promotionEntityPrice +=
+              option.price * option.numOfOption * (option.discount) ~/ 100;
+          if (option.timeSurcharge != -1) {
+            surchargePrice += option.timeSurcharge;
+          }
+          if (option.distanceSurcharge != -1) {
+            surchargePrice += option.distanceSurcharge;
+          }
+        }
+        promotionPrice += promotionEntityPrice;
+        if (cartVouchers[e.id] != null) {
+          promotionPrice += (totalEntityBeforePrice - promotionPrice) *
+              (cartVouchers[e.id]!).percent ~/
+              100;
+        }
+        totalBeforePrice += totalEntityBeforePrice;
+      } else if (e.type == CartType.combo) {
+        int promotionEntityPrice = 0;
+        int totalEntityBeforePrice = 0;
+        for (var item in e.items) {
+          totalEntityBeforePrice += item.price;
+          promotionEntityPrice += item.price * (item.discount) ~/ 100;
+        }
+        promotionPrice += promotionEntityPrice;
+        if (cartVouchers[e.id] != null) {
+          promotionPrice += (totalEntityBeforePrice - promotionPrice) *
+              (cartVouchers[e.id]!).percent ~/
+              100;
+        }
+        totalBeforePrice += totalEntityBeforePrice;
+      }
+    }
+
+    totalPrice =
+        totalBeforePrice - promotionPrice + surchargePrice - depositPrice;
+
+    emit(state.copyWith(
+      cartEntities: cartEntities,
+      totalBeforePrice: totalBeforePrice,
+      promotionPrice: promotionPrice,
+      surchargePrice: surchargePrice,
+      depositPrice: depositPrice,
+      totalPrice: totalPrice,
+    ));
   }
 
   FutureOr<void> _onSelectPaymentAddress(
@@ -120,6 +149,50 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   ) {
     LogUtils.methodIn();
     emit(state.copyWith(paymentMethod: event.method));
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onSelectVoucher(
+    SelectVoucherEvent event,
+    Emitter<PaymentState> emit,
+  ) {
+    LogUtils.methodIn();
+    final Map<String, VoucherEntity> vouchers = Map.from(state.cartVouchers);
+
+    vouchers[event.entityId] = event.voucher;
+
+    emit(state.copyWith(
+      cartVouchers: vouchers,
+    ));
+
+    _calculatePrice(
+      cartEntities: state.cartEntities,
+      cartVouchers: vouchers,
+      emit: emit,
+    );
+
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onRemoveVoucher(
+    RemoveVoucherEvent event,
+    Emitter<PaymentState> emit,
+  ) {
+    LogUtils.methodIn();
+    final Map<String, VoucherEntity> vouchers = Map.from(state.cartVouchers);
+
+    vouchers.remove(event.entityId);
+
+    emit(state.copyWith(
+      cartVouchers: vouchers,
+    ));
+
+    _calculatePrice(
+      cartEntities: state.cartEntities,
+      cartVouchers: vouchers,
+      emit: emit,
+    );
+
     LogUtils.methodOut();
   }
 
@@ -143,6 +216,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
       List<OrderPackageParams> orderPackages = [];
       List<OrderMonthComboParams> orderMonthCombos = [];
+      Map<String, VoucherEntity> cartVouchers = Map.from(state.cartVouchers);
 
       for (var cartEntity in state.cartEntities) {
         List<OrderServiceParams> orderServices = [];
@@ -183,7 +257,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
           OrderPackageParams orderPackageParams = OrderPackageParams(
             packageId: cartEntity.id,
-            voucherId: null,
+            voucherId: cartVouchers[cartEntity.id]?.id,
             orderServices: orderServices,
           );
 

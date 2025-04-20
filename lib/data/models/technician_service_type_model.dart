@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 
@@ -13,6 +14,7 @@ class TechnicianServiceTypeModel with _$TechnicianServiceTypeModel {
     @JsonKey(name: "serviceTypeComboPackageId")
     required ServiceOptionModel? comboPackage,
     @JsonKey(name: "serviceId") required ServiceModel? service,
+    @JsonKey(name: "packageId") required PackageModel? package,
   }) = _TechnicianServiceTypeModel;
 
   factory TechnicianServiceTypeModel.fromJson(Map<String, dynamic> json) =>

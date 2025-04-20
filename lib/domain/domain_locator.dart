@@ -323,11 +323,13 @@ void setupDomainLocator() {
     );
   });
 
-  domainLocator.registerFactory<FetchVoucherDetailUseCase>(() {
-    return FetchVoucherDetailUseCase(
+   domainLocator.registerFactory<FetchVoucherByPointUseCase>(() {
+    return FetchVoucherByPointUseCase(
       repository: dataLocator(),
     );
   });
+
+  
 
   // accumulate
   domainLocator.registerFactory<GetReferralCodeUseCase>(() {

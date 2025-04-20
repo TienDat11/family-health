@@ -14,6 +14,7 @@ import 'package:glasses/domain/entities/accumulate_entity.dart' as _i69;
 import 'package:glasses/domain/entities/cart_entity.dart' as _i73;
 import 'package:glasses/domain/entities/chat_list_item_entity.dart' as _i68;
 import 'package:glasses/domain/entities/order_created_entity.dart' as _i71;
+import 'package:glasses/domain/entities/voucher_user_entity.dart' as _i74;
 import 'package:glasses/domain/enums/payment_method.dart' as _i72;
 import 'package:glasses/features/enums/enums.dart' as _i70;
 import 'package:glasses/features/pages/accumulated_point/accumulated_point_screen.dart'
@@ -1880,13 +1881,13 @@ class VouchersDetailsRoute
     extends _i66.PageRouteInfo<VouchersDetailsRouteArgs> {
   VouchersDetailsRoute({
     _i67.Key? key,
-    required String id,
+    required _i74.UserVoucherEntity entity,
     List<_i66.PageRouteInfo>? children,
   }) : super(
           VouchersDetailsRoute.name,
           args: VouchersDetailsRouteArgs(
             key: key,
-            id: id,
+            entity: entity,
           ),
           initialChildren: children,
         );
@@ -1899,7 +1900,7 @@ class VouchersDetailsRoute
       final args = data.argsAs<VouchersDetailsRouteArgs>();
       return _i62.VouchersDetailsScreen(
         key: args.key,
-        id: args.id,
+        entity: args.entity,
       );
     },
   );
@@ -1908,16 +1909,16 @@ class VouchersDetailsRoute
 class VouchersDetailsRouteArgs {
   const VouchersDetailsRouteArgs({
     this.key,
-    required this.id,
+    required this.entity,
   });
 
   final _i67.Key? key;
 
-  final String id;
+  final _i74.UserVoucherEntity entity;
 
   @override
   String toString() {
-    return 'VouchersDetailsRouteArgs{key: $key, id: $id}';
+    return 'VouchersDetailsRouteArgs{key: $key, entity: $entity}';
   }
 }
 

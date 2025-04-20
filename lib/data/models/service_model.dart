@@ -31,6 +31,7 @@ extension ServiceModelExtension on ServiceModel {
     return PackageServiceEntity(
       id: id,
       title: name,
+      packageId: packageId,
       thumbnail: _getImageUrl(image),
       options: (listServiceType ?? []).map((e) => e.toEntity()).toList()
         ..sort((a, b) => a.title.compareTo(b.title)),

@@ -4,6 +4,7 @@ import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
+import 'package:glasses/features/pages/payment/widgets/payment_used_voucher.dart';
 import 'package:glasses/features/pages/payment/widgets/ui_payment_package_item.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -77,6 +78,12 @@ class OrderDetailPackageList extends StatelessWidget {
               },
               itemCount: entity.services?.length ?? 0,
             ),
+            if (entity.voucher != null) ...[
+              SizedBox(height: UISizes.square.r16),
+              PaymentUsedVoucher(
+                entity: entity.voucher!,
+              ),
+            ],
           ],
         ),
       );

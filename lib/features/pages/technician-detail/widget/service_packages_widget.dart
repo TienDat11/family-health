@@ -37,8 +37,9 @@ class ServicePackagesWidget extends StatelessWidget {
       (b) => b.state.services,
     );
 
-    final selectedServices = context.select<TechnicianDetailBloc, List<String>>(
-      (b) => b.state.selectedServices,
+    final selectedPackages =
+        context.select<TechnicianDetailBloc, List<PackageServiceEntity>>(
+      (b) => b.state.selectedPackages,
     );
 
     return Container(
@@ -81,14 +82,14 @@ class ServicePackagesWidget extends StatelessWidget {
             ],
           ),
           SizedBox(height: UISizes.height.h12),
-          _buildContentList(packages, selectedServices, isInitialLoading),
+          _buildContentList(packages, selectedPackages, isInitialLoading),
         ],
       ),
     );
   }
 
   Widget _buildContentList(List<PackageServiceEntity> packages,
-      List<String> selectedServices, bool isInitialLoading) {
+      List<PackageServiceEntity> selectedServices, bool isInitialLoading) {
     if (isInitialLoading) {
       return ListView.separated(
         physics: const NeverScrollableScrollPhysics(),
@@ -117,7 +118,7 @@ class ServicePackagesWidget extends StatelessWidget {
           final package = packages.elementAt(idx);
           return ServicePackageItem(
             entity: package,
-            isSelected: selectedServices.contains(package.id),
+            isSelected: selectedServices.map((e) => e.id).contains(package.id),
             onSelect: (String id) {
               LogUtils.d("onSelect:: $id");
               bloc.add(OnPackageSelectedEvent(id: id));
