@@ -1,4 +1,5 @@
 import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/entities/rating_client_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 
 class PackageComboEntity extends CartItemEntity {
@@ -20,6 +21,7 @@ class ComboEntity extends CartEntity {
 
   final List<PackageComboEntity> packages;
   final ServiceEntity? service;
+  final List<RatingEntity> listRatings;
 
   ComboEntity({
     required super.id,
@@ -32,5 +34,6 @@ class ComboEntity extends CartEntity {
     this.packages = const [],
     this.service,
     super.surcharges = const [],
+    this.listRatings = const [],
   }) : super(type: CartType.combo);
 }

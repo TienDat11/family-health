@@ -13,6 +13,7 @@ import 'package:glasses/data/responses/api_auth_response.dart';
 import 'package:glasses/data/responses/api_token_response.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AuthRepositoryImpl extends AuthRepository {
   final ApiClient client;
@@ -98,5 +99,13 @@ class AuthRepositoryImpl extends AuthRepository {
       data: params.toJson(),
     );
     return response;
+  }
+
+  @override
+  Future<void> uploadTechnicianPhotos(String id, List<XFile> photos) {
+    return client.uploadImages(
+      ApiEndpoints.addTechnicianPhotos(id),
+      filePaths: photos.map((e) => e.path).toList(),
+    );
   }
 }

@@ -25,11 +25,13 @@ class OrderItem extends StatelessWidget
   final OrderEntity entity;
   final VoidCallback? onItemPressed;
   final VoidCallback? onItemCanceled;
+  final VoidCallback? onTakeReviewed;
   const OrderItem({
     super.key,
     required this.entity,
     this.onItemPressed,
     this.onItemCanceled,
+    this.onTakeReviewed,
   });
 
   @override
@@ -272,7 +274,9 @@ class OrderItem extends StatelessWidget
   }
 
   @override
-  void onTakeReview() {}
+  void onTakeReview() {
+    onTakeReviewed?.call();
+  }
 
   @override
   Future<void> onCancelOrder() {

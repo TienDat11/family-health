@@ -31,6 +31,7 @@ mixin HomeScreenInterface {
   void openNotificationScreen();
   void openPackageDetail(String id);
   void openComboDetail(ComboListEntity id);
+  void openExpertiseTechniciansScreen();
 }
 
 @RoutePage()
@@ -133,6 +134,7 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
           selector: (state) => state.technicians,
           builder: (_, technicians) {
             return HomeNearbyTechnicianList(
+              onViewAll: openExpertiseTechniciansScreen,
               entities: technicians,
               onAddressChanged: _onAddressChanged,
               isInitialLoading: isInitialLoading,
@@ -140,9 +142,9 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             );
           },
         ),
-        HomePromotionList(
-          isInitialLoading: isInitialLoading,
-        ),
+        // HomePromotionList(
+        //   isInitialLoading: isInitialLoading,
+        // ),
       ],
     );
   }
@@ -155,7 +157,9 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
 
   void _onTechnicianItemPressed(TechnicianEntity entity) {
     if (entity.expertiseId != null) {
-      context.router.push(StaffDetailRoute(expertiseId: entity.expertiseId!));
+      context.router.push(TechnicianDetailRoute(
+        expertiseId: entity.expertiseId!,
+      ));
     }
   }
 
@@ -175,5 +179,10 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
   @override
   void openPackageDetail(String id) {
     context.router.push(ServiceDetailRoute(id: id));
+  }
+
+  @override
+  void openExpertiseTechniciansScreen() {
+    context.router.push(const ExpertiseTechnicianListRoute());
   }
 }

@@ -1,34 +1,42 @@
-part of 'staff_detail_bloc.dart';
+part of 'technician_detail_bloc.dart';
 
-class StaffDetailState extends BaseBlocState {
+class TechnicianDetailState extends BaseBlocState {
   final TechnicianEntity? technician;
   final List<PackageServiceEntity> services;
+  final List<PackageServiceEntity> selectedPackages;
+  final List<ServiceEntity> packages;
 
-  StaffDetailState({
+  TechnicianDetailState({
     super.isInitialLoading,
     super.isLoading,
     super.errorMessage,
     this.technician,
     this.services = const [],
+    this.packages = const [],
+    this.selectedPackages = const [],
   });
 
-  factory StaffDetailState.initial() {
-    return StaffDetailState(isInitialLoading: true);
+  factory TechnicianDetailState.initial() {
+    return TechnicianDetailState(isInitialLoading: true);
   }
 
-  StaffDetailState copyWith({
+  TechnicianDetailState copyWith({
     bool? isInitialLoading,
     bool? isLoading,
     String? errorMessage,
     TechnicianEntity? technician,
     List<PackageServiceEntity>? services,
+    List<ServiceEntity>? packages,
+    List<PackageServiceEntity>? selectedPackages,
   }) {
-    return StaffDetailState(
+    return TechnicianDetailState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       technician: technician ?? this.technician,
       services: services ?? this.services,
+      packages: packages ?? this.packages,
+      selectedPackages: selectedPackages ?? this.selectedPackages,
     );
   }
 }

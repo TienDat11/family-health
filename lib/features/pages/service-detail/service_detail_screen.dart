@@ -174,7 +174,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
                           SizedBox(height: UISizes.height.h24),
                           const ServicePromotionWidget(),
                           SizedBox(height: UISizes.height.h24),
-                          const ServiceReviewWidget(),
+                          ServiceReviewWidget(bloc: _bloc),
                           SizedBox(height: UISizes.height.h24),
                         ],
                       ),
@@ -235,31 +235,32 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
     onEditPackages(entity, _bloc.state.selectedPackages);
   }
 
-  Future<void> onEditPackages(
-    ServiceEntity entity,
+  void onEditPackages(
+    ServiceEntity cartEntity,
     List<PackageServiceEntity> entities,
   ) async {
     for (CartItemEntity entity in entities) {
-      if (!mounted) return; // Ensure widget is still active
+      if (!mounted) return;
       final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
         ..initialize(context: context)
         ..delegate = this;
 
-      // final cartTimes = CartServiceItemSelectTimeDialog(entity: entity)
-      //   ..initialize(context: context)
-      //   ..delegate = this;
-      //
-      // final result = await cartPackages.show();
-      // if (result) {
-      //   await cartTimes.show();
-      // }
+      final cartTimes = CartServiceItemSelectTimeDialog(
+        cartEntity: cartEntity,
+        entity: entity,
+      )
+        ..initialize(context: context)
+        ..delegate = this;
 
-      if (!mounted) return; // Check again after dialog completion
+      final result = await cartPackages.show();
+      if (result) {
+        await cartTimes.show();
+      }
     }
 
     if (mounted) {
       // Safely access context after the loop
-      context.router.push(PaymentRoute(entities: [entity]));
+      context.router.push(PaymentRoute(entities: [cartEntity]));
     }
   }
 

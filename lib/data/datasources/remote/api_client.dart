@@ -83,8 +83,16 @@ class ApiClient {
         onSendProgress: onSendProgress,
         onReceiveProgress: onReceiveProgress,
       );
+      LogUtils.d("[POST]::[RESPONSE_STATUS=${response.statusCode}]");
+      LogUtils.d("[POST]::[RESPONSE_DATA=${response.data}]");
       return response;
-    } on DioException {
+    } on DioException catch (e) {
+      LogUtils.e("[POST]::[ERROR_TYPE=${e.type}]");
+      LogUtils.e("[POST]::[ERROR_MESSAGE=${e.message}]");
+      if (e.response != null) {
+        LogUtils.e("[POST]::[ERROR_RESPONSE_STATUS=${e.response?.statusCode}]");
+        LogUtils.e("[POST]::[ERROR_RESPONSE_DATA=${e.response?.data}]");
+      }
       rethrow;
     }
   }
@@ -176,6 +184,49 @@ class ApiClient {
       return response;
     } on DioException {
       rethrow;
+    }
+  }
+
+  /// * UPLOAD IMAGES
+  Future<Response<dynamic>> uploadImages(
+    String uri, {
+    required List<String> filePaths,
+    Map<String, dynamic>? additionalData,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    LogUtils.methodIn();
+    LogUtils.d("[UPLOAD IMAGE]::[URL=$uri]");
+    LogUtils.d("[UPLOAD IMAGE]::[BASE_URL=${_dio.options.baseUrl}]");
+    LogUtils.d("[UPLOAD IMAGE]::[HEADERS=${_dio.options.headers}]");
+
+    try {
+      _settingDefaultHeaders();
+
+      // Prepare form data
+      final formData = FormData.fromMap({
+        'files': await Future.wait(filePaths.map(
+          (e) => MultipartFile.fromFile(e, filename: e.split('/').last),
+        )),
+        if (additionalData != null) ...additionalData,
+      });
+
+      final response = await _dio.post(
+        uri,
+        data: formData,
+        options: options ?? Options(contentType: 'multipart/form-data'),
+        cancelToken: cancelToken,
+        onSendProgress: onSendProgress,
+        onReceiveProgress: onReceiveProgress,
+      );
+
+      return response;
+    } on DioException {
+      rethrow;
+    } finally {
+      LogUtils.methodOut();
     }
   }
 

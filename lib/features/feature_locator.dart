@@ -1,11 +1,14 @@
 import 'package:get_it/get_it.dart';
 import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/domain_locator.dart';
+import 'package:glasses/domain/usecases/order_usecases.dart';
+import 'package:glasses/domain/usecases/rating_usecases.dart';
 import 'package:glasses/features/common/languages/language_bloc.dart';
 import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/chat/bloc/chat_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
+import 'package:glasses/features/pages/complain/bloc/complain_bloc.dart';
 import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
@@ -19,12 +22,14 @@ import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
+import 'package:glasses/features/pages/review/bloc/review_bloc.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/pages/service/bloc/service_list_bloc.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
 import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
-import 'package:glasses/features/pages/staffs/detail/bloc/staff_detail_bloc.dart';
+import 'package:glasses/features/pages/technician-detail/bloc/technician_detail_bloc.dart';
+import 'package:glasses/features/pages/technicians/bloc/technician_list_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/techpages/service-registration/bloc/service_registration_bloc.dart';
@@ -54,8 +59,8 @@ void setupFeatureLocator() {
     ),
   );
 
-  featureLocator.registerFactory<StaffDetailBloc>(() {
-    return StaffDetailBloc(
+  featureLocator.registerFactory<TechnicianDetailBloc>(() {
+    return TechnicianDetailBloc(
       fetchTechnician: domainLocator(),
     );
   });
@@ -142,12 +147,21 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<ServiceDetailBloc>(
     () => ServiceDetailBloc(
       fetchPackage: domainLocator(),
+      getRatingCountByStar: domainLocator(),
     ),
   );
 
   featureLocator.registerFactory<ComboDetailBloc>(
     () => ComboDetailBloc(
       fetchCombo: domainLocator(),
+      getRatingCountByStar: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<ReviewBloc>(
+    () => ReviewBloc(
+      fetchOrderDetail: domainLocator<FetchOrderDetailUseCase>(),
+      ratingUseCase: domainLocator<RatingUseCase>(),
     ),
   );
 
@@ -191,7 +205,10 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<TechnicianSignUpBloc>(
-    () => TechnicianSignUpBloc(registerUseCase: domainLocator()),
+    () => TechnicianSignUpBloc(
+      registerUseCase: domainLocator(),
+      uploadPhotosUseCase: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<PaymentAddressBloc>(
@@ -295,5 +312,16 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<PaymentMethodBloc>(() {
     return PaymentMethodBloc();
+  });
+
+  // ExpertiseTechnicianListBloc
+  featureLocator.registerFactory<ExpertiseTechnicianListBloc>(
+    () => ExpertiseTechnicianListBloc(
+      fetchExpertiseTechnicians: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<ComplainBloc>(() {
+    return ComplainBloc();
   });
 }

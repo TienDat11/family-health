@@ -12,9 +12,9 @@ enum FormValidation {
 
 enum TechnicianManagementType {
   order,
-  transaction,
+  // transaction,
   review,
-  complaint,
+  // complaint,
   wallet,
-  statistic,
+  // statistic,
 }

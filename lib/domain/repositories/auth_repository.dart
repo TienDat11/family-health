@@ -8,6 +8,7 @@ import 'package:glasses/data/requests/technician_register_credentials.dart';
 import 'package:glasses/data/requests/user_credentials.dart';
 import 'package:glasses/data/responses/api_auth_response.dart';
 import 'package:glasses/data/responses/api_token_response.dart';
+import 'package:image_picker/image_picker.dart';
 
 abstract class AuthRepository {
   Future<ApiTokenResponse> login(UserCredentials credentials);
@@ -15,6 +16,7 @@ abstract class AuthRepository {
   Future<ApiTechnicianRegisterData> technicianRegister(
     TechnicianRegisterCredentials credentials,
   );
+  Future<void> uploadTechnicianPhotos(String id, List<XFile> photos);
   Future<ApiForgotPasswordResponse> forgotPass(
     ForgotPasswordCredentials credentials,
   );

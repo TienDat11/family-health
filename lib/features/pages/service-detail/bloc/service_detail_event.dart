@@ -19,3 +19,15 @@ class SelectedPackageEvent extends ServiceDetailEvent {
 
   SelectedPackageEvent({required this.id});
 }
+
+class UpdateStarFilterEvent extends ServiceDetailEvent {
+  final int? starFilter;
+
+  UpdateStarFilterEvent(this.starFilter);
+}
+
+class ToggleExpandedEvent extends ServiceDetailEvent {
+  final bool isExpanded;
+
+  ToggleExpandedEvent(this.isExpanded);
+}

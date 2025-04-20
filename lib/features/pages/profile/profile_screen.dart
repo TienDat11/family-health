@@ -68,49 +68,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               margin: EdgeInsets.symmetric(vertical: UISizes.height.h24),
               child: Column(
                 children: [
-                  BlocSelector<ProfileBloc, ProfileState, UserModel?>(
-                    selector: (state) => state.profile,
-                    builder: (_, profile) => Column(
-                      children: [
-                        if (profile?.avatar != null &&
-                            profile!.avatar!.isNotEmpty) ...[
-                          Container(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border:
-                                  Border.all(color: UIColors.primary, width: 2),
-                            ),
-                            padding: EdgeInsets.all(UISizes.square.r4),
-                            child: ClipOval(
-                              clipBehavior: Clip.hardEdge,
-                              child: BorderImage.network(
-                                heightImage: UISizes.square.r88,
-                                widthImage: UISizes.square.r88,
-                                url:
-                                    "${RemoteConfig().kBaseURL}/${profile.avatar}",
-                              ),
-                            ),
-                          ),
-                        ],
-                        if (profile?.avatar == null ||
-                            profile!.avatar!.isEmpty) ...[
-                          Container(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border:
-                                  Border.all(color: UIColors.primary, width: 2),
-                            ),
-                            padding: EdgeInsets.all(UISizes.square.r4),
-                            child: SizedBox(
-                              height: UISizes.square.r88,
-                              width: UISizes.square.r88,
-                              child: SvgPicture.asset(UISvgs.profileOffSvg),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
+                  _getProfileAvatar(),
                   SizedBox(height: UISizes.height.h16),
                   if (localStorage.getAccessToken() == null ||
                       localStorage.getAccessToken()!.isEmpty)
@@ -195,6 +153,65 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
+  Widget _getProfileAvatar() {
+    return BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+      selector: (state) => state.profile,
+      builder: (_, profile) {
+        if (profile?.avatar != null &&
+            profile!.avatar!.isNotEmpty &&
+            profile?.role == UserType.client.value) {
+          return Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: UIColors.primary, width: 2),
+            ),
+            padding: EdgeInsets.all(UISizes.square.r4),
+            child: ClipOval(
+              clipBehavior: Clip.hardEdge,
+              child: BorderImage.network(
+                heightImage: UISizes.square.r88,
+                widthImage: UISizes.square.r88,
+                url: "${RemoteConfig().kBaseURL}/${profile.avatar}",
+              ),
+            ),
+          );
+        }
+
+        if ((profile?.technicianImages ?? []).isNotEmpty &&
+            profile?.role == UserType.technician.value) {
+          return Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: UIColors.primary, width: 2),
+            ),
+            padding: EdgeInsets.all(UISizes.square.r4),
+            child: ClipOval(
+              clipBehavior: Clip.hardEdge,
+              child: BorderImage.network(
+                heightImage: UISizes.square.r88,
+                widthImage: UISizes.square.r88,
+                url:
+                    "${RemoteConfig().kBaseURL}/${profile?.technicianImages!.first.url}",
+              ),
+            ),
+          );
+        }
+
+        return Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: UIColors.primary, width: 2),
+          ),
+          padding: EdgeInsets.all(UISizes.square.r4),
+          child: ClipOval(
+            clipBehavior: Clip.hardEdge,
+            child: SvgPicture.asset(UISvgs.profileOffSvg),
+          ),
+        );
+      },
+    );
+  }
+
   Widget _buildProfileMenu(BuildContext context) {
     if (localStorage.getAccessToken() != null &&
         localStorage.getAccessToken()!.isNotEmpty) {
@@ -236,13 +253,13 @@ class _ProfileScreenState extends State<ProfileScreen>
               //     context.router.push(const FavoriteRoute());
               //   },
               // ),
-              // UINavigationLabel.navigate(
-              //   icon: UISvgs.transactionHistoriesSvg,
-              //   title: context.transactionHistories,
-              //   onNavigate: () {
-              //     context.router.push(const HistoriesTransactionRoute());
-              //   },
-              // ),
+              UINavigationLabel.navigate(
+                icon: UISvgs.transactionHistoriesSvg,
+                title: context.transactionHistories,
+                onNavigate: () {
+                  context.router.push(const HistoriesTransactionRoute());
+                },
+              ),
               UINavigationLabel.navigate(
                 icon: UISvgs.accumulatedPointSvg,
                 title: context.accumulatedPoints,
@@ -301,13 +318,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                 },
               ),
               UINavigationLabel.navigate(
-                icon: UISvgs.accumulatedPointSvg,
-                title: context.accumulatedPoints,
-                onNavigate: () {
-                  context.router.push(const AccumulatedPointRoute());
-                },
-              ),
-              UINavigationLabel.navigate(
                 icon: UISvgs.luckyManagementSvg,
                 title: context.upgradeAccount,
                 onNavigate: () {},
@@ -334,7 +344,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       }
     }
 
-    return SizedBox.shrink();
+    return const SizedBox.shrink();
   }
 
   void onLoginPressed() {

@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/pages/payment/pay_for_order_screen.dart';
+import 'package:glasses/features/techpages/reviews/technician_review_management_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -65,7 +65,7 @@ class AppRouter extends RootStackRouter {
         path: '/add-wallet-payment',
       ),
       AutoRoute(
-        page: StaffDetailRoute.page,
+        page: TechnicianDetailRoute.page,
         path: '/staffs/:id',
       ),
       AutoRoute(
@@ -110,6 +110,8 @@ class AppRouter extends RootStackRouter {
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
         ],
       ),
+      AutoRoute(page: ReviewRoute.page, path: '/reviews/:orderId'),
+      AutoRoute(page: ComplainRoute.page, path: '/complains/:orderId'),
       AutoRoute(
         page: ServiceDetailRoute.page,
         path: '/services/:id',
@@ -161,6 +163,14 @@ class AppRouter extends RootStackRouter {
       AutoRoute(
         page: TechnicianOrderDetailRoute.page,
         path: '/tech-order-detail/:id',
+      ),
+      AutoRoute(
+        page: ExpertiseTechnicianListRoute.page,
+        path: '/expertise-technicians',
+      ),
+      AutoRoute(
+        page: TechnicianReviewManagementRoute.page,
+        path: '/technician-reviews',
       ),
     ];
   }

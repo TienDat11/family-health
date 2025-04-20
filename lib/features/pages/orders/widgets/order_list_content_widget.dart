@@ -68,6 +68,9 @@ class OrderListContentWidget extends StatelessWidget {
                 // màn hình trong suốt ở đây
                 onCancelRequest?.call(entity);
               },
+              onTakeReviewed: () {
+                context.router.push(ReviewRoute(orderId: entity.id));
+              },
             );
           },
           separatorBuilder: (_, __) {

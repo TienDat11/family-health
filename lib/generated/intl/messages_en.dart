@@ -161,6 +161,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "afterConfirmation": MessageLookupByLibrary.simpleMessage(
             "After confirming this order, all pending orders at the same time will be canceled. Are you sure you want to accept this order?"),
         "all": MessageLookupByLibrary.simpleMessage("All"),
+        "allHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
         "amountToBePaid":
@@ -333,7 +335,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "defaultKey": MessageLookupByLibrary.simpleMessage("Default"),
         "delete": MessageLookupByLibrary.simpleMessage("Delete"),
         "deleteAddress": MessageLookupByLibrary.simpleMessage("Delete Address"),
+        "deposit": MessageLookupByLibrary.simpleMessage("Nạp tiền vào ví"),
         "depositForPreOrder": m2,
+        "depositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền"),
         "depositMoney": MessageLookupByLibrary.simpleMessage("Deposit money"),
         "depositMoneyIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage(
@@ -345,6 +350,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("Deposit payment successful!"),
         "description": MessageLookupByLibrary.simpleMessage("Description"),
+        "detailOfIssues":
+            MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
         "details": MessageLookupByLibrary.simpleMessage("Details"),
         "didNotReceiveTheOTPCode": MessageLookupByLibrary.simpleMessage(
             "Didn\'t receive the OTP code?"),
@@ -394,6 +401,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Expiration date: 17/12/2024"),
         "extraProfileImages": m7,
         "failed": MessageLookupByLibrary.simpleMessage("Failed"),
+        "failureTransaction": MessageLookupByLibrary.simpleMessage("Thất bại"),
         "familyHealthPartner":
             MessageLookupByLibrary.simpleMessage("Family Health partner"),
         "familyHealthWallet":
@@ -430,6 +438,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "healthNotGuaranteed":
             MessageLookupByLibrary.simpleMessage("Health not guaranteed"),
         "helpCenter": MessageLookupByLibrary.simpleMessage("Help center"),
+        "hide": MessageLookupByLibrary.simpleMessage("Ẩn bớt"),
         "home": MessageLookupByLibrary.simpleMessage("Home"),
         "imageSizeLimit5MB": MessageLookupByLibrary.simpleMessage(
             "- Image size must not exceed 5MB"),
@@ -451,6 +460,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Invalid phone number. Please re-enter."),
         "inviteSuccessful":
             MessageLookupByLibrary.simpleMessage("Invitation successful"),
+        "issuesImage": MessageLookupByLibrary.simpleMessage("Hình ảnh vấn đề"),
         "latest": MessageLookupByLibrary.simpleMessage("Latest"),
         "leaveGroup": MessageLookupByLibrary.simpleMessage("Leave group"),
         "liveStreamingPlatform":
@@ -483,6 +493,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage(
                 "Go to the redeem points for voucher page"),
+        "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- Do not upload virtual, inappropriate photos. The photo should clearly show your face, be sharp, and look professional."),
@@ -491,6 +502,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
             "You haven\'t added any addresses.\nPlease add a new one!"),
         "notPaid": MessageLookupByLibrary.simpleMessage("Not paid"),
+        "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
+            "Không thực hiện theo gói đã chọn"),
         "note": MessageLookupByLibrary.simpleMessage("Note:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
@@ -575,6 +588,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pending": MessageLookupByLibrary.simpleMessage("Pending"),
         "pendingConfirmation":
             MessageLookupByLibrary.simpleMessage("Pending confirmation"),
+        "pendingTransaction":
+            MessageLookupByLibrary.simpleMessage("Đang xử lý"),
         "percent": m19,
         "percent10DiscountForSelectedPackage":
             MessageLookupByLibrary.simpleMessage(
@@ -628,6 +643,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "prepare": MessageLookupByLibrary.simpleMessage("In prepare"),
         "priceList": MessageLookupByLibrary.simpleMessage("Price List"),
         "processing": MessageLookupByLibrary.simpleMessage("Processing"),
+        "productNotOfGuaranteedQuality": MessageLookupByLibrary.simpleMessage(
+            "Sản phẩm sử dụng không đảm bảo chất lượng"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "profilePicture":
             MessageLookupByLibrary.simpleMessage("Profile picture"),
@@ -647,13 +664,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "qrCode": MessageLookupByLibrary.simpleMessage("QR Code"),
         "qrCodeManagement":
             MessageLookupByLibrary.simpleMessage("Personal QR Code Management"),
+        "qualityOfService":
+            MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
         "quantity": m24,
         "quantityFormatted": m25,
         "raffleNumber": MessageLookupByLibrary.simpleMessage("Raffle number:"),
         "rating": m26,
         "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
+        "reason": MessageLookupByLibrary.simpleMessage("Vấn đề gặp phải"),
         "reasonDetail":
             MessageLookupByLibrary.simpleMessage("Details of the Issue"),
+        "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
+        "receiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền"),
         "received": MessageLookupByLibrary.simpleMessage("Received"),
         "recipientAccount":
             MessageLookupByLibrary.simpleMessage("Recipient account:"),
@@ -750,6 +773,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage(
                 "Service registration failed. Please try again!"),
+        "serviceTimeNotCorrect": MessageLookupByLibrary.simpleMessage(
+            "Thời gian thực hiện dịch vụ không đúng"),
         "serviceUsedTime":
             MessageLookupByLibrary.simpleMessage("Service Used Time"),
         "services": MessageLookupByLibrary.simpleMessage("Services"),
@@ -772,6 +797,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "specificAddress":
             MessageLookupByLibrary.simpleMessage("Specific address"),
         "staff": MessageLookupByLibrary.simpleMessage("Staff"),
+        "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("Statistics"),
         "status": MessageLookupByLibrary.simpleMessage("Status"),
         "statusL": MessageLookupByLibrary.simpleMessage("Status:"),
@@ -779,10 +805,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "statusValue": m35,
         "succeed": MessageLookupByLibrary.simpleMessage("Success"),
         "success": MessageLookupByLibrary.simpleMessage("Success!"),
+        "successTransaction":
+            MessageLookupByLibrary.simpleMessage("Hoàn thành"),
         "successfulCustomerReferrals": MessageLookupByLibrary.simpleMessage(
             "Successful customer referrals."),
         "successfulTechnicianReferrals": MessageLookupByLibrary.simpleMessage(
             "Successful technician referrals."),
+        "successfullyTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch thành công"),
         "sunday": MessageLookupByLibrary.simpleMessage("Sunday"),
         "surchargePrice": MessageLookupByLibrary.simpleMessage("Surcharge"),
         "systemAllocation":
@@ -822,6 +852,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalPrice": MessageLookupByLibrary.simpleMessage("Total Payment"),
         "totalReferrals":
             MessageLookupByLibrary.simpleMessage("Total referrals"),
+        "tradingType": MessageLookupByLibrary.simpleMessage("Loại giao dịch"),
         "transactionCode":
             MessageLookupByLibrary.simpleMessage("Transaction code:"),
         "transactionHistories":
@@ -834,6 +865,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Transaction successful"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
         "turn": MessageLookupByLibrary.simpleMessage("turn"),
+        "unprofessional": MessageLookupByLibrary.simpleMessage(
+            "Kỹ thuật massage không chuyên nghiệp"),
         "updateCartMessage": m36,
         "updateInformationFailed":
             MessageLookupByLibrary.simpleMessage("Update information failed"),
@@ -874,6 +907,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
         "weekend": m41,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
+        "withdraw": MessageLookupByLibrary.simpleMessage("Thanh toán dịch vụ"),
+        "withdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền"),
         "withdrawMoney": MessageLookupByLibrary.simpleMessage("Withdraw money"),
         "withdrawToWallet":
             MessageLookupByLibrary.simpleMessage("Withdraw to wallet"),

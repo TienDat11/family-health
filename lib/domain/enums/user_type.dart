@@ -1,3 +1,6 @@
+import 'package:flutter/cupertino.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
+
 enum UserType {
   client("client"),
   technician("technician"),
@@ -23,4 +26,104 @@ class GenderModel {
   String display;
 
   GenderModel({required this.data, required this.display});
+}
+
+mixin Localizable {
+  String localized(BuildContext context);
+}
+
+enum TechnicianMode with Localizable {
+  nearby,
+  favorite;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case TechnicianMode.nearby:
+        return context.nearby;
+      case TechnicianMode.favorite:
+        return context.saved;
+    }
+  }
+}
+
+enum TransactionTab with Localizable {
+  allHistoryTransactions,
+  depositHistoryTransactions,
+  withdrawHistoryTransactions,
+  receiveHistoryTransactions;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case TransactionTab.allHistoryTransactions:
+        return context.allHistoryTransactions;
+      case TransactionTab.depositHistoryTransactions:
+        return context.depositHistoryTransactions;
+      case TransactionTab.withdrawHistoryTransactions:
+        return context.withdrawHistoryTransactions;
+      case TransactionTab.receiveHistoryTransactions:
+        return context.receiveHistoryTransactions;
+    }
+  }
+}
+
+enum TransactionHistoryType with Localizable {
+  withdraw,
+  deposit,
+  receive;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case TransactionHistoryType.withdraw:
+        return context.withdraw;
+      case TransactionHistoryType.deposit:
+        return context.deposit;
+      case TransactionHistoryType.receive:
+        return context.receive;
+    }
+  }
+}
+
+enum StatusTransactionHistoryType with Localizable {
+  successTransaction,
+  failureTransaction,
+  pendingTransaction;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case StatusTransactionHistoryType.successTransaction:
+        return context.successTransaction;
+      case StatusTransactionHistoryType.failureTransaction:
+        return context.failureTransaction;
+      case StatusTransactionHistoryType.pendingTransaction:
+        return context.pendingTransaction;
+    }
+  }
+}
+
+enum QualityOfServiceComplainType with Localizable {
+  unprofessional,
+  productNotOfGuaranteedQuality,
+  serviceTimeNotCorrect,
+  notPerformAsAgreed,
+  other;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case QualityOfServiceComplainType.unprofessional:
+        return context.unprofessional;
+      case QualityOfServiceComplainType.productNotOfGuaranteedQuality:
+        return context.productNotOfGuaranteedQuality;
+      case QualityOfServiceComplainType.serviceTimeNotCorrect:
+        return context.serviceTimeNotCorrect;
+      case QualityOfServiceComplainType.notPerformAsAgreed:
+        return context.notPerformAsAgreed;
+      case QualityOfServiceComplainType.other:
+        return context.other;
+    }
+  }
 }

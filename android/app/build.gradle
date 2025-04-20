@@ -53,7 +53,7 @@ android {
         }
         production {
             dimension "default"
-            applicationId "com.hifiveplus.familyhealth.prd"
+            applicationId "com.hifiveplus.familyhealth"
             resValue "string", "app_name", "Family Health"
         }
     }

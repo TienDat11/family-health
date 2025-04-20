@@ -769,4 +769,31 @@ extension AppTexts on BuildContext {
   String get scanQRCodeToPayMessage => S.of(this).scanQRCodeToPayMessage;
   String get confirmScanQRToPay => S.of(this).confirmScanQRToPay;
   String get saveQRCode => S.of(this).saveQRCode;
+  String get nearby => S.of(this).nearby;
+  String get allHistoryTransactions => S.of(this).allHistoryTransactions;
+  String get depositHistoryTransactions =>
+      S.of(this).depositHistoryTransactions;
+  String get withdrawHistoryTransactions =>
+      S.of(this).withdrawHistoryTransactions;
+  String get receiveHistoryTransactions =>
+      S.of(this).receiveHistoryTransactions;
+  String get withdraw => S.of(this).withdraw;
+  String get deposit => S.of(this).deposit;
+  String get receive => S.of(this).receive;
+  String get successTransaction => S.of(this).successTransaction;
+  String get failureTransaction => S.of(this).failureTransaction;
+  String get pendingTransaction => S.of(this).pendingTransaction;
+  String get successfullyTransaction => S.of(this).successfullyTransaction;
+  String get tradingType => S.of(this).tradingType;
+  String get unprofessional => S.of(this).unprofessional;
+  String get productNotOfGuaranteedQuality =>
+      S.of(this).productNotOfGuaranteedQuality;
+  String get serviceTimeNotCorrect => S.of(this).serviceTimeNotCorrect;
+  String get notPerformAsAgreed => S.of(this).notPerformAsAgreed;
+  String get qualityOfService => S.of(this).qualityOfService;
+  String get detailOfIssues => S.of(this).detailOfIssues;
+  String get issuesImage => S.of(this).issuesImage;
+  String get reason => S.of(this).reason;
+  String get starEvaluation => S.of(this).starEvaluation;
+  String get hide => S.of(this).hide;
 }

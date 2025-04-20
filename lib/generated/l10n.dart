@@ -4949,6 +4949,236 @@ class S {
       args: [],
     );
   }
+
+  /// `Gần bạn`
+  String get nearby {
+    return Intl.message(
+      'Gần bạn',
+      name: 'nearby',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tất cả`
+  String get allHistoryTransactions {
+    return Intl.message(
+      'Tất cả',
+      name: 'allHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nạp tiền`
+  String get depositHistoryTransactions {
+    return Intl.message(
+      'Nạp tiền',
+      name: 'depositHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rút tiền`
+  String get withdrawHistoryTransactions {
+    return Intl.message(
+      'Rút tiền',
+      name: 'withdrawHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nhận tiền`
+  String get receiveHistoryTransactions {
+    return Intl.message(
+      'Nhận tiền',
+      name: 'receiveHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thanh toán dịch vụ`
+  String get withdraw {
+    return Intl.message(
+      'Thanh toán dịch vụ',
+      name: 'withdraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nạp tiền vào ví`
+  String get deposit {
+    return Intl.message(
+      'Nạp tiền vào ví',
+      name: 'deposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nhận tiền hoa hồng`
+  String get receive {
+    return Intl.message(
+      'Nhận tiền hoa hồng',
+      name: 'receive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hoàn thành`
+  String get successTransaction {
+    return Intl.message(
+      'Hoàn thành',
+      name: 'successTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thất bại`
+  String get failureTransaction {
+    return Intl.message(
+      'Thất bại',
+      name: 'failureTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đang xử lý`
+  String get pendingTransaction {
+    return Intl.message(
+      'Đang xử lý',
+      name: 'pendingTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Giao dịch thành công`
+  String get successfullyTransaction {
+    return Intl.message(
+      'Giao dịch thành công',
+      name: 'successfullyTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loại giao dịch`
+  String get tradingType {
+    return Intl.message(
+      'Loại giao dịch',
+      name: 'tradingType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Kỹ thuật massage không chuyên nghiệp`
+  String get unprofessional {
+    return Intl.message(
+      'Kỹ thuật massage không chuyên nghiệp',
+      name: 'unprofessional',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sản phẩm sử dụng không đảm bảo chất lượng`
+  String get productNotOfGuaranteedQuality {
+    return Intl.message(
+      'Sản phẩm sử dụng không đảm bảo chất lượng',
+      name: 'productNotOfGuaranteedQuality',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thời gian thực hiện dịch vụ không đúng`
+  String get serviceTimeNotCorrect {
+    return Intl.message(
+      'Thời gian thực hiện dịch vụ không đúng',
+      name: 'serviceTimeNotCorrect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Không thực hiện theo gói đã chọn`
+  String get notPerformAsAgreed {
+    return Intl.message(
+      'Không thực hiện theo gói đã chọn',
+      name: 'notPerformAsAgreed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chất lượng dịch vụ`
+  String get qualityOfService {
+    return Intl.message(
+      'Chất lượng dịch vụ',
+      name: 'qualityOfService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chi tiết vấn đề gặp phải`
+  String get detailOfIssues {
+    return Intl.message(
+      'Chi tiết vấn đề gặp phải',
+      name: 'detailOfIssues',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hình ảnh vấn đề`
+  String get issuesImage {
+    return Intl.message(
+      'Hình ảnh vấn đề',
+      name: 'issuesImage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vấn đề gặp phải`
+  String get reason {
+    return Intl.message(
+      'Vấn đề gặp phải',
+      name: 'reason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sao đánh giá`
+  String get starEvaluation {
+    return Intl.message(
+      'Sao đánh giá',
+      name: 'starEvaluation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ẩn bớt`
+  String get hide {
+    return Intl.message(
+      'Ẩn bớt',
+      name: 'hide',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

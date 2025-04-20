@@ -72,35 +72,35 @@ class TechnicianFeatureWidget extends StatelessWidget {
 
   String getManagementTitle(BuildContext context) {
     switch (type) {
-      case TechnicianManagementType.complaint:
-        return context.complaintManagement;
+      // case TechnicianManagementType.complaint:
+      //   return context.complaintManagement;
       case TechnicianManagementType.order:
         return context.orderManagement;
-      case TechnicianManagementType.transaction:
-        return context.executionHistory;
+      // case TechnicianManagementType.transaction:
+      //   return context.executionHistory;
       case TechnicianManagementType.review:
         return context.reviewManagement;
       case TechnicianManagementType.wallet:
         return context.walletManagement;
-      case TechnicianManagementType.statistic:
-        return context.statistics;
+      // case TechnicianManagementType.statistic:
+      //   return context.statistics;
     }
   }
 
   String getManagementIcon() {
     switch (type) {
-      case TechnicianManagementType.complaint:
-        return UIImages.complaintManagement;
+      // case TechnicianManagementType.complaint:
+      //   return UIImages.complaintManagement;
       case TechnicianManagementType.order:
         return UIImages.orderManagement;
-      case TechnicianManagementType.transaction:
-        return UIImages.transactionManagement;
+      // case TechnicianManagementType.transaction:
+      //   return UIImages.transactionManagement;
       case TechnicianManagementType.review:
         return UIImages.reviewManagement;
       case TechnicianManagementType.wallet:
         return UIImages.walletManagement;
-      case TechnicianManagementType.statistic:
-        return UIImages.statisticManagement;
+      // case TechnicianManagementType.statistic:
+      //   return UIImages.statisticManagement;
     }
   }
 }

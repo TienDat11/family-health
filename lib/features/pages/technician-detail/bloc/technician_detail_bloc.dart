@@ -5,6 +5,7 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/expertise_technician_model.dart';
+import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
@@ -14,16 +15,28 @@ import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
-part 'staff_detail_event.dart';
-part 'staff_detail_state.dart';
+part 'technician_detail_event.dart';
+part 'technician_detail_state.dart';
 
-class StaffDetailBloc extends BaseBloc<StaffDetailEvent, StaffDetailState> {
+class TechnicianDetailBloc
+    extends BaseBloc<TechnicianDetailEvent, TechnicianDetailState> {
   final FetchTechnicianUseCase fetchTechnician;
 
-  StaffDetailBloc({
+  TechnicianDetailBloc({
     required this.fetchTechnician,
-  }) : super(StaffDetailState.initial()) {
+  }) : super(TechnicianDetailState.initial()) {
     on<InitialStaffDetailEvent>(_onInitialStaffDetail);
+    on<OnPackageSelectedEvent>(_onPackageSelectedEvent);
+  }
+
+  List<ServiceEntity> covertToPackages({
+    required List<TechnicianServiceTypeModel> services,
+  }) {
+    List<ServiceEntity> results = [];
+    for (TechnicianServiceTypeModel e in services) {
+      results.add(e.package!.toEntity());
+    }
+    return results;
   }
 
   List<PackageServiceEntity> covertToServices({
@@ -52,7 +65,7 @@ class StaffDetailBloc extends BaseBloc<StaffDetailEvent, StaffDetailState> {
 
   FutureOr<void> _onInitialStaffDetail(
     InitialStaffDetailEvent event,
-    Emitter<StaffDetailState> emit,
+    Emitter<TechnicianDetailState> emit,
   ) async {
     LogUtils.methodIn();
     try {
@@ -62,15 +75,34 @@ class StaffDetailBloc extends BaseBloc<StaffDetailEvent, StaffDetailState> {
       List<PackageServiceEntity> services = covertToServices(
         services: model.technicianServices ?? [],
       );
+      List<ServiceEntity> packages = covertToPackages(
+        services: model.technicianServices ?? [],
+      );
       emit(state.copyWith(
         technician: technician,
         isInitialLoading: false,
         services: services,
+        packages: packages,
       ));
     } catch (e) {
       emit(state.copyWith(isInitialLoading: false));
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onPackageSelectedEvent(
+    OnPackageSelectedEvent event,
+    Emitter<TechnicianDetailState> emit,
+  ) async {
+    List<PackageServiceEntity> selectedPackages =
+        List.from(state.selectedPackages);
+    List<PackageServiceEntity> packages = List.from(state.services);
+    if (!selectedPackages.map((e) => e.id).contains(event.id)) {
+      selectedPackages.add(packages.firstWhere((e) => e.id == event.id));
+    } else {
+      selectedPackages.removeWhere((e) => e.id == event.id);
+    }
+    emit(state.copyWith(selectedPackages: selectedPackages));
   }
 }
