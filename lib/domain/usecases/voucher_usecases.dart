@@ -4,6 +4,7 @@ import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/entities/voucher_user_entity.dart';
 import 'package:glasses/domain/repositories/voucher_repository.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class FetchVoucherListUseCase extends UseCase<List<UserVoucherEntity>> {
   final VoucherRepository repository;
@@ -14,10 +15,10 @@ class FetchVoucherListUseCase extends UseCase<List<UserVoucherEntity>> {
   Future<List<UserVoucherEntity>> exec() async {
     ApiListResponse<UserVoucherEntity> response =
         await repository.getVouchersUser();
+    LogUtils.d("response.items:: ${response.items.length}");
     return response.items;
   }
 }
-
 
 class FetchVoucherByPointUseCase extends UseCase<List<VoucherEntity>> {
   final VoucherRepository repository;
@@ -26,7 +27,8 @@ class FetchVoucherByPointUseCase extends UseCase<List<VoucherEntity>> {
 
   @override
   Future<List<VoucherEntity>> exec() async {
-    ApiListResponse<VoucherModel> response = await repository.getVouchersVoucherByPoint();
+    ApiListResponse<VoucherModel> response =
+        await repository.getVouchersVoucherByPoint();
     return response.items.map((e) => e.toListEntity()).toList();
   }
 }

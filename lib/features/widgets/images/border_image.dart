@@ -39,12 +39,19 @@ class BorderImage extends StatelessWidget {
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       clipBehavior: Clip.hardEdge,
-      child: 
-      CachedNetworkImage(
+      child: CachedNetworkImage(
         imageUrl: url!,
         height: heightImage,
         width: widthImage,
         fit: BoxFit.cover,
+        errorWidget: (_, __, ___) {
+          return Image.asset(
+            UIImages.defaultImage,
+            fit: BoxFit.cover,
+            width: widthImage,
+            height: heightImage,
+          );
+        },
       ),
     );
   }

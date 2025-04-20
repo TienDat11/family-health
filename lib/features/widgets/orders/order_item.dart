@@ -13,6 +13,7 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/orders/order_status_mixin.dart';
 import 'package:glasses/features/widgets/orders/widgets/ui_order_combo_service_item.dart';
 import 'package:glasses/features/widgets/orders/widgets/ui_order_package_item.dart';
+import 'package:glasses/plugins/countries/strings/en.dart';
 
 mixin OrderItemInterface {
   void onTakeReview();
@@ -67,21 +68,23 @@ class OrderItem extends StatelessWidget
                       titleSize: UISizes.font.sp16,
                     ),
                     const Spacer(),
-                    GestureDetector(
-                      onTap: onTakeReview,
-                      child: Row(
-                        children: [
-                          UIText(
-                            title: context.takeReview,
-                            titleColor: UIColors.white,
-                            fontWeight: FontWeight.w500,
-                            titleSize: UISizes.font.sp14,
-                          ),
-                          SizedBox(width: UISizes.square.r8),
-                          SvgPicture.asset(UISvgs.editSvg),
-                        ],
-                      ),
-                    )
+                    if (entity.status == OrderStatus.completed) ...[
+                      GestureDetector(
+                        onTap: onTakeReview,
+                        child: Row(
+                          children: [
+                            UIText(
+                              title: context.takeReview,
+                              titleColor: UIColors.white,
+                              fontWeight: FontWeight.w500,
+                              titleSize: UISizes.font.sp14,
+                            ),
+                            SizedBox(width: UISizes.square.r8),
+                            SvgPicture.asset(UISvgs.editSvg),
+                          ],
+                        ),
+                      )
+                    ],
                   ],
                 ),
               ),
@@ -166,21 +169,23 @@ class OrderItem extends StatelessWidget
                     ),
                   ),
                   const Spacer(),
-                  GestureDetector(
-                    onTap: onTakeReview,
-                    child: Row(
-                      children: [
-                        UIText(
-                          title: context.takeReview,
-                          titleColor: UIColors.white,
-                          fontWeight: FontWeight.w500,
-                          titleSize: UISizes.font.sp14,
-                        ),
-                        SizedBox(width: UISizes.square.r8),
-                        SvgPicture.asset(UISvgs.editSvg),
-                      ],
-                    ),
-                  )
+                  if (entity.status == OrderStatus.completed) ...[
+                    GestureDetector(
+                      onTap: onTakeReview,
+                      child: Row(
+                        children: [
+                          UIText(
+                            title: context.takeReview,
+                            titleColor: UIColors.white,
+                            fontWeight: FontWeight.w500,
+                            titleSize: UISizes.font.sp14,
+                          ),
+                          SizedBox(width: UISizes.square.r8),
+                          SvgPicture.asset(UISvgs.editSvg),
+                        ],
+                      ),
+                    )
+                  ],
                 ],
               ),
             ),

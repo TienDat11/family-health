@@ -42,6 +42,7 @@ import 'package:glasses/features/techpages/wallets/customer/bloc/wallet_commissi
 import 'package:glasses/features/techpages/wallets/technician/bloc/wallet_commission_technician_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/features/widgets/dialogs/payment_voucher_dialog_bloc.dart';
 
 final featureLocator = GetIt.instance;
 
@@ -260,6 +261,12 @@ void setupFeatureLocator() {
       fetchReferralCode: domainLocator(),
       localStorage: domainLocator(),
       fetchVouchersByPoint: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerLazySingleton<PaymentVoucherDialogBloc>(
+    () => PaymentVoucherDialogBloc(
+      fetchVouchers: domainLocator(),
     ),
   );
 

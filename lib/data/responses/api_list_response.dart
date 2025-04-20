@@ -7,8 +7,8 @@ part 'api_list_response.g.dart';
 @JsonSerializable(genericArgumentFactories: true)
 class ApiListResponse<T> with _$ApiListResponse<T> {
   factory ApiListResponse({
-    required int totalElements,
-    @Default([]) List<T> items,
+    @JsonKey(name: 'total') required int totalElements,
+    @Default([]) @JsonKey(name: 'data') List<T> items,
   }) = _ApiListResponse<T>;
 
   factory ApiListResponse.fromJson(

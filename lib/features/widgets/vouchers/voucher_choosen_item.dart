@@ -69,22 +69,22 @@ class VoucherChoosenItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: UIText(
-                          title: context.percentPackageDiscountCode10,
+                          title: voucherEntity?.name.capitalize() ?? '',
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.green500,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       SizedBox(width: UISizes.width.w4),
-                      GestureDetector(
-                        onTap: onDetailInfo,
-                        child: SvgPicture.asset(UISvgs.filledInfoSvg),
-                      ),
+                      // GestureDetector(
+                      //   onTap: onDetailInfo,
+                      //   child: SvgPicture.asset(UISvgs.filledInfoSvg),
+                      // ),
                     ],
                   ),
                   SizedBox(height: UISizes.height.h4),
                   UIText(
-                    title: context.accumulatedEachTimeYouDoNotUseThisPromotion,
+                    title: voucherEntity?.description.capitalize() ?? '',
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
@@ -289,7 +289,8 @@ class VoucherChoosenItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: UIText(
-                          title: voucherEntity?.name.capitalize() ?? Constants.kEmpty,
+                          title: voucherEntity?.name.capitalize() ??
+                              Constants.kEmpty,
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.green500,
                           fontWeight: FontWeight.w600,

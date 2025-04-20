@@ -8,19 +8,18 @@ part 'user_voucher_model.g.dart';
 @freezed
 class UserVoucherModel with _$UserVoucherModel {
   const factory UserVoucherModel({
-    required String id,
-    required VoucherModel voucherId,
+    @JsonKey(name: "_id") required String id,
+    @JsonKey(name: "voucherId") required VoucherModel voucherId,
   }) = _UserVoucherModel;
 
   factory UserVoucherModel.fromJson(Map<String, dynamic> json) =>
       _$UserVoucherModelFromJson(json);
 }
 
-
 extension UserVoucherModelExt on UserVoucherModel {
   UserVoucherEntity toEntity() {
     return UserVoucherEntity(
-       id: voucherId.id,
+      id: voucherId.id,
       voucher: voucherId.toListEntity(),
     );
   }
