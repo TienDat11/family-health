@@ -44,6 +44,14 @@ class BorderImage extends StatelessWidget {
         height: heightImage,
         width: widthImage,
         fit: BoxFit.cover,
+        errorWidget: (_, __, ___) {
+          return Image.asset(
+            UIImages.defaultImage,
+            fit: BoxFit.cover,
+            width: widthImage,
+            height: heightImage,
+          );
+        },
       ),
     );
   }

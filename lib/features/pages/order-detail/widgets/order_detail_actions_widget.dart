@@ -104,7 +104,7 @@ class OrderDetailActionsWidget extends StatelessWidget {
       );
     }
 
-    if (entity.status != OrderStatus.completed) {
+    if (entity.status == OrderStatus.completed) {
       return Column(
         children: [
           OrderDetailComplainWidget(

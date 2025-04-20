@@ -3,6 +3,10 @@ part of 'order_detail_bloc.dart';
 class OrderDetailState extends BaseBlocState {
   final OrderEntity? entity;
   final AddressEntity? address;
+  final int totalBeforePrice;
+  final int promotionPrice;
+  final int surchargePrice;
+  final int depositPrice;
 
   OrderDetailState({
     super.isInitialLoading,
@@ -10,6 +14,10 @@ class OrderDetailState extends BaseBlocState {
     super.isLoading,
     this.entity,
     this.address,
+    this.totalBeforePrice = 0,
+    this.promotionPrice = 0,
+    this.surchargePrice = 0,
+    this.depositPrice = 0,
   });
 
   factory OrderDetailState.initialize() {
@@ -22,6 +30,10 @@ class OrderDetailState extends BaseBlocState {
     String? errorMessage,
     OrderEntity? entity,
     AddressEntity? address,
+    int? totalBeforePrice,
+    int? promotionPrice,
+    int? surchargePrice,
+    int? depositPrice,
   }) {
     return OrderDetailState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -29,6 +41,10 @@ class OrderDetailState extends BaseBlocState {
       errorMessage: errorMessage ?? this.errorMessage,
       entity: entity ?? this.entity,
       address: address ?? this.address,
+      totalBeforePrice: totalBeforePrice ?? this.totalBeforePrice,
+      promotionPrice: promotionPrice ?? this.promotionPrice,
+      surchargePrice: surchargePrice ?? this.surchargePrice,
+      depositPrice: depositPrice ?? this.depositPrice,
     );
   }
 }

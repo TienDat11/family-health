@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:glasses/domain/entities/voucher_entity.dart';
+import 'package:glasses/domain/entities/voucher_user_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -91,24 +91,28 @@ class SavingVoucherListContent extends StatelessWidget {
     );
 
     if (isInitialLoading) {
-      return ListView.separated(
-        padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
-        itemBuilder: (_, idx) {
-          return LoadingSkeleton(
-            height: UISizes.height.h86,
-            width: double.infinity,
-            borderRadius: UISizes.square.r12,
-          );
-        },
-        itemCount: 10,
+      return Expanded(
+        child: SingleChildScrollView(
+          child: ListView.separated(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+            itemBuilder: (_, idx) {
+              return LoadingSkeleton(
+                height: UISizes.height.h86,
+                width: double.infinity,
+                borderRadius: UISizes.square.r12,
+              );
+            },
+            itemCount: 10,
+          ),
+        ),
       );
     }
 
-    final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
-      (b) => b.state.entities,
+    final userVoucherEntity = context.select<VoucherListBloc, List<UserVoucherEntity>>(
+      (b) => b.state.userVoucherEntity,
     );
 
     return Expanded(
@@ -121,16 +125,18 @@ class SavingVoucherListContent extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
               itemBuilder: (_, idx) {
-                final entity = entities.elementAt(idx);
+                final entity = userVoucherEntity.elementAt(idx);
                 return VoucherItem.preorder(
-                  entity: entity,
+                  userVoucherEntity: entity,
                   onItemPressed: () {
                     LogUtils.d("VouchersDetailsRoute");
-                    context.router.push(VouchersDetailsRoute(id: entity.id));
+                    context.router.push(
+                      VouchersDetailsRoute(entity: entity),
+                    );
                   },
                 );
               },
-              itemCount: entities.length,
+              itemCount: userVoucherEntity.length,
             ),
             _buildGuideline(context),
           ],

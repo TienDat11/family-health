@@ -14,12 +14,13 @@ class PackageServiceOptionEntity extends CartItemOptionEntity {
 
 class PackageServiceEntity extends CartItemEntity {
   List<PackageServiceOptionEntity> options;
-
+  final String? packageId;
   PackageServiceEntity({
     required super.id,
     super.thumbnail,
     required super.title,
     this.options = const [],
+    this.packageId,
   });
 }
 

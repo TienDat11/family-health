@@ -1,11 +1,11 @@
-part of 'voucher_details_bloc.dart';
+// part of 'voucher_details_bloc.dart';
 
-sealed class VoucherDetailsEvent extends BaseEvent {}
+// sealed class VoucherDetailsEvent extends BaseEvent {}
 
-class InitialVoucherDetailEvent extends VoucherDetailsEvent {
-  final String id;
+// class InitialVoucherDetailEvent extends VoucherDetailsEvent {
+//   final UserVoucherEntity entity;
 
-  InitialVoucherDetailEvent({
-    required this.id,
-  });
-}
+//   InitialVoucherDetailEvent({
+//     required this.entity,
+//   });
+// }

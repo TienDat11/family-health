@@ -28,7 +28,9 @@ class ApiEndpoints {
       "/orders/order-technician-comfirm";
   static const String orders = "/orders";
   static String cancelOrders(String orderId) => "/orders/cancel-order/$orderId";
+  static const String vouchersUsersd = "/vouchers/users";
   static const String vouchers = "/vouchers";
+  static const String vouchersVoucherByPoint = "/vouchers/voucher-by-point";
   static const String chat = "$api/chats/room";
   // Profile Endpoints
   static const String profile = "/users/me";
@@ -41,11 +43,16 @@ class ApiEndpoints {
   static const String addAccumulate = "/accumulate/introduce";
   static String changePassword(String userId) => "/users/$userId/password";
   static String changeAvatar(String userId) => "/users/$userId/upload-image";
+  static String addTechnicianPhotos(String id) {
+    return "/auth/technician/$id/upload-image";
+  }
+
   static String changeProfileApiEndpoints(String id) => "/users/$id";
   static const String ratings = '/ratings';
   static String ratingCountByStar({String? packageId, String? monthComboId}) {
     if (packageId == null && monthComboId == null) {
-      throw ArgumentError("Phải cung cấp một trong hai tham số: packageId hoặc monthComboId");
+      throw ArgumentError(
+          "Phải cung cấp một trong hai tham số: packageId hoặc monthComboId");
     }
     return packageId != null
         ? "/ratings/count-rating-by-star?packageId=$packageId"

@@ -51,14 +51,14 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
     const HomeRoute(),
     ServiceListRoute(),
     const OrderRoute(),
-    const ChatRoute(),
+    // const ChatRoute(),
     const ProfileRoute()
   ];
 
   final List<PageRouteInfo<dynamic>> technicianRoutes = [
     const TechnicianHomeRoute(),
     const TechnicianOrderRoute(),
-    const ChatRoute(),
+    // const ChatRoute(),
     const ProfileRoute()
   ];
 
@@ -99,11 +99,11 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
                   icon: SvgPicture.asset(UISvgs.bagOffSvg),
                   label: context.orders,
                 ),
-                BottomNavigationBarItem(
-                  activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
-                  icon: SvgPicture.asset(UISvgs.chatOffSvg),
-                  label: context.chat,
-                ),
+                // BottomNavigationBarItem(
+                //   activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
+                //   icon: SvgPicture.asset(UISvgs.chatOffSvg),
+                //   label: context.chat,
+                // ),
                 BottomNavigationBarItem(
                   activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
                   icon: SvgPicture.asset(UISvgs.profileOffSvg),
@@ -169,11 +169,11 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
                 icon: SvgPicture.asset(UISvgs.bagOffSvg),
                 label: context.orders,
               ),
-              BottomNavigationBarItem(
-                activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
-                icon: SvgPicture.asset(UISvgs.chatOffSvg),
-                label: context.chat,
-              ),
+              // BottomNavigationBarItem(
+              //   activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
+              //   icon: SvgPicture.asset(UISvgs.chatOffSvg),
+              //   label: context.chat,
+              // ),
               BottomNavigationBarItem(
                 activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
                 icon: SvgPicture.asset(UISvgs.profileOffSvg),

@@ -5,6 +5,17 @@ part 'user_model.freezed.dart';
 part 'user_model.g.dart';
 
 @freezed
+class UserImageModel with _$UserImageModel {
+  factory UserImageModel({
+    @JsonKey(name: '_id') required String id,
+    @JsonKey(name: 'url') required String? url,
+  }) = _UserImageModel;
+
+  factory UserImageModel.fromJson(Map<String, dynamic> json) =>
+      _$UserImageModelFromJson(json);
+}
+
+@freezed
 class UserModel with _$UserModel {
   factory UserModel({
     @JsonKey(name: '_id') required String id,
@@ -25,6 +36,8 @@ class UserModel with _$UserModel {
     @JsonKey(name: 'avatar') required String? avatar,
     @JsonKey(name: 'birth') required String? birth,
     @JsonKey(name: 'nationality') required String? nationality,
+    @JsonKey(name: 'listTechnicianImage')
+    required List<UserImageModel>? technicianImages,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>

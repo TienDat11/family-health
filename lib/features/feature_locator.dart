@@ -31,7 +31,6 @@ import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/pages/technician-detail/bloc/technician_detail_bloc.dart';
 import 'package:glasses/features/pages/technicians/bloc/technician_list_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
-import 'package:glasses/features/pages/vouchers-details/bloc/voucher_details_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/techpages/service-registration/bloc/service_registration_bloc.dart';
 import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.dart';
@@ -43,6 +42,7 @@ import 'package:glasses/features/techpages/wallets/customer/bloc/wallet_commissi
 import 'package:glasses/features/techpages/wallets/technician/bloc/wallet_commission_technician_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/features/widgets/dialogs/payment_voucher_dialog_bloc.dart';
 
 final featureLocator = GetIt.instance;
 
@@ -206,7 +206,10 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<TechnicianSignUpBloc>(
-    () => TechnicianSignUpBloc(registerUseCase: domainLocator()),
+    () => TechnicianSignUpBloc(
+      registerUseCase: domainLocator(),
+      uploadPhotosUseCase: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<PaymentAddressBloc>(
@@ -253,14 +256,25 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerLazySingleton<VoucherListBloc>(
-    () => VoucherListBloc(fetchVouchers: domainLocator()),
-  );
-
-  featureLocator.registerLazySingleton<VoucherDetailsBloc>(
-    () => VoucherDetailsBloc(
-      fetchVoucherDetail: domainLocator(),
+    () => VoucherListBloc(
+      fetchVouchers: domainLocator(),
+      fetchReferralCode: domainLocator(),
+      localStorage: domainLocator(),
+      fetchVouchersByPoint: domainLocator(),
     ),
   );
+
+  featureLocator.registerLazySingleton<PaymentVoucherDialogBloc>(
+    () => PaymentVoucherDialogBloc(
+      fetchVouchers: domainLocator(),
+    ),
+  );
+
+  // featureLocator.registerLazySingleton<VoucherDetailsBloc>(
+  //   () => VoucherDetailsBloc(
+  //     fetchVoucherDetail: domainLocator(),
+  //   ),
+  // );
 
   featureLocator.registerFactory<PaymentBloc>(() {
     return PaymentBloc(

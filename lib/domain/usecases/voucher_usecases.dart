@@ -2,35 +2,33 @@ import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/models/voucher_model.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
+import 'package:glasses/domain/entities/voucher_user_entity.dart';
 import 'package:glasses/domain/repositories/voucher_repository.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
-class FetchVoucherListUseCase extends UseCase<List<VoucherEntity>> {
+class FetchVoucherListUseCase extends UseCase<List<UserVoucherEntity>> {
   final VoucherRepository repository;
 
   FetchVoucherListUseCase({required this.repository});
 
   @override
-  Future<List<VoucherEntity>> exec() async {
-    ApiListResponse<VoucherModel> response = await repository.getVouchers();
-    return response.items.map((e) => e.toListEntity()).toList();
+  Future<List<UserVoucherEntity>> exec() async {
+    ApiListResponse<UserVoucherEntity> response =
+        await repository.getVouchersUser();
+    LogUtils.d("response.items:: ${response.items.length}");
+    return response.items;
   }
 }
 
-class FetchVoucherDetailUseCase extends UseCaseParams<VoucherEntity, String> {
+class FetchVoucherByPointUseCase extends UseCase<List<VoucherEntity>> {
   final VoucherRepository repository;
 
-  FetchVoucherDetailUseCase({required this.repository});
-
-  late String id;
+  FetchVoucherByPointUseCase({required this.repository});
 
   @override
-  Future<VoucherEntity> exec() async {
-    final VoucherModel response = await repository.getVoucherBy(id: id);
-    return response.toListEntity(); //hoàng lỗi
-  }
-
-  @override
-  void setParams(String params) {
-    id = params;
+  Future<List<VoucherEntity>> exec() async {
+    ApiListResponse<VoucherModel> response =
+        await repository.getVouchersVoucherByPoint();
+    return response.items.map((e) => e.toListEntity()).toList();
   }
 }

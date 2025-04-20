@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/widgets/combo_detail_dialog_select_star.dart';
@@ -12,6 +13,7 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 class ComboReviewWidget extends StatelessWidget {
   final ComboDetailBloc _bloc;
@@ -138,7 +140,9 @@ class CustomerReviewItem extends StatelessWidget {
       mainAxisSize: MainAxisSize.max,
       children: [
         BorderImage.network(
-          url: rating.client.avatar,
+          url: (rating.client.avatar.isNullOrEmpty)
+              ? null
+              : "${RemoteConfig().kBaseURL}/${rating.client.avatar}",
           widthImage: UISizes.square.r40,
           heightImage: UISizes.square.r40,
           borderRadius: UISizes.square.r20,

@@ -19,6 +19,22 @@ class SelectPaymentMethodEvent extends PaymentEvent {
   SelectPaymentMethodEvent({required this.method});
 }
 
+class SelectVoucherEvent extends PaymentEvent {
+  final VoucherEntity voucher;
+  final String entityId;
+  SelectVoucherEvent({
+    required this.entityId,
+    required this.voucher,
+  });
+}
+
+class RemoveVoucherEvent extends PaymentEvent {
+  final String entityId;
+  RemoveVoucherEvent({
+    required this.entityId,
+  });
+}
+
 typedef OrderCreatedSuccessCallback = void Function(OrderCreatedEntity);
 
 class CheckoutPaymentEvent extends PaymentEvent {

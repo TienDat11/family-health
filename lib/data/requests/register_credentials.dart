@@ -1,3 +1,5 @@
+import 'package:image_picker/image_picker.dart';
+
 class RegisterCredentials {
   final String fullName;
   final String phoneNumber;
@@ -26,4 +28,14 @@ class RegisterCredentials {
       "role": "client",
     };
   }
+}
+
+class UploadPhotosParams {
+  final String id;
+  final List<XFile> files;
+
+  UploadPhotosParams({
+    required this.id,
+    this.files = const [],
+  });
 }

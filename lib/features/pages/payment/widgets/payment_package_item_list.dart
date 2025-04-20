@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
+import 'package:glasses/features/pages/payment/widgets/payment_used_voucher.dart';
 import 'package:glasses/features/pages/payment/widgets/ui_payment_package_item.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -12,6 +14,7 @@ import 'package:glasses/features/widgets/carts/ui_cart_combo_service_item.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
+import 'package:glasses/features/widgets/vouchers/vouchers.dart';
 
 class PaymentPackageItemList extends StatelessWidget
     with PaymentVoucherDialogDelegate {
@@ -52,6 +55,10 @@ class PaymentPackageItemList extends StatelessWidget
       (b) => b.state.cartEntities,
     );
 
+    final voucherMap = context.select<PaymentBloc, Map<String, VoucherEntity>>(
+      (b) => b.state.cartVouchers,
+    );
+
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -88,25 +95,34 @@ class PaymentPackageItemList extends StatelessWidget
                   itemCount: entity.items.length,
                 ),
                 SizedBox(height: UISizes.square.r12),
-                UIOutlinedButton(
-                  onPressed: () {
-                    PaymentVoucherDialog()
-                      ..initialize(context: context)
-                      ..delegate = this
-                      ..show();
-                  },
-                  style: OutlinedButton.styleFrom(
-                    fixedSize: Size(double.infinity, UISizes.height.h40),
-                  ).merge(AppButtonStyle.primaryOutlineButtonStyle),
-                  isFullWidth: false,
-                  child: UIText(
-                    title: context.selectPromotion,
-                    titleColor: UIColors.primary,
-                    titleSize: UISizes.font.sp12,
-                    fontWeight: FontWeight.w500,
+                if (voucherMap[entity.id] == null) ...[
+                  UIOutlinedButton(
+                    onPressed: () {
+                      PaymentVoucherDialog(entity: entity)
+                        ..initialize(context: context)
+                        ..delegate = this
+                        ..show();
+                    },
+                    style: OutlinedButton.styleFrom(
+                      fixedSize: Size(double.infinity, UISizes.height.h40),
+                    ).merge(AppButtonStyle.primaryOutlineButtonStyle),
+                    isFullWidth: false,
+                    child: UIText(
+                      title: context.selectPromotion,
+                      titleColor: UIColors.primary,
+                      titleSize: UISizes.font.sp12,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-                // const PaymentUsedVoucher(),
+                ],
+                if (voucherMap[entity.id] != null) ...[
+                  PaymentUsedVoucher(
+                    entity: voucherMap[entity.id]!,
+                    onRemove: () {
+                      bloc.add(RemoveVoucherEvent(entityId: entity.id));
+                    },
+                  ),
+                ],
               ],
             ),
           );
@@ -131,7 +147,7 @@ class PaymentPackageItemList extends StatelessWidget
               SizedBox(height: UISizes.square.r12),
               UIOutlinedButton(
                 onPressed: () {
-                  PaymentVoucherDialog()
+                  PaymentVoucherDialog(entity: entity)
                     ..initialize(context: context)
                     ..delegate = this
                     ..show();
@@ -147,7 +163,14 @@ class PaymentPackageItemList extends StatelessWidget
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              // const PaymentUsedVoucher(),
+              if (voucherMap[entity.id] != null) ...[
+                PaymentUsedVoucher(
+                  entity: voucherMap[entity.id]!,
+                  onRemove: () {
+                    bloc.add(RemoveVoucherEvent(entityId: entity.id));
+                  },
+                ),
+              ],
             ],
           ),
         );
@@ -160,5 +183,7 @@ class PaymentPackageItemList extends StatelessWidget
   }
 
   @override
-  void onChoose() {}
+  void onChoose(CartEntity entity, VoucherEntity voucher) {
+    bloc.add(SelectVoucherEvent(entityId: entity.id, voucher: voucher));
+  }
 }
