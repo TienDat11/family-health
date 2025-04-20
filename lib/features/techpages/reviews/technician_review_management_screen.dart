@@ -15,6 +15,7 @@ import 'package:glasses/features/techpages/reviews/bloc/technician_review_manage
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
 
@@ -23,10 +24,12 @@ class TechnicianReviewManagementScreen extends StatefulWidget {
   const TechnicianReviewManagementScreen({super.key});
 
   @override
-  State<TechnicianReviewManagementScreen> createState() => _TechnicianReviewManagementScreenState();
+  State<TechnicianReviewManagementScreen> createState() =>
+      _TechnicianReviewManagementScreenState();
 }
 
-class _TechnicianReviewManagementScreenState extends State<TechnicianReviewManagementScreen> {
+class _TechnicianReviewManagementScreenState
+    extends State<TechnicianReviewManagementScreen> {
   late final TechnicianReviewManagementBloc _bloc;
 
   @override
@@ -56,13 +59,18 @@ class _TechnicianReviewManagementScreenState extends State<TechnicianReviewManag
         header: BackTitleHeader(
           title: "Quản lý đánh giá",
         ),
-        body: BlocBuilder<TechnicianReviewManagementBloc, TechnicianReviewState>(
+        body:
+            BlocBuilder<TechnicianReviewManagementBloc, TechnicianReviewState>(
           builder: (context, state) {
             if (state.isInitialLoading) {
               return const Center(child: CircularProgressIndicator());
             } else if (state.errorMessage != null) {
               return Center(child: Text(state.errorMessage!));
             } else {
+              final maxCount = state.ratingCounts
+                  .map((e) => e.count)
+                  .fold<int>(0, (prev, next) => next > prev ? next : prev);
+
               return Column(
                 children: [
                   Padding(
@@ -88,7 +96,8 @@ class _TechnicianReviewManagementScreenState extends State<TechnicianReviewManag
                                       blurRadius: UISizes.square.r12,
                                     ),
                                   ],
-                                  borderRadius: BorderRadius.circular(UISizes.square.r12),
+                                  borderRadius:
+                                      BorderRadius.circular(UISizes.square.r12),
                                 ),
                                 child: Column(
                                   children: [
@@ -132,7 +141,8 @@ class _TechnicianReviewManagementScreenState extends State<TechnicianReviewManag
                                       blurRadius: UISizes.square.r12,
                                     ),
                                   ],
-                                  borderRadius: BorderRadius.circular(UISizes.square.r12),
+                                  borderRadius:
+                                      BorderRadius.circular(UISizes.square.r12),
                                 ),
                                 child: Column(
                                   children: [
@@ -144,7 +154,8 @@ class _TechnicianReviewManagementScreenState extends State<TechnicianReviewManag
                                     ),
                                     SizedBox(height: UISizes.height.h12),
                                     UIText(
-                                      title: state.averageRating.toStringAsFixed(1),
+                                      title: state.averageRating
+                                          .toStringAsFixed(1),
                                       titleSize: UISizes.font.sp32,
                                       titleColor: UIColors.primary,
                                       fontWeight: FontWeight.w700,
@@ -176,30 +187,53 @@ class _TechnicianReviewManagementScreenState extends State<TechnicianReviewManag
                               final count = state.ratingCounts
                                   .firstWhere(
                                     (count) => count.star == star,
-                                orElse: () => ServiceComboDetailRatingCountEntity(
-                                  star: star,
-                                  count: 0,
-                                ),
-                              )
+                                    orElse: () =>
+                                        ServiceComboDetailRatingCountEntity(
+                                      star: star,
+                                      count: 0,
+                                    ),
+                                  )
                                   .count;
+                              final percent =
+                                  maxCount == 0 ? 0.0 : count / maxCount;
                               return Row(
                                 children: [
                                   UIText(title: star.toString()),
                                   SizedBox(width: UISizes.width.w8),
                                   Expanded(
-                                    child: Container(
-                                      width: double.maxFinite,
-                                      height: UISizes.height.h8,
-                                      decoration: BoxDecoration(
-                                        color: _getColorForStar(star),
-                                        borderRadius: BorderRadius.circular(
-                                          UISizes.height.h8,
+                                    child: Stack(
+                                      children: [
+                                        Container(
+                                          width: double.maxFinite,
+                                          height: UISizes.height.h8,
+                                          decoration: BoxDecoration(
+                                            color: UIColors.gray200,
+                                            borderRadius: BorderRadius.circular(
+                                              UISizes.height.h8,
+                                            ),
+                                          ),
                                         ),
-                                      ),
+                                        // Foreground colored bar
+                                        FractionallySizedBox(
+                                          widthFactor: percent,
+                                          child: Container(
+                                            height: UISizes.height.h8,
+                                            decoration: BoxDecoration(
+                                              color: _getColorForStar(star),
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      UISizes.height.h8),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                   SizedBox(width: UISizes.width.w8),
-                                  UIText(title: count.toString()),
+                                  SizedBox(
+                                    width: UISizes.width.w16,
+                                    child: UIText(title: count.toString()),
+                                  ),
                                 ],
                               );
                             }),
@@ -210,7 +244,8 @@ class _TechnicianReviewManagementScreenState extends State<TechnicianReviewManag
                   ),
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: UISizes.width.w16),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -237,7 +272,8 @@ class _TechnicianReviewManagementScreenState extends State<TechnicianReviewManag
                               padding: EdgeInsets.symmetric(
                                 vertical: UISizes.height.h16,
                               ),
-                              separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h16),
+                              separatorBuilder: (_, __) =>
+                                  SizedBox(height: UISizes.height.h16),
                               itemBuilder: (_, idx) {
                                 final review = state.reviews[idx];
                                 return CustomerReviewItem(
@@ -286,25 +322,18 @@ class CustomerReviewItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        print('Current route: ${context.router.current}');
-        context.pushRoute(TechnicianReviewDetailRoute(id: rating.id));
+        // print('Current route: ${context.router.current}');
+        // context.pushRoute(TechnicianReviewDetailRoute(id: rating.id));
       },
-      child:  Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.max,
         children: [
-          Container(
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-            ),
-            clipBehavior: Clip.hardEdge,
-            child: CachedNetworkImage(
-              imageUrl:
-              rating.client.avatar,
-              height: UISizes.square.r40,
-              width: UISizes.square.r40,
-              fit: BoxFit.cover,
-            ),
+          BorderImage.network(
+            url: rating.client.avatar,
+            heightImage: UISizes.square.r40,
+            widthImage: UISizes.square.r40,
+            borderRadius: UISizes.square.r20,
           ),
           SizedBox(width: UISizes.width.w12),
           Expanded(
@@ -333,7 +362,7 @@ class CustomerReviewItem extends StatelessWidget {
                 Row(
                   children: List.generate(
                     rating.star,
-                        (index) => SvgPicture.asset(
+                    (index) => SvgPicture.asset(
                       UISvgs.starSvg,
                       height: UISizes.square.r16,
                       width: UISizes.square.r16,

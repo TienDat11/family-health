@@ -1,6 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'list_rating_model.freezed.dart';
 part 'list_rating_model.g.dart';
@@ -41,7 +43,9 @@ extension ListRatingModelExtension on ListRatingModel {
       client: ClientEntity(
         id: clientId!.id,
         username: clientId!.username ?? '',
-        avatar: clientId!.avatar ?? '',
+        avatar: (clientId!.avatar.isNullOrEmpty)
+            ? null
+            : '${RemoteConfig().kBaseURL}/${clientId!.avatar}',
         email: clientId!.email ?? '',
         phone: clientId!.phone ?? '',
       ),
