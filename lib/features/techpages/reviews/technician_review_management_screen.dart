@@ -1,293 +1,353 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
-import 'package:glasses/features/pages/combo-detail/widgets/combo_review_widget.dart';
+import 'package:glasses/domain/entities/service_combo_detail_rating_count_entity.dart';
+import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/techpages/reviews/bloc/technician_review_management_bloc.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
 
 @RoutePage()
 class TechnicianReviewManagementScreen extends StatefulWidget {
   const TechnicianReviewManagementScreen({super.key});
 
   @override
-  State<TechnicianReviewManagementScreen> createState() =>
-      _TechnicianReviewManagementScreenState();
+  State<TechnicianReviewManagementScreen> createState() => _TechnicianReviewManagementScreenState();
 }
 
-class _TechnicianReviewManagementScreenState
-    extends State<TechnicianReviewManagementScreen> {
+class _TechnicianReviewManagementScreenState extends State<TechnicianReviewManagementScreen> {
+  late final TechnicianReviewManagementBloc _bloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeBloc();
+  }
+
+  void _initializeBloc() {
+    _bloc = featureLocator.get<TechnicianReviewManagementBloc>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(FetchTechnicianReviewsEvent());
+    });
+  }
+
+  @override
+  void dispose() {
+    _bloc.close();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
-      header: BackTitleHeader(
-        title: "Quản lý đánh giá",
+    return BlocProvider.value(
+      value: _bloc,
+      child: BaseView(
+        header: BackTitleHeader(
+          title: "Quản lý đánh giá",
+        ),
+        body: BlocBuilder<TechnicianReviewManagementBloc, TechnicianReviewState>(
+          builder: (context, state) {
+            if (state.isInitialLoading) {
+              return const Center(child: CircularProgressIndicator());
+            } else if (state.errorMessage != null) {
+              return Center(child: Text(state.errorMessage!));
+            } else {
+              return Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: UISizes.height.h16,
+                      horizontal: UISizes.width.w16,
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: UISizes.height.h12,
+                                  horizontal: UISizes.width.w24,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: UIColors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: UIColors.black.withOpacity(0.04),
+                                      blurRadius: UISizes.square.r12,
+                                    ),
+                                  ],
+                                  borderRadius: BorderRadius.circular(UISizes.square.r12),
+                                ),
+                                child: Column(
+                                  children: [
+                                    UIText(
+                                      title: "Tổng số đánh giá",
+                                      titleSize: UISizes.font.sp14,
+                                      titleColor: UIColors.text,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    SizedBox(height: UISizes.height.h12),
+                                    UIText(
+                                      title: state.totalRatings.toString(),
+                                      titleSize: UISizes.font.sp32,
+                                      titleColor: UIColors.primary,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                    SizedBox(height: UISizes.height.h12),
+                                    UIText(
+                                      title: "Tăng trưởng đánh giá",
+                                      titleSize: UISizes.font.sp10,
+                                      titleColor: UIColors.title,
+                                      fontWeight: FontWeight.w400,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: UISizes.width.w14),
+                            Expanded(
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: UISizes.height.h12,
+                                  horizontal: UISizes.width.w24,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: UIColors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: UIColors.black.withOpacity(0.04),
+                                      blurRadius: UISizes.square.r12,
+                                    ),
+                                  ],
+                                  borderRadius: BorderRadius.circular(UISizes.square.r12),
+                                ),
+                                child: Column(
+                                  children: [
+                                    UIText(
+                                      title: "Tổng trung bình",
+                                      titleSize: UISizes.font.sp14,
+                                      titleColor: UIColors.text,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    SizedBox(height: UISizes.height.h12),
+                                    UIText(
+                                      title: state.averageRating.toStringAsFixed(1),
+                                      titleSize: UISizes.font.sp32,
+                                      titleColor: UIColors.primary,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                    SizedBox(height: UISizes.height.h12),
+                                    UIText(
+                                      title: "Tổng trung bình đánh giá",
+                                      titleSize: UISizes.font.sp10,
+                                      titleColor: UIColors.title,
+                                      fontWeight: FontWeight.w400,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: UISizes.height.h16),
+                        Wrap(
+                          runSpacing: UISizes.height.h8,
+                          children: [
+                            UIText(
+                              title: "Chi tiết số lượt",
+                              fontWeight: FontWeight.w600,
+                            ),
+                            ...List.generate(5, (index) {
+                              final star = 5 - index;
+                              final count = state.ratingCounts
+                                  .firstWhere(
+                                    (count) => count.star == star,
+                                orElse: () => ServiceComboDetailRatingCountEntity(
+                                  star: star,
+                                  count: 0,
+                                ),
+                              )
+                                  .count;
+                              return Row(
+                                children: [
+                                  UIText(title: star.toString()),
+                                  SizedBox(width: UISizes.width.w8),
+                                  Expanded(
+                                    child: Container(
+                                      width: double.maxFinite,
+                                      height: UISizes.height.h8,
+                                      decoration: BoxDecoration(
+                                        color: _getColorForStar(star),
+                                        borderRadius: BorderRadius.circular(
+                                          UISizes.height.h8,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: UISizes.width.w8),
+                                  UIText(title: count.toString()),
+                                ],
+                              );
+                            }),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          UIText(
+                            title: "Đánh giá của khách hàng",
+                            fontWeight: FontWeight.w600,
+                          ),
+                          SizedBox(height: UISizes.height.h12),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: UIOutlineSearchBox(
+                                  onSearch: () {},
+                                ),
+                              ),
+                              SizedBox(width: UISizes.width.w12),
+                              UIIconButton(
+                                child: SvgPicture.asset(UISvgs.filterSvg),
+                              ),
+                            ],
+                          ),
+                          Expanded(
+                            child: ListView.separated(
+                              padding: EdgeInsets.symmetric(
+                                vertical: UISizes.height.h16,
+                              ),
+                              separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h16),
+                              itemBuilder: (_, idx) {
+                                final review = state.reviews[idx];
+                                return CustomerReviewItem(
+                                  rating: review,
+                                );
+                              },
+                              itemCount: state.reviews.length,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }
+          },
+        ),
       ),
-      body: Column(
+    );
+  }
+
+  Color _getColorForStar(int star) {
+    switch (star) {
+      case 5:
+        return UIColors.yellow500;
+      case 4:
+        return UIColors.green500;
+      case 3:
+        return UIColors.cyan500;
+      case 2:
+        return UIColors.orange500;
+      case 1:
+        return UIColors.red500;
+      default:
+        return UIColors.gray500;
+    }
+  }
+}
+
+class CustomerReviewItem extends StatelessWidget {
+  final RatingEntity rating;
+  const CustomerReviewItem({super.key, required this.rating});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        print('Current route: ${context.router.current}');
+        context.pushRoute(TechnicianReviewDetailRoute(id: rating.id));
+      },
+      child:  Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.max,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: UISizes.height.h16,
-              horizontal: UISizes.width.w16,
+          Container(
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
             ),
+            clipBehavior: Clip.hardEdge,
+            child: CachedNetworkImage(
+              imageUrl:
+              rating.client.avatar,
+              height: UISizes.square.r40,
+              width: UISizes.square.r40,
+              fit: BoxFit.cover,
+            ),
+          ),
+          SizedBox(width: UISizes.width.w12),
+          Expanded(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
                     Expanded(
-                      child: GestureDetector(
-                        // onTap: onCustomerList,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: UISizes.height.h12,
-                            horizontal: UISizes.width.w24,
-                          ),
-                          decoration: BoxDecoration(
-                            color: UIColors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                color: UIColors.black.withOpacity(0.04),
-                                blurRadius: UISizes.square.r12,
-                              ),
-                            ],
-                            borderRadius:
-                                BorderRadius.circular(UISizes.square.r12),
-                          ),
-                          child: Column(
-                            children: [
-                              UIText(
-                                title: "Tổng số đánh giá",
-                                titleSize: UISizes.font.sp14,
-                                titleColor: UIColors.text,
-                                fontWeight: FontWeight.w600,
-                              ),
-                              SizedBox(height: UISizes.height.h12),
-                              UIText(
-                                title: "102",
-                                titleSize: UISizes.font.sp32,
-                                titleColor: UIColors.primary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                              SizedBox(height: UISizes.height.h12),
-                              UIText(
-                                title: "Tăng trưởng đánh giá",
-                                titleSize: UISizes.font.sp10,
-                                titleColor: UIColors.title,
-                                fontWeight: FontWeight.w400,
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        ),
+                      child: UIText(
+                        title: rating.client.username,
+                        titleColor: UIColors.text,
+                        fontWeight: FontWeight.w600,
+                        titleSize: UISizes.font.sp14,
                       ),
                     ),
-                    SizedBox(width: UISizes.width.w14),
-                    Expanded(
-                      child: GestureDetector(
-                        // onTap: onTechnicianList,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: UISizes.height.h12,
-                            horizontal: UISizes.width.w24,
-                          ),
-                          decoration: BoxDecoration(
-                            color: UIColors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                color: UIColors.black.withOpacity(0.04),
-                                blurRadius: UISizes.square.r12,
-                              ),
-                            ],
-                            borderRadius:
-                                BorderRadius.circular(UISizes.square.r12),
-                          ),
-                          child: Column(
-                            children: [
-                              UIText(
-                                title: "Tổng trung bình",
-                                titleSize: UISizes.font.sp14,
-                                titleColor: UIColors.text,
-                                fontWeight: FontWeight.w600,
-                              ),
-                              SizedBox(height: UISizes.height.h12),
-                              UIText(
-                                title: "4.0",
-                                titleSize: UISizes.font.sp32,
-                                titleColor: UIColors.primary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                              SizedBox(height: UISizes.height.h12),
-                              UIText(
-                                title: "Tổng trung bình đánh giá",
-                                titleSize: UISizes.font.sp10,
-                                titleColor: UIColors.title,
-                                fontWeight: FontWeight.w400,
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                    UIText(
+                      title: DatetimeUtils.formatDateTime(date: rating.date),
+                      titleColor: UIColors.packageTime,
+                      fontWeight: FontWeight.w400,
+                      titleSize: UISizes.font.sp12,
                     ),
                   ],
                 ),
-                //
-                SizedBox(height: UISizes.height.h16),
-                Wrap(
-                  runSpacing: UISizes.height.h8,
-                  children: [
-                    UIText(
-                      title: "Chi tiết số lượt",
-                      fontWeight: FontWeight.w600,
+                SizedBox(height: UISizes.height.h4),
+                Row(
+                  children: List.generate(
+                    rating.star,
+                        (index) => SvgPicture.asset(
+                      UISvgs.starSvg,
+                      height: UISizes.square.r16,
+                      width: UISizes.square.r16,
                     ),
-                    Row(
-                      children: [
-                        UIText(title: "5"),
-                        SizedBox(width: UISizes.width.w8),
-                        Expanded(
-                          child: Container(
-                            width: double.maxFinite,
-                            height: UISizes.height.h8,
-                            decoration: BoxDecoration(
-                              color: UIColors.yellow500,
-                              borderRadius:
-                                  BorderRadius.circular(UISizes.height.h8),
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w8),
-                        UIText(title: "45"),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        UIText(title: "5"),
-                        SizedBox(width: UISizes.width.w8),
-                        Expanded(
-                          child: Container(
-                            width: double.maxFinite,
-                            height: UISizes.height.h8,
-                            decoration: BoxDecoration(
-                              color: UIColors.green500,
-                              borderRadius:
-                                  BorderRadius.circular(UISizes.height.h8),
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w8),
-                        UIText(title: "45"),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        UIText(title: "5"),
-                        SizedBox(width: UISizes.width.w8),
-                        Expanded(
-                          child: Container(
-                            width: double.maxFinite,
-                            height: UISizes.height.h8,
-                            decoration: BoxDecoration(
-                              color: UIColors.cyan500,
-                              borderRadius:
-                                  BorderRadius.circular(UISizes.height.h8),
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w8),
-                        UIText(title: "45"),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        UIText(title: "5"),
-                        SizedBox(width: UISizes.width.w8),
-                        Expanded(
-                          child: Container(
-                            width: double.maxFinite,
-                            height: UISizes.height.h8,
-                            decoration: BoxDecoration(
-                              color: UIColors.orange500,
-                              borderRadius:
-                                  BorderRadius.circular(UISizes.height.h8),
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w8),
-                        UIText(title: "45"),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        UIText(title: "5"),
-                        SizedBox(width: UISizes.width.w8),
-                        Expanded(
-                          child: Container(
-                            width: double.maxFinite,
-                            height: UISizes.height.h8,
-                            decoration: BoxDecoration(
-                              color: UIColors.red500,
-                              borderRadius:
-                                  BorderRadius.circular(UISizes.height.h8),
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w8),
-                        UIText(title: "45"),
-                      ],
-                    )
-                  ],
+                  ),
+                ),
+                SizedBox(height: UISizes.height.h12),
+                UIText(
+                  title: rating.content,
+                  titleColor: UIColors.title,
+                  fontWeight: FontWeight.w400,
+                  titleSize: UISizes.font.sp12,
                 ),
               ],
-            ),
-          ),
-          //
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  UIText(
-                    title: "Đánh giá của khách hàng",
-                    fontWeight: FontWeight.w600,
-                  ),
-                  SizedBox(height: UISizes.height.h12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: UIOutlineSearchBox(
-                          onSearch: () {},
-                        ),
-                      ),
-                      SizedBox(width: UISizes.width.w12),
-                      UIIconButton(
-                        child: SvgPicture.asset(UISvgs.filterSvg),
-                      ),
-                    ],
-                  ),
-                  Expanded(
-                    child: ListView.separated(
-                      padding: EdgeInsets.symmetric(
-                        vertical: UISizes.height.h16,
-                      ),
-                      separatorBuilder: (_, __) {
-                        return SizedBox(height: UISizes.height.h16);
-                      },
-                      itemBuilder: (_, idx) {
-                        return CustomerReviewItem(
-                          rating: RatingEntity.mockup(),
-                        );
-                      },
-                      itemCount: 10,
-                    ),
-                  )
-                ],
-              ),
             ),
           ),
         ],

@@ -38,6 +38,8 @@ class ClientEntity {
   final String avatar;
   final String email;
   final String phone;
+  final String? gender;
+  final String? country;
 
   ClientEntity({
     required this.id,
@@ -45,6 +47,8 @@ class ClientEntity {
     required this.avatar,
     required this.email,
     required this.phone,
+    this.gender,
+    this.country,
   });
 
   factory ClientEntity.mockup() {
