@@ -1,6 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 
+enum TechnicianImageType {
+  anhCaNhan("anhCaNhan"),
+  anhCccd("anhCaNhan");
+
+  const TechnicianImageType(this.value);
+
+  final String value;
+}
+
 enum UserType {
   client("client"),
   technician("technician"),

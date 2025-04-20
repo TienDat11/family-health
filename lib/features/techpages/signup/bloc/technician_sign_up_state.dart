@@ -19,6 +19,17 @@ class TechnicianSignUpState extends BaseBlocState {
   final XFile? frontCccdImage;
   final XFile? backCccdImage;
 
+  List<XFile> get cccdImages {
+    List<XFile> results = [];
+    if (frontCccdImage != null) {
+      results.add(frontCccdImage!);
+    }
+    if (backCccdImage != null) {
+      results.add(backCccdImage!);
+    }
+    return results;
+  }
+
   TechnicianSignUpState({
     super.isInitialLoading,
     super.errorMessage,

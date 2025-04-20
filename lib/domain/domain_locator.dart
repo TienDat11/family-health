@@ -11,11 +11,14 @@ import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
+import 'package:glasses/domain/usecases/rating_list_usecase.dart';
 import 'package:glasses/domain/usecases/rating_usecases.dart';
 import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecase.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
+import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart'
+    as fetch_detail;
 
 final domainLocator = GetIt.instance;
 void setupDomainLocator() {
@@ -369,6 +372,18 @@ void setupDomainLocator() {
   domainLocator.registerFactory<ServiceComboDetailRatingCountUseCase>(() {
     return ServiceComboDetailRatingCountUseCase(
       repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<RatingListUsecase>(() {
+    return RatingListUsecase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FetchRatingDetailUseCase>(() {
+    return FetchRatingDetailUseCase(
+        repository: dataLocator()
     );
   });
 }

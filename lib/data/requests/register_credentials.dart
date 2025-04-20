@@ -1,3 +1,4 @@
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:image_picker/image_picker.dart';
 
 class RegisterCredentials {
@@ -32,10 +33,12 @@ class RegisterCredentials {
 
 class UploadPhotosParams {
   final String id;
+  final TechnicianImageType type;
   final List<XFile> files;
 
   UploadPhotosParams({
     required this.id,
+    required this.type,
     this.files = const [],
   });
 }

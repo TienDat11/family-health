@@ -11,6 +11,7 @@ import 'package:glasses/data/requests/technician_register_credentials.dart';
 import 'package:glasses/data/requests/user_credentials.dart';
 import 'package:glasses/data/responses/api_auth_response.dart';
 import 'package:glasses/data/responses/api_token_response.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:image_picker/image_picker.dart';
@@ -102,9 +103,11 @@ class AuthRepositoryImpl extends AuthRepository {
   }
 
   @override
-  Future<void> uploadTechnicianPhotos(String id, List<XFile> photos) {
+  Future<void> uploadTechnicianPhotos(
+      String id, TechnicianImageType type, List<XFile> photos) {
     return client.uploadImages(
       ApiEndpoints.addTechnicianPhotos(id),
+      type: type,
       filePaths: photos.map((e) => e.path).toList(),
     );
   }

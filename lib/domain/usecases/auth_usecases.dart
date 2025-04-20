@@ -73,6 +73,7 @@ class UploadTechnicianPhotosUseCase
     LogUtils.methodIn();
     await repository.uploadTechnicianPhotos(
       params.id,
+      params.type,
       params.files,
     );
   }

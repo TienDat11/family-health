@@ -34,6 +34,7 @@ import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/repositories/profile_repository.dart';
 import 'package:glasses/domain/repositories/voucher_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart';
 
 final dataLocator = GetIt.instance;
 Future<void> setupDataLocator() async {
@@ -117,7 +118,11 @@ Future<void> setupDataLocator() async {
     ),
   );
 
-  dataLocator.registerLazySingleton<ServiceComboDetailRatingCountRepository>(() {
+  dataLocator
+      .registerLazySingleton<ServiceComboDetailRatingCountRepository>(() {
     return ServiceComboDetailRatingCountRepositoryImpl(client: dataLocator());
   });
+
+  dataLocator.registerLazySingleton<FetchRatingDetailUseCase>(
+      () => FetchRatingDetailUseCase(repository: dataLocator()));
 }

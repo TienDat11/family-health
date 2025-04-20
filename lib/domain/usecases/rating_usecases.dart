@@ -3,6 +3,7 @@ import 'package:glasses/data/models/rating_model.dart';
 import 'package:glasses/data/requests/rating_request.dart';
 import 'package:glasses/domain/repositories/rating_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/domain/entities/rating_detail_entity.dart';
 
 class RatingUseCase extends UseCaseParams<void, RatingRequest> {
   final RatingRepository repository;
@@ -18,7 +19,7 @@ class RatingUseCase extends UseCaseParams<void, RatingRequest> {
       if (params.serviceId == null) {
         throw Exception('serviceId cannot be null for service type');
       }
-       await repository.submitRating(
+      await repository.submitRating(
         star: params.star,
         content: params.content,
         monthComboId: null,
@@ -44,5 +45,15 @@ class RatingUseCase extends UseCaseParams<void, RatingRequest> {
   @override
   void setParams(RatingRequest params) {
     this.params = params;
+  }
+}
+
+class FetchRatingDetailUseCase {
+  final RatingRepository repository;
+
+  FetchRatingDetailUseCase({required this.repository});
+
+  Future<RatingDetailEntity> call(String id) async {
+    return await repository.fetchRatingDetail(id);
   }
 }

@@ -6,6 +6,7 @@ import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/register_credentials.dart';
 import 'package:glasses/data/requests/technician_register_credentials.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -176,12 +177,18 @@ class TechnicianSignUpBloc
         // upload image
         uploadPhotosUseCase.setParams(UploadPhotosParams(
           id: result.data!.id,
+          type: TechnicianImageType.anhCaNhan,
           files: state.profileImages,
         ));
         await uploadPhotosUseCase.exec();
 
         // upload cccd image
-
+        uploadPhotosUseCase.setParams(UploadPhotosParams(
+          id: result.data!.id,
+          type: TechnicianImageType.anhCccd,
+          files: state.cccdImages,
+        ));
+        await uploadPhotosUseCase.exec();
         event.onSignUpSuccess?.call(result.data!.id);
       } on Exception catch (e) {
         LogUtils.e(e.toString());

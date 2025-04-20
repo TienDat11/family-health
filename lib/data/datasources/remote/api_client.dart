@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
@@ -190,6 +191,7 @@ class ApiClient {
   /// * UPLOAD IMAGES
   Future<Response<dynamic>> uploadImages(
     String uri, {
+    required TechnicianImageType type,
     required List<String> filePaths,
     Map<String, dynamic>? additionalData,
     Options? options,
@@ -207,6 +209,7 @@ class ApiClient {
 
       // Prepare form data
       final formData = FormData.fromMap({
+        'type': type.value,
         'files': await Future.wait(filePaths.map(
           (e) => MultipartFile.fromFile(e, filename: e.split('/').last),
         )),

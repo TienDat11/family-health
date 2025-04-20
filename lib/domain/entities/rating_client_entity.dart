@@ -35,16 +35,20 @@ class RatingEntity {
 class ClientEntity {
   final String id;
   final String username;
-  final String avatar;
+  final String? avatar;
   final String email;
   final String phone;
+  final String? gender;
+  final String? country;
 
   ClientEntity({
     required this.id,
     required this.username,
-    required this.avatar,
+    this.avatar,
     required this.email,
     required this.phone,
+    this.gender,
+    this.country,
   });
 
   factory ClientEntity.mockup() {
