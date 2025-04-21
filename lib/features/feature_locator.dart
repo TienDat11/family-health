@@ -341,6 +341,9 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<TechnicianReviewDetailBloc>(() {
-    return TechnicianReviewDetailBloc(fetchRatingDetailUseCase: dataLocator());
+    return TechnicianReviewDetailBloc(
+        fetchRatingDetailUseCase: dataLocator(),
+        submitFeedBackUseCase: dataLocator()
+    );
   });
 }

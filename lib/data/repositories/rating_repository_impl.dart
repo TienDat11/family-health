@@ -4,6 +4,7 @@ import 'package:glasses/data/datasources/remote/api_endpoints.dart';
 import 'package:glasses/data/models/rating_model.dart';
 import 'package:glasses/data/requests/rating_list_request.dart';
 import 'package:glasses/data/requests/rating_request.dart';
+import 'package:glasses/data/requests/technician_review_feed_back_request.dart';
 import 'package:glasses/data/responses/rating_list_response.dart';
 import 'package:glasses/domain/entities/rating_detail_entity.dart';
 import 'package:glasses/domain/repositories/rating_repository.dart';
@@ -68,6 +69,18 @@ class RatingRepositoryImpl implements RatingRepository {
       return ratingDetail.toEntity();
     } catch (e) {
       throw Exception('Failed to fetch rating detail: $e');
+    }
+  }
+
+  @override
+  Future<void> submitFeedBack(TechnicianReviewFeedBackRequest params) async {
+    try {
+      await client.post(
+        ApiEndpoints.responses,
+        data: params.toJson(),
+      );
+    } catch (e) {
+      throw Exception('Failed to submit rating: $e');
     }
   }
 }
