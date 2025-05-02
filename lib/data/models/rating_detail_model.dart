@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/client_model.dart';
+import 'package:glasses/data/models/combo_model.dart';
+import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
@@ -15,15 +17,16 @@ class RatingDetailModel with _$RatingDetailModel {
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'code') required String code,
     @JsonKey(name: 'date') required String date,
-    @JsonKey(name: 'packageId') required PackageModel packageId,
-    @JsonKey(name: 'serviceId') required String serviceId,
+    @JsonKey(name: 'orderId') OrderModel? orderId,
     @JsonKey(name: 'star') required int star,
     @JsonKey(name: 'content') required String content,
-    @JsonKey(name: 'clientId') required ClientModel clientId,
+    @JsonKey(name: 'clientId') ClientModel? clientId,
+    @JsonKey(name: 'technicianIds') List<String>? technicianIds,
     @JsonKey(name: 'responseStatus') required String responseStatus,
+    @JsonKey(name: 'packageId') PackageModel? packageId,
+    @JsonKey(name: 'monthComboId') ComboModel? monthComboId,
     @JsonKey(name: 'createdAt') required String createdAt,
     @JsonKey(name: 'updatedAt') required String updatedAt,
-    @JsonKey(name: 'listResponse') required List<ResponseModel> listResponse,
   }) = _RatingDetailModel;
 
   factory RatingDetailModel.fromJson(Map<String, dynamic> json) =>
@@ -36,16 +39,16 @@ extension RatingDetailModelX on RatingDetailModel {
       id: id,
       code: code,
       date: DateTime.parse(date),
-      package: packageId.toEntity(),
-      serviceId: serviceId,
+      orderId: orderId?.toListEntity(),
+      packageId: packageId?.toEntity(),
+      monthComboId: monthComboId?.toEntity(),
       star: star,
       content: content,
-      client: clientId.toEntity(),
+      technicianIds: technicianIds ?? [],
+      clientId: clientId?.toEntity(),
       responseStatus: responseStatus,
       createdAt: DateTime.parse(createdAt),
       updatedAt: DateTime.parse(updatedAt),
-      listResponse:
-      listResponse.map((response) => response.toEntity()).toList(),
     );
   }
 }
@@ -73,7 +76,7 @@ extension ResponseModelX on ResponseModel {
       content: content,
       technician: TechnicianEntity(
         id: technicianId.id,
-        name: technicianId.fullName ?? technicianId.email,
+        name: technicianId.fullName ?? technicianId.email ?? '',
         address: technicianId.address,
         ward: technicianId.ward,
         district: technicianId.district,

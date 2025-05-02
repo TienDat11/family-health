@@ -7,6 +7,7 @@ import 'package:glasses/data/models/order_combo_package_model.dart';
 import 'package:glasses/data/models/order_month_combo_model.dart';
 import 'package:glasses/data/models/order_package_model.dart';
 import 'package:glasses/data/models/order_technician_model.dart';
+import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
@@ -30,8 +31,8 @@ class OrderModel with _$OrderModel {
     required String? bonusCode,
     required String? dateBonus,
     required int? numberTurnPrize,
-    @JsonKey(name: 'clientId') required UserModel? client,
-    @JsonKey(name: 'addressId') required AddressModel? address,
+    @JsonKey(name: 'clientId') required UserModelOrId? client,
+    @JsonKey(name: 'addressId') AddressModel? address,
     required bool isCashPayment,
     required bool isPayment,
     required String? note,
@@ -43,11 +44,11 @@ class OrderModel with _$OrderModel {
     required DateTime? createdAt,
     required DateTime? updatedAt,
     @JsonKey(name: 'listOrderMonthCombo')
-    required List<OrderMonthComboModel>? orderMonthCombos,
+    List<OrderMonthComboModel>? orderMonthCombos,
     @JsonKey(name: 'listOrderPackage')
-    required List<OrderPackageModel>? orderPackages,
+    List<OrderPackageModel>? orderPackages,
     @JsonKey(name: 'clientCancelOrderId')
-    required OrderCancelModel? orderCancel,
+    OrderCancelModel? orderCancel,
   }) = _OrderModel;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) =>
@@ -75,7 +76,6 @@ extension OrderModelExtension on OrderModel {
         technicianAmount: technicianAmount,
         orderDate: date,
         address: address?.toEntity(),
-        client: client,
         cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
@@ -98,7 +98,6 @@ extension OrderModelExtension on OrderModel {
         deposit: depositMoney,
         technicianAmount: technicianAmount,
         address: address?.toEntity(),
-        client: client,
         cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
         voucher: orderPackageModel.voucher?.toListEntity(),
         services: orderPackageModel.orderServices?.map((e) {

@@ -123,7 +123,7 @@ class CustomerReviewItem extends StatelessWidget {
           ),
           clipBehavior: Clip.hardEdge,
           child: CachedNetworkImage(
-            imageUrl: rating.client.avatar ?? '',
+            imageUrl: rating.clientId?.avatar ?? '',
             height: UISizes.square.r40,
             width: UISizes.square.r40,
             fit: BoxFit.cover,
@@ -138,7 +138,7 @@ class CustomerReviewItem extends StatelessWidget {
                 children: [
                   Expanded(
                     child: UIText(
-                      title: rating.client.username,
+                      title: rating.clientId!.username ?? '',
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w600,
                       titleSize: UISizes.font.sp14,

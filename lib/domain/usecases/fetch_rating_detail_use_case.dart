@@ -13,7 +13,13 @@ class FetchRatingDetailUseCase extends UseCaseParams<RatingDetailEntity, String>
     if (_params == null) {
       throw Exception('Params not set');
     }
-    return await repository.fetchRatingDetail(_params!);
+    try {
+      return await repository.fetchRatingDetail(_params!);
+    } catch (e, stackTrace) {
+      print('Error in FetchRatingDetailUseCase: $e');
+      print('StackTrace: $stackTrace');
+      rethrow;
+    }
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
+import 'package:glasses/data/models/user_model.dart';
 
 class PackageOrString {
   final PackageModel? packageModel;
@@ -48,3 +49,28 @@ class TechnicianModelOrString {
     return id;
   }
 }
+
+class UserModelOrId {
+  final UserModel? model;
+  final String? id;
+
+  UserModelOrId._({this.model, this.id});
+
+  factory UserModelOrId.fromJson(dynamic json) {
+    if (json is String) {
+      return UserModelOrId._(id: json);
+    } else if (json is Map<String, dynamic>) {
+      return UserModelOrId._(model: UserModel.fromJson(json));
+    } else {
+      throw ArgumentError('Invalid json for UserModelOrId');
+    }
+  }
+
+  dynamic toJson() {
+    if (model != null) {
+      return model!.toJson();
+    }
+    return id;
+  }
+}
+

@@ -22,6 +22,8 @@ class OrderRepositoryImpl extends OrderRepository {
   @override
   Future<OrderModel> getOrderBy({required String id}) async {
     Response response = await client.get("${ApiEndpoints.orders}/$id");
+    Map<String, dynamic> data = response.data;
+    LogUtils.d('data details $id là $data');
     return OrderModel.fromJson(response.data as Map<String, dynamic>);
   }
 

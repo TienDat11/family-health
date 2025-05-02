@@ -17,28 +17,15 @@ class RatingRepositoryImpl implements RatingRepository {
   RatingRepositoryImpl({required this.client});
 
   @override
-  Future<void> submitRating({
-    required String content,
-    String? monthComboId,
-    String? serviceId,
-    required int star,
-    required String type,
-  }) async {
+  Future<void> submitRating(RatingRequest request) async {
     try {
-      final request = RatingRequest(
-        star: star,
-        content: content,
-        monthComboId: monthComboId,
-        serviceId: serviceId,
-        type: type,
-      );
-
+      LogUtils.d("API Request: ${request.content}, ${request.orderId}");
       final response = await client.post(
         ApiEndpoints.ratings,
         data: request.toJson(),
       );
-
-      final ratingResponse = RatingModel.fromJson(response.data);
+      LogUtils.d("API Response: ${response.data}");
+      RatingModel.fromJson(response.data);
     } catch (e) {
       throw Exception('Failed to submit rating: $e');
     }
@@ -48,7 +35,7 @@ class RatingRepositoryImpl implements RatingRepository {
   Future<RatingListResponse> fetchRatingList(RatingListRequest params) async {
     try {
       Response response = await client.get(
-        ApiEndpoints.ratings,
+        ApiEndpoints.ratingTechnician,
         queryParameters: params.toJson(),
       );
       LogUtils.d("API Response: ${response.data}");
@@ -61,15 +48,11 @@ class RatingRepositoryImpl implements RatingRepository {
 
   @override
   Future<RatingDetailEntity> fetchRatingDetail(String id) async {
-    try {
-      final response = await client.get(
-        '${ApiEndpoints.ratings}/$id',
-      );
-      final ratingDetail = RatingDetailModel.fromJson(response.data);
-      return ratingDetail.toEntity();
-    } catch (e) {
-      throw Exception('Failed to fetch rating detail: $e');
-    }
+    final response = await client.get(
+      '${ApiEndpoints.ratingTechnician}/$id',
+    );
+    final ratingDetail = RatingDetailModel.fromJson(response.data);
+    return ratingDetail.toEntity();
   }
 
   @override

@@ -1,25 +1,19 @@
 class RatingRequest {
   final int star;
   final String content;
-  final String? monthComboId;
-  final String? serviceId;
-  final String type;
+  final String orderId;
 
   RatingRequest({
     required this.star,
     required this.content,
-    this.monthComboId,
-    this.serviceId,
-    required this.type,
+    required this.orderId,
   });
 
   Map<String, dynamic> toJson() {
     return {
       "star": star,
       "content": content,
-      "monthComboId": monthComboId,
-      "serviceId": serviceId,
-      "type": type,
+      "orderId": orderId
     };
   }
 }

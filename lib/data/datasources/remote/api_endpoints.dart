@@ -62,4 +62,5 @@ class ApiEndpoints {
         : "/ratings/count-rating-by-star?monthComboId=$monthComboId";
   }
   static const String responses = '/responses';
+  static String ratingTechnician = '/ratings/rating-technician';
 }
