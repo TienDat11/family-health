@@ -1,7 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/techpages/complains/technician_complain_management_screen.dart';
 import 'package:glasses/features/techpages/review_details/technician_review_detail_screen.dart';
 import 'package:glasses/features/techpages/reviews/technician_review_management_screen.dart';
+import 'package:glasses/features/techpages/statistics/technician_statistics_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -176,6 +178,18 @@ class AppRouter extends RootStackRouter {
       AutoRoute(
         page: TechnicianReviewDetailRoute.page,
         path: '/technician-review-detail/:id',
+      ),
+      AutoRoute(
+        page: TechnicianComplainManagementRoute.page,
+        path: '/technician-complains',
+      ),
+      AutoRoute(
+        page: TechnicianTransactionManagementRoute.page,
+        path: '/technician-transactions',
+      ),
+      AutoRoute(
+        page: TechnicianStatisticRoute.page,
+        path: '/statistic',
       ),
     ];
   }

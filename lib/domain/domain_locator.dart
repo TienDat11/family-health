@@ -33,6 +33,14 @@ void setupDomainLocator() {
     () => ProfileGetUseCase(repository: dataLocator()),
   );
 
+  domainLocator.registerLazySingleton<ProfileQRCodeGetUseCase>(
+    () => ProfileQRCodeGetUseCase(repository: dataLocator()),
+  );
+
+  domainLocator.registerLazySingleton<ProfileQRCodeDownloadUseCase>(
+    () => ProfileQRCodeDownloadUseCase(repository: dataLocator()),
+  );
+
   domainLocator.registerLazySingleton<ChangeProfileUseCase>(() {
     return ChangeProfileUseCase(
       repository: dataLocator(),
@@ -324,13 +332,11 @@ void setupDomainLocator() {
     );
   });
 
-   domainLocator.registerFactory<FetchVoucherByPointUseCase>(() {
+  domainLocator.registerFactory<FetchVoucherByPointUseCase>(() {
     return FetchVoucherByPointUseCase(
       repository: dataLocator(),
     );
   });
-
-  
 
   // accumulate
   domainLocator.registerFactory<GetReferralCodeUseCase>(() {
@@ -383,9 +389,7 @@ void setupDomainLocator() {
   });
 
   domainLocator.registerFactory<FetchRatingDetailUseCase>(() {
-    return FetchRatingDetailUseCase(
-        repository: dataLocator()
-    );
+    return FetchRatingDetailUseCase(repository: dataLocator());
   });
 
   domainLocator.registerFactory<SubmitFeedBackTechnicianUsecases>(() {

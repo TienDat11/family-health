@@ -14,7 +14,7 @@ enum TechnicianManagementType {
   order,
   // transaction,
   review,
-  // complaint,
+  complaint,
   wallet,
-  // statistic,
+  statistic,
 }

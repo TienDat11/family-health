@@ -205,7 +205,11 @@ class _ProfileScreenState extends State<ProfileScreen>
           padding: EdgeInsets.all(UISizes.square.r4),
           child: ClipOval(
             clipBehavior: Clip.hardEdge,
-            child: SvgPicture.asset(UISvgs.profileOffSvg),
+            child: SvgPicture.asset(
+              UISvgs.profileOffSvg,
+              height: UISizes.square.r88,
+              width: UISizes.square.r88,
+            ),
           ),
         );
       },

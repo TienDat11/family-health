@@ -11,4 +11,6 @@ abstract class ProfileRepository {
   Future<UserModel> changeProfileRepository(
       String userId, ChangeProfileParams params);
   Future<void> changeAvatar(String userId, XFile file);
+  Future<QRCodeModel> qrGenerator();
+  Future<void> qrDownload();
 }

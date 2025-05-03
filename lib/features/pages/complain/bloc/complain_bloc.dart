@@ -16,6 +16,7 @@ class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
     on<OnChangedComplainEvent>(_onChangedComplainEvent);
     on<OnChangedComplainTypeEvent>(_onChangedComplainTypeEvent);
     on<OnSelectIssueImageEvent>(_onSelectIssueImageEvent);
+    on<OnSubmitComplainEvent>(_onSubmitComplainEvent);
   }
 
   FutureOr<void> _onInitialComplainEvent(
@@ -24,6 +25,11 @@ class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
   ) {
     state.copyWith(orderId: event.orderId);
   }
+
+  FutureOr<void> _onSubmitComplainEvent(
+    OnSubmitComplainEvent event,
+    Emitter<ComplainState> emit,
+  ) async {}
 
   FutureOr<void> _onChangedComplainEvent(
     OnChangedComplainEvent event,

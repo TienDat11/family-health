@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/domain/entities/user_entity.dart';
 
 part 'user_model.freezed.dart';
@@ -55,6 +56,29 @@ extension UserModelExtension on UserModel {
       avatar: avatar,
       createdAt: createdAt,
       countryCode: nationality,
+    );
+  }
+}
+
+@freezed
+class QRCodeModel with _$QRCodeModel {
+  factory QRCodeModel({
+    @JsonKey(name: 'success') required bool success,
+    @JsonKey(name: 'data') required String data,
+  }) = _QRCodeModel;
+
+  factory QRCodeModel.fromJson(Map<String, dynamic> json) =>
+      _$QRCodeModelFromJson(json);
+}
+
+extension QRCodeModelExtension on QRCodeModel {
+  String _getImageUrl(String image) {
+    return '${RemoteConfig().kBaseURL}/$image';
+  }
+
+  QRCodeEntity toEntity() {
+    return QRCodeEntity(
+      path: _getImageUrl(data),
     );
   }
 }

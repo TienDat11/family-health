@@ -56,6 +56,24 @@ enum TechnicianMode with Localizable {
   }
 }
 
+enum TechnicianTransactionTab with Localizable {
+  allHistoryTransactions,
+  withdrawHistoryTransactions,
+  receiveHistoryTransactions;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case TechnicianTransactionTab.allHistoryTransactions:
+        return context.allHistoryTransactions;
+      case TechnicianTransactionTab.withdrawHistoryTransactions:
+        return context.withdrawHistoryTransactions;
+      case TechnicianTransactionTab.receiveHistoryTransactions:
+        return context.receiveHistoryTransactions;
+    }
+  }
+}
+
 enum TransactionTab with Localizable {
   allHistoryTransactions,
   depositHistoryTransactions,

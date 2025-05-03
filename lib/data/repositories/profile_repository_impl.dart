@@ -7,6 +7,7 @@ import 'package:glasses/data/requests/change_profile_params.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/profile_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
+import 'package:glasses/services/image_download_service.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:image_picker/image_picker.dart';
@@ -73,5 +74,17 @@ class ProfileRepositoryImpl implements ProfileRepository {
       ApiEndpoints.changeAvatar(userId),
       filePath: file.path,
     );
+  }
+
+  @override
+  Future<void> qrDownload() async {
+    Response response = await client.get(ApiEndpoints.usersQrCodeDownload);
+    await ImageDownloadService().saveHexImageToGallery(response.data);
+  }
+
+  @override
+  Future<QRCodeModel> qrGenerator() async {
+    Response response = await client.get(ApiEndpoints.usersQrCode);
+    return QRCodeModel.fromJson(response.data);
   }
 }

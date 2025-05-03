@@ -4,6 +4,16 @@ sealed class ProfileEvent extends BaseEvent {}
 
 class ProfileEventInitialize extends ProfileEvent {}
 
+class DownloadQRCodeEvent extends ProfileEvent {
+  final VoidCallback? onDownloadSuccess;
+  final VoidCallback? onDownloadFailure;
+
+  DownloadQRCodeEvent({
+    this.onDownloadSuccess,
+    this.onDownloadFailure,
+  });
+}
+
 class ProfileEventLogout extends ProfileEvent {
   final VoidCallback? onLogoutSuccess;
   final VoidCallback? onLogoutFailure;

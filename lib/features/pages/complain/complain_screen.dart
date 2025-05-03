@@ -204,11 +204,7 @@ class _ComplainScreenState extends State<ComplainScreen> {
                 color: UIColors.white,
               ),
               child: UIFullFillButton(
-                onPressed: () {
-                  ComplainSuccessDialog()
-                    ..initialize(context: context)
-                    ..show();
-                },
+                onPressed: onSendComplain,
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,
                 child: UIText(
@@ -224,6 +220,12 @@ class _ComplainScreenState extends State<ComplainScreen> {
     );
   }
 
+  Future<void> onSendComplain() async {}
+
+  // ComplainSuccessDialog()
+  // ..initialize(context: context)
+  // ..show();
+  //
   Future<void> _pickAvatar() async {
     final ImagePicker picker = ImagePicker();
     final response = await picker.pickMultiImage(limit: 3);
