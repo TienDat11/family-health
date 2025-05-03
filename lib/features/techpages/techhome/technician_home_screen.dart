@@ -53,6 +53,10 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
       context.router.navigate(const WalletListManagementRoute());
       return;
     }
+    if (type == TechnicianManagementType.statistic) {
+      context.router.navigate(const TechnicianStatisticRoute());
+      return;
+    }
   }
 
   @override

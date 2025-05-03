@@ -82,8 +82,8 @@ class TechnicianFeatureWidget extends StatelessWidget {
         return context.reviewManagement;
       case TechnicianManagementType.wallet:
         return context.walletManagement;
-      // case TechnicianManagementType.statistic:
-      //   return context.statistics;
+      case TechnicianManagementType.statistic:
+        return context.statistics;
     }
   }
 
@@ -99,8 +99,8 @@ class TechnicianFeatureWidget extends StatelessWidget {
         return UIImages.reviewManagement;
       case TechnicianManagementType.wallet:
         return UIImages.walletManagement;
-      // case TechnicianManagementType.statistic:
-      //   return UIImages.statisticManagement;
+      case TechnicianManagementType.statistic:
+        return UIImages.statisticManagement;
     }
   }
 }
