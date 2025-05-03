@@ -2,6 +2,7 @@ part of 'dialogs.dart';
 
 mixin ComplainSuccessDialogDelegate {
   void onConfirm();
+  void onBackToHome();
 }
 
 class ComplainSuccessDialog extends BaseDialog {

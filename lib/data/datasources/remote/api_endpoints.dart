@@ -35,6 +35,9 @@ class ApiEndpoints {
   // Profile Endpoints
   static const String profile = "/users/me";
   static const String users = "/users";
+  static const String usersQrCode = "/users/qr-code/generate";
+  static const String usersQrCodeDownload = "/users/qr-code/download";
+
   static const String disableUsers = "/users/disable";
   static const String accumulate = "/accumulate";
   static const String historyAccumulate = "/accumulate/histories";

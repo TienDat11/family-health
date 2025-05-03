@@ -21,3 +21,5 @@ class OnSelectIssueImageEvent extends ComplainEvent {
   final List<XFile> issueImages;
   OnSelectIssueImageEvent({required this.issueImages});
 }
+
+class OnSubmitComplainEvent extends ComplainEvent {}

@@ -3,6 +3,7 @@ import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/requests/change_avatar_params.dart';
 import 'package:glasses/data/requests/change_password_params.dart';
 import 'package:glasses/data/requests/change_profile_params.dart';
+import 'package:glasses/domain/entities/user_entity.dart';
 import 'package:glasses/domain/repositories/profile_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
@@ -15,6 +16,31 @@ class ProfileGetUseCase extends UseCase<UserModel> {
   Future<UserModel> exec() async {
     LogUtils.methodIn();
     return repository.getProfile();
+  }
+}
+
+class ProfileQRCodeGetUseCase extends UseCase<QRCodeEntity> {
+  final ProfileRepository repository;
+
+  ProfileQRCodeGetUseCase({required this.repository});
+
+  @override
+  Future<QRCodeEntity> exec() async {
+    LogUtils.methodIn();
+    QRCodeModel model = await repository.qrGenerator();
+    return model.toEntity();
+  }
+}
+
+class ProfileQRCodeDownloadUseCase extends UseCase<void> {
+  final ProfileRepository repository;
+
+  ProfileQRCodeDownloadUseCase({required this.repository});
+
+  @override
+  Future<void> exec() async {
+    LogUtils.methodIn();
+    await repository.qrDownload();
   }
 }
 

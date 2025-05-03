@@ -19,3 +19,11 @@ class UserEntity {
     this.countryCode,
   });
 }
+
+class QRCodeEntity {
+  final String? path;
+
+  QRCodeEntity({
+    this.path,
+  });
+}

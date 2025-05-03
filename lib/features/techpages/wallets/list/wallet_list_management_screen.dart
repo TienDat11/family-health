@@ -47,6 +47,14 @@ class _WalletListManagementScreenState
               },
             ),
             _buildNavigationWidget(
+              title: context.transactionHistories,
+              svgIcon: UISvgs.transactionHistoriesSvg,
+              onPressed: () {
+                context.router
+                    .push(const TechnicianTransactionManagementRoute());
+              },
+            ),
+            _buildNavigationWidget(
               title: context.cashPayment,
               svgIcon: UISvgs.paymentManagementSvg,
               onPressed: () {},

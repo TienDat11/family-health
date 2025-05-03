@@ -7,6 +7,7 @@ import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/requests/change_avatar_params.dart';
 import 'package:glasses/data/requests/change_profile_params.dart';
+import 'package:glasses/domain/entities/user_entity.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
@@ -19,6 +20,8 @@ part 'profile_state.dart';
 
 class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
   final ProfileGetUseCase fetchProfile;
+  final ProfileQRCodeGetUseCase fetchQRCode;
+  final ProfileQRCodeDownloadUseCase downloadQRCode;
   final ChangeProfileUseCase fettchChangeProfile;
   final ChangeUserAvatarUseCase updateProfileAvatar;
   final StorageRepository storageRepository;
@@ -26,6 +29,8 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
 
   ProfileBloc({
     required this.fetchProfile,
+    required this.fetchQRCode,
+    required this.downloadQRCode,
     required this.fettchChangeProfile,
     required this.updateProfileAvatar,
     required this.deleteProfile,
@@ -39,6 +44,7 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     on<ValidateChanged>(_onValidateChanged);
     on<ProfileEventWithdraw>(_onWithdraw);
     on<ProfileRequestEvent>(_onChangedProfileRequest);
+    on<DownloadQRCodeEvent>(_onDownloadQRCode);
   }
 
   FutureOr<void> _onSelectBirthday(
@@ -74,8 +80,10 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     LogUtils.methodIn();
     try {
       UserModel profile = await fetchProfile.exec();
+      QRCodeEntity qrCode = await fetchQRCode.exec();
       emit(state.copyWith(
         profile: profile,
+        qrCode: qrCode,
         isInitialLoading: false,
         birthday:
             (profile.birth != null) ? DateTime.tryParse(profile.birth!) : null,
@@ -192,6 +200,23 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
       event.onWithdrawSuccess?.call();
     } on Exception catch (e) {
       event.onWithdrawFailure?.call();
+      LogUtils.e(e.toString());
+    }
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onDownloadQRCode(
+    DownloadQRCodeEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.loading());
+      await downloadQRCode.exec();
+      emit(state.unloading());
+      event.onDownloadSuccess?.call();
+    } on Exception catch (e) {
+      event.onDownloadFailure?.call();
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();

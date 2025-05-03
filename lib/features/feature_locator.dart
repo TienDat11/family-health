@@ -32,6 +32,7 @@ import 'package:glasses/features/pages/technician-detail/bloc/technician_detail_
 import 'package:glasses/features/pages/technicians/bloc/technician_list_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
+import 'package:glasses/features/techpages/complains/bloc/technician_complain_bloc.dart';
 import 'package:glasses/features/techpages/review_details/bloc/technician_review_detail_bloc.dart';
 import 'package:glasses/features/techpages/reviews/bloc/technician_review_management_bloc.dart';
 import 'package:glasses/features/techpages/service-registration/bloc/service_registration_bloc.dart';
@@ -186,6 +187,8 @@ void setupFeatureLocator() {
   featureLocator.registerCachedFactory<ProfileBloc>(
     () => ProfileBloc(
       fetchProfile: domainLocator(),
+      fetchQRCode: domainLocator(),
+      downloadQRCode: domainLocator(),
       storageRepository: dataLocator(),
       updateProfileAvatar: domainLocator(),
       deleteProfile: domainLocator(),
@@ -343,4 +346,8 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<TechnicianReviewDetailBloc>(() {
     return TechnicianReviewDetailBloc(fetchRatingDetailUseCase: dataLocator());
   });
+
+  featureLocator.registerFactory<TechnicianComplainBloc>(
+    () => TechnicianComplainBloc(),
+  );
 }

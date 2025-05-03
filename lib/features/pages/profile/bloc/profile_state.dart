@@ -2,6 +2,7 @@ part of 'profile_bloc.dart';
 
 class ProfileState extends BaseBlocState {
   final UserModel? profile;
+  final QRCodeEntity? qrCode;
   final String? fullNameMessage;
   final String? emailMessage;
   final DateTime? birthday;
@@ -16,6 +17,7 @@ class ProfileState extends BaseBlocState {
     this.birthday,
     this.genderMessage,
     this.profile,
+    this.qrCode,
     this.profileImage,
     super.errorMessage,
     super.isLoading,
@@ -42,6 +44,7 @@ class ProfileState extends BaseBlocState {
 
   ProfileState copyWith({
     UserModel? profile,
+    QRCodeEntity? qrCode,
     String? fullNameMessage,
     String? emailMessage,
     String? phoneMessage,
@@ -54,6 +57,7 @@ class ProfileState extends BaseBlocState {
   }) {
     return ProfileState(
       profile: profile ?? this.profile,
+      qrCode: qrCode ?? this.qrCode,
       fullNameMessage: fullNameMessage ?? this.fullNameMessage,
       profileImage: profileImage ?? this.profileImage,
       emailMessage: emailMessage ?? this.emailMessage,
