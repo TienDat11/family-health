@@ -69,13 +69,16 @@ class ReviewItemWidgetState extends State<ReviewItemWidget> {
           Row(
             children: List.generate(
               5,
-                  (index) {
+              (index) {
                 return GestureDetector(
                   onTap: () => setStar(index + 1),
                   child: SvgPicture.asset(
                     UISvgs.starSvg,
                     height: UISizes.square.r24,
                     width: UISizes.square.r24,
+                    colorFilter: star > index
+                        ? null
+                        : ColorFilter.mode(UIColors.gray200, BlendMode.srcATop),
                   ),
                 );
               },

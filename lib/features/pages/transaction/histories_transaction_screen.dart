@@ -47,8 +47,10 @@ class _HistoriesTransactionScreenState
               });
             },
           ),
+          const SizedBox(height: 16),
           Expanded(
             child: ListView.separated(
+              padding: EdgeInsets.zero,
               itemBuilder: (context, index) {
                 return _buildMonthSection(
                   'Tháng 7/2024',
@@ -120,6 +122,7 @@ class _HistoriesTransactionScreenState
           ),
           SizedBox(height: UISizes.width.w16),
           ListView.separated(
+            padding: EdgeInsets.zero,
             shrinkWrap: true,
             itemCount: transactions.length,
             separatorBuilder: (context, index) =>

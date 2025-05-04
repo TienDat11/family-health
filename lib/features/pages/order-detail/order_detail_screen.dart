@@ -78,6 +78,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
             OrderDetailActionsWidget(
               onComplainPressed: onComplainPressed,
               openCancelOrderDialog: openCancelOrderDialog,
+              onTakeReviewPressed:() {
+                context.router.push(ReviewRoute(orderId: widget.id));
+              },
             ),
             SizedBox(height: UISizes.height.h16),
           ],
