@@ -26,7 +26,7 @@ part 'order_model.g.dart';
 class OrderModel with _$OrderModel {
   const factory OrderModel({
     @JsonKey(name: '_id') required String id,
-    required String code,
+    @JsonKey(name: 'code') required String code,
     required DateTime date,
     required String? bonusCode,
     required String? dateBonus,
@@ -125,7 +125,6 @@ extension OrderModelExtension on OrderModel {
       );
     }
 
-    // error order
     return OrderEntity.package(
       id: id,
       orderCode: Constants.kEmpty,

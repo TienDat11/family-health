@@ -1,4 +1,5 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -7,6 +8,9 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
+import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
@@ -23,10 +27,12 @@ class TechnicianReviewDetailFeedback extends StatefulWidget {
   });
 
   @override
-  State<TechnicianReviewDetailFeedback> createState() => _TechnicianReviewDetailFeedbackState();
+  State<TechnicianReviewDetailFeedback> createState() =>
+      _TechnicianReviewDetailFeedbackState();
 }
 
-class _TechnicianReviewDetailFeedbackState extends State<TechnicianReviewDetailFeedback> {
+class _TechnicianReviewDetailFeedbackState
+    extends State<TechnicianReviewDetailFeedback> {
   late TextEditingController _feedbackController;
 
   @override
@@ -43,64 +49,74 @@ class _TechnicianReviewDetailFeedbackState extends State<TechnicianReviewDetailF
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: widget.bloc,
-      child: BlocListener<TechnicianReviewDetailBloc, TechnicianReviewDetailState>(
+    return BaseView.bloc(
+      bloc: widget.bloc,
+      header: const BackTitleHeader(title: 'Chi tiết đánh giá'),
+      body: BlocListener<TechnicianReviewDetailBloc, TechnicianReviewDetailState>(
         listener: (context, state) {
           if (state.successMessage != null) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.successMessage!)));
-            Future.delayed(Duration(seconds: 2), () => Navigator.pop(context));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: UIText(title: state.successMessage!)),
+            );
+            Future.delayed(const Duration(seconds: 2), () => Navigator.pop(context));
           }
           if (state.errorMessage != null) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: UIText(title: state.errorMessage!)),
+            );
           }
         },
-        child: Scaffold(
-          appBar: AppBar(
-            title: const Text('Chi tiết đánh giá'),
-          ),
-          body: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomerReviewItem(rating: widget.rating),
-                const SizedBox(height: 16),
-                UIText(
-                  title: 'Phản hồi',
-                  titleSize: UISizes.font.sp14,
-                  titleColor: UIColors.title,
-                  fontWeight: FontWeight.w400,
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomerReviewItem(rating: widget.rating),
+                    const SizedBox(height: 16),
+                    UIText(
+                      title: 'Phản hồi',
+                      titleSize: UISizes.font.sp14,
+                      titleColor: UIColors.title,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    const SizedBox(height: 8),
+                    UITextArea(
+                      controller: _feedbackController,
+                      keyboardType: TextInputType.multiline,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                UITextArea(
-                  controller: _feedbackController,
-                  keyboardType: TextInputType.multiline,
-                ),
-              ],
-            ),
-          ),
-          bottomNavigationBar: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            child: UIFullFillButton(
-              onPressed: () {
-                final content = _feedbackController.text;
-                if (content.isNotEmpty) {
-                  widget.bloc.add(SubmitTechnicianReviewFeedbackEvent(content));
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Nội dung không được để trống')));
-                }
-              },
-              isFullWidth: true,
-              backgroundColor: UIColors.splashGradientTop,
-              child: UIText(
-                title: 'Gửi',
-                titleColor: UIColors.white,
-                fontWeight: FontWeight.w500,
               ),
             ),
-          ),
+            SafeArea(
+              child: Container(
+                padding: const EdgeInsets.all(16.0),
+                color: UIColors.white,
+                child: UIFullFillButton(
+                  onPressed: () {
+                    final content = _feedbackController.text;
+                    if (content.isNotEmpty) {
+                      widget.bloc.add(SubmitTechnicianReviewFeedbackEvent(content));
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: UIText(title: 'Nội dung không được để trống')),
+                      );
+                    }
+                  },
+                  isFullWidth: true,
+                  backgroundColor: UIColors.splashGradientTop,
+                  child: UIText(
+                    title: 'Gửi',
+                    titleColor: UIColors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -115,21 +131,14 @@ class CustomerReviewItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.max,
       children: [
-        Container(
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: CachedNetworkImage(
-            imageUrl: rating.clientId?.avatar ?? '',
-            height: UISizes.square.r40,
-            width: UISizes.square.r40,
-            fit: BoxFit.cover,
-          ),
+        BorderImage.network(
+          url: rating.clientId?.avatar,
+          heightImage: UISizes.square.r40,
+          widthImage: UISizes.square.r40,
+          borderRadius: UISizes.square.r20,
         ),
-        SizedBox(width: UISizes.width.w12),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +147,7 @@ class CustomerReviewItem extends StatelessWidget {
                 children: [
                   Expanded(
                     child: UIText(
-                      title: rating.clientId!.username ?? '',
+                      title: rating.clientId!.username,
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w600,
                       titleSize: UISizes.font.sp14,
@@ -152,7 +161,7 @@ class CustomerReviewItem extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: UISizes.height.h4),
+              const SizedBox(height: 4),
               Row(
                 children: List.generate(
                   rating.star,
@@ -163,7 +172,7 @@ class CustomerReviewItem extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: UISizes.height.h12),
+              const SizedBox(height: 12),
               UIText(
                 title: rating.content,
                 titleColor: UIColors.title,

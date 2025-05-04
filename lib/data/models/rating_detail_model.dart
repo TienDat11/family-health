@@ -3,6 +3,7 @@ import 'package:glasses/data/models/client_model.dart';
 import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/package_model.dart';
+import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/domain/entities/rating_detail_entity.dart';
@@ -27,6 +28,7 @@ class RatingDetailModel with _$RatingDetailModel {
     @JsonKey(name: 'monthComboId') ComboModel? monthComboId,
     @JsonKey(name: 'createdAt') required String createdAt,
     @JsonKey(name: 'updatedAt') required String updatedAt,
+    @JsonKey(name: '__v') required int version,
   }) = _RatingDetailModel;
 
   factory RatingDetailModel.fromJson(Map<String, dynamic> json) =>
