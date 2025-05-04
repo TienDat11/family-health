@@ -14,7 +14,7 @@ class ApiEndpoints {
 
   // Feature Endpoints
   static const String banners = "/banners";
-  static const String banks = "/user-banks";
+  static const String banks = "/banks/users";
   static const String userAddresses = "/address/users";
   static const String addresses = "/address";
   static const String packages = "/packages";
@@ -37,7 +37,10 @@ class ApiEndpoints {
   static const String users = "/users";
   static const String usersQrCode = "/users/qr-code/generate";
   static const String usersQrCodeDownload = "/users/qr-code/download";
-
+  // transaction
+  static const String manipulateTransaction =
+      "/transaction/manipulate-with-wallet";
+  static const String userTransactions = "/transaction/users";
   static const String disableUsers = "/users/disable";
   static const String accumulate = "/accumulate";
   static const String historyAccumulate = "/accumulate/histories";
@@ -61,5 +64,6 @@ class ApiEndpoints {
         ? "/ratings/count-rating-by-star?packageId=$packageId"
         : "/ratings/count-rating-by-star?monthComboId=$monthComboId";
   }
+
   static const String responses = '/responses';
 }

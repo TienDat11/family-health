@@ -51,6 +51,7 @@ class ApiClient {
         cancelToken: cancelToken,
         onReceiveProgress: onReceiveProgress,
       );
+      LogUtils.d("[GET]::[RESPONSES=$response]");
       return response;
     } on DioException {
       rethrow;

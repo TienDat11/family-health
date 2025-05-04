@@ -11,11 +11,13 @@
 import 'package:auto_route/auto_route.dart' as _i69;
 import 'package:flutter/material.dart' as _i70;
 import 'package:glasses/domain/entities/accumulate_entity.dart' as _i72;
-import 'package:glasses/domain/entities/cart_entity.dart' as _i76;
+import 'package:glasses/domain/entities/cart_entity.dart' as _i77;
 import 'package:glasses/domain/entities/chat_list_item_entity.dart' as _i71;
-import 'package:glasses/domain/entities/order_created_entity.dart' as _i74;
-import 'package:glasses/domain/entities/voucher_user_entity.dart' as _i77;
-import 'package:glasses/domain/enums/payment_method.dart' as _i75;
+import 'package:glasses/domain/entities/order_created_entity.dart' as _i75;
+import 'package:glasses/domain/entities/transaction_manipulate_entity.dart'
+    as _i74;
+import 'package:glasses/domain/entities/voucher_user_entity.dart' as _i78;
+import 'package:glasses/domain/enums/payment_method.dart' as _i76;
 import 'package:glasses/features/enums/enums.dart' as _i73;
 import 'package:glasses/features/pages/accumulated_point/accumulated_point_screen.dart'
     as _i1;
@@ -560,10 +562,18 @@ class FamilyWalletDepositRoute extends _i69.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i15.FamilyWalletDepositSuccessScreen]
-class FamilyWalletDepositSuccessRoute extends _i69.PageRouteInfo<void> {
-  const FamilyWalletDepositSuccessRoute({List<_i69.PageRouteInfo>? children})
-      : super(
+class FamilyWalletDepositSuccessRoute
+    extends _i69.PageRouteInfo<FamilyWalletDepositSuccessRouteArgs> {
+  FamilyWalletDepositSuccessRoute({
+    _i70.Key? key,
+    required _i74.TransactionManipulateEntity entity,
+    List<_i69.PageRouteInfo>? children,
+  }) : super(
           FamilyWalletDepositSuccessRoute.name,
+          args: FamilyWalletDepositSuccessRouteArgs(
+            key: key,
+            entity: entity,
+          ),
           initialChildren: children,
         );
 
@@ -572,9 +582,29 @@ class FamilyWalletDepositSuccessRoute extends _i69.PageRouteInfo<void> {
   static _i69.PageInfo page = _i69.PageInfo(
     name,
     builder: (data) {
-      return const _i15.FamilyWalletDepositSuccessScreen();
+      final args = data.argsAs<FamilyWalletDepositSuccessRouteArgs>();
+      return _i15.FamilyWalletDepositSuccessScreen(
+        key: args.key,
+        entity: args.entity,
+      );
     },
   );
+}
+
+class FamilyWalletDepositSuccessRouteArgs {
+  const FamilyWalletDepositSuccessRouteArgs({
+    this.key,
+    required this.entity,
+  });
+
+  final _i70.Key? key;
+
+  final _i74.TransactionManipulateEntity entity;
+
+  @override
+  String toString() {
+    return 'FamilyWalletDepositSuccessRouteArgs{key: $key, entity: $entity}';
+  }
 }
 
 /// generated route for
@@ -818,8 +848,8 @@ class OrderRoute extends _i69.PageRouteInfo<void> {
 class PayForOrderRoute extends _i69.PageRouteInfo<PayForOrderRouteArgs> {
   PayForOrderRoute({
     _i70.Key? key,
-    required _i74.OrderCreatedEntity entity,
-    required _i75.PaymentMethod method,
+    required _i75.OrderCreatedEntity entity,
+    required _i76.PaymentMethod method,
     List<_i69.PageRouteInfo>? children,
   }) : super(
           PayForOrderRoute.name,
@@ -855,9 +885,9 @@ class PayForOrderRouteArgs {
 
   final _i70.Key? key;
 
-  final _i74.OrderCreatedEntity entity;
+  final _i75.OrderCreatedEntity entity;
 
-  final _i75.PaymentMethod method;
+  final _i76.PaymentMethod method;
 
   @override
   String toString() {
@@ -936,7 +966,7 @@ class PaymentDepositSuccessRoute extends _i69.PageRouteInfo<void> {
 class PaymentMethodRoute extends _i69.PageRouteInfo<PaymentMethodRouteArgs> {
   PaymentMethodRoute({
     _i70.Key? key,
-    required _i75.PaymentMethod type,
+    required _i76.PaymentMethod type,
     List<_i69.PageRouteInfo>? children,
   }) : super(
           PaymentMethodRoute.name,
@@ -969,7 +999,7 @@ class PaymentMethodRouteArgs {
 
   final _i70.Key? key;
 
-  final _i75.PaymentMethod type;
+  final _i76.PaymentMethod type;
 
   @override
   String toString() {
@@ -982,7 +1012,7 @@ class PaymentMethodRouteArgs {
 class PaymentRoute extends _i69.PageRouteInfo<PaymentRouteArgs> {
   PaymentRoute({
     _i70.Key? key,
-    List<_i76.CartEntity>? entities,
+    List<_i77.CartEntity>? entities,
     List<_i69.PageRouteInfo>? children,
   }) : super(
           PaymentRoute.name,
@@ -1016,7 +1046,7 @@ class PaymentRouteArgs {
 
   final _i70.Key? key;
 
-  final List<_i76.CartEntity>? entities;
+  final List<_i77.CartEntity>? entities;
 
   @override
   String toString() {
@@ -1029,7 +1059,7 @@ class PaymentRouteArgs {
 class PaymentSuccessRoute extends _i69.PageRouteInfo<PaymentSuccessRouteArgs> {
   PaymentSuccessRoute({
     _i70.Key? key,
-    required _i74.OrderCreatedEntity entity,
+    required _i75.OrderCreatedEntity entity,
     List<_i69.PageRouteInfo>? children,
   }) : super(
           PaymentSuccessRoute.name,
@@ -1062,7 +1092,7 @@ class PaymentSuccessRouteArgs {
 
   final _i70.Key? key;
 
-  final _i74.OrderCreatedEntity entity;
+  final _i75.OrderCreatedEntity entity;
 
   @override
   String toString() {
@@ -1945,7 +1975,7 @@ class VouchersDetailsRoute
     extends _i69.PageRouteInfo<VouchersDetailsRouteArgs> {
   VouchersDetailsRoute({
     _i70.Key? key,
-    required _i77.UserVoucherEntity entity,
+    required _i78.UserVoucherEntity entity,
     List<_i69.PageRouteInfo>? children,
   }) : super(
           VouchersDetailsRoute.name,
@@ -1978,7 +2008,7 @@ class VouchersDetailsRouteArgs {
 
   final _i70.Key? key;
 
-  final _i77.UserVoucherEntity entity;
+  final _i78.UserVoucherEntity entity;
 
   @override
   String toString() {

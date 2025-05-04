@@ -2,11 +2,14 @@ part of 'payment_method_item_widget.dart';
 
 class PaymentMethodBank extends StatelessWidget {
   final bool? isSelected;
+  final UserBankEntity? entity;
   final OnRadioButtonChanged? onChanged;
+
   const PaymentMethodBank({
     super.key,
     this.isSelected,
     this.onChanged,
+    this.entity,
   });
 
   @override
@@ -14,21 +17,21 @@ class PaymentMethodBank extends StatelessWidget {
     if (isSelected == null) {
       return Row(
         children: [
-          Image.asset(UIImages.techcombank),
+          _buildBankImage(),
           SizedBox(width: UISizes.square.r12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UIText(
-                  title: "************226",
+                  title: entity?.account ?? '',
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,
                 ),
                 SizedBox(height: UISizes.square.r8),
                 UIText(
-                  title: "Thu Duyên Nguyễn",
+                  title: entity?.name ?? '',
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
@@ -51,7 +54,7 @@ class PaymentMethodBank extends StatelessWidget {
         children: [
           UIRadioButton(isSelected: isSelected!, onChanged: onChanged),
           SizedBox(width: UISizes.square.r12),
-          Image.asset(UIImages.techcombank),
+          _buildBankImage(),
           SizedBox(width: UISizes.square.r12),
           Expanded(
             child: Column(
@@ -62,7 +65,7 @@ class PaymentMethodBank extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "************226",
+                        title: entity?.account ?? '',
                         titleColor: UIColors.text,
                         fontWeight: FontWeight.w600,
                         titleSize: UISizes.font.sp14,
@@ -82,7 +85,7 @@ class PaymentMethodBank extends StatelessWidget {
                 ),
                 SizedBox(height: UISizes.square.r8),
                 UIText(
-                  title: "Thu Duyên Nguyễn",
+                  title: entity?.name ?? '',
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp14,
@@ -92,6 +95,53 @@ class PaymentMethodBank extends StatelessWidget {
           )
         ],
       ),
+    );
+  }
+
+  Widget _buildBankImage() {
+    if (entity?.type == UserBankType.bank &&
+        entity?.bank == PaymentBankType.techcombank.value) {
+      return Image.asset(
+        UIImages.techcombank,
+        width: UISizes.square.r24,
+        height: UISizes.square.r24,
+      );
+    }
+    if (entity?.type == UserBankType.bank &&
+        entity?.bank == PaymentBankType.vietcombank.value) {
+      return Image.asset(
+        UIImages.vietcombank,
+        width: UISizes.square.r24,
+        height: UISizes.square.r24,
+      );
+    }
+    if (entity?.type == UserBankType.bank &&
+        entity?.bank == PaymentBankType.vietinbank.value) {
+      return Image.asset(
+        UIImages.vietinbank,
+        width: UISizes.square.r24,
+        height: UISizes.square.r24,
+      );
+    }
+    if (entity?.type == UserBankType.bank &&
+        entity?.bank == PaymentBankType.vib.value) {
+      return Image.asset(
+        UIImages.vib,
+        width: UISizes.square.r24,
+        height: UISizes.square.r24,
+      );
+    }
+    if (entity?.type == UserBankType.bank &&
+        entity?.bank == PaymentBankType.bidv.value) {
+      return Image.asset(
+        UIImages.bidv,
+        width: UISizes.square.r24,
+        height: UISizes.square.r24,
+      );
+    }
+    return SizedBox(
+      width: UISizes.square.r24,
+      height: UISizes.square.r24,
     );
   }
 }

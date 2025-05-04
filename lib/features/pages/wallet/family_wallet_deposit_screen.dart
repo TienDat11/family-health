@@ -1,9 +1,15 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/user_bank_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment-method/widgets/add_new_payment_method_button.dart';
 import 'package:glasses/features/pages/payment-method/widgets/payment_method_item_widget.dart';
+import 'package:glasses/features/pages/wallet/bloc/family_wallet_bloc.dart';
+import 'package:glasses/features/pages/wallet/bloc/family_wallet_event.dart';
+import 'package:glasses/features/pages/wallet/bloc/family_wallet_state.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -12,6 +18,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class FamilyWalletDepositScreen extends StatefulWidget {
@@ -23,9 +30,20 @@ class FamilyWalletDepositScreen extends StatefulWidget {
 }
 
 class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
+  late FamilyWalletBloc _bloc;
+  late TextEditingController _controller;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<FamilyWalletBloc>();
+    _controller = TextEditingController();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       header: BackTitleHeader(
         title: context.depositMoneyIntoWallet,
       ),
@@ -49,7 +67,7 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
                     fontWeight: FontWeight.w400,
                     titleSize: UISizes.font.sp14,
                   ),
-                  UITextField(),
+                  UITextField(controller: _controller),
                 ],
               ),
             ),
@@ -74,10 +92,43 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
                     ],
                   ),
                 ),
-                const PaymentMethodBank(isSelected: true),
-                const PaymentMethodItemWidget.wallet(),
-                const PaymentMethodItemWidget.momo(),
-                const PaymentMethodItemWidget.credit(),
+                BlocSelector<FamilyWalletBloc, FamilyWalletState,
+                    List<UserBankEntity>>(
+                  selector: (state) => state.banks,
+                  builder: (ctx, banks) {
+                    final selected =
+                        ctx.select<FamilyWalletBloc, UserBankEntity?>(
+                      (b) {
+                        return b.state.bankSelected;
+                      },
+                    );
+                    return ListView.separated(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (_, idx) {
+                        final entity = banks.elementAt(idx);
+                        return PaymentMethodBank(
+                          isSelected: (selected?.id == entity.id),
+                          entity: entity,
+                          onChanged: (newVal) {
+                            if (newVal) {
+                              _bloc.add(UserBankSelectedEvent(entity: entity));
+                            }
+                          },
+                        );
+                      },
+                      separatorBuilder: (_, __) {
+                        return SizedBox(height: UISizes.height.h16);
+                      },
+                      itemCount: banks.length,
+                    );
+                  },
+                ),
+                // const PaymentMethodBank(isSelected: true),
+                // const PaymentMethodItemWidget.wallet(),
+                // const PaymentMethodItemWidget.momo(),
+                // const PaymentMethodItemWidget.credit(),
                 AddNewPaymentMethodButton(onAddMethodPressed: () {}),
               ],
             ),
@@ -88,7 +139,26 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
               ),
               child: UIFullFillButton(
                 onPressed: () {
-                  context.router.push(const FamilyWalletDepositSuccessRoute());
+                  _bloc.add(AddMoneyToWalletEvent(
+                    value: _controller.text,
+                    onAddMoneyFailure: () {
+                      ToastUtils.show(
+                        context,
+                        message: "Vui lòng nhập đủ thông tin.",
+                      );
+                    },
+                    onAddMoneySuccess: (entity) {
+                      context.router.push(FamilyWalletDepositSuccessRoute(
+                        entity: entity,
+                      ));
+                      ToastUtils.show(
+                        context,
+                        message: "Đã được nhập số tiền thành công.",
+                        bgColor: UIColors.green300,
+                        prColor: UIColors.green500,
+                      );
+                    },
+                  ));
                 },
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,

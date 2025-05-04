@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/data/requests/transaction_params.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/pages/transaction/histories_transaction_dialog_details.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -11,28 +12,31 @@ class HistoriesTransactionItem extends StatelessWidget {
   final String time;
   final String amount;
   final String transactionCode;
-  final TransactionHistoryType tradingType;
+  final String title;
+  final TransactionType type;
   final StatusTransactionHistoryType status;
 
   const HistoriesTransactionItem({
     super.key,
     required this.time,
     required this.amount,
-    required this.tradingType,
+    required this.title,
     required this.status,
+    required this.type,
     required this.transactionCode,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () =>  HistoriesTransactionDialog(
-        time: time,
-        amount: amount,
-        transactionCode: transactionCode,
-        tradingType: tradingType,
-        status: status
-    )..initialize(context: context)..show(),
+      // onTap: () => HistoriesTransactionDialog(
+      //     time: time,
+      //     amount: amount,
+      //     transactionCode: transactionCode,
+      //     tradingType: tradingType,
+      //     status: status)
+      //   ..initialize(context: context)
+      //   ..show(),
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
         child: Row(
@@ -45,13 +49,13 @@ class HistoriesTransactionItem extends StatelessWidget {
                   width: 36,
                   height: 30,
                   alignment: Alignment.centerLeft,
-                  child: SvgPicture.asset(tradingType.icon, width: 24, height: 24),
+                  child: SvgPicture.asset(type.icon, width: 24, height: 24),
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: tradingType.localized(context),
+                      title: title,
                       titleColor: UIColors.text,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w600,

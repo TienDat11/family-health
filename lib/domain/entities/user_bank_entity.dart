@@ -11,15 +11,17 @@ enum UserBankType {
 class UserBankEntity {
   final String id;
   final String name;
-  final UserBankType type;
+  final UserBankType? type;
   final bool isDefault;
   final String bank;
+  final String account;
 
   UserBankEntity({
     required this.id,
     required this.name,
-    required this.type,
+    this.type,
     required this.isDefault,
     required this.bank,
+    required this.account,
   });
 }

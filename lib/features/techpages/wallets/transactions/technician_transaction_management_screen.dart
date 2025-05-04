@@ -7,7 +7,6 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
-import 'package:glasses/features/widgets/dialogs/history_transaction_list_filter_dialog.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -54,34 +53,34 @@ class _TechnicianTransactionManagementScreenState
                 return _buildMonthSection(
                   'Tháng 7/2024',
                   [
-                    const HistoriesTransactionItem(
-                      time: "18:30 20/07/2024",
-                      amount: "+100.00 VND",
-                      tradingType: TransactionHistoryType.receive,
-                      status: StatusTransactionHistoryType.successTransaction,
-                      transactionCode: "#15321615562",
-                    ),
-                    const HistoriesTransactionItem(
-                      time: "18:30 20/07/2024",
-                      amount: "+100.00 VND",
-                      tradingType: TransactionHistoryType.deposit,
-                      status: StatusTransactionHistoryType.pendingTransaction,
-                      transactionCode: "#15321615562",
-                    ),
-                    const HistoriesTransactionItem(
-                      time: "18:30 20/07/2024",
-                      amount: "-350.00 VND",
-                      tradingType: TransactionHistoryType.withdraw,
-                      status: StatusTransactionHistoryType.successTransaction,
-                      transactionCode: "#15321615562",
-                    ),
-                    const HistoriesTransactionItem(
-                      time: "18:30 20/07/2024",
-                      amount: "-350.00 VND",
-                      tradingType: TransactionHistoryType.withdraw,
-                      status: StatusTransactionHistoryType.failureTransaction,
-                      transactionCode: "#15321615562",
-                    ),
+                    // const HistoriesTransactionItem(
+                    //   time: "18:30 20/07/2024",
+                    //   amount: "+100.00 VND",
+                    //   tradingType: TransactionHistoryType.receive,
+                    //   status: StatusTransactionHistoryType.successTransaction,
+                    //   transactionCode: "#15321615562",
+                    // ),
+                    // const HistoriesTransactionItem(
+                    //   time: "18:30 20/07/2024",
+                    //   amount: "+100.00 VND",
+                    //   tradingType: TransactionHistoryType.deposit,
+                    //   status: StatusTransactionHistoryType.pendingTransaction,
+                    //   transactionCode: "#15321615562",
+                    // ),
+                    // const HistoriesTransactionItem(
+                    //   time: "18:30 20/07/2024",
+                    //   amount: "-350.00 VND",
+                    //   tradingType: TransactionHistoryType.withdraw,
+                    //   status: StatusTransactionHistoryType.successTransaction,
+                    //   transactionCode: "#15321615562",
+                    // ),
+                    // const HistoriesTransactionItem(
+                    //   time: "18:30 20/07/2024",
+                    //   amount: "-350.00 VND",
+                    //   tradingType: TransactionHistoryType.withdraw,
+                    //   status: StatusTransactionHistoryType.failureTransaction,
+                    //   transactionCode: "#15321615562",
+                    // ),
                   ],
                 );
               },

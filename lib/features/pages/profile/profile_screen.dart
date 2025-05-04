@@ -243,13 +243,13 @@ class _ProfileScreenState extends State<ProfileScreen>
               //     context.router.push(const ProfilePaymentMethodRoute());
               //   },
               // ),
-              // UINavigationLabel.navigate(
-              //   icon: UISvgs.familyHealthWalletSvg,
-              //   title: context.familyHealthWallet,
-              //   onNavigate: () {
-              //     context.router.push(const FamilyWalletRoute());
-              //   },
-              // ),
+              UINavigationLabel.navigate(
+                icon: UISvgs.familyHealthWalletSvg,
+                title: context.familyHealthWallet,
+                onNavigate: () {
+                  context.router.push(const FamilyWalletRoute());
+                },
+              ),
               // UINavigationLabel.navigate(
               //   icon: UISvgs.savedManagementSvg,
               //   title: context.saved,
