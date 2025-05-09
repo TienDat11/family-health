@@ -21,6 +21,11 @@ import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
 import 'package:glasses/domain/usecases/submit_feed_back_technician_usecases.dart';
 import 'package:glasses/domain/usecases/transaction_usecases.dart';
+import 'package:glasses/domain/usecases/technician_daily_statistics_response_usecases.dart';
+import 'package:glasses/domain/usecases/technician_statistics_count_client_usecases.dart';
+import 'package:glasses/domain/usecases/technician_statistics_count_work_hour_usecases.dart';
+import 'package:glasses/domain/usecases/technician_statistics_country_usecases.dart';
+import 'package:glasses/domain/usecases/technician_statistics_order_usecases.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart'
     as fetch_detail;
@@ -429,9 +434,19 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+  domainLocator.registerFactory<TechnicianDailyStatisticsResponseUsecases>(() {
+    return TechnicianDailyStatisticsResponseUsecases(
+      repository: dataLocator(),
+    );
+  });
 
   domainLocator.registerFactory<GetUserBanksUseCase>(() {
     return GetUserBanksUseCase(
+      repository: dataLocator(),
+    );
+  });
+  domainLocator.registerFactory<TechnicianStatisticsCountWorkHourUsecases>(() {
+    return TechnicianStatisticsCountWorkHourUsecases(
       repository: dataLocator(),
     );
   });
@@ -441,15 +456,30 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+  domainLocator.registerFactory<TechnicianStatisticsCountClientUsecases>(() {
+    return TechnicianStatisticsCountClientUsecases(
+      repository: dataLocator(),
+    );
+  });
 
   domainLocator.registerFactory<GetHistoryTransactionsUseCase>(() {
     return GetHistoryTransactionsUseCase(
       repository: dataLocator(),
     );
   });
+  domainLocator.registerFactory<TechnicianStatisticsOrderUsecases>(() {
+    return TechnicianStatisticsOrderUsecases(
+      repository: dataLocator(),
+    );
+  });
 
   domainLocator.registerFactory<TransactionManipulateWithWalletUseCase>(() {
     return TransactionManipulateWithWalletUseCase(
+      repository: dataLocator(),
+    );
+  });
+  domainLocator.registerFactory<TechnicianStatisticsCountryUsecases>(() {
+    return TechnicianStatisticsCountryUsecases(
       repository: dataLocator(),
     );
   });
