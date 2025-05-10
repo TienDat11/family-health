@@ -1,4 +1,5 @@
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/data/requests/transaction_params.dart';
 import 'package:glasses/domain/entities/transaction_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 
@@ -7,7 +8,7 @@ class HistoryTransactionState extends BaseBlocState {
   final TransactionTab currentTab;
   final DateTime? filterDateState;
   final DateTime? filterDateEnd;
-  final List<TransactionTab> filterTransactionTypes;
+  final List<TransactionType> filterTransactionTypes;
   final List<StatusTransactionHistoryType> filterTransactionStatuses;
 
   Map<DateTime, List<TransactionEntity>> get monthTransactions {
@@ -34,16 +35,8 @@ class HistoryTransactionState extends BaseBlocState {
     this.transactions = const [],
     this.filterDateState,
     this.filterDateEnd,
-    this.filterTransactionTypes = const [
-      TransactionTab.withdrawHistoryTransactions,
-      TransactionTab.receiveHistoryTransactions,
-      TransactionTab.depositHistoryTransactions,
-    ],
-    this.filterTransactionStatuses = const [
-      StatusTransactionHistoryType.hoanThanh,
-      StatusTransactionHistoryType.dangXuLy,
-      StatusTransactionHistoryType.thatBai,
-    ],
+    this.filterTransactionTypes = const [],
+    this.filterTransactionStatuses = const [],
   });
 
   factory HistoryTransactionState.initialize() {
@@ -58,7 +51,7 @@ class HistoryTransactionState extends BaseBlocState {
     List<TransactionEntity>? transactions,
     DateTime? filterDateState,
     DateTime? filterDateEnd,
-    List<TransactionTab>? filterTransactionTypes,
+    List<TransactionType>? filterTransactionTypes,
     List<StatusTransactionHistoryType>? filterTransactionStatuses,
   }) {
     return HistoryTransactionState(
@@ -67,8 +60,8 @@ class HistoryTransactionState extends BaseBlocState {
       errorMessage: errorMessage ?? this.errorMessage,
       transactions: transactions ?? this.transactions,
       currentTab: currentTab ?? this.currentTab,
-      filterDateState: filterDateState ?? this.filterDateState,
-      filterDateEnd: filterDateEnd ?? this.filterDateEnd,
+      filterDateState: filterDateState,
+      filterDateEnd: filterDateEnd,
       filterTransactionTypes:
           filterTransactionTypes ?? this.filterTransactionTypes,
       filterTransactionStatuses:

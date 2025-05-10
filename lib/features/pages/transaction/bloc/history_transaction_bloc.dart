@@ -66,11 +66,12 @@ class HistoryTransactionBloc
         fetchHistoryTransactions.setParams(UserTransactionParams(
           type: TransactionType.rutTienViFH,
         ));
+      } else if (state.currentTab == TransactionTab.allHistoryTransactions) {
+        fetchHistoryTransactions.setParams(UserTransactionParams());
       }
 
       List<TransactionEntity> transactions =
           await fetchHistoryTransactions.exec();
-      LogUtils.d("TRANSACTIONS:::: ${transactions.length}");
       emit(state.copyWith(
         isInitialLoading: false,
         transactions: transactions,
@@ -97,9 +98,12 @@ class HistoryTransactionBloc
       ));
       List<TransactionEntity> transactions =
           await fetchHistoryTransactions.exec();
-      LogUtils.d("TRANSACTIONS:::: ${transactions.length}");
       emit(state.copyWith(
         isInitialLoading: false,
+        filterDateState: event.filterDateState,
+        filterDateEnd: event.filterDateEnd,
+        filterTransactionTypes: event.filterTransactionTypes,
+        filterTransactionStatuses: event.filterTransactionStatuses,
         transactions: transactions,
       ));
     } catch (e) {

@@ -25,3 +25,15 @@ class AddMoneyToWalletEvent extends FamilyWalletEvent {
     this.onAddMoneyFailure,
   });
 }
+
+class WithdrawMoneyToWalletEvent extends FamilyWalletEvent {
+  final String value;
+  final Function(TransactionManipulateEntity)? onAddMoneySuccess;
+  final Function(Exception?)? onAddMoneyFailure;
+
+  WithdrawMoneyToWalletEvent({
+    required this.value,
+    this.onAddMoneySuccess,
+    this.onAddMoneyFailure,
+  });
+}

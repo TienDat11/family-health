@@ -148,7 +148,7 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
                       );
                     },
                     onAddMoneySuccess: (entity) {
-                      context.router.push(FamilyWalletDepositSuccessRoute(
+                      context.router.replace(FamilyWalletDepositSuccessRoute(
                         entity: entity,
                       ));
                       ToastUtils.show(

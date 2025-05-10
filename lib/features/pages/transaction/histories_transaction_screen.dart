@@ -95,7 +95,7 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
                             price: transaction.amount,
                             discount: 0,
                           ),
-                          title: transaction.description,
+                          title: transaction.title,
                           type: transaction.type ?? TransactionType.rutTienViFH,
                           status: transaction.status ??
                               StatusTransactionHistoryType.dangXuLy,

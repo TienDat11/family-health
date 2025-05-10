@@ -647,10 +647,18 @@ class FamilyWalletWithdrawRoute extends _i69.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i18.FamilyWalletWithdrawSuccessScreen]
-class FamilyWalletWithdrawSuccessRoute extends _i69.PageRouteInfo<void> {
-  const FamilyWalletWithdrawSuccessRoute({List<_i69.PageRouteInfo>? children})
-      : super(
+class FamilyWalletWithdrawSuccessRoute
+    extends _i69.PageRouteInfo<FamilyWalletWithdrawSuccessRouteArgs> {
+  FamilyWalletWithdrawSuccessRoute({
+    _i70.Key? key,
+    required _i74.TransactionManipulateEntity entity,
+    List<_i69.PageRouteInfo>? children,
+  }) : super(
           FamilyWalletWithdrawSuccessRoute.name,
+          args: FamilyWalletWithdrawSuccessRouteArgs(
+            key: key,
+            entity: entity,
+          ),
           initialChildren: children,
         );
 
@@ -659,9 +667,29 @@ class FamilyWalletWithdrawSuccessRoute extends _i69.PageRouteInfo<void> {
   static _i69.PageInfo page = _i69.PageInfo(
     name,
     builder: (data) {
-      return const _i18.FamilyWalletWithdrawSuccessScreen();
+      final args = data.argsAs<FamilyWalletWithdrawSuccessRouteArgs>();
+      return _i18.FamilyWalletWithdrawSuccessScreen(
+        key: args.key,
+        entity: args.entity,
+      );
     },
   );
+}
+
+class FamilyWalletWithdrawSuccessRouteArgs {
+  const FamilyWalletWithdrawSuccessRouteArgs({
+    this.key,
+    required this.entity,
+  });
+
+  final _i70.Key? key;
+
+  final _i74.TransactionManipulateEntity entity;
+
+  @override
+  String toString() {
+    return 'FamilyWalletWithdrawSuccessRouteArgs{key: $key, entity: $entity}';
+  }
 }
 
 /// generated route for

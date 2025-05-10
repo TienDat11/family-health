@@ -28,16 +28,19 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
   DateTime? _startDate;
   DateTime? _endDate;
 
-  List<TransactionType> _transactionTabs = [];
+  final List<TransactionType> _transactionTabs = [
+    TransactionType.napTienViFH,
+    TransactionType.rutTienViFH,
+    TransactionType.nhanTienDichVu,
+  ];
   TransactionType? _selectedTransactionTypes;
 
-  List<StatusTransactionHistoryType> _statusTypes = [
+  final List<StatusTransactionHistoryType> _statusTypes = [
     StatusTransactionHistoryType.hoanThanh,
     StatusTransactionHistoryType.dangXuLy,
     StatusTransactionHistoryType.thatBai,
   ];
-
-  final Set<StatusTransactionHistoryType> _selectedStatusTypes = {};
+  StatusTransactionHistoryType? _selectedStatusTypes;
 
   HistoryTransactionListFilterDialog({
     DateTime? startDate,
@@ -47,8 +50,8 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
   }) {
     _startDate = startDate;
     _endDate = endDate;
-    _transactionTabs = types;
-    _statusTypes = statuses;
+    _selectedTransactionTypes = types.firstOrNull;
+    _selectedStatusTypes = statuses.firstOrNull;
   }
 
   @override
@@ -132,8 +135,7 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
                     itemCount: _transactionTabs.length,
                     itemBuilder: (context, index) {
                       final tab = _transactionTabs[index];
-                      final isSelected =
-                          _selectedTransactionTypes.contains(tab);
+                      final isSelected = _selectedTransactionTypes == tab;
                       return Row(
                         children: [
                           UICheckboxButton(
@@ -141,9 +143,7 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
                             onChanged: (selected) {
                               setState(() {
                                 if (selected) {
-                                  _selectedTransactionTypes.add(tab);
-                                } else {
-                                  _selectedTransactionTypes.remove(tab);
+                                  _selectedTransactionTypes = tab;
                                 }
                               });
                             },
@@ -151,7 +151,7 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
                           SizedBox(width: UISizes.width.w8),
                           Expanded(
                             child: UIText(
-                              title: tab.localized(context),
+                              title: _getTitle(tab),
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
                             ),
@@ -188,7 +188,7 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
                   itemCount: _statusTypes.length,
                   itemBuilder: (context, index) {
                     final status = _statusTypes[index];
-                    final isSelected = _selectedStatusTypes.contains(status);
+                    final isSelected = _selectedStatusTypes == status;
 
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -198,9 +198,7 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
                           onChanged: (selected) {
                             setState(() {
                               if (selected) {
-                                _selectedStatusTypes.add(status);
-                              } else {
-                                _selectedStatusTypes.remove(status);
+                                _selectedStatusTypes = status;
                               }
                             });
                           },
@@ -258,8 +256,10 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
     _datePickerKey.currentState?.clearDates();
     _startDate = null;
     _endDate = null;
-    _selectedTransactionTypes.clear();
-    _selectedStatusTypes.clear();
+    _selectedTransactionTypes = null;
+    _selectedStatusTypes = null;
+    context.router.popForced();
+    show();
   }
 
   void _applyFilters(BuildContext context) {
@@ -267,8 +267,24 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
     delegate?.onApply(
       startDate: _startDate,
       endDate: _endDate,
-      types: _selectedTransactionTypes.toList(),
-      statuses: _selectedStatusTypes.toList(),
+      types: (_selectedTransactionTypes != null)
+          ? [_selectedTransactionTypes!]
+          : [],
+      statuses: (_selectedStatusTypes != null) ? [_selectedStatusTypes!] : [],
     );
+  }
+
+  String _getTitle(TransactionType tab) {
+    if (tab == TransactionType.rutTienViFH) {
+      return contextParent.withdrawHistoryTransactions;
+    }
+    if (tab == TransactionType.napTienViFH) {
+      return contextParent.depositHistoryTransactions;
+    }
+    if (tab == TransactionType.nhanTienDichVu) {
+      return contextParent.receiveHistoryTransactions;
+    }
+
+    return '';
   }
 }

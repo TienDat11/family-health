@@ -24,6 +24,7 @@ class FamilyWalletBloc extends BaseBloc<FamilyWalletEvent, FamilyWalletState> {
     on<InitialFamilyWalletEvent>(_onInitialFamilyWallet);
     on<UserBankSelectedEvent>(_onUserBankSelected);
     on<AddMoneyToWalletEvent>(_onAddMoneyToWallet);
+    on<WithdrawMoneyToWalletEvent>(_onWithdrawMoneyToWallet);
   }
 
   FutureOr<void> _onInitialFamilyWallet(
@@ -70,6 +71,7 @@ class FamilyWalletBloc extends BaseBloc<FamilyWalletEvent, FamilyWalletState> {
         userId: profileId,
         amount: amount,
         type: TransactionType.napTienViFH,
+        bank: state.bankSelected!,
       ));
       final TransactionManipulateEntity entity =
           await manipulateWithWallet.exec();
@@ -77,6 +79,38 @@ class FamilyWalletBloc extends BaseBloc<FamilyWalletEvent, FamilyWalletState> {
     } on Exception catch (e) {
       LogUtils.e(e.toString());
       event.onAddMoneyFailure?.call();
+    }
+    emit(state.copyWith(isLoading: false));
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onWithdrawMoneyToWallet(
+    WithdrawMoneyToWalletEvent event,
+    Emitter<FamilyWalletState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      int? amount = int.tryParse(event.value);
+      String? profileId = storage.getProfileId();
+      if (amount == null || profileId == null || state.bankSelected == null) {
+        LogUtils.e("$amount $profileId ${state.bankSelected}");
+        event.onAddMoneyFailure?.call(null);
+        return;
+      }
+      emit(state.copyWith(isLoading: true));
+      manipulateWithWallet.setParams(TransactionParams(
+        bankId: state.bankSelected!.id,
+        userId: profileId,
+        amount: amount,
+        type: TransactionType.rutTienViFH,
+        bank: state.bankSelected!,
+      ));
+      final TransactionManipulateEntity entity =
+          await manipulateWithWallet.exec();
+      event.onAddMoneySuccess?.call(entity);
+    } on Exception catch (e) {
+      LogUtils.e(e.toString());
+      event.onAddMoneyFailure?.call(e);
     }
     emit(state.copyWith(isLoading: false));
     LogUtils.methodOut();

@@ -1,3 +1,5 @@
+import 'package:glasses/domain/entities/user_bank_entity.dart';
+
 enum TransactionType {
   napTienViFH,
   rutTienViFH,
@@ -13,12 +15,14 @@ class TransactionParams {
   final String userId;
   final int amount;
   final TransactionType type;
+  final UserBankEntity bank;
 
   TransactionParams({
     required this.bankId,
     required this.userId,
     required this.amount,
     required this.type,
+    required this.bank,
   });
 
   Map<String, dynamic> toJson() {

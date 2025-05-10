@@ -147,7 +147,9 @@ class _FamilyWalletDepositSuccessScreenState
               SizedBox(width: UISizes.width.w16),
               Flexible(
                 child: UIFullFillButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.router.replace(const FamilyWalletDepositRoute());
+                  },
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(

@@ -24,6 +24,7 @@ class TransactionManipulateWithWalletUseCase
     final model = await repository.manipulate(params: params);
     TransactionManipulateEntity entity = model.toEntity();
     entity.amount = params.amount;
+    entity.bank = params.bank;
     return entity;
   }
 
