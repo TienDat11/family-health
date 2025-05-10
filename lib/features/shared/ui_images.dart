@@ -10,6 +10,10 @@ class UIImages {
   static const String cash = "assets/images/cash.png";
   static const String wallet = "assets/images/fh_wallet.png";
   static const String momo = "assets/images/momo.png";
+  static const String vietinbank = "assets/images/vietinbank.png";
+  static const String vietcombank = "assets/images/vietcombank.png";
+  static const String bidv = "assets/images/bidv.png";
+  static const String vib = "assets/images/vib.png";
   static const String techcombank = "assets/images/techcombank.png";
   static const String timeline = "assets/images/timeline.png";
   static const String discount = "assets/images/discount.png";

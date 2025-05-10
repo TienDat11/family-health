@@ -5,6 +5,7 @@ import 'package:glasses/data/models/accumulate_order_service_model.dart';
 import 'package:glasses/data/models/order_service_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/domain/entities/user_entity.dart';
 import 'package:glasses/shared/constants/constants.dart';
 
 part 'accumulate_history_model.freezed.dart';
@@ -12,9 +13,9 @@ part 'accumulate_history_model.g.dart';
 
 @freezed
 class AccumulateHistoryModel with _$AccumulateHistoryModel {
-  const factory AccumulateHistoryModel({
+  factory AccumulateHistoryModel({
     @JsonKey(name: '_id') required String id,
-    @JsonKey(name: 'userIntroduceId') required UserModel? user,
+    @JsonKey(name: 'userIntroduceId') required UserIntroduceModel? user,
     @JsonKey(name: 'orderServiceId')
     required AccumulateOrderServiceModel? orderService,
     @JsonKey(name: 'orderId') required AccumulateOrderModel? order,
@@ -32,6 +33,50 @@ class AccumulateHistoryModel with _$AccumulateHistoryModel {
 
   factory AccumulateHistoryModel.fromJson(Map<String, dynamic> json) =>
       _$AccumulateHistoryModelFromJson(json);
+}
+
+@freezed
+class UserIntroduceModel with _$UserIntroduceModel {
+  factory UserIntroduceModel({
+    @JsonKey(name: '_id') required String id,
+    @JsonKey(name: 'fullName') required String fullName,
+    @JsonKey(name: 'code') required String? code,
+    @JsonKey(name: 'serviceNumber') required int? serviceNumber,
+    @JsonKey(name: 'role') required String role,
+    @JsonKey(name: 'email') required String email,
+    @JsonKey(name: 'phone') required String phone,
+    @JsonKey(name: 'address') required String? address,
+    @JsonKey(name: 'referralCode') required String? referralCode,
+    @JsonKey(name: 'createdAt') required DateTime createdAt,
+    @JsonKey(name: 'updatedAt') required DateTime updatedAt,
+    @JsonKey(name: 'gender') required String gender,
+    @JsonKey(name: 'username') required String username,
+    @JsonKey(name: 'isVerify') required bool isVerify,
+    @JsonKey(name: 'lastLogin') required String? lastLogin,
+    @JsonKey(name: 'avatar') required String? avatar,
+    @JsonKey(name: 'birth') required String? birth,
+    @JsonKey(name: 'nationality') required String? nationality,
+    @JsonKey(name: 'listTechnicianImage')
+    required List<UserImageModel>? technicianImages,
+  }) = _UserIntroduceModel;
+
+  factory UserIntroduceModel.fromJson(Map<String, dynamic> json) =>
+      _$UserIntroduceModelFromJson(json);
+}
+
+extension UserIntroduceModelExtension on UserIntroduceModel {
+  UserEntity toEntity() {
+    return UserEntity(
+      id: id,
+      code: code,
+      serviceNumber: serviceNumber,
+      fullName: fullName,
+      phoneNumber: phone,
+      avatar: avatar,
+      createdAt: createdAt,
+      countryCode: nationality,
+    );
+  }
 }
 
 extension AccumulateHistoryModelExtension on AccumulateHistoryModel {

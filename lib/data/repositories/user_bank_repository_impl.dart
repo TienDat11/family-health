@@ -3,6 +3,7 @@ import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
 import 'package:glasses/data/models/user_bank_model.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
+import 'package:glasses/domain/entities/user_bank_entity.dart';
 import 'package:glasses/domain/repositories/user_bank_repository.dart';
 
 class UserBankRepositoryImpl extends UserBankRepository {
@@ -16,7 +17,9 @@ class UserBankRepositoryImpl extends UserBankRepository {
   });
 
   @override
-  List<UserBankModel> get entities => _entities;
+  List<UserBankEntity> get entities {
+    return _entities.map((e) => e.toEntity()).toList();
+  }
 
   @override
   Future<UserBankModel> getUserBankBy({required String id}) async {

@@ -1,20 +1,27 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/data/requests/transaction_params.dart';
+import 'package:glasses/domain/entities/transaction_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
-import 'package:glasses/features/enums/enums.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/transaction/bloc/history_transaction_bloc.dart';
+import 'package:glasses/features/pages/transaction/bloc/history_transaction_event.dart';
+import 'package:glasses/features/pages/transaction/bloc/history_transaction_state.dart';
 import 'package:glasses/features/pages/transaction/histories_transaction_item.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
-import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/history_transaction_list_filter_dialog.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/tabbar/tab_bar_widget.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 @RoutePage()
 class HistoriesTransactionScreen extends StatefulWidget {
@@ -25,71 +32,84 @@ class HistoriesTransactionScreen extends StatefulWidget {
       _HistoriesTransactionScreenState();
 }
 
-class _HistoriesTransactionScreenState
-    extends State<HistoriesTransactionScreen> {
-  TransactionTab currentValue = TransactionTab.allHistoryTransactions;
+class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
+    with HistoryTransactionListFilterDelegate {
+  late HistoryTransactionBloc _bloc;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<HistoryTransactionBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(InitialHistoryTransactionEvent());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _bloc,
       header: BackTitleHeader(title: context.transactionHistories),
       body: Column(
         children: <Widget>[
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
           ),
-          TabBarWidget(
-            type: TabBarType.fixed,
-            tabItems: TransactionTab.values,
-            selected: currentValue,
-            onChanged: (newValue) {
-              setState(() {
-                currentValue = newValue;
-              });
+          BlocSelector<HistoryTransactionBloc, HistoryTransactionState,
+              TransactionTab>(
+            selector: (state) => state.currentTab,
+            builder: (_, currentTab) {
+              return TabBarWidget(
+                type: TabBarType.fixed,
+                tabItems: TransactionTab.values,
+                selected: currentTab,
+                onChanged: (newValue) {
+                  if (newValue != currentTab) {
+                    _bloc.add(TransactionTabChangedEvent(currentTab: newValue));
+                  }
+                },
+              );
             },
           ),
-          const SizedBox(height: 16),
           Expanded(
-            child: ListView.separated(
-              padding: EdgeInsets.zero,
-              itemBuilder: (context, index) {
-                return _buildMonthSection(
-                  'Tháng 7/2024',
-                  [
-                    const HistoriesTransactionItem(
-                      time: "18:30 20/07/2024",
-                      amount: "+100.00 VND",
-                      tradingType: TransactionHistoryType.receive,
-                      status: StatusTransactionHistoryType.successTransaction,
-                      transactionCode: "#15321615562",
-                    ),
-                    const HistoriesTransactionItem(
-                      time: "18:30 20/07/2024",
-                      amount: "+100.00 VND",
-                      tradingType: TransactionHistoryType.deposit,
-                      status: StatusTransactionHistoryType.pendingTransaction,
-                      transactionCode: "#15321615562",
-                    ),
-                    const HistoriesTransactionItem(
-                      time: "18:30 20/07/2024",
-                      amount: "-350.00 VND",
-                      tradingType: TransactionHistoryType.withdraw,
-                      status: StatusTransactionHistoryType.successTransaction,
-                      transactionCode: "#15321615562",
-                    ),
-                    const HistoriesTransactionItem(
-                      time: "18:30 20/07/2024",
-                      amount: "-350.00 VND",
-                      tradingType: TransactionHistoryType.withdraw,
-                      status: StatusTransactionHistoryType.failureTransaction,
-                      transactionCode: "#15321615562",
-                    ),
-                  ],
+            child: BlocSelector<HistoryTransactionBloc, HistoryTransactionState,
+                Map<DateTime, List<TransactionEntity>>>(
+              selector: (state) => state.monthTransactions,
+              builder: (_, monthTransactions) {
+                final entries = monthTransactions.entries.toList()
+                  ..sort((a, b) => b.key.compareTo(a.key));
+                return ListView.separated(
+                  padding: EdgeInsets.symmetric(vertical: UISizes.height.h16),
+                  itemBuilder: (context, index) {
+                    final entry = entries[index];
+                    final date = entry.key;
+                    final transactions = entry.value;
+                    return _buildMonthSection(
+                        DatetimeUtils.toMonthYear(context, date), [
+                      ...transactions.map((transaction) {
+                        return HistoriesTransactionItem(
+                          time: DatetimeUtils.formatDateTime(
+                            date: transaction.date,
+                          ),
+                          amount: MoneyUtils.getServiceMoney(
+                            price: transaction.amount,
+                            discount: 0,
+                          ),
+                          title: transaction.title,
+                          type: transaction.type ?? TransactionType.rutTienViFH,
+                          status: transaction.status ??
+                              StatusTransactionHistoryType.dangXuLy,
+                          transactionCode: transaction.code,
+                        );
+                      })
+                    ]);
+                  },
+                  separatorBuilder: (context, index) {
+                    return SizedBox(height: UISizes.height.h16);
+                  },
+                  itemCount: entries.length,
                 );
               },
-              separatorBuilder: (context, index) {
-                return SizedBox(height: UISizes.height.h16);
-              },
-              itemCount: 10,
             ),
           ),
         ],
@@ -98,8 +118,14 @@ class _HistoriesTransactionScreenState
   }
 
   void onOrderFilterPressed() {
-    HistoryTransactionListFilterDialog()
+    HistoryTransactionListFilterDialog(
+      startDate: _bloc.state.filterDateState,
+      endDate: _bloc.state.filterDateEnd,
+      types: _bloc.state.filterTransactionTypes,
+      statuses: _bloc.state.filterTransactionStatuses,
+    )
       ..initialize(context: context)
+      ..delegate = this
       ..show();
   }
 
@@ -123,14 +149,35 @@ class _HistoriesTransactionScreenState
           SizedBox(height: UISizes.width.w16),
           ListView.separated(
             padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemCount: transactions.length,
-            separatorBuilder: (context, index) =>
-                SizedBox(height: UISizes.width.w16),
+            separatorBuilder: (context, index) {
+              return SizedBox(height: UISizes.height.h16);
+            },
             itemBuilder: (context, index) => transactions[index],
           ),
         ],
       ),
     );
+  }
+
+  @override
+  void onApply({
+    DateTime? startDate,
+    DateTime? endDate,
+    required List<TransactionType> types,
+    required List<StatusTransactionHistoryType> statuses,
+  }) {
+    LogUtils.methodIn(message: "START_DATE::: $startDate");
+    LogUtils.methodIn(message: "END_DATE::: $endDate");
+    LogUtils.methodIn(message: "TYPES::: $types");
+    LogUtils.methodIn(message: "STATUSES::: $statuses");
+    _bloc.add(FilterHistoryTransactionEvent(
+      filterDateState: startDate,
+      filterDateEnd: endDate,
+      filterTransactionTypes: types,
+      filterTransactionStatuses: statuses,
+    ));
   }
 }

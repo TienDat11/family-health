@@ -1,6 +1,10 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/transaction_manipulate_entity.dart';
+import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -9,10 +13,16 @@ import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
 
 @RoutePage()
 class FamilyWalletDepositSuccessScreen extends StatefulWidget {
-  const FamilyWalletDepositSuccessScreen({super.key});
+  final TransactionManipulateEntity entity;
+
+  const FamilyWalletDepositSuccessScreen({
+    super.key,
+    required this.entity,
+  });
 
   @override
   State<FamilyWalletDepositSuccessScreen> createState() =>
@@ -37,14 +47,17 @@ class _FamilyWalletDepositSuccessScreenState
           ),
           SizedBox(height: UISizes.height.h16),
           UIText(
-            title:context.transactionSuccessful,
+            title: context.transactionSuccessful,
             titleSize: UISizes.font.sp16,
             fontWeight: FontWeight.w600,
             titleColor: UIColors.text,
           ),
           SizedBox(height: UISizes.height.h8),
           UIText(
-            title: context.vnd("200.000"),
+            title: context.vnd(MoneyUtils.getServiceMoney(
+              price: widget.entity.amount ?? 0,
+              discount: 0,
+            )),
             textAlign: TextAlign.center,
             titleColor: UIColors.primary,
             fontWeight: FontWeight.w700,
@@ -64,7 +77,7 @@ class _FamilyWalletDepositSuccessScreenState
                   const Spacer(),
                   SizedBox(width: UISizes.width.w16),
                   UIText(
-                    title: "457601",
+                    title: widget.entity.code,
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
                     titleColor: UIColors.text,
@@ -102,7 +115,9 @@ class _FamilyWalletDepositSuccessScreenState
                   const Spacer(),
                   SizedBox(width: UISizes.width.w16),
                   UIText(
-                    title: "19:00  20/08/2024",
+                    title: DatetimeUtils.formatDateTime(
+                      date: widget.entity.date,
+                    ),
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
                     titleColor: UIColors.text,
@@ -116,7 +131,9 @@ class _FamilyWalletDepositSuccessScreenState
             children: [
               Flexible(
                 child: UIOutlinedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.router.replaceAll([const MainRoute()]);
+                  },
                   style: AppButtonStyle.primaryOutlineButtonStyle,
                   isFullWidth: true,
                   child: UIText(
@@ -130,7 +147,9 @@ class _FamilyWalletDepositSuccessScreenState
               SizedBox(width: UISizes.width.w16),
               Flexible(
                 child: UIFullFillButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.router.replace(const FamilyWalletDepositRoute());
+                  },
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(

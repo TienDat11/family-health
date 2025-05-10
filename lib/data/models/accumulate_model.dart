@@ -8,7 +8,7 @@ part 'accumulate_model.g.dart';
 
 @freezed
 class AccumulateModel with _$AccumulateModel {
-  const factory AccumulateModel({
+  factory AccumulateModel({
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'currentPoint') required int currentPoint,
     @JsonKey(name: 'amount') required int amount,
@@ -16,7 +16,6 @@ class AccumulateModel with _$AccumulateModel {
     @JsonKey(name: 'numberInvite') required int numberInvite,
     @JsonKey(name: 'numberInviteSuccess') required int numberInviteSuccess,
     @JsonKey(name: 'numberWaiting') required int numberWaiting,
-    @JsonKey(name: 'commissionId') required CommissionModel? commission,
     @JsonKey(name: 'listHistoryAccumulate')
     required List<AccumulateHistoryModel>? histories,
   }) = _AccumulateModel;

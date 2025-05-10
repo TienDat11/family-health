@@ -1,7 +1,14 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
+import 'package:glasses/features/pages/wallet/bloc/family_wallet_bloc.dart';
+import 'package:glasses/features/pages/wallet/bloc/family_wallet_event.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -23,10 +30,23 @@ class FamilyWalletScreen extends StatefulWidget {
 
 class _FamilyWalletScreenState extends State<FamilyWalletScreen>
     with FamilyWalletConfirmDialogDelegate {
+  late ProfileBloc _bloc;
+  late FamilyWalletBloc _walletBloc;
+  @override
+  void initState() {
+    _bloc = featureLocator.get<ProfileBloc>();
+    _walletBloc = featureLocator.get<FamilyWalletBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _walletBloc.add(InitialFamilyWalletEvent());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
-      header:  BackTitleHeader(
+    return BaseView.bloc(
+      bloc: _bloc,
+      header: BackTitleHeader(
         title: context.familyHealthWallet,
       ),
       body: Container(
@@ -47,11 +67,19 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
               fontWeight: FontWeight.w400,
             ),
             SizedBox(height: UISizes.height.h8),
-            UIText(
-              title: "12.500.000 VND",
-              titleSize: UISizes.font.sp32,
-              titleColor: UIColors.primary,
-              fontWeight: FontWeight.w700,
+            BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+              selector: (state) => state.profile,
+              builder: (_, profile) {
+                return UIText(
+                  title: context.vnd(MoneyUtils.getServiceMoney(
+                    price: profile?.accumulate?.amount ?? 0,
+                    discount: 0,
+                  )),
+                  titleSize: UISizes.font.sp32,
+                  titleColor: UIColors.primary,
+                  fontWeight: FontWeight.w700,
+                );
+              },
             ),
             SizedBox(height: UISizes.height.h16),
             Image.asset(UIImages.walletBanner),
@@ -76,10 +104,11 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
                 Flexible(
                   child: UIFullFillButton(
                     onPressed: () {
-                      FamilyWalletConfirmDialog()
-                        ..initialize(context: context)
-                        ..delegate = this
-                        ..show();
+                      context.router.push(const FamilyWalletDepositRoute());
+                      // FamilyWalletConfirmDialog()
+                      //   ..initialize(context: context)
+                      //   ..delegate = this
+                      //   ..show();
                     },
                     isFullWidth: true,
                     backgroundColor: UIColors.primary,
@@ -103,6 +132,6 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
 
   @override
   void onConfirm() {
-    context.router.push(const FamilyWalletDepositSuccessRoute());
+    // context.router.push(const FamilyWalletDepositSuccessRoute());
   }
 }

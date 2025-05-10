@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:glasses/data/requests/transaction_params.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 
-extension TransactionHistoryTypeX on TransactionHistoryType {
+extension TransactionTypeExtension on TransactionType {
   String get icon {
     switch (this) {
-      case TransactionHistoryType.withdraw:
+      case TransactionType.nhanTienDichVu:
+      case TransactionType.nhanTienHoaHong:
         return UISvgs.servicePayment;
-      case TransactionHistoryType.deposit:
+      case TransactionType.napTienViFH:
+      case TransactionType.napTienViHoaHong:
         return UISvgs.addMoneyWallet;
-      case TransactionHistoryType.receive:
+      case TransactionType.rutTienViFH:
+      case TransactionType.rutTienViHoaHong:
         return UISvgs.receiveCommission;
       default:
         return '';
@@ -21,11 +25,13 @@ extension TransactionHistoryTypeX on TransactionHistoryType {
 extension StatusTransactionHistoryTypeX on StatusTransactionHistoryType {
   Color get statusColor {
     switch (this) {
-      case StatusTransactionHistoryType.successTransaction:
+      case StatusTransactionHistoryType.hoanThanh:
+      case StatusTransactionHistoryType.duyet:
         return UIColors.green500;
-      case StatusTransactionHistoryType.pendingTransaction:
+      case StatusTransactionHistoryType.dangXuLy:
         return UIColors.yellow500;
-      case StatusTransactionHistoryType.failureTransaction:
+      case StatusTransactionHistoryType.thatBai:
+      case StatusTransactionHistoryType.tuChoi:
         return UIColors.red500;
       default:
         return UIColors.text;
@@ -34,11 +40,13 @@ extension StatusTransactionHistoryTypeX on StatusTransactionHistoryType {
 
   String get icon {
     switch (this) {
-      case StatusTransactionHistoryType.successTransaction:
+      case StatusTransactionHistoryType.hoanThanh:
+      case StatusTransactionHistoryType.duyet:
         return UISvgs.succeedSvg;
-      case StatusTransactionHistoryType.pendingTransaction:
+      case StatusTransactionHistoryType.dangXuLy:
         return UISvgs.warningSvg;
-      case StatusTransactionHistoryType.failureTransaction:
+      case StatusTransactionHistoryType.thatBai:
+      case StatusTransactionHistoryType.tuChoi:
         return UISvgs.wrongSvg;
       default:
         return '';

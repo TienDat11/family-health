@@ -114,19 +114,25 @@ enum TransactionHistoryType with Localizable {
 }
 
 enum StatusTransactionHistoryType with Localizable {
-  successTransaction,
-  failureTransaction,
-  pendingTransaction;
+  hoanThanh,
+  thatBai,
+  dangXuLy,
+  duyet,
+  tuChoi;
 
   @override
   String localized(BuildContext context) {
     switch (this) {
-      case StatusTransactionHistoryType.successTransaction:
+      case StatusTransactionHistoryType.hoanThanh:
         return context.successTransaction;
-      case StatusTransactionHistoryType.failureTransaction:
+      case StatusTransactionHistoryType.thatBai:
         return context.failureTransaction;
-      case StatusTransactionHistoryType.pendingTransaction:
+      case StatusTransactionHistoryType.dangXuLy:
         return context.pendingTransaction;
+      case StatusTransactionHistoryType.duyet:
+        return context.successTransaction;
+      case StatusTransactionHistoryType.tuChoi:
+        return context.failureTransaction;
     }
   }
 }

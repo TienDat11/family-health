@@ -30,8 +30,10 @@ import 'package:glasses/features/pages/signup/bloc/signup_bloc.dart';
 import 'package:glasses/features/pages/splash/bloc/splash_bloc.dart';
 import 'package:glasses/features/pages/technician-detail/bloc/technician_detail_bloc.dart';
 import 'package:glasses/features/pages/technicians/bloc/technician_list_bloc.dart';
+import 'package:glasses/features/pages/transaction/bloc/history_transaction_bloc.dart';
 import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
+import 'package:glasses/features/pages/wallet/bloc/family_wallet_bloc.dart';
 import 'package:glasses/features/techpages/complains/bloc/technician_complain_bloc.dart';
 import 'package:glasses/features/techpages/review_details/bloc/technician_review_detail_bloc.dart';
 import 'package:glasses/features/techpages/reviews/bloc/technician_review_management_bloc.dart';
@@ -346,11 +348,24 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<TechnicianReviewDetailBloc>(() {
     return TechnicianReviewDetailBloc(
         fetchRatingDetailUseCase: dataLocator(),
-        submitFeedBackUseCase: dataLocator()
-    );
+        submitFeedBackUseCase: dataLocator());
   });
 
   featureLocator.registerFactory<TechnicianComplainBloc>(
     () => TechnicianComplainBloc(),
+  );
+
+  featureLocator.registerCachedFactory<FamilyWalletBloc>(
+    () => FamilyWalletBloc(
+      storage: dataLocator(),
+      fetchUserBanks: domainLocator(),
+      manipulateWithWallet: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerCachedFactory<HistoryTransactionBloc>(
+    () => HistoryTransactionBloc(
+      fetchHistoryTransactions: domainLocator(),
+    ),
   );
 }

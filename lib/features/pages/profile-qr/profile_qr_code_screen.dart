@@ -269,6 +269,7 @@ class _ProfileQrCodeScreenState extends State<ProfileQrCodeScreen> {
         return Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
+            color: UIColors.white,
             border: Border.all(color: UIColors.primary, width: 2),
           ),
           padding: EdgeInsets.all(UISizes.square.r4),
