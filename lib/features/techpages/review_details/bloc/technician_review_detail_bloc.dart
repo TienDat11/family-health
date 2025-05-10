@@ -6,31 +6,41 @@ import 'package:glasses/data/requests/technician_review_feed_back_request.dart';
 import 'package:glasses/domain/entities/rating_detail_entity.dart';
 import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart';
 import 'package:glasses/domain/usecases/submit_feed_back_technician_usecases.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'technician_review_detail_event.dart';
 part 'technician_review_detail_state.dart';
 
-class TechnicianReviewDetailBloc extends BaseBloc<TechnicianReviewDetailEvent, TechnicianReviewDetailState> {
+class TechnicianReviewDetailBloc
+    extends BaseBloc<TechnicianReviewDetailEvent, TechnicianReviewDetailState> {
   final FetchRatingDetailUseCase fetchRatingDetailUseCase;
   final SubmitFeedBackTechnicianUsecases submitFeedBackUseCase;
 
-  TechnicianReviewDetailBloc({required this.fetchRatingDetailUseCase,required this.submitFeedBackUseCase,})
-      : super(TechnicianReviewDetailState.initialize()) {
+  TechnicianReviewDetailBloc({
+    required this.fetchRatingDetailUseCase,
+    required this.submitFeedBackUseCase,
+  }) : super(TechnicianReviewDetailState.initialize()) {
     on<FetchTechnicianReviewDetailEvent>(_onFetchTechnicianReviewDetail);
     on<SubmitTechnicianReviewFeedbackEvent>(_onSubmitTechnicianReviewFeedback);
   }
 
   Future<void> _onFetchTechnicianReviewDetail(
-      FetchTechnicianReviewDetailEvent event,
-      Emitter<TechnicianReviewDetailState> emit,
-      ) async {
+    FetchTechnicianReviewDetailEvent event,
+    Emitter<TechnicianReviewDetailState> emit,
+  ) async {
     emit(state.copyWith(isLoading: true, errorMessage: null));
     try {
       fetchRatingDetailUseCase.setParams(event.id);
       final review = await fetchRatingDetailUseCase.exec();
-      emit(state.copyWith(isLoading: false, review: review, isInitialLoading: false));
+      LogUtils.d(
+          'Tôi đang muốn xem trong này có gì nhỉ ${review.orderId?.orderCode} ${review.clientId?.username} ${review.clientId?.gender} ${review.clientId?.country}');
+      emit(state.copyWith(
+          isLoading: false, review: review, isInitialLoading: false));
     } catch (e) {
-      emit(state.copyWith(isLoading: false, errorMessage: e.toString(), isInitialLoading: false));
+      emit(state.copyWith(
+          isLoading: false,
+          errorMessage: e.toString(),
+          isInitialLoading: false));
     }
   }
 

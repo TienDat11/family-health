@@ -12,9 +12,9 @@ part 'order_technician_model.g.dart';
 class OrderTechnicianModel with _$OrderTechnicianModel {
   factory OrderTechnicianModel({
     @JsonKey(name: "_id") required String id,
-    @JsonKey(name: "technicianStatus") required String technicianStatus,
-    @JsonKey(name: "schedule") required DateTime schedule,
-    @JsonKey(name: "serveTime") required String serveTime,
+    @JsonKey(name: "technicianStatus") required String? technicianStatus,
+    @JsonKey(name: "schedule") required DateTime? schedule,
+    @JsonKey(name: "serveTime") required String? serveTime,
     @JsonKey(name: "technicianId") required TechnicianModel? technician,
   }) = _OrderTechnicianModel;
 
