@@ -66,4 +66,5 @@ class ApiEndpoints {
   }
 
   static const String responses = '/responses';
+  static String ratingTechnician = '/ratings/rating-technician';
 }

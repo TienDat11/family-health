@@ -15,31 +15,7 @@ class RatingUseCase extends UseCaseParams<void, RatingRequest> {
   @override
   Future<void> exec() async {
     LogUtils.methodIn();
-    if (params.type == 'service') {
-      if (params.serviceId == null) {
-        throw Exception('serviceId cannot be null for service type');
-      }
-      await repository.submitRating(
-        star: params.star,
-        content: params.content,
-        monthComboId: null,
-        serviceId: params.serviceId!,
-        type: params.type,
-      );
-    } else if (params.type == 'combo') {
-      if (params.monthComboId == null) {
-        throw Exception('monthComboId cannot be null for combo type');
-      }
-      await repository.submitRating(
-        star: params.star,
-        content: params.content,
-        monthComboId: params.monthComboId!,
-        serviceId: null,
-        type: params.type,
-      );
-    } else {
-      throw Exception('Invalid type: ${params.type}');
-    }
+    await repository.submitRating(params);
   }
 
   @override

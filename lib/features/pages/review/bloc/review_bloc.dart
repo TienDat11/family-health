@@ -60,16 +60,17 @@ class ReviewBloc extends BaseBloc<ReviewEvent, ReviewState> {
     try {
       final results = await Future.wait(event.ratings.map((rating) async {
         try {
-          final params = RatingRequest(
-            star: rating.star,
-            content: rating.content,
-            monthComboId: rating.type == 'combo' ? rating.monthComboId : null,
-            serviceId: rating.type == 'service' ? rating.serviceId : null,
-            type: rating.type,
-          );
-          ratingUseCase.setParams(params);
-          await ratingUseCase.exec();
-          return true;
+          if (state.entity?.id != null) {
+            final params = RatingRequest(
+              star: rating.star,
+              content: rating.content,
+              orderId: state.entity!.id,
+            );
+            ratingUseCase.setParams(params);
+            await ratingUseCase.exec();
+            return true;
+          }
+          return false;
         } catch (e) {
           LogUtils.e('Lỗi khi gửi đánh giá ${rating.type}: $e');
           return false;

@@ -322,8 +322,8 @@ class CustomerReviewItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // print('Current route: ${context.router.current}');
-        // context.pushRoute(TechnicianReviewDetailRoute(id: rating.id));
+        print('Current route: ${context.router.current}');
+        context.pushRoute(TechnicianReviewDetailRoute(id: rating.id));
       },
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
