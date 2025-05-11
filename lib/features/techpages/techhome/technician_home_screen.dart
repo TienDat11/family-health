@@ -6,6 +6,7 @@ import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -25,13 +26,16 @@ class TechnicianHomeScreen extends StatefulWidget {
 
 class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
   late TechnicianHomeBloc _bloc;
+  late ProfileBloc _profileBloc;
 
   @override
   void initState() {
     _bloc = featureLocator.get<TechnicianHomeBloc>();
+    _profileBloc = featureLocator.get<ProfileBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialTechnicianHomeEvent());
+      _profileBloc.add(ProfileEventInitialize());
     });
   }
 

@@ -2,6 +2,7 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/data/models/accumulate_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -70,9 +71,20 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
             BlocSelector<ProfileBloc, ProfileState, UserModel?>(
               selector: (state) => state.profile,
               builder: (_, profile) {
+                if (profile?.accumulate is String) {
+                  return UIText(
+                    title: context.vnd(MoneyUtils.getServiceMoney(
+                      price: 0,
+                      discount: 0,
+                    )),
+                    titleSize: UISizes.font.sp32,
+                    titleColor: UIColors.primary,
+                    fontWeight: FontWeight.w700,
+                  );
+                }
                 return UIText(
                   title: context.vnd(MoneyUtils.getServiceMoney(
-                    price: profile?.accumulate?.amount ?? 0,
+                    price: (profile?.accumulate as AccumulateModel).amount,
                     discount: 0,
                   )),
                   titleSize: UISizes.font.sp32,

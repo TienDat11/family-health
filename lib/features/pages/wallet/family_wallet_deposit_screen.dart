@@ -38,6 +38,9 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
     _bloc = featureLocator.get<FamilyWalletBloc>();
     _controller = TextEditingController();
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(InitialFamilyWalletEvent());
+    });
   }
 
   @override
@@ -102,7 +105,7 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
                         return b.state.bankSelected;
                       },
                     );
-                    return ListView.separated(
+                    return ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
                       padding: EdgeInsets.zero,
@@ -118,18 +121,15 @@ class _FamilyWalletDepositScreenState extends State<FamilyWalletDepositScreen> {
                           },
                         );
                       },
-                      separatorBuilder: (_, __) {
-                        return SizedBox(height: UISizes.height.h16);
-                      },
                       itemCount: banks.length,
                     );
                   },
                 ),
-                // const PaymentMethodBank(isSelected: true),
-                // const PaymentMethodItemWidget.wallet(),
-                // const PaymentMethodItemWidget.momo(),
-                // const PaymentMethodItemWidget.credit(),
-                AddNewPaymentMethodButton(onAddMethodPressed: () {}),
+                AddNewPaymentMethodButton(onAddMethodPressed: () {
+                  context.router.push(const AddBankPaymentRoute()).then((_) {
+                    _bloc.add(InitialFamilyWalletEvent());
+                  });
+                }),
               ],
             ),
             Container(

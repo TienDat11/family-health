@@ -191,6 +191,10 @@ class AppRouter extends RootStackRouter {
         page: TechnicianStatisticRoute.page,
         path: '/statistic',
       ),
+      AutoRoute(
+        page: TechnicianAddCartRoute.page,
+        path: '/add-new-card',
+      ),
     ];
   }
 
