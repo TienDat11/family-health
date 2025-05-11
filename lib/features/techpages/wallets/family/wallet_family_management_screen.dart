@@ -5,20 +5,24 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/data/models/accumulate_model.dart';
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
+import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/techpages/wallets/family/bloc/family_wallet_management_bloc.dart';
 import 'package:glasses/features/techpages/wallets/widgets/wallet_commission_chart.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 @RoutePage()
 class WalletFamilyManagementScreen extends StatefulWidget {
@@ -31,15 +35,29 @@ class WalletFamilyManagementScreen extends StatefulWidget {
 
 class _WalletFamilyManagementScreenState
     extends State<WalletFamilyManagementScreen> {
+  late FamilyWalletManagementBloc _bloc;
+  late ProfileBloc _profileBloc;
+
+  @override
+  void initState() {
+    _bloc = featureLocator.get<FamilyWalletManagementBloc>();
+    _profileBloc = featureLocator.get<ProfileBloc>();
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(InitialFamilyWalletManagementEvent());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BaseView(
+    return BaseView.bloc(
+      bloc: _profileBloc,
       header: BackTitleHeader(
         title: context.familyHealthWallet,
       ),
       body: SingleChildScrollView(
         child: Container(
-          margin: EdgeInsets.only(top: UISizes.height.h40),
+          margin: EdgeInsets.only(top: UISizes.height.h16),
           padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
           child: Column(
             children: [
@@ -68,44 +86,10 @@ class _WalletFamilyManagementScreenState
                     ),
                     SizedBox(height: UISizes.height.h16),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            UIText(
-                              title: context.familyHealthWalletBalance,
-                              titleSize: UISizes.font.sp14,
-                              titleColor: UIColors.title,
-                              fontWeight: FontWeight.w400,
-                            ),
-                            SizedBox(height: UISizes.height.h4),
-                            // BlocSelector<WalletCommissionBloc,
-                            //     WalletCommissionState, AccumulateEntity?>(
-                            //   selector: (state) => state.accumulate,
-                            //   builder: (_, entity) {
-                            //     final isLoading =
-                            //         context.select<WalletCommissionBloc, bool>(
-                            //       (bloc) => bloc.state.isInitialLoading,
-                            //     );
-                            //     if (isLoading) {
-                            //       return LoadingSkeleton(
-                            //         height: UISizes.height.h30,
-                            //         width: UISizes.width.w224,
-                            //       );
-                            //     }
-                            //     return UIText(
-                            //       title: ".000 VND",
-                            //       titleSize: UISizes.font.sp18,
-                            //       titleColor: UIColors.text,
-                            //       fontWeight: FontWeight.w700,
-                            //     );
-                            //   },
-                            // ),
-                          ],
-                        ),
-                        const Spacer(),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             UIText(
                               title: context.availableBalance,
@@ -114,21 +98,60 @@ class _WalletFamilyManagementScreenState
                               fontWeight: FontWeight.w400,
                             ),
                             SizedBox(height: UISizes.height.h4),
-                            UIText(
-                              title: "500.000 VND",
-                              titleSize: UISizes.font.sp18,
-                              titleColor: UIColors.primary,
-                              fontWeight: FontWeight.w700,
+                            BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                              selector: (state) => state.profile,
+                              builder: (_, profile) {
+                                if (profile?.accumulate?.id != null) {
+                                  return UIText(
+                                    title:
+                                        context.vnd(MoneyUtils.getServiceMoney(
+                                      price: 0,
+                                      discount: 0,
+                                    )),
+                                    titleSize: UISizes.font.sp32,
+                                    titleColor: UIColors.primary,
+                                    fontWeight: FontWeight.w700,
+                                  );
+                                }
+                                return UIText(
+                                  title: context.vnd(MoneyUtils.getServiceMoney(
+                                    price: (profile?.accumulate?.model
+                                            as AccumulateModel)
+                                        .amount,
+                                    discount: 0,
+                                  )),
+                                  titleSize: UISizes.font.sp32,
+                                  titleColor: UIColors.primary,
+                                  fontWeight: FontWeight.w700,
+                                );
+                              },
                             ),
                           ],
-                        )
+                        ),
+                        // Column(
+                        //   crossAxisAlignment: CrossAxisAlignment.end,
+                        //   children: [
+                        //     UIText(
+                        //       title: context.availableBalance,
+                        //       titleSize: UISizes.font.sp14,
+                        //       titleColor: UIColors.title,
+                        //       fontWeight: FontWeight.w400,
+                        //     ),
+                        //     SizedBox(height: UISizes.height.h4),
+                        //     UIText(
+                        //       title: "500.000 VND",
+                        //       titleSize: UISizes.font.sp18,
+                        //       titleColor: UIColors.primary,
+                        //       fontWeight: FontWeight.w700,
+                        //     ),
+                        //   ],
+                        // )
                       ],
                     ),
                     SizedBox(height: UISizes.height.h16),
                     UIFullFillButton(
                       onPressed: () {
-                        // delegate?.onDialogConfirmPressed();
-                        // context.router.popForced();
+                        context.router.push(const FamilyWalletDepositRoute());
                       },
                       isFullWidth: true,
                       backgroundColor: UIColors.primary,
@@ -180,7 +203,10 @@ class _WalletFamilyManagementScreenState
         children: [
           Flexible(
             child: UIOutlinedButton(
-              onPressed: () {},
+              onPressed: () {
+                context.router
+                    .push(const TechnicianTransactionManagementRoute());
+              },
               style: AppButtonStyle.primaryOutlineButtonStyle,
               isFullWidth: true,
               child: UIText(
@@ -195,8 +221,7 @@ class _WalletFamilyManagementScreenState
           Flexible(
             child: UIFullFillButton(
               onPressed: () {
-                // delegate?.onDialogConfirmPressed();
-                // context.router.popForced();
+                context.router.push(const FamilyWalletWithdrawRoute());
               },
               isFullWidth: true,
               backgroundColor: UIColors.primary,

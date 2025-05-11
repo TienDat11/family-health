@@ -15,6 +15,7 @@ class ApiEndpoints {
   // Feature Endpoints
   static const String banners = "/banners";
   static const String banks = "/banks/users";
+  static const String createBanks = "/banks";
   static const String userAddresses = "/address/users";
   static const String addresses = "/address";
   static const String packages = "/packages";

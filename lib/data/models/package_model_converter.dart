@@ -1,3 +1,5 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:glasses/data/models/accumulate_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
@@ -47,6 +49,30 @@ class TechnicianModelOrString {
   dynamic toJson() {
     if (model != null) {
       return model!.toJson();
+    }
+    return id;
+  }
+}
+
+class AccumulateModelOrId {
+  final AccumulateModel? model;
+  final String? id;
+
+  AccumulateModelOrId._({this.model, this.id});
+
+  factory AccumulateModelOrId.fromJson(dynamic json) {
+    if (json is String) {
+      return AccumulateModelOrId._(id: json);
+    } else if (json is Map<String, dynamic>) {
+      return AccumulateModelOrId._(model: AccumulateModel.fromJson(json));
+    } else {
+      throw ArgumentError('Invalid json for UserModelOrId');
+    }
+  }
+
+  dynamic toJson() {
+    if (model != null) {
+      return (model as dynamic).toJson();
     }
     return id;
   }

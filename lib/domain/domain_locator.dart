@@ -419,4 +419,10 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+
+  domainLocator.registerFactory<CreateUserBankUseCase>(() {
+    return CreateUserBankUseCase(
+      repository: dataLocator(),
+    );
+  });
 }

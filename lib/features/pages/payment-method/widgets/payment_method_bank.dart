@@ -100,7 +100,7 @@ class PaymentMethodBank extends StatelessWidget {
 
   Widget _buildBankImage() {
     if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.techcombank.value) {
+        entity?.bank.toUpperCase() == PaymentBankType.techcombank.value) {
       return Image.asset(
         UIImages.techcombank,
         width: UISizes.square.r24,
@@ -108,7 +108,7 @@ class PaymentMethodBank extends StatelessWidget {
       );
     }
     if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.vietcombank.value) {
+        entity?.bank.toUpperCase() == PaymentBankType.vietcombank.value) {
       return Image.asset(
         UIImages.vietcombank,
         width: UISizes.square.r24,
@@ -116,7 +116,7 @@ class PaymentMethodBank extends StatelessWidget {
       );
     }
     if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.vietinbank.value) {
+        entity?.bank.toUpperCase() == PaymentBankType.vietinbank.value) {
       return Image.asset(
         UIImages.vietinbank,
         width: UISizes.square.r24,
@@ -124,7 +124,7 @@ class PaymentMethodBank extends StatelessWidget {
       );
     }
     if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.vib.value) {
+        entity?.bank.toUpperCase() == PaymentBankType.vib.value) {
       return Image.asset(
         UIImages.vib,
         width: UISizes.square.r24,
@@ -132,7 +132,7 @@ class PaymentMethodBank extends StatelessWidget {
       );
     }
     if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.bidv.value) {
+        entity?.bank.toUpperCase() == PaymentBankType.bidv.value) {
       return Image.asset(
         UIImages.bidv,
         width: UISizes.square.r24,

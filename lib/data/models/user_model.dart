@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/accumulate_model.dart';
+import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/domain/entities/user_entity.dart';
 
 part 'user_model.freezed.dart';
@@ -38,7 +39,7 @@ class UserModel with _$UserModel {
     @JsonKey(name: 'avatar') required String? avatar,
     @JsonKey(name: 'birth') required String? birth,
     @JsonKey(name: 'nationality') required String? nationality,
-    @JsonKey(name: 'accumulateId') required AccumulateModel? accumulate,
+    @JsonKey(name: 'accumulateId') required AccumulateModelOrId? accumulate,
     @JsonKey(name: 'listTechnicianImage')
     required List<UserImageModel>? technicianImages,
   }) = _UserModel;

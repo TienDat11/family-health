@@ -20,6 +20,7 @@ import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc
 import 'package:glasses/features/pages/payment-method/bloc/payment_method_bloc.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
+import 'package:glasses/features/pages/profile-payment/bloc/add_bank_payment_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
 import 'package:glasses/features/pages/review/bloc/review_bloc.dart';
@@ -44,7 +45,9 @@ import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
 import 'package:glasses/features/techpages/wallets/commission/bloc/wallet_commission_bloc.dart';
 import 'package:glasses/features/techpages/wallets/customer/bloc/wallet_commission_customer_bloc.dart';
+import 'package:glasses/features/techpages/wallets/family/bloc/family_wallet_management_bloc.dart';
 import 'package:glasses/features/techpages/wallets/technician/bloc/wallet_commission_technician_bloc.dart';
+import 'package:glasses/features/techpages/wallets/transactions/bloc/technician_history_transaction_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/dialogs/payment_voucher_dialog_bloc.dart';
@@ -366,6 +369,26 @@ void setupFeatureLocator() {
   featureLocator.registerCachedFactory<HistoryTransactionBloc>(
     () => HistoryTransactionBloc(
       fetchHistoryTransactions: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<TechnicianHistoryTransactionBloc>(
+    () => TechnicianHistoryTransactionBloc(
+      fetchHistoryTransactions: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerCachedFactory<FamilyWalletManagementBloc>(
+    () => FamilyWalletManagementBloc(
+      storage: dataLocator(),
+      fetchUserBanks: domainLocator(),
+      manipulateWithWallet: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerCachedFactory<AddBankPaymentBloc>(
+    () => AddBankPaymentBloc(
+      createUserBank: domainLocator(),
     ),
   );
 }
