@@ -271,6 +271,9 @@ void setupFeatureLocator() {
       fetchReferralCode: domainLocator(),
       localStorage: domainLocator(),
       fetchVouchersByPoint: domainLocator(),
+      fetchVoucherDetails: domainLocator(),
+      redeemVoucherUseCase: domainLocator(),
+
     ),
   );
 
