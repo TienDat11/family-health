@@ -32,6 +32,7 @@ class ApiEndpoints {
   static const String vouchersUsersd = "/vouchers/users";
   static const String vouchers = "/vouchers";
   static const String vouchersVoucherByPoint = "/vouchers/voucher-by-point";
+    static const String vouchersChangeVoucher = "/vouchers/change-voucher";
   static const String chat = "$api/chats/room";
   // Profile Endpoints
   static const String profile = "/users/me";

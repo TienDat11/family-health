@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
-import 'package:glasses/data/models/accumulate_model.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/domain/entities/user_entity.dart';
 

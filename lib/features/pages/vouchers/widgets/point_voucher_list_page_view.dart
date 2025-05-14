@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/domain/entities/voucher_details_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -15,6 +16,7 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/features/widgets/vouchers/vouchers.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 class PointVoucherListPageView extends StatefulWidget {
   final VoucherListBloc bloc;
@@ -32,6 +34,40 @@ class PointVoucherListPageView extends StatefulWidget {
 class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
   @override
   Widget build(BuildContext context) {
+    return BlocListener<VoucherListBloc, VoucherListState>(
+      listenWhen: (previous, current) =>
+          previous.redeemSuccess != current.redeemSuccess ||
+          previous.redeemError != current.redeemError,
+      listener: (context, state) {
+        if (state.redeemSuccess) {
+          // ScaffoldMessenger.of(context).showSnackBar(
+          //   const SnackBar(content: Text("Đổi điểm thành công!")),
+          // );
+          ToastUtils.show(
+            context,
+            title: context.success,
+            message: "Đổi điểm thành công!",
+            bgColor: UIColors.green300,
+            prColor: UIColors.green500,
+          );
+
+          context.read<VoucherListBloc>().add(ResetRedeemStatusEvent());
+        } else if (state.redeemError != null) {
+          // ScaffoldMessenger.of(context).showSnackBar(
+          //   SnackBar(content: Text(state.redeemError!)),
+          // );
+          // context.read<VoucherListBloc>().add(ResetRedeemStatusEvent());
+          ToastUtils.show(
+            context,
+            message: "Đổi điểm thất bại!",
+          );
+        }
+      },
+      child: _buildBody(context),
+    );
+  }
+
+  Widget _buildBody(BuildContext context) {
     final isInitialLoading = context.select<VoucherListBloc, bool>(
       (b) => b.state.isInitialLoading,
     );
@@ -39,123 +75,94 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
     if (isInitialLoading) {
       return ListView.separated(
         padding: EdgeInsets.all(UISizes.square.r16),
-        separatorBuilder: (_, __) {
-          return SizedBox(height: UISizes.height.h12);
-        },
-        itemBuilder: (_, idx) {
-          return LoadingSkeleton(
-            height: UISizes.height.h196,
-            width: double.infinity,
-            borderRadius: UISizes.square.r16,
-          );
-        },
+        separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+        itemBuilder: (_, idx) => LoadingSkeleton(
+          height: UISizes.height.h196,
+          width: double.infinity,
+          borderRadius: UISizes.square.r16,
+        ),
         itemCount: 10,
       );
     }
 
     return Column(
       children: [
-        Container(
-          padding: EdgeInsets.only(
-            left: UISizes.width.w16,
-            right: UISizes.width.w16,
-            bottom: UISizes.height.h16,
+        _buildHeader(context),
+        SizedBox(height: UISizes.height.h18),
+        const Expanded(
+          child: PointVoucherListContentChangePoint(),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildHeader(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.only(
+        left: UISizes.width.w16,
+        right: UISizes.width.w16,
+        bottom: UISizes.height.h16,
+      ),
+      color: UIColors.white,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          UIText(
+            title: context.enterDiscountCodeVoucher,
+            titleColor: UIColors.primary,
+            titleSize: UISizes.font.sp14,
+            fontWeight: FontWeight.w600,
           ),
-          decoration: BoxDecoration(
-            color: UIColors.white,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          SizedBox(height: UISizes.height.h8),
+          Row(
             children: [
-              UIText(
-                title: context.enterDiscountCodeVoucher,
-                titleColor: UIColors.primary,
-                titleSize: UISizes.font.sp14,
-                fontWeight: FontWeight.w600,
-              ),
-              SizedBox(height: UISizes.height.h8),
-              Row(
-                children: [
-                  const Expanded(child: UITextField()),
-                  SizedBox(width: UISizes.width.w16),
-                  UIOutlinedButton(
-                    onPressed: () {},
-                    style: AppButtonStyle.primaryOutlineButtonStyle,
-                    isFullWidth: false,
-                    child: UIText(
-                      title: context.confirm,
-                      titleColor: UIColors.primary,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: UISizes.height.h18),
-              Row(
-                children: [
-                  UIText(
-                    title: "Điểm hiện tại:",
-                    titleColor: UIColors.text,
-                    titleSize: UISizes.font.sp17,
-                    fontWeight: FontWeight.w400,
-                  ),
-                  SizedBox(width: UISizes.width.w8),
-                  BlocSelector<VoucherListBloc, VoucherListState,
-                      AccumulateEntity?>(
-                    selector: (state) => state.accumulate,
-                    builder: (_, accumulate) => UIText(
-                      title: (accumulate?.currentPoint ?? 0).toString(),
-                      titleColor: UIColors.orange400,
-                      fontWeight: FontWeight.w700,
-                      titleSize: UISizes.font.sp18,
-                    ),
-                  ),
-                  SizedBox(width: UISizes.width.w2),
-                  Padding(
-                    padding: EdgeInsets.only(
-                      bottom: UISizes.height.h4,
-                    ),
-                    child: SvgPicture.asset(
-                      UISvgs.icGroup,
-                      height: 15,
-                    ),
-                  ),
-                ],
+              const Expanded(child: UITextField()),
+              SizedBox(width: UISizes.width.w16),
+              UIOutlinedButton(
+                onPressed: () {},
+                style: AppButtonStyle.primaryOutlineButtonStyle,
+                isFullWidth: false,
+                child: UIText(
+                  title: context.confirm,
+                  titleColor: UIColors.primary,
+                  titleSize: UISizes.font.sp14,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ],
           ),
-        ),
-        //ở đây hoàng
-        SizedBox(height: UISizes.height.h18),
-        Expanded(
-          child: Container(
-            decoration: BoxDecoration(
-              color: UIColors.white,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: EdgeInsets.only(
-                    left: UISizes.width.w16,
-                    top: UISizes.height.h16,
-                  ),
-                  child: UIText(
-                    title: "Đổi voucher Family Health",
-                    titleColor: UIColors.primary,
-                    titleSize: UISizes.font.sp14,
-                    fontWeight: FontWeight.w600,
-                  ),
+          SizedBox(height: UISizes.height.h18),
+          Row(
+            children: [
+              UIText(
+                title: "Điểm hiện tại:",
+                titleColor: UIColors.text,
+                titleSize: UISizes.font.sp17,
+                fontWeight: FontWeight.w400,
+              ),
+              SizedBox(width: UISizes.width.w8),
+              BlocSelector<VoucherListBloc, VoucherListState,
+                  AccumulateEntity?>(
+                selector: (state) => state.accumulate,
+                builder: (_, accumulate) => UIText(
+                  title: (accumulate?.currentPoint ?? 0).toString(),
+                  titleColor: UIColors.orange400,
+                  fontWeight: FontWeight.w700,
+                  titleSize: UISizes.font.sp18,
                 ),
-                const Expanded(
-                  child: PointVoucherListContentChangePoint(),
+              ),
+              SizedBox(width: UISizes.width.w2),
+              Padding(
+                padding: EdgeInsets.only(bottom: UISizes.height.h4),
+                child: SvgPicture.asset(
+                  UISvgs.icGroup,
+                  height: 15,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -170,28 +177,40 @@ class PointVoucherListContentChangePoint extends StatelessWidget {
     );
 
     if (isInitialLoading) {
-      return Expanded(
-        child: SingleChildScrollView(
-          child: ListView.separated(
+      return Column(
+        children: [
+          SizedBox(height: UISizes.height.h16),
+          ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
-            itemBuilder: (_, idx) {
-              return LoadingSkeleton(
-                height: UISizes.height.h86,
-                width: double.infinity,
-                borderRadius: UISizes.square.r12,
-              );
-            },
+            itemBuilder: (_, idx) => LoadingSkeleton(
+              height: UISizes.height.h86,
+              width: double.infinity,
+              borderRadius: UISizes.square.r12,
+            ),
             itemCount: 10,
           ),
-        ),
+        ],
       );
     }
+
     final entities = context.select<VoucherListBloc, List<VoucherEntity>>(
       (b) => b.state.voucherEntity,
     );
+
+    final voucherDetailsList =
+        context.select<VoucherListBloc, List<VoucherDetailsEntity>>(
+      (b) => b.state.voucherDetailsList,
+    );
+
+    final String userId = context.select<VoucherListBloc, String>(
+      (b) => b.state.userId ?? '',
+    );
+
+    final currentPoint =
+        context.read<VoucherListBloc>().state.accumulate?.currentPoint ?? 0;
 
     return SingleChildScrollView(
       child: Column(
@@ -201,22 +220,27 @@ class PointVoucherListContentChangePoint extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.all(UISizes.square.r16),
             separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+            itemCount: entities.length,
             itemBuilder: (_, idx) {
-              final voucherEntity = entities.elementAt(idx);
+              final voucherEntity = entities[idx];
               return VoucherChoosenItem.exchangeVouchers(
                 voucherEntity: voucherEntity,
                 onChoose: () {
+                  final bloc = context.read<VoucherListBloc>();
+                  final voucherDetails = voucherDetailsList[idx];
                   showDialog(
                     context: context,
                     builder: (_) => ChangePointDialog(
                       point: voucherEntity.point,
+                      voucherUserId: voucherDetails,
                       voucherEntity: voucherEntity,
+                      userId: userId,
+                      bloc: bloc,
                     ),
                   );
                 },
               );
             },
-            itemCount: entities.length,
           ),
           _buildGuideline(context),
         ],
@@ -235,125 +259,50 @@ class PointVoucherListContentChangePoint extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: UISizes.width.w16,
-              vertical: UISizes.height.h12,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(UISizes.square.r12),
-              border: Border.all(
-                color: UIColors.primary,
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: UIText(
-                    title: "Hướng dẫn sử dụng mã giảm giá",
-                    titleSize: UISizes.font.sp16,
-                    fontWeight: FontWeight.w500,
-                    titleColor: UIColors.text,
-                    lineHeight: 1.0,
-                  ),
-                ),
-                RotatedBox(
-                  quarterTurns: 3,
-                  child: SvgPicture.asset(
-                    UISvgs.arrowLeftSvg,
-                    colorFilter: ColorFilter.mode(
-                      UIColors.text,
-                      BlendMode.srcIn,
-                    ),
-                    width: UISizes.width.w24,
-                  ),
-                ),
-              ],
+          _buildGuideItem("Hướng dẫn sử dụng mã giảm giá"),
+          SizedBox(height: UISizes.height.h12),
+          _buildGuideItem("Cách đổi mã giảm giá"),
+          SizedBox(height: UISizes.height.h12),
+          _buildGuideItem("Cách kiếm điểm để đổi mã giảm giá"),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGuideItem(String title) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: UISizes.width.w16,
+        vertical: UISizes.height.h12,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(UISizes.square.r12),
+        border: Border.all(color: UIColors.primary),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: UIText(
+              title: title,
+              titleSize: UISizes.font.sp16,
+              fontWeight: FontWeight.w500,
+              titleColor: UIColors.text,
+              lineHeight: 1.0,
             ),
           ),
-          SizedBox(height: UISizes.height.h12),
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: UISizes.width.w16,
-              vertical: UISizes.height.h12,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(UISizes.square.r12),
-              border: Border.all(
-                color: UIColors.primary,
+          RotatedBox(
+            quarterTurns: 3,
+            child: SvgPicture.asset(
+              UISvgs.arrowLeftSvg,
+              colorFilter: ColorFilter.mode(
+                UIColors.text,
+                BlendMode.srcIn,
               ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: UIText(
-                    title: "Cách đổi mã giảm giá",
-                    titleSize: UISizes.font.sp16,
-                    fontWeight: FontWeight.w500,
-                    titleColor: UIColors.text,
-                    lineHeight: 1.0,
-                  ),
-                ),
-                RotatedBox(
-                  quarterTurns: 3,
-                  child: SvgPicture.asset(
-                    UISvgs.arrowLeftSvg,
-                    colorFilter: ColorFilter.mode(
-                      UIColors.text,
-                      BlendMode.srcIn,
-                    ),
-                    width: UISizes.width.w24,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: UISizes.height.h12),
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: UISizes.width.w16,
-              vertical: UISizes.height.h12,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(UISizes.square.r12),
-              border: Border.all(
-                color: UIColors.primary,
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: UIText(
-                    title: "Cách kiếm điểm để đổi mã giảm giá",
-                    titleSize: UISizes.font.sp16,
-                    fontWeight: FontWeight.w500,
-                    titleColor: UIColors.text,
-                    lineHeight: 1.0,
-                  ),
-                ),
-                RotatedBox(
-                  quarterTurns: 3,
-                  child: SvgPicture.asset(
-                    UISvgs.arrowLeftSvg,
-                    colorFilter: ColorFilter.mode(
-                      UIColors.text,
-                      BlendMode.srcIn,
-                    ),
-                    width: UISizes.width.w24,
-                  ),
-                ),
-              ],
+              width: UISizes.width.w24,
             ),
           ),
         ],
       ),
     );
   }
-
-//   void onChange(BuildContext context) {
-//   showDialog(
-//     context: context,
-//     builder: (_) =>,
-//   );
-// }
 }
