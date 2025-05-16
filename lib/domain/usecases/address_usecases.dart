@@ -28,6 +28,45 @@ class FetchDefaultAddressUseCase extends UseCase<AddressEntity?> {
   }
 }
 
+class FetchAddressByIdUseCase extends UseCaseParams<AddressEntity, String> {
+  final AddressRepository repository;
+
+  late String id;
+
+  FetchAddressByIdUseCase({required this.repository});
+
+  @override
+  Future<AddressEntity> exec() async {
+    final AddressModel result = await repository.getAddressBy(id: id);
+    return result.toEntity();
+  }
+
+  @override
+  void setParams(String params) {
+    this.id = params;
+  }
+}
+
+class UpdateAddressUseCase
+    extends UseCaseParams<AddressEntity, UpdateAddressParams> {
+  final AddressRepository repository;
+
+  UpdateAddressUseCase({required this.repository});
+
+  @override
+  Future<AddressEntity> exec() async {
+    AddressModel result = await repository.updateAddress(params: params);
+    return result.toEntity();
+  }
+
+  late UpdateAddressParams params;
+
+  @override
+  void setParams(UpdateAddressParams params) {
+    this.params = params;
+  }
+}
+
 class CreateAddressUseCase extends UseCaseParams<AddressEntity, AddressParams> {
   final AddressRepository repository;
 

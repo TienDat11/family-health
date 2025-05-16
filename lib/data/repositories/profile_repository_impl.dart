@@ -41,6 +41,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
     String userId,
     ChangePasswordParams params,
   ) {
+    LogUtils.methodIn(message: "${params.toJson()}");
     return client.post(
       ApiEndpoints.changePassword(userId),
       data: params.toJson(),
@@ -78,7 +79,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<void> qrDownload() async {
-    Response response = await client.get(ApiEndpoints.usersQrCodeDownload);
+    Response response = await client.get(ApiEndpoints.usersQrCodeDownload, options: Options(responseType: ResponseType.bytes),);
     await ImageDownloadService().saveHexImageToGallery(response.data);
   }
 

@@ -4,11 +4,13 @@ import 'package:glasses/data/models/user_voucher_model.dart';
 import 'package:glasses/data/models/voucher_details_model.dart';
 import 'package:glasses/data/models/voucher_model.dart';
 import 'package:glasses/data/requests/change_voucher_params.dart';
+import 'package:glasses/data/requests/get_voucher_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/voucher_details_entity.dart';
 import 'package:glasses/domain/entities/voucher_user_entity.dart';
 import 'package:glasses/domain/repositories/voucher_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 class VoucherRepositoryImpl extends VoucherRepository {
   List<UserVoucherEntity> _vouchers = [];
@@ -25,8 +27,15 @@ class VoucherRepositoryImpl extends VoucherRepository {
   int get totalElements => _totalElements;
 
   @override
-  Future<ApiListResponse<UserVoucherEntity>> getVouchersUser() async {
-    final response = await client.get(ApiEndpoints.vouchersUsersd);
+  Future<ApiListResponse<UserVoucherEntity>> getVouchersUser({
+    GetVoucherParams? params,
+  }) async {
+    // search=a
+    String url = ApiEndpoints.vouchersUsersd;
+    if (params?.search != null) {
+      url += '?search=${params?.search}';
+    }
+    final response = await client.get(url);
 
     final result = ApiListResponse<UserVoucherModel>.fromJson(
       response.data,
@@ -46,13 +55,18 @@ class VoucherRepositoryImpl extends VoucherRepository {
   }
 
   @override
-  Future<ApiListResponse<VoucherModel>> getVouchersVoucherByPoint() async {
-    final response = await client.get(ApiEndpoints.vouchersVoucherByPoint);
+  Future<ApiListResponse<VoucherModel>> getVouchersVoucherByPoint({
+    GetVoucherParams? params,
+  }) async {
+    String url = ApiEndpoints.vouchersVoucherByPoint;
+    if (params?.search != null) {
+      url += '?search=${params?.search}';
+    }
+    final response = await client.get(url);
     final responseResult = ApiListResponse.fromJson(
       response.data,
       (json) => VoucherModel.fromJson(json as Map<String, dynamic>),
     );
-    LogUtils.d('Data ở đây là gì getVouchersVoucherByPoint:  $responseResult');
     _totalElements = responseResult.totalElements;
     return responseResult;
   }

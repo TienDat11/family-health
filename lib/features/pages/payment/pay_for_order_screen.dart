@@ -46,10 +46,10 @@ class OwnerPaymentAccount {
 }
 
 class _PayForOrderScreenState extends State<PayForOrderScreen> {
-  late OwnerPaymentAccount vi;
-  late OwnerPaymentAccount ko;
-  late OwnerPaymentAccount en;
-  late OwnerPaymentAccount current;
+  OwnerPaymentAccount? vi;
+  OwnerPaymentAccount? ko;
+  OwnerPaymentAccount? en;
+  late OwnerPaymentAccount? current;
   UserModel? profile;
 
   static const int countdownDuration = 30 * 60; // 30 minutes in seconds
@@ -160,7 +160,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                 const Spacer(),
                 SizedBox(width: UISizes.width.w16),
                 UIText(
-                  title: current.stk,
+                  title: current?.stk ?? '',
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w600,
                   titleColor: UIColors.text,
@@ -179,7 +179,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                 const Spacer(),
                 SizedBox(width: UISizes.width.w16),
                 UIText(
-                  title: current.bank,
+                  title: current?.bank ?? '',
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w600,
                   titleColor: UIColors.text,
@@ -199,7 +199,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                 SizedBox(width: UISizes.width.w16),
                 Expanded(
                   child: UIText(
-                    title: current.owner,
+                    title: current?.owner ?? '',
                     titleSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w600,
                     titleColor: UIColors.text,

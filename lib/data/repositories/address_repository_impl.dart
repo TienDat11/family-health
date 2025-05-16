@@ -63,4 +63,15 @@ class AddressRepositoryImpl extends AddressRepository {
     );
     return results.items.firstOrNull;
   }
+
+  @override
+  Future<AddressModel> updateAddress({
+    required UpdateAddressParams params,
+  }) async {
+    Response response = await client.patch(
+      "${ApiEndpoints.addresses}/${params.id}",
+      data: params.toJson(),
+    );
+    return AddressModel.fromJson(response.data as Map<String, dynamic>);
+  }
 }

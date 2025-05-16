@@ -1,4 +1,5 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -32,7 +33,9 @@ class ProfileChangePasswordScreen extends StatefulWidget {
 
 class _ProfileChangePasswordScreenState
     extends State<ProfileChangePasswordScreen>
-    with ProfileChangedPasswordRequestMixin {
+    with
+        ProfileChangedPasswordRequestMixin,
+        ProfileChangePasswordSuccessDialogDelegate {
   late ChangePasswordBloc _bloc;
   late TextEditingController _passwordController;
   late TextEditingController _newPasswordController;
@@ -149,7 +152,7 @@ class _ProfileChangePasswordScreenState
 
   void onPasswordChanged() {
     final String password = _passwordController.text;
-    final String newPassword = _passwordController.text;
+    final String newPassword = _newPasswordController.text;
     final String confirmPassword = _confirmPasswordController.text;
 
     final passwordValidate = _onPasswordValidation(password);
@@ -220,6 +223,12 @@ class _ProfileChangePasswordScreenState
   void onPasswordChangedSuccess() {
     ProfileChangePasswordSuccessDialog()
       ..initialize(context: context)
+      ..delegate = this
       ..show();
+  }
+
+  @override
+  void onClose() {
+    context.router.popForced();
   }
 }

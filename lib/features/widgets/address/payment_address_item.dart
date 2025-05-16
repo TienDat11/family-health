@@ -37,7 +37,7 @@ class PaymentAddressItem extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (isSelected != null)
+          if (isSelected != null) ...[
             Container(
               margin: EdgeInsets.only(right: UISizes.square.r12),
               child: UIRadioButton(
@@ -49,42 +49,45 @@ class PaymentAddressItem extends StatelessWidget {
                 },
               ),
             ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(child: _buildUserName()),
-                  Visibility(
-                    visible: editable,
-                    child: GestureDetector(
-                      onTap: onEditPressed,
-                      child: Container(
-                        margin: EdgeInsets.only(left: UISizes.square.r4),
-                        child: SvgPicture.asset(
-                          UISvgs.editSvg,
-                          colorFilter: ColorFilter.mode(
-                            UIColors.text,
-                            BlendMode.srcIn,
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: _buildUserName()),
+                    Visibility(
+                      visible: editable,
+                      child: GestureDetector(
+                        onTap: onEditPressed,
+                        child: Container(
+                          margin: EdgeInsets.only(left: UISizes.square.r4),
+                          child: SvgPicture.asset(
+                            UISvgs.editSvg,
+                            colorFilter: ColorFilter.mode(
+                              UIColors.text,
+                              BlendMode.srcIn,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(height: UISizes.square.r8),
-              _buildUserPhone(),
-              SizedBox(height: UISizes.square.r8),
-              _buildUserAddress(),
-              Visibility(
-                visible: isDefault,
-                child: Padding(
-                  padding: EdgeInsets.only(top: UISizes.square.r8),
-                  child: const DefaultChip(),
+                  ],
                 ),
-              ),
-            ],
+                SizedBox(height: UISizes.square.r8),
+                _buildUserPhone(),
+                SizedBox(height: UISizes.square.r8),
+                _buildUserAddress(),
+                Visibility(
+                  visible: isDefault,
+                  child: Padding(
+                    padding: EdgeInsets.only(top: UISizes.square.r8),
+                    child: const DefaultChip(),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

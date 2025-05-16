@@ -5,8 +5,10 @@ import 'package:glasses/domain/repositories/rating_repository.dart';
 import 'package:glasses/domain/usecases/accumulate_usecases.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
+import 'package:glasses/domain/usecases/bank_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
+import 'package:glasses/domain/usecases/complain_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_voucher_details_usecases.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
@@ -18,6 +20,7 @@ import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecas
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
 import 'package:glasses/domain/usecases/submit_feed_back_technician_usecases.dart';
+import 'package:glasses/domain/usecases/transaction_usecases.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart'
     as fetch_detail;
@@ -265,6 +268,18 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<FetchAddressByIdUseCase>(() {
+    return FetchAddressByIdUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<UpdateAddressUseCase>(() {
+    return UpdateAddressUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<CreateAddressUseCase>(() {
     return CreateAddressUseCase(
       repository: dataLocator(),
@@ -407,5 +422,35 @@ void setupDomainLocator() {
 
   domainLocator.registerFactory<FetchVoucherDetailsUsecases>(() {
     return FetchVoucherDetailsUsecases(repository: dataLocator());
+  });
+
+  domainLocator.registerFactory<CreateComplainUseCase>(() {
+    return CreateComplainUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<GetUserBanksUseCase>(() {
+    return GetUserBanksUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<CreateUserBankUseCase>(() {
+    return CreateUserBankUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<GetHistoryTransactionsUseCase>(() {
+    return GetHistoryTransactionsUseCase(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<TransactionManipulateWithWalletUseCase>(() {
+    return TransactionManipulateWithWalletUseCase(
+      repository: dataLocator(),
+    );
   });
 }

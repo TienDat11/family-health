@@ -6,6 +6,22 @@ sealed class VoucherListEvent extends BaseEvent {}
 /// Sự kiện khởi tạo toàn bộ danh sách voucher và điểm tích lũy
 class InitializeVoucherListEvent extends VoucherListEvent {}
 
+class SearchVoucherListEvent extends VoucherListEvent {
+  final String? search;
+
+  SearchVoucherListEvent({
+    this.search,
+  });
+}
+
+class SearchPointVoucherListEvent extends VoucherListEvent {
+  final String? search;
+
+  SearchPointVoucherListEvent({
+    this.search,
+  });
+}
+
 /// Sự kiện chỉ khởi tạo điểm tích lũy (nếu cần gọi riêng lẻ)
 class InitialAccumulatePointVoucherEvent extends VoucherListEvent {}
 

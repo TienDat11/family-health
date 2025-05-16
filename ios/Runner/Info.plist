@@ -35,16 +35,16 @@
 	<string>$(FLAVOR)</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Ứng dụng cần quyền truy cập vào camera để cho phép bạn chụp ảnh và cập nhật ảnh đại diện một cách nhanh chóng. Chúng tôi cam kết chỉ sử dụng quyền này để phục vụ mục đích cập nhật ảnh đại diện và sẽ không thu thập hay sử dụng dữ liệu hình ảnh của bạn cho bất kỳ mục đích nào khác.</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Ứng dụng muốn bạn cung cấp thông tin vị trí để có thể gợi ý những kỹ thuật viên gần bạn, giúp việc hỗ trợ dịch vụ thuận tiện hơn.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Ứng dụng muốn bạn cung cấp thông tin vị trí để có thể gợi ý những kỹ thuật viên gần bạn, giúp việc hỗ trợ dịch vụ thuận tiện hơn.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
 	<string>Ứng dụng muốn bạn cung cấp thông tin vị trí để có thể gợi ý những kỹ thuật viên gần bạn, giúp việc hỗ trợ dịch vụ thuận tiện hơn.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Ứng dụng muốn bạn cung cấp thông tin vị trí để có thể gợi ý những kỹ thuật viên gần bạn, giúp việc hỗ trợ dịch vụ thuận tiện hơn.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Ứng dụng cần quyền truy cập vào camera để cho phép bạn chụp ảnh và cập nhật ảnh đại diện một cách nhanh chóng. Chúng tôi cam kết chỉ sử dụng quyền này để phục vụ mục đích cập nhật ảnh đại diện và sẽ không thu thập hay sử dụng dữ liệu hình ảnh của bạn cho bất kỳ mục đích nào khác.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Ứng dụng cần quyền để lưu ảnh vào thư viện. Chúng tôi cam kết chỉ sử dụng quyền này để phục vụ mục đích cập nhật ảnh đại diện và sẽ không thu thập hay sử dụng dữ liệu hình ảnh của bạn cho bất kỳ mục đích nào khác.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Ứng dụng cần quyền truy cập vào camera để cho phép bạn chụp ảnh và cập nhật ảnh đại diện một cách nhanh chóng. Chúng tôi cam kết chỉ sử dụng quyền này để phục vụ mục đích cập nhật ảnh đại diện và sẽ không thu thập hay sử dụng dữ liệu hình ảnh của bạn cho bất kỳ mục đích nào khác.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>

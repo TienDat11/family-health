@@ -6,6 +6,7 @@ import 'package:glasses/data/repositories/address_repository_impl.dart';
 import 'package:glasses/data/repositories/auth_repository_impl.dart';
 import 'package:glasses/data/repositories/banner_repository_impl.dart';
 import 'package:glasses/data/repositories/cart_repository_impl.dart';
+import 'package:glasses/data/repositories/complain_repository_impl.dart';
 import 'package:glasses/data/repositories/expertise_technician_repository_impl.dart';
 import 'package:glasses/data/repositories/order_repository_impl.dart';
 import 'package:glasses/data/repositories/package_service_repository_impl.dart';
@@ -24,6 +25,7 @@ import 'package:glasses/domain/repositories/address_repository.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/domain/repositories/banner_repository.dart';
 import 'package:glasses/domain/repositories/cart_repository.dart';
+import 'package:glasses/domain/repositories/complain_repository.dart';
 import 'package:glasses/domain/repositories/expertise_technician_repository.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
 import 'package:glasses/domain/repositories/package_service_repository.dart';
@@ -136,5 +138,9 @@ Future<void> setupDataLocator() async {
 
   dataLocator.registerFactory<TransactionRepository>(
     () => TransactionRepositoryImpl(client: dataLocator()),
+  );
+
+  dataLocator.registerFactory<ComplainRepository>(
+    () => ComplainRepositoryImpl(client: dataLocator()),
   );
 }

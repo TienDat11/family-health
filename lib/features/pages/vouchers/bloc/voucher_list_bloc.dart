@@ -4,6 +4,7 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/change_voucher_params.dart';
+import 'package:glasses/data/requests/get_voucher_params.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/domain/entities/voucher_details_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
@@ -34,6 +35,8 @@ class VoucherListBloc extends BaseBloc<VoucherListEvent, VoucherListState> {
     required this.fetchVoucherDetails,
   }) : super(VoucherListState.initialize()) {
     on<InitializeVoucherListEvent>(_onInitialVoucherList);
+    on<SearchVoucherListEvent>(_onSearchVoucherList);
+    on<SearchPointVoucherListEvent>(_onSearchPointVoucherList);
     on<RedeemVoucherEvent>(_onVoucherRedeem);
     on<ResetRedeemStatusEvent>(_onResetRedeemStatus);
   }
@@ -82,7 +85,8 @@ class VoucherListBloc extends BaseBloc<VoucherListEvent, VoucherListState> {
     Emitter<VoucherListState> emit,
   ) async {
     try {
-      emit(state.copyWith(isRedeeming: true, redeemSuccess: false, redeemError: null));
+      emit(state.copyWith(
+          isRedeeming: true, redeemSuccess: false, redeemError: null));
 
       redeemVoucherUseCase.setParams(
         ChangeVoucherParams(
@@ -119,5 +123,59 @@ class VoucherListBloc extends BaseBloc<VoucherListEvent, VoucherListState> {
       redeemSuccess: false,
       redeemError: null,
     ));
+  }
+
+  FutureOr<void> _onSearchVoucherList(
+    SearchVoucherListEvent event,
+    Emitter<VoucherListState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isLoading: true));
+      fetchVouchers.setParams(GetVoucherParams(search: event.search));
+      final userVoucherEntity = await fetchVouchers.exec();
+      emit(state.copyWith(
+        userVoucherEntity: userVoucherEntity,
+      ));
+    } catch (e) {
+      LogUtils.e("Lỗi khởi tạo dữ liệu voucher: $e");
+    } finally {
+      emit(state.copyWith(isLoading: false));
+    }
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onSearchPointVoucherList(
+    SearchPointVoucherListEvent event,
+    Emitter<VoucherListState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isLoading: true));
+      fetchVouchersByPoint.setParams(GetVoucherParams(search: event.search));
+      final voucherEntity = await fetchVouchersByPoint.exec();
+      LogUtils.d("voucherEntity.isEmpty::: ${voucherEntity.isEmpty}");
+      if (voucherEntity.isEmpty) {
+        emit(state.copyWith(
+          voucherEntity: [],
+          voucherDetailsList: [],
+        ));
+      } else {
+        final voucherDetailsFutures = voucherEntity.map((v) async {
+          fetchVoucherDetails.setParams(v.id);
+          return await fetchVoucherDetails.exec();
+        }).toList();
+        final voucherDetailsList = await Future.wait(voucherDetailsFutures);
+        emit(state.copyWith(
+          voucherEntity: voucherEntity,
+          voucherDetailsList: voucherDetailsList,
+        ));
+      }
+    } catch (e) {
+      LogUtils.e("Lỗi khởi tạo dữ liệu voucher: $e");
+    } finally {
+      emit(state.copyWith(isLoading: false));
+    }
+    LogUtils.methodOut();
   }
 }

@@ -1189,10 +1189,18 @@ class ProfileChangePasswordRoute extends _i70.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i36.ProfileEditAddressScreen]
-class ProfileEditAddressRoute extends _i70.PageRouteInfo<void> {
-  const ProfileEditAddressRoute({List<_i70.PageRouteInfo>? children})
-      : super(
+class ProfileEditAddressRoute
+    extends _i70.PageRouteInfo<ProfileEditAddressRouteArgs> {
+  ProfileEditAddressRoute({
+    _i71.Key? key,
+    required String id,
+    List<_i70.PageRouteInfo>? children,
+  }) : super(
           ProfileEditAddressRoute.name,
+          args: ProfileEditAddressRouteArgs(
+            key: key,
+            id: id,
+          ),
           initialChildren: children,
         );
 
@@ -1201,9 +1209,29 @@ class ProfileEditAddressRoute extends _i70.PageRouteInfo<void> {
   static _i70.PageInfo page = _i70.PageInfo(
     name,
     builder: (data) {
-      return const _i36.ProfileEditAddressScreen();
+      final args = data.argsAs<ProfileEditAddressRouteArgs>();
+      return _i36.ProfileEditAddressScreen(
+        key: args.key,
+        id: args.id,
+      );
     },
   );
+}
+
+class ProfileEditAddressRouteArgs {
+  const ProfileEditAddressRouteArgs({
+    this.key,
+    required this.id,
+  });
+
+  final _i71.Key? key;
+
+  final String id;
+
+  @override
+  String toString() {
+    return 'ProfileEditAddressRouteArgs{key: $key, id: $id}';
+  }
 }
 
 /// generated route for

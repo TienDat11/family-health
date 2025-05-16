@@ -40,6 +40,10 @@ extension AddressModelExtension on AddressModel {
       phone: phone ?? Constants.kEmpty,
       address: "${parse(address)}$ward, $district, $province",
       isDefault: isDefaultAddress,
+      street: address,
+      ward: ward,
+      district: district,
+      province: province,
     );
   }
 }

@@ -68,7 +68,15 @@ class PaymentAddressListContentWidget extends StatelessWidget {
                   .add(SelectPaymentAddressEvent(entity: entity));
             },
             onEditPressed: () {
-              context.router.push(const ProfileEditAddressRoute());
+              context.router
+                  .push(ProfileEditAddressRoute(id: entity.id))
+                  .then((result) {
+                if (result == true) {
+                  context
+                      .read<PaymentAddressBloc>()
+                      .add(InitializePaymentAddressEvent());
+                }
+              });
             },
           );
         },

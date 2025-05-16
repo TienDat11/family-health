@@ -49,7 +49,6 @@ class ChangePasswordBloc
           password: password,
           newPassword: newPassword,
         ));
-        await Future.delayed(const Duration(seconds: 3));
         await changePasswordUseCase.exec();
         emit(state.unloading());
         event.onSuccess?.call();

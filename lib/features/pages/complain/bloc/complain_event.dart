@@ -22,4 +22,20 @@ class OnSelectIssueImageEvent extends ComplainEvent {
   OnSelectIssueImageEvent({required this.issueImages});
 }
 
-class OnSubmitComplainEvent extends ComplainEvent {}
+class OnSubmitComplainEvent extends ComplainEvent {
+  final String orderId;
+  final String clientId;
+  final String reason;
+  final String issue;
+  final String type;
+  final String description;
+
+  OnSubmitComplainEvent({
+    required this.orderId,
+    required this.clientId,
+    required this.reason,
+    required this.issue,
+    required this.type,
+    required this.description,
+  });
+}

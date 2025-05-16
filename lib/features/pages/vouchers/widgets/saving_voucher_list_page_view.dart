@@ -32,6 +32,14 @@ class SavingVoucherListPageView extends StatefulWidget {
 }
 
 class _SavingVoucherListPageViewState extends State<SavingVoucherListPageView> {
+  late TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -57,10 +65,18 @@ class _SavingVoucherListPageViewState extends State<SavingVoucherListPageView> {
               SizedBox(height: UISizes.height.h8),
               Row(
                 children: [
-                  const Expanded(child: UITextField()),
+                  Expanded(
+                    child: UITextField(
+                      controller: _controller,
+                    ),
+                  ),
                   SizedBox(width: UISizes.width.w16),
                   UIOutlinedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      widget.bloc.add(SearchVoucherListEvent(
+                        search: _controller.text,
+                      ));
+                    },
                     style: AppButtonStyle.primaryOutlineButtonStyle,
                     isFullWidth: false,
                     child: UIText(
@@ -111,7 +127,8 @@ class SavingVoucherListContent extends StatelessWidget {
       );
     }
 
-    final userVoucherEntity = context.select<VoucherListBloc, List<UserVoucherEntity>>(
+    final userVoucherEntity =
+        context.select<VoucherListBloc, List<UserVoucherEntity>>(
       (b) => b.state.userVoucherEntity,
     );
 

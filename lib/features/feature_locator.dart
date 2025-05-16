@@ -20,6 +20,7 @@ import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc
 import 'package:glasses/features/pages/payment-method/bloc/payment_method_bloc.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
+import 'package:glasses/features/pages/profile-address/edit-bloc/address_edit_bloc.dart';
 import 'package:glasses/features/pages/profile-payment/bloc/add_bank_payment_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
@@ -265,7 +266,7 @@ void setupFeatureLocator() {
     () => OrderDetailBloc(fetchOrderDetail: domainLocator()),
   );
 
-  featureLocator.registerLazySingleton<VoucherListBloc>(
+  featureLocator.registerFactory<VoucherListBloc>(
     () => VoucherListBloc(
       fetchVouchers: domainLocator(),
       fetchReferralCode: domainLocator(),
@@ -273,7 +274,6 @@ void setupFeatureLocator() {
       fetchVouchersByPoint: domainLocator(),
       fetchVoucherDetails: domainLocator(),
       redeemVoucherUseCase: domainLocator(),
-
     ),
   );
 
@@ -342,7 +342,9 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<ComplainBloc>(() {
-    return ComplainBloc();
+    return ComplainBloc(
+      createComplain: domainLocator(),
+    );
   });
 
   featureLocator.registerFactory<TechnicianReviewManagementBloc>(
@@ -389,9 +391,16 @@ void setupFeatureLocator() {
     ),
   );
 
-  featureLocator.registerCachedFactory<AddBankPaymentBloc>(
+  featureLocator.registerFactory<AddBankPaymentBloc>(
     () => AddBankPaymentBloc(
       createUserBank: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<AddressEditBloc>(
+    () => AddressEditBloc(
+      updateAddress: domainLocator(),
+      fetchAddressById: domainLocator(),
     ),
   );
 }

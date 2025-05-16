@@ -1,6 +1,12 @@
 part of 'dialogs.dart';
 
+mixin ProfileChangePasswordSuccessDialogDelegate {
+  void onClose();
+}
+
 class ProfileChangePasswordSuccessDialog extends BaseDialog {
+  ProfileChangePasswordSuccessDialogDelegate? delegate;
+
   @override
   Dialog build(BuildContext context) {
     return Dialog(
@@ -39,6 +45,7 @@ class ProfileChangePasswordSuccessDialog extends BaseDialog {
             UIFullFillButton(
               onPressed: () {
                 context.router.popForced();
+                delegate?.onClose();
               },
               isFullWidth: true,
               backgroundColor: UIColors.primary,

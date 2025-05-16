@@ -20,6 +20,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 @RoutePage()
 class FamilyWalletScreen extends StatefulWidget {
@@ -71,7 +72,7 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
             BlocSelector<ProfileBloc, ProfileState, UserModel?>(
               selector: (state) => state.profile,
               builder: (_, profile) {
-                if (profile?.accumulate is String) {
+                if (profile?.accumulate?.id != null) {
                   return UIText(
                     title: context.vnd(MoneyUtils.getServiceMoney(
                       price: 0,
@@ -84,7 +85,8 @@ class _FamilyWalletScreenState extends State<FamilyWalletScreen>
                 }
                 return UIText(
                   title: context.vnd(MoneyUtils.getServiceMoney(
-                    price: (profile?.accumulate as AccumulateModel).amount,
+                    price:
+                        (profile?.accumulate?.model as AccumulateModel).amount,
                     discount: 0,
                   )),
                   titleSize: UISizes.font.sp32,

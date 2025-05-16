@@ -32,6 +32,14 @@ class PointVoucherListPageView extends StatefulWidget {
 }
 
 class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
+  late TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<VoucherListBloc, VoucherListState>(
@@ -116,10 +124,14 @@ class _PointVoucherListPageViewState extends State<PointVoucherListPageView> {
           SizedBox(height: UISizes.height.h8),
           Row(
             children: [
-              const Expanded(child: UITextField()),
+              Expanded(child: UITextField(controller: _controller)),
               SizedBox(width: UISizes.width.w16),
               UIOutlinedButton(
-                onPressed: () {},
+                onPressed: () {
+                  widget.bloc.add(SearchPointVoucherListEvent(
+                    search: _controller.text,
+                  ));
+                },
                 style: AppButtonStyle.primaryOutlineButtonStyle,
                 isFullWidth: false,
                 child: UIText(
