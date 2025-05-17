@@ -41,6 +41,7 @@ import 'package:glasses/features/techpages/review_details/bloc/technician_review
 import 'package:glasses/features/techpages/reviews/bloc/technician_review_management_bloc.dart';
 import 'package:glasses/features/techpages/service-registration/bloc/service_registration_bloc.dart';
 import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.dart';
+import 'package:glasses/features/techpages/statistics/bloc/technician_statistics_bloc.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
@@ -401,6 +402,16 @@ void setupFeatureLocator() {
     () => AddressEditBloc(
       updateAddress: domainLocator(),
       fetchAddressById: domainLocator(),
+    ),
+  );
+  featureLocator.registerFactory<TechnicianStatisticsBloc>(
+    () => TechnicianStatisticsBloc(
+      dailyStatisticsUseCase: dataLocator(),
+      localStorage: dataLocator(),
+      countUserStatisticsUsecase: dataLocator(),
+      countClientUsecase: dataLocator(),
+      orderStatisticsUseCase: dataLocator(),
+      countryStatisticsUseCase: dataLocator(),
     ),
   );
 }
