@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:glasses/features/pages/service-detail/widgets/prizes/lucky_wheel_dialog.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -104,6 +105,25 @@ class ServicePromotionWidget extends StatelessWidget {
                       dotColor: UIColors.luckyDot,
                       promotionContent:
                           "Mã số trúng thưởng sẽ được quay hàng tháng tại fanpage Facebook: Family Health. Với những phần quà hấp dẫn như: Xe Mecedes Benz C300, Tủ lại Sharp, Máy giặc, Lò vi sóng, Xe máy SH,...",
+                    ),
+                    SizedBox(height: UISizes.height.h12),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: GestureDetector(
+                        onTap: () {
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return LuckyWheelDialog();
+                            },
+                          );
+                        },
+                        child: UIText(
+                          title: 'Tham gia ngay',
+                          titleSize: UISizes.font.sp14,
+                          titleColor: UIColors.blue500,
+                        ),
+                      ),
                     ),
                   ],
                 ),

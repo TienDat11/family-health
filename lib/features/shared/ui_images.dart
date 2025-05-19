@@ -46,4 +46,6 @@ class UIImages {
       "assets/images/statictis_management.png";
   static const String transactionManagement =
       "assets/images/transaction_history.png";
+  static const String belt = "assets/images/belt.png";
+  static const String wheel = "assets/images/wheel.png";
 }
