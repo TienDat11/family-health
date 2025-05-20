@@ -48,4 +48,12 @@ class UIImages {
       "assets/images/transaction_history.png";
   static const String belt = "assets/images/belt.png";
   static const String wheel = "assets/images/wheel.png";
+  // image item lucky wheel
+  static const String helmet = "assets/images/helmet.png";
+  static const String motoSh = "assets/images/moto_sh.png";
+  static const String oto = "assets/images/lamborgini.png";
+  static const String fridge = "assets/images/fridge.png";
+  static const String washingMachine = "assets/images/washing_machine.png";
+  static const String gift = "assets/images/gift.png";
+  static const String tivi = "assets/images/tivi.png";
 }
