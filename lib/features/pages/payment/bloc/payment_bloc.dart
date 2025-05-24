@@ -8,12 +8,15 @@ import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/order_created_entity.dart';
+import 'package:glasses/domain/entities/payment_details_confirm_entity.dart';
 import 'package:glasses/domain/entities/user_bank_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
+import 'package:glasses/domain/usecases/confirm_payment_users_usecases.dart';
+import 'package:glasses/domain/usecases/payment_details_confirm_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/plugins/countries/strings/en.dart';
 import 'package:glasses/shared/constants/constants.dart';
@@ -30,6 +33,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   final StorageRepository localStorage;
   final DeleteItemFromCartUseCase deleteItemFromCart;
   final DeleteComboFromCartUseCase deleteComboFromCart;
+  final ConfirmPaymentUsersUsecases confirmPayment;
+  final PaymentDetailsConfirmUsecases fetchPaymentDetails;
 
   PaymentBloc({
     required this.fetchDefaultAddress,
@@ -38,6 +43,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     required this.localStorage,
     required this.deleteItemFromCart,
     required this.deleteComboFromCart,
+    required this.confirmPayment,
+    required this.fetchPaymentDetails,
   }) : super(PaymentState.initialize()) {
     on<InitialPaymentEvent>(_onInitialPayment);
     on<SelectPaymentAddressEvent>(_onSelectPaymentAddress);
@@ -45,6 +52,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     on<SelectVoucherEvent>(_onSelectVoucher);
     on<RemoveVoucherEvent>(_onRemoveVoucher);
     on<CheckoutPaymentEvent>(_onCheckoutPayment);
+    on<ConfirmPaymentEvent>(_onConfirmPayment);
+    on<FetchPaymentDetailsEvent>(_onFetchPaymentDetails);
   }
 
   FutureOr<void> _onInitialPayment(
@@ -61,6 +70,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         isInitialLoading: false,
       ));
       _calculatePrice(cartEntities: cartEntities, cartVouchers: {}, emit: emit);
+      for (var cart in cartEntities) {
+        LogUtils.d("ID của cart: ${cart.id}");
+      }
     } catch (e) {
       LogUtils.e(e.toString());
       emit(state.copyWith(isInitialLoading: false));
@@ -314,5 +326,33 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       event.onFailure?.call();
     }
     LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onConfirmPayment(
+      ConfirmPaymentEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
+    try {
+      confirmPayment.setParams(event.orderId);
+      await confirmPayment.exec();
+      event.onSuccess?.call();
+    } catch (e) {
+      LogUtils.e("Xác nhận thanh toán thất bại: ${e.toString()}");
+      event.onFailure?.call();
+    }
+  }
+
+  FutureOr<void> _onFetchPaymentDetails(
+      FetchPaymentDetailsEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
+    try {
+      fetchPaymentDetails.setParams(event.orderId);
+      final PaymentDetailsConfirmEntity details = await fetchPaymentDetails.exec();
+      emit(state.copyWith(paymentDetails: details));
+    } catch (e) {
+      LogUtils.e(e.toString());
+      event.onFailure?.call();
+    }
   }
 }
