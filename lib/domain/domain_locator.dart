@@ -9,9 +9,11 @@ import 'package:glasses/domain/usecases/bank_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/complain_usecases.dart';
+import 'package:glasses/domain/usecases/confirm_payment_users_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_voucher_details_usecases.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
+import 'package:glasses/domain/usecases/payment_details_confirm_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/rating_list_usecase.dart';
@@ -480,6 +482,17 @@ void setupDomainLocator() {
   });
   domainLocator.registerFactory<TechnicianStatisticsCountryUsecases>(() {
     return TechnicianStatisticsCountryUsecases(
+      repository: dataLocator(),
+    );
+  });
+  domainLocator.registerFactory<ConfirmPaymentUsersUsecases>(() {
+    return ConfirmPaymentUsersUsecases(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<PaymentDetailsConfirmUsecases>(() {
+    return PaymentDetailsConfirmUsecases(
       repository: dataLocator(),
     );
   });
