@@ -57,7 +57,9 @@ class _WalletListManagementScreenState
             _buildNavigationWidget(
               title: context.cashPayment,
               svgIcon: UISvgs.paymentManagementSvg,
-              onPressed: () {},
+              onPressed: () {
+                context.router.push(const TechnicianCashManagementRoute());
+              },
             ),
           ],
         ),

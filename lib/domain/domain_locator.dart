@@ -322,6 +322,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<GetWaitPaymentTechnicianOrderUseCase>(() {
+    return GetWaitPaymentTechnicianOrderUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<FetchTechnicianOrderDetailUseCase>(() {
     return FetchTechnicianOrderDetailUseCase(
       repository: dataLocator(),
@@ -480,6 +486,12 @@ void setupDomainLocator() {
   });
   domainLocator.registerFactory<TechnicianStatisticsCountryUsecases>(() {
     return TechnicianStatisticsCountryUsecases(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<PostCashTransactionsUseCase>(() {
+    return PostCashTransactionsUseCase(
       repository: dataLocator(),
     );
   });

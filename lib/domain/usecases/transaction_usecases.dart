@@ -1,6 +1,7 @@
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/models/transaction_manipulate_model.dart';
 import 'package:glasses/data/models/transaction_model.dart';
+import 'package:glasses/data/requests/cash_transaction_params.dart';
 import 'package:glasses/data/requests/transaction_params.dart';
 import 'package:glasses/data/requests/user_transaction_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
@@ -55,6 +56,29 @@ class GetHistoryTransactionsUseCase
 
   @override
   void setParams(UserTransactionParams params) {
+    this.params = params;
+  }
+}
+
+class PostCashTransactionsUseCase extends UseCaseParams<
+    CashTransactionManipulateEntity, CashTransactionParams> {
+  final TransactionRepository repository;
+  PostCashTransactionsUseCase({
+    required this.repository,
+  });
+
+  @override
+  Future<CashTransactionManipulateEntity> exec() async {
+    final model = await repository.createCashTransactions(
+      params: params,
+    );
+    return model.toEntity();
+  }
+
+  CashTransactionParams? params;
+
+  @override
+  void setParams(CashTransactionParams params) {
     this.params = params;
   }
 }

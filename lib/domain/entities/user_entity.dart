@@ -1,3 +1,5 @@
+import 'package:glasses/domain/entities/fh_wallet_entity.dart';
+
 class UserEntity {
   final String id;
   final String? code;
@@ -7,6 +9,9 @@ class UserEntity {
   final String? avatar;
   final DateTime createdAt;
   final String? countryCode;
+  final String? address;
+  final String? gender;
+  final FhWalletEntity? wallet;
 
   UserEntity({
     required this.id,
@@ -17,6 +22,9 @@ class UserEntity {
     required this.avatar,
     required this.createdAt,
     this.countryCode,
+    this.gender,
+    this.address,
+    this.wallet,
   });
 }
 

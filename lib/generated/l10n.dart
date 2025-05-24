@@ -5179,6 +5179,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Nam giới`
+  String get male {
+    return Intl.message(
+      'Nam giới',
+      name: 'male',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nữ giới`
+  String get female {
+    return Intl.message(
+      'Nữ giới',
+      name: 'female',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

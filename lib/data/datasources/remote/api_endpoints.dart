@@ -25,6 +25,7 @@ class ApiEndpoints {
   static const String technicians = "/expertise-technicians";
   static const String userOrders = "/orders/users";
   static const String technicianOrders = "/orders/order-technicians";
+  static const String waitPaymentOrders = "/orders/technician";
   static const String updateTechnicianOrders =
       "/orders/order-technician-comfirm";
   static const String orders = "/orders";
@@ -32,7 +33,7 @@ class ApiEndpoints {
   static const String vouchersUsersd = "/vouchers/users";
   static const String vouchers = "/vouchers";
   static const String vouchersVoucherByPoint = "/vouchers/voucher-by-point";
-    static const String vouchersChangeVoucher = "/vouchers/change-voucher";
+  static const String vouchersChangeVoucher = "/vouchers/change-voucher";
   static const String chat = "$api/chats/room";
   // Profile Endpoints
   static const String profile = "/users/me";
@@ -42,6 +43,7 @@ class ApiEndpoints {
   // transaction
   static const String manipulateTransaction =
       "/transaction/manipulate-with-wallet";
+  static const String cashTransaction = "/transaction/cash-payment";
   static const String userTransactions = "/transaction/users";
   static const String disableUsers = "/users/disable";
   static const String accumulate = "/accumulate";
@@ -70,8 +72,10 @@ class ApiEndpoints {
   static const String responses = '/responses';
   static String ratingTechnician = '/ratings/rating-technician';
   static const String technicianStatisticsGender = '/statistics/gender';
-  static const String technicianStatisticsCountWorkHour = '/statistics/count-work-hour';
-  static const String technicianStatisticsCountClient = '/statistics/count-client';
+  static const String technicianStatisticsCountWorkHour =
+      '/statistics/count-work-hour';
+  static const String technicianStatisticsCountClient =
+      '/statistics/count-client';
   static const String technicianStatisticsCountry = '/statistics/country';
   static const String technicianStatisticsWorkHour = '/statistics/work-hour';
 }

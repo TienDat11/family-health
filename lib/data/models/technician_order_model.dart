@@ -10,7 +10,9 @@ import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/data/models/technician_order_package_model.dart';
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
+import 'package:glasses/domain/entities/order_technician_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/shared/constants/constants.dart';
@@ -22,9 +24,13 @@ part 'technician_order_model.g.dart';
 class TechnicianOrderModel with _$TechnicianOrderModel {
   factory TechnicianOrderModel({
     @JsonKey(name: "_id") required String id,
+    @JsonKey(name: "code") required String? technicianOrderCode,
+    @JsonKey(name: "transactionCode") required String? transactionCode,
     @JsonKey(name: "orderServiceTypeId") required String? orderServiceTypeId,
     @JsonKey(name: "orderId") required OrderModel order,
     @JsonKey(name: "technicianStatus") required String technicianStatus,
+    @JsonKey(name: "technicianAmount") required int technicianAmount,
+    @JsonKey(name: "serviceAmount") required int serviceAmount,
     @JsonKey(name: "schedule") required DateTime schedule,
     @JsonKey(name: "serveTime") required String serveTime,
     @JsonKey(name: "technicianId") required TechnicianModel technician,
@@ -47,12 +53,20 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         id: id,
         orderId: order.id,
         orderCode: order.code,
+        technicianOrderCode: technicianOrderCode,
+        transactionCode: transactionCode,
         title: comboModel.combo.name,
         isCashPayment: order.isCashPayment,
+        isPayment: order.isPayment,
         status: OrderStatus.ordered,
         orderDate: order.date,
         schedule: schedule,
         serveTime: serveTime,
+        technicianAmount: technicianAmount,
+        serviceAmount: serviceAmount,
+        client: (order.client?.model != null)
+            ? order.client?.model!.toEntity()
+            : null,
         address: order.address?.toEntity(),
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
@@ -64,12 +78,20 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         id: id,
         orderId: order.id,
         orderCode: order.code,
+        technicianOrderCode: technicianOrderCode,
+        transactionCode: transactionCode,
         title: orderPackage?.package?.name ?? Constants.kEmpty,
         status: OrderStatus.fromValue(technicianStatus),
         orderDate: order.date,
         schedule: schedule,
         serveTime: serveTime,
         isCashPayment: order.isCashPayment,
+        isPayment: order.isPayment,
+        technicianAmount: technicianAmount,
+        serviceAmount: serviceAmount,
+        client: (order.client?.model != null)
+            ? order.client?.model!.toEntity()
+            : null,
         address: order.address?.toEntity(),
         services: orderPackage?.orderServices?.map((e) {
           return OrderPackageServiceEntity(
@@ -81,6 +103,14 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
                     id: e.id,
                     serviceOption: e.serviceType?.toEntity(),
                     quantity: e.quantity,
+                    schedule: schedule,
+                    serveTime: serveTime,
+                    orderTechnicians: [
+                      OrderTechnicianEntity(
+                        id: id,
+                        technician: technician.toListEntity(),
+                      )
+                    ],
                   );
                 })
                 .where((e) => e.id == orderServiceTypeId)
@@ -95,11 +125,14 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
       id: Constants.kEmpty,
       orderId: Constants.kEmpty,
       orderCode: Constants.kEmpty,
+      technicianOrderCode: Constants.kEmpty,
+      transactionCode: Constants.kEmpty,
       title: Constants.kEmpty,
       orderDate: DateTime.now(),
       schedule: DateTime.now(),
       serveTime: "",
       isCashPayment: false,
+      isPayment: false,
       status: OrderStatus.cancelled,
       services: [],
     );

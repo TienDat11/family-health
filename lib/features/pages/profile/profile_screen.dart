@@ -7,6 +7,7 @@ import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/common/fh_wallet_bloc/fh_wallet_bloc.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -361,7 +362,10 @@ class _ProfileScreenState extends State<ProfileScreen>
   void onWithdrawFailure() {}
 
   @override
-  void onLogoutSuccess() {
+  void onLogoutSuccess() async {
+    if (featureLocator.isRegistered<FhWalletBloc>()) {
+      featureLocator.resetLazySingleton<FhWalletBloc>();
+    }
     context.router.replaceAll([const SplashRoute()]);
   }
 

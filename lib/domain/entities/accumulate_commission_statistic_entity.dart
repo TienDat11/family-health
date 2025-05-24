@@ -27,3 +27,20 @@ class AccumulateCommissionStatisticEntity {
     required this.rateClient_250_plus,
   });
 }
+
+AccumulateCommissionStatisticEntity mockAccumulateCommissionStatistic() {
+  return AccumulateCommissionStatisticEntity(
+    amount: 1000000,
+    countStatusSuccess: 120,
+    countStatusProcessing: 15,
+    countStatusFailed: 5,
+    countClient: 80,
+    countTechnician: 40,
+    rateStatusSuccess: 0.85,
+    rateStatusProcessing: 0.10,
+    rateStatusFailed: 0.05,
+    rateClient_1_99: '60%',
+    rateClient_100_249: '30%',
+    rateClient_250_plus: '10%',
+  );
+}

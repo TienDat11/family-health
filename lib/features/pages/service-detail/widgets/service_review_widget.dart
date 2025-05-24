@@ -140,9 +140,7 @@ class CustomerReviewItem extends StatelessWidget {
       mainAxisSize: MainAxisSize.max,
       children: [
         BorderImage.network(
-          url: (rating.client.avatar.isNullOrEmpty)
-              ? null
-              : "${RemoteConfig().kBaseURL}/${rating.client.avatar}",
+          url: rating.client?.avatar,
           widthImage: UISizes.square.r40,
           heightImage: UISizes.square.r40,
           borderRadius: UISizes.square.r20,
@@ -156,7 +154,7 @@ class CustomerReviewItem extends StatelessWidget {
                 children: [
                   Expanded(
                     child: UIText(
-                      title: rating.client.username,
+                      title: rating.client?.username ?? '',
                       titleColor: UIColors.text,
                       fontWeight: FontWeight.w600,
                       titleSize: UISizes.font.sp14,

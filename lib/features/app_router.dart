@@ -4,6 +4,7 @@ import 'package:glasses/features/techpages/complains/technician_complain_managem
 import 'package:glasses/features/techpages/review_details/technician_review_detail_screen.dart';
 import 'package:glasses/features/techpages/reviews/technician_review_management_screen.dart';
 import 'package:glasses/features/techpages/statistics/technician_statistics_screen.dart';
+import 'package:glasses/features/techpages/wait_payment_orders/wait_payment_order_list_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -188,12 +189,36 @@ class AppRouter extends RootStackRouter {
         path: '/technician-transactions',
       ),
       AutoRoute(
+        page: TechnicianCashTransactionRoute.page,
+        path: '/technician-cash-transactions',
+      ),
+      AutoRoute(
         page: TechnicianStatisticRoute.page,
         path: '/statistic',
       ),
       AutoRoute(
         page: TechnicianAddCartRoute.page,
         path: '/add-new-card',
+      ),
+      AutoRoute(
+        page: TechnicianCashManagementRoute.page,
+        path: '/tech-cash-management',
+      ),
+      AutoRoute(
+        page: WaitPaymentOrderListRoute.page,
+        path: '/wait-payment-order-list',
+      ),
+      AutoRoute(
+        page: WaitPaymentOrderDetailRoute.page,
+        path: '/wait-payment-order-detail',
+      ),
+      AutoRoute(
+        page: WaitPaymentOrderPaymentRoute.page,
+        path: '/wait-payment-order-payment',
+      ),
+      AutoRoute(
+        page: WaitPaymentWithdrawSuccessRoute.page,
+        path: '/wait-payment-withdraw-success',
       ),
     ];
   }

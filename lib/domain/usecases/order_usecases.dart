@@ -1,6 +1,7 @@
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/technician_order_model.dart';
+import 'package:glasses/data/requests/wait_payment_order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
@@ -226,5 +227,30 @@ class CancelOrderUseCase extends UseCase {
     this.orderId = orderId;
     this.reason = reason;
     this.description = description;
+  }
+}
+
+class GetWaitPaymentTechnicianOrderUseCase
+    extends UseCaseParams<List<TechnicianOrderEntity>, WaitPaymentOrderParams> {
+  WaitPaymentOrderParams? params;
+
+  final OrderRepository repository;
+
+  GetWaitPaymentTechnicianOrderUseCase({
+    required this.repository,
+  });
+
+  @override
+  Future<List<TechnicianOrderEntity>> exec() async {
+    final ApiListResponse<TechnicianOrderModel> results =
+        await repository.getWaitPaymentOrders(
+      params: params,
+    );
+    return results.items.map((e) => e.toListEntity()).toList();
+  }
+
+  @override
+  void setParams(WaitPaymentOrderParams params) {
+    this.params = params;
   }
 }

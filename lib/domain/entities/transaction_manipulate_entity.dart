@@ -17,3 +17,19 @@ class TransactionManipulateEntity {
     this.bank,
   });
 }
+
+class CashTransactionManipulateEntity {
+  final String code;
+  final DateTime date;
+  final String title;
+  final String message;
+  final int amount;
+
+  CashTransactionManipulateEntity({
+    required this.code,
+    required this.date,
+    required this.title,
+    required this.message,
+    required this.amount,
+  });
+}

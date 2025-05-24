@@ -1,17 +1,27 @@
 part of 'payment_method_item_widget.dart';
 
-class PaymentMethodWallet extends StatelessWidget {
+class PaymentMethodWallet extends StatefulWidget {
   final bool? isSelected;
   final OnRadioButtonChanged? onChanged;
+  final FhWalletEntity? entity;
+
   const PaymentMethodWallet({
     super.key,
     this.isSelected,
     this.onChanged,
+    this.entity,
   });
 
   @override
+  State<PaymentMethodWallet> createState() => _PaymentMethodWalletState();
+}
+
+class _PaymentMethodWalletState extends State<PaymentMethodWallet> {
+  bool _isBalanceVisible = false;
+
+  @override
   Widget build(BuildContext context) {
-    if (isSelected == null) {
+    if (widget.isSelected == null) {
       return Row(
         children: [
           Image.asset(UIImages.wallet),
@@ -36,17 +46,53 @@ class PaymentMethodWallet extends StatelessWidget {
                       titleSize: UISizes.font.sp14,
                     ),
                     SizedBox(width: UISizes.square.r8),
-                    UIText(
-                      title: context.vnd("650.000"),
-                      titleColor: UIColors.green500,
-                      fontWeight: FontWeight.w600,
-                      titleSize: UISizes.font.sp14,
+                    BlocSelector<FhWalletBloc, FhWalletState, FhWalletEntity?>(
+                      selector: (state) => state.entity,
+                      builder: (_, entity) {
+                        if (!_isBalanceVisible) {
+                          return UIText(
+                            title: context.vnd("*******"),
+                            titleColor: UIColors.green500,
+                            fontWeight: FontWeight.w600,
+                            titleSize: UISizes.font.sp14,
+                          );
+                        }
+                        if (entity == null) {
+                          return UIText(
+                            title: context.vnd(MoneyUtils.getServiceMoney(
+                              price: 0,
+                              discount: 0,
+                            )),
+                            titleColor: UIColors.green500,
+                            fontWeight: FontWeight.w600,
+                            titleSize: UISizes.font.sp14,
+                          );
+                        }
+                        return UIText(
+                          title: context.vnd(MoneyUtils.getServiceMoney(
+                            price: entity.amount,
+                            discount: 0,
+                          )),
+                          titleColor: UIColors.green500,
+                          fontWeight: FontWeight.w600,
+                          titleSize: UISizes.font.sp14,
+                        );
+                      },
                     ),
                     SizedBox(width: UISizes.square.r8),
-                    SizedBox(
-                      height: UISizes.square.r20,
-                      width: UISizes.square.r20,
-                      child: SvgPicture.asset(UISvgs.eyeOffSvg),
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _isBalanceVisible = !_isBalanceVisible;
+                        });
+                      },
+                      child: SizedBox(
+                        height: UISizes.square.r20,
+                        width: UISizes.square.r20,
+                        child: SvgPicture.asset(_isBalanceVisible
+                            ? UISvgs.eyeOnSvg
+                            : UISvgs.eyeOffSvg),
+                      ),
                     ),
                   ],
                 ),
@@ -66,7 +112,8 @@ class PaymentMethodWallet extends StatelessWidget {
       padding: EdgeInsets.all(UISizes.square.r16),
       child: Row(
         children: [
-          UIRadioButton(isSelected: isSelected!, onChanged: onChanged),
+          UIRadioButton(
+              isSelected: widget.isSelected!, onChanged: widget.onChanged),
           SizedBox(width: UISizes.square.r12),
           Image.asset(UIImages.wallet),
           SizedBox(width: UISizes.square.r12),

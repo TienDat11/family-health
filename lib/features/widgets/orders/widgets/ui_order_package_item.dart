@@ -11,11 +11,15 @@ import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
 class UIOrderPackageItem extends StatelessWidget {
+  final bool? hasPayment;
   final OrderPackageServiceEntity entity;
+  final Function(OrderServiceTypeEntity)? onServiceItemPressed;
 
   const UIOrderPackageItem({
     super.key,
     required this.entity,
+    this.onServiceItemPressed,
+    this.hasPayment,
   });
 
   @override
@@ -29,124 +33,164 @@ class UIOrderPackageItem extends StatelessWidget {
       },
       itemBuilder: (_, idx) {
         final serviceType = entity.serviceTypes.elementAt(idx);
-        return Row(
-          children: [
-            BorderImage.network(
-              url: entity.service?.thumbnail,
-              widthImage: UISizes.square.r100,
-              heightImage: UISizes.square.r100,
-              borderRadius: UISizes.square.r8,
-            ),
-            SizedBox(width: UISizes.square.r12),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: UISizes.square.r4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    UIText(
-                      title: (entity.service?.title ?? Constants.kEmpty)
-                          .toUpperCase(),
-                      maxLines: 2,
-                      fontWeight: FontWeight.w600,
-                      titleSize: UISizes.font.sp14,
-                      titleColor: UIColors.text,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    SizedBox(height: UISizes.height.h12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            UIText(
-                              title: serviceType.serviceOption?.title ??
-                                  Constants.kEmpty,
-                              titleColor: UIColors.title,
-                              titleSize: UISizes.font.sp12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            SizedBox(width: UISizes.square.r8),
-                            UIText(
-                              title: context
-                                  .quantityFormatted(serviceType.quantity),
-                              titleColor: UIColors.title,
-                              titleSize: UISizes.font.sp12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            SizedBox(width: UISizes.square.r8),
-                            UIText(
-                              title: context.vnd(MoneyUtils.getServiceMoney(
-                                price: serviceType.serviceOption?.price ?? 0,
-                                discount:
-                                    serviceType.serviceOption?.discount ?? 0,
-                              )),
-                              titleColor: UIColors.primaryColor,
-                              titleSize: UISizes.font.sp12,
+        return GestureDetector(
+          onTap: () {
+            if (onServiceItemPressed != null) {
+              onServiceItemPressed?.call(serviceType);
+            }
+          },
+          child: Row(
+            children: [
+              BorderImage.network(
+                url: entity.service?.thumbnail,
+                widthImage: UISizes.square.r100,
+                heightImage: UISizes.square.r100,
+                borderRadius: UISizes.square.r8,
+              ),
+              SizedBox(width: UISizes.square.r12),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: UISizes.square.r4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: UIText(
+                              title: (entity.service?.title ?? Constants.kEmpty)
+                                  .toUpperCase(),
+                              maxLines: 2,
                               fontWeight: FontWeight.w600,
+                              titleSize: UISizes.font.sp14,
+                              titleColor: UIColors.text,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          if (hasPayment != null) ...[
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: UISizes.height.h4,
+                                horizontal: UISizes.width.w8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: (hasPayment == true)
+                                    ? UIColors.green50
+                                    : UIColors.blue50,
+                                borderRadius: BorderRadius.circular(
+                                  UISizes.square.r8,
+                                ),
+                              ),
+                              child: UIText(
+                                title: (hasPayment == true)
+                                    ? "Đã thanh toán"
+                                    : "Chờ thanh toán",
+                                fontWeight: FontWeight.w500,
+                                titleSize: UISizes.font.sp12,
+                                titleColor: (hasPayment == true)
+                                    ? UIColors.green500
+                                    : UIColors.blue500,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ]
+                        ],
+                      ),
+                      SizedBox(height: UISizes.height.h12),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              UIText(
+                                title: serviceType.serviceOption?.title ??
+                                    Constants.kEmpty,
+                                titleColor: UIColors.title,
+                                titleSize: UISizes.font.sp12,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              SizedBox(width: UISizes.square.r8),
+                              UIText(
+                                title: context
+                                    .quantityFormatted(serviceType.quantity),
+                                titleColor: UIColors.title,
+                                titleSize: UISizes.font.sp12,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              SizedBox(width: UISizes.square.r8),
+                              UIText(
+                                title: context.vnd(MoneyUtils.getServiceMoney(
+                                  price: serviceType.serviceOption?.price ?? 0,
+                                  discount:
+                                      serviceType.serviceOption?.discount ?? 0,
+                                )),
+                                titleColor: UIColors.primaryColor,
+                                titleSize: UISizes.font.sp12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ],
+                          ),
+                          if (serviceType.schedule != null &&
+                              serviceType.serveTime != null) ...[
+                            SizedBox(height: UISizes.square.r8),
+                            UIText(
+                              title: context.serveTimeFormatted(
+                                DatetimeUtils.serveTime(
+                                  schedule: serviceType.schedule!,
+                                  serveTime: serviceType.serveTime!,
+                                  durationMinutes: serviceType
+                                          .serviceOption?.title
+                                          .extractNumber() ??
+                                      0,
+                                ),
+                                DatetimeUtils.toDate(serviceType.schedule!),
+                              ),
+                              titleColor: UIColors.title,
+                              titleSize: UISizes.font.sp12,
+                              fontWeight: FontWeight.w500,
                             ),
                           ],
-                        ),
-                        if (serviceType.schedule != null &&
-                            serviceType.serveTime != null) ...[
                           SizedBox(height: UISizes.square.r8),
-                          UIText(
-                            title: context.serveTimeFormatted(
-                              DatetimeUtils.serveTime(
-                                schedule: serviceType.schedule!,
-                                serveTime: serviceType.serveTime!,
-                                durationMinutes: serviceType
-                                        .serviceOption?.title
-                                        .extractNumber() ??
-                                    0,
-                              ),
-                              DatetimeUtils.toDate(serviceType.schedule!),
-                            ),
-                            titleColor: UIColors.title,
-                            titleSize: UISizes.font.sp12,
-                            fontWeight: FontWeight.w500,
+                          ListView.separated(
+                            shrinkWrap: true,
+                            padding: EdgeInsets.zero,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (_, idx) {
+                              final orderTechnician =
+                                  serviceType.orderTechnicians.elementAt(idx);
+                              return Row(
+                                children: [
+                                  BorderImage.network(
+                                    url: orderTechnician.technician?.thumbnail,
+                                    widthImage: UISizes.square.r16,
+                                    heightImage: UISizes.square.r16,
+                                    borderRadius: UISizes.square.r2,
+                                  ),
+                                  SizedBox(width: UISizes.width.w8),
+                                  UIText(
+                                    title: orderTechnician.technician?.name ??
+                                        Constants.kEmpty,
+                                    titleColor: UIColors.title,
+                                    titleSize: UISizes.font.sp12,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ],
+                              );
+                            },
+                            separatorBuilder: (_, __) {
+                              return SizedBox(height: UISizes.height.h2);
+                            },
+                            itemCount: serviceType.orderTechnicians.length,
                           ),
                         ],
-                        SizedBox(height: UISizes.square.r8),
-                        ListView.separated(
-                          shrinkWrap: true,
-                          padding: EdgeInsets.zero,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (_, idx) {
-                            final orderTechnician =
-                                serviceType.orderTechnicians.elementAt(idx);
-                            return Row(
-                              children: [
-                                BorderImage.network(
-                                  url: orderTechnician.technician?.thumbnail,
-                                  widthImage: UISizes.square.r16,
-                                  heightImage: UISizes.square.r16,
-                                  borderRadius: UISizes.square.r2,
-                                ),
-                                SizedBox(width: UISizes.width.w8),
-                                UIText(
-                                  title: orderTechnician.technician?.name ??
-                                      Constants.kEmpty,
-                                  titleColor: UIColors.title,
-                                  titleSize: UISizes.font.sp12,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ],
-                            );
-                          },
-                          separatorBuilder: (_, __) {
-                            return SizedBox(height: UISizes.height.h2);
-                          },
-                          itemCount: serviceType.orderTechnicians.length,
-                        ),
-                      ],
-                    ),
-                  ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            )
-          ],
+              )
+            ],
+          ),
         );
       },
       itemCount: entity.serviceTypes.length,

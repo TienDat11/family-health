@@ -3,6 +3,7 @@ import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/domain_locator.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/rating_usecases.dart';
+import 'package:glasses/features/common/fh_wallet_bloc/fh_wallet_bloc.dart';
 import 'package:glasses/features/common/languages/language_bloc.dart';
 import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
@@ -45,6 +46,11 @@ import 'package:glasses/features/techpages/statistics/bloc/technician_statistics
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
+import 'package:glasses/features/techpages/wait_payment_orders/bloc/wait_payment_order_bloc.dart';
+import 'package:glasses/features/techpages/wait_payment_orders/detail_bloc/wait_payment_detail_order_bloc.dart';
+import 'package:glasses/features/techpages/wait_payment_orders/payment_bloc/wait_payment_bloc.dart';
+import 'package:glasses/features/techpages/wallets/cash/bloc/technician_cash_management_bloc.dart';
+import 'package:glasses/features/techpages/wallets/cash_transactions/bloc/technician_cash_transaction_bloc.dart';
 import 'package:glasses/features/techpages/wallets/commission/bloc/wallet_commission_bloc.dart';
 import 'package:glasses/features/techpages/wallets/customer/bloc/wallet_commission_customer_bloc.dart';
 import 'package:glasses/features/techpages/wallets/family/bloc/family_wallet_management_bloc.dart';
@@ -76,7 +82,7 @@ void setupFeatureLocator() {
     );
   });
 
-  featureLocator.registerFactory<TechnicianHomeBloc>(
+  featureLocator.registerCachedFactory<TechnicianHomeBloc>(
     () => TechnicianHomeBloc(
       fetchOrders: domainLocator(),
       fetchProfile: domainLocator(),
@@ -413,5 +419,40 @@ void setupFeatureLocator() {
       orderStatisticsUseCase: dataLocator(),
       countryStatisticsUseCase: dataLocator(),
     ),
+  );
+
+  featureLocator.registerFactory<TechnicianCashManagementBloc>(
+    () => TechnicianCashManagementBloc(
+      fetchUserBanks: dataLocator(),
+    ),
+  );
+
+  featureLocator.registerCachedFactory<WaitPaymentOrderBloc>(
+    () => WaitPaymentOrderBloc(
+      fetchOrders: domainLocator(),
+      storage: dataLocator(),
+    ),
+  );
+
+  featureLocator.registerCachedFactory<TechnicianCashTransactionBloc>(
+    () => TechnicianCashTransactionBloc(
+      fetchTransactions: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<WaitPaymentDetailOrderBloc>(
+    () => WaitPaymentDetailOrderBloc(
+      fetchOrder: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<WaitPaymentBloc>(
+    () => WaitPaymentBloc(
+      createCashTransactions: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerLazySingleton<FhWalletBloc>(
+    () => FhWalletBloc(),
   );
 }

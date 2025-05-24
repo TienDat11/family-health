@@ -1,5 +1,10 @@
 import 'package:glasses/domain/entities/user_bank_entity.dart';
 
+enum WalletType {
+  viFH,
+  viHoaHong,
+}
+
 enum TransactionType {
   napTienViFH,
   rutTienViFH,

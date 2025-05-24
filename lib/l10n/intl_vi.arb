@@ -560,5 +560,7 @@
   "issuesImage": "Hình ảnh vấn đề",
   "reason": "Vấn đề gặp phải",
   "starEvaluation": "Sao đánh giá",
-  "hide": "Ẩn bớt"
+  "hide": "Ẩn bớt",
+  "male": "Nam giới",
+  "female": "Nữ giới"
 }
