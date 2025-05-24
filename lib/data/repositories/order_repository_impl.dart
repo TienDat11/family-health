@@ -182,13 +182,13 @@ class OrderRepositoryImpl extends OrderRepository {
   }
 
   @override
-  Future<void>submitConfirmUser(String orderId) async {
+  Future<void> submitConfirmUser(String orderId) async {
     LogUtils.methodIn(message: """
 {
   "orderId": $orderId,
 }
 """);
-    client.patch('${ApiEndpoints.ordersUsersConfirm}/$orderId}');
+    await client.patch('${ApiEndpoints.ordersUsersConfirm}/$orderId');
   }
 
   @override
@@ -200,7 +200,8 @@ class OrderRepositoryImpl extends OrderRepository {
 """);
     final response = await client.get('${ApiEndpoints.orders}/$orderId');
     LogUtils.d('Response data order details: ${response.data}');
-    PaymentDetailsConfirmEntity data = PaymentDetailsConfirmModel.fromJson(response.data).toEntity();
+    PaymentDetailsConfirmEntity data =
+        PaymentDetailsConfirmModel.fromJson(response.data).toEntity();
     return data;
   }
 }

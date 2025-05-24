@@ -20,6 +20,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class PayForOrderScreen extends StatefulWidget {
@@ -243,7 +244,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                       UIText(
                         title: context.vnd(MoneyUtils.getServiceMoney(
                           price: paymentDetails.totalPrice,
-                          discount: (widget.method == PaymentMethod.cash) ? 80 : 0,
+                          discount: 0,
                         )),
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -303,10 +304,26 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                             onPressed: () {
                               _bloc.add(ConfirmPaymentEvent(
                                 orderId: widget.entity.id,
-                                onSuccess: null,
+                                onSuccess: () {
+                                  context.router.replaceAll([
+                                    PaymentSuccessRoute(
+                                      entity: widget.entity,
+                                    )
+                                  ]);
+                                  ToastUtils.show(
+                                    context,
+                                    title: "Thanh toán thành công",
+                                    message:
+                                        "Bạn đã thanh toán thành công, hệ thống sẽ kiểm tra và xác nhận đơn hàng.",
+                                    bgColor: UIColors.green300,
+                                    prColor: UIColors.green500,
+                                  );
+                                },
                                 onFailure: () {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('Xác nhận thanh toán thất bại. Vui lòng thử lại.')),
+                                  ToastUtils.show(
+                                    context,
+                                    message:
+                                        "Xác nhận thanh toán thất bại. Vui lòng thử lại.",
                                   );
                                 },
                               ));
