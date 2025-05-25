@@ -225,6 +225,10 @@ class AppRouter extends RootStackRouter {
         page: WalletCommissionTransactionRoute.page,
         path: '/tech-commission-transaction',
       ),
+      AutoRoute(
+        page: WalletFamilyTransactionRoute.page,
+        path: '/tech-fhwallet-transaction',
+      ),
     ];
   }
 

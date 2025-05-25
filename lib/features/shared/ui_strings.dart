@@ -779,6 +779,7 @@ extension AppTexts on BuildContext {
       S.of(this).withdrawHistoryTransactions;
   String get receiveHistoryTransactions =>
       S.of(this).receiveHistoryTransactions;
+  String get paidHistoryTransactions => S.of(this).paidHistoryTransactions;
   String get withdraw => S.of(this).withdraw;
   String get deposit => S.of(this).deposit;
   String get receive => S.of(this).receive;

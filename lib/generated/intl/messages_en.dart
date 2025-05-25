@@ -569,6 +569,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Package not selected"),
         "packageTitle": m18,
         "paid": MessageLookupByLibrary.simpleMessage("Paid"),
+        "paidHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Thanh toán"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "passwordChangedSuccessfully": MessageLookupByLibrary.simpleMessage(
             "Your password has been changed successfully!"),

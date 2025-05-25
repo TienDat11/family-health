@@ -568,6 +568,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Chưa chọn gói"),
         "packageTitle": m18,
         "paid": MessageLookupByLibrary.simpleMessage("Đã thanh toán"),
+        "paidHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Thanh toán"),
         "password": MessageLookupByLibrary.simpleMessage("Mật khẩu"),
         "passwordChangedSuccessfully": MessageLookupByLibrary.simpleMessage(
             "Mật khẩu của bạn đã được thay đổi thành công!"),

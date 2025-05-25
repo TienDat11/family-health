@@ -5000,6 +5000,16 @@ class S {
     );
   }
 
+  /// `Thanh toán`
+  String get paidHistoryTransactions {
+    return Intl.message(
+      'Thanh toán',
+      name: 'paidHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Thanh toán dịch vụ`
   String get withdraw {
     return Intl.message(

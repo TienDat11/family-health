@@ -55,6 +55,7 @@ import 'package:glasses/features/techpages/wallets/commission/bloc/wallet_commis
 import 'package:glasses/features/techpages/wallets/commission/transaction_bloc/wallet_commission_transaction_bloc.dart';
 import 'package:glasses/features/techpages/wallets/customer/bloc/wallet_commission_customer_bloc.dart';
 import 'package:glasses/features/techpages/wallets/family/bloc/family_wallet_management_bloc.dart';
+import 'package:glasses/features/techpages/wallets/family/transaction_bloc/wallet_family_transaction_bloc.dart';
 import 'package:glasses/features/techpages/wallets/technician/bloc/wallet_commission_technician_bloc.dart';
 import 'package:glasses/features/techpages/wallets/transactions/bloc/technician_history_transaction_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
@@ -464,6 +465,11 @@ void setupFeatureLocator() {
   );
   featureLocator.registerFactory<WalletCommissionTransactionBloc>(
     () => WalletCommissionTransactionBloc(
+      fetchTransactions: domainLocator(),
+    ),
+  );
+  featureLocator.registerFactory<WalletFamilyTransactionBloc>(
+    () => WalletFamilyTransactionBloc(
       fetchTransactions: domainLocator(),
     ),
   );

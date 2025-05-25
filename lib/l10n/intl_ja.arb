@@ -544,6 +544,7 @@
   "depositHistoryTransactions": "Nạp tiền",
   "withdrawHistoryTransactions": "Rút tiền",
   "receiveHistoryTransactions": "Nhận tiền",
+  "paidHistoryTransactions": "Thanh toán",
   "withdraw": "Thanh toán dịch vụ",
   "deposit": "Nạp tiền vào ví",
   "receive": "Nhận tiền hoa hồng",

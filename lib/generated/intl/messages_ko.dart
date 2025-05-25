@@ -487,6 +487,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("패키지가 선택되지 않았습니다"),
         "packageTitle": m18,
         "paid": MessageLookupByLibrary.simpleMessage("결제 완료"),
+        "paidHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Thanh toán"),
         "password": MessageLookupByLibrary.simpleMessage("비밀번호"),
         "passwordChangedSuccessfully":
             MessageLookupByLibrary.simpleMessage("비밀번호가 성공적으로 변경되었습니다!"),

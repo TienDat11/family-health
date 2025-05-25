@@ -118,11 +118,14 @@ class _TabBarWidgetState<T> extends State<TabBarWidget> {
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
         itemBuilder: (BuildContext context, int index) {
-          return TabItem<T>(
-            key: _itemKeys[index],
-            value: widget.tabItems[index],
-            isSelected: widget.tabItems[index] == widget.selected,
-            onChanged: widget.onChanged,
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w8),
+            child: TabItem<T>(
+              key: _itemKeys[index],
+              value: widget.tabItems[index],
+              isSelected: widget.tabItems[index] == widget.selected,
+              onChanged: widget.onChanged,
+            ),
           );
         },
         itemCount: widget.tabItems.length,

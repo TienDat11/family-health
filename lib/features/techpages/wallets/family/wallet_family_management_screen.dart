@@ -182,8 +182,7 @@ class _WalletFamilyManagementScreenState
           Flexible(
             child: UIOutlinedButton(
               onPressed: () {
-                context.router
-                    .push(const TechnicianTransactionManagementRoute());
+                context.router.push(const WalletFamilyTransactionRoute());
               },
               style: AppButtonStyle.primaryOutlineButtonStyle,
               isFullWidth: true,
