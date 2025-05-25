@@ -147,6 +147,8 @@ extension AppTexts on BuildContext {
   String get dontWannaUseService => S.of(this).dontWannaUseService;
   String get changeCoupon => S.of(this).changeCoupon;
   String get other => S.of(this).other;
+  String get male => S.of(this).male;
+  String get female => S.of(this).female;
   String get reasonDetail => S.of(this).reasonDetail;
   String get cancelOrderSucceed => S.of(this).cancelOrderSucceed;
   String get pay => S.of(this).pay;

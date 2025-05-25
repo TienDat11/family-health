@@ -346,6 +346,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Family Health 지갑"),
         "familyHealthWalletBalance":
             MessageLookupByLibrary.simpleMessage("패밀리 헬스 지갑 잔액"),
+        "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
         "filter": MessageLookupByLibrary.simpleMessage("필터"),
         "filterBy": MessageLookupByLibrary.simpleMessage("필터 기준"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("비밀번호를 잊으셨나요?"),
@@ -405,6 +406,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "luckyNumberManagement":
             MessageLookupByLibrary.simpleMessage("행운 번호 관리"),
         "luckySpinCount": MessageLookupByLibrary.simpleMessage("행운의 룰렛 횟수"),
+        "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
         "massage": MessageLookupByLibrary.simpleMessage("마사지"),
         "massageTechnician": MessageLookupByLibrary.simpleMessage("마사지 테크니션"),
         "messages": MessageLookupByLibrary.simpleMessage("메시지"),

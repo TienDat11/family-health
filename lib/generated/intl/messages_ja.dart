@@ -354,6 +354,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレット"),
         "familyHealthWalletBalance":
             MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレット残高"),
+        "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
         "filter": MessageLookupByLibrary.simpleMessage("フィルター"),
         "filterBy": MessageLookupByLibrary.simpleMessage("フィルター"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),
@@ -414,6 +415,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "luckyNumberManagement":
             MessageLookupByLibrary.simpleMessage("ラッキーナンバー管理"),
         "luckySpinCount": MessageLookupByLibrary.simpleMessage("ラッキースピン回数"),
+        "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
         "massage": MessageLookupByLibrary.simpleMessage("マッサージ"),
         "massageTechnician": MessageLookupByLibrary.simpleMessage("マッサージ技術者"),
         "messages": MessageLookupByLibrary.simpleMessage("メッセージ"),

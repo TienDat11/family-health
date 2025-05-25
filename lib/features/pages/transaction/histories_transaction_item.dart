@@ -6,6 +6,7 @@ import 'package:glasses/features/pages/transaction/histories_transaction_dialog_
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 import 'histories_transaction_extensions.dart';
 
 class HistoriesTransactionItem extends StatelessWidget {
@@ -28,6 +29,7 @@ class HistoriesTransactionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    LogUtils.d("stauts::: $status");
     return GestureDetector(
       // onTap: () => HistoriesTransactionDialog(
       //     time: time,
@@ -42,32 +44,37 @@ class HistoriesTransactionItem extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  width: 36,
-                  height: 30,
-                  alignment: Alignment.centerLeft,
-                  child: SvgPicture.asset(type.icon, width: 24, height: 24),
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    UIText(
-                      title: title,
-                      titleColor: UIColors.text,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w600,
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 36,
+                    height: 30,
+                    alignment: Alignment.centerLeft,
+                    child: SvgPicture.asset(type.icon, width: 24, height: 24),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        UIText(
+                          title: title,
+                          titleColor: UIColors.text,
+                          titleSize: UISizes.font.sp14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        SizedBox(height: UISizes.height.h8),
+                        UIText(
+                          title: time,
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp12,
+                        ),
+                      ],
                     ),
-                    UIText(
-                      title: time,
-                      titleColor: UIColors.title,
-                      titleSize: UISizes.font.sp12,
-                    ),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,

@@ -3,6 +3,7 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/combo_model.dart';
+import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/requests/service_params.dart';
@@ -18,6 +19,8 @@ import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/utils/package_utils.dart';
+import 'package:glasses/features/common/fh_wallet_bloc/fh_wallet_bloc.dart';
+import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
@@ -64,6 +67,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       List<ComboListEntity> combos = [];
       if (!storageRepository.getAccessToken().isNullOrEmpty) {
         profile = await fetchProfile.exec();
+        featureLocator.get<FhWalletBloc>().add(UpdateFhWalletEvent(
+              entity: profile.wallet?.model?.toEntity(),
+            ));
         fetchReferralCode.setParams(profile.id);
         accumulate = await fetchReferralCode.exec();
         technicians = await fetchTechnicians.exec();

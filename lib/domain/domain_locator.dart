@@ -1,7 +1,5 @@
 import 'package:get_it/get_it.dart';
 import 'package:glasses/data/data_locator.dart';
-import 'package:glasses/data/repositories/rating_repository_impl.dart';
-import 'package:glasses/domain/repositories/rating_repository.dart';
 import 'package:glasses/domain/usecases/accumulate_usecases.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
@@ -29,8 +27,6 @@ import 'package:glasses/domain/usecases/technician_statistics_count_work_hour_us
 import 'package:glasses/domain/usecases/technician_statistics_country_usecases.dart';
 import 'package:glasses/domain/usecases/technician_statistics_order_usecases.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
-import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart'
-    as fetch_detail;
 
 final domainLocator = GetIt.instance;
 void setupDomainLocator() {
@@ -324,6 +320,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<GetWaitPaymentTechnicianOrderUseCase>(() {
+    return GetWaitPaymentTechnicianOrderUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<FetchTechnicianOrderDetailUseCase>(() {
     return FetchTechnicianOrderDetailUseCase(
       repository: dataLocator(),
@@ -485,8 +487,22 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+
+  domainLocator.registerFactory<PostCashTransactionsUseCase>(() {
+    return PostCashTransactionsUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<ConfirmPaymentUsersUsecases>(() {
     return ConfirmPaymentUsersUsecases(
+      repository: dataLocator(),
+    );
+  });
+
+  /// statistics
+  domainLocator.registerFactory<TechnicianStatisticsTransactionUseCases>(() {
+    return TechnicianStatisticsTransactionUseCases(
       repository: dataLocator(),
     );
   });

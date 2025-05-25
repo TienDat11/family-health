@@ -25,6 +25,7 @@ class ApiEndpoints {
   static const String technicians = "/expertise-technicians";
   static const String userOrders = "/orders/users";
   static const String technicianOrders = "/orders/order-technicians";
+  static const String waitPaymentOrders = "/orders/technician";
   static const String updateTechnicianOrders =
       "/orders/order-technician-comfirm";
   static const String orders = "/orders";
@@ -42,6 +43,7 @@ class ApiEndpoints {
   // transaction
   static const String manipulateTransaction =
       "/transaction/manipulate-with-wallet";
+  static const String cashTransaction = "/transaction/cash-payment";
   static const String userTransactions = "/transaction/users";
   static const String disableUsers = "/users/disable";
   static const String accumulate = "/accumulate";
@@ -76,5 +78,7 @@ class ApiEndpoints {
       '/statistics/count-client';
   static const String technicianStatisticsCountry = '/statistics/country';
   static const String technicianStatisticsWorkHour = '/statistics/work-hour';
+  static const String technicianStatisticsTransaction =
+      '/statistics/chart/wallet-fh-transaction';
   static const String ordersUsersConfirm = "/orders/users/confirm-order";
 }

@@ -1,6 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 
+mixin Localizable {
+  String localized(BuildContext context);
+}
+
 enum TechnicianImageType {
   anhCaNhan("anhCaNhan"),
   anhCccd("anhCaNhan");
@@ -28,17 +32,39 @@ enum UserType {
   }
 }
 
-enum Gender { male, female, other }
+enum Gender with Localizable {
+  male,
+  female,
+  other;
+
+  static Gender parse(String? s) {
+    if (s == male.name) {
+      return Gender.male;
+    }
+    if (s == female.name) {
+      return Gender.female;
+    }
+    return Gender.other;
+  }
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case Gender.male:
+        return context.male;
+      case Gender.female:
+        return context.female;
+      case Gender.other:
+        return context.other;
+    }
+  }
+}
 
 class GenderModel {
   String data;
   String display;
 
   GenderModel({required this.data, required this.display});
-}
-
-mixin Localizable {
-  String localized(BuildContext context);
 }
 
 enum TechnicianMode with Localizable {
@@ -72,6 +98,45 @@ enum TechnicianTransactionTab with Localizable {
       case TechnicianTransactionTab.withdrawHistoryTransactions:
         return context.withdrawHistoryTransactions;
       case TechnicianTransactionTab.receiveHistoryTransactions:
+        return context.receiveHistoryTransactions;
+    }
+  }
+}
+
+enum TechnicianCashTransactionTab with Localizable {
+  all,
+  completed,
+  progressing,
+  failed;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case TechnicianCashTransactionTab.all:
+        return context.all;
+      case TechnicianCashTransactionTab.completed:
+        return context.completed;
+      case TechnicianCashTransactionTab.progressing:
+        return context.processing;
+      case TechnicianCashTransactionTab.failed:
+        return context.failed;
+    }
+  }
+}
+
+enum TechnicianCommissionTransactionTab with Localizable {
+  all,
+  withdraw,
+  received;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case TechnicianCommissionTransactionTab.all:
+        return context.all;
+      case TechnicianCommissionTransactionTab.withdraw:
+        return context.withdrawHistoryTransactions;
+      case TechnicianCommissionTransactionTab.received:
         return context.receiveHistoryTransactions;
     }
   }

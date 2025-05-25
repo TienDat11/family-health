@@ -5,6 +5,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:glasses/app_flavor_config.dart';
 import 'package:glasses/application.dart';
 import 'package:glasses/features/common/languages/language_bloc.dart';
+import 'package:glasses/features/common/fh_wallet_bloc/fh_wallet_bloc.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/firebase_options.dart';
 import 'package:glasses/setup_locator.dart';
@@ -42,10 +43,15 @@ Future<void> main() async {
   }
 
   late LanguageBloc language = featureLocator.get<LanguageBloc>();
+  late FhWalletBloc fhWallet = featureLocator.get<FhWalletBloc>();
   language.add(LanguageInitial());
+  fhWallet.add(InitialFhWalletEvent());
 
-  runApp(BlocProvider.value(
-    value: language,
+  runApp(MultiBlocProvider(
+    providers: [
+      BlocProvider<LanguageBloc>.value(value: language),
+      BlocProvider<FhWalletBloc>.value(value: fhWallet),
+    ],
     child: GlassesApplication(),
   ));
   // runApp(DevicePreview(

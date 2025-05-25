@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/accumulate_model.dart';
+import 'package:glasses/data/models/fh_wallet_model.dart';
+import 'package:glasses/data/models/list_rating_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
@@ -78,6 +80,30 @@ class AccumulateModelOrId {
   }
 }
 
+class FHWalletModelOrId {
+  final FHWalletModel? model;
+  final String? id;
+
+  FHWalletModelOrId._({this.model, this.id});
+
+  factory FHWalletModelOrId.fromJson(dynamic json) {
+    if (json is String) {
+      return FHWalletModelOrId._(id: json);
+    } else if (json is Map<String, dynamic>) {
+      return FHWalletModelOrId._(model: FHWalletModel.fromJson(json));
+    } else {
+      throw ArgumentError('Invalid json for UserModelOrId');
+    }
+  }
+
+  dynamic toJson() {
+    if (model != null) {
+      return (model as dynamic).toJson();
+    }
+    return id;
+  }
+}
+
 class UserModelOrId {
   final UserModel? model;
   final String? id;
@@ -89,6 +115,31 @@ class UserModelOrId {
       return UserModelOrId._(id: json);
     } else if (json is Map<String, dynamic>) {
       return UserModelOrId._(model: UserModel.fromJson(json));
+    } else {
+      throw ArgumentError('Invalid json for UserModelOrId');
+    }
+  }
+
+  dynamic toJson() {
+    if (model != null) {
+      return model!.toJson();
+    }
+    return id;
+  }
+}
+
+class ListRatingClientModelOrId {
+  final ListRatingClientModel? model;
+  final String? id;
+
+  ListRatingClientModelOrId._({this.model, this.id});
+
+  factory ListRatingClientModelOrId.fromJson(dynamic json) {
+    if (json is String) {
+      return ListRatingClientModelOrId._(id: json);
+    } else if (json is Map<String, dynamic>) {
+      return ListRatingClientModelOrId._(
+          model: ListRatingClientModel.fromJson(json));
     } else {
       throw ArgumentError('Invalid json for UserModelOrId');
     }

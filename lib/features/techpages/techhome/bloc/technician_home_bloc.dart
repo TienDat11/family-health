@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
@@ -11,6 +12,8 @@ import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/usecases/accumulate_usecases.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
+import 'package:glasses/features/common/fh_wallet_bloc/fh_wallet_bloc.dart';
+import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'technician_home_event.dart';
@@ -39,7 +42,9 @@ class TechnicianHomeBloc
     try {
       UserModel profile = await fetchProfile.exec();
       AccumulateEntity? accumulate;
-
+      featureLocator.get<FhWalletBloc>().add(UpdateFhWalletEvent(
+            entity: profile.wallet?.model?.toEntity(),
+          ));
       fetchOrders.setParams(OrderStatus.all);
       if (profile.id.isNotEmpty) {
         fetchOrders.setId(profile.id);

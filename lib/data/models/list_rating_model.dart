@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
+import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -18,7 +19,7 @@ class ListRatingModel with _$ListRatingModel {
     @JsonKey(name: 'serviceId') String? serviceId,
     @JsonKey(name: 'star') int? star,
     @JsonKey(name: 'content') String? content,
-    @JsonKey(name: 'clientId') ListRatingClientModel? clientId,
+    @JsonKey(name: 'clientId') ListRatingClientModelOrId? clientId,
     @JsonKey(name: 'responseStatus') String? responseStatus,
     @JsonKey(name: 'createdAt') String? createdAt,
     @JsonKey(name: 'updatedAt') String? updatedAt,
@@ -40,15 +41,17 @@ extension ListRatingModelExtension on ListRatingModel {
       monthComboId: monthComboId ?? '',
       star: star ?? Constants.zero,
       content: content ?? '',
-      client: ClientEntity(
-        id: clientId!.id,
-        username: clientId!.username ?? '',
-        avatar: (clientId!.avatar.isNullOrEmpty)
-            ? null
-            : '${RemoteConfig().kBaseURL}/${clientId!.avatar}',
-        email: clientId!.email ?? '',
-        phone: clientId!.phone ?? '',
-      ),
+      client: (clientId?.id != null)
+          ? null
+          : ClientEntity(
+              id: clientId!.model!.id,
+              username: clientId!.model!.username ?? '',
+              avatar: (clientId!.model!.avatar.isNullOrEmpty)
+                  ? null
+                  : '${RemoteConfig().kBaseURL}/${clientId!.model!.avatar}',
+              email: clientId!.model!.email ?? '',
+              phone: clientId!.model!.phone ?? '',
+            ),
       responseStatus: responseStatus ?? "error",
     );
   }

@@ -403,6 +403,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Ví Family Health"),
         "familyHealthWalletBalance":
             MessageLookupByLibrary.simpleMessage("Số dư ví Family Health"),
+        "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
         "filter": MessageLookupByLibrary.simpleMessage("Bộ lọc"),
         "filterBy": MessageLookupByLibrary.simpleMessage("Lọc theo"),
         "forgotPassword":
@@ -473,6 +474,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Số may mắn"),
         "luckySpinCount":
             MessageLookupByLibrary.simpleMessage("Số vòng quay may mắn"),
+        "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
         "massage": MessageLookupByLibrary.simpleMessage("Massage"),
         "massageTechnician":
             MessageLookupByLibrary.simpleMessage("Kỹ thuật viên Massage"),

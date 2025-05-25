@@ -331,6 +331,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "familyHealthWallet": MessageLookupByLibrary.simpleMessage("家庭健康钱包"),
         "familyHealthWalletBalance":
             MessageLookupByLibrary.simpleMessage("Family Health 钱包余额"),
+        "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
         "filter": MessageLookupByLibrary.simpleMessage("筛选"),
         "filterBy": MessageLookupByLibrary.simpleMessage("筛选方式"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("忘记密码？"),
@@ -381,6 +382,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("幸运转盘"),
         "luckyNumberManagement": MessageLookupByLibrary.simpleMessage("幸运号码管理"),
         "luckySpinCount": MessageLookupByLibrary.simpleMessage("幸运抽奖次数"),
+        "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
         "massage": MessageLookupByLibrary.simpleMessage("按摩"),
         "massageTechnician": MessageLookupByLibrary.simpleMessage("按摩技师"),
         "messages": MessageLookupByLibrary.simpleMessage("消息"),

@@ -7,11 +7,13 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 extension TransactionTypeExtension on TransactionType {
   String get icon {
     switch (this) {
-      case TransactionType.nhanTienDichVu:
-      case TransactionType.nhanTienHoaHong:
+      case TransactionType.thanhToanTienMat:
+      case TransactionType.thanhToanDonHang:
         return UISvgs.servicePayment;
       case TransactionType.napTienViFH:
       case TransactionType.napTienViHoaHong:
+      case TransactionType.nhanTienDichVu:
+      case TransactionType.nhanTienHoaHong:
         return UISvgs.addMoneyWallet;
       case TransactionType.rutTienViFH:
       case TransactionType.rutTienViHoaHong:

@@ -6,6 +6,7 @@ import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/payment_details_confirm_model.dart';
 import 'package:glasses/data/models/technician_order_model.dart';
 import 'package:glasses/data/requests/order_params.dart';
+import 'package:glasses/data/requests/wait_payment_order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/payment_details_confirm_entity.dart';
@@ -179,6 +180,26 @@ class OrderRepositoryImpl extends OrderRepository {
         "description": description,
       },
     );
+  }
+
+  @override
+  Future<ApiListResponse<TechnicianOrderModel>> getWaitPaymentOrders({
+    WaitPaymentOrderParams? params,
+  }) async {
+    LogUtils.methodIn(message: "${params?.toJson()}");
+
+    Map<String, dynamic> queryParameters = params?.toJson() ?? {};
+
+    Response response = await client.get(
+      ApiEndpoints.waitPaymentOrders,
+      queryParameters: queryParameters,
+    );
+    final responseResult = ApiListResponse.fromJson(
+      response.data,
+      (json) => TechnicianOrderModel.fromJson(json as Map<String, dynamic>),
+    );
+
+    return responseResult;
   }
 
   @override

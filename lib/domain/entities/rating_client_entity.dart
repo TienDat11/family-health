@@ -1,12 +1,10 @@
-import 'package:uuid/uuid.dart';
-
 class RatingEntity {
   final String id;
   final DateTime date;
   final String monthComboId;
   final int star;
   final String content;
-  final ClientEntity client;
+  ClientEntity? client;
   final String responseStatus;
 
   RatingEntity({
@@ -15,21 +13,9 @@ class RatingEntity {
     required this.monthComboId,
     required this.star,
     required this.content,
-    required this.client,
+    this.client,
     required this.responseStatus,
   });
-
-  factory RatingEntity.mockup() {
-    return RatingEntity(
-      id: const Uuid().v4(),
-      date: DateTime.now(),
-      monthComboId: const Uuid().v4(),
-      star: 5,
-      content: 'Great service! I’m really satisfied with the experience.',
-      client: ClientEntity.mockup(),
-      responseStatus: 'responded',
-    );
-  }
 }
 
 class ClientEntity {
@@ -50,14 +36,4 @@ class ClientEntity {
     this.gender,
     this.country,
   });
-
-  factory ClientEntity.mockup() {
-    return ClientEntity(
-      id: const Uuid().v4(),
-      username: 'john_doe',
-      avatar: 'https://example.com/avatar.jpg',
-      email: 'john@example.com',
-      phone: '0123456789',
-    );
-  }
 }

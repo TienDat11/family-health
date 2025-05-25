@@ -35,6 +35,7 @@ class OrderModel with _$OrderModel {
     @JsonKey(name: 'addressId') AddressModel? address,
     required bool isCashPayment,
     required bool isPayment,
+    required bool? isApprovalPayment,
     required String? note,
     required String? orderStatus,
     required String? typeNewOld,
@@ -45,10 +46,8 @@ class OrderModel with _$OrderModel {
     required DateTime? updatedAt,
     @JsonKey(name: 'listOrderMonthCombo')
     List<OrderMonthComboModel>? orderMonthCombos,
-    @JsonKey(name: 'listOrderPackage')
-    List<OrderPackageModel>? orderPackages,
-    @JsonKey(name: 'clientCancelOrderId')
-    OrderCancelModel? orderCancel,
+    @JsonKey(name: 'listOrderPackage') List<OrderPackageModel>? orderPackages,
+    @JsonKey(name: 'clientCancelOrderId') OrderCancelModel? orderCancel,
   }) = _OrderModel;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) =>

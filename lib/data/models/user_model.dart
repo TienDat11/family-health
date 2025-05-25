@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
+import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/domain/entities/user_entity.dart';
 
@@ -39,6 +40,7 @@ class UserModel with _$UserModel {
     @JsonKey(name: 'birth') required String? birth,
     @JsonKey(name: 'nationality') required String? nationality,
     @JsonKey(name: 'accumulateId') required AccumulateModelOrId? accumulate,
+    @JsonKey(name: 'walletId') required FHWalletModelOrId? wallet,
     @JsonKey(name: 'listTechnicianImage')
     required List<UserImageModel>? technicianImages,
   }) = _UserModel;
@@ -58,6 +60,9 @@ extension UserModelExtension on UserModel {
       avatar: avatar,
       createdAt: createdAt,
       countryCode: nationality,
+      gender: gender,
+      address: address,
+      wallet: wallet?.model?.toEntity(),
     );
   }
 }

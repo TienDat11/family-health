@@ -96,7 +96,7 @@ class _TabBarWidgetState<T> extends State<TabBarWidget> {
         height: UISizes.height.h42,
         padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
         child: Row(
-            children: widget.tabItems.asMap().entries.map((entry) {
+          children: widget.tabItems.asMap().entries.map((entry) {
             return Expanded(
               child: TabItem<T>(
                 key: _itemKeys[entry.key],
@@ -152,8 +152,8 @@ class TabItem<T> extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.only(
           bottom: UISizes.height.h6,
-          left: UISizes.width.w12,
-          right: UISizes.width.w12,
+          left: UISizes.width.w4,
+          right: UISizes.width.w4,
         ),
         decoration: BoxDecoration(
           border: Border(

@@ -5,24 +5,23 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/data/models/accumulate_model.dart';
-import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/entities/fh_wallet_entity.dart';
+import 'package:glasses/domain/entities/statistic_transaction_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
-import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/wallets/family/bloc/family_wallet_management_bloc.dart';
+import 'package:glasses/features/techpages/wallets/widgets/wallet_cash_chart.dart';
 import 'package:glasses/features/techpages/wallets/widgets/wallet_commission_chart.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 @RoutePage()
 class WalletFamilyManagementScreen extends StatefulWidget {
@@ -36,12 +35,10 @@ class WalletFamilyManagementScreen extends StatefulWidget {
 class _WalletFamilyManagementScreenState
     extends State<WalletFamilyManagementScreen> {
   late FamilyWalletManagementBloc _bloc;
-  late ProfileBloc _profileBloc;
 
   @override
   void initState() {
     _bloc = featureLocator.get<FamilyWalletManagementBloc>();
-    _profileBloc = featureLocator.get<ProfileBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialFamilyWalletManagementEvent());
@@ -51,7 +48,7 @@ class _WalletFamilyManagementScreenState
   @override
   Widget build(BuildContext context) {
     return BaseView.bloc(
-      bloc: _profileBloc,
+      bloc: _bloc,
       header: BackTitleHeader(
         title: context.familyHealthWallet,
       ),
@@ -98,10 +95,11 @@ class _WalletFamilyManagementScreenState
                               fontWeight: FontWeight.w400,
                             ),
                             SizedBox(height: UISizes.height.h4),
-                            BlocSelector<ProfileBloc, ProfileState, UserModel?>(
-                              selector: (state) => state.profile,
-                              builder: (_, profile) {
-                                if (profile?.accumulate?.id != null) {
+                            BlocSelector<FamilyWalletManagementBloc,
+                                FamilyWalletManagementState, FhWalletEntity?>(
+                              selector: (state) => state.wallet,
+                              builder: (_, wallet) {
+                                if (wallet == null) {
                                   return UIText(
                                     title:
                                         context.vnd(MoneyUtils.getServiceMoney(
@@ -115,9 +113,7 @@ class _WalletFamilyManagementScreenState
                                 }
                                 return UIText(
                                   title: context.vnd(MoneyUtils.getServiceMoney(
-                                    price: (profile?.accumulate?.model
-                                            as AccumulateModel)
-                                        .amount,
+                                    price: wallet.amount,
                                     discount: 0,
                                   )),
                                   titleSize: UISizes.font.sp32,
@@ -128,24 +124,6 @@ class _WalletFamilyManagementScreenState
                             ),
                           ],
                         ),
-                        // Column(
-                        //   crossAxisAlignment: CrossAxisAlignment.end,
-                        //   children: [
-                        //     UIText(
-                        //       title: context.availableBalance,
-                        //       titleSize: UISizes.font.sp14,
-                        //       titleColor: UIColors.title,
-                        //       fontWeight: FontWeight.w400,
-                        //     ),
-                        //     SizedBox(height: UISizes.height.h4),
-                        //     UIText(
-                        //       title: "500.000 VND",
-                        //       titleSize: UISizes.font.sp18,
-                        //       titleColor: UIColors.primary,
-                        //       fontWeight: FontWeight.w700,
-                        //     ),
-                        //   ],
-                        // )
                       ],
                     ),
                     SizedBox(height: UISizes.height.h16),
@@ -167,12 +145,12 @@ class _WalletFamilyManagementScreenState
               SizedBox(height: UISizes.height.h16),
               _buildCommissionChart(),
               SizedBox(height: UISizes.height.h16),
-              _buildCommissionReferral(
-                onCustomerList: onNavigateToCustomerList,
-                onTechnicianList: onNavigateToTechnicianList,
-              ),
-              SizedBox(height: UISizes.height.h16),
-              _buildCommissionRating(),
+              // _buildCommissionReferral(
+              //   onCustomerList: onNavigateToCustomerList,
+              //   onTechnicianList: onNavigateToTechnicianList,
+              // ),
+              // SizedBox(height: UISizes.height.h16),
+              // _buildCommissionRating(),
               SizedBox(height: UISizes.height.h28),
               _buildCommissionActions(),
             ],
@@ -470,39 +448,52 @@ class _WalletFamilyManagementScreenState
           SizedBox(height: UISizes.height.h12),
           Row(
             children: [
-              SizedBox(
-                height: UISizes.height.h204,
-                child: WalletCommissionChart(
-                  size: UISizes.square.r158,
-                ),
+              BlocSelector<FamilyWalletManagementBloc,
+                  FamilyWalletManagementState, StatisticTransactionEntity?>(
+                selector: (state) => state.statistic,
+                builder: (_, statistic) {
+                  return SizedBox(
+                    height: UISizes.height.h204,
+                    child: WalletCashChart(
+                      size: UISizes.square.r158,
+                      entity: statistic,
+                    ),
+                  );
+                },
               ),
               const Spacer(),
-              Container(
-                constraints: BoxConstraints(
-                  minWidth: UISizes.width.w100,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildAnnotation(
-                      color: UIColors.primary,
-                      title: context.succeed,
-                      numOfTimes: 100,
+              BlocSelector<FamilyWalletManagementBloc,
+                  FamilyWalletManagementState, StatisticTransactionEntity?>(
+                selector: (state) => state.statistic,
+                builder: (_, statistic) {
+                  return Container(
+                    constraints: BoxConstraints(
+                      minWidth: UISizes.width.w100,
                     ),
-                    SizedBox(height: UISizes.height.h16),
-                    _buildAnnotation(
-                      color: UIColors.cyan500,
-                      title: context.processing,
-                      numOfTimes: 100,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildAnnotation(
+                          color: UIColors.primary,
+                          title: context.succeed,
+                          numOfTimes: statistic?.numOfSuccess ?? 0,
+                        ),
+                        SizedBox(height: UISizes.height.h16),
+                        _buildAnnotation(
+                          color: UIColors.cyan500,
+                          title: context.processing,
+                          numOfTimes: statistic?.numOfProcessing ?? 0,
+                        ),
+                        SizedBox(height: UISizes.height.h16),
+                        _buildAnnotation(
+                          color: UIColors.red500,
+                          title: context.failed,
+                          numOfTimes: statistic?.numOfFailed ?? 0,
+                        )
+                      ],
                     ),
-                    SizedBox(height: UISizes.height.h16),
-                    _buildAnnotation(
-                      color: UIColors.red500,
-                      title: context.failed,
-                      numOfTimes: 100,
-                    )
-                  ],
-                ),
+                  );
+                },
               ),
             ],
           ),

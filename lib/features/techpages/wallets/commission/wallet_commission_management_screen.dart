@@ -134,7 +134,9 @@ class _WalletCommissionManagementScreenState
         children: [
           Flexible(
             child: UIOutlinedButton(
-              onPressed: () {},
+              onPressed: () {
+                context.router.push(const WalletCommissionTransactionRoute());
+              },
               style: AppButtonStyle.primaryOutlineButtonStyle,
               isFullWidth: true,
               child: UIText(
