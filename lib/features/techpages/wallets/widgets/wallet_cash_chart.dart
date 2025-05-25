@@ -64,6 +64,25 @@ class _WalletCashChartState extends State<WalletCashChart> {
   }
 
   List<PieChartSectionData> showingSections() {
+    final failedValue = widget.entity?.failed.percent.toInt() ?? 0;
+    final processingValue = widget.entity?.process.percent.toInt() ?? 0;
+    final successValue = widget.entity?.success.percent.toInt() ?? 0;
+    if (failedValue == 0 && processingValue == 0 && successValue == 0) {
+      return List.generate(1, (i) {
+        switch (i) {
+          case 0:
+            return PieChartSectionData(
+              color: UIColors.gray100,
+              value: 100,
+              radius: radius,
+              showTitle: false,
+              badgePositionPercentageOffset: 1.0,
+            );
+          default:
+            throw Exception('Oh no');
+        }
+      });
+    }
     return List.generate(3, (i) {
       switch (i) {
         case 0:

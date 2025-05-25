@@ -63,6 +63,25 @@ class _WalletCommissionChartState extends State<WalletCommissionChart> {
   }
 
   List<PieChartSectionData> showingSections() {
+    final failedValue = widget.entity?.rateStatusFailed.toInt() ?? 0;
+    final processingValue = widget.entity?.rateStatusProcessing.toInt() ?? 0;
+    final successValue = widget.entity?.rateStatusSuccess.toInt() ?? 0;
+    if (failedValue == 0 && processingValue == 0 && successValue == 0) {
+      return List.generate(1, (i) {
+        switch (i) {
+          case 0:
+            return PieChartSectionData(
+              color: UIColors.gray100,
+              value: 100,
+              radius: radius,
+              showTitle: false,
+              badgePositionPercentageOffset: 1.0,
+            );
+          default:
+            throw Exception('Oh no');
+        }
+      });
+    }
     return List.generate(3, (i) {
       switch (i) {
         case 0:

@@ -52,6 +52,7 @@ import 'package:glasses/features/techpages/wait_payment_orders/payment_bloc/wait
 import 'package:glasses/features/techpages/wallets/cash/bloc/technician_cash_management_bloc.dart';
 import 'package:glasses/features/techpages/wallets/cash_transactions/bloc/technician_cash_transaction_bloc.dart';
 import 'package:glasses/features/techpages/wallets/commission/bloc/wallet_commission_bloc.dart';
+import 'package:glasses/features/techpages/wallets/commission/transaction_bloc/wallet_commission_transaction_bloc.dart';
 import 'package:glasses/features/techpages/wallets/customer/bloc/wallet_commission_customer_bloc.dart';
 import 'package:glasses/features/techpages/wallets/family/bloc/family_wallet_management_bloc.dart';
 import 'package:glasses/features/techpages/wallets/technician/bloc/wallet_commission_technician_bloc.dart';
@@ -393,8 +394,10 @@ void setupFeatureLocator() {
   featureLocator.registerCachedFactory<FamilyWalletManagementBloc>(
     () => FamilyWalletManagementBloc(
       storage: dataLocator(),
+      fetchProfile: domainLocator(),
       fetchUserBanks: domainLocator(),
       manipulateWithWallet: domainLocator(),
+      fetchFhWalletStatistic: domainLocator(),
     ),
   );
 
@@ -456,5 +459,10 @@ void setupFeatureLocator() {
 
   featureLocator.registerLazySingleton<FhWalletBloc>(
     () => FhWalletBloc(),
+  );
+  featureLocator.registerFactory<WalletCommissionTransactionBloc>(
+    () => WalletCommissionTransactionBloc(
+      fetchTransactions: domainLocator(),
+    ),
   );
 }

@@ -1,5 +1,5 @@
 class StatusDisplayEntity {
-  final int percent;
+  final double percent;
   final String color;
 
   StatusDisplayEntity({

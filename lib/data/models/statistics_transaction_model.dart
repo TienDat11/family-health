@@ -7,7 +7,7 @@ part 'statistics_transaction_model.g.dart';
 @freezed
 class StatusDisplayModel with _$StatusDisplayModel {
   const factory StatusDisplayModel({
-    @JsonKey(name: 'PERCENT') required int percent,
+    @JsonKey(name: 'PERCENT') required double percent,
     @JsonKey(name: 'color') required String color,
   }) = _StatusDisplayModel;
 

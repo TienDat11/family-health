@@ -5,6 +5,7 @@ import 'package:glasses/features/techpages/review_details/technician_review_deta
 import 'package:glasses/features/techpages/reviews/technician_review_management_screen.dart';
 import 'package:glasses/features/techpages/statistics/technician_statistics_screen.dart';
 import 'package:glasses/features/techpages/wait_payment_orders/wait_payment_order_list_screen.dart';
+import 'package:glasses/features/techpages/wallets/commission/wallet_commission_transaction_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -219,6 +220,10 @@ class AppRouter extends RootStackRouter {
       AutoRoute(
         page: WaitPaymentWithdrawSuccessRoute.page,
         path: '/wait-payment-withdraw-success',
+      ),
+      AutoRoute(
+        page: WalletCommissionTransactionRoute.page,
+        path: '/tech-commission-transaction',
       ),
     ];
   }
