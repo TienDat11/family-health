@@ -118,15 +118,15 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
   }
 
   void onOrderFilterPressed() {
-    HistoryTransactionListFilterDialog(
-      startDate: _bloc.state.filterDateState,
-      endDate: _bloc.state.filterDateEnd,
-      types: _bloc.state.filterTransactionTypes,
-      statuses: _bloc.state.filterTransactionStatuses,
-    )
-      ..initialize(context: context)
-      ..delegate = this
-      ..show();
+    // HistoryTransactionListFilterDialog(
+    //   startDate: _bloc.state.filterDateState,
+    //   endDate: _bloc.state.filterDateEnd,
+    //   types: _bloc.state.filterTransactionTypes,
+    //   statuses: _bloc.state.filterTransactionStatuses,
+    // )
+    //   ..initialize(context: context)
+    //   ..delegate = this
+    //   ..show();
   }
 
   Widget _buildMonthSection(String monthTitle, List<Widget> transactions) {
@@ -166,18 +166,18 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
   void onApply({
     DateTime? startDate,
     DateTime? endDate,
-    required List<TransactionType> types,
-    required List<StatusTransactionHistoryType> statuses,
+    TransactionType? selectedType,
+    StatusTransactionHistoryType? selectedStatus,
   }) {
     LogUtils.methodIn(message: "START_DATE::: $startDate");
     LogUtils.methodIn(message: "END_DATE::: $endDate");
-    LogUtils.methodIn(message: "TYPES::: $types");
-    LogUtils.methodIn(message: "STATUSES::: $statuses");
+    LogUtils.methodIn(message: "TYPES::: $selectedType");
+    LogUtils.methodIn(message: "STATUSES::: $selectedStatus");
     _bloc.add(FilterHistoryTransactionEvent(
       filterDateState: startDate,
       filterDateEnd: endDate,
-      filterTransactionTypes: types,
-      filterTransactionStatuses: statuses,
+      filterTransactionType: selectedType,
+      filterTransactionStatus: selectedStatus,
     ));
   }
 }

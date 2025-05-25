@@ -53,6 +53,7 @@ import 'package:glasses/features/techpages/wallets/cash/bloc/technician_cash_man
 import 'package:glasses/features/techpages/wallets/cash_transactions/bloc/technician_cash_transaction_bloc.dart';
 import 'package:glasses/features/techpages/wallets/commission/bloc/wallet_commission_bloc.dart';
 import 'package:glasses/features/techpages/wallets/commission/transaction_bloc/wallet_commission_transaction_bloc.dart';
+import 'package:glasses/features/techpages/wallets/commission/withdraw_bloc/wallet_commission_withdraw_bloc.dart';
 import 'package:glasses/features/techpages/wallets/customer/bloc/wallet_commission_customer_bloc.dart';
 import 'package:glasses/features/techpages/wallets/family/bloc/family_wallet_management_bloc.dart';
 import 'package:glasses/features/techpages/wallets/family/transaction_bloc/wallet_family_transaction_bloc.dart';
@@ -463,14 +464,24 @@ void setupFeatureLocator() {
   featureLocator.registerLazySingleton<FhWalletBloc>(
     () => FhWalletBloc(),
   );
+
   featureLocator.registerFactory<WalletCommissionTransactionBloc>(
     () => WalletCommissionTransactionBloc(
       fetchTransactions: domainLocator(),
     ),
   );
+
   featureLocator.registerFactory<WalletFamilyTransactionBloc>(
     () => WalletFamilyTransactionBloc(
       fetchTransactions: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<WalletCommissionWithdrawBloc>(
+    () => WalletCommissionWithdrawBloc(
+      fetchUserBanks: domainLocator(),
+      manipulateWithWallet: domainLocator(),
+      storage: dataLocator(),
     ),
   );
 }

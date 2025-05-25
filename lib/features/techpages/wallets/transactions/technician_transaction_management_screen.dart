@@ -59,7 +59,7 @@ class _TechnicianTransactionManagementScreenState
             selector: (state) => state.currentTab,
             builder: (_, currentTab) {
               return TabBarWidget(
-                type: TabBarType.fixed,
+                type: TabBarType.floating,
                 tabItems: TechnicianTransactionTab.values,
                 selected: currentTab,
                 onChanged: (newValue) {
@@ -124,8 +124,8 @@ class _TechnicianTransactionManagementScreenState
     HistoryTransactionListFilterDialog(
       startDate: _bloc.state.filterDateState,
       endDate: _bloc.state.filterDateEnd,
-      types: _bloc.state.filterTransactionTypes,
-      statuses: _bloc.state.filterTransactionStatuses,
+      selectedType: _bloc.state.filterTransactionType,
+      selectedStatus: _bloc.state.filterTransactionStatus,
     )
       ..initialize(context: context)
       ..delegate = this
@@ -169,18 +169,18 @@ class _TechnicianTransactionManagementScreenState
   void onApply({
     DateTime? startDate,
     DateTime? endDate,
-    required List<TransactionType> types,
-    required List<StatusTransactionHistoryType> statuses,
+    TransactionType? selectedType,
+    StatusTransactionHistoryType? selectedStatus,
   }) {
     LogUtils.methodIn(message: "START_DATE::: $startDate");
     LogUtils.methodIn(message: "END_DATE::: $endDate");
-    LogUtils.methodIn(message: "TYPES::: $types");
-    LogUtils.methodIn(message: "STATUSES::: $statuses");
+    LogUtils.methodIn(message: "TYPES::: $selectedType");
+    LogUtils.methodIn(message: "STATUSES::: $selectedStatus");
     _bloc.add(TechnicianFilterHistoryTransactionEvent(
       filterDateState: startDate,
       filterDateEnd: endDate,
-      filterTransactionTypes: types,
-      filterTransactionStatuses: statuses,
+      filterTransactionType: selectedType,
+      filterTransactionStatus: selectedStatus,
     ));
   }
 }

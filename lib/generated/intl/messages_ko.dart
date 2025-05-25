@@ -228,6 +228,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "commissionWallet": MessageLookupByLibrary.simpleMessage("수수료 지갑"),
         "commissionWalletBalance":
             MessageLookupByLibrary.simpleMessage("수수료 지갑 잔액"),
+        "commissionWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền Hoa Hồng"),
+        "commissionWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền Hoa Hồng"),
+        "commissionWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền Hoa Hồng"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("이 주문에 대해 불만 제기"),
         "complaintManagement": MessageLookupByLibrary.simpleMessage("불만 관리"),
@@ -347,6 +353,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "familyHealthWalletBalance":
             MessageLookupByLibrary.simpleMessage("패밀리 헬스 지갑 잔액"),
         "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
+        "fhWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền ví Family Health"),
+        "fhWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền ví Family Health"),
+        "fhWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền ví Family Health"),
         "filter": MessageLookupByLibrary.simpleMessage("필터"),
         "filterBy": MessageLookupByLibrary.simpleMessage("필터 기준"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("비밀번호를 잊으셨나요?"),

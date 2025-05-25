@@ -8,8 +8,8 @@ class HistoryTransactionState extends BaseBlocState {
   final TransactionTab currentTab;
   final DateTime? filterDateState;
   final DateTime? filterDateEnd;
-  final List<TransactionType> filterTransactionTypes;
-  final List<StatusTransactionHistoryType> filterTransactionStatuses;
+  final TransactionType? filterTransactionType;
+  final StatusTransactionHistoryType? filterTransactionStatus;
 
   Map<DateTime, List<TransactionEntity>> get monthTransactions {
     Map<DateTime, List<TransactionEntity>> grouped = {};
@@ -35,8 +35,8 @@ class HistoryTransactionState extends BaseBlocState {
     this.transactions = const [],
     this.filterDateState,
     this.filterDateEnd,
-    this.filterTransactionTypes = const [],
-    this.filterTransactionStatuses = const [],
+    this.filterTransactionType,
+    this.filterTransactionStatus,
   });
 
   factory HistoryTransactionState.initialize() {
@@ -51,8 +51,8 @@ class HistoryTransactionState extends BaseBlocState {
     List<TransactionEntity>? transactions,
     DateTime? filterDateState,
     DateTime? filterDateEnd,
-    List<TransactionType>? filterTransactionTypes,
-    List<StatusTransactionHistoryType>? filterTransactionStatuses,
+    TransactionType? filterTransactionType,
+    StatusTransactionHistoryType? filterTransactionStatus,
   }) {
     return HistoryTransactionState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -62,10 +62,10 @@ class HistoryTransactionState extends BaseBlocState {
       currentTab: currentTab ?? this.currentTab,
       filterDateState: filterDateState,
       filterDateEnd: filterDateEnd,
-      filterTransactionTypes:
-          filterTransactionTypes ?? this.filterTransactionTypes,
-      filterTransactionStatuses:
-          filterTransactionStatuses ?? this.filterTransactionStatuses,
+      filterTransactionType:
+          filterTransactionType ?? this.filterTransactionType,
+      filterTransactionStatus:
+          filterTransactionStatus ?? this.filterTransactionStatus,
     );
   }
 }

@@ -5,19 +5,8 @@ class WalletCommissionTransactionState extends BaseBlocState {
   final TechnicianCommissionTransactionTab currentTab;
   final DateTime? filterDateStart;
   final DateTime? filterDateEnd;
-
-  StatusTransactionHistoryType? get status {
-    // if (currentTab == TechnicianCommissionTransactionTab.received) {
-    //   return StatusTransactionHistoryType.hoanThanh;
-    // }
-    // if (currentTab == TechnicianCommissionTransactionTab.progressing) {
-    //   return StatusTransactionHistoryType.dangXuLy;
-    // }
-    // if (currentTab == TechnicianCommissionTransactionTab.failed) {
-    //   return StatusTransactionHistoryType.thatBai;
-    // }
-    return null;
-  }
+  final TransactionType? filterTransactionType;
+  final StatusTransactionHistoryType? filterTransactionStatus;
 
   Map<DateTime, List<TransactionEntity>> get monthTransactions {
     Map<DateTime, List<TransactionEntity>> grouped = {};
@@ -43,10 +32,26 @@ class WalletCommissionTransactionState extends BaseBlocState {
     this.currentTab = TechnicianCommissionTransactionTab.all,
     this.filterDateStart,
     this.filterDateEnd,
+    this.filterTransactionType,
+    this.filterTransactionStatus,
   });
 
   factory WalletCommissionTransactionState.initialize() {
     return WalletCommissionTransactionState(isInitialLoading: true);
+  }
+
+  WalletCommissionTransactionState clearFilter() {
+    return WalletCommissionTransactionState(
+      isInitialLoading: isInitialLoading,
+      isLoading: isLoading,
+      errorMessage: errorMessage,
+      transactions: transactions,
+      currentTab: currentTab,
+      filterDateStart: null,
+      filterDateEnd: null,
+      filterTransactionType: null,
+      filterTransactionStatus: null,
+    );
   }
 
   WalletCommissionTransactionState copyWith({
@@ -57,6 +62,8 @@ class WalletCommissionTransactionState extends BaseBlocState {
     TechnicianCommissionTransactionTab? currentTab,
     DateTime? filterDateStart,
     DateTime? filterDateEnd,
+    TransactionType? filterTransactionType,
+    StatusTransactionHistoryType? filterTransactionStatus,
   }) {
     return WalletCommissionTransactionState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -66,6 +73,10 @@ class WalletCommissionTransactionState extends BaseBlocState {
       currentTab: currentTab ?? this.currentTab,
       filterDateStart: filterDateStart ?? this.filterDateStart,
       filterDateEnd: filterDateEnd ?? this.filterDateEnd,
+      filterTransactionType:
+          filterTransactionType ?? this.filterTransactionType,
+      filterTransactionStatus:
+          filterTransactionStatus ?? this.filterTransactionStatus,
     );
   }
 }

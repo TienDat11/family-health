@@ -54,20 +54,37 @@ class TechnicianHistoryTransactionBloc extends BaseBloc<
     try {
       emit(state.copyWith(currentTab: event.currentTab));
       emit(state.copyWith(isInitialLoading: true));
-      if (state.currentTab ==
-          TechnicianTransactionTab.receiveHistoryTransactions) {
+      emit(state.clearFilter());
+      if (state.currentTab == TechnicianTransactionTab.napTienViFH) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.napTienViFH,
+        ));
+      } else if (state.currentTab == TechnicianTransactionTab.rutTienViFH) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.rutTienViFH,
+        ));
+      } else if (state.currentTab == TechnicianTransactionTab.nhanTienDichVu) {
         fetchHistoryTransactions.setParams(UserTransactionParams(
           type: TransactionType.nhanTienDichVu,
         ));
       } else if (state.currentTab ==
-          TechnicianTransactionTab.depositHistoryTransactions) {
+          TechnicianTransactionTab.napTienViHoaHong) {
         fetchHistoryTransactions.setParams(UserTransactionParams(
-          type: TransactionType.napTienViFH,
+          type: TransactionType.napTienViHoaHong,
         ));
       } else if (state.currentTab ==
-          TechnicianTransactionTab.withdrawHistoryTransactions) {
+          TechnicianTransactionTab.rutTienViHoaHong) {
         fetchHistoryTransactions.setParams(UserTransactionParams(
-          type: TransactionType.rutTienViFH,
+          type: TransactionType.rutTienViHoaHong,
+        ));
+      } else if (state.currentTab == TechnicianTransactionTab.nhanTienHoaHong) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.nhanTienHoaHong,
+        ));
+      } else if (state.currentTab ==
+          TechnicianTransactionTab.thanhToanTienMat) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.thanhToanTienMat,
         ));
       } else if (state.currentTab ==
           TechnicianTransactionTab.allHistoryTransactions) {
@@ -97,8 +114,8 @@ class TechnicianHistoryTransactionBloc extends BaseBloc<
       fetchHistoryTransactions.setParams(UserTransactionParams(
         startDate: event.filterDateState,
         endDate: event.filterDateEnd,
-        type: event.filterTransactionTypes.firstOrNull,
-        status: event.filterTransactionStatuses.firstOrNull,
+        type: event.filterTransactionType,
+        status: event.filterTransactionStatus,
       ));
       List<TransactionEntity> transactions =
           await fetchHistoryTransactions.exec();
@@ -106,8 +123,8 @@ class TechnicianHistoryTransactionBloc extends BaseBloc<
         isInitialLoading: false,
         filterDateState: event.filterDateState,
         filterDateEnd: event.filterDateEnd,
-        filterTransactionTypes: event.filterTransactionTypes,
-        filterTransactionStatuses: event.filterTransactionStatuses,
+        filterTransactionType: event.filterTransactionType,
+        filterTransactionStatus: event.filterTransactionStatus,
         transactions: transactions,
       ));
     } catch (e) {

@@ -17,8 +17,8 @@ mixin HistoryTransactionListFilterDelegate {
   void onApply({
     DateTime? startDate,
     DateTime? endDate,
-    required List<TransactionType> types,
-    required List<StatusTransactionHistoryType> statuses,
+    TransactionType? selectedType,
+    StatusTransactionHistoryType? selectedStatus,
   });
 }
 
@@ -32,6 +32,10 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
     TransactionType.napTienViFH,
     TransactionType.rutTienViFH,
     TransactionType.nhanTienDichVu,
+    TransactionType.napTienViHoaHong,
+    TransactionType.rutTienViHoaHong,
+    TransactionType.nhanTienHoaHong,
+    TransactionType.thanhToanTienMat
   ];
   TransactionType? _selectedTransactionTypes;
 
@@ -45,13 +49,13 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
   HistoryTransactionListFilterDialog({
     DateTime? startDate,
     DateTime? endDate,
-    required List<TransactionType> types,
-    required List<StatusTransactionHistoryType> statuses,
+    TransactionType? selectedType,
+    StatusTransactionHistoryType? selectedStatus,
   }) {
     _startDate = startDate;
     _endDate = endDate;
-    _selectedTransactionTypes = types.firstOrNull;
-    _selectedStatusTypes = statuses.firstOrNull;
+    _selectedTransactionTypes = selectedType;
+    _selectedStatusTypes = selectedStatus;
   }
 
   @override
@@ -128,7 +132,7 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
+                      crossAxisCount: 2,
                       mainAxisSpacing: 16,
                       mainAxisExtent: UISizes.height.h24,
                     ),
@@ -181,7 +185,7 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
+                    crossAxisCount: 2,
                     mainAxisSpacing: 16,
                     mainAxisExtent: UISizes.height.h24,
                   ),
@@ -267,24 +271,33 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
     delegate?.onApply(
       startDate: _startDate,
       endDate: _endDate,
-      types: (_selectedTransactionTypes != null)
-          ? [_selectedTransactionTypes!]
-          : [],
-      statuses: (_selectedStatusTypes != null) ? [_selectedStatusTypes!] : [],
+      selectedType: _selectedTransactionTypes,
+      selectedStatus: _selectedStatusTypes,
     );
   }
 
   String _getTitle(TransactionType tab) {
     if (tab == TransactionType.rutTienViFH) {
-      return contextParent.withdrawHistoryTransactions;
+      return contextParent.fhWalletWithdrawHistoryTransactions;
     }
     if (tab == TransactionType.napTienViFH) {
-      return contextParent.depositHistoryTransactions;
+      return contextParent.fhWalletDepositHistoryTransactions;
     }
     if (tab == TransactionType.nhanTienDichVu) {
-      return contextParent.receiveHistoryTransactions;
+      return contextParent.fhWalletReceiveHistoryTransactions;
     }
-
+    if (tab == TransactionType.napTienViHoaHong) {
+      return contextParent.commissionWalletDepositHistoryTransactions;
+    }
+    if (tab == TransactionType.rutTienViHoaHong) {
+      return contextParent.commissionWalletWithdrawHistoryTransactions;
+    }
+    if (tab == TransactionType.nhanTienHoaHong) {
+      return contextParent.commissionWalletReceiveHistoryTransactions;
+    }
+    if (tab == TransactionType.thanhToanTienMat) {
+      return contextParent.paidHistoryTransactions;
+    }
     return '';
   }
 }

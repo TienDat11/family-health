@@ -93,8 +93,8 @@ class HistoryTransactionBloc
       fetchHistoryTransactions.setParams(UserTransactionParams(
         startDate: event.filterDateState,
         endDate: event.filterDateEnd,
-        type: event.filterTransactionTypes.firstOrNull,
-        status: event.filterTransactionStatuses.firstOrNull,
+        type: event.filterTransactionType,
+        status: event.filterTransactionStatus,
       ));
       List<TransactionEntity> transactions =
           await fetchHistoryTransactions.exec();
@@ -102,8 +102,8 @@ class HistoryTransactionBloc
         isInitialLoading: false,
         filterDateState: event.filterDateState,
         filterDateEnd: event.filterDateEnd,
-        filterTransactionTypes: event.filterTransactionTypes,
-        filterTransactionStatuses: event.filterTransactionStatuses,
+        filterTransactionType: event.filterTransactionType,
+        filterTransactionStatus: event.filterTransactionStatus,
         transactions: transactions,
       ));
     } catch (e) {

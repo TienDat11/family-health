@@ -84,21 +84,33 @@ enum TechnicianMode with Localizable {
 
 enum TechnicianTransactionTab with Localizable {
   allHistoryTransactions,
-  depositHistoryTransactions,
-  withdrawHistoryTransactions,
-  receiveHistoryTransactions;
+  napTienViFH,
+  napTienViHoaHong,
+  rutTienViFH,
+  rutTienViHoaHong,
+  nhanTienDichVu,
+  nhanTienHoaHong,
+  thanhToanTienMat;
 
   @override
   String localized(BuildContext context) {
     switch (this) {
       case TechnicianTransactionTab.allHistoryTransactions:
         return context.allHistoryTransactions;
-      case TechnicianTransactionTab.depositHistoryTransactions:
-        return context.depositHistoryTransactions;
-      case TechnicianTransactionTab.withdrawHistoryTransactions:
-        return context.withdrawHistoryTransactions;
-      case TechnicianTransactionTab.receiveHistoryTransactions:
-        return context.receiveHistoryTransactions;
+      case TechnicianTransactionTab.napTienViFH:
+        return context.fhWalletDepositHistoryTransactions;
+      case TechnicianTransactionTab.napTienViHoaHong:
+        return context.commissionWalletDepositHistoryTransactions;
+      case TechnicianTransactionTab.rutTienViFH:
+        return context.fhWalletWithdrawHistoryTransactions;
+      case TechnicianTransactionTab.rutTienViHoaHong:
+        return context.commissionWalletWithdrawHistoryTransactions;
+      case TechnicianTransactionTab.thanhToanTienMat:
+        return context.paidHistoryTransactions;
+      case TechnicianTransactionTab.nhanTienDichVu:
+        return context.fhWalletReceiveHistoryTransactions;
+      case TechnicianTransactionTab.nhanTienHoaHong:
+        return context.commissionWalletReceiveHistoryTransactions;
     }
   }
 }
@@ -150,17 +162,20 @@ enum TechnicianFamilyTransactionTab with Localizable {
 
 enum TechnicianCommissionTransactionTab with Localizable {
   all,
-  withdraw,
-  received;
+  napTienViHoaHong,
+  rutTienViHoaHong,
+  nhanTienHoaHong;
 
   @override
   String localized(BuildContext context) {
     switch (this) {
       case TechnicianCommissionTransactionTab.all:
         return context.all;
-      case TechnicianCommissionTransactionTab.withdraw:
+      case TechnicianCommissionTransactionTab.rutTienViHoaHong:
         return context.withdrawHistoryTransactions;
-      case TechnicianCommissionTransactionTab.received:
+      case TechnicianCommissionTransactionTab.napTienViHoaHong:
+        return context.depositHistoryTransactions;
+      case TechnicianCommissionTransactionTab.nhanTienHoaHong:
         return context.receiveHistoryTransactions;
     }
   }

@@ -12,6 +12,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/wallets/commission/transaction_bloc/wallet_commission_transaction_bloc.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/history_commission_transaction_list_filter_dialog.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -28,7 +29,8 @@ class WalletCommissionTransactionScreen extends StatefulWidget {
 }
 
 class _WalletCommissionTransactionScreenState
-    extends State<WalletCommissionTransactionScreen> {
+    extends State<WalletCommissionTransactionScreen>
+    with HistoryCommissionTransactionListFilterDialogDelegate {
   late WalletCommissionTransactionBloc _bloc;
 
   @override
@@ -120,13 +122,13 @@ class _WalletCommissionTransactionScreenState
   }
 
   void onOrderFilterPressed() {
-    // HistoryCashTransactionListFilterDialog(
-    //   startDate: _bloc.state.filterDateStart,
-    //   endDate: _bloc.state.filterDateEnd,
-    // )
-    //   ..initialize(context: context)
-    //   ..delegate = this
-    //   ..show();
+    HistoryCommissionTransactionListFilterDialog(
+      startDate: _bloc.state.filterDateStart,
+      endDate: _bloc.state.filterDateEnd,
+    )
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
   }
 
   Widget _buildMonthSection(String monthTitle, List<Widget> transactions) {
@@ -161,4 +163,12 @@ class _WalletCommissionTransactionScreenState
       ),
     );
   }
+
+  @override
+  void onApply({
+    DateTime? startDate,
+    DateTime? endDate,
+    TransactionType? selectedType,
+    StatusTransactionHistoryType? selectedStatus,
+  }) {}
 }

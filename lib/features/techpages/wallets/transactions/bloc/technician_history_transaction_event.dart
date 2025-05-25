@@ -16,13 +16,13 @@ class TechnicianFilterHistoryTransactionEvent
     extends TechnicianHistoryTransactionEvent {
   final DateTime? filterDateState;
   final DateTime? filterDateEnd;
-  final List<TransactionType> filterTransactionTypes;
-  final List<StatusTransactionHistoryType> filterTransactionStatuses;
+  final TransactionType? filterTransactionType;
+  final StatusTransactionHistoryType? filterTransactionStatus;
 
   TechnicianFilterHistoryTransactionEvent({
     this.filterDateState,
     this.filterDateEnd,
-    this.filterTransactionTypes = const [],
-    this.filterTransactionStatuses = const [],
+    this.filterTransactionType,
+    this.filterTransactionStatus,
   });
 }

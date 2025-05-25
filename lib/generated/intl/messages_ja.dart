@@ -232,6 +232,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "commissionWallet": MessageLookupByLibrary.simpleMessage("手数料ウォレット"),
         "commissionWalletBalance":
             MessageLookupByLibrary.simpleMessage("手数料ウォレット残高"),
+        "commissionWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền Hoa Hồng"),
+        "commissionWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền Hoa Hồng"),
+        "commissionWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền Hoa Hồng"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("この注文についてクレームをつける"),
         "complaintManagement": MessageLookupByLibrary.simpleMessage("クレーム管理"),
@@ -355,6 +361,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "familyHealthWalletBalance":
             MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレット残高"),
         "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
+        "fhWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền ví Family Health"),
+        "fhWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền ví Family Health"),
+        "fhWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền ví Family Health"),
         "filter": MessageLookupByLibrary.simpleMessage("フィルター"),
         "filterBy": MessageLookupByLibrary.simpleMessage("フィルター"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("パスワードを忘れましたか？"),

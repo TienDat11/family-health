@@ -222,6 +222,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "commissionWallet": MessageLookupByLibrary.simpleMessage("佣金钱包"),
         "commissionWalletBalance":
             MessageLookupByLibrary.simpleMessage("佣金钱包余额"),
+        "commissionWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền Hoa Hồng"),
+        "commissionWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền Hoa Hồng"),
+        "commissionWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền Hoa Hồng"),
         "complainAboutOrder": MessageLookupByLibrary.simpleMessage("投诉此订单"),
         "complaintManagement": MessageLookupByLibrary.simpleMessage("投诉管理"),
         "completeRegistration": MessageLookupByLibrary.simpleMessage("完成注册"),
@@ -332,6 +338,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "familyHealthWalletBalance":
             MessageLookupByLibrary.simpleMessage("Family Health 钱包余额"),
         "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
+        "fhWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền ví Family Health"),
+        "fhWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền ví Family Health"),
+        "fhWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền ví Family Health"),
         "filter": MessageLookupByLibrary.simpleMessage("筛选"),
         "filterBy": MessageLookupByLibrary.simpleMessage("筛选方式"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("忘记密码？"),
@@ -461,6 +473,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "packageNotSelected": MessageLookupByLibrary.simpleMessage("未选择套餐"),
         "packageTitle": m18,
         "paid": MessageLookupByLibrary.simpleMessage("已支付"),
+        "paidHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Thanh toán"),
         "password": MessageLookupByLibrary.simpleMessage("密码"),
         "passwordChangedSuccessfully":
             MessageLookupByLibrary.simpleMessage("您的密码已成功更改！"),
