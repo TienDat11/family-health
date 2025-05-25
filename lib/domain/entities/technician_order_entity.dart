@@ -19,6 +19,7 @@ class TechnicianOrderEntity {
   final String serveTime;
   final bool isCashPayment;
   final bool isPayment;
+  final bool isApprovalPayment;
   final UserEntity? client;
   final AddressEntity? address;
   final ComboEntity? combo;
@@ -40,6 +41,7 @@ class TechnicianOrderEntity {
     required this.orderDate,
     required this.schedule,
     required this.serveTime,
+    required this.isApprovalPayment,
     required this.isPayment,
     required this.isCashPayment,
     this.client,
@@ -63,6 +65,7 @@ class TechnicianOrderEntity {
     required this.schedule,
     required this.serveTime,
     required this.isCashPayment,
+    required this.isApprovalPayment,
     required this.isPayment,
     this.address,
     this.client,

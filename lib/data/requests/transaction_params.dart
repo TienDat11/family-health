@@ -12,7 +12,8 @@ enum TransactionType {
   rutTienViHoaHong,
   nhanTienDichVu,
   nhanTienHoaHong,
-  thanhToanDonHang
+  thanhToanDonHang,
+  thanhToanTienMat
 }
 
 class TransactionParams {

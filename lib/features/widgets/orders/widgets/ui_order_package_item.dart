@@ -12,6 +12,7 @@ import 'package:glasses/shared/utils/string_utils.dart';
 
 class UIOrderPackageItem extends StatelessWidget {
   final bool? hasPayment;
+  final bool? isApprovalPayment;
   final OrderPackageServiceEntity entity;
   final Function(OrderServiceTypeEntity)? onServiceItemPressed;
 
@@ -20,6 +21,7 @@ class UIOrderPackageItem extends StatelessWidget {
     required this.entity,
     this.onServiceItemPressed,
     this.hasPayment,
+    this.isApprovalPayment,
   });
 
   @override
@@ -68,29 +70,67 @@ class UIOrderPackageItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          if (hasPayment != null) ...[
+                          if (isApprovalPayment == true &&
+                              hasPayment == true) ...[
                             Container(
                               padding: EdgeInsets.symmetric(
                                 vertical: UISizes.height.h4,
                                 horizontal: UISizes.width.w8,
                               ),
                               decoration: BoxDecoration(
-                                color: (hasPayment == true)
-                                    ? UIColors.green50
-                                    : UIColors.blue50,
+                                color: UIColors.green50,
                                 borderRadius: BorderRadius.circular(
                                   UISizes.square.r8,
                                 ),
                               ),
                               child: UIText(
-                                title: (hasPayment == true)
-                                    ? "Đã thanh toán"
-                                    : "Chờ thanh toán",
+                                title: "Đã thanh toán",
                                 fontWeight: FontWeight.w500,
                                 titleSize: UISizes.font.sp12,
-                                titleColor: (hasPayment == true)
-                                    ? UIColors.green500
-                                    : UIColors.blue500,
+                                titleColor: UIColors.green500,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                          if (hasPayment == false) ...[
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: UISizes.height.h4,
+                                horizontal: UISizes.width.w8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: UIColors.blue50,
+                                borderRadius: BorderRadius.circular(
+                                  UISizes.square.r8,
+                                ),
+                              ),
+                              child: UIText(
+                                title: "Chờ thanh toán",
+                                fontWeight: FontWeight.w500,
+                                titleSize: UISizes.font.sp12,
+                                titleColor: UIColors.blue500,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                          if (isApprovalPayment == false &&
+                              hasPayment == true) ...[
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: UISizes.height.h4,
+                                horizontal: UISizes.width.w8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: UIColors.orange50,
+                                borderRadius: BorderRadius.circular(
+                                  UISizes.square.r8,
+                                ),
+                              ),
+                              child: UIText(
+                                title: "Chờ duyệt",
+                                fontWeight: FontWeight.w500,
+                                titleSize: UISizes.font.sp12,
+                                titleColor: UIColors.orange500,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),

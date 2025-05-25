@@ -78,4 +78,6 @@ class ApiEndpoints {
       '/statistics/count-client';
   static const String technicianStatisticsCountry = '/statistics/country';
   static const String technicianStatisticsWorkHour = '/statistics/work-hour';
+  static const String technicianStatisticsTransaction =
+      '/statistics/chart/wallet-fh-transaction';
 }

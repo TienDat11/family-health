@@ -495,4 +495,11 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+
+  /// statistics
+  domainLocator.registerFactory<TechnicianStatisticsTransactionUseCases>(() {
+    return TechnicianStatisticsTransactionUseCases(
+      repository: dataLocator(),
+    );
+  });
 }

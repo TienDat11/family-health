@@ -34,6 +34,9 @@ class TechnicianOrderModel with _$TechnicianOrderModel {
     @JsonKey(name: "schedule") required DateTime schedule,
     @JsonKey(name: "serveTime") required String serveTime,
     @JsonKey(name: "technicianId") required TechnicianModel technician,
+    @JsonKey(name: "isCashPayment") required bool? isCashPayment,
+    @JsonKey(name: "isPayment") required bool? isPayment,
+    @JsonKey(name: "isApprovalPayment") required bool? isApprovalPayment,
     @JsonKey(name: "orderPackageId")
     required TechnicianOrderPackageModel? orderPackage,
   }) = _TechnicianOrderModel;
@@ -56,14 +59,15 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         technicianOrderCode: technicianOrderCode,
         transactionCode: transactionCode,
         title: comboModel.combo.name,
-        isCashPayment: order.isCashPayment,
-        isPayment: order.isPayment,
+        isCashPayment: isCashPayment ?? false,
+        isPayment: isPayment ?? false,
+        isApprovalPayment: isApprovalPayment ?? false,
         status: OrderStatus.ordered,
         orderDate: order.date,
         schedule: schedule,
         serveTime: serveTime,
         technicianAmount: technicianAmount,
-        serviceAmount: serviceAmount,
+        serviceAmount: order.totalMoney - (order.depositMoney ?? 0),
         client: (order.client?.model != null)
             ? order.client?.model!.toEntity()
             : null,
@@ -85,10 +89,11 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         orderDate: order.date,
         schedule: schedule,
         serveTime: serveTime,
-        isCashPayment: order.isCashPayment,
-        isPayment: order.isPayment,
+        isCashPayment: isCashPayment ?? false,
+        isPayment: isPayment ?? false,
+        isApprovalPayment: isApprovalPayment ?? false,
         technicianAmount: technicianAmount,
-        serviceAmount: serviceAmount,
+        serviceAmount: order.totalMoney - (order.depositMoney ?? 0),
         client: (order.client?.model != null)
             ? order.client?.model!.toEntity()
             : null,
@@ -133,6 +138,7 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
       serveTime: "",
       isCashPayment: false,
       isPayment: false,
+      isApprovalPayment: false,
       status: OrderStatus.cancelled,
       services: [],
     );

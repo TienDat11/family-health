@@ -92,7 +92,7 @@ class _WaitPaymentOrderPaymentScreenState
   Widget build(BuildContext context) {
     _moneyController = TextEditingController(
       text: context.vnd(MoneyUtils.getServiceMoney(
-        price: widget.entity.technicianAmount,
+        price: widget.entity.serviceAmount,
         discount: 0,
       )),
     );
@@ -300,7 +300,7 @@ class _WaitPaymentOrderPaymentScreenState
                     WaitPaymentConfirmDialog(
                       technicianOrderCode:
                           widget.entity.technicianOrderCode ?? '',
-                      totalPrice: widget.entity.technicianAmount,
+                      totalPrice: widget.entity.serviceAmount,
                       transactionDescription: _contentController?.text ?? '',
                     )
                       ..initialize(context: context)
@@ -331,12 +331,12 @@ class _WaitPaymentOrderPaymentScreenState
       return;
     }
 
-    if (_wallet == null || _wallet!.amount < 1000) {
+    if (_wallet == null || _wallet!.amount < widget.entity.serviceAmount) {
       ToastUtils.show(
         context,
         message:
             "Số dư không đủ, vui lòng nạp thêm để duy trì tài khoản ít nhất ${context.vnd(MoneyUtils.getServiceMoney(
-          price: widget.entity.technicianAmount - _wallet!.amount,
+          price: widget.entity.serviceAmount - _wallet!.amount,
           discount: 0,
         ))}!",
       );
@@ -347,7 +347,7 @@ class _WaitPaymentOrderPaymentScreenState
       userId: _wallet!.userId,
       walletId: _wallet!.id,
       orderTechnicianId: widget.entity.id,
-      amount: 1000,
+      amount: widget.entity.serviceAmount,
       onFailure: () {
         ToastUtils.show(
           context,

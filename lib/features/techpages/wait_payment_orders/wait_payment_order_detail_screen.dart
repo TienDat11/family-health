@@ -1,6 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
@@ -24,6 +25,7 @@ import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class WaitPaymentOrderDetailScreen extends StatefulWidget {
@@ -81,7 +83,7 @@ class _WaitPaymentOrderDetailScreenState
                     ],
                   ),
                   content: Wrap(
-                    runSpacing: UISizes.height.h12,
+                    runSpacing: UISizes.height.h16,
                     children: [
                       Row(
                         children: [
@@ -96,14 +98,28 @@ class _WaitPaymentOrderDetailScreenState
                           Row(
                             children: [
                               UIText(
-                                title: entity?.orderCode ?? Constants.kEmpty,
-                                titleColor: UIColors.text,
+                                title:
+                                    "#${entity?.technicianOrderCode ?? Constants.kEmpty}",
+                                titleColor: UIColors.red500,
                                 fontWeight: FontWeight.w500,
                                 titleSize: UISizes.font.sp14,
                               ),
                               SizedBox(width: UISizes.width.w8),
                               GestureDetector(
-                                onTap: () {},
+                                onTap: () {
+                                  Clipboard.setData(ClipboardData(
+                                    text: entity?.technicianOrderCode ?? '',
+                                  )).then((_) {
+                                    ToastUtils.show(
+                                      context,
+                                      title: context.copySuccessful,
+                                      message:
+                                          "Mã đơn hàng (${entity?.technicianOrderCode}) đã được sao chép!",
+                                      bgColor: UIColors.green300,
+                                      prColor: UIColors.green500,
+                                    );
+                                  });
+                                },
                                 child: SvgPicture.asset(UISvgs.clipboardsSvg),
                               ),
                             ],
@@ -121,7 +137,9 @@ class _WaitPaymentOrderDetailScreenState
                             ),
                           ),
                           UIText(
-                            title: serviceEntity?.service?.title ?? '',
+                            title:
+                                serviceEntity?.service?.title?.toUpperCase() ??
+                                    '',
                             titleColor: UIColors.text,
                             fontWeight: FontWeight.w500,
                             titleSize: UISizes.font.sp14,
@@ -185,7 +203,7 @@ class _WaitPaymentOrderDetailScreenState
                         children: [
                           Expanded(
                             child: UIText(
-                              title: "Tiền dịch vụ",
+                              title: "Tiền cần nộp thêm",
                               titleColor: UIColors.title,
                               fontWeight: FontWeight.w400,
                               titleSize: UISizes.font.sp14,
@@ -206,7 +224,7 @@ class _WaitPaymentOrderDetailScreenState
                         children: [
                           Expanded(
                             child: UIText(
-                              title: "Tiền cần nộp ",
+                              title: "Tiền kĩ thuật viên nhận",
                               titleColor: UIColors.title,
                               fontWeight: FontWeight.w400,
                               titleSize: UISizes.font.sp14,
@@ -233,17 +251,71 @@ class _WaitPaymentOrderDetailScreenState
                               titleSize: UISizes.font.sp14,
                             ),
                           ),
-                          UIText(
-                            title: (entity?.isPayment == true)
-                                ? "Đã thanh toán"
-                                : "Chờ thanh toán",
-                            fontWeight: FontWeight.w500,
-                            titleSize: UISizes.font.sp12,
-                            titleColor: (entity?.isPayment == true)
-                                ? UIColors.green500
-                                : UIColors.blue500,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                          if (entity?.isApprovalPayment == true &&
+                              entity?.isPayment == true) ...[
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: UISizes.height.h4,
+                                horizontal: UISizes.width.w8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: UIColors.green50,
+                                borderRadius: BorderRadius.circular(
+                                  UISizes.square.r8,
+                                ),
+                              ),
+                              child: UIText(
+                                title: "Đã thanh toán",
+                                fontWeight: FontWeight.w500,
+                                titleSize: UISizes.font.sp12,
+                                titleColor: UIColors.green500,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                          if (entity?.isPayment == false) ...[
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: UISizes.height.h4,
+                                horizontal: UISizes.width.w8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: UIColors.blue50,
+                                borderRadius: BorderRadius.circular(
+                                  UISizes.square.r8,
+                                ),
+                              ),
+                              child: UIText(
+                                title: "Chờ thanh toán",
+                                fontWeight: FontWeight.w500,
+                                titleSize: UISizes.font.sp12,
+                                titleColor: UIColors.blue500,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                          if (entity?.isApprovalPayment == false &&
+                              entity?.isPayment == true) ...[
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: UISizes.height.h4,
+                                horizontal: UISizes.width.w8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: UIColors.orange50,
+                                borderRadius: BorderRadius.circular(
+                                  UISizes.square.r8,
+                                ),
+                              ),
+                              child: UIText(
+                                title: "Chờ duyệt",
+                                fontWeight: FontWeight.w500,
+                                titleSize: UISizes.font.sp12,
+                                titleColor: UIColors.orange500,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ]
                         ],
                       ),
                     ],
@@ -272,7 +344,7 @@ class _WaitPaymentOrderDetailScreenState
                     ],
                   ),
                   content: Wrap(
-                    runSpacing: UISizes.height.h12,
+                    runSpacing: UISizes.height.h16,
                     children: [
                       Row(
                         children: [
@@ -355,26 +427,36 @@ class _WaitPaymentOrderDetailScreenState
               },
             ),
             SizedBox(height: UISizes.height.h16),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-              child: UIFullFillButton(
-                onPressed: () {
-                  TechnicianOrderEntity? entity = _bloc.state.entity;
-                  if (entity != null) {
-                    context.router.push(WaitPaymentOrderPaymentRoute(
-                      entity: entity,
-                    ));
-                  }
-                },
-                isFullWidth: true,
-                isEnabled: true,
-                backgroundColor: UIColors.primary,
-                child: UIText(
-                  title: "Nạp tiền ngay!",
-                  titleColor: UIColors.white,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+            BlocSelector<WaitPaymentDetailOrderBloc,
+                WaitPaymentDetailOrderState, TechnicianOrderEntity?>(
+              selector: (state) => state.entity,
+              builder: (_, entity) {
+                if (entity?.isApprovalPayment == true ||
+                    entity?.isPayment == true) {
+                  return const SizedBox.shrink();
+                }
+                return Container(
+                  padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                  child: UIFullFillButton(
+                    onPressed: () {
+                      TechnicianOrderEntity? entity = _bloc.state.entity;
+                      if (entity != null) {
+                        context.router.push(WaitPaymentOrderPaymentRoute(
+                          entity: entity,
+                        ));
+                      }
+                    },
+                    isFullWidth: true,
+                    isEnabled: true,
+                    backgroundColor: UIColors.primary,
+                    child: UIText(
+                      title: "Nạp tiền ngay!",
+                      titleColor: UIColors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                );
+              },
             ),
           ],
         ),

@@ -86,7 +86,7 @@ class _WaitPaymentWithdrawSuccessScreenState
                   ),
                 ],
               ),
-              SizedBox(height: UISizes.height.h12),
+              SizedBox(height: UISizes.height.h16),
               Row(
                 children: [
                   UIText(
@@ -105,7 +105,7 @@ class _WaitPaymentWithdrawSuccessScreenState
                   ),
                 ],
               ),
-              SizedBox(height: UISizes.height.h12),
+              SizedBox(height: UISizes.height.h16),
               Row(
                 children: [
                   UIText(
@@ -129,89 +129,21 @@ class _WaitPaymentWithdrawSuccessScreenState
             ],
           ),
           SizedBox(height: UISizes.height.h44),
-          Row(
-            children: [
-              Flexible(
-                child: UIOutlinedButton(
-                  onPressed: () {
-                    context.router.replaceAll([const MainRoute()]);
-                  },
-                  style: AppButtonStyle.primaryOutlineButtonStyle,
-                  isFullWidth: true,
-                  child: UIText(
-                    title: context.backToHome,
-                    titleColor: UIColors.primary,
-                    titleSize: UISizes.font.sp12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              SizedBox(width: UISizes.width.w16),
-              Flexible(
-                child: UIFullFillButton(
-                  onPressed: () {
-                    context.router.replace(const FamilyWalletWithdrawRoute());
-                  },
-                  isFullWidth: true,
-                  backgroundColor: UIColors.primary,
-                  child: UIText(
-                    title: context.continueWithdrawal,
-                    titleColor: UIColors.white,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ],
+          const Spacer(),
+          UIFullFillButton(
+            onPressed: () {
+              context.router.replaceAll([const MainRoute()]);
+            },
+            isFullWidth: true,
+            backgroundColor: UIColors.primary,
+            child: UIText(
+              title: context.backToHome,
+              titleColor: UIColors.white,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ]),
       ),
-    );
-  }
-
-  Widget _buildBankImage({UserBankEntity? entity}) {
-    if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.techcombank.value) {
-      return Image.asset(
-        UIImages.techcombank,
-        width: UISizes.square.r24,
-        height: UISizes.square.r24,
-      );
-    }
-    if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.vietcombank.value) {
-      return Image.asset(
-        UIImages.vietcombank,
-        width: UISizes.square.r24,
-        height: UISizes.square.r24,
-      );
-    }
-    if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.vietinbank.value) {
-      return Image.asset(
-        UIImages.vietinbank,
-        width: UISizes.square.r24,
-        height: UISizes.square.r24,
-      );
-    }
-    if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.vib.value) {
-      return Image.asset(
-        UIImages.vib,
-        width: UISizes.square.r24,
-        height: UISizes.square.r24,
-      );
-    }
-    if (entity?.type == UserBankType.bank &&
-        entity?.bank == PaymentBankType.bidv.value) {
-      return Image.asset(
-        UIImages.bidv,
-        width: UISizes.square.r24,
-        height: UISizes.square.r24,
-      );
-    }
-    return SizedBox(
-      width: UISizes.square.r24,
-      height: UISizes.square.r24,
     );
   }
 }

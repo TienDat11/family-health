@@ -4,12 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/data/requests/statistic_transaction_params.dart';
 import 'package:glasses/data/requests/transaction_params.dart';
 import 'package:glasses/data/requests/user_transaction_params.dart';
+import 'package:glasses/domain/entities/statistic_transaction_entity.dart';
 import 'package:glasses/domain/entities/transaction_entity.dart';
 import 'package:glasses/domain/entities/user_bank_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/bank_usecases.dart';
+import 'package:glasses/domain/usecases/technician_statistics_country_usecases.dart';
 import 'package:glasses/domain/usecases/transaction_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
@@ -18,14 +22,16 @@ part 'technician_cash_management_state.dart';
 
 class TechnicianCashManagementBloc extends BaseBloc<
     TechnicianCashManagementEvent, TechnicianCashManagementState> {
+  final StorageRepository storage;
   final GetUserBanksUseCase fetchUserBanks;
+  final TechnicianStatisticsTransactionUseCases fetchTransactionStatistics;
 
   TechnicianCashManagementBloc({
+    required this.storage,
     required this.fetchUserBanks,
+    required this.fetchTransactionStatistics,
   }) : super(TechnicianCashManagementState.initialize()) {
     on<InitialTechnicianCashManagementEvent>(_onInitialHistoryTransaction);
-    // on<TechnicianTransactionTabChangedEvent>(_onTransactionTabChanged);
-    // on<TechnicianFilterHistoryTransactionEvent>(_onFilterHistoryTransaction);
   }
 
   FutureOr<void> _onInitialHistoryTransaction(
@@ -34,14 +40,31 @@ class TechnicianCashManagementBloc extends BaseBloc<
   ) async {
     LogUtils.methodIn();
     try {
-      emit(state.copyWith(isInitialLoading: true));
-      List<UserBankEntity> banks = await fetchUserBanks.exec();
-      emit(state.copyWith(banks: banks));
+      // emit(state.copyWith(isInitialLoading: true));
+      // List<UserBankEntity> banks = await fetchUserBanks.exec();
+      // fetchTransactionStatistics.setParams(StatisticTransactionParams(
+      //   userId: storage.getProfileId(),
+      //   walletType: WalletType.viFH,
+      //   transactionType: TransactionType.thanhToanTienMat,
+      // ));
+      // StatisticTransactionEntity statistic =
+      //     await fetchTransactionStatistics.exec();
+      // emit(state.copyWith(banks: banks, statistic: statistic));
     } catch (e) {
       LogUtils.e(e.toString());
     } finally {
       emit(state.copyWith(isInitialLoading: false));
     }
+    emit(state.copyWith(isInitialLoading: true));
+    List<UserBankEntity> banks = await fetchUserBanks.exec();
+    fetchTransactionStatistics.setParams(StatisticTransactionParams(
+      userId: storage.getProfileId(),
+      walletType: WalletType.viFH,
+      transactionType: TransactionType.thanhToanTienMat,
+    ));
+    StatisticTransactionEntity statistic =
+        await fetchTransactionStatistics.exec();
+    emit(state.copyWith(banks: banks, statistic: statistic));
     LogUtils.methodOut();
   }
 

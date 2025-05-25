@@ -3,33 +3,22 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/data/requests/transaction_params.dart';
 import 'package:glasses/domain/entities/accumulate_commission_statistic_entity.dart';
-import 'package:glasses/domain/entities/transaction_entity.dart';
-import 'package:glasses/domain/entities/user_bank_entity.dart';
-import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/domain/entities/statistic_transaction_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment-method/widgets/payment_method_item_widget.dart';
-import 'package:glasses/features/pages/transaction/histories_transaction_item.dart';
-import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
-import 'package:glasses/features/techpages/wait_payment_orders/wait_payment_order_list_screen.dart';
 import 'package:glasses/features/techpages/wallets/cash/bloc/technician_cash_management_bloc.dart';
-import 'package:glasses/features/techpages/wallets/transactions/bloc/technician_history_transaction_bloc.dart';
+import 'package:glasses/features/techpages/wallets/widgets/wallet_cash_chart.dart';
 import 'package:glasses/features/techpages/wallets/widgets/wallet_commission_chart.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
-import 'package:glasses/features/widgets/dialogs/history_transaction_list_filter_dialog.dart';
-import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/widgets/tabbar/tab_bar_widget.dart';
-import 'package:glasses/shared/utils/datetime_utils.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 @RoutePage()
 class TechnicianCashManagementScreen extends StatefulWidget {
@@ -89,14 +78,14 @@ class _TechnicianCashManagementScreenState
                         titleColor: UIColors.text,
                       ),
                     ),
-                    GestureDetector(
-                      child: UIText(
-                        title: "Thay đổi",
-                        titleSize: UISizes.font.sp12,
-                        fontWeight: FontWeight.w500,
-                        titleColor: UIColors.primary,
-                      ),
-                    ),
+                    // GestureDetector(
+                    //   child: UIText(
+                    //     title: "Thay đổi",
+                    //     titleSize: UISizes.font.sp12,
+                    //     fontWeight: FontWeight.w500,
+                    //     titleColor: UIColors.primary,
+                    //   ),
+                    // ),
                   ],
                 ),
                 SizedBox(height: UISizes.height.h12),
@@ -137,51 +126,51 @@ class _TechnicianCashManagementScreenState
                   ],
                 ),
                 SizedBox(height: UISizes.height.h12),
-                Row(
-                  children: [
-                    SizedBox(
-                      height: UISizes.height.h204,
-                      child: WalletCommissionChart(
-                        size: UISizes.square.r158,
-                        entity: mockAccumulateCommissionStatistic(),
-                      ),
-                    ),
-                    const Spacer(),
-                    Container(
-                      constraints: BoxConstraints(
-                        minWidth: UISizes.width.w100,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _buildAnnotation(
-                            color: UIColors.primary,
-                            title: context.succeed,
-                            numOfTimes: mockAccumulateCommissionStatistic()
-                                    ?.countStatusSuccess ??
-                                0,
+                BlocSelector<TechnicianCashManagementBloc,
+                    TechnicianCashManagementState, StatisticTransactionEntity?>(
+                  selector: (state) => state.statistic,
+                  builder: (_, statistic) {
+                    return Row(
+                      children: [
+                        SizedBox(
+                          height: UISizes.height.h204,
+                          child: WalletCashChart(
+                            size: UISizes.square.r158,
+                            entity: statistic,
                           ),
-                          SizedBox(height: UISizes.height.h16),
-                          _buildAnnotation(
-                            color: UIColors.cyan500,
-                            title: context.processing,
-                            numOfTimes: mockAccumulateCommissionStatistic()
-                                    ?.countStatusProcessing ??
-                                0,
+                        ),
+                        const Spacer(),
+                        Container(
+                          constraints: BoxConstraints(
+                            minWidth: UISizes.width.w100,
                           ),
-                          SizedBox(height: UISizes.height.h16),
-                          _buildAnnotation(
-                            color: UIColors.red500,
-                            title: context.failed,
-                            numOfTimes: mockAccumulateCommissionStatistic()
-                                    ?.countStatusFailed ??
-                                0,
-                          )
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildAnnotation(
+                                color: UIColors.primary,
+                                title: context.succeed,
+                                numOfTimes: statistic?.numOfSuccess ?? 0,
+                              ),
+                              SizedBox(height: UISizes.height.h16),
+                              _buildAnnotation(
+                                color: UIColors.cyan500,
+                                title: context.processing,
+                                numOfTimes: statistic?.numOfProcessing ?? 0,
+                              ),
+                              SizedBox(height: UISizes.height.h16),
+                              _buildAnnotation(
+                                color: UIColors.red500,
+                                title: context.failed,
+                                numOfTimes: statistic?.numOfFailed ?? 0,
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                )
               ],
             ),
           ),

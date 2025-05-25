@@ -28,6 +28,7 @@ class TransactionRepositoryImpl extends TransactionRepository {
   Future<ApiListResponse<TransactionModel>> getHistoryTransactions({
     UserTransactionParams? params,
   }) async {
+    LogUtils.methodIn(message: "${params?.toJson()}");
     final response = await client.get(
       ApiEndpoints.userTransactions,
       queryParameters: params?.toJson(),
@@ -48,6 +49,6 @@ class TransactionRepositoryImpl extends TransactionRepository {
       ApiEndpoints.cashTransaction,
       data: params?.toJson(),
     );
-    return CashTransactionManipulateModel.fromJson(response.data);
+    return CashTransactionManipulateModel.fromJson(response.data["result"]);
   }
 }

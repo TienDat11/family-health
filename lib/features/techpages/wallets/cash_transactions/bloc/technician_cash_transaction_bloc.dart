@@ -35,7 +35,7 @@ class TechnicianCashTransactionBloc extends BaseBloc<
     try {
       emit(state.copyWith(isInitialLoading: true));
       fetchTransactions.setParams(UserTransactionParams(
-        type: TransactionType.thanhToanDonHang,
+        type: TransactionType.thanhToanTienMat,
         walletType: WalletType.viFH,
       ));
       final transactions = await fetchTransactions.exec();
@@ -58,14 +58,14 @@ class TechnicianCashTransactionBloc extends BaseBloc<
       emit(state.copyWith(isLoading: true));
       if (state.currentTab == TechnicianCashTransactionTab.all) {
         fetchTransactions.setParams(UserTransactionParams(
-          type: TransactionType.thanhToanDonHang,
+          type: TransactionType.thanhToanTienMat,
           walletType: WalletType.viFH,
           startDate: state.filterDateStart,
           endDate: state.filterDateEnd,
         ));
       } else if (state.currentTab == TechnicianCashTransactionTab.completed) {
         fetchTransactions.setParams(UserTransactionParams(
-          type: TransactionType.thanhToanDonHang,
+          type: TransactionType.thanhToanTienMat,
           walletType: WalletType.viFH,
           status: StatusTransactionHistoryType.hoanThanh,
           startDate: state.filterDateStart,
@@ -73,7 +73,7 @@ class TechnicianCashTransactionBloc extends BaseBloc<
         ));
       } else if (state.currentTab == TechnicianCashTransactionTab.progressing) {
         fetchTransactions.setParams(UserTransactionParams(
-          type: TransactionType.thanhToanDonHang,
+          type: TransactionType.thanhToanTienMat,
           walletType: WalletType.viFH,
           status: StatusTransactionHistoryType.dangXuLy,
           startDate: state.filterDateStart,
@@ -81,7 +81,7 @@ class TechnicianCashTransactionBloc extends BaseBloc<
         ));
       } else if (state.currentTab == TechnicianCashTransactionTab.failed) {
         fetchTransactions.setParams(UserTransactionParams(
-          type: TransactionType.thanhToanDonHang,
+          type: TransactionType.thanhToanTienMat,
           walletType: WalletType.viFH,
           status: StatusTransactionHistoryType.thatBai,
           startDate: state.filterDateStart,

@@ -423,7 +423,9 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<TechnicianCashManagementBloc>(
     () => TechnicianCashManagementBloc(
-      fetchUserBanks: dataLocator(),
+      storage: dataLocator(),
+      fetchUserBanks: domainLocator(),
+      fetchTransactionStatistics: domainLocator(),
     ),
   );
 

@@ -15,6 +15,8 @@ extension TransactionTypeExtension on TransactionType {
         return UISvgs.addMoneyWallet;
       case TransactionType.rutTienViFH:
       case TransactionType.rutTienViHoaHong:
+      case TransactionType.thanhToanTienMat:
+      case TransactionType.thanhToanDonHang:
         return UISvgs.receiveCommission;
       default:
         return '';

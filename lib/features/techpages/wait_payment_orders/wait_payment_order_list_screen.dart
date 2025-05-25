@@ -2,12 +2,8 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
-import 'package:glasses/domain/entities/order_entity.dart';
-import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
-import 'package:glasses/domain/mocks/order_package_service_mock.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -17,7 +13,6 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/orders/widgets/ui_order_combo_service_item.dart';
 import 'package:glasses/features/widgets/orders/widgets/ui_order_package_item.dart';
-import 'package:glasses/plugins/countries/strings/en.dart';
 
 @RoutePage()
 class WaitPaymentOrderListScreen extends StatefulWidget {
@@ -66,6 +61,7 @@ class _WaitPaymentOrderListScreenState
                   children: (entity.services ?? []).map((service) {
                     return UIOrderPackageItem(
                       hasPayment: entity.isPayment,
+                      isApprovalPayment: entity.isApprovalPayment,
                       entity: service,
                       onServiceItemPressed: (serviceItem) {
                         context.router.push(WaitPaymentOrderDetailRoute(

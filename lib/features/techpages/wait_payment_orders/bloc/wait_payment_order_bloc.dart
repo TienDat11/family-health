@@ -44,7 +44,6 @@ class WaitPaymentOrderBloc
         limited: 20,
         offset: 0,
         isCashPayment: true,
-        isPayment: false,
       ));
       final List<TechnicianOrderEntity> orders = await fetchOrders.exec();
       emit(state.copyWith(entities: orders));
@@ -73,7 +72,6 @@ class WaitPaymentOrderBloc
         limited: 20,
         offset: 0,
         isCashPayment: true,
-        isPayment: false,
       ));
       final List<TechnicianOrderEntity> orders = await fetchOrders.exec();
       emit(state.copyWith(entities: orders));
