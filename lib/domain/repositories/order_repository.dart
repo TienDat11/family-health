@@ -4,6 +4,7 @@ import 'package:glasses/data/models/technician_order_model.dart';
 import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/data/requests/wait_payment_order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
+import 'package:glasses/domain/entities/payment_details_confirm_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 
 abstract class OrderRepository {
@@ -48,4 +49,8 @@ abstract class OrderRepository {
   Future<ApiListResponse<TechnicianOrderModel>> getWaitPaymentOrders({
     WaitPaymentOrderParams? params,
   });
+
+  Future<void> submitConfirmUser(String orderId);
+
+  Future<PaymentDetailsConfirmEntity> getDetailsOrder(String orderId);
 }

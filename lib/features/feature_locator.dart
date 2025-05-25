@@ -305,6 +305,8 @@ void setupFeatureLocator() {
       localStorage: dataLocator(),
       deleteItemFromCart: dataLocator(),
       deleteComboFromCart: dataLocator(),
+      confirmPayment: dataLocator(),
+      fetchPaymentDetails: dataLocator(),
     );
   });
 

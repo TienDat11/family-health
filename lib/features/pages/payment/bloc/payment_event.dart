@@ -46,3 +46,26 @@ class CheckoutPaymentEvent extends PaymentEvent {
     this.onFailure,
   });
 }
+
+class ConfirmPaymentEvent extends PaymentEvent {
+  final String orderId;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
+
+  ConfirmPaymentEvent({
+    required this.orderId,
+    this.onSuccess,
+    this.onFailure,
+  });
+}
+
+class FetchPaymentDetailsEvent extends PaymentEvent {
+  final String orderId;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
+  FetchPaymentDetailsEvent({
+    required this.orderId,
+    this.onSuccess,
+    this.onFailure,
+  });
+}
