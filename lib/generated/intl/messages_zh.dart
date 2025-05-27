@@ -288,6 +288,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("存入 Family Health 钱包"),
         "depositMoneyIntoWallet": MessageLookupByLibrary.simpleMessage("存入钱包"),
         "depositPayment": MessageLookupByLibrary.simpleMessage("预付款"),
+        "depositPaymentHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Đặt cọc đơn hàng"),
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("存款支付成功！"),
         "description": MessageLookupByLibrary.simpleMessage("描述"),

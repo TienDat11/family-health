@@ -5000,6 +5000,16 @@ class S {
     );
   }
 
+  /// `Đặt cọc đơn hàng`
+  String get depositPaymentHistoryTransactions {
+    return Intl.message(
+      'Đặt cọc đơn hàng',
+      name: 'depositPaymentHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Nạp tiền ví Family Health`
   String get fhWalletDepositHistoryTransactions {
     return Intl.message(

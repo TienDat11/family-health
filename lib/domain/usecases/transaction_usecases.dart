@@ -48,7 +48,6 @@ class GetHistoryTransactionsUseCase
         await repository.getHistoryTransactions(
       params: params,
     );
-    LogUtils.d("getHistoryTransactions__RESPONSES::: $response");
     return response.items.map((e) => e.toEntity()).toList();
   }
 

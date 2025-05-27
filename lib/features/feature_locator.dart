@@ -378,12 +378,13 @@ void setupFeatureLocator() {
   featureLocator.registerCachedFactory<FamilyWalletBloc>(
     () => FamilyWalletBloc(
       storage: dataLocator(),
+      fetchProfile: domainLocator(),
       fetchUserBanks: domainLocator(),
       manipulateWithWallet: domainLocator(),
     ),
   );
 
-  featureLocator.registerCachedFactory<HistoryTransactionBloc>(
+  featureLocator.registerFactory<HistoryTransactionBloc>(
     () => HistoryTransactionBloc(
       fetchHistoryTransactions: domainLocator(),
     ),

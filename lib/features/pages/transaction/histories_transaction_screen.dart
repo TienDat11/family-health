@@ -56,12 +56,12 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
             onFilterPressed: onOrderFilterPressed,
           ),
           BlocSelector<HistoryTransactionBloc, HistoryTransactionState,
-              TransactionTab>(
+              HistoryTransactionTab>(
             selector: (state) => state.currentTab,
             builder: (_, currentTab) {
               return TabBarWidget(
-                type: TabBarType.fixed,
-                tabItems: TransactionTab.values,
+                type: TabBarType.floating,
+                tabItems: HistoryTransactionTab.values,
                 selected: currentTab,
                 onChanged: (newValue) {
                   if (newValue != currentTab) {
@@ -118,15 +118,15 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
   }
 
   void onOrderFilterPressed() {
-    // HistoryTransactionListFilterDialog(
-    //   startDate: _bloc.state.filterDateState,
-    //   endDate: _bloc.state.filterDateEnd,
-    //   types: _bloc.state.filterTransactionTypes,
-    //   statuses: _bloc.state.filterTransactionStatuses,
-    // )
-    //   ..initialize(context: context)
-    //   ..delegate = this
-    //   ..show();
+    HistoryTransactionListFilterDialog(
+      startDate: _bloc.state.filterDateState,
+      endDate: _bloc.state.filterDateEnd,
+      selectedType: _bloc.state.filterTransactionType,
+      selectedStatus: _bloc.state.filterTransactionStatus,
+    )
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
   }
 
   Widget _buildMonthSection(String monthTitle, List<Widget> transactions) {

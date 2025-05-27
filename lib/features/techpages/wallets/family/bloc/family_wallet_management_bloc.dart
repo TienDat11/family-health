@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/requests/statistic_transaction_params.dart';
 import 'package:glasses/data/requests/transaction_params.dart';
@@ -24,6 +25,7 @@ part 'family_wallet_management_state.dart';
 
 class FamilyWalletManagementBloc
     extends BaseBloc<FamilyWalletManagementEvent, FamilyWalletManagementState> {
+  final EventBus _eventBus = EventBus();
   final GetUserBanksUseCase fetchUserBanks;
   final ProfileGetUseCase fetchProfile;
   final TransactionManipulateWithWalletUseCase manipulateWithWallet;
@@ -55,7 +57,12 @@ class FamilyWalletManagementBloc
         userId: storage.getProfileId(),
         walletType: WalletType.viFH,
       ));
+
       final fhWalletStatistic = await fetchFhWalletStatistic.exec();
+      if (profile.wallet?.model?.toEntity() != null) {
+        _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
+      }
+
       emit(state.copyWith(
         isInitialLoading: false,
         banks: banks,

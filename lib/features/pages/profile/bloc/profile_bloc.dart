@@ -4,6 +4,8 @@ import 'package:bloc/src/bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/core/event_bus.dart';
+import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/requests/change_avatar_params.dart';
 import 'package:glasses/data/requests/change_profile_params.dart';
@@ -19,6 +21,7 @@ part 'profile_event.dart';
 part 'profile_state.dart';
 
 class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
+  final EventBus _eventBus = EventBus();
   final ProfileGetUseCase fetchProfile;
   final ProfileQRCodeGetUseCase fetchQRCode;
   final ProfileQRCodeDownloadUseCase downloadQRCode;
@@ -80,6 +83,9 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     LogUtils.methodIn();
     try {
       UserModel profile = await fetchProfile.exec();
+      if (profile.wallet?.model?.toEntity() != null) {
+        _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
+      }
       QRCodeEntity qrCode = await fetchQRCode.exec();
       emit(state.copyWith(
         profile: profile,

@@ -181,23 +181,38 @@ enum TechnicianCommissionTransactionTab with Localizable {
   }
 }
 
-enum TransactionTab with Localizable {
-  allHistoryTransactions,
-  depositHistoryTransactions,
-  withdrawHistoryTransactions,
-  receiveHistoryTransactions;
+enum HistoryTransactionTab with Localizable {
+  all,
+  napTienViFH,
+  rutTienViFH,
+  napTienViHoaHong,
+  rutTienViHoaHong,
+  nhanTienDichVu,
+  nhanTienHoaHong,
+  thanhToanTienCoc,
+  thanhToanDonHang;
 
   @override
   String localized(BuildContext context) {
     switch (this) {
-      case TransactionTab.allHistoryTransactions:
+      case HistoryTransactionTab.all:
         return context.allHistoryTransactions;
-      case TransactionTab.depositHistoryTransactions:
-        return context.depositHistoryTransactions;
-      case TransactionTab.withdrawHistoryTransactions:
-        return context.withdrawHistoryTransactions;
-      case TransactionTab.receiveHistoryTransactions:
-        return context.receiveHistoryTransactions;
+      case HistoryTransactionTab.napTienViFH:
+        return context.fhWalletDepositHistoryTransactions;
+      case HistoryTransactionTab.rutTienViFH:
+        return context.fhWalletWithdrawHistoryTransactions;
+      case HistoryTransactionTab.nhanTienDichVu:
+        return context.fhWalletReceiveHistoryTransactions;
+      case HistoryTransactionTab.napTienViHoaHong:
+        return context.commissionWalletDepositHistoryTransactions;
+      case HistoryTransactionTab.rutTienViHoaHong:
+        return context.fhWalletWithdrawHistoryTransactions;
+      case HistoryTransactionTab.nhanTienHoaHong:
+        return context.fhWalletReceiveHistoryTransactions;
+      case HistoryTransactionTab.thanhToanDonHang:
+        return context.paidHistoryTransactions;
+      case HistoryTransactionTab.thanhToanTienCoc:
+        return context.depositPaymentHistoryTransactions;
     }
   }
 }

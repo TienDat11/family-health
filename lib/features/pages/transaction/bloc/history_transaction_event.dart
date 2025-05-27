@@ -7,7 +7,7 @@ abstract class HistoryTransactionEvent extends BaseEvent {}
 class InitialHistoryTransactionEvent extends HistoryTransactionEvent {}
 
 class TransactionTabChangedEvent extends HistoryTransactionEvent {
-  final TransactionTab currentTab;
+  final HistoryTransactionTab currentTab;
 
   TransactionTabChangedEvent({required this.currentTab});
 }

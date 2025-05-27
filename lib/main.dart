@@ -54,8 +54,4 @@ Future<void> main() async {
     ],
     child: GlassesApplication(),
   ));
-  // runApp(DevicePreview(
-  //   enabled: !kReleaseMode && RemoteConfig().kPreviewEnabled,
-  //   builder: (_) => GlassesApplication(),
-  // ));
 }

@@ -5,7 +5,7 @@ import 'package:glasses/domain/enums/user_type.dart';
 
 class HistoryTransactionState extends BaseBlocState {
   final List<TransactionEntity> transactions;
-  final TransactionTab currentTab;
+  final HistoryTransactionTab currentTab;
   final DateTime? filterDateState;
   final DateTime? filterDateEnd;
   final TransactionType? filterTransactionType;
@@ -31,7 +31,7 @@ class HistoryTransactionState extends BaseBlocState {
     super.errorMessage,
     super.isInitialLoading,
     super.isLoading,
-    this.currentTab = TransactionTab.allHistoryTransactions,
+    this.currentTab = HistoryTransactionTab.all,
     this.transactions = const [],
     this.filterDateState,
     this.filterDateEnd,
@@ -43,11 +43,25 @@ class HistoryTransactionState extends BaseBlocState {
     return HistoryTransactionState(isInitialLoading: true);
   }
 
+  HistoryTransactionState clearFilter() {
+    return HistoryTransactionState(
+      isInitialLoading: isInitialLoading,
+      isLoading: isLoading,
+      errorMessage: errorMessage,
+      transactions: transactions,
+      currentTab: currentTab,
+      filterDateState: null,
+      filterDateEnd: null,
+      filterTransactionType: null,
+      filterTransactionStatus: null,
+    );
+  }
+
   HistoryTransactionState copyWith({
     bool? isLoading,
     bool? isInitialLoading,
     String? errorMessage,
-    TransactionTab? currentTab,
+    HistoryTransactionTab? currentTab,
     List<TransactionEntity>? transactions,
     DateTime? filterDateState,
     DateTime? filterDateEnd,

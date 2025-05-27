@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
@@ -21,6 +22,7 @@ part 'technician_home_state.dart';
 
 class TechnicianHomeBloc
     extends BaseBloc<TechnicianHomeEvent, TechnicianHomeState> {
+  final EventBus _eventBus = EventBus();
   final ProfileGetUseCase fetchProfile;
   final FetchTechnicianOrderListUseCase fetchOrders;
   final GetReferralCodeUseCase fetchReferralCode;
@@ -42,9 +44,9 @@ class TechnicianHomeBloc
     try {
       UserModel profile = await fetchProfile.exec();
       AccumulateEntity? accumulate;
-      featureLocator.get<FhWalletBloc>().add(UpdateFhWalletEvent(
-            entity: profile.wallet?.model?.toEntity(),
-          ));
+      if (profile.wallet?.model?.toEntity() != null) {
+        _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
+      }
       fetchOrders.setParams(OrderStatus.all);
       if (profile.id.isNotEmpty) {
         fetchOrders.setId(profile.id);

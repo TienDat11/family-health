@@ -547,6 +547,7 @@
   "withdrawHistoryTransactions": "Rút tiền",
   "receiveHistoryTransactions": "Nhận tiền",
   "paidHistoryTransactions": "Thanh toán",
+  "depositPaymentHistoryTransactions": "Đặt cọc đơn hàng",
   "fhWalletDepositHistoryTransactions": "Nạp tiền ví Family Health",
   "fhWalletWithdrawHistoryTransactions": "Rút tiền ví Family Health",
   "fhWalletReceiveHistoryTransactions": "Nhận tiền ví Family Health",

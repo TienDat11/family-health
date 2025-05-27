@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
+import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/requests/transaction_params.dart';
 import 'package:glasses/domain/entities/transaction_manipulate_entity.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/bank_usecases.dart';
+import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/transaction_usecases.dart';
 import 'package:glasses/features/pages/wallet/bloc/family_wallet_event.dart';
 import 'package:glasses/features/pages/wallet/bloc/family_wallet_state.dart';
@@ -13,11 +15,13 @@ import 'package:glasses/shared/utils/log_utils.dart';
 
 class FamilyWalletBloc extends BaseBloc<FamilyWalletEvent, FamilyWalletState> {
   final GetUserBanksUseCase fetchUserBanks;
+  final ProfileGetUseCase fetchProfile;
   final TransactionManipulateWithWalletUseCase manipulateWithWallet;
   final StorageRepository storage;
 
   FamilyWalletBloc({
     required this.storage,
+    required this.fetchProfile,
     required this.fetchUserBanks,
     required this.manipulateWithWallet,
   }) : super(FamilyWalletState.initialize()) {
@@ -34,9 +38,11 @@ class FamilyWalletBloc extends BaseBloc<FamilyWalletEvent, FamilyWalletState> {
     LogUtils.methodIn();
     try {
       final banks = await fetchUserBanks.exec();
+      final profile = await fetchProfile.exec();
       emit(state.copyWith(
         isInitialLoading: false,
         banks: banks,
+        wallet: profile.wallet?.model?.toEntity(),
       ));
     } on Exception catch (e) {
       LogUtils.e(e.toString());

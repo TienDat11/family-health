@@ -306,6 +306,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositMoneyIntoWallet":
             MessageLookupByLibrary.simpleMessage("ウォレットに入金"),
         "depositPayment": MessageLookupByLibrary.simpleMessage("入金支払い"),
+        "depositPaymentHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Đặt cọc đơn hàng"),
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("デポジットの支払いが成功しました！"),
         "description": MessageLookupByLibrary.simpleMessage("説明"),

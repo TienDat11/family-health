@@ -35,7 +35,8 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
     TransactionType.napTienViHoaHong,
     TransactionType.rutTienViHoaHong,
     TransactionType.nhanTienHoaHong,
-    TransactionType.thanhToanTienMat
+    TransactionType.thanhToanTienCoc,
+    TransactionType.thanhToanDonHang
   ];
   TransactionType? _selectedTransactionTypes;
 
@@ -295,8 +296,11 @@ class HistoryTransactionListFilterDialog extends BaseDialog {
     if (tab == TransactionType.nhanTienHoaHong) {
       return contextParent.commissionWalletReceiveHistoryTransactions;
     }
-    if (tab == TransactionType.thanhToanTienMat) {
+    if (tab == TransactionType.thanhToanDonHang) {
       return contextParent.paidHistoryTransactions;
+    }
+    if (tab == TransactionType.thanhToanTienCoc) {
+      return contextParent.depositPaymentHistoryTransactions;
     }
     return '';
   }

@@ -9,6 +9,7 @@ extension TransactionTypeExtension on TransactionType {
     switch (this) {
       case TransactionType.thanhToanTienMat:
       case TransactionType.thanhToanDonHang:
+      case TransactionType.thanhToanTienCoc:
         return UISvgs.servicePayment;
       case TransactionType.napTienViFH:
       case TransactionType.napTienViHoaHong:

@@ -13,6 +13,7 @@ enum TransactionType {
   nhanTienDichVu,
   nhanTienHoaHong,
   thanhToanDonHang,
+  thanhToanTienCoc,
   thanhToanTienMat
 }
 

@@ -299,6 +299,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositMoneyIntoWallet":
             MessageLookupByLibrary.simpleMessage("지갑에 입금"),
         "depositPayment": MessageLookupByLibrary.simpleMessage("보증금 결제"),
+        "depositPaymentHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Đặt cọc đơn hàng"),
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("입금 결제가 성공적으로 완료되었습니다!"),
         "description": MessageLookupByLibrary.simpleMessage("설명"),
