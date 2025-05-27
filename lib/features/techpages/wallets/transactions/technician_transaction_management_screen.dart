@@ -13,7 +13,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/wallets/transactions/bloc/technician_history_transaction_bloc.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
-import 'package:glasses/features/widgets/dialogs/history_transaction_list_filter_dialog.dart';
+import 'package:glasses/features/widgets/dialogs/technician_history_transaction_list_filter_dialog.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -32,7 +32,7 @@ class TechnicianTransactionManagementScreen extends StatefulWidget {
 
 class _TechnicianTransactionManagementScreenState
     extends State<TechnicianTransactionManagementScreen>
-    with HistoryTransactionListFilterDelegate {
+    with TechnicianHistoryTransactionListFilterDialogDelegate {
   late TechnicianHistoryTransactionBloc _bloc;
 
   @override
@@ -59,7 +59,7 @@ class _TechnicianTransactionManagementScreenState
             selector: (state) => state.currentTab,
             builder: (_, currentTab) {
               return TabBarWidget(
-                type: TabBarType.fixed,
+                type: TabBarType.floating,
                 tabItems: TechnicianTransactionTab.values,
                 selected: currentTab,
                 onChanged: (newValue) {
@@ -121,11 +121,11 @@ class _TechnicianTransactionManagementScreenState
   }
 
   void onOrderFilterPressed() {
-    HistoryTransactionListFilterDialog(
+    TechnicianHistoryTransactionListFilterDialog(
       startDate: _bloc.state.filterDateState,
       endDate: _bloc.state.filterDateEnd,
-      types: _bloc.state.filterTransactionTypes,
-      statuses: _bloc.state.filterTransactionStatuses,
+      selectedType: _bloc.state.filterTransactionType,
+      selectedStatus: _bloc.state.filterTransactionStatus,
     )
       ..initialize(context: context)
       ..delegate = this
@@ -169,18 +169,18 @@ class _TechnicianTransactionManagementScreenState
   void onApply({
     DateTime? startDate,
     DateTime? endDate,
-    required List<TransactionType> types,
-    required List<StatusTransactionHistoryType> statuses,
+    TransactionType? selectedType,
+    StatusTransactionHistoryType? selectedStatus,
   }) {
     LogUtils.methodIn(message: "START_DATE::: $startDate");
     LogUtils.methodIn(message: "END_DATE::: $endDate");
-    LogUtils.methodIn(message: "TYPES::: $types");
-    LogUtils.methodIn(message: "STATUSES::: $statuses");
+    LogUtils.methodIn(message: "TYPES::: $selectedType");
+    LogUtils.methodIn(message: "STATUSES::: $selectedStatus");
     _bloc.add(TechnicianFilterHistoryTransactionEvent(
       filterDateState: startDate,
       filterDateEnd: endDate,
-      filterTransactionTypes: types,
-      filterTransactionStatuses: statuses,
+      filterTransactionType: selectedType,
+      filterTransactionStatus: selectedStatus,
     ));
   }
 }

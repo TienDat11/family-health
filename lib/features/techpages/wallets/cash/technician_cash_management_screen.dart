@@ -3,7 +3,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/domain/entities/accumulate_commission_statistic_entity.dart';
 import 'package:glasses/domain/entities/statistic_transaction_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -13,7 +12,6 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/wallets/cash/bloc/technician_cash_management_bloc.dart';
 import 'package:glasses/features/techpages/wallets/widgets/wallet_cash_chart.dart';
-import 'package:glasses/features/techpages/wallets/widgets/wallet_commission_chart.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
@@ -78,14 +76,6 @@ class _TechnicianCashManagementScreenState
                         titleColor: UIColors.text,
                       ),
                     ),
-                    // GestureDetector(
-                    //   child: UIText(
-                    //     title: "Thay đổi",
-                    //     titleSize: UISizes.font.sp12,
-                    //     fontWeight: FontWeight.w500,
-                    //     titleColor: UIColors.primary,
-                    //   ),
-                    // ),
                   ],
                 ),
                 SizedBox(height: UISizes.height.h12),

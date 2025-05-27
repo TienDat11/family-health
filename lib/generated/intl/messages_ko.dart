@@ -228,6 +228,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "commissionWallet": MessageLookupByLibrary.simpleMessage("수수료 지갑"),
         "commissionWalletBalance":
             MessageLookupByLibrary.simpleMessage("수수료 지갑 잔액"),
+        "commissionWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền Hoa Hồng"),
+        "commissionWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền Hoa Hồng"),
+        "commissionWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền Hoa Hồng"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("이 주문에 대해 불만 제기"),
         "complaintManagement": MessageLookupByLibrary.simpleMessage("불만 관리"),
@@ -293,6 +299,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "depositMoneyIntoWallet":
             MessageLookupByLibrary.simpleMessage("지갑에 입금"),
         "depositPayment": MessageLookupByLibrary.simpleMessage("보증금 결제"),
+        "depositPaymentHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Đặt cọc đơn hàng"),
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("입금 결제가 성공적으로 완료되었습니다!"),
         "description": MessageLookupByLibrary.simpleMessage("설명"),
@@ -347,6 +355,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "familyHealthWalletBalance":
             MessageLookupByLibrary.simpleMessage("패밀리 헬스 지갑 잔액"),
         "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
+        "fhWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền ví Family Health"),
+        "fhWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền ví Family Health"),
+        "fhWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền ví Family Health"),
         "filter": MessageLookupByLibrary.simpleMessage("필터"),
         "filterBy": MessageLookupByLibrary.simpleMessage("필터 기준"),
         "forgotPassword": MessageLookupByLibrary.simpleMessage("비밀번호를 잊으셨나요?"),
@@ -487,6 +501,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("패키지가 선택되지 않았습니다"),
         "packageTitle": m18,
         "paid": MessageLookupByLibrary.simpleMessage("결제 완료"),
+        "paidHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Thanh toán"),
         "password": MessageLookupByLibrary.simpleMessage("비밀번호"),
         "passwordChangedSuccessfully":
             MessageLookupByLibrary.simpleMessage("비밀번호가 성공적으로 변경되었습니다!"),

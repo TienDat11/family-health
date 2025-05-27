@@ -55,6 +55,7 @@ class WalletCommissionTransactionBloc extends BaseBloc<
     try {
       emit(state.copyWith(currentTab: event.currentTab));
       emit(state.copyWith(isLoading: true));
+      emit(state.clearFilter());
       if (state.currentTab == TechnicianCommissionTransactionTab.all) {
         fetchTransactions.setParams(UserTransactionParams(
           walletType: WalletType.viHoaHong,
@@ -62,14 +63,21 @@ class WalletCommissionTransactionBloc extends BaseBloc<
           endDate: state.filterDateEnd,
         ));
       } else if (state.currentTab ==
-          TechnicianCommissionTransactionTab.withdraw) {
+          TechnicianCommissionTransactionTab.napTienViHoaHong) {
         fetchTransactions.setParams(UserTransactionParams(
           walletType: WalletType.viHoaHong,
           startDate: state.filterDateStart,
           endDate: state.filterDateEnd,
         ));
       } else if (state.currentTab ==
-          TechnicianCommissionTransactionTab.received) {
+          TechnicianCommissionTransactionTab.napTienViHoaHong) {
+        fetchTransactions.setParams(UserTransactionParams(
+          walletType: WalletType.viHoaHong,
+          startDate: state.filterDateStart,
+          endDate: state.filterDateEnd,
+        ));
+      } else if (state.currentTab ==
+          TechnicianCommissionTransactionTab.nhanTienHoaHong) {
         fetchTransactions.setParams(UserTransactionParams(
           walletType: WalletType.viHoaHong,
           startDate: state.filterDateStart,

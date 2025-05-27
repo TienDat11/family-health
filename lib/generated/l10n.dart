@@ -5000,6 +5000,86 @@ class S {
     );
   }
 
+  /// `Đặt cọc đơn hàng`
+  String get depositPaymentHistoryTransactions {
+    return Intl.message(
+      'Đặt cọc đơn hàng',
+      name: 'depositPaymentHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nạp tiền ví Family Health`
+  String get fhWalletDepositHistoryTransactions {
+    return Intl.message(
+      'Nạp tiền ví Family Health',
+      name: 'fhWalletDepositHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rút tiền ví Family Health`
+  String get fhWalletWithdrawHistoryTransactions {
+    return Intl.message(
+      'Rút tiền ví Family Health',
+      name: 'fhWalletWithdrawHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nhận tiền ví Family Health`
+  String get fhWalletReceiveHistoryTransactions {
+    return Intl.message(
+      'Nhận tiền ví Family Health',
+      name: 'fhWalletReceiveHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nạp tiền Hoa Hồng`
+  String get commissionWalletDepositHistoryTransactions {
+    return Intl.message(
+      'Nạp tiền Hoa Hồng',
+      name: 'commissionWalletDepositHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rút tiền Hoa Hồng`
+  String get commissionWalletWithdrawHistoryTransactions {
+    return Intl.message(
+      'Rút tiền Hoa Hồng',
+      name: 'commissionWalletWithdrawHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nhận tiền Hoa Hồng`
+  String get commissionWalletReceiveHistoryTransactions {
+    return Intl.message(
+      'Nhận tiền Hoa Hồng',
+      name: 'commissionWalletReceiveHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thanh toán`
+  String get paidHistoryTransactions {
+    return Intl.message(
+      'Thanh toán',
+      name: 'paidHistoryTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Thanh toán dịch vụ`
   String get withdraw {
     return Intl.message(

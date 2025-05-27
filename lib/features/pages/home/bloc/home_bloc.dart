@@ -67,9 +67,6 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       List<ComboListEntity> combos = [];
       if (!storageRepository.getAccessToken().isNullOrEmpty) {
         profile = await fetchProfile.exec();
-        featureLocator.get<FhWalletBloc>().add(UpdateFhWalletEvent(
-              entity: profile.wallet?.model?.toEntity(),
-            ));
         fetchReferralCode.setParams(profile.id);
         accumulate = await fetchReferralCode.exec();
         technicians = await fetchTechnicians.exec();

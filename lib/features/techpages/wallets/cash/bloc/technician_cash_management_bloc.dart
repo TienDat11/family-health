@@ -40,31 +40,22 @@ class TechnicianCashManagementBloc extends BaseBloc<
   ) async {
     LogUtils.methodIn();
     try {
-      // emit(state.copyWith(isInitialLoading: true));
-      // List<UserBankEntity> banks = await fetchUserBanks.exec();
-      // fetchTransactionStatistics.setParams(StatisticTransactionParams(
-      //   userId: storage.getProfileId(),
-      //   walletType: WalletType.viFH,
-      //   transactionType: TransactionType.thanhToanTienMat,
-      // ));
-      // StatisticTransactionEntity statistic =
-      //     await fetchTransactionStatistics.exec();
-      // emit(state.copyWith(banks: banks, statistic: statistic));
+      emit(state.copyWith(isInitialLoading: true));
+      List<UserBankEntity> banks = await fetchUserBanks.exec();
+      fetchTransactionStatistics.setParams(StatisticTransactionParams(
+        userId: storage.getProfileId(),
+        walletType: WalletType.viFH,
+        transactionType: TransactionType.thanhToanTienMat,
+      ));
+      StatisticTransactionEntity statistic =
+          await fetchTransactionStatistics.exec();
+      emit(state.copyWith(banks: banks, statistic: statistic));
     } catch (e) {
       LogUtils.e(e.toString());
     } finally {
       emit(state.copyWith(isInitialLoading: false));
     }
-    emit(state.copyWith(isInitialLoading: true));
-    List<UserBankEntity> banks = await fetchUserBanks.exec();
-    fetchTransactionStatistics.setParams(StatisticTransactionParams(
-      userId: storage.getProfileId(),
-      walletType: WalletType.viFH,
-      transactionType: TransactionType.thanhToanTienMat,
-    ));
-    StatisticTransactionEntity statistic =
-        await fetchTransactionStatistics.exec();
-    emit(state.copyWith(banks: banks, statistic: statistic));
+
     LogUtils.methodOut();
   }
 

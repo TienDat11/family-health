@@ -5,8 +5,8 @@ class TechnicianHistoryTransactionState extends BaseBlocState {
   final TechnicianTransactionTab currentTab;
   final DateTime? filterDateState;
   final DateTime? filterDateEnd;
-  final List<TransactionType> filterTransactionTypes;
-  final List<StatusTransactionHistoryType> filterTransactionStatuses;
+  final TransactionType? filterTransactionType;
+  final StatusTransactionHistoryType? filterTransactionStatus;
 
   Map<DateTime, List<TransactionEntity>> get monthTransactions {
     Map<DateTime, List<TransactionEntity>> grouped = {};
@@ -32,12 +32,26 @@ class TechnicianHistoryTransactionState extends BaseBlocState {
     this.transactions = const [],
     this.filterDateState,
     this.filterDateEnd,
-    this.filterTransactionTypes = const [],
-    this.filterTransactionStatuses = const [],
+    this.filterTransactionType,
+    this.filterTransactionStatus,
   });
 
   factory TechnicianHistoryTransactionState.initialize() {
     return TechnicianHistoryTransactionState(isInitialLoading: true);
+  }
+
+  TechnicianHistoryTransactionState clearFilter() {
+    return TechnicianHistoryTransactionState(
+      isInitialLoading: isInitialLoading,
+      isLoading: isLoading,
+      errorMessage: errorMessage,
+      transactions: transactions,
+      currentTab: currentTab,
+      filterDateState: null,
+      filterDateEnd: null,
+      filterTransactionType: null,
+      filterTransactionStatus: null,
+    );
   }
 
   TechnicianHistoryTransactionState copyWith({
@@ -48,8 +62,8 @@ class TechnicianHistoryTransactionState extends BaseBlocState {
     List<TransactionEntity>? transactions,
     DateTime? filterDateState,
     DateTime? filterDateEnd,
-    List<TransactionType>? filterTransactionTypes,
-    List<StatusTransactionHistoryType>? filterTransactionStatuses,
+    TransactionType? filterTransactionType,
+    StatusTransactionHistoryType? filterTransactionStatus,
   }) {
     return TechnicianHistoryTransactionState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -59,10 +73,10 @@ class TechnicianHistoryTransactionState extends BaseBlocState {
       currentTab: currentTab ?? this.currentTab,
       filterDateState: filterDateState,
       filterDateEnd: filterDateEnd,
-      filterTransactionTypes:
-          filterTransactionTypes ?? this.filterTransactionTypes,
-      filterTransactionStatuses:
-          filterTransactionStatuses ?? this.filterTransactionStatuses,
+      filterTransactionType:
+          filterTransactionType ?? this.filterTransactionType,
+      filterTransactionStatus:
+          filterTransactionStatus ?? this.filterTransactionStatus,
     );
   }
 }

@@ -151,8 +151,7 @@ class _WalletCommissionManagementScreenState
           Flexible(
             child: UIFullFillButton(
               onPressed: () {
-                // delegate?.onDialogConfirmPressed();
-                // context.router.popForced();
+                context.router.push(const WalletCommissionWithdrawRoute());
               },
               isFullWidth: true,
               backgroundColor: UIColors.primary,

@@ -260,6 +260,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Commission wallet"),
         "commissionWalletBalance":
             MessageLookupByLibrary.simpleMessage("Commission wallet balance"),
+        "commissionWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền Hoa Hồng"),
+        "commissionWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền Hoa Hồng"),
+        "commissionWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền Hoa Hồng"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("Complain About This Order"),
         "complaintManagement":
@@ -347,6 +353,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Deposit money into wallet"),
         "depositPayment":
             MessageLookupByLibrary.simpleMessage("Deposit payment"),
+        "depositPaymentHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Đặt cọc đơn hàng"),
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("Deposit payment successful!"),
         "description": MessageLookupByLibrary.simpleMessage("Description"),
@@ -409,6 +417,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "familyHealthWalletBalance": MessageLookupByLibrary.simpleMessage(
             "Family Health wallet balance"),
         "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
+        "fhWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền ví Family Health"),
+        "fhWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền ví Family Health"),
+        "fhWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền ví Family Health"),
         "filter": MessageLookupByLibrary.simpleMessage("Filter"),
         "filterBy": MessageLookupByLibrary.simpleMessage("Filter by"),
         "forgotPassword":
@@ -569,6 +583,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Package not selected"),
         "packageTitle": m18,
         "paid": MessageLookupByLibrary.simpleMessage("Paid"),
+        "paidHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Thanh toán"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "passwordChangedSuccessfully": MessageLookupByLibrary.simpleMessage(
             "Your password has been changed successfully!"),

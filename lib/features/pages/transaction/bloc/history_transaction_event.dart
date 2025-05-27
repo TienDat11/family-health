@@ -7,7 +7,7 @@ abstract class HistoryTransactionEvent extends BaseEvent {}
 class InitialHistoryTransactionEvent extends HistoryTransactionEvent {}
 
 class TransactionTabChangedEvent extends HistoryTransactionEvent {
-  final TransactionTab currentTab;
+  final HistoryTransactionTab currentTab;
 
   TransactionTabChangedEvent({required this.currentTab});
 }
@@ -15,13 +15,13 @@ class TransactionTabChangedEvent extends HistoryTransactionEvent {
 class FilterHistoryTransactionEvent extends HistoryTransactionEvent {
   final DateTime? filterDateState;
   final DateTime? filterDateEnd;
-  final List<TransactionType> filterTransactionTypes;
-  final List<StatusTransactionHistoryType> filterTransactionStatuses;
+  final TransactionType? filterTransactionType;
+  final StatusTransactionHistoryType? filterTransactionStatus;
 
   FilterHistoryTransactionEvent({
     this.filterDateState,
     this.filterDateEnd,
-    this.filterTransactionTypes = const [],
-    this.filterTransactionStatuses = const [],
+    this.filterTransactionType,
+    this.filterTransactionStatus,
   });
 }

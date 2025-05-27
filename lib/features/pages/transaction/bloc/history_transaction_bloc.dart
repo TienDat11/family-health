@@ -52,21 +52,40 @@ class HistoryTransactionBloc
     try {
       emit(state.copyWith(currentTab: event.currentTab));
       emit(state.copyWith(isInitialLoading: true));
-      if (state.currentTab == TransactionTab.depositHistoryTransactions) {
+      emit(state.clearFilter());
+      if (state.currentTab == HistoryTransactionTab.napTienViFH) {
         fetchHistoryTransactions.setParams(UserTransactionParams(
           type: TransactionType.napTienViFH,
         ));
-      } else if (state.currentTab ==
-          TransactionTab.receiveHistoryTransactions) {
-        fetchHistoryTransactions.setParams(UserTransactionParams(
-          type: TransactionType.nhanTienDichVu,
-        ));
-      } else if (state.currentTab ==
-          TransactionTab.withdrawHistoryTransactions) {
+      } else if (state.currentTab == HistoryTransactionTab.rutTienViFH) {
         fetchHistoryTransactions.setParams(UserTransactionParams(
           type: TransactionType.rutTienViFH,
         ));
-      } else if (state.currentTab == TransactionTab.allHistoryTransactions) {
+      } else if (state.currentTab == HistoryTransactionTab.nhanTienDichVu) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.nhanTienDichVu,
+        ));
+      } else if (state.currentTab == HistoryTransactionTab.napTienViHoaHong) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.napTienViHoaHong,
+        ));
+      } else if (state.currentTab == HistoryTransactionTab.rutTienViHoaHong) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.rutTienViHoaHong,
+        ));
+      } else if (state.currentTab == HistoryTransactionTab.nhanTienHoaHong) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.nhanTienHoaHong,
+        ));
+      } else if (state.currentTab == HistoryTransactionTab.thanhToanTienCoc) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.thanhToanTienCoc,
+        ));
+      } else if (state.currentTab == HistoryTransactionTab.thanhToanDonHang) {
+        fetchHistoryTransactions.setParams(UserTransactionParams(
+          type: TransactionType.thanhToanDonHang,
+        ));
+      } else if (state.currentTab == HistoryTransactionTab.all) {
         fetchHistoryTransactions.setParams(UserTransactionParams());
       }
 
@@ -93,8 +112,8 @@ class HistoryTransactionBloc
       fetchHistoryTransactions.setParams(UserTransactionParams(
         startDate: event.filterDateState,
         endDate: event.filterDateEnd,
-        type: event.filterTransactionTypes.firstOrNull,
-        status: event.filterTransactionStatuses.firstOrNull,
+        type: event.filterTransactionType,
+        status: event.filterTransactionStatus,
       ));
       List<TransactionEntity> transactions =
           await fetchHistoryTransactions.exec();
@@ -102,8 +121,8 @@ class HistoryTransactionBloc
         isInitialLoading: false,
         filterDateState: event.filterDateState,
         filterDateEnd: event.filterDateEnd,
-        filterTransactionTypes: event.filterTransactionTypes,
-        filterTransactionStatuses: event.filterTransactionStatuses,
+        filterTransactionType: event.filterTransactionType,
+        filterTransactionStatus: event.filterTransactionStatus,
         transactions: transactions,
       ));
     } catch (e) {

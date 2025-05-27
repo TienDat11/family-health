@@ -257,6 +257,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "commissionWallet": MessageLookupByLibrary.simpleMessage("Ví hoa hồng"),
         "commissionWalletBalance":
             MessageLookupByLibrary.simpleMessage("Số dư ví hoa hồng"),
+        "commissionWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền Hoa Hồng"),
+        "commissionWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền Hoa Hồng"),
+        "commissionWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền Hoa Hồng"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("Khiếu nại đơn hàng này"),
         "complaintManagement":
@@ -345,6 +351,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Nạp tiền vào ví"),
         "depositPayment":
             MessageLookupByLibrary.simpleMessage("Thanh toán cọc"),
+        "depositPaymentHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Đặt cọc đơn hàng"),
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("Thanh toán cọc thành công!"),
         "description": MessageLookupByLibrary.simpleMessage("Mô tả"),
@@ -404,6 +412,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "familyHealthWalletBalance":
             MessageLookupByLibrary.simpleMessage("Số dư ví Family Health"),
         "female": MessageLookupByLibrary.simpleMessage("Nữ giới"),
+        "fhWalletDepositHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nạp tiền ví Family Health"),
+        "fhWalletReceiveHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Nhận tiền ví Family Health"),
+        "fhWalletWithdrawHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Rút tiền ví Family Health"),
         "filter": MessageLookupByLibrary.simpleMessage("Bộ lọc"),
         "filterBy": MessageLookupByLibrary.simpleMessage("Lọc theo"),
         "forgotPassword":
@@ -568,6 +582,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Chưa chọn gói"),
         "packageTitle": m18,
         "paid": MessageLookupByLibrary.simpleMessage("Đã thanh toán"),
+        "paidHistoryTransactions":
+            MessageLookupByLibrary.simpleMessage("Thanh toán"),
         "password": MessageLookupByLibrary.simpleMessage("Mật khẩu"),
         "passwordChangedSuccessfully": MessageLookupByLibrary.simpleMessage(
             "Mật khẩu của bạn đã được thay đổi thành công!"),
@@ -677,6 +693,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
         "receiveHistoryTransactions":
             MessageLookupByLibrary.simpleMessage("Nhận tiền"),
+        "received": MessageLookupByLibrary.simpleMessage("Đã tiếp nhận"),
         "recipientAccount":
             MessageLookupByLibrary.simpleMessage("Tài khoản nhận:"),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("Đổi điểm"),
