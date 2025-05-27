@@ -45,7 +45,7 @@ class TechnicianStatisticsCountryChart extends StatelessWidget {
             fontWeight: FontWeight.w600,
             titleColor: UIColors.text,
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: UISizes.height.h16),
           Row(
             children: [
               SizedBox(
@@ -55,49 +55,55 @@ class TechnicianStatisticsCountryChart extends StatelessWidget {
                   PieChartData(
                     sectionsSpace: 0,
                     centerSpaceRadius: 40,
-                    sections: sections.map((section) => PieChartSectionData(
-                      color: section.color,
-                      value: section.value,
-                      title: '',
-                      radius: 20,
-                    )).toList(),
+                    sections: sections
+                        .map((section) => PieChartSectionData(
+                              color: section.color,
+                              value: section.value,
+                              title: '',
+                              radius: 20,
+                            ))
+                        .toList(),
                   ),
                 ),
               ),
-              const SizedBox(width: 32),
+              SizedBox(width: UISizes.width.w32),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: sections.map((section) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: SizedBox(
-                    width: 160,
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 10,
-                          height: 10,
-                          color: section.color,
-                        ),
-                        const SizedBox(width: 5),
-                        Expanded(
-                          child: UIText(
-                            title: section.title,
+                children: sections.map(
+                  (section) {
+                    return Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: UISizes.height.h4,
+                      ),
+                      width: UISizes.width.w158,
+                      child: Row(
+                        children: [
+                          Container(
+                            width: UISizes.square.r12,
+                            height: UISizes.square.r12,
+                            color: section.color,
+                          ),
+                          SizedBox(width: UISizes.width.w4),
+                          Expanded(
+                            child: UIText(
+                              title: section.title,
+                              titleSize: UISizes.font.sp14,
+                              titleColor: UIColors.text,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          SizedBox(width: UISizes.width.w8),
+                          UIText(
+                            title: '${section.value.toStringAsFixed(1)}%',
                             titleSize: UISizes.font.sp14,
                             titleColor: UIColors.text,
                             fontWeight: FontWeight.w400,
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        UIText(
-                          title: '${section.value.toStringAsFixed(1)}%',
-                          titleSize: UISizes.font.sp14,
-                          titleColor: UIColors.text,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ],
-                    ),
-                  ),
-                )).toList(),
+                        ],
+                      ),
+                    );
+                  },
+                ).toList(),
               ),
             ],
           ),

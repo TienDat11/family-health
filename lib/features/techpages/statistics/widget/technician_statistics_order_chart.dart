@@ -11,10 +11,10 @@ class TechnicianStatisticsOrderChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     double maxVal = dataPoints.reduce((a, b) => a > b ? a : b);
     const double horizontalInterval = 20.0;
-    double numberOfIntervalsNeeded = (maxVal / horizontalInterval).ceil().toDouble();
+    double numberOfIntervalsNeeded =
+        (maxVal / horizontalInterval).ceil().toDouble();
     double maxY = numberOfIntervalsNeeded * horizontalInterval;
     return Container(
       decoration: BoxDecoration(
@@ -141,7 +141,7 @@ class TechnicianStatisticsOrderChart extends StatelessWidget {
                       reservedSize: 40,
                       getTitlesWidget: (value, meta) {
                         return UIText(
-                          title: '${value.toInt()}đ',
+                          title: '${value.toInt()}h',
                           titleSize: UISizes.font.sp12,
                           titleColor: UIColors.title,
                           fontWeight: FontWeight.w400,

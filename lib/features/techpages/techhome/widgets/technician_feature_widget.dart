@@ -72,8 +72,8 @@ class TechnicianFeatureWidget extends StatelessWidget {
 
   String getManagementTitle(BuildContext context) {
     switch (type) {
-      case TechnicianManagementType.complaint:
-        return context.complaintManagement;
+      // case TechnicianManagementType.complaint:
+      //   return context.complaintManagement;
       case TechnicianManagementType.order:
         return context.orderManagement;
       // case TechnicianManagementType.transaction:
@@ -89,8 +89,8 @@ class TechnicianFeatureWidget extends StatelessWidget {
 
   String getManagementIcon() {
     switch (type) {
-      case TechnicianManagementType.complaint:
-        return UIImages.complaintManagement;
+      // case TechnicianManagementType.complaint:
+      //   return UIImages.complaintManagement;
       case TechnicianManagementType.order:
         return UIImages.orderManagement;
       // case TechnicianManagementType.transaction:

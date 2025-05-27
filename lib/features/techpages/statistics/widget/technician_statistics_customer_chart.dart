@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class TechnicianStatisticsCustomerChart extends StatelessWidget {
   final List<List<double>> data;
@@ -12,7 +13,6 @@ class TechnicianStatisticsCustomerChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double maxY = calculateMaxY(data);
-
     return Container(
       decoration: BoxDecoration(
         color: UIColors.white,
@@ -114,15 +114,23 @@ class TechnicianStatisticsCustomerChart extends StatelessWidget {
                       showTitles: true,
                       reservedSize: 30,
                       getTitlesWidget: (value, meta) {
-                        List<String> daysOfWeek = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+                        List<String> daysOfWeek = [
+                          'T2',
+                          'T3',
+                          'T4',
+                          'T5',
+                          'T6',
+                          'T7',
+                          'CN'
+                        ];
                         int index = value.toInt();
                         return index < daysOfWeek.length
                             ? UIText(
-                          title: daysOfWeek[index],
-                          titleSize: UISizes.font.sp12,
-                          titleColor: UIColors.title,
-                          fontWeight: FontWeight.w400,
-                        )
+                                title: daysOfWeek[index],
+                                titleSize: UISizes.font.sp12,
+                                titleColor: UIColors.title,
+                                fontWeight: FontWeight.w400,
+                              )
                             : UIText(title: '');
                       },
                     ),
@@ -137,8 +145,10 @@ class TechnicianStatisticsCustomerChart extends StatelessWidget {
                       },
                     ),
                   ),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
+                  rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
                 ),
                 gridData: FlGridData(
                   show: true,
@@ -159,12 +169,14 @@ class TechnicianStatisticsCustomerChart extends StatelessWidget {
                 maxY: maxY,
                 barTouchData: BarTouchData(
                   touchTooltipData: BarTouchTooltipData(
-                    getTooltipColor: (group) => UIColors.primary.withOpacity(0.8),
+                    getTooltipColor: (group) =>
+                        UIColors.primary.withOpacity(0.8),
                     getTooltipItem: (group, groupIndex, rod, rodIndex) {
                       String category = rodIndex == 0 ? 'Nam' : 'Nữ';
                       return BarTooltipItem(
                         '$category: ${rod.toY.toInt()}',
-                        TextStyle(color: UIColors.white, fontWeight: FontWeight.w600),
+                        TextStyle(
+                            color: UIColors.white, fontWeight: FontWeight.w600),
                       );
                     },
                   ),
@@ -178,9 +190,13 @@ class TechnicianStatisticsCustomerChart extends StatelessWidget {
   }
 
   double calculateMaxY(List<List<double>> data) {
-    if (data.isEmpty) return 10.0;
-    double maxValue = data.expand((pair) => pair).reduce((a, b) => a > b ? a : b);
+    if (data.isEmpty) return 5.0;
+    double maxValue =
+        data.expand((pair) => pair).reduce((a, b) => a > b ? a : b);
     int c = (maxValue / 10).ceil();
-    return c * 10.0;
+    if (c == 0) {
+      return 5.0;
+    }
+    return c * 5.0;
   }
 }

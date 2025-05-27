@@ -43,6 +43,10 @@ class _TabBarWidgetState<T> extends State<TabBarWidget> {
   @override
   void didUpdateWidget(TabBarWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.tabItems.length != widget.tabItems.length) {
+      _itemKeys.clear();
+      _itemKeys.addAll(widget.tabItems.map((_) => GlobalKey()).toList());
+    }
     if (oldWidget.selected != widget.selected) {
       _scrollToSelected();
     }
@@ -50,42 +54,20 @@ class _TabBarWidgetState<T> extends State<TabBarWidget> {
 
   void _scrollToSelected() {
     final selectedIndex = widget.tabItems.indexOf(widget.selected);
-    if (selectedIndex != -1) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        double offset = 0;
+    if (selectedIndex == -1) return;
 
-        // Calculate cumulative width of previous items.
-        for (int i = 0; i < selectedIndex; i++) {
-          final keyContext = _itemKeys[i].currentContext;
-          if (keyContext != null) {
-            final width = keyContext.size?.width ?? 0;
-            offset += width;
-          }
-        }
-
-        // Calculate the width of the selected item.
-        final selectedItemContext = _itemKeys[selectedIndex].currentContext;
-        final selectedItemWidth = selectedItemContext?.size?.width ?? 0;
-        final screenWidth =
-            MediaQuery.of(context).size.width - UISizes.width.w32;
-
-        // Calculate offset to center the selected item.
-        final targetOffset =
-            offset - (screenWidth / 2) + (selectedItemWidth / 2);
-
-        // Ensure offset stays within the scroll range.
-        final clampedOffset = targetOffset.clamp(
-          0.0,
-          _scrollController.position.maxScrollExtent,
-        );
-
-        _scrollController.animateTo(
-          clampedOffset,
-          duration: const Duration(milliseconds: 300),
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final key = _itemKeys[selectedIndex];
+      final context = key.currentContext;
+      if (context != null) {
+        Scrollable.ensureVisible(
+          context,
+          duration: const Duration(milliseconds: 180),
+          alignment: 0.5,
           curve: Curves.easeInOut,
         );
-      });
-    }
+      }
+    });
   }
 
   @override
@@ -99,6 +81,7 @@ class _TabBarWidgetState<T> extends State<TabBarWidget> {
           children: widget.tabItems.asMap().entries.map((entry) {
             return Expanded(
               child: TabItem<T>(
+                padding: EdgeInsets.zero,
                 key: _itemKeys[entry.key],
                 value: entry.value,
                 isSelected: entry.value == widget.selected,
@@ -118,14 +101,12 @@ class _TabBarWidgetState<T> extends State<TabBarWidget> {
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
         itemBuilder: (BuildContext context, int index) {
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w8),
-            child: TabItem<T>(
-              key: _itemKeys[index],
-              value: widget.tabItems[index],
-              isSelected: widget.tabItems[index] == widget.selected,
-              onChanged: widget.onChanged,
-            ),
+          return TabItem<T>(
+            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w4),
+            key: _itemKeys[index],
+            value: widget.tabItems[index],
+            isSelected: widget.tabItems[index] == widget.selected,
+            onChanged: widget.onChanged,
           );
         },
         itemCount: widget.tabItems.length,
@@ -136,6 +117,7 @@ class _TabBarWidgetState<T> extends State<TabBarWidget> {
 
 class TabItem<T> extends StatelessWidget {
   final T value;
+  final EdgeInsets padding;
   final bool isSelected;
   final OnTabBarChanged<T>? onChanged;
 
@@ -144,6 +126,7 @@ class TabItem<T> extends StatelessWidget {
     required this.value,
     required this.isSelected,
     this.onChanged,
+    required this.padding,
   });
 
   @override
@@ -167,13 +150,16 @@ class TabItem<T> extends StatelessWidget {
           ),
         ),
         alignment: Alignment.bottomCenter,
-        child: UIText(
-          title: (value is Localizable)
-              ? (value as Localizable).localized(context)
-              : value.toString(),
-          titleColor: isSelected ? UIColors.primaryColor : UIColors.title,
-          fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
-          titleSize: UISizes.font.sp14,
+        child: Padding(
+          padding: padding,
+          child: UIText(
+            title: (value is Localizable)
+                ? (value as Localizable).localized(context)
+                : value.toString(),
+            titleColor: isSelected ? UIColors.primaryColor : UIColors.title,
+            fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
+            titleSize: UISizes.font.sp14,
+          ),
         ),
       ),
     );

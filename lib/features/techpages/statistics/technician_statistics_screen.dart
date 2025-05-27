@@ -20,7 +20,8 @@ class TechnicianStatisticScreen extends StatefulWidget {
   const TechnicianStatisticScreen({super.key});
 
   @override
-  State<TechnicianStatisticScreen> createState() => _TechnicianStatisticScreenState();
+  State<TechnicianStatisticScreen> createState() =>
+      _TechnicianStatisticScreenState();
 }
 
 class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
@@ -52,9 +53,13 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
             if (state.errorMessage != null) {
               return Center(child: Text(state.errorMessage!));
             }
-            List<List<double>> chartData = state.dailyStatistics.map((stat) => [stat.maleCount.toDouble(), stat.femaleCount.toDouble()]).toList();
+            List<List<double>> chartData = state.dailyStatistics
+                .map((stat) =>
+                    [stat.maleCount.toDouble(), stat.femaleCount.toDouble()])
+                .toList();
             List<double> chartOrderData = state.orderStatistics
-                .map((stat) => stat.totalHours == 0 ? 0.0 : stat.totalHours.toDouble())
+                .map((stat) =>
+                    stat.totalHours == 0 ? 0.0 : stat.totalHours.toDouble())
                 .toList();
             for (var stat in chartOrderData) {
               print('Type of totalHours: ${stat.runtimeType}');
@@ -62,28 +67,28 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
             return ListView(
               padding: EdgeInsets.zero,
               children: [
-                FilterSearchWidget(
-                  onFilterPressed: () {},
-                ),
-                const SizedBox(height: 16),
                 Row(
                   children: [
                     TechnicianStatisticsCard(
                       title: "Số giờ làm",
                       value: state.countUserMonth?.currentMonthTotalHours ?? 0,
                       unit: "giờ",
-                      comparison: "So với ${state.countUserMonth?.lastMonthTotalHours ?? 0} đơn tháng trước",
+                      comparison:
+                          "So với ${state.countUserMonth?.lastMonthTotalHours ?? 0} đơn tháng trước",
                       growth: state.countUserMonth?.percentChangeDisplayText,
-                      colorGrowth: state.countUserMonth?.percentChangeDisplayColor,
+                      colorGrowth:
+                          state.countUserMonth?.percentChangeDisplayColor,
                     ),
                     SizedBox(width: UISizes.width.w14),
                     TechnicianStatisticsCard(
                       title: "Số khách hàng",
                       value: state.countClient?.currentTotalClient ?? 0,
                       unit: "Khách",
-                      comparison: "So với ${state.countUserMonth?.lastMonthTotalHours ?? 0} khách hàng tháng trước đó",
+                      comparison:
+                          "So với ${state.countUserMonth?.lastMonthTotalHours ?? 0} khách hàng tháng trước đó",
                       growth: state.countUserMonth?.percentChangeDisplayText,
-                      colorGrowth: state.countUserMonth?.percentChangeDisplayColor,
+                      colorGrowth:
+                          state.countUserMonth?.percentChangeDisplayColor,
                     ),
                   ],
                 ),
@@ -98,13 +103,13 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
                 const SizedBox(height: 16),
                 TechnicianStatisticsCountryChart(
                   sections:
-                  // [
-                  //   PieChartSection(value: 38.6, color: UIColors.orange500, title: 'Hàn Quốc'),
-                  //   PieChartSection(value: 22.5, color: UIColors.primaryColor, title: 'Việt Nam'),
-                  //   PieChartSection(value: 30.8, color: UIColors.green500, title: 'Hoa Kỳ'),
-                  //   PieChartSection(value: 8.1, color: Color(0xFFB0BEC5), title: 'Khác'),
-                  // ],
-                  generateCountrySections(state.countryStatistics),
+                      // [
+                      //   PieChartSection(value: 38.6, color: UIColors.orange500, title: 'Hàn Quốc'),
+                      //   PieChartSection(value: 22.5, color: UIColors.primaryColor, title: 'Việt Nam'),
+                      //   PieChartSection(value: 30.8, color: UIColors.green500, title: 'Hoa Kỳ'),
+                      //   PieChartSection(value: 8.1, color: Color(0xFFB0BEC5), title: 'Khác'),
+                      // ],
+                      generateCountrySections(state.countryStatistics),
                 ),
               ],
             );
@@ -113,6 +118,7 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
       ),
     );
   }
+
   double? checkDouble(dynamic value) {
     if (value is double) return value;
     if (value is int) return value.toDouble();
@@ -120,11 +126,13 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
     return null;
   }
 
-  List<PieChartSection> generateCountrySections(List<TechnicianStatisticsCountryEntity>? countryStats) {
+  List<PieChartSection> generateCountrySections(
+      List<TechnicianStatisticsCountryEntity>? countryStats) {
     if (countryStats == null || countryStats.isEmpty) {
       return [];
     }
-    double totalCount = countryStats.fold(0.0, (sum, item) => sum + item.count.toDouble());
+    double totalCount =
+        countryStats.fold(0.0, (sum, item) => sum + item.count.toDouble());
     List<Color> colors = [
       UIColors.orange500,
       UIColors.primaryColor,
@@ -136,7 +144,9 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
       int index = entry.key;
       var item = entry.value;
       String title = (item.nationality == 'Other') ? 'Khác' : item.nationality;
-      double value = (totalCount > 0) ? item.percentage.toDouble() : (100.0 / countryStats.length);
+      double value = (totalCount > 0)
+          ? item.percentage.toDouble()
+          : (100.0 / countryStats.length);
       Color color = colors[index % colors.length];
       return PieChartSection(value: value, color: color, title: title);
     }).toList();
