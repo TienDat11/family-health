@@ -24,6 +24,7 @@ import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc
 import 'package:glasses/features/pages/profile-address/edit-bloc/address_edit_bloc.dart';
 import 'package:glasses/features/pages/profile-payment/bloc/add_bank_payment_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
+import 'package:glasses/features/pages/profile_qr_scan/bloc/profile_qr_scan_bloc.dart';
 import 'package:glasses/features/pages/reset-password/bloc/reset_password_bloc.dart';
 import 'package:glasses/features/pages/review/bloc/review_bloc.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
@@ -355,6 +356,7 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<ComplainBloc>(() {
     return ComplainBloc(
+      storage: dataLocator(),
       createComplain: domainLocator(),
     );
   });
@@ -483,6 +485,12 @@ void setupFeatureLocator() {
       fetchUserBanks: domainLocator(),
       manipulateWithWallet: domainLocator(),
       storage: dataLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<ProfileQrScanBloc>(
+    () => ProfileQrScanBloc(
+      fetchUserByQR: domainLocator(),
     ),
   );
 }

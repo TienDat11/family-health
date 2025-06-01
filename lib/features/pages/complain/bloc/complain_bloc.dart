@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
@@ -6,6 +7,7 @@ import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/create_complain_params.dart';
 import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/complain_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:image_picker/image_picker.dart';
@@ -15,8 +17,10 @@ part 'complain_state.dart';
 
 class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
   final CreateComplainUseCase createComplain;
+  final StorageRepository storage;
 
   ComplainBloc({
+    required this.storage,
     required this.createComplain,
   }) : super(ComplainState.initial()) {
     on<InitialComplainEvent>(_onInitialComplainEvent);
@@ -30,6 +34,7 @@ class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
     InitialComplainEvent event,
     Emitter<ComplainState> emit,
   ) {
+    LogUtils.d("ORDER_ID::: ${event.orderId}");
     state.copyWith(orderId: event.orderId);
   }
 
@@ -39,19 +44,23 @@ class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
   ) async {
     LogUtils.methodIn();
     try {
+      emit(state.copyWith(isLoading: true));
       createComplain.setParams(CreateComplainParams(
         orderId: event.orderId,
-        clientId: event.clientId,
+        clientId: storage.getProfileId(),
         reason: event.reason,
         transactionId: null,
-        issue: event.issue,
-        type: event.type,
+        issue: "Chất lượng dịch vụ",
+        type: "khieuNai",
         description: event.description,
       ));
       await createComplain.exec();
+      event.onSuccess?.call();
     } catch (e) {
       LogUtils.e(e.toString());
+      event.onFailure?.call();
     }
+    emit(state.copyWith(isLoading: false));
     LogUtils.methodOut();
   }
 

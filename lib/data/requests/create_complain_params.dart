@@ -1,6 +1,6 @@
 class CreateComplainParams {
   final String? orderId;
-  final String clientId;
+  final String? clientId;
   final String reason;
   final String? transactionId;
   final String issue;
@@ -9,7 +9,7 @@ class CreateComplainParams {
 
   CreateComplainParams({
     this.orderId,
-    required this.clientId,
+    this.clientId,
     required this.reason,
     this.transactionId,
     required this.issue,
@@ -23,7 +23,7 @@ class CreateComplainParams {
       "clientId": clientId,
       "reason": reason,
       "transactionId": transactionId,
-      "issue": "Chất lượng dịch vụ",
+      "issue": issue,
       "type": type,
       "description": description
     };

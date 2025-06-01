@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
+import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/data/models/user_qr_model.dart';
 import 'package:glasses/data/requests/check_otp_credentials.dart';
 import 'package:glasses/data/requests/forgot_password_credentials.dart';
 import 'package:glasses/data/requests/refresh_token_credentials.dart';
@@ -110,5 +112,13 @@ class AuthRepositoryImpl extends AuthRepository {
       type: type,
       filePaths: photos.map((e) => e.path).toList(),
     );
+  }
+
+  @override
+  Future<UserQrModel> fetchUserByQR({required String pId}) async {
+    final response = await client.get(
+      ApiEndpoints.fetchUserByQRCode(pId),
+    );
+    return UserQrModel.fromJson(response as Map<String, dynamic>);
   }
 }

@@ -57,6 +57,10 @@ class ApiEndpoints {
     return "/auth/technician/$id/upload-image";
   }
 
+  static String fetchUserByQRCode(String pId) {
+    return "/auth/profile/$pId";
+  }
+
   static String changeProfileApiEndpoints(String id) => "/users/$id";
   static const String ratings = '/ratings';
   static String ratingCountByStar({String? packageId, String? monthComboId}) {
@@ -81,4 +85,5 @@ class ApiEndpoints {
   static const String technicianStatisticsTransaction =
       '/statistics/chart/wallet-fh-transaction';
   static const String ordersUsersConfirm = "/orders/users/confirm-order";
+  static const String orderComplain = "/complains";
 }

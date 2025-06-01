@@ -1,3 +1,5 @@
+import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/data/models/user_qr_model.dart';
 import 'package:glasses/data/requests/check_otp_credentials.dart';
 import 'package:glasses/data/requests/forgot_password_credentials.dart';
 import 'package:glasses/data/requests/refresh_token_credentials.dart';
@@ -28,4 +30,5 @@ abstract class AuthRepository {
   );
   Future<ApiTokenResponse> refresh(RefreshTokenCredentials credentials);
   Future<dynamic> sendOtp(SendOtpParams params);
+  Future<UserQrModel> fetchUserByQR({required String pId});
 }
