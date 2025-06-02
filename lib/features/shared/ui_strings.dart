@@ -813,4 +813,63 @@ extension AppTexts on BuildContext {
   String get reason => S.of(this).reason;
   String get starEvaluation => S.of(this).starEvaluation;
   String get hide => S.of(this).hide;
+  String get helpCenterTitle => S.of(this).helpCenter_title;
+  String get depositWithdrawAction => S.of(this).helpCenter_quickActions_depositWithdraw;
+  String get commissionAction => S.of(this).helpCenter_quickActions_commission;
+  String get suggestionsTab => S.of(this).helpCenter_tabs_suggestions;
+  String get paymentTab => S.of(this).helpCenter_tabs_payment;
+  String get promotionsTab => S.of(this).helpCenter_tabs_promotions;
+  String get ordersTab => S.of(this).helpCenter_tabs_orders;
+  String get faqQ1 => S.of(this).helpCenter_faqs_q1;
+  String get faqQ2 => S.of(this).helpCenter_faqs_q2;
+  String get faqQ3 => S.of(this).helpCenter_faqs_q3;
+  String get faqQ4 => S.of(this).helpCenter_faqs_q4;
+  String get faqQ5 => S.of(this).helpCenter_faqs_q5;
+  String get faqA1 => S.of(this).helpCenter_faqs_a1;
+
+  // DepositWithdrawGuide
+  String get depositWithdrawTitle => S.of(this).depositWithdrawGuide_title;
+  String get depositTitle => S.of(this).depositWithdrawGuide_deposit_title;
+  String get step1LoginToFamilyHealthApp => S.of(this).step1LoginToFamilyHealthApp;
+  String get step2AccessWalletInPersonalSection => S.of(this).step2AccessWalletInPersonalSection;
+  String get step3SelectDepositMoney => S.of(this).step3SelectDepositMoney;
+  String get step4ChooseDepositMethod => S.of(this).step4ChooseDepositMethod;
+  String get step5EnterAmountAndConfirm => S.of(this).step5EnterAmountAndConfirm;
+  String get step6CompleteDepositAndWaitForConfirmation => S.of(this).step6CompleteDepositAndWaitForConfirmation;
+  String get withdrawStep1LoginToFamilyHealthApp => S.of(this).depositWithdrawGuide_withdraw_step1;
+  String get withdrawStep2AccessWalletInPersonalSection => S.of(this).depositWithdrawGuide_withdraw_step2;
+  String get withdrawStep3SelectWithdrawMoney => S.of(this).depositWithdrawGuide_withdraw_step3;
+  String get withdrawStep4CheckBalanceAndEnterAmount => S.of(this).depositWithdrawGuide_withdraw_step4;
+  String get withdrawStep5ChooseReceivingMethod => S.of(this).depositWithdrawGuide_withdraw_step5;
+  String get withdrawStep6ConfirmInfoAndSendRequest => S.of(this).depositWithdrawGuide_withdraw_step6;
+  String get withdrawStep7WaitForSystemToProcess => S.of(this).depositWithdrawGuide_withdraw_step7;
+  String get withdrawTitle => S.of(this).depositWithdrawGuide_withdraw_title;
+
+  // ComplaintGuide
+  String get complaintTitle => S.of(this).complaintGuide_title;
+  String get orderComplaintTitle => S.of(this).complaintGuide_order_title;
+  String get orderComplaintStep1 => S.of(this).orderComplaintStep1;
+  String get orderComplaintStep2 => S.of(this).orderComplaintStep2;
+  String get orderComplaintStep3 => S.of(this).orderComplaintStep3;
+  String get orderComplaintStep4 => S.of(this).orderComplaintStep4;
+  String get orderComplaintStep5 => S.of(this).orderComplaintStep5;
+  String get orderComplaintStep6 => S.of(this).orderComplaintStep6;
+  String get transactionComplaintTitle => S.of(this).complaintGuide_transaction_title;
+  String get transactionComplaintStep1 => S.of(this).complaintGuide_transaction_step1;
+  String get transactionComplaintStep2 => S.of(this).complaintGuide_transaction_step2;
+  String get transactionComplaintStep3 => S.of(this).complaintGuide_transaction_step3;
+  String get transactionComplaintStep4 => S.of(this).complaintGuide_transaction_step4;
+  String get transactionComplaintStep5 => S.of(this).complaintGuide_transaction_step5;
+  String get transactionComplaintStep6 => S.of(this).complaintGuide_transaction_step6;
+
+  // InvoiceManagementGuide
+  String get invoiceManagementTitle => S.of(this).invoiceManagementGuide_title;
+  String get invoiceManagementStep1 => S.of(this).invoiceManagementGuide_step1;
+  String get invoiceManagementStep2 => S.of(this).invoiceManagementGuide_step2;
+  String get invoiceManagementStep3 => S.of(this).invoiceManagementGuide_step3;
+  String get invoiceManagementStep4 => S.of(this).invoiceManagementGuide_step4;
+  String get introductionInformation => S.of(this).introductionInformation;
+  String get complain => S.of(this).complain;
+  String get frequentlyAskedQuestions => S.of(this).frequently_asked_questions;
+  String get category => S.of(this).category;
 }

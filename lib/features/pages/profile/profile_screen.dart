@@ -290,11 +290,14 @@ class _ProfileScreenState extends State<ProfileScreen>
               //   ),
               // if (localStorage.getAccessToken() != null &&
               //     localStorage.getAccessToken()!.isNotEmpty)
-              //   UINavigationLabel.navigate(
-              //     icon: UISvgs.commissionPolicySvg,
-              //     title: context.commissionPolicy,
-              //     onNavigate: () {},
-              //   ),
+
+              UINavigationLabel.navigate(
+                icon: UISvgs.commissionPolicySvg,
+                title: context.helpCenter,
+                onNavigate: () {
+                  context.router.push(const HelpCenterRoute());
+                },
+              ),
               UINavigationLabel(
                 icon: UISvgs.logoutSvg,
                 title: context.logout,

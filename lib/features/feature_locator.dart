@@ -13,6 +13,7 @@ import 'package:glasses/features/pages/complain/bloc/complain_bloc.dart';
 import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
+import 'package:glasses/features/pages/help_center/bloc/help_center_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
@@ -483,6 +484,12 @@ void setupFeatureLocator() {
       fetchUserBanks: domainLocator(),
       manipulateWithWallet: domainLocator(),
       storage: dataLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<HelpCenterBloc>(
+        () => HelpCenterBloc(
+      faqUsecases: domainLocator(),
     ),
   );
 }
