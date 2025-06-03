@@ -81,6 +81,6 @@ class ApiEndpoints {
   static const String technicianStatisticsTransaction =
       '/statistics/chart/wallet-fh-transaction';
   static const String ordersUsersConfirm = "/orders/users/confirm-order";
-
   static const String faq = "/faq";
+  static const String notification = "/notifications/user";
 }

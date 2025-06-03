@@ -5809,6 +5809,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Thông báo`
+  String get notificationTitle {
+    return Intl.message(
+      'Thông báo',
+      name: 'notificationTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `thông báo mới`
+  String get newNotification {
+    return Intl.message(
+      'thông báo mới',
+      name: 'newNotification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đánh dấu là đã đọc`
+  String get markIsRead {
+    return Intl.message(
+      'Đánh dấu là đã đọc',
+      name: 'markIsRead',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

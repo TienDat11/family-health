@@ -39,7 +39,10 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
     });
   }
 
-  void openNotificationScreen() {}
+  void openNotificationScreen() {
+    context.router.navigate(const TechnicianNotificationRoute());
+  }
+
   void openManagementScreen(TechnicianManagementType type) {
     if (type == TechnicianManagementType.order) {
       context.router.navigate(const TechnicianOrderRoute());

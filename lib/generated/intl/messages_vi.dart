@@ -579,6 +579,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "luckySpinCount":
             MessageLookupByLibrary.simpleMessage("Số vòng quay may mắn"),
         "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
+        "markIsRead":
+            MessageLookupByLibrary.simpleMessage("Đánh dấu là đã đọc"),
         "massage": MessageLookupByLibrary.simpleMessage("Massage"),
         "massageTechnician":
             MessageLookupByLibrary.simpleMessage("Kỹ thuật viên Massage"),
@@ -598,6 +600,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
                 "Đến trang đổi điểm lấy voucher"),
         "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
+        "newNotification":
+            MessageLookupByLibrary.simpleMessage("thông báo mới"),
         "newPassword": MessageLookupByLibrary.simpleMessage("Mật khẩu mới"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- Không đăng ảnh ảo, hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc"),
@@ -617,6 +621,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*Lưu ý:* Chỉ khách hàng được giới thiệu sử dụng dịch vụ thành công và không dùng bất cứ voucher nào mới tính là giới thiệu thành công!"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Không đăng ảnh hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc."),
+        "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
         "numOfItems": m10,
         "numOfItemsUsed": m11,
         "numOfMinutes": m12,

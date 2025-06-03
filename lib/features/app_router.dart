@@ -110,13 +110,13 @@ class AppRouter extends RootStackRouter {
           AutoRoute(page: ServiceListRoute.page, path: 'services/:type'),
           AutoRoute(page: TechnicianOrderRoute.page, path: 'technician_orders'),
           AutoRoute(page: OrderRoute.page, path: 'orders'),
-          AutoRoute(page: NotificationRoute.page, path: 'notifications'),
           AutoRoute(page: ChatRoute.page, path: 'chats'),
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
         ],
       ),
       AutoRoute(page: ReviewRoute.page, path: '/reviews/:orderId'),
       AutoRoute(page: ComplainRoute.page, path: '/complains/:orderId'),
+      AutoRoute(page: NotificationRoute.page, path: '/notifications'),
       AutoRoute(
         page: ServiceDetailRoute.page,
         path: '/services/:id',
@@ -242,6 +242,10 @@ class AppRouter extends RootStackRouter {
       AutoRoute(
           page: HelpCenterWalletRoute.page,
           path: "/help-center-wallet"),
+      AutoRoute(
+        page: TechnicianNotificationRoute.page,
+        path: '/technician-notification',
+      ),
     ];
   }
 

@@ -511,6 +511,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("행운 번호 관리"),
         "luckySpinCount": MessageLookupByLibrary.simpleMessage("행운의 룰렛 횟수"),
         "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
+        "markIsRead":
+            MessageLookupByLibrary.simpleMessage("Đánh dấu là đã đọc"),
         "massage": MessageLookupByLibrary.simpleMessage("마사지"),
         "massageTechnician": MessageLookupByLibrary.simpleMessage("마사지 테크니션"),
         "messages": MessageLookupByLibrary.simpleMessage("메시지"),
@@ -526,6 +528,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage("포인트 교환 페이지로 이동"),
         "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
+        "newNotification":
+            MessageLookupByLibrary.simpleMessage("thông báo mới"),
         "newPassword": MessageLookupByLibrary.simpleMessage("새 비밀번호"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- 가상 또는 부적절한 사진을 업로드하지 마세요. 얼굴이 잘 보이고 선명하며 전문적인 사진을 사용하세요."),
@@ -545,6 +549,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*주의:* 추천 고객이 바우처 없이 서비스를 성공적으로 이용해야 추천이 완료됩니다!"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "노출이 심한 사진을 업로드하지 마세요. 사진은 선명하고 밝으며 전문적이어야 합니다."),
+        "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
         "numOfItems": m10,
         "numOfItemsUsed": m11,
         "numOfMinutes": m12,

@@ -487,6 +487,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "luckyNumberManagement": MessageLookupByLibrary.simpleMessage("幸运号码管理"),
         "luckySpinCount": MessageLookupByLibrary.simpleMessage("幸运抽奖次数"),
         "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
+        "markIsRead":
+            MessageLookupByLibrary.simpleMessage("Đánh dấu là đã đọc"),
         "massage": MessageLookupByLibrary.simpleMessage("按摩"),
         "massageTechnician": MessageLookupByLibrary.simpleMessage("按摩技师"),
         "messages": MessageLookupByLibrary.simpleMessage("消息"),
@@ -502,6 +504,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage("前往积分兑换优惠券页面"),
         "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
+        "newNotification":
+            MessageLookupByLibrary.simpleMessage("thông báo mới"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新密码"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- 请勿上传虚拟、不适当的照片。照片应清晰显示您的面部，画质清晰且专业。"),
@@ -521,6 +525,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*注意：* 仅成功使用服务且未使用任何优惠券的推荐客户才被视为有效推荐！"),
         "noteTwo":
             MessageLookupByLibrary.simpleMessage("请勿上传暴露的照片。图片应清晰、光线充足且专业。"),
+        "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
         "numOfItems": m10,
         "numOfItemsUsed": m11,
         "numOfMinutes": m12,
