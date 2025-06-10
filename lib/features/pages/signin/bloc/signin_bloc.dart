@@ -7,6 +7,7 @@ import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/user_credentials.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
+import 'package:glasses/domain/usecases/get_fcm_token_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -18,10 +19,12 @@ part 'signin_state.dart';
 class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
   final LoginUseCase loginUseCase;
   final ProfileGetUseCase fetchProfile;
+  final GetFcmTokenUsecases fetchFcmToken;
 
   SignInBloc({
     required this.fetchProfile,
     required this.loginUseCase,
+    required this.fetchFcmToken,
   }) : super(SignInState.initialize()) {
     on<LoginRequestEvent>(_onLoginRequest);
     on<ValidateChanged>(_onValidateChanged);
@@ -60,11 +63,17 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
     if (username.isValidPhoneNumber && password.isValidPassword) {
       try {
         emit(state.loading());
-        loginUseCase.setParams(UserCredentials(
-          username: username,
-          password: password,
-        ));
-        await loginUseCase.exec();
+        final String? deviceId = await fetchFcmToken.exec();
+        if(deviceId != null) {
+          loginUseCase.setParams(UserCredentials(
+            username: username,
+            password: password,
+            deviceId: deviceId,
+          ));
+          await loginUseCase.exec();
+        } else {
+          event.onSignInFailure?.call();
+        }
         await fetchProfile.exec();
         event.onSignInSuccess?.call();
       } on Exception catch (e) {

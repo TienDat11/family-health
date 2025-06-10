@@ -33,6 +33,7 @@ class LoginUseCase extends UseCaseParams<void, UserCredentials> {
 
   @override
   void setParams(UserCredentials params) {
+    LogUtils.d("Cho tôi xem đã có fcm_token hay chưa: ${params.deviceId}");
     credentials = params;
   }
 }

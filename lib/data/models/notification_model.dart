@@ -1,32 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:glasses/domain/enums/status_notification.dart';
 
 part 'notification_model.freezed.dart';
 part 'notification_model.g.dart';
-
-enum StatusNotification {
-  @JsonValue('dangKyMoi')
-  NewSignUp,
-  @JsonValue('ctvKtvMoi')
-  NewCtvKtv,
-  @JsonValue('suaChua')
-  Repair,
-  @JsonValue('danhGia')
-  Rating,
-  @JsonValue('giaoDich')
-  Transaction,
-  @JsonValue('donHang')
-  Order,
-  @JsonValue('tinNhan')
-  Chat,
-  @JsonValue('xetDuyet')
-  Approval,
-  @JsonValue('lich')
-  Schedule,
-  @JsonValue('xacNhanDonHang')
-  ConfirmOrder,
-  @JsonValue('khieuNai')
-  Complaint,
-}
 
 @freezed
 class LabelModel with _$LabelModel {

@@ -1,36 +1,72 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/data/models/notification_model.dart';
+import 'package:glasses/domain/enums/status_notification.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:intl/intl.dart';
 
 class NotificationItemWidget extends StatelessWidget {
-  final String title;
-  final String description;
-  final String time;
-  final String icon;
-  final bool isSeen;
+  final NotificationModel notification;
 
   const NotificationItemWidget({
     super.key,
-    required this.title,
-    required this.description,
-    required this.time,
-    required this.icon,
-    required this.isSeen,
+    required this.notification,
   });
+
+  String _getIconForStatus(StatusNotification status) {
+    switch (status) {
+      case StatusNotification.NewSignUp:
+        return UISvgs.notificationSvg;
+      case StatusNotification.NewCtvKtv:
+        return UISvgs.notificationSvg;
+      case StatusNotification.Repair:
+        return UISvgs.notificationSvg;
+      case StatusNotification.Rating:
+        return UISvgs.notificationSvg;
+      case StatusNotification.Transaction:
+        return UISvgs.approvalSvg;
+      case StatusNotification.Order:
+        return UISvgs.confirmOrderSvg;
+      case StatusNotification.Chat:
+        return UISvgs.chatSvg;
+      case StatusNotification.Approval:
+        return UISvgs.approvalSvg;
+      case StatusNotification.Schedule:
+        return UISvgs.scheduleSvg;
+      case StatusNotification.ConfirmOrder:
+        return UISvgs.confirmOrderSvg;
+      case StatusNotification.Complaint:
+        return UISvgs.complaintSvg;
+    }
+  }
+
+  String _formatDateTime(DateTime dateTime) {
+    final now = DateTime.now();
+    final difference = now.difference(dateTime);
+
+    if (difference.inDays == 0) {
+      return 'Hôm nay lúc ${DateFormat('HH:mm').format(dateTime)}';
+    } else if (difference.inDays == 1) {
+      return 'Hôm qua lúc ${DateFormat('HH:mm').format(dateTime)}';
+    } else {
+      return DateFormat('HH:mm, dd/MM/yyyy').format(dateTime);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       decoration: BoxDecoration(
-        color: isSeen ? UIColors.white : UIColors.lightBlue50,
+        color: notification.isReaded ? UIColors.white : UIColors.lightBlue50,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SvgPicture.asset(icon),
+          SvgPicture.asset(_getIconForStatus(notification.labels.first.status)),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -40,7 +76,7 @@ class NotificationItemWidget extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: title,
+                        title: notification.content,
                         titleColor: UIColors.primaryColor,
                         fontWeight: FontWeight.w700,
                         titleSize: UISizes.font.sp15,
@@ -48,7 +84,7 @@ class NotificationItemWidget extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    if (!isSeen)
+                    if (!notification.isReaded)
                       Container(
                         width: 8,
                         height: 8,
@@ -62,7 +98,7 @@ class NotificationItemWidget extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 UIText(
-                  title: description,
+                  title: notification.description,
                   titleColor: UIColors.text,
                   fontWeight: FontWeight.w400,
                   maxLines: 1,
@@ -70,7 +106,7 @@ class NotificationItemWidget extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 UIText(
-                  title: time,
+                  title: _formatDateTime(notification.date),
                   fontStyle: FontStyle.italic,
                   fontWeight: FontWeight.w400,
                   titleSize: UISizes.font.sp12,
