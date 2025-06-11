@@ -9,6 +9,7 @@ import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/complain_usecases.dart';
 import 'package:glasses/domain/usecases/confirm_payment_users_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
+import 'package:glasses/domain/usecases/faq_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_voucher_details_usecases.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/payment_details_confirm_usecases.dart';
@@ -509,6 +510,12 @@ void setupDomainLocator() {
 
   domainLocator.registerFactory<PaymentDetailsConfirmUsecases>(() {
     return PaymentDetailsConfirmUsecases(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FaqUsecases>(() {
+    return FaqUsecases(
       repository: dataLocator(),
     );
   });
