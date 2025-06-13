@@ -33,6 +33,8 @@ class LoginUseCase extends UseCaseParams<void, UserCredentials> {
 
   @override
   void setParams(UserCredentials params) {
+    LogUtils.d(
+        "Tôi xem các tham số truyền vào thử deviceId: ${params.deviceId}, username: ${params.username}, password: ${params.password} ");
     credentials = params;
   }
 }

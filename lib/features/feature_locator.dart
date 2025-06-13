@@ -488,8 +488,9 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<HelpCenterBloc>(
-        () => HelpCenterBloc(
+    () => HelpCenterBloc(
       faqUsecases: domainLocator(),
+      faqCategoryUsecases: domainLocator(),
     ),
   );
 }

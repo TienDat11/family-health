@@ -63,6 +63,7 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
         loginUseCase.setParams(UserCredentials(
           username: username,
           password: password,
+          deviceId: 'bbbbb',
         ));
         await loginUseCase.exec();
         await fetchProfile.exec();
