@@ -520,6 +520,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ラッキーナンバー管理"),
         "luckySpinCount": MessageLookupByLibrary.simpleMessage("ラッキースピン回数"),
         "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
+        "markIsRead":
+            MessageLookupByLibrary.simpleMessage("Đánh dấu là đã đọc"),
         "massage": MessageLookupByLibrary.simpleMessage("マッサージ"),
         "massageTechnician": MessageLookupByLibrary.simpleMessage("マッサージ技術者"),
         "messages": MessageLookupByLibrary.simpleMessage("メッセージ"),
@@ -534,6 +536,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage("ポイントをバウチャーに交換するページへ移動"),
         "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
+        "newNotification":
+            MessageLookupByLibrary.simpleMessage("thông báo mới"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新しいパスワード"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- 仮想や不適切な写真をアップロードしないでください。顔がはっきり写った鮮明でプロフェッショナルな写真を使用してください。"),
@@ -553,6 +557,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*注意:* バウチャーを使用せずにサービスを正常に利用した紹介顧客のみが成功とみなされます！"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
+        "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
         "numOfItems": m10,
         "numOfItemsUsed": m11,
         "numOfMinutes": m12,

@@ -25,6 +25,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 mixin HomeScreenInterface {
   void openCartScreen();
@@ -169,7 +170,9 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
   }
 
   @override
-  void openNotificationScreen() {}
+  void openNotificationScreen() {
+    context.router.push(const NotificationRoute());
+  }
 
   @override
   void openComboDetail(ComboListEntity entity) {

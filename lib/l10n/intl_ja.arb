@@ -624,5 +624,8 @@
   "invoiceManagementGuide_step1": "Bước 1: Vào mục *Ví Hoa Hồng* trên tài khoản.",
   "invoiceManagementGuide_step2": "Bước 2: Xem số dư hoa hồng đã tích lũy.",
   "invoiceManagementGuide_step3": "Bước 3: Nếu muốn rút hoa hồng, chọn Rút Tiền, nhập số tiền muốn rút và xác nhận nhu cầu rút tiền thông thường.",
-  "invoiceManagementGuide_step4": "Bước 4: Kiểm tra và theo dõi đơn trạng thái giao dịch rút, hoặc trong mục Lịch Sử Rút Tiền ví hoa hồng."
+  "invoiceManagementGuide_step4": "Bước 4: Kiểm tra và theo dõi đơn trạng thái giao dịch rút, hoặc trong mục Lịch Sử Rút Tiền ví hoa hồng.",
+  "notificationTitle": "Thông báo",
+  "newNotification": "thông báo mới",
+  "markIsRead": "Đánh dấu là đã đọc"
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "759064475369",
+    "project_id": "fir-push-notification-45a4d",
+    "storage_bucket": "fir-push-notification-45a4d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:759064475369:android:f09fd587e30ecf07f0a278",
+        "android_client_info": {
+          "package_name": "com.hifiveplus.familyhealth"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAP3BIo-AEcgwsc826DnC-uKIyDSn9Xk0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
