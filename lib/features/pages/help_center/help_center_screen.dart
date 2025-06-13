@@ -16,6 +16,7 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/domain/entities/faq_category_entity.dart';
 
 @RoutePage()
 class HelpCenterScreen extends StatefulWidget {
@@ -26,7 +27,8 @@ class HelpCenterScreen extends StatefulWidget {
 }
 
 class _HelpCenterScreenState extends State<HelpCenterScreen> {
-  late HelpCenterBloc _helpCenterBloc;
+  late final HelpCenterBloc _helpCenterBloc;
+  Set<int> _expandedIndexes = {};
 
   @override
   void initState() {
@@ -45,140 +47,215 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: UIColors.white,
-      body: Column(
-        children: [
-          BackTitleHeader(title: context.helpCenterTitle),
-          const SizedBox(height: 12),
-          FilterSearchWidget(onFilterPressed: () {}),
-          const SizedBox(height: 12),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    UIText(
-                      title: context.introductionInformation,
-                      titleColor: UIColors.primaryColor,
-                      fontWeight: FontWeight.w600,
-                      titleSize: UISizes.font.sp14,
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        _HelpCenterCard(
-                          icon: UISvgs.feedBack,
-                          label: context.complain,
-                          onTap: () {
-                            context.router
-                                .push(const HelpCenterComplainRoute());
-                          },
-                        ),
-                        const SizedBox(width: 12),
-                        _HelpCenterCard(
-                          icon: UISvgs.sync,
-                          label: context.depositWithdrawAction,
-                          onTap: () {
-                            context.router
-                                .push(const HelpCenterTransactionRoute());
-                          },
-                        ),
-                        const SizedBox(width: 12),
-                        _HelpCenterCard(
-                          icon: UISvgs.handMoneySvg,
-                          label: context.commissionAction,
-                          onTap: () {
-                            context.router.push(const HelpCenterWalletRoute());
-                          },
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        UIText(
-                          title: context.frequentlyAskedQuestions,
-                          titleColor: UIColors.primaryColor,
-                          fontWeight: FontWeight.w600,
-                          titleSize: UISizes.font.sp14,
-                        ),
-                        Row(
-                          children: [
-                            UIText(title: context.category),
-                            SvgPicture.asset(UISvgs.arrowRightSvg),
-                          ],
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    BlocBuilder<HelpCenterBloc, HelpCenterState>(
-                      bloc: _helpCenterBloc,
-                      builder: (context, state) {
-                        if (state.isInitialLoading || state.isLoading) {
-                          return const Center(
-                              child: CircularProgressIndicator());
-                        } else if (state.errorMessage != null) {
-                          return Center(
-                              child: Text('Error: ${state.errorMessage}'));
-                        } else if (state.faqs.isEmpty) {
-                          return const Center(child: Text('No FAQs available'));
-                        } else {
-                          return Container(
-                            decoration: BoxDecoration(
-                              color: UIColors.white,
-                              border: Border.all(
-                                  color:
-                                      UIColors.primaryColor.withOpacity(0.2)),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Column(
-                              children: state.faqs
-                                  .map((faq) => ExpansionTile(
-                                        title: UIText(
-                                          title: faq.question,
-                                          titleColor: UIColors.primaryColor,
-                                          fontWeight: FontWeight.w600,
-                                          titleSize: UISizes.font.sp14,
-                                        ),
-                                        children: [
-                                          Container(
-                                            width: double.infinity,
-                                            padding: const EdgeInsets.all(16),
-                                            decoration: BoxDecoration(
-                                              color: UIColors.lightBlue50,
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                              boxShadow: [
-                                                BoxShadow(
-                                                  color: UIColors.black
-                                                      .withOpacity(0.1),
-                                                  blurRadius: 4,
-                                                  offset: const Offset(0, 2),
-                                                ),
-                                              ],
-                                            ),
-                                            child: UIText(
-                                              title: faq.answer,
-                                            ),
-                                          ),
-                                        ],
-                                      ))
-                                  .toList(),
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            BackTitleHeader(title: context.helpCenterTitle),
+            const SizedBox(height: 12),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: FilterSearchWidget(onFilterPressed: () {}),
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildIntroductionSection(context),
+                      const SizedBox(height: 12),
+                      _HelpCenterCards(),
+                      const SizedBox(height: 12),
+                      _buildFaqSection(context),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
+    );
+  }
+
+  Widget _buildIntroductionSection(BuildContext context) {
+    return UIText(
+      title: context.introductionInformation,
+      titleColor: UIColors.primaryColor,
+      fontWeight: FontWeight.w600,
+      titleSize: UISizes.font.sp14,
+    );
+  }
+
+  Widget _buildFaqSection(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            UIText(
+              title: context.frequentlyAskedQuestions,
+              titleColor: UIColors.primaryColor,
+              fontWeight: FontWeight.w600,
+              titleSize: UISizes.font.sp14,
+            ),
+            Row(
+              children: [
+                UIText(title: context.category),
+                SvgPicture.asset(UISvgs.arrowRightSvg),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        BlocBuilder<HelpCenterBloc, HelpCenterState>(
+          bloc: _helpCenterBloc,
+          builder: (context, state) {
+            if (state.faqCategory.isNotEmpty && state.selectedCategoryId == null) {
+              Future.microtask(() {
+                _helpCenterBloc.add(ChangeFaqCategoryEvent(
+                  categoryId: state.faqCategory.first.id,
+                ));
+              });
+            }
+            if (state.faqCategory.isNotEmpty) {
+              return _FaqCategoryTabBar(
+                categories: state.faqCategory,
+                selectedCategoryId: state.selectedCategoryId,
+                onCategorySelected: (id) {
+                  _helpCenterBloc.add(ChangeFaqCategoryEvent(categoryId: id));
+                },
+              );
+            }
+            return const SizedBox.shrink();
+          },
+        ),
+        const SizedBox(height: 12),
+        BlocBuilder<HelpCenterBloc, HelpCenterState>(
+          bloc: _helpCenterBloc,
+          builder: (context, state) {
+            if (state.isInitialLoading || state.isLoading) {
+              return const Center(child: CircularProgressIndicator());
+            } else if (state.errorMessage != null) {
+              return Center(
+                child: UIText(
+                  title: 'Error: ${state.errorMessage}',
+                  titleColor: UIColors.red500,
+                  titleSize: UISizes.font.sp14,
+                ),
+              );
+            } else if (state.faqs.isEmpty) {
+              return Center(
+                child: UIText(
+                  title: 'No FAQs available',
+                  titleColor: UIColors.gray500,
+                  titleSize: UISizes.font.sp14,
+                ),
+              );
+            } else {
+              return _buildFaqList(state.faqs);
+            }
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFaqList(List<FaqModel> faqs) {
+    return Container(
+      decoration: BoxDecoration(
+        color: UIColors.white,
+        border: Border.all(color: UIColors.primaryColor.withOpacity(0.2)),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        children: faqs.asMap().entries.map((entry) {
+          final index = entry.key;
+          final faq = entry.value;
+          final isExpanded = _expandedIndexes.contains(index);
+          return Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: Container(
+              decoration: BoxDecoration(
+                color: isExpanded ? UIColors.lightBlue50 : UIColors.white,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: ExpansionTile(
+                backgroundColor: Colors.transparent,
+                collapsedBackgroundColor: Colors.transparent,
+                onExpansionChanged: (expanded) {
+                  setState(() {
+                    if (expanded) {
+                      _expandedIndexes.add(index);
+                    } else {
+                      _expandedIndexes.remove(index);
+                    }
+                  });
+                },
+                initiallyExpanded: isExpanded,
+                title: UIText(
+                  title: faq.question,
+                  titleColor: isExpanded ? UIColors.primaryColor : UIColors.text,
+                  fontWeight: FontWeight.w600,
+                  titleSize: UISizes.font.sp14,
+                ),
+                children: [
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: UIText(
+                      title: faq.answer,
+                      titleColor: UIColors.primaryColor,
+                      titleSize: UISizes.font.sp14,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+}
+
+class _HelpCenterCards extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cardWidth = (constraints.maxWidth - 24) / 3;
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _HelpCenterCard(
+              icon: UISvgs.feedBack,
+              label: context.complain,
+              width: cardWidth,
+              onTap: () => context.router.push(const HelpCenterComplainRoute()),
+            ),
+            _HelpCenterCard(
+              icon: UISvgs.sync,
+              label: context.depositWithdrawAction,
+              width: cardWidth,
+              onTap: () => context.router.push(const HelpCenterTransactionRoute()),
+            ),
+            _HelpCenterCard(
+              icon: UISvgs.handMoneySvg,
+              label: context.commissionAction,
+              width: cardWidth,
+              onTap: () => context.router.push(const HelpCenterWalletRoute()),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -187,11 +264,13 @@ class _HelpCenterCard extends StatelessWidget {
   final String icon;
   final String label;
   final VoidCallback onTap;
+  final double width;
 
   const _HelpCenterCard({
     required this.icon,
     required this.label,
     required this.onTap,
+    required this.width,
   });
 
   @override
@@ -199,20 +278,74 @@ class _HelpCenterCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 130,
+        width: width,
         height: 95,
         padding: const EdgeInsets.all(9),
         decoration: BoxDecoration(
           border: Border.all(color: UIColors.enableBorder),
+          borderRadius: BorderRadius.circular(8),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(icon),
             const SizedBox(height: 8),
-            UIText(title: label),
+            UIText(
+              title: label,
+              titleSize: UISizes.font.sp12,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+            ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _FaqCategoryTabBar extends StatelessWidget {
+  final List<FaqCategoryEntity> categories;
+  final String? selectedCategoryId;
+  final Function(String) onCategorySelected;
+
+  const _FaqCategoryTabBar({
+    required this.categories,
+    required this.selectedCategoryId,
+    required this.onCategorySelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 40,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: categories.length,
+        separatorBuilder: (context, index) => const SizedBox(width: 8),
+        itemBuilder: (context, index) {
+          final category = categories[index];
+          final isSelected = selectedCategoryId == category.id;
+          return GestureDetector(
+            onTap: () => onCategorySelected(category.id),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: isSelected ? UIColors.lightBlue50 : UIColors.white,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: isSelected ? UIColors.primaryColor : UIColors.enableBorder,
+                  width: 1,
+                ),
+              ),
+              child: UIText(
+                title: category.name,
+                titleColor: isSelected ? UIColors.primaryColor : UIColors.text,
+                fontWeight: FontWeight.w600,
+                titleSize: UISizes.font.sp14,
+              ),
+            ),
+          );
+        },
       ),
     );
   }
