@@ -64,16 +64,12 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
       try {
         emit(state.loading());
         final String? deviceId = await fetchFcmToken.exec();
-        if(deviceId != null) {
-          loginUseCase.setParams(UserCredentials(
-            username: username,
-            password: password,
-            deviceId: deviceId,
-          ));
-          await loginUseCase.exec();
-        } else {
-          event.onSignInFailure?.call();
-        }
+        loginUseCase.setParams(UserCredentials(
+          username: username,
+          password: password,
+          deviceId: deviceId ?? '',
+        ));
+        await loginUseCase.exec();
         await fetchProfile.exec();
         event.onSignInSuccess?.call();
       } on Exception catch (e) {
