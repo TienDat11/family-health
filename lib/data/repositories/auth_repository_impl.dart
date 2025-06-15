@@ -119,6 +119,6 @@ class AuthRepositoryImpl extends AuthRepository {
     final response = await client.get(
       ApiEndpoints.fetchUserByQRCode(pId),
     );
-    return UserQrModel.fromJson(response as Map<String, dynamic>);
+    return UserQrModel.fromJson(response.data as Map<String, dynamic>);
   }
 }

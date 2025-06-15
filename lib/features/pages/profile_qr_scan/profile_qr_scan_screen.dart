@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:auto_route/annotations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +26,9 @@ import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
+import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 
 @RoutePage()
 class ProfileQrScanScreen extends StatefulWidget {
@@ -40,9 +44,6 @@ class _ProfileQrScanScreenState extends State<ProfileQrScanScreen> {
   void initState() {
     _bloc = featureLocator.get<ProfileQrScanBloc>();
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _showProfileDialog();
-    });
   }
 
   @override
@@ -69,16 +70,19 @@ class _ProfileQrScanScreenState extends State<ProfileQrScanScreen> {
       ..show();
   }
 
-  void _onQRListener(String qrCode) {
-    _bloc.add(GetUserProfileByQRCodeEvent(
-      qrCode: qrCode,
-      onSuccess: _showProfileDialog,
-      onFailure: () {
-        ToastUtils.show(
-          context,
-          message: "QR không tương thích. Vui lòng kiểm tra lại!",
-        );
-      },
-    ));
+  void _onQRListener(QRViewController? controller, String qrCode) {
+    LogUtils.methodIn(message: qrCode);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(GetUserProfileByQRCodeEvent(
+        qrCode: qrCode,
+        onSuccess: _showProfileDialog,
+        onFailure: () {
+          ToastUtils.show(
+            context,
+            message: "QR không tương thích. Vui lòng kiểm tra lại!",
+          );
+        },
+      ));
+    });
   }
 }

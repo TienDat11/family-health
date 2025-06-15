@@ -21,6 +21,10 @@ class UserProfileDialog extends BaseDialog {
             colors: [
               UIColors.primary,
               UIColors.white,
+              UIColors.white,
+              UIColors.white,
+              UIColors.white,
+              UIColors.white,
             ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -32,22 +36,7 @@ class UserProfileDialog extends BaseDialog {
           children: [
             Column(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: UIColors.white,
-                    border: Border.all(color: UIColors.primary, width: 2),
-                  ),
-                  padding: EdgeInsets.all(UISizes.square.r4),
-                  child: ClipOval(
-                    clipBehavior: Clip.hardEdge,
-                    child: SvgPicture.asset(
-                      UISvgs.profileOffSvg,
-                      height: UISizes.square.r88,
-                      width: UISizes.square.r88,
-                    ),
-                  ),
-                ),
+                _getProfileAvatar(),
                 SizedBox(height: UISizes.height.h16),
                 UIText(
                   title: entity.fullName,
@@ -57,7 +46,7 @@ class UserProfileDialog extends BaseDialog {
                 ),
                 SizedBox(height: UISizes.height.h4),
                 UIText(
-                  title: entity.email,
+                  title: UserType.fromValue(entity.role).localized(context),
                   titleColor: UIColors.text,
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w400,
@@ -70,8 +59,19 @@ class UserProfileDialog extends BaseDialog {
               children: [
                 Row(
                   children: [
-                    Expanded(child: UIText(title: "Mã giới thiệu")),
-                    UIText(title: entity.referralCode),
+                    Expanded(
+                      child: UIText(
+                        title: "Mã giới thiệu",
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    UIText(
+                      title: entity.referralCode,
+                      titleColor: UIColors.text,
+                      titleSize: UISizes.font.sp14,
+                      fontWeight: FontWeight.w400,
+                    ),
                     SizedBox(width: UISizes.width.w8),
                     GestureDetector(
                       onTap: () {
@@ -94,16 +94,91 @@ class UserProfileDialog extends BaseDialog {
                 ),
                 Row(
                   children: [
-                    Expanded(child: UIText(title: "Số điện thoại")),
-                    UIText(title: entity.phoneNumber),
+                    Expanded(
+                      child: UIText(
+                        title: "Email",
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    UIText(
+                      title: entity.email,
+                      titleColor: UIColors.text,
+                      titleSize: UISizes.font.sp14,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ],
                 ),
                 Row(
                   children: [
-                    Expanded(child: UIText(title: "Giới tính")),
-                    UIText(title: entity.phoneNumber),
+                    Expanded(
+                      child: UIText(
+                        title: "Số điện thoại",
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    UIText(
+                      title: entity.phoneNumber,
+                      titleColor: UIColors.text,
+                      titleSize: UISizes.font.sp14,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ],
                 ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: UIText(
+                        title: "Giới tính",
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    UIText(
+                      title: Gender.parse(entity.gender).localized(context),
+                      titleColor: UIColors.text,
+                      titleSize: UISizes.font.sp14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ],
+                ),
+                if (entity.role == UserType.technician.value) ...[
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      UIText(
+                        title: "Chuyên ngành",
+                        titleColor: UIColors.title,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      SizedBox(height: UISizes.height.h8),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: entity.services.map((e) {
+                          return Padding(
+                            padding: EdgeInsets.symmetric(
+                              vertical: UISizes.height.h2,
+                            ),
+                            child: Row(
+                              children: [
+                                const UICheckboxButton(isSelected: true),
+                                SizedBox(width: UISizes.width.w4),
+                                UIText(
+                                  title: e.toUpperCase(),
+                                  titleColor: UIColors.text,
+                                  titleSize: UISizes.font.sp14,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ],
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
             SizedBox(height: UISizes.height.h28),
@@ -118,6 +193,41 @@ class UserProfileDialog extends BaseDialog {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _getProfileAvatar() {
+    if (entity.avatar.isNullOrEmpty) {
+      return Container(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: UIColors.primary, width: 2),
+        ),
+        padding: EdgeInsets.all(UISizes.square.r4),
+        child: ClipOval(
+          clipBehavior: Clip.hardEdge,
+          child: SvgPicture.asset(
+            UISvgs.profileOffSvg,
+            height: UISizes.square.r88,
+            width: UISizes.square.r88,
+          ),
+        ),
+      );
+    }
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: UIColors.primary, width: 2),
+      ),
+      padding: EdgeInsets.all(UISizes.square.r4),
+      child: ClipOval(
+        clipBehavior: Clip.hardEdge,
+        child: BorderImage.network(
+          heightImage: UISizes.square.r88,
+          widthImage: UISizes.square.r88,
+          url: entity.avatar,
         ),
       ),
     );

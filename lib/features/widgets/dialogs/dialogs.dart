@@ -22,6 +22,7 @@ import 'package:glasses/domain/entities/user_qr_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/province_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';

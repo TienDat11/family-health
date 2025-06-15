@@ -8,7 +8,7 @@ import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 
 class QrScanView extends StatefulWidget {
-  final Function(String) onQRListener;
+  final Function(QRViewController?, String) onQRListener;
   const QrScanView({
     super.key,
     required this.onQRListener,
@@ -20,7 +20,7 @@ class QrScanView extends StatefulWidget {
 
 class _QrScanViewState extends State<QrScanView> {
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
-  QRViewController? controller;
+  QRViewController? _controller;
   Throttle? throttle;
 
   @override
@@ -28,7 +28,7 @@ class _QrScanViewState extends State<QrScanView> {
     super.initState();
     throttle = Throttle<String>(
       const Duration(milliseconds: 300),
-      onChanged: widget.onQRListener,
+      onChanged: (s) => widget.onQRListener.call(_controller, s),
       initialValue: '',
     );
   }
@@ -39,9 +39,9 @@ class _QrScanViewState extends State<QrScanView> {
   void reassemble() {
     super.reassemble();
     if (Platform.isAndroid) {
-      controller!.pauseCamera();
+      _controller!.pauseCamera();
     } else if (Platform.isIOS) {
-      controller!.resumeCamera();
+      _controller!.resumeCamera();
     }
   }
 
@@ -76,17 +76,24 @@ class _QrScanViewState extends State<QrScanView> {
   }
 
   void _onQRViewCreated(QRViewController controller) {
-    this.controller = controller;
+    _controller = controller;
     controller.scannedDataStream.listen((scanData) {
       if (!scanData.code.isNullOrEmpty) {
-        throttle?.value = scanData.code!;
+        LogUtils.d("scanData.code:: ${scanData.code}");
+        // Remove surrounding double quotes
+        final urlStr = scanData.code!.replaceAll('"', '');
+        // Parse into Uri
+        final uri = Uri.parse(urlStr);
+        // Get code
+        final lastSegment = uri.pathSegments.last;
+        throttle?.value = lastSegment;
       }
     });
   }
 
   @override
   void dispose() {
-    controller?.dispose();
+    _controller?.dispose();
     super.dispose();
   }
 }

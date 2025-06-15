@@ -14,7 +14,7 @@ enum TechnicianImageType {
   final String value;
 }
 
-enum UserType {
+enum UserType with Localizable {
   client("client"),
   technician("technician"),
   collaborator("collaborator");
@@ -29,6 +29,18 @@ enum UserType {
       (status) => status.value == value,
       orElse: () => UserType.client,
     );
+  }
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case UserType.client:
+        return context.client;
+      case UserType.technician:
+        return context.technician;
+      case UserType.collaborator:
+        return context.collaborator;
+    }
   }
 }
 
