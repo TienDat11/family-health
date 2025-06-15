@@ -5279,6 +5279,566 @@ class S {
       args: [],
     );
   }
+
+  /// `Trung tâm trợ giúp`
+  String get helpCenter_title {
+    return Intl.message(
+      'Trung tâm trợ giúp',
+      name: 'helpCenter_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thông tin hướng dẫn`
+  String get introductionInformation {
+    return Intl.message(
+      'Thông tin hướng dẫn',
+      name: 'introductionInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Khiếu nại`
+  String get complain {
+    return Intl.message(
+      'Khiếu nại',
+      name: 'complain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Câu hỏi thường gặp`
+  String get frequently_asked_questions {
+    return Intl.message(
+      'Câu hỏi thường gặp',
+      name: 'frequently_asked_questions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Danh mục`
+  String get category {
+    return Intl.message(
+      'Danh mục',
+      name: 'category',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nạp/rút tiền`
+  String get helpCenter_quickActions_depositWithdraw {
+    return Intl.message(
+      'Nạp/rút tiền',
+      name: 'helpCenter_quickActions_depositWithdraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hoa hồng`
+  String get helpCenter_quickActions_commission {
+    return Intl.message(
+      'Hoa hồng',
+      name: 'helpCenter_quickActions_commission',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gợi ý`
+  String get helpCenter_tabs_suggestions {
+    return Intl.message(
+      'Gợi ý',
+      name: 'helpCenter_tabs_suggestions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thanh toán`
+  String get helpCenter_tabs_payment {
+    return Intl.message(
+      'Thanh toán',
+      name: 'helpCenter_tabs_payment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Khuyến mãi`
+  String get helpCenter_tabs_promotions {
+    return Intl.message(
+      'Khuyến mãi',
+      name: 'helpCenter_tabs_promotions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đơn hàng`
+  String get helpCenter_tabs_orders {
+    return Intl.message(
+      'Đơn hàng',
+      name: 'helpCenter_tabs_orders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Làm thế nào để đặt lịch massage?`
+  String get helpCenter_faqs_q1 {
+    return Intl.message(
+      'Làm thế nào để đặt lịch massage?',
+      name: 'helpCenter_faqs_q1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Có thể hủy hoặc thay đổi lịch đã đặt không??`
+  String get helpCenter_faqs_q2 {
+    return Intl.message(
+      'Có thể hủy hoặc thay đổi lịch đã đặt không??',
+      name: 'helpCenter_faqs_q2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Làm thế nào để thanh toán cho dịch vụ?`
+  String get helpCenter_faqs_q3 {
+    return Intl.message(
+      'Làm thế nào để thanh toán cho dịch vụ?',
+      name: 'helpCenter_faqs_q3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Có thể xem đánh giá của các nhân viên massage không?`
+  String get helpCenter_faqs_q4 {
+    return Intl.message(
+      'Có thể xem đánh giá của các nhân viên massage không?',
+      name: 'helpCenter_faqs_q4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ứng dụng có hỗ trợ dịch vụ tại nhà không?`
+  String get helpCenter_faqs_q5 {
+    return Intl.message(
+      'Ứng dụng có hỗ trợ dịch vụ tại nhà không?',
+      name: 'helpCenter_faqs_q5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sau khi đăng nhập, bạn chỉ cần chọn dịch vụ massage, chọn thời gian và địa điểm, và xác nhận đặt lịch.`
+  String get helpCenter_faqs_a1 {
+    return Intl.message(
+      'Sau khi đăng nhập, bạn chỉ cần chọn dịch vụ massage, chọn thời gian và địa điểm, và xác nhận đặt lịch.',
+      name: 'helpCenter_faqs_a1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hướng dẫn nạp/rút tiền`
+  String get depositWithdrawGuide_title {
+    return Intl.message(
+      'Hướng dẫn nạp/rút tiền',
+      name: 'depositWithdrawGuide_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hướng dẫn nạp tiền`
+  String get depositWithdrawGuide_deposit_title {
+    return Intl.message(
+      'Hướng dẫn nạp tiền',
+      name: 'depositWithdrawGuide_deposit_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 1: Đăng nhập vào tài khoản trên ứng dụng Family Health`
+  String get step1LoginToFamilyHealthApp {
+    return Intl.message(
+      'Bước 1: Đăng nhập vào tài khoản trên ứng dụng Family Health',
+      name: 'step1LoginToFamilyHealthApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 2: Truy cập vào Ví Tiền trong mục cá nhân.`
+  String get step2AccessWalletInPersonalSection {
+    return Intl.message(
+      'Bước 2: Truy cập vào Ví Tiền trong mục cá nhân.',
+      name: 'step2AccessWalletInPersonalSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 3: Chọn Nạp Tiền.`
+  String get step3SelectDepositMoney {
+    return Intl.message(
+      'Bước 3: Chọn Nạp Tiền.',
+      name: 'step3SelectDepositMoney',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 4: Chọn phương thức nạp tiền (Chuyển khoản ngân hàng, Momo, ZaloPay...).`
+  String get step4ChooseDepositMethod {
+    return Intl.message(
+      'Bước 4: Chọn phương thức nạp tiền (Chuyển khoản ngân hàng, Momo, ZaloPay...).',
+      name: 'step4ChooseDepositMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 5: Nhập số tiền muốn nạp và xác nhận thông tin.`
+  String get step5EnterAmountAndConfirm {
+    return Intl.message(
+      'Bước 5: Nhập số tiền muốn nạp và xác nhận thông tin.',
+      name: 'step5EnterAmountAndConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 6: Hoàn tất nạp tiền theo hướng dẫn và chờ hệ thống xác nhận giao dịch thành công.`
+  String get step6CompleteDepositAndWaitForConfirmation {
+    return Intl.message(
+      'Bước 6: Hoàn tất nạp tiền theo hướng dẫn và chờ hệ thống xác nhận giao dịch thành công.',
+      name: 'step6CompleteDepositAndWaitForConfirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hướng dẫn rút tiền`
+  String get depositWithdrawGuide_withdraw_title {
+    return Intl.message(
+      'Hướng dẫn rút tiền',
+      name: 'depositWithdrawGuide_withdraw_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 1: Đăng nhập vào tài khoản trong ứng dụng Family Health.`
+  String get depositWithdrawGuide_withdraw_step1 {
+    return Intl.message(
+      'Bước 1: Đăng nhập vào tài khoản trong ứng dụng Family Health.',
+      name: 'depositWithdrawGuide_withdraw_step1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 2: Truy cập vào Ví Tiền trong mục cá nhân.`
+  String get depositWithdrawGuide_withdraw_step2 {
+    return Intl.message(
+      'Bước 2: Truy cập vào Ví Tiền trong mục cá nhân.',
+      name: 'depositWithdrawGuide_withdraw_step2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 3: Chọn Rút Tiền.`
+  String get depositWithdrawGuide_withdraw_step3 {
+    return Intl.message(
+      'Bước 3: Chọn Rút Tiền.',
+      name: 'depositWithdrawGuide_withdraw_step3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 4: Kiểm tra số dư hiện tại và nhập số tiền muốn rút.`
+  String get depositWithdrawGuide_withdraw_step4 {
+    return Intl.message(
+      'Bước 4: Kiểm tra số dư hiện tại và nhập số tiền muốn rút.',
+      name: 'depositWithdrawGuide_withdraw_step4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 5: Chọn phương thức nhận tiền (Chuyển khoản ngân hàng).`
+  String get depositWithdrawGuide_withdraw_step5 {
+    return Intl.message(
+      'Bước 5: Chọn phương thức nhận tiền (Chuyển khoản ngân hàng).',
+      name: 'depositWithdrawGuide_withdraw_step5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 6: Xác nhận thông tin và gửi yêu cầu.`
+  String get depositWithdrawGuide_withdraw_step6 {
+    return Intl.message(
+      'Bước 6: Xác nhận thông tin và gửi yêu cầu.',
+      name: 'depositWithdrawGuide_withdraw_step6',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 7: Chờ hệ thống xử lý và xác nhận rút tiền.`
+  String get depositWithdrawGuide_withdraw_step7 {
+    return Intl.message(
+      'Bước 7: Chờ hệ thống xử lý và xác nhận rút tiền.',
+      name: 'depositWithdrawGuide_withdraw_step7',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hướng dẫn khiếu nại`
+  String get complaintGuide_title {
+    return Intl.message(
+      'Hướng dẫn khiếu nại',
+      name: 'complaintGuide_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Khiếu nại đơn hàng`
+  String get complaintGuide_order_title {
+    return Intl.message(
+      'Khiếu nại đơn hàng',
+      name: 'complaintGuide_order_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 1: Khách hàng đăng nhập vào ứng dụng và truy cập mục *Lịch sử đơn hàng*.`
+  String get orderComplaintStep1 {
+    return Intl.message(
+      'Bước 1: Khách hàng đăng nhập vào ứng dụng và truy cập mục *Lịch sử đơn hàng*.',
+      name: 'orderComplaintStep1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 2: Tìm và chọn đơn hàng đã hoàn thành mà khách hàng muốn khiếu nại.`
+  String get orderComplaintStep2 {
+    return Intl.message(
+      'Bước 2: Tìm và chọn đơn hàng đã hoàn thành mà khách hàng muốn khiếu nại.',
+      name: 'orderComplaintStep2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 3: Nhấn vào tùy chọn *Khiếu nại* trong chi tiết đơn hàng.`
+  String get orderComplaintStep3 {
+    return Intl.message(
+      'Bước 3: Nhấn vào tùy chọn *Khiếu nại* trong chi tiết đơn hàng.',
+      name: 'orderComplaintStep3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 4: Chọn lý do khiếu nại.`
+  String get orderComplaintStep4 {
+    return Intl.message(
+      'Bước 4: Chọn lý do khiếu nại.',
+      name: 'orderComplaintStep4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 5: Mô tả chi tiết khiếu nại và đính kèm hình ảnh (nếu có) để hỗ trợ giải quyết.`
+  String get orderComplaintStep5 {
+    return Intl.message(
+      'Bước 5: Mô tả chi tiết khiếu nại và đính kèm hình ảnh (nếu có) để hỗ trợ giải quyết.',
+      name: 'orderComplaintStep5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 6: Gửi *khiếu nại* và theo dõi trong thời gian xử lý trong mục *Khiếu nại* (quản lý đơn hàng).`
+  String get orderComplaintStep6 {
+    return Intl.message(
+      'Bước 6: Gửi *khiếu nại* và theo dõi trong thời gian xử lý trong mục *Khiếu nại* (quản lý đơn hàng).',
+      name: 'orderComplaintStep6',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Khiếu nại giao dịch`
+  String get complaintGuide_transaction_title {
+    return Intl.message(
+      'Khiếu nại giao dịch',
+      name: 'complaintGuide_transaction_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 1: Truy cập vào phân *Lịch sử giao dịch* trong mục *Ví Tiến*.`
+  String get complaintGuide_transaction_step1 {
+    return Intl.message(
+      'Bước 1: Truy cập vào phân *Lịch sử giao dịch* trong mục *Ví Tiến*.',
+      name: 'complaintGuide_transaction_step1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 2: Tìm giao dịch mà khách hàng gặp vấn đề.`
+  String get complaintGuide_transaction_step2 {
+    return Intl.message(
+      'Bước 2: Tìm giao dịch mà khách hàng gặp vấn đề.',
+      name: 'complaintGuide_transaction_step2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 3: Chọn giao dịch và nhấn vào *Khiếu nại*.`
+  String get complaintGuide_transaction_step3 {
+    return Intl.message(
+      'Bước 3: Chọn giao dịch và nhấn vào *Khiếu nại*.',
+      name: 'complaintGuide_transaction_step3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 4: Điền lý do khiếu nại.`
+  String get complaintGuide_transaction_step4 {
+    return Intl.message(
+      'Bước 4: Điền lý do khiếu nại.',
+      name: 'complaintGuide_transaction_step4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 5: Đính kèm bằng chứng (hình ảnh).`
+  String get complaintGuide_transaction_step5 {
+    return Intl.message(
+      'Bước 5: Đính kèm bằng chứng (hình ảnh).',
+      name: 'complaintGuide_transaction_step5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 6: Gửi khiếu nại và theo dõi quá trình xử lý trong mục *Lịch sử khiếu nại*.`
+  String get complaintGuide_transaction_step6 {
+    return Intl.message(
+      'Bước 6: Gửi khiếu nại và theo dõi quá trình xử lý trong mục *Lịch sử khiếu nại*.',
+      name: 'complaintGuide_transaction_step6',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hướng dẫn quản lý ví hoa hồng`
+  String get invoiceManagementGuide_title {
+    return Intl.message(
+      'Hướng dẫn quản lý ví hoa hồng',
+      name: 'invoiceManagementGuide_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 1: Vào mục *Ví Hoa Hồng* trên tài khoản.`
+  String get invoiceManagementGuide_step1 {
+    return Intl.message(
+      'Bước 1: Vào mục *Ví Hoa Hồng* trên tài khoản.',
+      name: 'invoiceManagementGuide_step1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 2: Xem số dư hoa hồng đã tích lũy.`
+  String get invoiceManagementGuide_step2 {
+    return Intl.message(
+      'Bước 2: Xem số dư hoa hồng đã tích lũy.',
+      name: 'invoiceManagementGuide_step2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 3: Nếu muốn rút hoa hồng, chọn Rút Tiền, nhập số tiền muốn rút và xác nhận nhu cầu rút tiền thông thường.`
+  String get invoiceManagementGuide_step3 {
+    return Intl.message(
+      'Bước 3: Nếu muốn rút hoa hồng, chọn Rút Tiền, nhập số tiền muốn rút và xác nhận nhu cầu rút tiền thông thường.',
+      name: 'invoiceManagementGuide_step3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bước 4: Kiểm tra và theo dõi đơn trạng thái giao dịch rút, hoặc trong mục Lịch Sử Rút Tiền ví hoa hồng.`
+  String get invoiceManagementGuide_step4 {
+    return Intl.message(
+      'Bước 4: Kiểm tra và theo dõi đơn trạng thái giao dịch rút, hoặc trong mục Lịch Sử Rút Tiền ví hoa hồng.',
+      name: 'invoiceManagementGuide_step4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thông báo`
+  String get notificationTitle {
+    return Intl.message(
+      'Thông báo',
+      name: 'notificationTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `thông báo mới`
+  String get newNotification {
+    return Intl.message(
+      'thông báo mới',
+      name: 'newNotification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đánh dấu là đã đọc`
+  String get markIsRead {
+    return Intl.message(
+      'Đánh dấu là đã đọc',
+      name: 'markIsRead',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

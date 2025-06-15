@@ -24,6 +24,7 @@ import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_required_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/features/widgets/textfields/ui_custom_date_picker.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -312,22 +313,24 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
         ),
         SizedBox(height: UISizes.height.h16),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: Wrap(
-                runSpacing: UISizes.height.h8,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   UIRequiredText(
                     title: context.birthYear,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
-                  BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
-                      DateTime?>(
-                    selector: (state) => state.birthday,
-                    builder: (_, birthday) {
-                      return UICalendarField(
-                        selectedDate: birthday,
+                  SizedBox(height: UISizes.height.h8),
+                  BlocBuilder<TechnicianSignUpBloc, TechnicianSignUpState>(
+                    buildWhen: (previous, current) => previous.birthday != current.birthday,
+                    builder: (context, state) {
+                      return CustomDatePicker(
+                        key: const Key('custom_date_picker'),
+                        initialDate: state.birthday,
                         onChanged: (datetime) {
                           _bloc.add(SelectBirthdayEvent(birthday: datetime));
                         },
@@ -337,35 +340,32 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                 ],
               ),
             ),
-            SizedBox(width: UISizes.height.h16),
+            SizedBox(width: UISizes.width.w16),
             Expanded(
-              child: Wrap(
-                runSpacing: UISizes.height.h8,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   UIRequiredText(
                     title: context.gender,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,
                   ),
-                  BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
-                      String?>(
+                  SizedBox(height: UISizes.height.h8),
+                  BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState, String?>(
                     selector: (state) => state.genderMessage,
                     builder: (_, errorMessage) {
                       return DropFormField(
                         errorMessage: errorMessage,
                         selected: initValueDropdown.data,
-                        maxWidth:
-                            MediaQuery.of(context).size.width / 2 - 16.0 - 8.0,
+                        maxWidth: MediaQuery.of(context).size.width / 2 - 16.0 - 8.0,
                         onChanged: getGender,
                         items: List.generate(
                           genderOptions.length,
-                          (index) => DropdownMenuItem(
+                              (index) => DropdownMenuItem(
                             value: genderOptions[index].data,
                             child: Text(
                               genderOptions[index].display,
-                              style: const TextStyle(
-                                color: Colors.black,
-                              ),
+                              style: const TextStyle(color: Colors.black),
                             ),
                           ),
                         ),

@@ -9,7 +9,11 @@ import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/complain_usecases.dart';
 import 'package:glasses/domain/usecases/confirm_payment_users_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
+import 'package:glasses/domain/usecases/faq_category_usecases.dart';
+import 'package:glasses/domain/usecases/faq_usecases.dart';
+import 'package:glasses/domain/usecases/fetch_notification_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_voucher_details_usecases.dart';
+import 'package:glasses/domain/usecases/get_fcm_token_usecases.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/payment_details_confirm_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
@@ -515,6 +519,35 @@ void setupDomainLocator() {
 
   domainLocator.registerFactory<PaymentDetailsConfirmUsecases>(() {
     return PaymentDetailsConfirmUsecases(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FaqUsecases>(() {
+    return FaqUsecases(
+      repository: dataLocator(),
+    );
+  });
+  domainLocator.registerCachedFactory<GetFcmTokenUsecases>(() {
+    return GetFcmTokenUsecases(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerCachedFactory<FetchNotificationUsecases>(() {
+    return FetchNotificationUsecases(
+      repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerCachedFactory<FetchTechnicianNotificationUsecases>(() {
+    return FetchTechnicianNotificationUsecases(
+        repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<FaqCategoryUsecases>(() {
+    return FaqCategoryUsecases(
       repository: dataLocator(),
     );
   });

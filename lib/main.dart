@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:glasses/app_flavor_config.dart';
 import 'package:glasses/application.dart';
+import 'package:glasses/domain/services/fcm_service.dart';
 import 'package:glasses/features/common/languages/language_bloc.dart';
 import 'package:glasses/features/common/fh_wallet_bloc/fh_wallet_bloc.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -41,6 +42,10 @@ Future<void> main() async {
       options: ProductionFirebaseOptions.currentPlatform,
     );
   }
+
+  // Initialize FCM
+  final fcmService = FCMService();
+  await fcmService.initialize();
 
   late LanguageBloc language = featureLocator.get<LanguageBloc>();
   late FhWalletBloc fhWallet = featureLocator.get<FhWalletBloc>();

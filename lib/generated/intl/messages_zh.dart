@@ -195,6 +195,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cardholderName": MessageLookupByLibrary.simpleMessage("持卡人姓名"),
         "cart": MessageLookupByLibrary.simpleMessage("购物车"),
         "cashPayment": MessageLookupByLibrary.simpleMessage("现金支付"),
+        "category": MessageLookupByLibrary.simpleMessage("Danh mục"),
         "certifiedByFamilyHealth":
             MessageLookupByLibrary.simpleMessage("由 Family Health 认证"),
         "changeCoupon": MessageLookupByLibrary.simpleMessage("需要更改服务/优惠券"),
@@ -228,7 +229,30 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Nhận tiền Hoa Hồng"),
         "commissionWalletWithdrawHistoryTransactions":
             MessageLookupByLibrary.simpleMessage("Rút tiền Hoa Hồng"),
+        "complain": MessageLookupByLibrary.simpleMessage("Khiếu nại"),
         "complainAboutOrder": MessageLookupByLibrary.simpleMessage("投诉此订单"),
+        "complaintGuide_order_title":
+            MessageLookupByLibrary.simpleMessage("Khiếu nại đơn hàng"),
+        "complaintGuide_title":
+            MessageLookupByLibrary.simpleMessage("Hướng dẫn khiếu nại"),
+        "complaintGuide_transaction_step1": MessageLookupByLibrary.simpleMessage(
+            "Bước 1: Truy cập vào phân *Lịch sử giao dịch* trong mục *Ví Tiến*."),
+        "complaintGuide_transaction_step2":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 2: Tìm giao dịch mà khách hàng gặp vấn đề."),
+        "complaintGuide_transaction_step3":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 3: Chọn giao dịch và nhấn vào *Khiếu nại*."),
+        "complaintGuide_transaction_step4":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 4: Điền lý do khiếu nại."),
+        "complaintGuide_transaction_step5":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 5: Đính kèm bằng chứng (hình ảnh)."),
+        "complaintGuide_transaction_step6": MessageLookupByLibrary.simpleMessage(
+            "Bước 6: Gửi khiếu nại và theo dõi quá trình xử lý trong mục *Lịch sử khiếu nại*."),
+        "complaintGuide_transaction_title":
+            MessageLookupByLibrary.simpleMessage("Khiếu nại giao dịch"),
         "complaintManagement": MessageLookupByLibrary.simpleMessage("投诉管理"),
         "completeRegistration": MessageLookupByLibrary.simpleMessage("完成注册"),
         "completed": MessageLookupByLibrary.simpleMessage("已完成"),
@@ -292,6 +316,32 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Đặt cọc đơn hàng"),
         "depositPaymentSuccessful":
             MessageLookupByLibrary.simpleMessage("存款支付成功！"),
+        "depositWithdrawGuide_deposit_title":
+            MessageLookupByLibrary.simpleMessage("Hướng dẫn nạp tiền"),
+        "depositWithdrawGuide_title":
+            MessageLookupByLibrary.simpleMessage("Hướng dẫn nạp/rút tiền"),
+        "depositWithdrawGuide_withdraw_step1":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 1: Đăng nhập vào tài khoản trong ứng dụng Family Health."),
+        "depositWithdrawGuide_withdraw_step2":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 2: Truy cập vào Ví Tiền trong mục cá nhân."),
+        "depositWithdrawGuide_withdraw_step3":
+            MessageLookupByLibrary.simpleMessage("Bước 3: Chọn Rút Tiền."),
+        "depositWithdrawGuide_withdraw_step4":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 4: Kiểm tra số dư hiện tại và nhập số tiền muốn rút."),
+        "depositWithdrawGuide_withdraw_step5":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 5: Chọn phương thức nhận tiền (Chuyển khoản ngân hàng)."),
+        "depositWithdrawGuide_withdraw_step6":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 6: Xác nhận thông tin và gửi yêu cầu."),
+        "depositWithdrawGuide_withdraw_step7":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 7: Chờ hệ thống xử lý và xác nhận rút tiền."),
+        "depositWithdrawGuide_withdraw_title":
+            MessageLookupByLibrary.simpleMessage("Hướng dẫn rút tiền"),
         "description": MessageLookupByLibrary.simpleMessage("描述"),
         "detailOfIssues":
             MessageLookupByLibrary.simpleMessage("Chi tiết vấn đề gặp phải"),
@@ -352,6 +402,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "forgotYourPassword": MessageLookupByLibrary.simpleMessage("忘记您的密码？"),
         "forty": MessageLookupByLibrary.simpleMessage("40"),
         "free": MessageLookupByLibrary.simpleMessage("免费"),
+        "frequently_asked_questions":
+            MessageLookupByLibrary.simpleMessage("Câu hỏi thường gặp"),
         "friday": MessageLookupByLibrary.simpleMessage("星期五"),
         "from100To249Customers":
             MessageLookupByLibrary.simpleMessage("100 至 249 位客户"),
@@ -370,6 +422,32 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("积分兑换优惠券指南"),
         "healthNotGuaranteed": MessageLookupByLibrary.simpleMessage("健康状况不佳"),
         "helpCenter": MessageLookupByLibrary.simpleMessage("帮助中心"),
+        "helpCenter_faqs_a1": MessageLookupByLibrary.simpleMessage(
+            "Sau khi đăng nhập, bạn chỉ cần chọn dịch vụ massage, chọn thời gian và địa điểm, và xác nhận đặt lịch."),
+        "helpCenter_faqs_q1": MessageLookupByLibrary.simpleMessage(
+            "Làm thế nào để đặt lịch massage?"),
+        "helpCenter_faqs_q2": MessageLookupByLibrary.simpleMessage(
+            "Có thể hủy hoặc thay đổi lịch đã đặt không??"),
+        "helpCenter_faqs_q3": MessageLookupByLibrary.simpleMessage(
+            "Làm thế nào để thanh toán cho dịch vụ?"),
+        "helpCenter_faqs_q4": MessageLookupByLibrary.simpleMessage(
+            "Có thể xem đánh giá của các nhân viên massage không?"),
+        "helpCenter_faqs_q5": MessageLookupByLibrary.simpleMessage(
+            "Ứng dụng có hỗ trợ dịch vụ tại nhà không?"),
+        "helpCenter_quickActions_commission":
+            MessageLookupByLibrary.simpleMessage("Hoa hồng"),
+        "helpCenter_quickActions_depositWithdraw":
+            MessageLookupByLibrary.simpleMessage("Nạp/rút tiền"),
+        "helpCenter_tabs_orders":
+            MessageLookupByLibrary.simpleMessage("Đơn hàng"),
+        "helpCenter_tabs_payment":
+            MessageLookupByLibrary.simpleMessage("Thanh toán"),
+        "helpCenter_tabs_promotions":
+            MessageLookupByLibrary.simpleMessage("Khuyến mãi"),
+        "helpCenter_tabs_suggestions":
+            MessageLookupByLibrary.simpleMessage("Gợi ý"),
+        "helpCenter_title":
+            MessageLookupByLibrary.simpleMessage("Trung tâm trợ giúp"),
         "hide": MessageLookupByLibrary.simpleMessage("Ẩn bớt"),
         "home": MessageLookupByLibrary.simpleMessage("主页"),
         "imageSizeLimit5MB":
@@ -379,12 +457,24 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("当前密码错误。\n请重试！"),
         "incorrectPassword": MessageLookupByLibrary.simpleMessage("密码错误"),
         "infoNContact": MessageLookupByLibrary.simpleMessage("信息与联系方式"),
+        "introductionInformation":
+            MessageLookupByLibrary.simpleMessage("Thông tin hướng dẫn"),
         "invalidCredentials": MessageLookupByLibrary.simpleMessage("用户名或密码错误。"),
         "invalidEmail": MessageLookupByLibrary.simpleMessage("无效的电子邮件，请重新输入。"),
         "invalidPassword": MessageLookupByLibrary.simpleMessage(
             "密码必须至少包含 8 个字符，包括大写字母、数字和特殊字符。"),
         "invalidPhone": MessageLookupByLibrary.simpleMessage("无效的电话号码，请重新输入。"),
         "inviteSuccessful": MessageLookupByLibrary.simpleMessage("邀请成功"),
+        "invoiceManagementGuide_step1": MessageLookupByLibrary.simpleMessage(
+            "Bước 1: Vào mục *Ví Hoa Hồng* trên tài khoản."),
+        "invoiceManagementGuide_step2": MessageLookupByLibrary.simpleMessage(
+            "Bước 2: Xem số dư hoa hồng đã tích lũy."),
+        "invoiceManagementGuide_step3": MessageLookupByLibrary.simpleMessage(
+            "Bước 3: Nếu muốn rút hoa hồng, chọn Rút Tiền, nhập số tiền muốn rút và xác nhận nhu cầu rút tiền thông thường."),
+        "invoiceManagementGuide_step4": MessageLookupByLibrary.simpleMessage(
+            "Bước 4: Kiểm tra và theo dõi đơn trạng thái giao dịch rút, hoặc trong mục Lịch Sử Rút Tiền ví hoa hồng."),
+        "invoiceManagementGuide_title": MessageLookupByLibrary.simpleMessage(
+            "Hướng dẫn quản lý ví hoa hồng"),
         "issuesImage": MessageLookupByLibrary.simpleMessage("Hình ảnh vấn đề"),
         "latest": MessageLookupByLibrary.simpleMessage("最新"),
         "leaveGroup": MessageLookupByLibrary.simpleMessage("退出群组"),
@@ -397,6 +487,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "luckyNumberManagement": MessageLookupByLibrary.simpleMessage("幸运号码管理"),
         "luckySpinCount": MessageLookupByLibrary.simpleMessage("幸运抽奖次数"),
         "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
+        "markIsRead":
+            MessageLookupByLibrary.simpleMessage("Đánh dấu là đã đọc"),
         "massage": MessageLookupByLibrary.simpleMessage("按摩"),
         "massageTechnician": MessageLookupByLibrary.simpleMessage("按摩技师"),
         "messages": MessageLookupByLibrary.simpleMessage("消息"),
@@ -412,6 +504,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "navigateToRedeemPointsForVoucherPage":
             MessageLookupByLibrary.simpleMessage("前往积分兑换优惠券页面"),
         "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
+        "newNotification":
+            MessageLookupByLibrary.simpleMessage("thông báo mới"),
         "newPassword": MessageLookupByLibrary.simpleMessage("新密码"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- 请勿上传虚拟、不适当的照片。照片应清晰显示您的面部，画质清晰且专业。"),
@@ -431,6 +525,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*注意：* 仅成功使用服务且未使用任何优惠券的推荐客户才被视为有效推荐！"),
         "noteTwo":
             MessageLookupByLibrary.simpleMessage("请勿上传暴露的照片。图片应清晰、光线充足且专业。"),
+        "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
         "numOfItems": m10,
         "numOfItemsUsed": m11,
         "numOfMinutes": m12,
@@ -453,6 +548,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "orderCancellationLimitWarning":
             MessageLookupByLibrary.simpleMessage("每月取消订单超过 *3 次*，将导致账户被暂停使用！"),
         "orderCode": MessageLookupByLibrary.simpleMessage("订单编号"),
+        "orderComplaintStep1": MessageLookupByLibrary.simpleMessage(
+            "Bước 1: Khách hàng đăng nhập vào ứng dụng và truy cập mục *Lịch sử đơn hàng*."),
+        "orderComplaintStep2": MessageLookupByLibrary.simpleMessage(
+            "Bước 2: Tìm và chọn đơn hàng đã hoàn thành mà khách hàng muốn khiếu nại."),
+        "orderComplaintStep3": MessageLookupByLibrary.simpleMessage(
+            "Bước 3: Nhấn vào tùy chọn *Khiếu nại* trong chi tiết đơn hàng."),
+        "orderComplaintStep4": MessageLookupByLibrary.simpleMessage(
+            "Bước 4: Chọn lý do khiếu nại."),
+        "orderComplaintStep5": MessageLookupByLibrary.simpleMessage(
+            "Bước 5: Mô tả chi tiết khiếu nại và đính kèm hình ảnh (nếu có) để hỗ trợ giải quyết."),
+        "orderComplaintStep6": MessageLookupByLibrary.simpleMessage(
+            "Bước 6: Gửi *khiếu nại* và theo dõi trong thời gian xử lý trong mục *Khiếu nại* (quản lý đơn hàng)."),
         "orderCompleted": MessageLookupByLibrary.simpleMessage("订单已完成"),
         "orderCompletionFailedPleaseCheckAgain":
             MessageLookupByLibrary.simpleMessage("订单完成失败。请再检查一次！"),
@@ -668,6 +775,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "statusL": MessageLookupByLibrary.simpleMessage("状态："),
         "statusText": m34,
         "statusValue": m35,
+        "step1LoginToFamilyHealthApp": MessageLookupByLibrary.simpleMessage(
+            "Bước 1: Đăng nhập vào tài khoản trên ứng dụng Family Health"),
+        "step2AccessWalletInPersonalSection":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 2: Truy cập vào Ví Tiền trong mục cá nhân."),
+        "step3SelectDepositMoney":
+            MessageLookupByLibrary.simpleMessage("Bước 3: Chọn Nạp Tiền."),
+        "step4ChooseDepositMethod": MessageLookupByLibrary.simpleMessage(
+            "Bước 4: Chọn phương thức nạp tiền (Chuyển khoản ngân hàng, Momo, ZaloPay...)."),
+        "step5EnterAmountAndConfirm": MessageLookupByLibrary.simpleMessage(
+            "Bước 5: Nhập số tiền muốn nạp và xác nhận thông tin."),
+        "step6CompleteDepositAndWaitForConfirmation":
+            MessageLookupByLibrary.simpleMessage(
+                "Bước 6: Hoàn tất nạp tiền theo hướng dẫn và chờ hệ thống xác nhận giao dịch thành công."),
         "succeed": MessageLookupByLibrary.simpleMessage("成功"),
         "success": MessageLookupByLibrary.simpleMessage("成功！"),
         "successTransaction":

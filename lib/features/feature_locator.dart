@@ -13,7 +13,9 @@ import 'package:glasses/features/pages/complain/bloc/complain_bloc.dart';
 import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
+import 'package:glasses/features/pages/help_center/bloc/help_center_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
+import 'package:glasses/features/pages/notification/bloc/notification_bloc.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/pages/otp/bloc/enter_otp_bloc.dart';
@@ -63,6 +65,8 @@ import 'package:glasses/features/techpages/wallets/transactions/bloc/technician_
 import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/dialogs/payment_voucher_dialog_bloc.dart';
+import 'package:glasses/features/techpages/notification/bloc/technician_notification_bloc.dart';
+import 'package:glasses/features/shared/services/notification_service.dart';
 
 final featureLocator = GetIt.instance;
 
@@ -128,6 +132,7 @@ void setupFeatureLocator() {
     () => SignInBloc(
       loginUseCase: domainLocator(),
       fetchProfile: domainLocator(),
+      fetchFcmToken: domainLocator(),
     ),
   );
 
@@ -493,4 +498,26 @@ void setupFeatureLocator() {
       fetchUserByQR: domainLocator(),
     ),
   );
+  
+  featureLocator.registerFactory<HelpCenterBloc>(
+    () => HelpCenterBloc(
+      faqUsecases: domainLocator(),
+      faqCategoryUsecases: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<NotificationBloc>(
+    () => NotificationBloc(
+      fetchNotificationUsecases: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<TechnicianNotificationBloc>(
+    () => TechnicianNotificationBloc(
+      fetchTechnicianNotificationUsecases: domainLocator(),
+    ),
+  );
+
+  // Register NotificationService
+  featureLocator.registerLazySingleton(() => NotificationService());
 }

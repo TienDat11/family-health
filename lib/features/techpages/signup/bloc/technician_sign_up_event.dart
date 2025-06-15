@@ -17,7 +17,7 @@ class SelectCCCDImageEvent extends TechnicianSignUpEvent {
 }
 
 class SelectBirthdayEvent extends TechnicianSignUpEvent {
-  final DateTime birthday;
+  final DateTime? birthday;
   SelectBirthdayEvent({required this.birthday});
 }
 

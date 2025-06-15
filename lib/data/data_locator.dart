@@ -8,6 +8,9 @@ import 'package:glasses/data/repositories/banner_repository_impl.dart';
 import 'package:glasses/data/repositories/cart_repository_impl.dart';
 import 'package:glasses/data/repositories/complain_repository_impl.dart';
 import 'package:glasses/data/repositories/expertise_technician_repository_impl.dart';
+import 'package:glasses/data/repositories/faq_repository_impl.dart';
+import 'package:glasses/data/repositories/fcm_repository_impl.dart';
+import 'package:glasses/data/repositories/notification_repository_impl.dart';
 import 'package:glasses/data/repositories/order_repository_impl.dart';
 import 'package:glasses/data/repositories/package_service_repository_impl.dart';
 import 'package:glasses/data/repositories/province_repository_impl.dart';
@@ -28,6 +31,9 @@ import 'package:glasses/domain/repositories/banner_repository.dart';
 import 'package:glasses/domain/repositories/cart_repository.dart';
 import 'package:glasses/domain/repositories/complain_repository.dart';
 import 'package:glasses/domain/repositories/expertise_technician_repository.dart';
+import 'package:glasses/domain/repositories/faq_repository.dart';
+import 'package:glasses/domain/repositories/fcm_repository.dart';
+import 'package:glasses/domain/repositories/notification_repository.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
 import 'package:glasses/domain/repositories/package_service_repository.dart';
 import 'package:glasses/domain/repositories/province_repository.dart';
@@ -147,5 +153,16 @@ Future<void> setupDataLocator() async {
   );
   dataLocator.registerLazySingleton<TechnicianStatisticsRepository>(() {
     return TechnicianStatisticsRepositoryImpl(client: dataLocator());
+  });
+
+  dataLocator.registerLazySingleton<FaqRepository>(() {
+    return FaqRepositoryImpl(client: dataLocator());
+  });
+
+  dataLocator.registerLazySingleton<FcmRepository>(
+    () => FcmRepositoryImpl(),
+  );
+  dataLocator.registerLazySingleton<NotificationRepository>(() {
+    return NotificationRepositoryImpl(client: dataLocator());
   });
 }
