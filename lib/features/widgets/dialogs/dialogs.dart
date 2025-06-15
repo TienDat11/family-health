@@ -1,7 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/core/app_bloc_builder.dart';
 import 'package:glasses/core/base_bloc.dart';
@@ -16,9 +18,11 @@ import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
+import 'package:glasses/domain/entities/user_qr_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/province_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -93,6 +97,7 @@ part 'technician_cancel_order_form_dialog.dart';
 part 'accumulate_list_filter_dialog.dart';
 part 'complain_success_dialog.dart';
 part 'wait_payment_confirm_dialog.dart';
+part 'user_profile_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;

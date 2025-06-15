@@ -1,4 +1,5 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,6 +9,7 @@ import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/user_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -196,7 +198,9 @@ class _ProfileQrCodeScreenState extends State<ProfileQrCodeScreen> {
                   SizedBox(width: UISizes.width.w16),
                   Flexible(
                     child: UIFullFillButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.router.push(const ProfileQrScanRoute());
+                      },
                       isFullWidth: true,
                       backgroundColor: UIColors.primary,
                       child: Row(

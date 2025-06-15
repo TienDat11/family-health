@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -18,6 +19,7 @@ import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 import 'package:image_picker/image_picker.dart';
 
 @RoutePage()
@@ -220,7 +222,42 @@ class _ComplainScreenState extends State<ComplainScreen> {
     );
   }
 
-  Future<void> onSendComplain() async {}
+  Future<void> onSendComplain() async {
+    final QualityOfServiceComplainType? reason = _bloc.state.type;
+    final String? complain = _bloc.state.complain;
+
+    if (reason == null || complain == null) {
+      ToastUtils.show(
+        context,
+        message: "Vui lòng nhập nội dung khiếu nại và chi tiết vấn đề!",
+      );
+      return;
+    }
+
+    _bloc.add(OnSubmitComplainEvent(
+      orderId: widget.orderId,
+      reason: reason.localized(context),
+      description: complain,
+      onFailure: () {
+        context.router.popForced(false);
+        ToastUtils.show(
+          context,
+          message:
+              "Có lỗi xảy ra trong quá trình gửi khiếu nại. Vui lòng thử lại!",
+        );
+      },
+      onSuccess: () {
+        context.router.popForced(true);
+        ToastUtils.show(
+          context,
+          title: "Khiếu nại thành công",
+          message: "Đơn khiếu nại đã được gửi. Vui lòng chờ phản hồi!",
+          bgColor: UIColors.green300,
+          prColor: UIColors.green500,
+        );
+      },
+    ));
+  }
 
   // ComplainSuccessDialog()
   // ..initialize(context: context)

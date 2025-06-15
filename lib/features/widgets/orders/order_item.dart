@@ -232,7 +232,7 @@ class OrderItem extends StatelessWidget
 
   Widget _buildCancelActionButton(BuildContext context) {
     //nếu đã huỷ thì hiện này
-    if (entity.status == OrderStatus.cancelled) {
+    if (entity.status != OrderStatus.ordered) {
       return SizedBox(height: UISizes.height.h48);
     }
     // nếu chưa huỷ

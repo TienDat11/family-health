@@ -24,18 +24,16 @@ class OnSelectIssueImageEvent extends ComplainEvent {
 
 class OnSubmitComplainEvent extends ComplainEvent {
   final String orderId;
-  final String clientId;
   final String reason;
-  final String issue;
-  final String type;
   final String description;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
 
   OnSubmitComplainEvent({
     required this.orderId,
-    required this.clientId,
     required this.reason,
-    required this.issue,
-    required this.type,
     required this.description,
+    this.onSuccess,
+    this.onFailure,
   });
 }

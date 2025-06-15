@@ -233,6 +233,10 @@ class AppRouter extends RootStackRouter {
         page: WalletCommissionWithdrawRoute.page,
         path: '/tech-withdraw-commission',
       ),
+      AutoRoute(
+        page: ProfileQrScanRoute.page,
+        path: '/profile-qr-scan',
+      ),
       AutoRoute(page: HelpCenterRoute.page, path: '/help-center'),
       AutoRoute(
           page: HelpCenterComplainRoute.page, path: "/help-center-complain"),

@@ -124,6 +124,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<GetUserProfileByQRCodeUseCase>(() {
+    return GetUserProfileByQRCodeUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerLazySingleton<FetchServiceListUseCase>(() {
     return FetchServiceListUseCase(
       repository: dataLocator(),
