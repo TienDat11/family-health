@@ -174,6 +174,7 @@ void setupFeatureLocator() {
     () => ServiceDetailBloc(
       fetchPackage: domainLocator(),
       getRatingCountByStar: domainLocator(),
+      orderFavouriteSave: domainLocator(),
     ),
   );
 
@@ -181,6 +182,7 @@ void setupFeatureLocator() {
     () => ComboDetailBloc(
       fetchCombo: domainLocator(),
       getRatingCountByStar: domainLocator(),
+      orderFavouriteSave: domainLocator(),
     ),
   );
 
@@ -498,7 +500,7 @@ void setupFeatureLocator() {
       fetchUserByQR: domainLocator(),
     ),
   );
-  
+
   featureLocator.registerFactory<HelpCenterBloc>(
     () => HelpCenterBloc(
       faqUsecases: domainLocator(),

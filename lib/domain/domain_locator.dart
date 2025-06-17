@@ -14,6 +14,7 @@ import 'package:glasses/domain/usecases/faq_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_notification_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_voucher_details_usecases.dart';
 import 'package:glasses/domain/usecases/get_fcm_token_usecases.dart';
+import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/payment_details_confirm_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
@@ -549,6 +550,14 @@ void setupDomainLocator() {
   domainLocator.registerFactory<FaqCategoryUsecases>(() {
     return FaqCategoryUsecases(
       repository: dataLocator(),
+    );
+  });
+
+  domainLocator.registerFactory<OrderFavouriteSaveUsecase>(() {
+    return OrderFavouriteSaveUsecase(
+      repository: dataLocator(),
+      deviceId: dataLocator(),
+      storage: dataLocator()
     );
   });
 }

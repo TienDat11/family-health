@@ -11,6 +11,7 @@ import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecase.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
+import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'service_detail_event.dart';
@@ -20,10 +21,12 @@ class ServiceDetailBloc
     extends BaseBloc<ServiceDetailEvent, ServiceDetailState> {
   final FetchPackageDetailUseCase fetchPackage;
   final ServiceComboDetailRatingCountUseCase getRatingCountByStar;
+  final OrderFavouriteSaveUsecase orderFavouriteSave;
 
   ServiceDetailBloc({
     required this.fetchPackage,
     required this.getRatingCountByStar,
+    required this.orderFavouriteSave,
   }) : super(ServiceDetailState.initialize()) {
     on<FetchServiceDetailEvent>(_fetchServiceDetail);
     on<SelectedPackageEvent>(_onSelectedPackage);
@@ -33,6 +36,7 @@ class ServiceDetailBloc
     on<ToggleExpandedEvent>((event, emit) {
       emit(state.copyWith(isExpanded: event.isExpanded));
     });
+    on<ToggleFavoriteEvent>(_onToggleFavorite);
   }
 
   FutureOr<void> _fetchServiceDetail(
@@ -78,6 +82,25 @@ class ServiceDetailBloc
       }
     }
     emit(state.copyWith(selectedPackages: selectedPackages));
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onToggleFavorite(
+    ToggleFavoriteEvent event,
+    Emitter<ServiceDetailState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      if (!state.isFavorite) {
+        // Only call API when adding to favorites
+        orderFavouriteSave.setParams(event.packageId);
+        await orderFavouriteSave.exec();
+      }
+      // Toggle UI state regardless of API call
+      emit(state.copyWith(isFavorite: !state.isFavorite));
+    } catch (e) {
+      LogUtils.e("msg: ${e.toString()}");
+    }
     LogUtils.methodOut();
   }
 }
