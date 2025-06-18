@@ -330,7 +330,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                     builder: (context, state) {
                       return SizedBox(
                         width: double.infinity,
-                        height: 48,
+                        height: UISizes.height.h48,
                         child: CustomDatePicker(
                           key: const Key('custom_date_picker'),
                           initialDate: state.birthday,
@@ -360,7 +360,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                     builder: (_, errorMessage) {
                       return SizedBox(
                         width: double.infinity,
-                        height: 48,
+                        height: UISizes.height.h48,
                         child: DropFormField(
                           errorMessage: errorMessage,
                           selected: initValueDropdown.data,
