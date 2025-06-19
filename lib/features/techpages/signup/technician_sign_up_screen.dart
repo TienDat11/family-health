@@ -328,12 +328,16 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                   BlocBuilder<TechnicianSignUpBloc, TechnicianSignUpState>(
                     buildWhen: (previous, current) => previous.birthday != current.birthday,
                     builder: (context, state) {
-                      return CustomDatePicker(
-                        key: const Key('custom_date_picker'),
-                        initialDate: state.birthday,
-                        onChanged: (datetime) {
-                          _bloc.add(SelectBirthdayEvent(birthday: datetime));
-                        },
+                      return SizedBox(
+                        width: double.infinity,
+                        height: UISizes.height.h48,
+                        child: CustomDatePicker(
+                          key: const Key('custom_date_picker'),
+                          initialDate: state.birthday,
+                          onChanged: (datetime) {
+                            _bloc.add(SelectBirthdayEvent(birthday: datetime));
+                          },
+                        ),
                       );
                     },
                   ),
@@ -354,18 +358,21 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                   BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState, String?>(
                     selector: (state) => state.genderMessage,
                     builder: (_, errorMessage) {
-                      return DropFormField(
-                        errorMessage: errorMessage,
-                        selected: initValueDropdown.data,
-                        maxWidth: MediaQuery.of(context).size.width / 2 - 16.0 - 8.0,
-                        onChanged: getGender,
-                        items: List.generate(
-                          genderOptions.length,
-                              (index) => DropdownMenuItem(
-                            value: genderOptions[index].data,
-                            child: Text(
-                              genderOptions[index].display,
-                              style: const TextStyle(color: Colors.black),
+                      return SizedBox(
+                        width: double.infinity,
+                        height: UISizes.height.h48,
+                        child: DropFormField(
+                          errorMessage: errorMessage,
+                          selected: initValueDropdown.data,
+                          onChanged: getGender,
+                          items: List.generate(
+                            genderOptions.length,
+                                (index) => DropdownMenuItem(
+                              value: genderOptions[index].data,
+                              child: Text(
+                                genderOptions[index].display,
+                                style: const TextStyle(color: Colors.black),
+                              ),
                             ),
                           ),
                         ),
