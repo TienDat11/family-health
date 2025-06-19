@@ -152,9 +152,22 @@ class _TechnicianDetailInfoWidgetState
               TechnicianEntity?>(
             selector: (state) => state.technician,
             builder: (context, technician) {
+              if (technician == null) {
+                return Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(UISizes.square.r16),
+                  ),
+                  clipBehavior: Clip.hardEdge,
+                  child: Image.asset(
+                    UIImages.defaultImage,
+                    fit: BoxFit.cover,
+                  ),
+                );
+              }
+
               return Stack(
                 children: [
-                  if (technician!.thumbnail.isNullOrEmpty) ...[
+                  if (technician.thumbnail.isNullOrEmpty) ...[
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(UISizes.square.r16),
@@ -166,7 +179,7 @@ class _TechnicianDetailInfoWidgetState
                       ),
                     ),
                   ],
-                  if (technician.thumbnail!.isNotEmpty) ...[
+                  if (technician.thumbnail?.isNotEmpty == true) ...[
                     Column(
                       children: [
                         CarouselSlider.builder(
@@ -250,15 +263,6 @@ class _TechnicianDetailInfoWidgetState
                     ),
                   ),
                 ],
-              );
-            },
-          ),
-          BlocSelector<TechnicianDetailBloc, TechnicianDetailState,
-              TechnicianEntity?>(
-            selector: (state) => state.technician,
-            builder: (context, technician) {
-              return Stack(
-                children: [],
               );
             },
           ),

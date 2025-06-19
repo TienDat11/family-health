@@ -11,10 +11,10 @@ class ExpertiseTechnicianModel with _$ExpertiseTechnicianModel {
   factory ExpertiseTechnicianModel({
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'technicianId') required TechnicianModel technician,
-    @JsonKey(name: 'createdAt') required String? createdAt,
-    @JsonKey(name: 'updatedAt') required String? updatedAt,
+    @JsonKey(name: 'createdAt') String? createdAt,
+    @JsonKey(name: 'updatedAt') String? updatedAt,
     @JsonKey(name: "listServiceTypeTechnician")
-    required List<TechnicianServiceTypeModel>? technicianServices,
+    List<TechnicianServiceTypeModel>? technicianServices,
   }) = _ExpertiseTechnicianModel;
 
   factory ExpertiseTechnicianModel.fromJson(Map<String, dynamic> json) =>

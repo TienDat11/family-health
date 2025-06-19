@@ -11,7 +11,11 @@ part 'user_model.g.dart';
 class UserImageModel with _$UserImageModel {
   factory UserImageModel({
     @JsonKey(name: '_id') required String id,
+    @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'url') required String? url,
+    @JsonKey(name: 'mimetype') String? mimetype,
+    @JsonKey(name: 'size') int? size,
+    @JsonKey(name: 'createdAt') String? createdAt,
   }) = _UserImageModel;
 
   factory UserImageModel.fromJson(Map<String, dynamic> json) =>
