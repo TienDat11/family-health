@@ -33,7 +33,12 @@ class PackageModel with _$PackageModel {
     @JsonKey(name: 'maxStar') int? maxStar,
     @JsonKey(name: 'listService') List<ServiceModel>? listService,
     @JsonKey(name: 'listSurcharge') List<SurchargeModel>? listSurcharge,
-    @JsonKey(name: 'listRating') List<ListRatingModel>? listRating,
+    @Default(<ListRatingModel>[])
+    @JsonKey(
+      name: 'listRating',
+      defaultValue: <ListRatingModel>[],
+    )
+    List<ListRatingModel> listRating,
   }) = _PackageModel;
 
   factory PackageModel.fromJson(Map<String, dynamic> json) =>
@@ -78,10 +83,8 @@ extension PackageModelExtension on PackageModel {
       rating: averageStar ?? 0,
       packages: (listService ?? []).map((e) => e.toEntity()).toList(),
       surcharges: (listSurcharge ?? []).map((e) => e.toEntity()).toList(),
-      listRatings: (listRating ?? [])
-          .map((rating) => rating.toEntity())
-          .toList(),
+      listRatings:
+          (listRating ?? []).map((rating) => rating.toEntity()).toList(),
     );
   }
-
 }

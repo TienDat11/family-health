@@ -29,7 +29,7 @@ class ServiceEntity extends CartEntity {
   final int numOfUsed;
   final double rating;
   final List<PackageServiceEntity> packages;
-  final List<RatingEntity> listRatings;
+  final List<RatingEntity>? listRatings;
 
   ServiceEntity({
     required super.id,
