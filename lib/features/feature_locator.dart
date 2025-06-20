@@ -12,6 +12,7 @@ import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart'
 import 'package:glasses/features/pages/complain/bloc/complain_bloc.dart';
 import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
+import 'package:glasses/features/pages/favorite/bloc/favorite_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
 import 'package:glasses/features/pages/help_center/bloc/help_center_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
@@ -174,6 +175,8 @@ void setupFeatureLocator() {
     () => ServiceDetailBloc(
       fetchPackage: domainLocator(),
       getRatingCountByStar: domainLocator(),
+      orderFavouriteSave: domainLocator(),
+      checkFavouritePackage: domainLocator(),
     ),
   );
 
@@ -181,6 +184,8 @@ void setupFeatureLocator() {
     () => ComboDetailBloc(
       fetchCombo: domainLocator(),
       getRatingCountByStar: domainLocator(),
+      orderFavouriteSave: domainLocator(),
+      checkFavouritePackage: domainLocator(),
     ),
   );
 
@@ -498,7 +503,7 @@ void setupFeatureLocator() {
       fetchUserByQR: domainLocator(),
     ),
   );
-  
+
   featureLocator.registerFactory<HelpCenterBloc>(
     () => HelpCenterBloc(
       faqUsecases: domainLocator(),
@@ -520,4 +525,8 @@ void setupFeatureLocator() {
 
   // Register NotificationService
   featureLocator.registerLazySingleton(() => NotificationService());
+
+  featureLocator.registerCachedFactory(() => FavoriteBloc(
+      fetchFavouriteUserUseCase: domainLocator(),
+      storageRepository: domainLocator()));
 }

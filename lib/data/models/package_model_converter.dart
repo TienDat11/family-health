@@ -15,12 +15,16 @@ class PackageOrString {
   PackageOrString._({this.packageModel, this.packageId});
 
   factory PackageOrString.fromJson(dynamic json) {
+    if (json == null) {
+      return PackageOrString._();
+    }
     if (json is String) {
       return PackageOrString._(packageId: json);
     } else if (json is Map<String, dynamic>) {
       return PackageOrString._(packageModel: PackageModel.fromJson(json));
     } else {
-      throw ArgumentError('Invalid json for PackageOrString');
+      print('Invalid json for PackageOrString: $json');
+      return PackageOrString._();
     }
   }
 

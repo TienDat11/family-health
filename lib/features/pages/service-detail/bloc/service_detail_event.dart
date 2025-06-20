@@ -31,3 +31,15 @@ class ToggleExpandedEvent extends ServiceDetailEvent {
 
   ToggleExpandedEvent(this.isExpanded);
 }
+
+class ToggleFavoriteEvent extends ServiceDetailEvent {
+  final String packageId;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
+
+  ToggleFavoriteEvent({
+    required this.packageId,
+    this.onSuccess,
+    this.onFailure,
+  });
+}

@@ -89,4 +89,6 @@ class ApiEndpoints {
   static const String faq = "/faq";
   static const String notification = "/notifications/user";
   static const String faqCategory = "/faq-category";
+  static const String favourites = "/favourites";
+  static const String favouritesUsers = "/favourites/user";
 }

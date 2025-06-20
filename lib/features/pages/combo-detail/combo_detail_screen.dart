@@ -23,6 +23,7 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 
@@ -63,6 +64,7 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(FetchComboDetailEvent(id: widget.id));
     });
+    LogUtils.d("Id của tôi là ${widget.id}");
   }
 
   @override
@@ -122,7 +124,18 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
                   ],
                 ),
                 padding: EdgeInsets.all(UISizes.square.r10),
-                child: SvgPicture.asset(UISvgs.heartSvg),
+                child: BlocSelector<ComboDetailBloc, ComboDetailState, bool>(
+                  selector: (state) => state.isFavorite,
+                  builder: (context, isFavorite) {
+                    return SvgPicture.asset(
+                      UISvgs.heartSvg,
+                      colorFilter: ColorFilter.mode(
+                        isFavorite ? UIColors.red500 : UIColors.black,
+                        BlendMode.srcIn,
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
           ),
@@ -271,7 +284,9 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
   }
 
   @override
-  void onFavoritePressed() {}
+  void onFavoritePressed() {
+    _bloc.add(ToggleFavoriteEvent(packageId: widget.id));
+  }
 
   @override
   void onPackageServiceItemSelect(String id) {
