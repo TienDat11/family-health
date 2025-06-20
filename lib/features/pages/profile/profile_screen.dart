@@ -251,13 +251,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                   context.router.push(const FamilyWalletRoute());
                 },
               ),
-              // UINavigationLabel.navigate(
-              //   icon: UISvgs.savedManagementSvg,
-              //   title: context.saved,
-              //   onNavigate: () {
-              //     context.router.push(const FavoriteRoute());
-              //   },
-              // ),
+              UINavigationLabel.navigate(
+                icon: UISvgs.savedManagementSvg,
+                title: context.saved,
+                onNavigate: () {
+                  context.router.push(const FavoriteRoute());
+                },
+              ),
               UINavigationLabel.navigate(
                 icon: UISvgs.transactionHistoriesSvg,
                 title: context.transactionHistories,

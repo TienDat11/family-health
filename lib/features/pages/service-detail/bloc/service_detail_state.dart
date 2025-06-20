@@ -7,6 +7,7 @@ class ServiceDetailState extends BaseBlocState {
   final int? selectedStarFilter;
   final bool isExpanded;
   final bool isFavorite;
+  final bool isFavoritedInBackend;
 
   ServiceDetailState({
     super.isInitialLoading,
@@ -18,6 +19,7 @@ class ServiceDetailState extends BaseBlocState {
     this.selectedPackages = const [],
     this.ratingCount = const [],
     this.isFavorite = false,
+    this.isFavoritedInBackend = false,
   });
 
   factory ServiceDetailState.initialize() {
@@ -34,6 +36,7 @@ class ServiceDetailState extends BaseBlocState {
     List<PackageServiceEntity>? selectedPackages,
     List<ServiceComboDetailRatingCountEntity>? ratingCounts,
     bool? isFavorite,
+    bool? isFavoritedInBackend,
   }) {
     return ServiceDetailState(
       isLoading: isLoading ?? this.isLoading,
@@ -45,6 +48,7 @@ class ServiceDetailState extends BaseBlocState {
       selectedPackages: selectedPackages ?? this.selectedPackages,
       ratingCount: ratingCounts ?? this.ratingCount,
       isFavorite: isFavorite ?? this.isFavorite,
+      isFavoritedInBackend: isFavoritedInBackend ?? this.isFavoritedInBackend,
     );
   }
 }

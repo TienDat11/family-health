@@ -13,6 +13,7 @@ import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecase.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
+import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'combo_detail_event.dart';
@@ -22,11 +23,13 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
   final FetchComboDetailUseCase fetchCombo;
   final ServiceComboDetailRatingCountUseCase getRatingCountByStar;
   final OrderFavouriteSaveUsecase orderFavouriteSave;
+  final CheckFavouritePackageUseCase checkFavouritePackage;
 
   ComboDetailBloc({
     required this.fetchCombo,
     required this.getRatingCountByStar,
     required this.orderFavouriteSave,
+    required this.checkFavouritePackage,
   }) : super(ComboDetailState.initialize()) {
     on<FetchComboDetailEvent>(_fetchServiceDetail);
     on<SelectedPackageEvent>(_onSelectedPackage);
@@ -47,17 +50,34 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
     try {
       fetchCombo.setParams(event.id);
       ComboEntity entity = await fetchCombo.exec();
+      
       getRatingCountByStar.setParams(
         ServiceComboDetailRatingCountRequest(
           monthComboId: entity.id,
         ),
       );
       final ratingResult = await getRatingCountByStar.exec();
+
+      bool isFavorite = false;
+      bool isFavoritedInBackend = false;
+
+      try {
+        checkFavouritePackage.setParams(event.id);
+        final favouriteCheck = await checkFavouritePackage.exec();
+        isFavoritedInBackend = favouriteCheck.isFavourite;
+
+        isFavorite = favouriteCheck.favourites?.isFavourite ?? false;
+      } catch (e) {
+        LogUtils.e('Error checking favourite status: ${e.toString()}');
+      }
+      
       emit(state.copyWith(
         entity: entity,
         isInitialLoading: false,
         selectedPackage: entity.packages.firstOrNull,
         ratingCounts: ratingResult.data,
+        isFavorite: isFavorite,
+        isFavoritedInBackend: isFavoritedInBackend,
       ));
     } catch (e) {
       LogUtils.e("msg: ${e.toString()}");
@@ -80,13 +100,17 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
   ) async {
     LogUtils.methodIn();
     try {
-      if (!state.isFavorite) {
-        // Only call API when adding to favorites
-        orderFavouriteSave.setParams(event.packageId);
-        await orderFavouriteSave.exec();
+      if (state.isFavoritedInBackend) {
+        emit(state.copyWith(isFavorite: false));
+        return;
       }
-      // Toggle UI state regardless of API call
-      emit(state.copyWith(isFavorite: !state.isFavorite));
+
+      orderFavouriteSave.setParams(event.packageId);
+      await orderFavouriteSave.exec();
+      emit(state.copyWith(
+        isFavorite: true,
+        isFavoritedInBackend: true,
+      ));
     } catch (e) {
       LogUtils.e("msg: ${e.toString()}");
     }
