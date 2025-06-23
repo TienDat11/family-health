@@ -1,8 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/client_model.dart';
+import 'package:glasses/data/models/combo_model.dart';
+import 'package:glasses/data/models/expertise_technician_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
+import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/domain/entities/favourites_entity.dart';
+import 'package:glasses/domain/enums/favorite_type.dart';
+
 part 'favourites_details_model.freezed.dart';
 part 'favourites_details_model.g.dart';
 
@@ -22,11 +27,14 @@ class FavoriteData with _$FavoriteData {
   @JsonSerializable(explicitToJson: true)
   const factory FavoriteData({
     @JsonKey(name: '_id') required String id,
-    required String uuId,
     required bool isFavorite,
+    @JsonKey(name: 'uuId') required String? uuId,
+    @JsonKey(name: 'technicianName') String? technicianName,
     @JsonKey(name: 'userId') required ClientModel user,
     @JsonKey(name: 'packageId') required PackageOrString package,
-    String? expertiseTechnicianId,
+    @JsonKey(name: 'expertiseTechnicianId') ExpertiseTechnicianModel? expertiseTechnicianId,
+    @JsonKey(name: 'monthComboId') ComboModel? monthComboId,
+    @JsonKey(name: 'type', fromJson: _typeFromJson) FavouriteType? type,
     required DateTime createdAt,
     required DateTime updatedAt,
     @JsonKey(name: '__v') required int v,
@@ -34,6 +42,15 @@ class FavoriteData with _$FavoriteData {
 
   factory FavoriteData.fromJson(Map<String, dynamic> json) =>
       _$FavoriteDataFromJson(json);
+}
+
+FavouriteType? _typeFromJson(String? value) {
+  if (value == null) return null;
+  try {
+    return FavouriteTypeX.fromJson(value);
+  } catch (e) {
+    return null;
+  }
 }
 
 extension FavoriteResponseMapper on FavoriteResponse {
@@ -55,7 +72,9 @@ extension FavoriteDataMapper on FavoriteData {
         isFavourite: isFavorite,
         user: user.toEntity(),
         service: package.packageModel?.toEntity(),
-        expertiseTechnicianId: expertiseTechnicianId,
+        expertiseTechnicianId: expertiseTechnicianId?.toEntity(),
+        monthComboId: monthComboId?.toEntity(),
+        type: type,
         createdAt: createdAt,
         updatedAt: updatedAt,
       );

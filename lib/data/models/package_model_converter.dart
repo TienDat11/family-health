@@ -7,6 +7,7 @@ import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class PackageOrString {
   final PackageModel? packageModel;
@@ -15,15 +16,18 @@ class PackageOrString {
   PackageOrString._({this.packageModel, this.packageId});
 
   factory PackageOrString.fromJson(dynamic json) {
+    LogUtils.d('PackageOrString.fromJson: $json');
     if (json == null) {
       return PackageOrString._();
     }
     if (json is String) {
+      LogUtils.d('PackageOrString.fromJson: treating as string');
       return PackageOrString._(packageId: json);
     } else if (json is Map<String, dynamic>) {
+      LogUtils.d('PackageOrString.fromJson: treating as Map');
       return PackageOrString._(packageModel: PackageModel.fromJson(json));
     } else {
-      print('Invalid json for PackageOrString: $json');
+      LogUtils.d('Invalid json for PackageOrString: $json');
       return PackageOrString._();
     }
   }

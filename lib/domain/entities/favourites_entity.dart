@@ -1,5 +1,9 @@
+import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
+import 'package:glasses/domain/entities/service_list_entity.dart';
+import 'package:glasses/domain/enums/favorite_type.dart';
 
 class FavouriteCheckEntity {
   final bool isFavourite;
@@ -13,11 +17,13 @@ class FavouriteCheckEntity {
 
 class FavouriteEntity {
   final String id;
-  final String uuId;
+  final String? uuId;
   final bool isFavourite;
   final ClientEntity user;
   final ServiceEntity? service;
-  final String? expertiseTechnicianId;
+  final ExpertiseTechnicianEntity? expertiseTechnicianId;
+  final ComboEntity? monthComboId;
+  final FavouriteType? type;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -26,8 +32,10 @@ class FavouriteEntity {
     required this.uuId,
     required this.isFavourite,
     required this.user,
-    required this.service,
+    this.service,
     this.expertiseTechnicianId,
+    this.monthComboId,
+    this.type,
     required this.createdAt,
     required this.updatedAt,
   });

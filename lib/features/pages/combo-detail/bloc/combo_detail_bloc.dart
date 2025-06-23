@@ -6,7 +6,6 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/service_combo_detail_rating_count_request.dart';
-import 'package:glasses/data/requests/favourite_request.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/service_combo_detail_rating_count_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
@@ -22,13 +21,13 @@ part 'combo_detail_state.dart';
 class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
   final FetchComboDetailUseCase fetchCombo;
   final ServiceComboDetailRatingCountUseCase getRatingCountByStar;
-  final OrderFavouriteSaveUsecase orderFavouriteSave;
-  final CheckFavouritePackageUseCase checkFavouritePackage;
+  final MonthComboFavouriteSaveUsecase monthComboFavouriteSave;
+  final CheckFavouriteComboUseCase checkFavouritePackage;
 
   ComboDetailBloc({
     required this.fetchCombo,
     required this.getRatingCountByStar,
-    required this.orderFavouriteSave,
+    required this.monthComboFavouriteSave,
     required this.checkFavouritePackage,
   }) : super(ComboDetailState.initialize()) {
     on<FetchComboDetailEvent>(_fetchServiceDetail);
@@ -105,8 +104,8 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
         return;
       }
 
-      orderFavouriteSave.setParams(event.packageId);
-      await orderFavouriteSave.exec();
+      monthComboFavouriteSave.setParams(event.comboId);
+      await monthComboFavouriteSave.exec();
       emit(state.copyWith(
         isFavorite: true,
         isFavoritedInBackend: true,

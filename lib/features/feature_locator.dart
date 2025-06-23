@@ -88,6 +88,8 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<TechnicianDetailBloc>(() {
     return TechnicianDetailBloc(
       fetchTechnician: domainLocator(),
+      technicianFavouriteSave: domainLocator(),
+      checkFavouriteTechnician: domainLocator(),
     );
   });
 
@@ -184,7 +186,7 @@ void setupFeatureLocator() {
     () => ComboDetailBloc(
       fetchCombo: domainLocator(),
       getRatingCountByStar: domainLocator(),
-      orderFavouriteSave: domainLocator(),
+      monthComboFavouriteSave: domainLocator(),
       checkFavouritePackage: domainLocator(),
     ),
   );
@@ -526,7 +528,11 @@ void setupFeatureLocator() {
   // Register NotificationService
   featureLocator.registerLazySingleton(() => NotificationService());
 
-  featureLocator.registerCachedFactory(() => FavoriteBloc(
+  featureLocator.registerFactory<FavoriteBloc>(() {
+    return FavoriteBloc(
       fetchFavouriteUserUseCase: domainLocator(),
-      storageRepository: domainLocator()));
+      fetchFavouriteTechnicianUseCase: domainLocator(),
+      fetchFavouriteComboUseCase: domainLocator(),
+    );
+  });
 }

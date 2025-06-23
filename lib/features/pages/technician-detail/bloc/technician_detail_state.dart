@@ -5,6 +5,9 @@ class TechnicianDetailState extends BaseBlocState {
   final List<PackageServiceEntity> services;
   final List<PackageServiceEntity> selectedPackages;
   final List<ServiceEntity> packages;
+  final bool isExpanded;
+  final bool isFavorite;
+  final bool isFavoritedInBackend;
 
   TechnicianDetailState({
     super.isInitialLoading,
@@ -14,6 +17,9 @@ class TechnicianDetailState extends BaseBlocState {
     this.services = const [],
     this.packages = const [],
     this.selectedPackages = const [],
+    this.isFavorite = false,
+    this.isFavoritedInBackend = false,
+    this.isExpanded = false,
   });
 
   factory TechnicianDetailState.initial() {
@@ -28,6 +34,9 @@ class TechnicianDetailState extends BaseBlocState {
     List<PackageServiceEntity>? services,
     List<ServiceEntity>? packages,
     List<PackageServiceEntity>? selectedPackages,
+    bool? isFavorite,
+    bool? isFavoritedInBackend,
+    bool? isExpanded,
   }) {
     return TechnicianDetailState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -37,6 +46,9 @@ class TechnicianDetailState extends BaseBlocState {
       services: services ?? this.services,
       packages: packages ?? this.packages,
       selectedPackages: selectedPackages ?? this.selectedPackages,
+      isFavorite: isFavorite ?? this.isFavorite,
+      isFavoritedInBackend: isFavoritedInBackend ?? this.isFavoritedInBackend,
+      isExpanded: isExpanded ?? this.isExpanded,
     );
   }
 }

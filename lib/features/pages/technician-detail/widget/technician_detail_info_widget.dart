@@ -259,7 +259,26 @@ class _TechnicianDetailInfoWidgetState
                         ],
                       ),
                       padding: EdgeInsets.all(UISizes.square.r10),
-                      child: SvgPicture.asset(UISvgs.heartSvg),
+                      child: BlocSelector<TechnicianDetailBloc, TechnicianDetailState, bool>(
+                        selector: (state) => state.isFavorite,
+                        builder: (context, isFavorite) {
+                          return GestureDetector(
+                            onTap: () {
+                              final technician = context.read<TechnicianDetailBloc>().state.technician;
+                              if (technician != null) {
+                                context.read<TechnicianDetailBloc>().add(
+                                  ToggleFavoriteEvent(technicianId: technician.id),
+                                );
+                              }
+                            },
+                            child: SvgPicture.asset(
+                              isFavorite ? UISvgs.activeHeartSvg : UISvgs.heartSvg,
+                              height: UISizes.square.r24,
+                              width: UISizes.square.r24,
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ],

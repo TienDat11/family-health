@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
@@ -13,6 +14,8 @@ import 'package:glasses/data/models/technician_service_type_model.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
+import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
+import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'technician_detail_event.dart';
@@ -21,9 +24,13 @@ part 'technician_detail_state.dart';
 class TechnicianDetailBloc
     extends BaseBloc<TechnicianDetailEvent, TechnicianDetailState> {
   final FetchTechnicianUseCase fetchTechnician;
+  final TechnicianFavouriteSaveUsecase technicianFavouriteSave;
+  final CheckFavouriteTechnicianUseCase checkFavouriteTechnician;
 
   TechnicianDetailBloc({
     required this.fetchTechnician,
+    required this.technicianFavouriteSave,
+    required this.checkFavouriteTechnician,
   }) : super(TechnicianDetailState.initial()) {
     on<InitialStaffDetailEvent>(_onInitialStaffDetail);
     on<OnPackageSelectedEvent>(_onPackageSelectedEvent);
@@ -78,11 +85,15 @@ class TechnicianDetailBloc
       List<ServiceEntity> packages = covertToPackages(
         services: model.technicianServices ?? [],
       );
+      checkFavouriteTechnician.setParams(event.id);
+      final checkResult = await checkFavouriteTechnician.exec();
       emit(state.copyWith(
         technician: technician,
         isInitialLoading: false,
         services: services,
         packages: packages,
+        isFavorite: checkResult.favourites?.isFavourite ?? false,
+        isFavoritedInBackend: checkResult.isFavourite,
       ));
     } catch (e) {
       emit(state.copyWith(isInitialLoading: false));
@@ -104,5 +115,28 @@ class TechnicianDetailBloc
       selectedPackages.removeWhere((e) => e.id == event.id);
     }
     emit(state.copyWith(selectedPackages: selectedPackages));
+  }
+
+  FutureOr<void> _onToggleFavorite(
+    ToggleFavoriteEvent event,
+    Emitter<TechnicianDetailState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      if (state.isFavoritedInBackend) {
+        emit(state.copyWith(isFavorite: false));
+        return;
+      }
+
+      technicianFavouriteSave.setParams(event.technicianId);
+      await technicianFavouriteSave.exec();
+      emit(state.copyWith(
+        isFavorite: true,
+        isFavoritedInBackend: true,
+      ));
+    } catch (e) {
+      LogUtils.e("msg: ${e.toString()}");
+    }
+    LogUtils.methodOut();
   }
 }
