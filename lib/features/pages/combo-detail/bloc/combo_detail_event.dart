@@ -33,12 +33,12 @@ class ToggleExpandedEvent extends ComboDetailEvent {
 }
 
 class ToggleFavoriteEvent extends ComboDetailEvent {
-  final String packageId;
+  final String comboId;
   final VoidCallback? onSuccess;
   final VoidCallback? onFailure;
 
   ToggleFavoriteEvent({
-    required this.packageId,
+    required this.comboId,
     this.onSuccess,
     this.onFailure,
   });

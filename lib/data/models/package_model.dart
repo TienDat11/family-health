@@ -78,6 +78,7 @@ extension PackageModelExtension on PackageModel {
       id: id,
       thumbnail: _getImageUrl(image),
       title: name ?? Constants.kEmpty,
+      price: _minPrice(listService),
       description: note ?? Constants.kEmpty,
       numOfUsed: numberUsed ?? 0,
       rating: averageStar ?? 0,

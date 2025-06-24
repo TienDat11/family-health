@@ -285,7 +285,7 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
 
   @override
   void onFavoritePressed() {
-    _bloc.add(ToggleFavoriteEvent(packageId: widget.id));
+    _bloc.add(ToggleFavoriteEvent(comboId: widget.id));
   }
 
   @override

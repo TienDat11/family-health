@@ -556,8 +556,7 @@ void setupDomainLocator() {
 
   domainLocator.registerFactory<OrderFavouriteSaveUsecase>(() {
     return OrderFavouriteSaveUsecase(
-        repository: dataLocator(),
-        storage: dataLocator());
+        repository: dataLocator(), storage: dataLocator());
   });
 
   domainLocator.registerLazySingleton<CheckFavouritePackageUseCase>(
@@ -568,6 +567,43 @@ void setupDomainLocator() {
   );
 
   domainLocator.registerLazySingleton<FetchFavouriteUserUseCase>(
-    () => FetchFavouriteUserUseCase(repository: domainLocator()),
+    () => FetchFavouriteUserUseCase(
+        repository: domainLocator(), storage: domainLocator()),
+  );
+
+  domainLocator.registerLazySingleton<TechnicianFavouriteSaveUsecase>(
+      () => TechnicianFavouriteSaveUsecase(
+            repository: domainLocator(),
+            storage: domainLocator(),
+          ));
+  domainLocator.registerLazySingleton<MonthComboFavouriteSaveUsecase>(
+      () => MonthComboFavouriteSaveUsecase(
+            repository: domainLocator(),
+            storage: domainLocator(),
+          ));
+  domainLocator.registerLazySingleton<CheckFavouriteComboUseCase>(
+    () => CheckFavouriteComboUseCase(
+      repository: domainLocator(),
+      storage: domainLocator(),
+    ),
+  );
+  domainLocator.registerLazySingleton<CheckFavouriteTechnicianUseCase>(
+    () => CheckFavouriteTechnicianUseCase(
+      repository: domainLocator(),
+      storage: domainLocator(),
+    ),
+  );
+  domainLocator.registerLazySingleton<FetchFavouriteTechnicianUseCase>(
+    () => FetchFavouriteTechnicianUseCase(
+      repository: domainLocator(),
+      storage: domainLocator(),
+    ),
+  );
+
+  domainLocator.registerLazySingleton<FetchFavouriteComboUseCase>(
+    () => FetchFavouriteComboUseCase(
+      repository: domainLocator(),
+      storage: domainLocator(),
+    ),
   );
 }
