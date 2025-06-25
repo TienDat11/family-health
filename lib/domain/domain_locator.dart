@@ -606,4 +606,18 @@ void setupDomainLocator() {
       storage: domainLocator(),
     ),
   );
+
+  domainLocator.registerLazySingleton<StatelessCheckFavouritePackageUseCase>(
+    () => StatelessCheckFavouritePackageUseCase(
+      repository: domainLocator(),
+      storage: domainLocator(),
+    ),
+  );
+
+  domainLocator.registerLazySingleton<StatelessCheckFavouriteTechnicianUseCase>(
+    () => StatelessCheckFavouriteTechnicianUseCase(
+      repository: domainLocator(),
+      storage: domainLocator(),
+    ),
+  );
 }

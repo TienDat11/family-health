@@ -9,10 +9,15 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/services/services.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
+
 
 class HomeServiceList extends StatelessWidget {
   final bool isInitialLoading;
   final List<ServiceListRowEntity> entities;
+  final Map<String, bool> packageFavoriteStatus;
   final OnServiceItemClick? onClicked;
 
   const HomeServiceList({
@@ -20,10 +25,16 @@ class HomeServiceList extends StatelessWidget {
     this.onClicked,
     required this.entities,
     required this.isInitialLoading,
+    required this.packageFavoriteStatus,
   });
 
   @override
   Widget build(BuildContext context) {
+    final packageFavoriteStatus = context.select<HomeBloc, Map<String, bool>>(
+      (bloc) => bloc.state.packageFavoriteStatus,
+    );
+    LogUtils.d('packageFavoriteStatus: ' + packageFavoriteStatus.toString());
+    LogUtils.d('Building HomeServiceList with packageFavoriteStatus: ${context.select<HomeBloc, Map<String, bool>>((bloc) => bloc.state.packageFavoriteStatus)}');
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
       child: Column(
@@ -76,25 +87,39 @@ class HomeServiceList extends StatelessWidget {
               shrinkWrap: true,
               itemBuilder: (_, idx) {
                 if (entities.elementAt(idx).type == ServiceListType.full) {
+                  final entity = entities.elementAt(idx).first;
+                  final isFavorite = packageFavoriteStatus[entity.id] ?? false;
                   return UIServiceItem.full(
                     onClicked: onClicked,
-                    entity: entities.elementAt(idx).first,
+                    entity: entity,
+                    isFavorite: isFavorite,
                   );
                 }
 
+                final first = entities.elementAt(idx).first;
+                final second = entities.elementAt(idx).second;
+                final isFavoriteFirst =
+                    packageFavoriteStatus[first.id] ?? false;
+                final isFavoriteSecond = second != null
+                    ? packageFavoriteStatus[second.id] ?? false
+                    : false;
                 return Row(children: [
                   Flexible(
                     child: UIServiceItem.half(
                       onClicked: onClicked,
-                      entity: entities.elementAt(idx).first,
+                      entity: first,
+                      isFavorite: isFavoriteFirst,
                     ),
                   ),
                   SizedBox(width: UISizes.width.w12),
                   Flexible(
-                    child: UIServiceItem.half(
-                      onClicked: onClicked,
-                      entity: entities.elementAt(idx).second!,
-                    ),
+                    child: second != null
+                        ? UIServiceItem.half(
+                            onClicked: onClicked,
+                            entity: second,
+                            isFavorite: isFavoriteSecond,
+                          )
+                        : const SizedBox.shrink(),
                   ),
                 ]);
               },

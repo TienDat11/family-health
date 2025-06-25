@@ -73,16 +73,19 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          BlocSelector<HomeBloc, HomeState, bool>(
-            selector: (state) => state.isInitialLoading,
-            builder: (_, isInitialLoading) {
+          BlocBuilder<HomeBloc, HomeState>(
+            builder: (context, state) {
               return Expanded(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.only(
                     bottom: UISizes.height.h16,
                     top: UISizes.height.h8,
                   ),
-                  child: _buildBody(isInitialLoading: isInitialLoading),
+                  child: _buildBody(
+                    isInitialLoading: state.isInitialLoading,
+                    packages: state.packages,
+                    packageFavoriteStatus: state.packageFavoriteStatus,
+                  ),
                 ),
               );
             },
@@ -94,7 +97,14 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
 
   Widget _buildBody({
     required bool isInitialLoading,
+    required List<ServiceListRowEntity> packages,
+    required Map<String, bool> packageFavoriteStatus,
   }) {
+    final allPackageIds = packages
+      .expand((row) => [row.first.id, if (row.second != null) row.second!.id])
+      .toSet()
+      .toList();
+
     return Wrap(
       runSpacing: UISizes.height.h16,
       children: [
@@ -111,15 +121,11 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             );
           },
         ),
-        BlocSelector<HomeBloc, HomeState, List<ServiceListRowEntity>>(
-          selector: (state) => state.packages,
-          builder: (context, packages) {
-            return HomeServiceList(
-              onClicked: openPackageDetail,
-              entities: packages,
-              isInitialLoading: isInitialLoading,
-            );
-          },
+        HomeServiceList(
+          onClicked: openPackageDetail,
+          entities: packages,
+          isInitialLoading: isInitialLoading,
+          packageFavoriteStatus: packageFavoriteStatus,
         ),
         BlocSelector<HomeBloc, HomeState, List<ComboListEntity>>(
           selector: (state) => state.combos,

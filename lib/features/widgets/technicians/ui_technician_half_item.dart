@@ -59,42 +59,21 @@ class UITechnicianHalfItem extends StatelessWidget {
                 widthImage: double.infinity,
                 borderRadius: UISizes.square.r12,
               ),
-              Visibility(
-                visible: entity.isFavorite,
-                child: Positioned(
-                  top: UISizes.square.r4,
-                  right: UISizes.square.r4,
-                  child: GestureDetector(
-                    onTap: onDeleteFavorite,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: UIColors.white.withOpacity(0.56),
-                        shape: BoxShape.circle,
-                      ),
-                      height: UISizes.square.r32,
-                      width: UISizes.square.r32,
-                      padding: EdgeInsets.all(UISizes.square.r6),
-                      child: SvgPicture.asset(UISvgs.activeHeartSvg),
+              Positioned(
+                top: UISizes.square.r4,
+                right: UISizes.square.r4,
+                child: GestureDetector(
+                  onTap: entity.isFavorite ? onDeleteFavorite : onAddFavorite,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: UIColors.white.withOpacity(0.56),
+                      shape: BoxShape.circle,
                     ),
-                  ),
-                ),
-              ),
-              Visibility(
-                visible: !entity.isFavorite,
-                child: Positioned(
-                  top: UISizes.square.r4,
-                  right: UISizes.square.r4,
-                  child: GestureDetector(
-                    onTap: onAddFavorite,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: UIColors.white.withOpacity(0.56),
-                        shape: BoxShape.circle,
-                      ),
-                      height: UISizes.square.r32,
-                      width: UISizes.square.r32,
-                      padding: EdgeInsets.all(UISizes.square.r6),
-                      child: SvgPicture.asset(UISvgs.heartSvg),
+                    height: UISizes.square.r32,
+                    width: UISizes.square.r32,
+                    padding: EdgeInsets.all(UISizes.square.r6),
+                    child: SvgPicture.asset(
+                      entity.isFavorite ? UISvgs.activeHeartSvg : UISvgs.heartSvg,
                     ),
                   ),
                 ),

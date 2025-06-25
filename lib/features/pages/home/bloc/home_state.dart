@@ -7,6 +7,8 @@ class HomeState extends BaseBlocState {
   final List<TechnicianEntity> technicians;
   final UserModel? profile;
   final AccumulateEntity? accumulate;
+  final Map<String, bool> packageFavoriteStatus;
+  final Map<String, bool> technicianFavoriteStatus;
 
   HomeState({
     required this.banners,
@@ -17,6 +19,8 @@ class HomeState extends BaseBlocState {
     required this.packages,
     required this.combos,
     required this.technicians,
+    this.packageFavoriteStatus = const {},
+    this.technicianFavoriteStatus = const {},
   });
 
   HomeState copyWith({
@@ -28,6 +32,8 @@ class HomeState extends BaseBlocState {
     AccumulateEntity? accumulate,
     bool? isInitialLoading,
     String? errorMessage,
+    Map<String, bool>? packageFavoriteStatus,
+    Map<String, bool>? technicianFavoriteStatus,
   }) {
     return HomeState(
       banners: banners ?? this.banners,
@@ -38,6 +44,8 @@ class HomeState extends BaseBlocState {
       accumulate: accumulate ?? this.accumulate,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
+      packageFavoriteStatus: packageFavoriteStatus ?? this.packageFavoriteStatus,
+      technicianFavoriteStatus: technicianFavoriteStatus ?? this.technicianFavoriteStatus,
     );
   }
 }
@@ -52,5 +60,7 @@ class InitialState extends HomeState {
           profile: null,
           accumulate: null,
           isInitialLoading: true,
+          packageFavoriteStatus: const {},
+          technicianFavoriteStatus: const {},
         );
 }
