@@ -71,7 +71,7 @@ class TechnicianSignUpBloc
   ) async {
     LogUtils.methodIn();
     try {
-      emit(state.copyWith(
+      final nextState = state.copyWith(
         fullNameMessage: event.fullNameMessage,
         phoneMessage: event.phoneMessage,
         genderMessage: event.genderMessage,
@@ -79,7 +79,20 @@ class TechnicianSignUpBloc
         streetMessage: event.specificAddressMessage,
         passwordMessage: event.passwordMessage,
         confirmPasswordMessage: event.confirmPasswordMessage,
-      ));
+        fullName: event.fullName ?? state.fullName,
+        phone: event.phone ?? state.phone,
+        email: event.email ?? state.email,
+        specificAddress: event.specificAddress ?? state.specificAddress,
+        password: event.password ?? state.password,
+        confirmPassword: event.confirmPassword ?? state.confirmPassword,
+        referral: event.referral ?? state.referral,
+        gender: event.gender ?? state.gender,
+      );
+      LogUtils.d(
+          '[VALIDATE] fullName: \'${nextState.fullName}\', phone: \'${nextState.phone}\', email: \'${nextState.email}\', specificAddress: \'${nextState.specificAddress}\', password: \'${nextState.password}\', confirmPassword: \'${nextState.confirmPassword}\',\n'
+          'fullNameMessage: \'${nextState.fullNameMessage}\', phoneMessage: \'${nextState.phoneMessage}\', genderMessage: \'${nextState.genderMessage}\', emailMessage: \'${nextState.emailMessage}\', streetMessage: \'${nextState.streetMessage}\', passwordMessage: \'${nextState.passwordMessage}\', confirmPasswordMessage: \'${nextState.confirmPasswordMessage}\', errorMessage: \'${nextState.errorMessage}\',\n'
+          'province: \'${nextState.province}\', district: \'${nextState.district}\', ward: \'${nextState.ward}\', birthday: \'${nextState.birthday}\', isEnabled: ${nextState.isEnabled}');
+      emit(nextState);
     } catch (e) {
       LogUtils.e(e.toString());
     }
@@ -117,8 +130,10 @@ class TechnicianSignUpBloc
     Emitter<TechnicianSignUpState> emit,
   ) async {
     LogUtils.methodIn();
+    LogUtils.d('[BIRTHDAY] Chọn ngày sinh: ${event.birthday}');
     try {
       emit(state.copyWith(birthday: event.birthday));
+      LogUtils.d('[BIRTHDAY] State sau khi set: ${state.birthday}');
     } catch (e) {
       LogUtils.e(e.toString());
     }

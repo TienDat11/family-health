@@ -36,6 +36,13 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
       emailMessage: event.emailMessage,
       confirmPasswordMessage: event.confirmPasswordMessage,
       referralMessage: event.referralMessage,
+      fullName: event.fullName ?? state.fullName,
+      phone: event.phone ?? state.phone,
+      nation: event.nation ?? state.nation,
+      email: event.email ?? state.email,
+      password: event.password ?? state.password,
+      confirmPassword: event.confirmPassword ?? state.confirmPassword,
+      referral: event.referral ?? state.referral,
     ));
   }
 

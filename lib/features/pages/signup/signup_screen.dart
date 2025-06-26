@@ -366,7 +366,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.fullName.toLowerCase());
     }
-    _bloc.add(ValidateChanged(fullNameMessage: errorMessage));
+    _bloc.add(ValidateChanged(fullNameMessage: errorMessage, fullName: s));
     return errorMessage;
   }
 
@@ -377,7 +377,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
     } else if (!s.isValidPhoneNumber) {
       errorMessage = context.invalidPhone;
     }
-    _bloc.add(ValidateChanged(phoneMessage: errorMessage));
+    _bloc.add(ValidateChanged(phoneMessage: errorMessage, phone: s));
     return errorMessage;
   }
 
@@ -386,7 +386,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.country.toLowerCase());
     }
-    _bloc.add(ValidateChanged(nationMessage: errorMessage));
+    _bloc.add(ValidateChanged(nationMessage: errorMessage, nation: s));
     return errorMessage;
   }
 
@@ -395,7 +395,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
     if (!s.isNullOrEmpty && !s.isValidEmail) {
       errorMessage = context.invalidEmail;
     }
-    _bloc.add(ValidateChanged(emailMessage: errorMessage));
+    _bloc.add(ValidateChanged(emailMessage: errorMessage, email: s));
     return errorMessage;
   }
 
@@ -406,9 +406,9 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
     } else if (!s.isValidPassword) {
       errorMessage = context.invalidPassword;
     } else if (s == _passwordConfirmController.text) {
-      _bloc.add(ValidateChanged(confirmPasswordMessage: Constants.kEmpty));
+      _bloc.add(ValidateChanged(confirmPasswordMessage: Constants.kEmpty, confirmPassword: _passwordConfirmController.text));
     }
-    _bloc.add(ValidateChanged(passwordMessage: errorMessage));
+    _bloc.add(ValidateChanged(passwordMessage: errorMessage, password: s));
     return errorMessage;
   }
 
@@ -421,12 +421,13 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
     } else if (s != _passwordController.text) {
       errorMessage = context.passwordNotMatching;
     }
-    _bloc.add(ValidateChanged(confirmPasswordMessage: errorMessage));
+    _bloc.add(ValidateChanged(confirmPasswordMessage: errorMessage, confirmPassword: s));
     return errorMessage;
   }
 
   String? _onReferralValidation(String s) {
     String errorMessage = Constants.kEmpty;
+    _bloc.add(ValidateChanged(referralMessage: errorMessage, referral: s));
     return errorMessage;
   }
 }

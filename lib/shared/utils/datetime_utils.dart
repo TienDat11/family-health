@@ -141,4 +141,14 @@
 
                             return '${combinedDateTime.hour.toString().padLeft(2, '0')}h${combinedDateTime.minute.toString().padLeft(2, '0')} - ${updatedDateTime.hour.toString().padLeft(2, '0')}h${updatedDateTime.minute.toString().padLeft(2, '0')}';
                           }
+
+                          static DateTime? parseDDMMYYYY(String date) {
+                            try {
+                              final formatter = DateFormat('dd/MM/yyyy');
+                              return formatter.parseStrict(date);
+                            } catch (e) {
+                              print('Error parsing dd/MM/yyyy: $e');
+                              return null;
+                            }
+                          }
                         }

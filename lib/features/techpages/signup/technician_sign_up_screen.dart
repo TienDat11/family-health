@@ -30,6 +30,7 @@ import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
 
 @RoutePage()
 class TechnicianSignUpScreen extends StatefulWidget {
@@ -76,16 +77,17 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     GenderModel(data: Gender.female.name, display: "Nữ giới"),
     GenderModel(data: Gender.other.name, display: "Khác"),
   ];
-  getGender(String value) {
+  void getGender(String value) {
     if (value == 'male') {
       initValueDropdown =
           GenderModel(data: Gender.male.name, display: "Nam giới");
     } else if (value == 'female') {
       initValueDropdown =
-          GenderModel(data: Gender.female.name, display: "Nam giới");
+          GenderModel(data: Gender.female.name, display: "Nữ giới");
     } else {
       initValueDropdown = GenderModel(data: Gender.other.name, display: "Khác");
     }
+    _bloc.add(ValidateChanged(gender: value, genderMessage: ''));
     setState(() {});
   }
 
@@ -326,7 +328,8 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                   ),
                   SizedBox(height: UISizes.height.h8),
                   BlocBuilder<TechnicianSignUpBloc, TechnicianSignUpState>(
-                    buildWhen: (previous, current) => previous.birthday != current.birthday,
+                    buildWhen: (previous, current) =>
+                        previous.birthday != current.birthday,
                     builder: (context, state) {
                       return SizedBox(
                         width: double.infinity,
@@ -334,8 +337,9 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                         child: CustomDatePicker(
                           key: const Key('custom_date_picker'),
                           initialDate: state.birthday,
-                          onChanged: (datetime) {
-                            _bloc.add(SelectBirthdayEvent(birthday: datetime));
+                          onChanged: (value) {
+                            _bloc.add(SelectBirthdayEvent(birthday: value));
+                            print('[DEBUG] Nhận từ CustomDatePicker: $value');
                           },
                         ),
                       );
@@ -355,7 +359,8 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                     fontWeight: FontWeight.w400,
                   ),
                   SizedBox(height: UISizes.height.h8),
-                  BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState, String?>(
+                  BlocSelector<TechnicianSignUpBloc, TechnicianSignUpState,
+                      String?>(
                     selector: (state) => state.genderMessage,
                     builder: (_, errorMessage) {
                       return SizedBox(
@@ -367,7 +372,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
                           onChanged: getGender,
                           items: List.generate(
                             genderOptions.length,
-                                (index) => DropdownMenuItem(
+                            (index) => DropdownMenuItem(
                               value: genderOptions[index].data,
                               child: Text(
                                 genderOptions[index].display,
@@ -857,7 +862,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.fullName.toLowerCase());
     }
-    _bloc.add(ValidateChanged(fullNameMessage: errorMessage));
+    _bloc.add(ValidateChanged(fullNameMessage: errorMessage, fullName: s));
     return errorMessage;
   }
 
@@ -868,7 +873,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     } else if (!s.isValidPhoneNumber) {
       errorMessage = context.invalidPhone;
     }
-    _bloc.add(ValidateChanged(phoneMessage: errorMessage));
+    _bloc.add(ValidateChanged(phoneMessage: errorMessage, phone: s));
     return errorMessage;
   }
 
@@ -877,7 +882,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     if (!s.isNullOrEmpty && !s.isValidEmail) {
       errorMessage = context.invalidEmail;
     }
-    _bloc.add(ValidateChanged(emailMessage: errorMessage));
+    _bloc.add(ValidateChanged(emailMessage: errorMessage, email: s));
     return errorMessage;
   }
 
@@ -901,7 +906,8 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     if (s.isEmpty) {
       errorMessage = context.errorEmpty(context.fullName.toLowerCase());
     }
-    _bloc.add(ValidateChanged(specificAddressMessage: errorMessage));
+    _bloc.add(ValidateChanged(
+        specificAddressMessage: errorMessage, specificAddress: s));
     return errorMessage;
   }
 
@@ -917,9 +923,11 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     } else if (!s.isValidPassword) {
       errorMessage = context.invalidPassword;
     } else if (s == _passwordConfirmController.text) {
-      _bloc.add(ValidateChanged(confirmPasswordMessage: Constants.kEmpty));
+      _bloc.add(ValidateChanged(
+          confirmPasswordMessage: Constants.kEmpty,
+          confirmPassword: _passwordConfirmController.text));
     }
-    _bloc.add(ValidateChanged(passwordMessage: errorMessage));
+    _bloc.add(ValidateChanged(passwordMessage: errorMessage, password: s));
     return errorMessage;
   }
 
@@ -932,7 +940,8 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
     } else if (s != _passwordController.text) {
       errorMessage = context.passwordNotMatching;
     }
-    _bloc.add(ValidateChanged(confirmPasswordMessage: errorMessage));
+    _bloc.add(ValidateChanged(
+        confirmPasswordMessage: errorMessage, confirmPassword: s));
     return errorMessage;
   }
 

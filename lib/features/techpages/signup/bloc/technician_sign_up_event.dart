@@ -48,6 +48,15 @@ class ValidateChanged extends TechnicianSignUpEvent {
   final String? passwordMessage;
   final String? confirmPasswordMessage;
 
+  final String? fullName;
+  final String? phone;
+  final String? email;
+  final String? specificAddress;
+  final String? password;
+  final String? confirmPassword;
+  final String? referral;
+  final String? gender;
+
   ValidateChanged({
     this.fullNameMessage,
     this.phoneMessage,
@@ -59,6 +68,14 @@ class ValidateChanged extends TechnicianSignUpEvent {
     this.referralMessage,
     this.passwordMessage,
     this.confirmPasswordMessage,
+    this.fullName,
+    this.phone,
+    this.email,
+    this.specificAddress,
+    this.password,
+    this.confirmPassword,
+    this.referral,
+    this.gender,
   });
 }
 
