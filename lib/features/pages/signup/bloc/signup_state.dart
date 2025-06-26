@@ -9,6 +9,15 @@ class SignUpState extends BaseBlocState {
   final String? confirmPasswordMessage;
   final String? referralMessage;
 
+  // Thêm các giá trị input
+  final String fullName;
+  final String phone;
+  final String nation;
+  final String email;
+  final String password;
+  final String confirmPassword;
+  final String referral;
+
   SignUpState({
     super.isInitialLoading,
     super.isLoading,
@@ -20,6 +29,13 @@ class SignUpState extends BaseBlocState {
     this.passwordMessage,
     this.confirmPasswordMessage,
     this.referralMessage,
+    this.fullName = '',
+    this.phone = '',
+    this.nation = '',
+    this.email = '',
+    this.password = '',
+    this.confirmPassword = '',
+    this.referral = '',
   });
 
   bool get isEnabled {
@@ -30,7 +46,12 @@ class SignUpState extends BaseBlocState {
         passwordMessage.isNullOrEmpty &&
         confirmPasswordMessage.isNullOrEmpty &&
         referralMessage.isNullOrEmpty &&
-        errorMessage.isNullOrEmpty;
+        errorMessage.isNullOrEmpty &&
+        fullName.isNotEmpty &&
+        phone.isNotEmpty &&
+        nation.isNotEmpty &&
+        password.isNotEmpty &&
+        confirmPassword.isNotEmpty;
   }
 
   factory SignUpState.initialize() {
@@ -45,6 +66,13 @@ class SignUpState extends BaseBlocState {
       confirmPasswordMessage: Constants.kEmpty,
       referralMessage: Constants.kEmpty,
       isLoading: false,
+      fullName: '',
+      phone: '',
+      nation: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+      referral: '',
     );
   }
 
@@ -67,6 +95,13 @@ class SignUpState extends BaseBlocState {
     bool? isInitialLoading,
     bool? isLoading,
     String? errorMessage,
+    String? fullName,
+    String? phone,
+    String? nation,
+    String? email,
+    String? password,
+    String? confirmPassword,
+    String? referral,
   }) {
     return SignUpState(
       fullNameMessage: fullNameMessage ?? this.fullNameMessage,
@@ -80,6 +115,13 @@ class SignUpState extends BaseBlocState {
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
+      fullName: fullName ?? this.fullName,
+      phone: phone ?? this.phone,
+      nation: nation ?? this.nation,
+      email: email ?? this.email,
+      password: password ?? this.password,
+      confirmPassword: confirmPassword ?? this.confirmPassword,
+      referral: referral ?? this.referral,
     );
   }
 }

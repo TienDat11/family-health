@@ -19,6 +19,15 @@ class TechnicianSignUpState extends BaseBlocState {
   final XFile? frontCccdImage;
   final XFile? backCccdImage;
 
+  final String fullName;
+  final String phone;
+  final String email;
+  final String specificAddress;
+  final String password;
+  final String confirmPassword;
+  final String referral;
+  final String gender;
+
   List<XFile> get cccdImages {
     List<XFile> results = [];
     if (frontCccdImage != null) {
@@ -48,6 +57,14 @@ class TechnicianSignUpState extends BaseBlocState {
     this.profileImages = const [],
     this.frontCccdImage,
     this.backCccdImage,
+    this.fullName = '',
+    this.phone = '',
+    this.email = '',
+    this.specificAddress = '',
+    this.password = '',
+    this.confirmPassword = '',
+    this.referral = '',
+    this.gender = '',
   });
 
   bool get isEnabled {
@@ -62,11 +79,28 @@ class TechnicianSignUpState extends BaseBlocState {
         streetMessage.isNullOrEmpty &&
         passwordMessage.isNullOrEmpty &&
         confirmPasswordMessage.isNullOrEmpty &&
-        errorMessage.isNullOrEmpty;
+        errorMessage.isNullOrEmpty &&
+        fullName.isNotEmpty &&
+        phone.isNotEmpty &&
+        email.isNotEmpty &&
+        specificAddress.isNotEmpty &&
+        password.isNotEmpty &&
+        confirmPassword.isNotEmpty &&
+        gender.isNotEmpty;
   }
 
   factory TechnicianSignUpState.initialize() {
-    return TechnicianSignUpState(isInitialLoading: false);
+    return TechnicianSignUpState(
+      isInitialLoading: false,
+      fullName: '',
+      phone: '',
+      email: '',
+      specificAddress: '',
+      password: '',
+      confirmPassword: '',
+      referral: '',
+      gender: '',
+    );
   }
 
   TechnicianSignUpState hideInitialLoading() {
@@ -92,6 +126,14 @@ class TechnicianSignUpState extends BaseBlocState {
     List<XFile>? profileImages,
     XFile? frontCccdImage,
     XFile? backCccdImage,
+    String? fullName,
+    String? phone,
+    String? email,
+    String? specificAddress,
+    String? password,
+    String? confirmPassword,
+    String? referral,
+    String? gender,
   }) {
     return TechnicianSignUpState(
       fullNameMessage: fullNameMessage ?? this.fullNameMessage,
@@ -112,6 +154,14 @@ class TechnicianSignUpState extends BaseBlocState {
       profileImages: profileImages ?? this.profileImages,
       backCccdImage: backCccdImage ?? this.backCccdImage,
       frontCccdImage: frontCccdImage ?? this.frontCccdImage,
+      fullName: fullName ?? this.fullName,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      specificAddress: specificAddress ?? this.specificAddress,
+      password: password ?? this.password,
+      confirmPassword: confirmPassword ?? this.confirmPassword,
+      referral: referral ?? this.referral,
+      gender: gender ?? this.gender,
     );
   }
 }

@@ -11,6 +11,14 @@ class ValidateChanged extends SignUpEvent {
   final String? confirmPasswordMessage;
   final String? referralMessage;
 
+  final String? fullName;
+  final String? phone;
+  final String? nation;
+  final String? email;
+  final String? password;
+  final String? confirmPassword;
+  final String? referral;
+
   ValidateChanged({
     this.fullNameMessage,
     this.phoneMessage,
@@ -19,6 +27,13 @@ class ValidateChanged extends SignUpEvent {
     this.passwordMessage,
     this.confirmPasswordMessage,
     this.referralMessage,
+    this.fullName,
+    this.phone,
+    this.nation,
+    this.email,
+    this.password,
+    this.confirmPassword,
+    this.referral,
   });
 }
 
