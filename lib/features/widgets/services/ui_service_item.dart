@@ -10,6 +10,7 @@ class UIServiceItem extends StatelessWidget {
   final OnDeleteFavoriteItemClick? onDeleteFavorite;
   final OnAddFavoriteItemClick? onAddFavorite;
   final bool fullSize;
+  final bool? isFavorite;
 
   const UIServiceItem.full({
     super.key,
@@ -17,6 +18,7 @@ class UIServiceItem extends StatelessWidget {
     this.onClicked,
     this.onAddFavorite,
     this.onDeleteFavorite,
+    this.isFavorite,
   }) : fullSize = true;
 
   const UIServiceItem.half({
@@ -25,6 +27,7 @@ class UIServiceItem extends StatelessWidget {
     this.onClicked,
     this.onAddFavorite,
     this.onDeleteFavorite,
+    this.isFavorite,
   }) : fullSize = false;
 
   @override
@@ -35,6 +38,7 @@ class UIServiceItem extends StatelessWidget {
         onClicked: onClicked,
         onAddFavorite: onAddFavorite,
         onDeleteFavorite: onDeleteFavorite,
+        isFavorite: isFavorite,
       );
     }
     return UIServiceHalfItem(
@@ -42,6 +46,7 @@ class UIServiceItem extends StatelessWidget {
       onClicked: onClicked,
       onAddFavorite: onAddFavorite,
       onDeleteFavorite: onDeleteFavorite,
+      isFavorite: isFavorite,
     );
   }
 }

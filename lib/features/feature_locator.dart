@@ -82,6 +82,8 @@ void setupFeatureLocator() {
       fetchTechnicians: domainLocator(),
       fetchReferralCode: domainLocator(),
       storageRepository: dataLocator(),
+      statelessCheckFavouritePackageUseCase: domainLocator(),
+      statelessCheckFavouriteTechnicianUseCase: domainLocator(),
     ),
   );
 

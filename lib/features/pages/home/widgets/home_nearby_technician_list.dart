@@ -9,6 +9,9 @@ import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/technicians/technicians.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class HomeNearbyTechnicianList extends StatelessWidget {
   final VoidCallback? onViewAll;
@@ -73,6 +76,10 @@ class HomeNearbyTechnicianList extends StatelessWidget {
   }
 
   Widget _buildContent(BuildContext context) {
+    final technicianFavoriteStatus =
+        context.select<HomeBloc, Map<String, bool>>(
+      (bloc) => bloc.state.technicianFavoriteStatus,
+    );
     if (isInitialLoading) {
       return SizedBox(
         height: UISizes.height.h190,
@@ -106,12 +113,27 @@ class HomeNearbyTechnicianList extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
           scrollDirection: Axis.horizontal,
           itemBuilder: (_, idx) {
+            final entity = entities.elementAt(idx);
+            final isFavorite =
+                technicianFavoriteStatus[entity.expertiseId] ?? false;
             return SizedBox(
               width: UISizes.width.w174,
               child: UITechnicianHalfItem(
-                entity: entities.elementAt(idx),
+                entity: TechnicianEntity(
+                  expertiseId: entity.expertiseId,
+                  id: entity.id,
+                  name: entity.name,
+                  thumbnail: entity.thumbnail,
+                  address: entity.address,
+                  ward: entity.ward,
+                  district: entity.district,
+                  province: entity.province,
+                  description: entity.description,
+                  isFavorite: isFavorite,
+                  images: entity.images,
+                ),
                 onDetailPressed: () {
-                  onItemPressed?.call(entities.elementAt(idx));
+                  onItemPressed?.call(entity);
                 },
                 isSelected: false,
               ),

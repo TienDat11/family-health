@@ -57,7 +57,7 @@ extension FavoriteResponseMapper on FavoriteResponse {
   FavouriteCheckEntity toCheckEntity() {
     return FavouriteCheckEntity(
       isFavourite: total > 0,
-      favourites: data.first.toEntity(),
+      favourites: data.isNotEmpty ? data.first.toEntity() : null,
     );
   }
 

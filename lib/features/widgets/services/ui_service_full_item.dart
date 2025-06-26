@@ -14,6 +14,7 @@ class UIServiceFullItem extends StatelessWidget {
   final OnServiceItemClick? onClicked;
   final OnDeleteFavoriteItemClick? onDeleteFavorite;
   final OnAddFavoriteItemClick? onAddFavorite;
+  final bool? isFavorite;
 
   const UIServiceFullItem({
     super.key,
@@ -21,6 +22,7 @@ class UIServiceFullItem extends StatelessWidget {
     this.onClicked,
     this.onAddFavorite,
     this.onDeleteFavorite,
+    this.isFavorite,
   });
 
   @override
@@ -72,7 +74,9 @@ class UIServiceFullItem extends StatelessWidget {
                       height: UISizes.square.r32,
                       width: UISizes.square.r32,
                       padding: EdgeInsets.all(UISizes.square.r6),
-                      child: SvgPicture.asset(UISvgs.activeHeartSvg),
+                      child: SvgPicture.asset(
+                        isFavorite == true ? UISvgs.activeHeartSvg : UISvgs.heartSvg,
+                      ),
                     ),
                   ),
                 ),

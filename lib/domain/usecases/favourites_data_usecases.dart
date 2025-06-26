@@ -174,3 +174,59 @@ class FetchFavouriteComboUseCase
     return result;
   }
 }
+
+class StatelessCheckFavouritePackageUseCase extends StatelessUseCase<FavouriteCheckEntity, String> {
+  final FavouriteRepository repository;
+  final StorageRepository storage;
+
+  StatelessCheckFavouritePackageUseCase({
+    required this.repository,
+    required this.storage,
+  });
+
+  @override
+  Future<FavouriteCheckEntity> exec(String params) async {
+    String? userId = storage.getProfileId();
+    if (userId == null) {
+      throw Exception('User not logged in');
+    }
+    if (params == null) {
+      throw Exception('PackageId khong ton tai');
+    }
+    CheckFavouriteParams isCheckParams = CheckFavouriteParams(
+      userId: userId,
+      type: FavouriteType.singlePackage,
+      packageId: params,
+    );
+    final result = await repository.checkFavouritePackage(isCheckParams);
+    return result;
+  }
+}
+
+class StatelessCheckFavouriteTechnicianUseCase extends StatelessUseCase<FavouriteCheckEntity, String> {
+  final FavouriteRepository repository;
+  final StorageRepository storage;
+
+  StatelessCheckFavouriteTechnicianUseCase({
+    required this.repository,
+    required this.storage,
+  });
+
+  @override
+  Future<FavouriteCheckEntity> exec(String params) async {
+    String? userId = storage.getProfileId();
+    if (userId == null) {
+      throw Exception('User not logged in');
+    }
+    if (params == null) {
+      throw Exception('TechnicianId khong ton tai');
+    }
+    CheckFavouriteParams isCheckParams = CheckFavouriteParams(
+      userId: userId,
+      type: FavouriteType.technician,
+      expertiseTechnicianId: params,
+    );
+    final result = await repository.checkFavouritePackage(isCheckParams);
+    return result;
+  }
+}
