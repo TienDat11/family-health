@@ -34,9 +34,8 @@ class DevelopmentFirebaseOptions {
     messagingSenderId: '759064475369',
     projectId: 'fir-push-notification-45a4d',
     storageBucket: 'fir-push-notification-45a4d.firebasestorage.app',
-    iosBundleId: 'com.micatek.glasses.RunnerTests',
+    iosBundleId: 'com.hifiveplus.familyhealth',
   );
-
 }
 
 class ProductionFirebaseOptions {

@@ -1,6 +1,7 @@
 import Flutter
 import UIKit
 import FirebaseCore
+import Firebase
 import FirebaseMessaging
 
 @UIApplicationMain
@@ -19,7 +20,6 @@ import FirebaseMessaging
         result(FlutterMethodNotImplemented)
       }
     })
-    
     // Set up Firebase Messaging
     Messaging.messaging().delegate = self
     
@@ -46,7 +46,12 @@ import FirebaseMessaging
 
 // MARK: - MessagingDelegate
 extension AppDelegate: MessagingDelegate {
-  func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
-    print("Firebase registration token: \(String(describing: fcmToken))")
-  }
+    override func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        Messaging.messaging().apnsToken = deviceToken
+        super.application(application, didRegisterForRemoteNotificationsWithDeviceToken: deviceToken)
+    }
+    
+    override func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+        completionHandler(.newData)
+    }
 }

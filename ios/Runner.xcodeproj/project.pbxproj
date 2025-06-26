@@ -74,14 +74,14 @@
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A5219D46ED7A158482021435 /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		B121248E7718CF4F16FFAED0 /* Pods-RunnerTests.debugdevelopment.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debugdevelopment.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debugdevelopment.xcconfig"; sourceTree = "<group>"; };
-		C6207B2F2CB189A300C6ABF2 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		C6207B312CB18A9600C6ABF2 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		C6207B352CB25C1E00C6ABF2 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		C6548C4C2CB0F1A500B93637 /* DebugProduction.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = DebugProduction.xcconfig; path = Flutter/DebugProduction.xcconfig; sourceTree = "<group>"; };
 		C6548C4D2CB0F1A500B93637 /* Development.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Development.xcconfig; path = Flutter/Development.xcconfig; sourceTree = "<group>"; };
 		C6548C4E2CB0F1A500B93637 /* Production.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Production.xcconfig; path = Flutter/Production.xcconfig; sourceTree = "<group>"; };
 		C6548C4F2CB0F1A500B93637 /* ReleaseProduction.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = ReleaseProduction.xcconfig; path = Flutter/ReleaseProduction.xcconfig; sourceTree = "<group>"; };
 		C6B3B7C62CB59E7E00686EFA /* Common.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Common.xcconfig; sourceTree = "<group>"; };
+		C6E475042E0D4D3600FCE757 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		C6E475062E0D549F00FCE757 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		C77CA4A06AD111BD48152BED /* Pods-Runner.releaseproduction.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.releaseproduction.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.releaseproduction.xcconfig"; sourceTree = "<group>"; };
 		E4757C5750438EC8535D3319 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		ED3DA651D7194A81F8A0C371 /* Pods-RunnerTests.debugproduction.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debugproduction.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debugproduction.xcconfig"; sourceTree = "<group>"; };
@@ -173,7 +173,7 @@
 		C6207B2D2CB1898900C6ABF2 /* Development */ = {
 			isa = PBXGroup;
 			children = (
-				C6207B2F2CB189A300C6ABF2 /* GoogleService-Info.plist */,
+				C6E475042E0D4D3600FCE757 /* GoogleService-Info.plist */,
 			);
 			path = Development;
 			sourceTree = "<group>";
@@ -181,7 +181,7 @@
 		C6207B2E2CB1899400C6ABF2 /* Production */ = {
 			isa = PBXGroup;
 			children = (
-				C6207B312CB18A9600C6ABF2 /* GoogleService-Info.plist */,
+				C6E475062E0D549F00FCE757 /* GoogleService-Info.plist */,
 			);
 			path = Production;
 			sourceTree = "<group>";
