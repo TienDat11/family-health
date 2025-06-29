@@ -25,6 +25,7 @@ import 'package:glasses/data/repositories/transaction_repository_impl.dart';
 import 'package:glasses/data/repositories/user_bank_repository_impl.dart';
 import 'package:glasses/data/repositories/technician_statistics_repository_impl.dart';
 import 'package:glasses/data/repositories/voucher_repository_impl.dart';
+import 'package:glasses/data/repositories/technician_complain_repository_impl.dart';
 import 'package:glasses/domain/repositories/accumulate_repository.dart';
 import 'package:glasses/domain/repositories/address_repository.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
@@ -49,6 +50,7 @@ import 'package:glasses/domain/repositories/transaction_repository.dart';
 import 'package:glasses/domain/repositories/user_bank_repository.dart';
 import 'package:glasses/domain/repositories/technician_statistics_repository.dart';
 import 'package:glasses/domain/repositories/voucher_repository.dart';
+import 'package:glasses/domain/repositories/technician_complain_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart';
 
@@ -171,4 +173,8 @@ Future<void> setupDataLocator() async {
   dataLocator.registerLazySingleton<FavouriteRepository>(() {
     return FavouriteRepositoryImpl(client: dataLocator());
   });
+
+  dataLocator.registerFactory<TechnicianComplainRepository>(
+    () => TechnicianComplainRepositoryImpl(client: dataLocator()),
+  );
 }

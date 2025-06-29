@@ -1,11 +1,16 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/complains/bloc/technician_complain_bloc.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/features/techpages/complains/widgets/technician_complain_item_widget.dart';
+import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/shared/ui_colors.dart';
 
 @RoutePage()
 class TechnicianComplainManagementScreen extends StatefulWidget {
@@ -22,11 +27,17 @@ class _TechnicianComplainManagementScreenState
 
   @override
   void initState() {
-    _bloc = featureLocator.get();
     super.initState();
+    _bloc = featureLocator.get<TechnicianComplainBloc>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(OnInitializeTechnicianComplains());
     });
+  }
+
+  @override
+  void dispose() {
+    _bloc.close();
+    super.dispose();
   }
 
   @override
@@ -38,6 +49,68 @@ class _TechnicianComplainManagementScreenState
         child: Column(
           children: [
             FilterSearchWidget(),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(UISizes.width.w16, 0,
+                    UISizes.width.w16, UISizes.height.h16),
+                child: BlocBuilder<TechnicianComplainBloc,
+                    TechnicianComplainState>(
+                  builder: (context, state) {
+                    if (state.isInitialLoading) {
+                      return Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
+
+                    if (state.hasError) {
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            UIText(
+                              title: 'Có lỗi xảy ra',
+                              titleColor: UIColors.red500,
+                              titleSize: UISizes.font.sp16,
+                            ),
+                            SizedBox(height: UISizes.height.h8),
+                            ElevatedButton(
+                              onPressed: () {
+                                _bloc.add(FetchTechnicianComplains());
+                              },
+                              child: Text('Thử lại'),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+
+                    if (state.complains.isEmpty) {
+                      return Center(
+                        child: UIText(
+                          title: 'Không có khiếu nại nào',
+                          titleColor: UIColors.text,
+                          titleSize: UISizes.font.sp16,
+                        ),
+                      );
+                    }
+
+                    return ListView.separated(
+                      padding: EdgeInsets.zero,
+                      itemCount: state.complains.length,
+                      separatorBuilder: (_, __) =>
+                          SizedBox(height: UISizes.height.h12),
+                      itemBuilder: (context, index) {
+                        final complain = state.complains[index];
+                        return TechnicianComplainItemWidget(
+                          complain: complain,
+                          onDetail: () {},
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ),
           ],
         ),
       ),

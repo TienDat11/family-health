@@ -420,6 +420,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Không muốn sử dụng dịch vụ này nữa"),
         "downloadQRCode":
             MessageLookupByLibrary.simpleMessage("Tải xuống mã QR"),
+        "duplicateTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch trùng lặp"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "emailNotFound":
             MessageLookupByLibrary.simpleMessage("Không tìm thấy Email"),
@@ -533,6 +535,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "imageSizeLimit5MB": MessageLookupByLibrary.simpleMessage(
             "- Kích thước ảnh không quá 5Mb"),
         "inProgress": MessageLookupByLibrary.simpleMessage("Đang thực hiện"),
+        "incorrectAmount":
+            MessageLookupByLibrary.simpleMessage("Số tiền không chính xác"),
         "incorrectCurrentPasswordPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage(
                 "Bạn đã nhập sai mật khẩu hiện tại.\nVui lòng thử lại!"),
@@ -704,10 +708,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Chi tiết thanh toán"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("Cần thanh toán trước"),
+        "paymentIssue":
+            MessageLookupByLibrary.simpleMessage("Vấn đề thanh toán"),
         "paymentManagement":
             MessageLookupByLibrary.simpleMessage("Quản lý thanh toán"),
         "paymentMethod":
             MessageLookupByLibrary.simpleMessage("Hình thức thanh toán"),
+        "paymentProblem":
+            MessageLookupByLibrary.simpleMessage("Vấn đề thanh toán"),
         "penaltyAmount": MessageLookupByLibrary.simpleMessage("Mức phạt: "),
         "pending": MessageLookupByLibrary.simpleMessage("Đang chờ"),
         "pendingConfirmation":
@@ -894,6 +902,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "serviceL": MessageLookupByLibrary.simpleMessage("Dịch vụ:"),
         "servicePrice":
             MessageLookupByLibrary.simpleMessage("Tổng tiền phí dịch vụ"),
+        "serviceQuality":
+            MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage(
                 "Đăng kí dịch vụ thất bại. Xin vui lòng thử lại!"),
@@ -921,6 +931,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "specificAddress":
             MessageLookupByLibrary.simpleMessage("Địa chỉ cụ thể"),
         "staff": MessageLookupByLibrary.simpleMessage("Nhân viên"),
+        "staffIssue": MessageLookupByLibrary.simpleMessage("Vấn đề nhân viên"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("Thống kê"),
         "status": MessageLookupByLibrary.simpleMessage("Trạng thái:"),
@@ -963,6 +974,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "takeReview": MessageLookupByLibrary.simpleMessage("Đánh giá"),
         "technicalExpertise":
             MessageLookupByLibrary.simpleMessage("Chuyên môn kỹ thuật"),
+        "technicalIssue":
+            MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
+        "technicalProblem":
+            MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
         "technician": MessageLookupByLibrary.simpleMessage("Kỹ thuật viên"),
         "technicianDetails":
             MessageLookupByLibrary.simpleMessage("Chi tiết kỹ thuật viên"),
@@ -1002,6 +1017,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Tổng quan giao dịch"),
         "transactionSuccessful":
             MessageLookupByLibrary.simpleMessage("Giao dịch thành công"),
+        "transferFailed":
+            MessageLookupByLibrary.simpleMessage("Chuyển khoản thất bại"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Thứ 3"),
         "turn": MessageLookupByLibrary.simpleMessage("lượt"),
         "unprofessional": MessageLookupByLibrary.simpleMessage(

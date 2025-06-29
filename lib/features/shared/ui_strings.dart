@@ -876,4 +876,13 @@ extension AppTexts on BuildContext {
   String notificationWithCount(int count) => '$count ${S.of(this).newNotification}';
   String get markIsRead => S.of(this).markIsRead;
   String get notificationTitle => S.of(this).notificationTitle;
+  String get paymentIssue => S.of(this).paymentIssue;
+  String get transferFailed => S.of(this).transferFailed;
+  String get incorrectAmount => S.of(this).incorrectAmount;
+  String get duplicateTransaction => S.of(this).duplicateTransaction;
+  String get technicalIssue => S.of(this).technicalIssue;
+  String get staffIssue => S.of(this).staffIssue;
+  String get serviceQuality => S.of(this).serviceQuality;
+  String get paymentProblem => S.of(this).paymentProblem;
+  String get technicalProblem => S.of(this).technicalProblem;
 }

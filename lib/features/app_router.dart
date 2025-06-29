@@ -116,6 +116,7 @@ class AppRouter extends RootStackRouter {
       ),
       AutoRoute(page: ReviewRoute.page, path: '/reviews/:orderId'),
       AutoRoute(page: ComplainRoute.page, path: '/complains/:orderId'),
+      AutoRoute(page: TransactionComplainRoute.page, path: '/transaction-complains/:transactionId'),
       AutoRoute(page: NotificationRoute.page, path: '/notifications'),
       AutoRoute(
         page: ServiceDetailRoute.page,

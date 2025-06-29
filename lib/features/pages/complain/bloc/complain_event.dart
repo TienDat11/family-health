@@ -4,7 +4,12 @@ abstract class ComplainEvent extends BaseEvent {}
 
 class InitialComplainEvent extends ComplainEvent {
   final String? orderId;
-  InitialComplainEvent({this.orderId});
+  final String? transactionId;
+  
+  InitialComplainEvent({
+    this.orderId,
+    this.transactionId,
+  });
 }
 
 class OnChangedComplainEvent extends ComplainEvent {
@@ -12,9 +17,19 @@ class OnChangedComplainEvent extends ComplainEvent {
   OnChangedComplainEvent({this.complain});
 }
 
-class OnChangedComplainTypeEvent extends ComplainEvent {
+class OnChangedOrderComplainTypeEvent extends ComplainEvent {
   final QualityOfServiceComplainType type;
-  OnChangedComplainTypeEvent({required this.type});
+  OnChangedOrderComplainTypeEvent({required this.type});
+}
+
+class OnChangedTransactionComplainTypeEvent extends ComplainEvent {
+  final TransactionComplainType type;
+  OnChangedTransactionComplainTypeEvent({required this.type});
+}
+
+class OnChangedIssueTypeEvent extends ComplainEvent {
+  final ComplainIssueType issueType;
+  OnChangedIssueTypeEvent({required this.issueType});
 }
 
 class OnSelectIssueImageEvent extends ComplainEvent {
@@ -23,17 +38,27 @@ class OnSelectIssueImageEvent extends ComplainEvent {
 }
 
 class OnSubmitComplainEvent extends ComplainEvent {
-  final String orderId;
+  final String? orderId;
+  final String? transactionId;
   final String reason;
   final String description;
+  final String issue;
   final VoidCallback? onSuccess;
   final VoidCallback? onFailure;
 
   OnSubmitComplainEvent({
-    required this.orderId,
+    this.orderId,
+    this.transactionId,
     required this.reason,
     required this.description,
+    required this.issue,
     this.onSuccess,
     this.onFailure,
   });
+}
+
+// Backward compatibility event
+class OnChangedComplainTypeEvent extends ComplainEvent {
+  final QualityOfServiceComplainType type;
+  OnChangedComplainTypeEvent({required this.type});
 }
