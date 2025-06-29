@@ -33,7 +33,7 @@ class TechnicianReviewDetailFeedback extends StatefulWidget {
 
 class _TechnicianReviewDetailFeedbackState
     extends State<TechnicianReviewDetailFeedback> {
-  late TextEditingController _feedbackController;
+  TextEditingController? _feedbackController;
 
   @override
   void initState() {
@@ -43,7 +43,7 @@ class _TechnicianReviewDetailFeedbackState
 
   @override
   void dispose() {
-    _feedbackController.dispose();
+    _feedbackController?.dispose();
     super.dispose();
   }
 
@@ -97,7 +97,7 @@ class _TechnicianReviewDetailFeedbackState
                 color: UIColors.white,
                 child: UIFullFillButton(
                   onPressed: () {
-                    final content = _feedbackController.text;
+                    final content = _feedbackController?.text ?? '';
                     if (content.isNotEmpty) {
                       widget.bloc.add(SubmitTechnicianReviewFeedbackEvent(content));
                     } else {

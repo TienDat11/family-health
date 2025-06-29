@@ -627,5 +627,14 @@
   "invoiceManagementGuide_step4": "Bước 4: Kiểm tra và theo dõi đơn trạng thái giao dịch rút, hoặc trong mục Lịch Sử Rút Tiền ví hoa hồng.",
   "notificationTitle": "Thông báo",
   "newNotification": "thông báo mới",
-  "markIsRead": "Đánh dấu là đã đọc"
+  "markIsRead": "Đánh dấu là đã đọc",
+  "paymentIssue": "Vấn đề thanh toán",
+  "transferFailed": "Chuyển khoản thất bại",
+  "incorrectAmount": "Số tiền không chính xác",
+  "duplicateTransaction": "Giao dịch trùng lặp",
+  "technicalIssue": "Vấn đề kỹ thuật",
+  "staffIssue": "Vấn đề nhân viên",
+  "serviceQuality": "Chất lượng dịch vụ",
+  "paymentProblem": "Vấn đề thanh toán",
+  "technicalProblem": "Vấn đề kỹ thuật"
 }

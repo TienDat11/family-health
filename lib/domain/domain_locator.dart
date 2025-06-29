@@ -33,6 +33,7 @@ import 'package:glasses/domain/usecases/technician_statistics_count_work_hour_us
 import 'package:glasses/domain/usecases/technician_statistics_country_usecases.dart';
 import 'package:glasses/domain/usecases/technician_statistics_order_usecases.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
+import 'package:glasses/domain/usecases/technician_complain_usecases.dart';
 
 final domainLocator = GetIt.instance;
 void setupDomainLocator() {
@@ -620,4 +621,8 @@ void setupDomainLocator() {
       storage: domainLocator(),
     ),
   );
+
+  domainLocator.registerLazySingleton<GetTechnicianComplainsUseCase>(() {
+    return GetTechnicianComplainsUseCase(repository: dataLocator());
+  });
 }

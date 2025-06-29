@@ -374,6 +374,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "dontWannaUseService":
             MessageLookupByLibrary.simpleMessage("このサービスをもう使用したくない"),
         "downloadQRCode": MessageLookupByLibrary.simpleMessage("QRコードをダウンロード"),
+        "duplicateTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch trùng lặp"),
         "email": MessageLookupByLibrary.simpleMessage("メール"),
         "emailNotFound": MessageLookupByLibrary.simpleMessage("メールが見つかりません"),
         "enterDiscountCodeVoucher":
@@ -478,6 +480,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "imageSizeLimit5MB":
             MessageLookupByLibrary.simpleMessage("- 画像サイズは5MB以下にしてください"),
         "inProgress": MessageLookupByLibrary.simpleMessage("進行中"),
+        "incorrectAmount":
+            MessageLookupByLibrary.simpleMessage("Số tiền không chính xác"),
         "incorrectCurrentPasswordPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage(
                 "現在のパスワードが間違っています。\nもう一度お試しください！"),
@@ -630,8 +634,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "paymentDetail": MessageLookupByLibrary.simpleMessage("支払い詳細"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("前払いが必要です"),
+        "paymentIssue":
+            MessageLookupByLibrary.simpleMessage("Vấn đề thanh toán"),
         "paymentManagement": MessageLookupByLibrary.simpleMessage("支払い管理"),
         "paymentMethod": MessageLookupByLibrary.simpleMessage("支払方法"),
+        "paymentProblem":
+            MessageLookupByLibrary.simpleMessage("Vấn đề thanh toán"),
         "penaltyAmount": MessageLookupByLibrary.simpleMessage("違約金："),
         "pending": MessageLookupByLibrary.simpleMessage("保留中"),
         "pendingConfirmation": MessageLookupByLibrary.simpleMessage("確認待ち"),
@@ -790,6 +798,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "serviceFee": MessageLookupByLibrary.simpleMessage("サービス料金"),
         "serviceL": MessageLookupByLibrary.simpleMessage("サービス:"),
         "servicePrice": MessageLookupByLibrary.simpleMessage("サービス料金合計"),
+        "serviceQuality":
+            MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("サービス登録に失敗しました。もう一度お試しください！"),
         "serviceTimeNotCorrect": MessageLookupByLibrary.simpleMessage(
@@ -814,6 +824,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("申し訳ありませんが、一致するデータがありません。"),
         "specificAddress": MessageLookupByLibrary.simpleMessage("詳細な住所"),
         "staff": MessageLookupByLibrary.simpleMessage("スタッフ"),
+        "staffIssue": MessageLookupByLibrary.simpleMessage("Vấn đề nhân viên"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("統計"),
         "status": MessageLookupByLibrary.simpleMessage("ステータス"),
@@ -854,6 +865,10 @@ class MessageLookup extends MessageLookupByLibrary {
                 "技術者が選択されていない場合、システムが自動的に技術者を割り当てます。"),
         "takeReview": MessageLookupByLibrary.simpleMessage("レビューを書く"),
         "technicalExpertise": MessageLookupByLibrary.simpleMessage("技術的専門知識"),
+        "technicalIssue":
+            MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
+        "technicalProblem":
+            MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
         "technician": MessageLookupByLibrary.simpleMessage("技術者"),
         "technicianDetails": MessageLookupByLibrary.simpleMessage("技術者の詳細"),
         "technicianInProgressed":
@@ -882,6 +897,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "transactionHistory": MessageLookupByLibrary.simpleMessage("取引履歴"),
         "transactionOverview": MessageLookupByLibrary.simpleMessage("取引概要"),
         "transactionSuccessful": MessageLookupByLibrary.simpleMessage("取引成功"),
+        "transferFailed":
+            MessageLookupByLibrary.simpleMessage("Chuyển khoản thất bại"),
         "tuesday": MessageLookupByLibrary.simpleMessage("火曜日"),
         "turn": MessageLookupByLibrary.simpleMessage("回"),
         "unprofessional": MessageLookupByLibrary.simpleMessage(

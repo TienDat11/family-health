@@ -294,3 +294,54 @@ enum QualityOfServiceComplainType with Localizable {
     }
   }
 }
+
+enum TransactionComplainType with Localizable {
+  paymentIssue,
+  transferFailed,
+  incorrectAmount,
+  duplicateTransaction,
+  technicalIssue,
+  other;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case TransactionComplainType.paymentIssue:
+        return context.paymentIssue;
+      case TransactionComplainType.transferFailed:
+        return context.transferFailed;
+      case TransactionComplainType.incorrectAmount:
+        return context.incorrectAmount;
+      case TransactionComplainType.duplicateTransaction:
+        return context.duplicateTransaction;
+      case TransactionComplainType.technicalIssue:
+        return context.technicalIssue;
+      case TransactionComplainType.other:
+        return context.other;
+    }
+  }
+}
+
+enum ComplainIssueType with Localizable {
+  staffIssue,
+  serviceQuality,
+  paymentProblem,
+  technicalProblem,
+  other;
+
+  @override
+  String localized(BuildContext context) {
+    switch (this) {
+      case ComplainIssueType.staffIssue:
+        return context.staffIssue;
+      case ComplainIssueType.serviceQuality:
+        return context.serviceQuality;
+      case ComplainIssueType.paymentProblem:
+        return context.paymentProblem;
+      case ComplainIssueType.technicalProblem:
+        return context.technicalProblem;
+      case ComplainIssueType.other:
+        return context.other;
+    }
+  }
+}

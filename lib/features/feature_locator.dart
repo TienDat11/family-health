@@ -388,7 +388,9 @@ void setupFeatureLocator() {
   });
 
   featureLocator.registerFactory<TechnicianComplainBloc>(
-    () => TechnicianComplainBloc(),
+    () => TechnicianComplainBloc(
+      getTechnicianComplainsUseCase: domainLocator(),
+    ),
   );
 
   featureLocator.registerCachedFactory<FamilyWalletBloc>(

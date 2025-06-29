@@ -424,6 +424,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Don\'t Want to Use This Service Anymore"),
         "downloadQRCode":
             MessageLookupByLibrary.simpleMessage("Download QR code"),
+        "duplicateTransaction":
+            MessageLookupByLibrary.simpleMessage("Duplicate transaction"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "emailNotFound":
             MessageLookupByLibrary.simpleMessage("Email not found"),
@@ -446,7 +448,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "entityRating": m5,
         "errorEmpty": m6,
         "exampleProgressiveDiscounts": MessageLookupByLibrary.simpleMessage(
-            "Example: If you don’t use the 10% discount on the first time, you will get a 20% discount the next time, then 30%, 40%, and finally the 5th time will be free."),
+            "Example: If you don\'t use the 10% discount on the first time, you will get a 20% discount the next time, then 30%, 40%, and finally the 5th time will be free."),
         "executionHistory":
             MessageLookupByLibrary.simpleMessage("Execution history"),
         "expectedDrawDate":
@@ -536,6 +538,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "imageSizeLimit5MB": MessageLookupByLibrary.simpleMessage(
             "- Image size must not exceed 5MB"),
         "inProgress": MessageLookupByLibrary.simpleMessage("In Progress"),
+        "incorrectAmount":
+            MessageLookupByLibrary.simpleMessage("Incorrect amount"),
         "incorrectCurrentPasswordPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage(
                 "You have entered the wrong current password.\nPlease try again!"),
@@ -581,8 +585,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "luckySpinCount":
             MessageLookupByLibrary.simpleMessage("Lucky spin count"),
         "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
-        "markIsRead":
-            MessageLookupByLibrary.simpleMessage("Đánh dấu là đã đọc"),
+        "markIsRead": MessageLookupByLibrary.simpleMessage("Mark as read"),
         "massage": MessageLookupByLibrary.simpleMessage("Massage"),
         "massageTechnician":
             MessageLookupByLibrary.simpleMessage("Massage technician"),
@@ -603,7 +606,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "Go to the redeem points for voucher page"),
         "nearby": MessageLookupByLibrary.simpleMessage("Gần bạn"),
         "newNotification":
-            MessageLookupByLibrary.simpleMessage("thông báo mới"),
+            MessageLookupByLibrary.simpleMessage("new notification"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- Do not upload virtual, inappropriate photos. The photo should clearly show your face, be sharp, and look professional."),
@@ -624,7 +627,8 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*Note:* Only referred customers who successfully use the service without using any voucher will be considered a successful referral!"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
-        "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
+        "notificationTitle":
+            MessageLookupByLibrary.simpleMessage("Notification"),
         "numOfItems": m10,
         "numOfItemsUsed": m11,
         "numOfMinutes": m12,
@@ -705,9 +709,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Payment Details"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("Payment in advance required"),
+        "paymentIssue": MessageLookupByLibrary.simpleMessage("Payment issue"),
         "paymentManagement":
             MessageLookupByLibrary.simpleMessage("Payment Management"),
         "paymentMethod": MessageLookupByLibrary.simpleMessage("Payment Method"),
+        "paymentProblem":
+            MessageLookupByLibrary.simpleMessage("Payment problem"),
         "penaltyAmount":
             MessageLookupByLibrary.simpleMessage("Penalty amount: "),
         "pending": MessageLookupByLibrary.simpleMessage("Pending"),
@@ -895,6 +902,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "serviceL": MessageLookupByLibrary.simpleMessage("Service:"),
         "servicePrice":
             MessageLookupByLibrary.simpleMessage("Total Service Fees"),
+        "serviceQuality":
+            MessageLookupByLibrary.simpleMessage("Service quality"),
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage(
                 "Service registration failed. Please try again!"),
@@ -922,6 +931,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "specificAddress":
             MessageLookupByLibrary.simpleMessage("Specific address"),
         "staff": MessageLookupByLibrary.simpleMessage("Staff"),
+        "staffIssue": MessageLookupByLibrary.simpleMessage("Staff issue"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("Statistics"),
         "status": MessageLookupByLibrary.simpleMessage("Status"),
@@ -964,6 +974,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "takeReview": MessageLookupByLibrary.simpleMessage("Leave a Review"),
         "technicalExpertise":
             MessageLookupByLibrary.simpleMessage("Technical expertise"),
+        "technicalIssue":
+            MessageLookupByLibrary.simpleMessage("Technical issue"),
+        "technicalProblem":
+            MessageLookupByLibrary.simpleMessage("Technical problem"),
         "technician": MessageLookupByLibrary.simpleMessage("Technician"),
         "technicianDetails":
             MessageLookupByLibrary.simpleMessage("Technician details"),
@@ -1002,6 +1016,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Transaction overview"),
         "transactionSuccessful":
             MessageLookupByLibrary.simpleMessage("Transaction successful"),
+        "transferFailed":
+            MessageLookupByLibrary.simpleMessage("Transfer failed"),
         "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
         "turn": MessageLookupByLibrary.simpleMessage("turn"),
         "unprofessional": MessageLookupByLibrary.simpleMessage(
@@ -1058,7 +1074,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wrongOTPCodePleaseCheckAgain": MessageLookupByLibrary.simpleMessage(
             "You entered the wrong OTP code. Please check again!"),
         "youGot10PercentDiscount": MessageLookupByLibrary.simpleMessage(
-            "You get a 10% service discount for each use. If you don’t use the discount this time, it will be accumulated for the next service use."),
+            "You get a 10% service discount for each use. If you don\'t use the discount this time, it will be accumulated for the next service use."),
         "youHaveSuccessfullyPaidTheDepositForTheOrder":
             MessageLookupByLibrary.simpleMessage(
                 "You have successfully paid the deposit for the order."),

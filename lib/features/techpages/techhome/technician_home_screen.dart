@@ -52,10 +52,10 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
       context.router.navigate(const TechnicianReviewManagementRoute());
       return;
     }
-    // if (type == TechnicianManagementType.complaint) {
-    //   context.router.navigate(const TechnicianComplainManagementRoute());
-    //   return;
-    // }
+    if (type == TechnicianManagementType.complaint) {
+      context.router.navigate(const TechnicianComplainManagementRoute());
+      return;
+    }
     if (type == TechnicianManagementType.wallet) {
       context.router.navigate(const WalletListManagementRoute());
       return;
