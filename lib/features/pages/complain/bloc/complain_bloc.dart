@@ -25,9 +25,12 @@ class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
   }) : super(ComplainState.initial()) {
     on<InitialComplainEvent>(_onInitialComplainEvent);
     on<OnChangedComplainEvent>(_onChangedComplainEvent);
-    on<OnChangedComplainTypeEvent>(_onChangedComplainTypeEvent);
+    on<OnChangedOrderComplainTypeEvent>(_onChangedOrderComplainTypeEvent);
+    on<OnChangedTransactionComplainTypeEvent>(_onChangedTransactionComplainTypeEvent);
+    on<OnChangedIssueTypeEvent>(_onChangedIssueTypeEvent);
     on<OnSelectIssueImageEvent>(_onSelectIssueImageEvent);
     on<OnSubmitComplainEvent>(_onSubmitComplainEvent);
+    on<OnChangedComplainTypeEvent>(_onChangedComplainTypeEvent); // Backward compatibility
   }
 
   FutureOr<void> _onInitialComplainEvent(
@@ -35,7 +38,15 @@ class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
     Emitter<ComplainState> emit,
   ) {
     LogUtils.d("ORDER_ID::: ${event.orderId}");
-    state.copyWith(orderId: event.orderId);
+    LogUtils.d("TRANSACTION_ID::: ${event.transactionId}");
+    
+    final isTransactionComplain = event.transactionId != null;
+    
+    emit(state.copyWith(
+      orderId: event.orderId,
+      transactionId: event.transactionId,
+      isTransactionComplain: isTransactionComplain,
+    ));
   }
 
   FutureOr<void> _onSubmitComplainEvent(
@@ -45,15 +56,21 @@ class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
     LogUtils.methodIn();
     try {
       emit(state.copyWith(isLoading: true));
+      
+      // Determine complain type based on what's provided
+      final isTransactionComplain = event.transactionId != null;
+      final complainType = isTransactionComplain ? "suCo" : "khieuNai";
+      
       createComplain.setParams(CreateComplainParams(
-        orderId: event.orderId,
+        orderId: isTransactionComplain ? null : event.orderId,
+        transactionId: isTransactionComplain ? event.transactionId : null,
         clientId: storage.getProfileId(),
         reason: event.reason,
-        transactionId: null,
-        issue: "Chất lượng dịch vụ",
-        type: "khieuNai",
+        issue: event.issue,
+        type: complainType,
         description: event.description,
       ));
+      
       await createComplain.exec();
       event.onSuccess?.call();
     } catch (e) {
@@ -71,11 +88,25 @@ class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
     emit(state.copyWith(complain: event.complain));
   }
 
-  FutureOr<void> _onChangedComplainTypeEvent(
-    OnChangedComplainTypeEvent event,
+  FutureOr<void> _onChangedOrderComplainTypeEvent(
+    OnChangedOrderComplainTypeEvent event,
     Emitter<ComplainState> emit,
   ) {
-    emit(state.copyWith(type: event.type));
+    emit(state.copyWith(orderComplainType: event.type));
+  }
+
+  FutureOr<void> _onChangedTransactionComplainTypeEvent(
+    OnChangedTransactionComplainTypeEvent event,
+    Emitter<ComplainState> emit,
+  ) {
+    emit(state.copyWith(transactionComplainType: event.type));
+  }
+
+  FutureOr<void> _onChangedIssueTypeEvent(
+    OnChangedIssueTypeEvent event,
+    Emitter<ComplainState> emit,
+  ) {
+    emit(state.copyWith(issueType: event.issueType));
   }
 
   FutureOr<void> _onSelectIssueImageEvent(
@@ -83,5 +114,13 @@ class ComplainBloc extends BaseBloc<ComplainEvent, ComplainState> {
     Emitter<ComplainState> emit,
   ) {
     emit(state.copyWith(issueImages: event.issueImages));
+  }
+
+  // Backward compatibility handler
+  FutureOr<void> _onChangedComplainTypeEvent(
+    OnChangedComplainTypeEvent event,
+    Emitter<ComplainState> emit,
+  ) {
+    emit(state.copyWith(orderComplainType: event.type));
   }
 }

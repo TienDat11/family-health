@@ -354,6 +354,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "dontHaveAnAccount": MessageLookupByLibrary.simpleMessage("没有账号？"),
         "dontWannaUseService": MessageLookupByLibrary.simpleMessage("不想再使用此服务"),
         "downloadQRCode": MessageLookupByLibrary.simpleMessage("下载二维码"),
+        "duplicateTransaction":
+            MessageLookupByLibrary.simpleMessage("Giao dịch trùng lặp"),
         "email": MessageLookupByLibrary.simpleMessage("电子邮件"),
         "emailNotFound": MessageLookupByLibrary.simpleMessage("未找到电子邮件"),
         "enterDiscountCodeVoucher":
@@ -453,6 +455,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "imageSizeLimit5MB":
             MessageLookupByLibrary.simpleMessage("- 图片大小不得超过 5MB"),
         "inProgress": MessageLookupByLibrary.simpleMessage("进行中"),
+        "incorrectAmount":
+            MessageLookupByLibrary.simpleMessage("Số tiền không chính xác"),
         "incorrectCurrentPasswordPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("当前密码错误。\n请重试！"),
         "incorrectPassword": MessageLookupByLibrary.simpleMessage("密码错误"),
@@ -596,8 +600,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "paymentDetail": MessageLookupByLibrary.simpleMessage("支付详情"),
         "paymentInAdvanceRequired":
             MessageLookupByLibrary.simpleMessage("需要预付款"),
+        "paymentIssue":
+            MessageLookupByLibrary.simpleMessage("Vấn đề thanh toán"),
         "paymentManagement": MessageLookupByLibrary.simpleMessage("支付管理"),
         "paymentMethod": MessageLookupByLibrary.simpleMessage("支付方式"),
+        "paymentProblem":
+            MessageLookupByLibrary.simpleMessage("Vấn đề thanh toán"),
         "penaltyAmount": MessageLookupByLibrary.simpleMessage("罚款金额："),
         "pending": MessageLookupByLibrary.simpleMessage("待处理"),
         "pendingConfirmation": MessageLookupByLibrary.simpleMessage("待确认"),
@@ -748,6 +756,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "serviceFee": MessageLookupByLibrary.simpleMessage("服务费用"),
         "serviceL": MessageLookupByLibrary.simpleMessage("服务："),
         "servicePrice": MessageLookupByLibrary.simpleMessage("服务总费用"),
+        "serviceQuality":
+            MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
         "serviceRegistrationFailedPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("服务注册失败，请重试！"),
         "serviceTimeNotCorrect": MessageLookupByLibrary.simpleMessage(
@@ -769,6 +779,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("对不起，暂无匹配数据。"),
         "specificAddress": MessageLookupByLibrary.simpleMessage("具体地址"),
         "staff": MessageLookupByLibrary.simpleMessage("员工"),
+        "staffIssue": MessageLookupByLibrary.simpleMessage("Vấn đề nhân viên"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("统计"),
         "status": MessageLookupByLibrary.simpleMessage("状态"),
@@ -808,6 +819,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("如果未选择技师，系统将自动分配。"),
         "takeReview": MessageLookupByLibrary.simpleMessage("留下评价"),
         "technicalExpertise": MessageLookupByLibrary.simpleMessage("技术专长"),
+        "technicalIssue":
+            MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
+        "technicalProblem":
+            MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
         "technician": MessageLookupByLibrary.simpleMessage("技术员"),
         "technicianDetails": MessageLookupByLibrary.simpleMessage("技师详情"),
         "technicianInProgressed":
@@ -834,6 +849,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "transactionHistory": MessageLookupByLibrary.simpleMessage("交易记录"),
         "transactionOverview": MessageLookupByLibrary.simpleMessage("交易概览"),
         "transactionSuccessful": MessageLookupByLibrary.simpleMessage("交易成功"),
+        "transferFailed":
+            MessageLookupByLibrary.simpleMessage("Chuyển khoản thất bại"),
         "tuesday": MessageLookupByLibrary.simpleMessage("星期二"),
         "turn": MessageLookupByLibrary.simpleMessage("次"),
         "unprofessional": MessageLookupByLibrary.simpleMessage(

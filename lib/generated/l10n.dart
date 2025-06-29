@@ -4490,10 +4490,10 @@ class S {
     );
   }
 
-  /// `You get a 10% service discount for each use. If you don’t use the discount this time, it will be accumulated for the next service use.`
+  /// `You get a 10% service discount for each use. If you don't use the discount this time, it will be accumulated for the next service use.`
   String get youGot10PercentDiscount {
     return Intl.message(
-      'You get a 10% service discount for each use. If you don’t use the discount this time, it will be accumulated for the next service use.',
+      'You get a 10% service discount for each use. If you don\'t use the discount this time, it will be accumulated for the next service use.',
       name: 'youGot10PercentDiscount',
       desc: '',
       args: [],
@@ -4510,10 +4510,10 @@ class S {
     );
   }
 
-  /// `Example: If you don’t use the 10% discount on the first time, you will get a 20% discount the next time, then 30%, 40%, and finally the 5th time will be free.`
+  /// `Example: If you don't use the 10% discount on the first time, you will get a 20% discount the next time, then 30%, 40%, and finally the 5th time will be free.`
   String get exampleProgressiveDiscounts {
     return Intl.message(
-      'Example: If you don’t use the 10% discount on the first time, you will get a 20% discount the next time, then 30%, 40%, and finally the 5th time will be free.',
+      'Example: If you don\'t use the 10% discount on the first time, you will get a 20% discount the next time, then 30%, 40%, and finally the 5th time will be free.',
       name: 'exampleProgressiveDiscounts',
       desc: '',
       args: [],
@@ -5810,31 +5810,121 @@ class S {
     );
   }
 
-  /// `Thông báo`
+  /// `Notification`
   String get notificationTitle {
     return Intl.message(
-      'Thông báo',
+      'Notification',
       name: 'notificationTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `thông báo mới`
+  /// `new notification`
   String get newNotification {
     return Intl.message(
-      'thông báo mới',
+      'new notification',
       name: 'newNotification',
       desc: '',
       args: [],
     );
   }
 
-  /// `Đánh dấu là đã đọc`
+  /// `Mark as read`
   String get markIsRead {
     return Intl.message(
-      'Đánh dấu là đã đọc',
+      'Mark as read',
       name: 'markIsRead',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment issue`
+  String get paymentIssue {
+    return Intl.message(
+      'Payment issue',
+      name: 'paymentIssue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Transfer failed`
+  String get transferFailed {
+    return Intl.message(
+      'Transfer failed',
+      name: 'transferFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incorrect amount`
+  String get incorrectAmount {
+    return Intl.message(
+      'Incorrect amount',
+      name: 'incorrectAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Duplicate transaction`
+  String get duplicateTransaction {
+    return Intl.message(
+      'Duplicate transaction',
+      name: 'duplicateTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Technical issue`
+  String get technicalIssue {
+    return Intl.message(
+      'Technical issue',
+      name: 'technicalIssue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Staff issue`
+  String get staffIssue {
+    return Intl.message(
+      'Staff issue',
+      name: 'staffIssue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service quality`
+  String get serviceQuality {
+    return Intl.message(
+      'Service quality',
+      name: 'serviceQuality',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment problem`
+  String get paymentProblem {
+    return Intl.message(
+      'Payment problem',
+      name: 'paymentProblem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Technical problem`
+  String get technicalProblem {
+    return Intl.message(
+      'Technical problem',
+      name: 'technicalProblem',
       desc: '',
       args: [],
     );

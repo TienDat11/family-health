@@ -71,7 +71,7 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         client: (order.client?.model != null)
             ? order.client?.model!.toEntity()
             : null,
-        address: order.address?.toEntity(),
+        address: order.address?.model?.toEntity(),
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
       );
@@ -97,7 +97,7 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         client: (order.client?.model != null)
             ? order.client?.model!.toEntity()
             : null,
-        address: order.address?.toEntity(),
+        address: order.address?.model?.toEntity(),
         services: orderPackage?.orderServices?.map((e) {
           return OrderPackageServiceEntity(
             id: e.id,

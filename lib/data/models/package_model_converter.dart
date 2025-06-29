@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/accumulate_model.dart';
+import 'package:glasses/data/models/address_model.dart';
 import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/models/list_rating_model.dart';
 import 'package:glasses/data/models/order_model.dart';
@@ -150,6 +151,30 @@ class ListRatingClientModelOrId {
           model: ListRatingClientModel.fromJson(json));
     } else {
       throw ArgumentError('Invalid json for UserModelOrId');
+    }
+  }
+
+  dynamic toJson() {
+    if (model != null) {
+      return model!.toJson();
+    }
+    return id;
+  }
+}
+
+class AddressModelOrId {
+  final AddressModel? model;
+  final String? id;
+
+  AddressModelOrId._({this.model, this.id});
+
+  factory AddressModelOrId.fromJson(dynamic json) {
+    if (json is String) {
+      return AddressModelOrId._(id: json);
+    } else if (json is Map<String, dynamic>) {
+      return AddressModelOrId._(model: AddressModel.fromJson(json));
+    } else {
+      throw ArgumentError('Invalid json for AddressModelOrId');
     }
   }
 

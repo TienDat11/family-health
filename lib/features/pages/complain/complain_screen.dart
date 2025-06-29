@@ -24,10 +24,13 @@ import 'package:image_picker/image_picker.dart';
 
 @RoutePage()
 class ComplainScreen extends StatefulWidget {
-  final String orderId;
+  final String? orderId;
+  final String? transactionid;
+  
   const ComplainScreen({
     super.key,
-    required this.orderId,
+    this.orderId,
+    this.transactionid,
   });
 
   @override
@@ -42,7 +45,10 @@ class _ComplainScreenState extends State<ComplainScreen> {
     _bloc = featureLocator.get<ComplainBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(InitialComplainEvent(orderId: widget.orderId));
+      _bloc.add(InitialComplainEvent(
+        orderId: widget.orderId,
+        transactionId: widget.transactionid,
+      ));
     });
   }
 
@@ -50,171 +56,319 @@ class _ComplainScreenState extends State<ComplainScreen> {
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: const BackTitleHeader(
-        title: "Khiếu nại",
+      header: BackTitleHeader(
+        title: _bloc.state.isTransactionComplain 
+            ? "Khiếu nại giao dịch" 
+            : "Khiếu nại đơn hàng",
       ),
       body: SingleChildScrollView(
         child: Wrap(
           runSpacing: UISizes.height.h16,
           children: [
-            Container(
-              padding: EdgeInsets.all(UISizes.square.r16),
-              decoration: BoxDecoration(
-                color: UIColors.white,
+            _buildIssueTypeSection(),
+            _buildComplainTypeSection(),
+            _buildDetailSection(),
+            _buildSubmitButton(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildIssueTypeSection() {
+    return BlocSelector<ComplainBloc, ComplainState, bool>(
+      selector: (state) => state.isTransactionComplain,
+      builder: (context, isTransactionComplain) {
+        if (isTransactionComplain) return const SizedBox.shrink();
+        
+        return Container(
+          padding: EdgeInsets.all(UISizes.square.r16),
+          decoration: BoxDecoration(
+            color: UIColors.white,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              UIText(
+                title: context.reason,
+                titleSize: UISizes.font.sp16,
+                fontWeight: FontWeight.w600,
+                titleColor: UIColors.primary,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  UIText(
-                    title: context.qualityOfService,
-                    titleSize: UISizes.font.sp16,
-                    fontWeight: FontWeight.w600,
-                    titleColor: UIColors.primary,
-                  ),
-                  BlocSelector<ComplainBloc, ComplainState,
-                      QualityOfServiceComplainType?>(
-                    builder: (context, selectedType) {
-                      return ListView.separated(
-                        padding: EdgeInsets.zero,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemBuilder: (_, idx) {
-                          final type = QualityOfServiceComplainType.values[idx];
-                          return Padding(
-                            padding: EdgeInsets.symmetric(
-                              vertical: UISizes.height.h16,
-                            ),
-                            child: Row(
-                              children: [
-                                UICheckboxButton(
-                                  isSelected: type == selectedType,
-                                  color: UIColors.primary,
-                                  onChanged: (bool newVal) {
-                                    if (newVal) {
-                                      _bloc.add(OnChangedComplainTypeEvent(
-                                        type: type,
-                                      ));
-                                    }
-                                  },
-                                ),
-                                SizedBox(width: UISizes.square.r8),
-                                UIText(
-                                  title: type.localized(context),
-                                  titleColor: UIColors.text,
-                                  fontWeight: FontWeight.w500,
-                                  titleSize: UISizes.font.sp14,
-                                ),
-                              ],
-                            ),
-                          );
-                        },
-                        separatorBuilder: (_, __) {
-                          return Divider(
-                            color: UIColors.enableBorder,
-                            height: UISizes.height.h1,
-                          );
-                        },
-                        itemCount: QualityOfServiceComplainType.values.length,
-                      );
-                    },
-                    selector: (state) => state.type,
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              padding: EdgeInsets.all(UISizes.square.r16),
-              decoration: BoxDecoration(
-                color: UIColors.white,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  UIText(
-                    title: context.detailOfIssues,
-                    titleSize: UISizes.font.sp16,
-                    fontWeight: FontWeight.w600,
-                    titleColor: UIColors.primary,
-                  ),
-                  SizedBox(height: UISizes.height.h8),
-                  UITextArea(
-                    onChanged: (newValue) {
-                      _bloc.add(OnChangedComplainEvent(complain: newValue));
-                    },
-                  ),
-                  SizedBox(height: UISizes.height.h16),
-                  UIText(
-                    title: context.issuesImage,
-                    fontWeight: FontWeight.w400,
-                    titleSize: UISizes.font.sp14,
-                    titleColor: UIColors.title,
-                  ),
-                  SizedBox(height: UISizes.height.h8),
-                  BlocSelector<ComplainBloc, ComplainState, List<XFile>>(
-                    selector: (state) => state.issueImages,
-                    builder: (_, issueImages) {
-                      return GridView.builder(
-                        shrinkWrap: true,
-                        padding: EdgeInsets.zero,
-                        physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: UISizes.height.h16,
-                          crossAxisSpacing: UISizes.width.w12,
-                        ),
-                        itemCount: 3,
-                        itemBuilder: (context, idx) {
-                          if (idx < issueImages.length) {
-                            final xFile = issueImages.elementAt(idx);
-                            return Container(
-                              clipBehavior: Clip.hardEdge,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(
-                                  UISizes.square.r8,
-                                ),
-                              ),
-                              child: Image.file(
-                                File(xFile.path),
-                                fit: BoxFit.cover,
-                              ),
-                            );
+              SizedBox(height: UISizes.height.h16),
+              BlocSelector<ComplainBloc, ComplainState, ComplainIssueType?>(
+                selector: (state) => state.issueType,
+                builder: (context, selectedIssueType) {
+                  return ListView.separated(
+                    padding: EdgeInsets.zero,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (_, idx) {
+                      final issueType = ComplainIssueType.values[idx];
+                      return _buildSelectionItem(
+                        isSelected: issueType == selectedIssueType,
+                        title: issueType.localized(context),
+                        onChanged: (bool newVal) {
+                          if (newVal) {
+                            _bloc.add(OnChangedIssueTypeEvent(issueType: issueType));
                           }
-                          return GestureDetector(
-                            onTap: _pickAvatar,
-                            child: SvgPicture.asset(
-                              UISvgs.ktvBodyImage,
-                            ),
-                          );
                         },
                       );
                     },
-                  ),
-                ],
+                    separatorBuilder: (_, __) => _buildDivider(),
+                    itemCount: ComplainIssueType.values.length,
+                  );
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildComplainTypeSection() {
+    return BlocSelector<ComplainBloc, ComplainState, bool>(
+      selector: (state) => state.isTransactionComplain,
+      builder: (context, isTransactionComplain) {
+        return Container(
+          padding: EdgeInsets.all(UISizes.square.r16),
+          decoration: BoxDecoration(
+            color: UIColors.white,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              UIText(
+                title: isTransactionComplain 
+                    ? "Loại vấn đề giao dịch"
+                    : context.qualityOfService,
+                titleSize: UISizes.font.sp16,
+                fontWeight: FontWeight.w600,
+                titleColor: UIColors.primary,
+              ),
+              SizedBox(height: UISizes.height.h16),
+              if (isTransactionComplain)
+                _buildTransactionComplainTypes()
+              else
+                _buildOrderComplainTypes(),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildTransactionComplainTypes() {
+    return BlocSelector<ComplainBloc, ComplainState, TransactionComplainType?>(
+      selector: (state) => state.transactionComplainType,
+      builder: (context, selectedType) {
+        return ListView.separated(
+          padding: EdgeInsets.zero,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemBuilder: (_, idx) {
+            final type = TransactionComplainType.values[idx];
+            return _buildSelectionItem(
+              isSelected: type == selectedType,
+              title: type.localized(context),
+              onChanged: (bool newVal) {
+                if (newVal) {
+                  _bloc.add(OnChangedTransactionComplainTypeEvent(type: type));
+                }
+              },
+            );
+          },
+          separatorBuilder: (_, __) => _buildDivider(),
+          itemCount: TransactionComplainType.values.length,
+        );
+      },
+    );
+  }
+
+  Widget _buildOrderComplainTypes() {
+    return BlocSelector<ComplainBloc, ComplainState, QualityOfServiceComplainType?>(
+      selector: (state) => state.orderComplainType,
+      builder: (context, selectedType) {
+        return ListView.separated(
+          padding: EdgeInsets.zero,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemBuilder: (_, idx) {
+            final type = QualityOfServiceComplainType.values[idx];
+            return _buildSelectionItem(
+              isSelected: type == selectedType,
+              title: type.localized(context),
+              onChanged: (bool newVal) {
+                if (newVal) {
+                  _bloc.add(OnChangedOrderComplainTypeEvent(type: type));
+                }
+              },
+            );
+          },
+          separatorBuilder: (_, __) => _buildDivider(),
+          itemCount: QualityOfServiceComplainType.values.length,
+        );
+      },
+    );
+  }
+
+  Widget _buildSelectionItem({
+    required bool isSelected,
+    required String title,
+    required ValueChanged<bool> onChanged,
+  }) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: UISizes.height.h16),
+      child: Row(
+        children: [
+          UICheckboxButton(
+            isSelected: isSelected,
+            color: UIColors.primary,
+            onChanged: onChanged,
+          ),
+          SizedBox(width: UISizes.square.r8),
+          Expanded(
+            child: UIText(
+              title: title,
+              titleColor: UIColors.text,
+              fontWeight: FontWeight.w500,
+              titleSize: UISizes.font.sp14,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDivider() {
+    return Divider(
+      color: UIColors.enableBorder,
+      height: UISizes.height.h1,
+    );
+  }
+
+  Widget _buildDetailSection() {
+    return Container(
+      padding: EdgeInsets.all(UISizes.square.r16),
+      decoration: BoxDecoration(
+        color: UIColors.white,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          UIText(
+            title: context.detailOfIssues,
+            titleSize: UISizes.font.sp16,
+            fontWeight: FontWeight.w600,
+            titleColor: UIColors.primary,
+          ),
+          SizedBox(height: UISizes.height.h8),
+          UITextArea(
+            onChanged: (newValue) {
+              _bloc.add(OnChangedComplainEvent(complain: newValue));
+            },
+          ),
+          SizedBox(height: UISizes.height.h16),
+          UIText(
+            title: context.issuesImage,
+            fontWeight: FontWeight.w400,
+            titleSize: UISizes.font.sp14,
+            titleColor: UIColors.title,
+          ),
+          SizedBox(height: UISizes.height.h8),
+          _buildImageGrid(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildImageGrid() {
+    return BlocSelector<ComplainBloc, ComplainState, List<XFile>>(
+      selector: (state) => state.issueImages,
+      builder: (_, issueImages) {
+        return GridView.builder(
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            mainAxisSpacing: UISizes.height.h16,
+            crossAxisSpacing: UISizes.width.w12,
+          ),
+          itemCount: 3,
+          itemBuilder: (context, idx) {
+            if (idx < issueImages.length) {
+              final xFile = issueImages.elementAt(idx);
+              return _buildImageItem(xFile);
+            }
+            return _buildAddImageButton();
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildImageItem(XFile xFile) {
+    return Container(
+      clipBehavior: Clip.hardEdge,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(UISizes.square.r8),
+      ),
+      child: Stack(
+        children: [
+          Image.file(
+            File(xFile.path),
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+          ),
+          Positioned(
+            top: 4,
+            right: 4,
+            child: GestureDetector(
+              onTap: () => _removeImage(xFile),
+              child: Container(
+                padding: EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: UIColors.red500,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.close,
+                  color: UIColors.white,
+                  size: 12,
+                ),
               ),
             ),
-            Container(
-              padding: EdgeInsets.only(
-                left: UISizes.square.r16,
-                right: UISizes.square.r16,
-                top: UISizes.square.r16,
-                bottom: max(
-                  MediaQuery.of(context).padding.bottom,
-                  UISizes.square.r16,
-                ),
-              ),
-              decoration: BoxDecoration(
-                color: UIColors.white,
-              ),
-              child: UIFullFillButton(
-                onPressed: onSendComplain,
-                isFullWidth: true,
-                backgroundColor: UIColors.primary,
-                child: UIText(
-                  title: "Gửi đánh giá",
-                  titleColor: UIColors.white,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAddImageButton() {
+    return GestureDetector(
+      onTap: _pickImages,
+      child: Container(
+        decoration: BoxDecoration(
+          color: UIColors.gray100,
+          borderRadius: BorderRadius.circular(UISizes.square.r8),
+          border: Border.all(color: UIColors.enableBorder),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.add_photo_alternate_outlined,
+              color: UIColors.gray500,
+              size: 24,
+            ),
+            SizedBox(height: UISizes.height.h4),
+            UIText(
+              title: "Thêm ảnh",
+              titleSize: UISizes.font.sp12,
+              titleColor: UIColors.gray500,
             ),
           ],
         ),
@@ -222,28 +376,75 @@ class _ComplainScreenState extends State<ComplainScreen> {
     );
   }
 
-  Future<void> onSendComplain() async {
-    final QualityOfServiceComplainType? reason = _bloc.state.type;
-    final String? complain = _bloc.state.complain;
+  Widget _buildSubmitButton() {
+    return Container(
+      padding: EdgeInsets.only(
+        left: UISizes.square.r16,
+        right: UISizes.square.r16,
+        top: UISizes.square.r16,
+        bottom: max(
+          MediaQuery.of(context).padding.bottom,
+          UISizes.square.r16,
+        ),
+      ),
+      decoration: BoxDecoration(
+        color: UIColors.white,
+      ),
+      child: UIFullFillButton(
+        onPressed: onSendComplain,
+        isFullWidth: true,
+        backgroundColor: UIColors.primary,
+        child: UIText(
+          title: "Gửi khiếu nại",
+          titleColor: UIColors.white,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
 
-    if (reason == null || complain == null) {
-      ToastUtils.show(
-        context,
-        message: "Vui lòng nhập nội dung khiếu nại và chi tiết vấn đề!",
-      );
-      return;
+  Future<void> onSendComplain() async {
+    final state = _bloc.state;
+    final isTransactionComplain = state.isTransactionComplain;
+    
+    // Validate based on complain type
+    if (isTransactionComplain) {
+      if (state.transactionComplainType == null || state.complain == null) {
+        ToastUtils.show(
+          context,
+          message: "Vui lòng chọn loại vấn đề và nhập chi tiết khiếu nại!",
+        );
+        return;
+      }
+    } else {
+      if (state.issueType == null || state.orderComplainType == null || state.complain == null) {
+        ToastUtils.show(
+          context,
+          message: "Vui lòng chọn đầy đủ thông tin và nhập chi tiết khiếu nại!",
+        );
+        return;
+      }
     }
 
+    final reason = isTransactionComplain 
+        ? state.transactionComplainType!.localized(context)
+        : state.orderComplainType!.localized(context);
+    
+    final issue = isTransactionComplain
+        ? "Vấn đề giao dịch"
+        : state.issueType!.localized(context);
+
     _bloc.add(OnSubmitComplainEvent(
-      orderId: widget.orderId,
-      reason: reason.localized(context),
-      description: complain,
+      orderId: state.orderId,
+      transactionId: state.transactionId,
+      reason: reason,
+      description: state.complain!,
+      issue: issue,
       onFailure: () {
         context.router.popForced(false);
         ToastUtils.show(
           context,
-          message:
-              "Có lỗi xảy ra trong quá trình gửi khiếu nại. Vui lòng thử lại!",
+          message: "Có lỗi xảy ra trong quá trình gửi khiếu nại. Vui lòng thử lại!",
         );
       },
       onSuccess: () {
@@ -259,17 +460,18 @@ class _ComplainScreenState extends State<ComplainScreen> {
     ));
   }
 
-  // ComplainSuccessDialog()
-  // ..initialize(context: context)
-  // ..show();
-  //
-  Future<void> _pickAvatar() async {
+  Future<void> _pickImages() async {
     final ImagePicker picker = ImagePicker();
     final response = await picker.pickMultiImage(limit: 3);
-    if (response.isEmpty) {
-      return;
-    }
+    if (response.isEmpty) return;
+    
     final List<XFile> issueImages = response;
     _bloc.add(OnSelectIssueImageEvent(issueImages: issueImages));
+  }
+
+  void _removeImage(XFile imageToRemove) {
+    final currentImages = List<XFile>.from(_bloc.state.issueImages);
+    currentImages.removeWhere((image) => image.path == imageToRemove.path);
+    _bloc.add(OnSelectIssueImageEvent(issueImages: currentImages));
   }
 }
