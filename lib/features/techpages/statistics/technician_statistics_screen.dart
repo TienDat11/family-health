@@ -47,9 +47,6 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
         padding: const EdgeInsets.all(16),
         child: BlocBuilder<TechnicianStatisticsBloc, TechnicianStatisticsState>(
           builder: (context, state) {
-            if (state.isInitialLoading || state.isLoading) {
-              return Center(child: CircularProgressIndicator());
-            }
             if (state.errorMessage != null) {
               return Center(child: Text(state.errorMessage!));
             }
