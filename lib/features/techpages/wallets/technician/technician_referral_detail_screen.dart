@@ -50,7 +50,7 @@ class _TechnicianReferralDetailScreenState
               ),
               padding: EdgeInsets.all(UISizes.square.r4),
               child: BorderImage.network(
-                url: widget.entity.user?.avatar,
+                url: widget.entity.userEnterCode?.avatar,
                 borderRadius: UISizes.square.r44,
                 widthImage: UISizes.square.r88,
                 heightImage: UISizes.square.r88,
@@ -58,7 +58,7 @@ class _TechnicianReferralDetailScreenState
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: widget.entity.user?.fullName ?? Constants.kEmpty,
+              title: widget.entity.userEnterCode?.fullName ?? Constants.kEmpty,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
             ),
@@ -79,7 +79,7 @@ class _TechnicianReferralDetailScreenState
                         ),
                       ),
                       UIText(
-                        title: "#${widget.entity.user?.code}",
+                        title: "#${widget.entity.userEnterCode?.code}",
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -97,8 +97,8 @@ class _TechnicianReferralDetailScreenState
                         ),
                       ),
                       UIText(
-                        title:
-                            widget.entity.user?.phoneNumber ?? Constants.kEmpty,
+                        title: widget.entity.userEnterCode?.phoneNumber ??
+                            Constants.kEmpty,
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -117,7 +117,8 @@ class _TechnicianReferralDetailScreenState
                       ),
                       UIText(
                         title: DatetimeUtils.formatDateTime(
-                          date: widget.entity.user?.createdAt ?? DateTime.now(),
+                          date: widget.entity.userEnterCode?.createdAt ??
+                              DateTime.now(),
                         ),
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
@@ -155,7 +156,8 @@ class _TechnicianReferralDetailScreenState
                         ),
                       ),
                       UIText(
-                        title: "${widget.entity.user?.serviceNumber ?? 0}",
+                        title:
+                            "${widget.entity.userEnterCode?.serviceNumber ?? 0}",
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,

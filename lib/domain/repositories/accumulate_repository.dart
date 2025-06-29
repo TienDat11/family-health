@@ -7,7 +7,6 @@ abstract class AccumulateRepository {
   Future<ApiListResponse<AccumulateModel>> getReferralCode(String userId);
   Future<ApiListResponse<AccumulateHistoryModel>> getHistories({
     required String accumulateId,
-    required String type,
     DateTime? datetime,
     String? status,
   });

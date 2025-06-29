@@ -4,6 +4,7 @@ import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/domain/entities/banner_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 
@@ -101,6 +102,14 @@ class _BannerSliderState extends State<BannerSlider> {
                   height: double.maxFinite,
                   width: double.maxFinite,
                   fit: BoxFit.cover,
+                  errorWidget: (_, __, ___) {
+                    return Image.asset(
+                      UIImages.defaultImage,
+                      fit: BoxFit.cover,
+                      height: double.maxFinite,
+                      width: double.maxFinite,
+                    );
+                  },
                 ),
               ),
             );

@@ -54,7 +54,8 @@ class AccumulateExpertiseServiceEntity {
 
 class AccumulateHistoryEntity {
   final String id;
-  final UserEntity? user;
+  final UserEntity? userIntroduceCode;
+  final UserEntity? userEnterCode;
   final AccumulateOrderServiceEntity? orderService;
   final AccumulateOrderEntity? order;
   final AccumulateExpertiseServiceEntity? expertise;
@@ -69,7 +70,8 @@ class AccumulateHistoryEntity {
 
   AccumulateHistoryEntity({
     required this.id,
-    this.user,
+    this.userIntroduceCode,
+    this.userEnterCode,
     this.orderService,
     this.order,
     this.expertise,

@@ -69,7 +69,6 @@ class GetAccumulateHistoryUseCase
   GetAccumulateHistoryUseCase({required this.repository});
 
   late String params;
-  late String role;
   late DateTime? datetime;
   late String? status;
 
@@ -87,7 +86,6 @@ class GetAccumulateHistoryUseCase
     ApiListResponse<AccumulateHistoryModel> results =
         await repository.getHistories(
       accumulateId: accumulate.id,
-      type: role,
       datetime: datetime,
       status: status,
     );
@@ -100,10 +98,6 @@ class GetAccumulateHistoryUseCase
   @override
   void setParams(String params) {
     this.params = params;
-  }
-
-  void setRole(String role) {
-    this.role = role;
   }
 
   void setDateTime(DateTime? datetime) {

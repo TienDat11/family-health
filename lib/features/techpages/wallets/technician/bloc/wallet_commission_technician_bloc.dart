@@ -34,7 +34,6 @@ class WalletCommissionTechnicianBloc extends BaseBloc<
       if (profileId != null) {
         emit(state.copyWith(isInitialLoading: true));
         fetchAccumulateHistories.setParams(profileId);
-        fetchAccumulateHistories.setRole("technician");
         fetchAccumulateHistories.setDateTime(event.datetime);
         fetchAccumulateHistories.setStatus(event.status);
         List<AccumulateHistoryEntity> histories =

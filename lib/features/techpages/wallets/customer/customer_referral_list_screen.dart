@@ -135,7 +135,7 @@ class _CustomerReferralListScreenState extends State<CustomerReferralListScreen>
         child: Row(
           children: [
             BorderImage.network(
-              url: entity.user?.avatar,
+              url: entity.userEnterCode?.avatar,
               widthImage: UISizes.square.r60,
               heightImage: UISizes.square.r60,
               borderRadius: UISizes.square.r30,
@@ -148,7 +148,8 @@ class _CustomerReferralListScreenState extends State<CustomerReferralListScreen>
                   Row(
                     children: [
                       UIText(
-                        title: entity.user?.fullName ?? Constants.kEmpty,
+                        title:
+                            entity.userEnterCode?.fullName ?? Constants.kEmpty,
                         titleSize: UISizes.font.sp16,
                         fontWeight: FontWeight.w600,
                       ),

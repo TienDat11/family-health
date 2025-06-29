@@ -15,7 +15,10 @@ part 'accumulate_history_model.g.dart';
 class AccumulateHistoryModel with _$AccumulateHistoryModel {
   factory AccumulateHistoryModel({
     @JsonKey(name: '_id') required String id,
-    @JsonKey(name: 'userIntroduceId') required UserIntroduceModel? user,
+    @JsonKey(name: 'userIntroduceId')
+    required UserIntroduceModel? userIntroduceCode,
+    @JsonKey(name: 'userEnterCodeId')
+    required UserIntroduceModel? userEnterCode,
     @JsonKey(name: 'orderServiceId')
     required AccumulateOrderServiceModel? orderService,
     @JsonKey(name: 'orderId') required AccumulateOrderModel? order,
@@ -83,7 +86,8 @@ extension AccumulateHistoryModelExtension on AccumulateHistoryModel {
   AccumulateHistoryEntity toEntity() {
     return AccumulateHistoryEntity(
       id: id,
-      user: user?.toEntity(),
+      userIntroduceCode: userIntroduceCode?.toEntity(),
+      userEnterCode: userEnterCode?.toEntity(),
       orderService: orderService?.toEntity(),
       order: order?.toEntity(),
       expertise: expertiseService?.toEntity(),

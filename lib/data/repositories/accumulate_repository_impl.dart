@@ -50,12 +50,12 @@ class AccumulateRepositoryImpl extends AccumulateRepository {
   @override
   Future<ApiListResponse<AccumulateHistoryModel>> getHistories({
     required String accumulateId,
-    required String type,
     DateTime? datetime,
     String? status,
   }) async {
     String url = "${ApiEndpoints.historyAccumulate}?accumulateId=$accumulateId";
-    url += "&roleUserOwner=$type";
+    url += "&roleUserEnterCode=client";
+    url += "&roleUserShareCode=technician";
     if (datetime != null) {
       url += "&date=$datetime";
     }
