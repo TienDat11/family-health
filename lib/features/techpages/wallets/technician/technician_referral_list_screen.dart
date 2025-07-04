@@ -175,7 +175,7 @@ class _TechnicianReferralListScreenState
                       ),
                       SizedBox(width: UISizes.width.w4),
                       UIText(
-                        title: entity.expertise?.name ?? Constants.kEmpty,
+                        title: entity.expertiseServiceName,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
                         titleColor: UIColors.title,

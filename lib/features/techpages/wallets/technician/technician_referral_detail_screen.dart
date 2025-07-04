@@ -137,8 +137,7 @@ class _TechnicianReferralDetailScreenState
                         ),
                       ),
                       UIText(
-                        title:
-                            widget.entity.expertise?.name ?? Constants.kEmpty,
+                        title: widget.entity.expertiseServiceName,
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,

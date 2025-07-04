@@ -19,6 +19,7 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 @RoutePage()
 class CustomerReferralListScreen extends StatefulWidget {
@@ -164,24 +165,26 @@ class _CustomerReferralListScreenState extends State<CustomerReferralListScreen>
                     ],
                   ),
                   SizedBox(height: UISizes.height.h4),
-                  Row(
-                    children: [
-                      UIText(
-                        title: context.serviceL,
-                        titleSize: UISizes.font.sp14,
-                        fontWeight: FontWeight.w300,
-                        titleColor: UIColors.title,
-                      ),
-                      SizedBox(width: UISizes.width.w4),
-                      UIText(
-                        title: entity.orderService?.name ?? Constants.kEmpty,
-                        titleSize: UISizes.font.sp14,
-                        fontWeight: FontWeight.w600,
-                        titleColor: UIColors.title,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: UISizes.height.h4),
+                  if (!entity.orderServiceName.isNullOrEmpty) ...[
+                    Row(
+                      children: [
+                        UIText(
+                          title: context.serviceL,
+                          titleSize: UISizes.font.sp14,
+                          fontWeight: FontWeight.w300,
+                          titleColor: UIColors.title,
+                        ),
+                        SizedBox(width: UISizes.width.w4),
+                        UIText(
+                          title: entity.orderServiceName,
+                          titleSize: UISizes.font.sp14,
+                          fontWeight: FontWeight.w600,
+                          titleColor: UIColors.title,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: UISizes.height.h4),
+                  ],
                   Row(
                     children: [
                       UIText(

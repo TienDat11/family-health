@@ -2,7 +2,9 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/accumulate_expertise_service_model.dart';
 import 'package:glasses/data/models/accumulate_order_model.dart';
 import 'package:glasses/data/models/accumulate_order_service_model.dart';
+import 'package:glasses/data/models/order_package_model.dart';
 import 'package:glasses/data/models/order_service_model.dart';
+import 'package:glasses/data/models/technician_service_type_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/domain/entities/user_entity.dart';
@@ -19,11 +21,7 @@ class AccumulateHistoryModel with _$AccumulateHistoryModel {
     required UserIntroduceModel? userIntroduceCode,
     @JsonKey(name: 'userEnterCodeId')
     required UserIntroduceModel? userEnterCode,
-    @JsonKey(name: 'orderServiceId')
-    required AccumulateOrderServiceModel? orderService,
-    @JsonKey(name: 'orderId') required AccumulateOrderModel? order,
-    @JsonKey(name: 'expertiseServiceId')
-    required AccumulateExpertiseServiceModel? expertiseService,
+    @JsonKey(name: 'orderId') required dynamic order,
     @JsonKey(name: 'isRegister') required bool? isRegister,
     @JsonKey(name: 'status') required String? status,
     @JsonKey(name: 'isOrder') required bool? isOrder,
@@ -61,6 +59,7 @@ class UserIntroduceModel with _$UserIntroduceModel {
     @JsonKey(name: 'nationality') required String? nationality,
     @JsonKey(name: 'listTechnicianImage')
     required List<UserImageModel>? technicianImages,
+    @JsonKey(name: 'expertiseId') dynamic expertiseId,
   }) = _UserIntroduceModel;
 
   factory UserIntroduceModel.fromJson(Map<String, dynamic> json) =>
@@ -88,9 +87,14 @@ extension AccumulateHistoryModelExtension on AccumulateHistoryModel {
       id: id,
       userIntroduceCode: userIntroduceCode?.toEntity(),
       userEnterCode: userEnterCode?.toEntity(),
-      orderService: orderService?.toEntity(),
-      order: order?.toEntity(),
-      expertise: expertiseService?.toEntity(),
+      orderCode: order?['code'],
+      orderPackages: List.of(order?["listOrderPackage"] ?? [])
+          .map((e) => OrderPackageModel.fromJson(e))
+          .toList(),
+      technicianServices: List.of(
+              userEnterCode?.expertiseId?['listServiceTypeTechnician'] ?? [])
+          .map((e) => TechnicianServiceTypeModel.fromJson(e))
+          .toList(),
       status: status ?? Constants.kEmpty,
       isRegistration: isRegister ?? false,
       isOrdered: isOrder ?? false,

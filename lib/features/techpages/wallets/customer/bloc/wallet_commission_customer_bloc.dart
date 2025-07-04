@@ -38,6 +38,7 @@ class WalletCommissionCustomerBloc extends BaseBloc<
         fetchAccumulateHistories.setParams(profileId);
         fetchAccumulateHistories.setDateTime(event.datetime);
         fetchAccumulateHistories.setStatus(event.status);
+        fetchAccumulateHistories.setRoleUserEnterCode("client");
         List<AccumulateHistoryEntity> histories =
             await fetchAccumulateHistories.exec();
         emit(state.copyWith(
