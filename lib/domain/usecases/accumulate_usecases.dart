@@ -69,9 +69,9 @@ class GetAccumulateHistoryUseCase
   GetAccumulateHistoryUseCase({required this.repository});
 
   late String params;
-  late String role;
   late DateTime? datetime;
   late String? status;
+  late String roleUserEnterCode;
 
   @override
   Future<List<AccumulateHistoryEntity>> exec() async {
@@ -87,7 +87,7 @@ class GetAccumulateHistoryUseCase
     ApiListResponse<AccumulateHistoryModel> results =
         await repository.getHistories(
       accumulateId: accumulate.id,
-      type: role,
+      roleUserEnterCode: roleUserEnterCode,
       datetime: datetime,
       status: status,
     );
@@ -102,16 +102,16 @@ class GetAccumulateHistoryUseCase
     this.params = params;
   }
 
-  void setRole(String role) {
-    this.role = role;
-  }
-
   void setDateTime(DateTime? datetime) {
     this.datetime = datetime;
   }
 
   void setStatus(String? status) {
     this.status = status;
+  }
+
+  void setRoleUserEnterCode(String role) {
+    roleUserEnterCode = role;
   }
 }
 

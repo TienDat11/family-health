@@ -108,13 +108,14 @@ class AccumulateHistoriesWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: entity.user?.fullName ?? Constants.kEmpty,
+                      title: entity.userEnterCode?.fullName ?? Constants.kEmpty,
                       titleSize: UISizes.font.sp16,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.text,
                     ),
                     UIText(
-                      title: entity.user?.phoneNumber ?? Constants.kEmpty,
+                      title:
+                          entity.userEnterCode?.phoneNumber ?? Constants.kEmpty,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w300,
                       titleColor: UIColors.title,
@@ -423,8 +424,7 @@ class AccumulateHistoriesWidget extends StatelessWidget {
           ),
           SizedBox(height: UISizes.height.h12),
           UIRichText(
-            title:
-                context.referralCodeCanOnlyBeEnteredOncePerAccount,
+            title: context.referralCodeCanOnlyBeEnteredOncePerAccount,
             titleSize: UISizes.square.r12,
             fontWeight: FontWeight.w400,
             titleColor: UIColors.red500,

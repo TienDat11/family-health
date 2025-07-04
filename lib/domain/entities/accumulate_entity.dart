@@ -1,3 +1,5 @@
+import 'package:glasses/data/models/order_package_model.dart';
+import 'package:glasses/data/models/technician_service_type_model.dart';
 import 'package:glasses/domain/entities/user_entity.dart';
 
 class AccumulateEntity {
@@ -54,10 +56,11 @@ class AccumulateExpertiseServiceEntity {
 
 class AccumulateHistoryEntity {
   final String id;
-  final UserEntity? user;
-  final AccumulateOrderServiceEntity? orderService;
-  final AccumulateOrderEntity? order;
-  final AccumulateExpertiseServiceEntity? expertise;
+  final String? orderCode;
+  final UserEntity? userIntroduceCode;
+  final UserEntity? userEnterCode;
+  final List<OrderPackageModel>? orderPackages;
+  final List<TechnicianServiceTypeModel>? technicianServices;
   final bool isRegistration;
   final bool isOrdered;
   final bool isCheckedOut;
@@ -67,12 +70,31 @@ class AccumulateHistoryEntity {
   final int commissionAmount;
   final DateTime createdAt;
 
+  String get orderServiceName {
+    List<String> results = [];
+    for (var package in (orderPackages ?? [])) {
+      for (var s in (package.orderServices ?? [])) {
+        results.add(s.service.name);
+      }
+    }
+    return results.join(', ');
+  }
+
+  String get expertiseServiceName {
+    List<String> results = [];
+    for (var service in (technicianServices ?? [])) {
+      results.add(service.service.name);
+    }
+    return results.join(', ');
+  }
+
   AccumulateHistoryEntity({
     required this.id,
-    this.user,
-    this.orderService,
-    this.order,
-    this.expertise,
+    this.userIntroduceCode,
+    this.userEnterCode,
+    this.orderCode,
+    this.orderPackages,
+    this.technicianServices,
     required this.status,
     required this.isRegistration,
     required this.isOrdered,

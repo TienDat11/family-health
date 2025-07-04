@@ -136,7 +136,7 @@ class _TechnicianReferralListScreenState
         child: Row(
           children: [
             BorderImage.network(
-              url: entity.user?.avatar,
+              url: entity.userEnterCode?.avatar,
               widthImage: UISizes.square.r60,
               heightImage: UISizes.square.r60,
               borderRadius: UISizes.square.r30,
@@ -149,7 +149,8 @@ class _TechnicianReferralListScreenState
                   Row(
                     children: [
                       UIText(
-                        title: entity.user?.fullName ?? Constants.kEmpty,
+                        title:
+                            entity.userEnterCode?.fullName ?? Constants.kEmpty,
                         titleSize: UISizes.font.sp16,
                         fontWeight: FontWeight.w600,
                       ),
@@ -174,7 +175,7 @@ class _TechnicianReferralListScreenState
                       ),
                       SizedBox(width: UISizes.width.w4),
                       UIText(
-                        title: entity.expertise?.name ?? Constants.kEmpty,
+                        title: entity.expertiseServiceName,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
                         titleColor: UIColors.title,

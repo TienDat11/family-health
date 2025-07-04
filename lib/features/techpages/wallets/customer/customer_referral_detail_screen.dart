@@ -12,6 +12,7 @@ import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 @RoutePage()
 class CustomerReferralDetailScreen extends StatefulWidget {
@@ -43,6 +44,7 @@ class _CustomerReferralDetailScreenState
         ),
         child: Column(
           children: [
+            SizedBox(height: UISizes.height.h16),
             Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
@@ -50,7 +52,7 @@ class _CustomerReferralDetailScreenState
               ),
               padding: EdgeInsets.all(UISizes.square.r4),
               child: BorderImage.network(
-                url: widget.entity.user?.avatar,
+                url: widget.entity.userEnterCode?.avatar,
                 borderRadius: UISizes.square.r44,
                 widthImage: UISizes.square.r88,
                 heightImage: UISizes.square.r88,
@@ -58,7 +60,7 @@ class _CustomerReferralDetailScreenState
             ),
             SizedBox(height: UISizes.height.h16),
             UIText(
-              title: widget.entity.user?.fullName ?? Constants.kEmpty,
+              title: widget.entity.userEnterCode?.fullName ?? Constants.kEmpty,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
             ),
@@ -69,24 +71,26 @@ class _CustomerReferralDetailScreenState
               ),
               child: Column(
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: UIText(
-                          title: context.orderCode,
-                          titleColor: UIColors.title,
-                          titleSize: UISizes.font.sp14,
+                  if (!widget.entity.orderCode.isNullOrEmpty) ...[
+                    Row(
+                      children: [
+                        Expanded(
+                          child: UIText(
+                            title: context.orderCode,
+                            titleColor: UIColors.title,
+                            titleSize: UISizes.font.sp14,
+                          ),
                         ),
-                      ),
-                      UIText(
-                        title: "#${widget.entity.order?.code}",
-                        titleColor: UIColors.text,
-                        titleSize: UISizes.font.sp14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: UISizes.height.h16),
+                        UIText(
+                          title: "#${widget.entity.orderCode}",
+                          titleColor: UIColors.text,
+                          titleSize: UISizes.font.sp14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: UISizes.height.h16),
+                  ],
                   Row(
                     children: [
                       Expanded(
@@ -97,8 +101,8 @@ class _CustomerReferralDetailScreenState
                         ),
                       ),
                       UIText(
-                        title:
-                            widget.entity.user?.phoneNumber ?? Constants.kEmpty,
+                        title: widget.entity.userEnterCode?.phoneNumber ??
+                            Constants.kEmpty,
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
@@ -126,25 +130,26 @@ class _CustomerReferralDetailScreenState
                     ],
                   ),
                   SizedBox(height: UISizes.height.h16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: UIText(
-                          title: context.services,
-                          titleColor: UIColors.title,
-                          titleSize: UISizes.font.sp14,
+                  if (!widget.entity.orderServiceName.isNullOrEmpty) ...[
+                    Row(
+                      children: [
+                        Expanded(
+                          child: UIText(
+                            title: context.services,
+                            titleColor: UIColors.title,
+                            titleSize: UISizes.font.sp14,
+                          ),
                         ),
-                      ),
-                      UIText(
-                        title: widget.entity.orderService?.name ??
-                            Constants.kEmpty,
-                        titleColor: UIColors.text,
-                        titleSize: UISizes.font.sp14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: UISizes.height.h16),
+                        UIText(
+                          title: widget.entity.orderServiceName,
+                          titleColor: UIColors.text,
+                          titleSize: UISizes.font.sp14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: UISizes.height.h16),
+                  ],
                   Row(
                     children: [
                       Expanded(
