@@ -13,6 +13,8 @@ class OrderCreatedModel with _$OrderCreatedModel {
     required String? bonusCode,
     required String? dateBonus,
     required int numberTurnPrize,
+    required int totalNumberTurnPrize,
+    required List<String> luckyNumberIds,
     required String date,
     required bool isCashPayment,
     required bool isPayment,
@@ -37,6 +39,8 @@ extension OrderModelExtension on OrderCreatedModel {
       promotionDate:
           (dateBonus == null) ? null : DatetimeUtils.parseIsoDate(dateBonus!),
       totalPrice: totalMoney,
+      luckyNumberIds: luckyNumberIds,
+      totalNumberTurnPrize: totalNumberTurnPrize
     );
   }
 }

@@ -91,5 +91,7 @@ class ApiEndpoints {
   static const String faqCategory = "/faq-category";
   static const String favourites = "/favourites";
   static const String favouritesUsers = "/favourites/user";
-  static const String technicianComplains = "/complains/technician";
+  static const String technicianComplains = "/complains";
+  static const String luckyNumber = "/lucky-number";
+  static const String luckyNumberGifts = "/lucky-number/gifts";
 }

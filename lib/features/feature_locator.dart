@@ -324,6 +324,8 @@ void setupFeatureLocator() {
       deleteComboFromCart: dataLocator(),
       confirmPayment: dataLocator(),
       fetchPaymentDetails: dataLocator(),
+      getLuckyWheelItems: domainLocator(),
+      getLuckyNumberUseCase: domainLocator(),
     );
   });
 

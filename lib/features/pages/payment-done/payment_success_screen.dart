@@ -15,6 +15,10 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/open_app_utils.dart';
+import 'package:glasses/features/pages/payment/widgets/lucky_wheel/lucky_wheel_dialog.dart';
+import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/features/feature_locator.dart';
 
 @RoutePage()
 class PaymentSuccessScreen extends StatefulWidget {
@@ -174,7 +178,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                   style: AppButtonStyle.primaryOutlineButtonStyle,
                   isFullWidth: true,
                   child: UIText(
-                    title: context.viewManagementWallet,
+                    title: context.viewOrderJourneyy,
                     titleColor: UIColors.primary,
                     titleSize: UISizes.font.sp12,
                     fontWeight: FontWeight.w500,
@@ -184,11 +188,30 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
               SizedBox(width: UISizes.width.w16),
               Flexible(
                 child: UIFullFillButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    final minDuration = Duration(seconds: 3);
+                    showDialog(
+                      context: context,
+                      builder: (_) {
+                        final paymentBloc = featureLocator<PaymentBloc>();
+                        paymentBloc.emit(paymentBloc.state.copyWith(
+                          luckyNumberIds: widget.entity.luckyNumberIds,
+                          spinsLeft: widget.entity.totalNumberTurnPrize,
+                        ));
+                        return BlocProvider.value(
+                          value: paymentBloc,
+                          child: LuckyWheelDialog(
+                            packageId: '',
+                            bloc: paymentBloc,
+                          ),
+                        );
+                      },
+                    );
+                  },
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(
-                    title: context.viewOrderJourneyy,
+                    title: context.luckyRotation,
                     titleColor: UIColors.white,
                     fontWeight: FontWeight.w500,
                   ),

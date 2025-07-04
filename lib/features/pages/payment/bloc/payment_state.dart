@@ -12,6 +12,14 @@ class PaymentState extends BaseBlocState {
   final int surchargePrice;
   final int depositPrice;
   final int totalPrice;
+  final List<PrizeEntity> luckyWheelItems;
+  final bool isLuckyWheelLoading;
+  final String? luckyWheelErrorMessage;
+  final List<String> luckyNumberIds;
+  final int spinsLeft;
+  final PrizeEntity? currentPrize;
+  final bool isSpinning;
+  final String? spinError;
 
   PaymentState({
     super.isInitialLoading,
@@ -27,6 +35,14 @@ class PaymentState extends BaseBlocState {
     this.surchargePrice = 0,
     this.depositPrice = 0,
     this.totalPrice = 0,
+    this.luckyWheelItems = const [],
+    this.isLuckyWheelLoading = false,
+    this.luckyWheelErrorMessage,
+    this.luckyNumberIds = const [],
+    this.spinsLeft = 0,
+    this.currentPrize,
+    this.isSpinning = false,
+    this.spinError,
   });
 
   factory PaymentState.initialize() {
@@ -47,6 +63,14 @@ class PaymentState extends BaseBlocState {
     int? surchargePrice,
     int? depositPrice,
     int? totalPrice,
+    List<PrizeEntity>? luckyWheelItems,
+    bool? isLuckyWheelLoading,
+    String? luckyWheelErrorMessage,
+    List<String>? luckyNumberIds,
+    int? spinsLeft,
+    PrizeEntity? currentPrize,
+    bool? isSpinning,
+    String? spinError,
   }) {
     return PaymentState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -62,6 +86,14 @@ class PaymentState extends BaseBlocState {
       surchargePrice: surchargePrice ?? this.surchargePrice,
       depositPrice: depositPrice ?? this.depositPrice,
       totalPrice: totalPrice ?? this.totalPrice,
+      luckyWheelItems: luckyWheelItems ?? this.luckyWheelItems,
+      isLuckyWheelLoading: isLuckyWheelLoading ?? this.isLuckyWheelLoading,
+      luckyWheelErrorMessage: luckyWheelErrorMessage ?? this.luckyWheelErrorMessage,
+      luckyNumberIds: luckyNumberIds ?? this.luckyNumberIds,
+      spinsLeft: spinsLeft ?? this.spinsLeft,
+      currentPrize: currentPrize ?? this.currentPrize,
+      isSpinning: isSpinning ?? this.isSpinning,
+      spinError: spinError ?? this.spinError,
     );
   }
 

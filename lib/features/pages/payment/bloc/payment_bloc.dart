@@ -22,6 +22,10 @@ import 'package:glasses/plugins/countries/strings/en.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:glasses/domain/usecases/get_lucky_wheel_items_usecases.dart';
+import 'package:glasses/domain/entities/prize_entity.dart';
+import 'package:glasses/domain/usecases/get_lucky_number_usecases.dart';
+import 'package:collection/collection.dart';
 
 part 'payment_state.dart';
 part 'payment_event.dart';
@@ -35,6 +39,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   final DeleteComboFromCartUseCase deleteComboFromCart;
   final ConfirmPaymentUsersUsecases confirmPayment;
   final PaymentDetailsConfirmUsecases fetchPaymentDetails;
+  final GetLuckyWheelItemsUseCase getLuckyWheelItems;
+  final GetLuckyNumberUseCase getLuckyNumberUseCase;
 
   PaymentBloc({
     required this.fetchDefaultAddress,
@@ -45,6 +51,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     required this.deleteComboFromCart,
     required this.confirmPayment,
     required this.fetchPaymentDetails,
+    required this.getLuckyWheelItems,
+    required this.getLuckyNumberUseCase,
   }) : super(PaymentState.initialize()) {
     on<InitialPaymentEvent>(_onInitialPayment);
     on<SelectPaymentAddressEvent>(_onSelectPaymentAddress);
@@ -54,6 +62,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     on<CheckoutPaymentEvent>(_onCheckoutPayment);
     on<ConfirmPaymentEvent>(_onConfirmPayment);
     on<FetchPaymentDetailsEvent>(_onFetchPaymentDetails);
+    on<FetchLuckyWheelItemsEvent>(_fetchLuckyWheelItems);
+    on<SpinLuckyWheelEvent>(_onSpinLuckyWheel);
   }
 
   FutureOr<void> _onInitialPayment(
@@ -353,6 +363,79 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     } catch (e) {
       LogUtils.e(e.toString());
       event.onFailure?.call();
+    }
+  }
+
+  FutureOr<void> _fetchLuckyWheelItems(
+    FetchLuckyWheelItemsEvent event,
+    Emitter<PaymentState> emit,
+  ) async {
+    try {
+      emit(state.copyWith(isLuckyWheelLoading: true));
+      getLuckyWheelItems.setParams(event.packageId);
+      final List<PrizeEntity> prizes = await getLuckyWheelItems.exec();
+      emit(state.copyWith(
+        luckyWheelItems: prizes,
+        isLuckyWheelLoading: false,
+        luckyWheelErrorMessage: null,
+      ));
+      event.onSuccess?.call();
+    } catch (e) {
+      emit(state.copyWith(
+        isLuckyWheelLoading: false,
+        luckyWheelErrorMessage: 'Không thể tải danh sách phần thưởng',
+      ));
+      event.onFailure?.call();
+    }
+  }
+
+  FutureOr<void> _onSpinLuckyWheel(
+    SpinLuckyWheelEvent event,
+    Emitter<PaymentState> emit,
+  ) async {
+    if (state.isSpinning || state.luckyNumberIds.isEmpty || state.spinsLeft <= 0) {
+      return;
+    }
+    emit(state.copyWith(isSpinning: true, spinError: null, currentPrize: null));
+    final start = DateTime.now();
+    try {
+      final List<String> remainingIds = List.from(state.luckyNumberIds);
+      final String luckyNumberId = remainingIds.removeAt(0);
+      getLuckyNumberUseCase.setParams(luckyNumberId);
+      final luckyNumber = await getLuckyNumberUseCase.exec();
+      if (luckyNumber == null) {
+        emit(state.copyWith(
+          luckyNumberIds: remainingIds,
+          spinsLeft: state.spinsLeft - 1,
+          isSpinning: false,
+          spinError: 'Lượt quay không hợp lệ',
+        ));
+        return;
+      }
+      final packageId = luckyNumber.packageId;
+      final luckyNumberCode = luckyNumber.luckyNumberCode;
+      getLuckyWheelItems.setParams(packageId);
+      final List<PrizeEntity> prizes = await getLuckyWheelItems.exec();
+      final PrizeEntity? prize = prizes.firstWhereOrNull(
+        (item) => item.codeSetting == luckyNumberCode,
+      );
+      final duration = DateTime.now().difference(start);
+      final minDuration = Duration(seconds: 3);
+      if (duration < minDuration) {
+        await Future.delayed(minDuration - duration);
+      }
+      emit(state.copyWith(
+        currentPrize: prize,
+        luckyNumberIds: remainingIds,
+        spinsLeft: state.spinsLeft - 1,
+        isSpinning: false,
+        spinError: null,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        isSpinning: false,
+        spinError: 'Có lỗi xảy ra khi quay: ${e.toString()}',
+      ));
     }
   }
 }

@@ -489,6 +489,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "logout": MessageLookupByLibrary.simpleMessage("退出登录"),
         "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("幸运转盘"),
         "luckyNumberManagement": MessageLookupByLibrary.simpleMessage("幸运号码管理"),
+        "luckyRotation":
+            MessageLookupByLibrary.simpleMessage("Vòng quay may mắn"),
         "luckySpinCount": MessageLookupByLibrary.simpleMessage("幸运抽奖次数"),
         "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
         "markIsRead":

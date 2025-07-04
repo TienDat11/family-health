@@ -100,7 +100,7 @@ class _TechnicianComplainManagementScreenState
                       separatorBuilder: (_, __) =>
                           SizedBox(height: UISizes.height.h12),
                       itemBuilder: (context, index) {
-                        final complain = state.complains[index];
+                        final complain = state.complains[state.complains.length - index - 1];
                         return TechnicianComplainItemWidget(
                           complain: complain,
                           onDetail: () {},

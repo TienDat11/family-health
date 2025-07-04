@@ -23,8 +23,8 @@ class TechnicianComplainItemWidget extends StatelessWidget {
   }
 
   String get _createdAt {
-    return complain.createdAt != null
-        ? 'Tạo lúc: ${_formatDateTime(complain.createdAt!)}'
+    return complain.dateRequest != null
+        ? 'Tạo lúc: ${_formatDateTime(complain.dateRequest!)}'
         : 'N/A';
   }
 

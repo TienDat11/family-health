@@ -6,6 +6,7 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/service_combo_detail_rating_count_request.dart';
+import 'package:glasses/domain/entities/prize_entity.dart';
 import 'package:glasses/domain/entities/service_combo_detail_rating_count_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';

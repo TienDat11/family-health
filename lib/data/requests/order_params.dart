@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:glasses/shared/utils/log_utils.dart';
+
 class OrderParams {
   final String clientId;
   final String addressId;
@@ -6,6 +10,7 @@ class OrderParams {
   final String? note;
   final List<OrderPackageParams> orderPackages;
   final List<OrderMonthComboParams> orderMonthCombos;
+  final bool onWeb;
 
   OrderParams({
     required this.clientId,
@@ -15,22 +20,24 @@ class OrderParams {
     this.note,
     this.orderPackages = const [],
     this.orderMonthCombos = const [],
+    this.onWeb = false,
   });
 
   Map<String, dynamic> toJson() {
-    return {
+    final jsonData = {
       'clientId': clientId,
       'addressId': addressId,
       'userBankId': userBankId,
       'isCashPayment': isCashPayment,
       'note': note,
-      'listOrderPackage': orderPackages.map((e) {
-        return e.toJson();
-      }).toList(),
-      'listOrderMonthCombo': orderMonthCombos.map((e) {
-        return e.toJson();
-      }).toList(),
+      'listOrderPackage': orderPackages.map((e) => e.toJson()).toList(),
+      'listOrderMonthCombo': orderMonthCombos.map((e) => e.toJson()).toList(),
+      'onWeb': onWeb,
     };
+
+    LogUtils.d('OrderParams.toJson: ${jsonEncode(jsonData)}');
+
+    return jsonData;
   }
 }
 
@@ -42,7 +49,7 @@ class OrderPackageParams {
 
   OrderPackageParams({
     required this.packageId,
-    this.isNumberLucky = false,
+    this.isNumberLucky = true,
     this.voucherId,
     this.orderServices = const [],
   });

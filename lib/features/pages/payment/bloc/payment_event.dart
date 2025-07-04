@@ -69,3 +69,16 @@ class FetchPaymentDetailsEvent extends PaymentEvent {
     this.onFailure,
   });
 }
+
+class FetchLuckyWheelItemsEvent extends PaymentEvent {
+  final String packageId;
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
+  FetchLuckyWheelItemsEvent({
+    required this.packageId,
+    this.onSuccess,
+    this.onFailure,
+  });
+}
+
+class SpinLuckyWheelEvent extends PaymentEvent {}
