@@ -13,8 +13,7 @@ class UserCredentials {
     return {
       "username": username,
       "password": password,
-      "deviceId":
-          "dAjGbSRsS_OF2NDLBfvfMd:APA91bE50bOi03Ewx5LexezkrgUNLVdn7ljHip_TvIO9E5s9xEJSn-q_esQ0edPYH94bJJAKCnLc-_nMoFMDi5icC89mRPGr2E-h1OOMhdJusbw1MG4vmw0",
+      "deviceId": deviceId,
     };
   }
 }
