@@ -107,5 +107,7 @@ class UIWidthSizes {
   double get w173 => 173.w;
   double get w174 => 174.w;
   double get w224 => 224.w;
+  double get w250 => 250.w;
+  double get w300 => 300.w;
   double get w320 => 320.w;
 }

@@ -18,7 +18,7 @@ class TechnicianComplainModel with _$TechnicianComplainModel {
     String? type,
     String? status,
     String? responseStatus,
-    DateTime? createdAt,
+    @JsonKey(name: 'dateRequest') DateTime? dateRequest,
     ClientModel? clientId,
     OrderModel? orderId,
     List<String>? listImage,
@@ -68,13 +68,13 @@ extension TechnicianComplainModelX on TechnicianComplainModel {
 extension TechnicianComplainModelMapper on TechnicianComplainModel {
   UserEntity? _clientToUserEntity(ClientModel? clientModel) {
     if (clientModel == null) return null;
-    
+
     return UserEntity(
       id: clientModel.id ?? '',
       fullName: clientModel.username ?? 'Unknown',
-      phoneNumber: '0123456789', // Default value since ClientModel doesn't have phone
+      phoneNumber: '0123456789',
       avatar: clientModel.avatar,
-      createdAt: DateTime.now(), // Default value since ClientModel doesn't have createdAt
+      createdAt: DateTime.now(),
       gender: clientModel.gender,
       address: clientModel.country,
     );
@@ -90,10 +90,10 @@ extension TechnicianComplainModelMapper on TechnicianComplainModel {
       type: type,
       status: status,
       responseStatus: responseStatus,
-      createdAt: createdAt,
+      dateRequest: dateRequest,
       client: _clientToUserEntity(clientId),
       order: orderId?.toListEntity(),
       listImage: listImage,
     );
   }
-} 
+}

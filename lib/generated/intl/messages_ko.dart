@@ -513,6 +513,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("행운의 룰렛"),
         "luckyNumberManagement":
             MessageLookupByLibrary.simpleMessage("행운 번호 관리"),
+        "luckyRotation":
+            MessageLookupByLibrary.simpleMessage("Vòng quay may mắn"),
         "luckySpinCount": MessageLookupByLibrary.simpleMessage("행운의 룰렛 횟수"),
         "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
         "markIsRead":

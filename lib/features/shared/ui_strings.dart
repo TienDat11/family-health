@@ -885,4 +885,5 @@ extension AppTexts on BuildContext {
   String get serviceQuality => S.of(this).serviceQuality;
   String get paymentProblem => S.of(this).paymentProblem;
   String get technicalProblem => S.of(this).technicalProblem;
+  String get luckyRotation => S.of(this).luckyRotation;
 }

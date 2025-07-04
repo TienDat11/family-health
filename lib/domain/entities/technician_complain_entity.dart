@@ -10,7 +10,7 @@ class TechnicianComplainEntity {
   final String? type;
   final String? status;
   final String? responseStatus;
-  final DateTime? createdAt;
+  final DateTime? dateRequest;
   final UserEntity? client;
   final OrderEntity? order;
   final List<String>? listImage;
@@ -24,7 +24,7 @@ class TechnicianComplainEntity {
     this.type,
     this.status,
     this.responseStatus,
-    this.createdAt,
+    this.dateRequest,
     this.client,
     this.order,
     this.listImage,

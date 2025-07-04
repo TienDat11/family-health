@@ -5929,6 +5929,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Vòng quay may mắn`
+  String get luckyRotation {
+    return Intl.message(
+      'Vòng quay may mắn',
+      name: 'luckyRotation',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

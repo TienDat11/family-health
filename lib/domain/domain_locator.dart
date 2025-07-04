@@ -15,6 +15,8 @@ import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_notification_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_voucher_details_usecases.dart';
 import 'package:glasses/domain/usecases/get_fcm_token_usecases.dart';
+import 'package:glasses/domain/usecases/get_lucky_number_usecases.dart';
+import 'package:glasses/domain/usecases/get_lucky_wheel_items_usecases.dart';
 import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
 import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/domain/usecases/payment_details_confirm_usecases.dart';
@@ -624,5 +626,11 @@ void setupDomainLocator() {
 
   domainLocator.registerLazySingleton<GetTechnicianComplainsUseCase>(() {
     return GetTechnicianComplainsUseCase(repository: dataLocator());
+  });
+  domainLocator.registerLazySingleton<GetLuckyWheelItemsUseCase>(() {
+    return GetLuckyWheelItemsUseCase(repository: dataLocator());
+  });
+  domainLocator.registerLazySingleton<GetLuckyNumberUseCase>(() {
+    return GetLuckyNumberUseCase(repository: dataLocator());
   });
 }

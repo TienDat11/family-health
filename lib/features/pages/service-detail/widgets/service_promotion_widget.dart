@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:glasses/features/pages/service-detail/widgets/prizes/lucky_wheel_dialog.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -7,7 +8,12 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class ServicePromotionWidget extends StatelessWidget {
-  const ServicePromotionWidget({super.key});
+  final String packageId;
+  
+  const ServicePromotionWidget({
+    super.key,
+    required this.packageId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -70,67 +76,6 @@ class ServicePromotionWidget extends StatelessWidget {
           ),
         ),
         SizedBox(height: UISizes.height.h12),
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(UISizes.square.r16),
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: Image.asset(
-                  UIImages.luckyBackground,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(UISizes.square.r16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    UIText(
-                      title: context.luckyDrawTitle,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w900,
-                      titleColor: UIColors.luckyTitle,
-                    ),
-                    SizedBox(height: UISizes.height.h12),
-                    PromotionItemLine(
-                      dotColor: UIColors.luckyDot,
-                      promotionContent:
-                          "Mỗi 1 lần sử dụng dịch vụ (không sử dụng khuyến mãi 10%) bạn sẽ được gắn một mã số trúng thưởng.",
-                    ),
-                    SizedBox(height: UISizes.height.h12),
-                    PromotionItemLine(
-                      dotColor: UIColors.luckyDot,
-                      promotionContent:
-                          "Mã số trúng thưởng sẽ được quay hàng tháng tại fanpage Facebook: Family Health. Với những phần quà hấp dẫn như: Xe Mecedes Benz C300, Tủ lại Sharp, Máy giặc, Lò vi sóng, Xe máy SH,...",
-                    ),
-                    SizedBox(height: UISizes.height.h12),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: GestureDetector(
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return LuckyWheelDialog();
-                            },
-                          );
-                        },
-                        child: UIText(
-                          title: 'Tham gia ngay',
-                          titleSize: UISizes.font.sp14,
-                          titleColor: UIColors.blue500,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        )
       ],
     );
   }

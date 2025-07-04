@@ -582,6 +582,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "luckyDrawTitle": MessageLookupByLibrary.simpleMessage("Lucky Spin"),
         "luckyNumberManagement":
             MessageLookupByLibrary.simpleMessage("Lucky Number Management"),
+        "luckyRotation":
+            MessageLookupByLibrary.simpleMessage("Vòng quay may mắn"),
         "luckySpinCount":
             MessageLookupByLibrary.simpleMessage("Lucky spin count"),
         "male": MessageLookupByLibrary.simpleMessage("Nam giới"),
