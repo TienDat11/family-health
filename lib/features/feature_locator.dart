@@ -84,6 +84,7 @@ void setupFeatureLocator() {
       storageRepository: dataLocator(),
       statelessCheckFavouritePackageUseCase: domainLocator(),
       statelessCheckFavouriteTechnicianUseCase: domainLocator(),
+      getDefaultAddress: domainLocator(),
     ),
   );
 

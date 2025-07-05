@@ -57,6 +57,7 @@ import 'package:glasses/domain/repositories/voucher_repository.dart';
 import 'package:glasses/domain/repositories/technician_complain_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart';
+import 'package:glasses/services/location_services.dart';
 
 final dataLocator = GetIt.instance;
 Future<void> setupDataLocator() async {
@@ -187,5 +188,9 @@ Future<void> setupDataLocator() async {
 
   dataLocator.registerCachedFactory<LuckyNumberRepository>(
     () => LuckyNumberRepositoryImpl(client: dataLocator()),
+  );
+
+  dataLocator.registerLazySingleton<LocationServices>(
+    () => LocationServices(),
   );
 }

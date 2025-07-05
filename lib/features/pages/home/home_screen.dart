@@ -52,6 +52,7 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _bloc.add(OnInitialize());
+      _bloc.add(FetchDefaultAddressEvent());
     });
   }
 

@@ -8,12 +8,14 @@ import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/requests/service_params.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/banner_entity.dart';
 import 'package:glasses/domain/entities/combo_list_entity.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/accumulate_usecases.dart';
+import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
@@ -39,6 +41,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final StorageRepository storageRepository;
   final StatelessCheckFavouritePackageUseCase statelessCheckFavouritePackageUseCase;
   final StatelessCheckFavouriteTechnicianUseCase statelessCheckFavouriteTechnicianUseCase;
+  final GetDefaultAddressUseCase getDefaultAddress;
 
   HomeBloc({
     required this.fetchAllBanners,
@@ -50,11 +53,13 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
     required this.storageRepository,
     required this.statelessCheckFavouritePackageUseCase,
     required this.statelessCheckFavouriteTechnicianUseCase,
+    required this.getDefaultAddress,
   }) : super(InitialState()) {
     on<OnInitialize>(_onInitialize);
     on<UpdateProfileEvent>(_onUpdateProfile);
     on<CheckPackagesFavoriteStatus>(_onCheckPackagesFavoriteStatus);
     on<CheckTechniciansFavoriteStatus>(_onCheckTechniciansFavoriteStatus);
+    on<FetchDefaultAddressEvent>(_onFetchDefaultAddress);
   }
 
   Future<void> _onInitialize(
@@ -71,12 +76,14 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       List<TechnicianEntity> technicians = [];
       List<ServiceListEntity> packages = [];
       List<ComboListEntity> combos = [];
+      AddressEntity? defaultAddress;
 
       if (!storageRepository.getAccessToken().isNullOrEmpty) {
         profile = await fetchProfile.exec();
         fetchReferralCode.setParams(profile.id);
         accumulate = await fetchReferralCode.exec();
         technicians = await fetchTechnicians.exec();
+        defaultAddress = await getDefaultAddress.exec();
       }
 
       banners = await fetchAllBanners.exec();
@@ -94,6 +101,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         profile: profile,
         accumulate: accumulate,
         technicians: technicians,
+        defaultAddress: defaultAddress,
         isInitialLoading: false,
       ));
 
@@ -121,10 +129,12 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
     try {
       emit(state.copyWith(isInitialLoading: true));
       UserModel? profile;
+      AddressEntity? defaultAddress;
       if (!storageRepository.getAccessToken().isNullOrEmpty) {
         profile = await fetchProfile.exec();
+        defaultAddress = await getDefaultAddress.exec();
       }
-      emit(state.copyWith(profile: profile, isInitialLoading: false));
+      emit(state.copyWith(profile: profile, defaultAddress: defaultAddress, isInitialLoading: false));
     } on Exception catch (e) {
       emit(state.copyWith(isInitialLoading: false));
       LogUtils.e(e.toString());
@@ -162,6 +172,18 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       emit(state.copyWith(technicianFavoriteStatus: statusMap));
     } catch (e) {
       LogUtils.e('CheckTechniciansFavoriteStatus error: $e');
+    }
+  }
+
+  Future<void> _onFetchDefaultAddress(
+      FetchDefaultAddressEvent event,
+      Emitter<HomeState> emit,
+      ) async {
+    try {
+      final defaultAddress = await getDefaultAddress.exec();
+      emit(state.copyWith(defaultAddress: defaultAddress));
+    } catch (e) {
+      LogUtils.e('FetchDefaultAddressEvent error: $e');
     }
   }
 }
