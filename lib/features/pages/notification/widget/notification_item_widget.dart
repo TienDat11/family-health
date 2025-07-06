@@ -40,6 +40,8 @@ class NotificationItemWidget extends StatelessWidget {
         return UISvgs.confirmOrderSvg;
       case StatusNotification.Complaint:
         return UISvgs.complaintSvg;
+      case StatusNotification.BuyCombo:
+        return UISvgs.confirmOrderSvg;
     }
   }
 

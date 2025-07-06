@@ -23,4 +23,6 @@ enum StatusNotification {
   ConfirmOrder,
   @JsonValue('khieuNai')
   Complaint,
+  @JsonValue('muaCombo')
+  BuyCombo,
 }
