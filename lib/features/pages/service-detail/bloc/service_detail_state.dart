@@ -8,6 +8,7 @@ class ServiceDetailState extends BaseBlocState {
   final bool isExpanded;
   final bool isFavorite;
   final bool isFavoritedInBackend;
+  final List<PromotionEntity> promotions;
 
   ServiceDetailState({
     super.isInitialLoading,
@@ -20,6 +21,7 @@ class ServiceDetailState extends BaseBlocState {
     this.ratingCount = const [],
     this.isFavorite = false,
     this.isFavoritedInBackend = false,
+    this.promotions = const [],
   });
 
   factory ServiceDetailState.initialize() {
@@ -37,6 +39,7 @@ class ServiceDetailState extends BaseBlocState {
     List<ServiceComboDetailRatingCountEntity>? ratingCounts,
     bool? isFavorite,
     bool? isFavoritedInBackend,
+    List<PromotionEntity>? promotions,
   }) {
     return ServiceDetailState(
       isLoading: isLoading ?? this.isLoading,
@@ -49,6 +52,7 @@ class ServiceDetailState extends BaseBlocState {
       ratingCount: ratingCounts ?? this.ratingCount,
       isFavorite: isFavorite ?? this.isFavorite,
       isFavoritedInBackend: isFavoritedInBackend ?? this.isFavoritedInBackend,
+      promotions: promotions ?? this.promotions,
     );
   }
 }

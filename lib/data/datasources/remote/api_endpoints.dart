@@ -94,4 +94,5 @@ class ApiEndpoints {
   static const String technicianComplains = "/complains";
   static const String luckyNumber = "/lucky-number";
   static const String luckyNumberGifts = "/lucky-number/gifts";
+  static const String promotions = "/promotions";
 }

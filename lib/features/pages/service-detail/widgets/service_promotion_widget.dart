@@ -17,66 +17,90 @@ class ServicePromotionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        UIText(
-          title: context.promotion,
-          titleColor: UIColors.text,
-          fontWeight: FontWeight.w700,
-          titleSize: UISizes.font.sp16,
-        ),
-        SizedBox(height: UISizes.height.h12),
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(UISizes.square.r16),
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: Image.asset(
+    return BlocBuilder<ServiceDetailBloc, ServiceDetailState>(
+      builder: (context, state) {
+        if (state.promotions.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            UIText(
+              title: context.promotion,
+              titleColor: UIColors.text,
+              fontWeight: FontWeight.w700,
+              titleSize: UISizes.font.sp16,
+            ),
+            ListView.separated(
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: state.promotions.length,
+              separatorBuilder: (context, index) => SizedBox(height: UISizes.height.h12),
+              itemBuilder: (context, index) {
+                final promotion = state.promotions[index];
+                return _buildPromotionCard(context, promotion);
+              },
+            ),
+            SizedBox(height: UISizes.height.h12),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildPromotionCard(BuildContext context, promotion) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(UISizes.square.r16),
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              promotion.background.isNotEmpty 
+                  ? promotion.background 
+                  : UIImages.savingBackground,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Image.asset(
                   UIImages.savingBackground,
                   fit: BoxFit.cover,
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(UISizes.square.r16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    UIText(
-                      title: context.savingTitle,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w900,
-                      titleColor: UIColors.savingTitle,
-                    ),
-                    SizedBox(height: UISizes.height.h12),
-                    PromotionItemLine(
-                      dotColor: UIColors.savingDot,
-                      promotionContent:
-                           context.youGot10PercentDiscount,
-                    ),
-                    SizedBox(height: UISizes.height.h12),
-                    PromotionItemLine(
-                      dotColor: UIColors.savingDot,
-                      promotionContent:
-                           context.accumulate4DiscountsGet5thFree,
-                    ),
-                    SizedBox(height: UISizes.height.h12),
-                    PromotionItemLine(
-                      dotColor: UIColors.savingDot,
-                      promotionContent:
-                          context.exampleProgressiveDiscounts,
-                    ),
-                  ],
-                ),
-              ),
-            ],
+                );
+              },
+            ),
           ),
-        ),
-        SizedBox(height: UISizes.height.h12),
-      ],
+          Padding(
+            padding: EdgeInsets.all(UISizes.height.h16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                UIText(
+                  title: promotion.title,
+                  titleSize: UISizes.font.sp14,
+                  fontWeight: FontWeight.w900,
+                  titleColor: UIColors.savingTitle,
+                ),
+                SizedBox(height: UISizes.height.h12),
+                ListView.separated(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: promotion.listContentDescriptions.length,
+                  separatorBuilder: (context, index) => SizedBox(height: UISizes.height.h12),
+                  itemBuilder: (context, index) {
+                    return PromotionItemLine(
+                      dotColor: UIColors.savingDot,
+                      promotionContent: promotion.listContentDescriptions[index],
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

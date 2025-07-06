@@ -16,6 +16,7 @@ import 'package:glasses/data/repositories/lucky_wheel_repository_impl.dart';
 import 'package:glasses/data/repositories/notification_repository_impl.dart';
 import 'package:glasses/data/repositories/order_repository_impl.dart';
 import 'package:glasses/data/repositories/package_service_repository_impl.dart';
+import 'package:glasses/data/repositories/promotion_repository_impl.dart';
 import 'package:glasses/data/repositories/province_repository_impl.dart';
 import 'package:glasses/data/repositories/rating_repository_impl.dart';
 import 'package:glasses/data/repositories/service_combo_detail_rating_count_repository_impl.dart';
@@ -28,6 +29,9 @@ import 'package:glasses/data/repositories/user_bank_repository_impl.dart';
 import 'package:glasses/data/repositories/technician_statistics_repository_impl.dart';
 import 'package:glasses/data/repositories/voucher_repository_impl.dart';
 import 'package:glasses/data/repositories/technician_complain_repository_impl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart';
+import 'package:glasses/services/location_services.dart';
 import 'package:glasses/domain/repositories/accumulate_repository.dart';
 import 'package:glasses/domain/repositories/address_repository.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
@@ -43,6 +47,7 @@ import 'package:glasses/domain/repositories/lucky_wheel_repository.dart';
 import 'package:glasses/domain/repositories/notification_repository.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
 import 'package:glasses/domain/repositories/package_service_repository.dart';
+import 'package:glasses/domain/repositories/promotion_repository.dart';
 import 'package:glasses/domain/repositories/province_repository.dart';
 import 'package:glasses/domain/repositories/rating_repository.dart';
 import 'package:glasses/domain/repositories/service_combo_detail_rating_count_repository.dart';
@@ -55,9 +60,6 @@ import 'package:glasses/domain/repositories/user_bank_repository.dart';
 import 'package:glasses/domain/repositories/technician_statistics_repository.dart';
 import 'package:glasses/domain/repositories/voucher_repository.dart';
 import 'package:glasses/domain/repositories/technician_complain_repository.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart';
-import 'package:glasses/services/location_services.dart';
 
 final dataLocator = GetIt.instance;
 Future<void> setupDataLocator() async {
@@ -192,5 +194,8 @@ Future<void> setupDataLocator() async {
 
   dataLocator.registerLazySingleton<LocationServices>(
     () => LocationServices(),
+  );
+  dataLocator.registerCachedFactory<PromotionRepository>(
+    () => PromotionRepositoryImpl(client: dataLocator()),
   );
 }
