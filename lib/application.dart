@@ -9,9 +9,33 @@ import 'package:glasses/generated/l10n.dart';
 import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/global_key_utils.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:glasses/features/shared/services/notification_service.dart';
+import 'package:glasses/features/app_router.gr.dart';
+
+abstract class INavigationService {
+  void navigateToRoute(String route);
+}
+
+class AppNavigationService implements INavigationService {
+  final AppRouter _appRouter;
+  
+  AppNavigationService(this._appRouter);
+
+  @override
+  void navigateToRoute(String route) {
+    switch (route) {
+      case '/notification':
+        _appRouter.push(const NotificationRoute());
+        break;
+      case '/technician-notification':
+        _appRouter.push(const TechnicianNotificationRoute());
+        break;
+    }
+  }
+}
 
 class GlassesApplication extends StatefulWidget {
-  GlassesApplication({super.key});
+  const GlassesApplication({super.key});
 
   @override
   State<GlassesApplication> createState() => _GlassesApplicationState();
@@ -19,45 +43,61 @@ class GlassesApplication extends StatefulWidget {
 
 class _GlassesApplicationState extends State<GlassesApplication> {
   final _appRouter = AppRouter();
+  late final AppNavigationService _navigationService;
 
   @override
   void initState() {
     super.initState();
-    LocationServices().requestLocationPermission().then((value) {
-      LocationServices().getCurrentLocation();
-    });
+    _initializeServices();
+  }
+
+  Future<void> _initializeServices() async {
+    await _initializeLocationServices();
+    _setupNotificationNavigation();
+  }
+
+  Future<void> _initializeLocationServices() async {
+    await LocationServices().requestLocationPermission();
+    LocationServices().getCurrentLocation();
+  }
+
+  void _setupNotificationNavigation() {
+    _navigationService = AppNavigationService(_appRouter);
+    NotificationService.setNavigationCallback(_navigationService.navigateToRoute);
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<LanguageBloc, LanguageState>(builder: (context, state) {
-      return ScreenUtilInit(
-        designSize: const Size(390, 844),
-        minTextAdapt: true,
-        splitScreenMode: true,
-        enableScaleText: () => false,
-        child: MaterialApp.router(
-          key: GlobalKeyUtils.navigatorKey,
-          localizationsDelegates: const [
-            S.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-          ],
-          locale: state.locale,
-          builder: DevicePreview.appBuilder,
-          supportedLocales: S.delegate.supportedLocales,
-          routerDelegate: _appRouter.delegate(),
-          routeInformationParser: _appRouter.defaultRouteParser(),
-          routeInformationProvider: _appRouter.routeInfoProvider(),
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: Colors.deepPurple,
+    return BlocBuilder<LanguageBloc, LanguageState>(
+      builder: (context, state) {
+        return ScreenUtilInit(
+          designSize: const Size(390, 844),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          enableScaleText: () => false,
+          child: MaterialApp.router(
+            key: GlobalKeyUtils.navigatorKey,
+            localizationsDelegates: const [
+              S.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+            ],
+            locale: state.locale,
+            builder: DevicePreview.appBuilder,
+            supportedLocales: S.delegate.supportedLocales,
+            routerDelegate: _appRouter.delegate(),
+            routeInformationParser: _appRouter.defaultRouteParser(),
+            routeInformationProvider: _appRouter.routeInfoProvider(),
+            theme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: Colors.deepPurple,
+              ),
+              useMaterial3: true,
             ),
-            useMaterial3: true,
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }
