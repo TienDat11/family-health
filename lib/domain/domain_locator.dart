@@ -286,6 +286,13 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<GetDefaultAddressUseCase>(() {
+    return GetDefaultAddressUseCase(
+      fetchDefaultAddress: domainLocator(),
+      locationServices: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<FetchAddressByIdUseCase>(() {
     return FetchAddressByIdUseCase(
       repository: dataLocator(),

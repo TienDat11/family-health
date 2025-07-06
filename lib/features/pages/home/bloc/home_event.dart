@@ -15,3 +15,5 @@ class CheckTechniciansFavoriteStatus extends HomeEvent {
   final List<String> technicianIds;
   CheckTechniciansFavoriteStatus(this.technicianIds);
 }
+
+class FetchDefaultAddressEvent extends HomeEvent {}
