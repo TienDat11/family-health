@@ -251,6 +251,7 @@ class AppRouter extends RootStackRouter {
         page: TechnicianNotificationRoute.page,
         path: '/technician-notification',
       ),
+      AutoRoute(page: QrScanRoute.page, path: '/qr-scan'),
     ];
   }
 

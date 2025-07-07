@@ -68,6 +68,7 @@ import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/dialogs/payment_voucher_dialog_bloc.dart';
 import 'package:glasses/features/techpages/notification/bloc/technician_notification_bloc.dart';
 import 'package:glasses/features/shared/services/notification_service.dart';
+import 'package:glasses/features/pages/qr_scan/bloc/qr_scan_bloc.dart';
 
 final featureLocator = GetIt.instance;
 
@@ -542,4 +543,10 @@ void setupFeatureLocator() {
       fetchFavouriteComboUseCase: domainLocator(),
     );
   });
+
+  featureLocator.registerFactory<QrScanBloc>(
+    () => QrScanBloc(
+      getUserProfileByQRCodeUseCase: domainLocator(),
+    ),
+  );
 }
