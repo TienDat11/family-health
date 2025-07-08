@@ -8,6 +8,7 @@ class RegisterCredentials {
   final String? email;
   final String password;
   final String? referral;
+  final UserType userType;
 
   RegisterCredentials({
     required this.fullName,
@@ -15,6 +16,7 @@ class RegisterCredentials {
     required this.nation,
     this.email,
     required this.password,
+    required this.userType,
     this.referral,
   });
 
@@ -26,7 +28,7 @@ class RegisterCredentials {
       "email": email,
       "password": password,
       "referralCode": referral,
-      "role": "client",
+      "role": userType.value,
     };
   }
 }

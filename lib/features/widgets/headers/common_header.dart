@@ -201,7 +201,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
   Widget _buildAvatar() {
     if (profile?.avatar != null &&
         profile!.avatar!.isNotEmpty &&
-        profile?.role == UserType.client.value) {
+        profile?.role != UserType.technician.value) {
       return Container(
         height: UISizes.square.r44,
         width: UISizes.square.r44,

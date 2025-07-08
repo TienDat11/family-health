@@ -39,8 +39,10 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final GetTechnicianListUseCase fetchTechnicians;
   final GetReferralCodeUseCase fetchReferralCode;
   final StorageRepository storageRepository;
-  final StatelessCheckFavouritePackageUseCase statelessCheckFavouritePackageUseCase;
-  final StatelessCheckFavouriteTechnicianUseCase statelessCheckFavouriteTechnicianUseCase;
+  final StatelessCheckFavouritePackageUseCase
+      statelessCheckFavouritePackageUseCase;
+  final StatelessCheckFavouriteTechnicianUseCase
+      statelessCheckFavouriteTechnicianUseCase;
   final GetDefaultAddressUseCase getDefaultAddress;
 
   HomeBloc({
@@ -63,9 +65,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onInitialize(
-      OnInitialize event,
-      Emitter<HomeState> emit,
-      ) async {
+    OnInitialize event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       fetchPackages.setParams(ServiceParams(page: 1, limited: 5));
       fetchCombos.setParams(ServiceParams(page: 1, limited: 3));
@@ -106,7 +108,8 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       ));
 
       final allPackageIds = parsedRows
-          .expand((row) => [row.first.id, if (row.second != null) row.second!.id])
+          .expand(
+              (row) => [row.first.id, if (row.second != null) row.second!.id])
           .toSet()
           .toList();
       add(CheckPackagesFavoriteStatus(allPackageIds));
@@ -123,9 +126,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onUpdateProfile(
-      UpdateProfileEvent event,
-      Emitter<HomeState> emit,
-      ) async {
+    UpdateProfileEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       emit(state.copyWith(isInitialLoading: true));
       UserModel? profile;
@@ -134,7 +137,10 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         profile = await fetchProfile.exec();
         defaultAddress = await getDefaultAddress.exec();
       }
-      emit(state.copyWith(profile: profile, defaultAddress: defaultAddress, isInitialLoading: false));
+      emit(state.copyWith(
+          profile: profile,
+          defaultAddress: defaultAddress,
+          isInitialLoading: false));
     } on Exception catch (e) {
       emit(state.copyWith(isInitialLoading: false));
       LogUtils.e(e.toString());
@@ -142,9 +148,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onCheckPackagesFavoriteStatus(
-      CheckPackagesFavoriteStatus event,
-      Emitter<HomeState> emit,
-      ) async {
+    CheckPackagesFavoriteStatus event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       final ids = event.packageIds;
       final results = await Future.wait(ids.map((id) async {
@@ -159,9 +165,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onCheckTechniciansFavoriteStatus(
-      CheckTechniciansFavoriteStatus event,
-      Emitter<HomeState> emit,
-      ) async {
+    CheckTechniciansFavoriteStatus event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       final ids = event.technicianIds;
       final results = await Future.wait(ids.map((id) async {
@@ -176,9 +182,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onFetchDefaultAddress(
-      FetchDefaultAddressEvent event,
-      Emitter<HomeState> emit,
-      ) async {
+    FetchDefaultAddressEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       final defaultAddress = await getDefaultAddress.exec();
       emit(state.copyWith(defaultAddress: defaultAddress));

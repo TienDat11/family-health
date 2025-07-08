@@ -6,6 +6,7 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/register_credentials.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -67,6 +68,7 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
           email: email,
           password: password,
           referral: referral,
+          userType: event.userType,
         ));
         await registerUseCase.exec();
         event.onSignUpSuccess?.call();
