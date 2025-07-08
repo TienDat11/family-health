@@ -141,11 +141,11 @@ class _UserTypeScreenState extends State<UserTypeScreen>
     final selectedType = _bloc.state.type;
 
     if (selectedType == UserType.client) {
-      AutoRouter.of(context).push(const SignUpRoute());
+      AutoRouter.of(context).push(SignUpRoute(userType: UserType.client));
     } else if (selectedType == UserType.technician) {
       AutoRouter.of(context).push(const TechnicianSignUpRoute());
     } else {
-      AutoRouter.of(context).push(const SignInRoute());
+      AutoRouter.of(context).push(SignUpRoute(userType: UserType.collaborator));
     }
   }
 }

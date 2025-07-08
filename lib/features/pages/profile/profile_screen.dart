@@ -220,7 +220,8 @@ class _ProfileScreenState extends State<ProfileScreen>
   Widget _buildProfileMenu(BuildContext context) {
     if (localStorage.getAccessToken() != null &&
         localStorage.getAccessToken()!.isNotEmpty) {
-      if (localStorage.getProfileRole() == UserType.client) {
+      if (localStorage.getProfileRole() == UserType.client ||
+          localStorage.getProfileRole() == UserType.collaborator) {
         return Container(
           padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
           child: Column(
@@ -265,13 +266,25 @@ class _ProfileScreenState extends State<ProfileScreen>
                   context.router.push(const HistoriesTransactionRoute());
                 },
               ),
-              UINavigationLabel.navigate(
-                icon: UISvgs.accumulatedPointSvg,
-                title: context.accumulatedPoints,
-                onNavigate: () {
-                  context.router.push(const AccumulatedPointRoute());
-                },
-              ),
+              if (localStorage.getProfileRole() == UserType.client) ...[
+                UINavigationLabel.navigate(
+                  icon: UISvgs.accumulatedPointSvg,
+                  title: context.accumulatedPoints,
+                  onNavigate: () {
+                    context.router.push(const AccumulatedPointRoute());
+                  },
+                ),
+              ],
+              if (localStorage.getProfileRole() == UserType.collaborator) ...[
+                UINavigationLabel.navigate(
+                  icon: UISvgs.paymentManagementSvg,
+                  title: context.commissionWallet,
+                  onNavigate: () {
+                    // context.router
+                    //     .push(const WalletCommissionManagementRoute());
+                  },
+                ),
+              ],
               if (localStorage.getAccessToken() != null &&
                   localStorage.getAccessToken()!.isNotEmpty)
                 UINavigationLabel.navigate(

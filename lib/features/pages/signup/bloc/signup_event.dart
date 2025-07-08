@@ -44,6 +44,7 @@ class RegisterRequestEvent extends SignUpEvent {
   final String? email;
   final String password;
   final String? referral;
+  final UserType userType;
   final VoidCallback? onSignUpSuccess;
   final VoidCallback? onSignUpFailure;
 
@@ -51,6 +52,7 @@ class RegisterRequestEvent extends SignUpEvent {
     required this.fullName,
     required this.phoneNumber,
     required this.nation,
+    required this.userType,
     this.email,
     required this.password,
     this.referral,

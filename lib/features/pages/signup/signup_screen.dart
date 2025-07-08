@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -26,7 +27,11 @@ import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 
 @RoutePage()
 class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key});
+  final UserType userType;
+  const SignUpScreen({
+    super.key,
+    required this.userType,
+  });
 
   @override
   State<SignUpScreen> createState() => _SignUpScreenState();
@@ -365,6 +370,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
         referral: referral,
         onSignUpFailure: onRegisterFailure,
         onSignUpSuccess: onRegisterSuccess,
+        userType: widget.userType,
       ));
     }
   }
