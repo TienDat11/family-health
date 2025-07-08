@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -25,7 +26,11 @@ import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key});
+  final UserType userType;
+  const SignUpScreen({
+    super.key,
+    required this.userType,
+  });
 
   @override
   State<SignUpScreen> createState() => _SignUpScreenState();
@@ -321,6 +326,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
         referral: referral,
         onSignUpFailure: onRegisterFailure,
         onSignUpSuccess: onRegisterSuccess,
+        userType: widget.userType,
       ));
     }
   }
@@ -406,7 +412,9 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
     } else if (!s.isValidPassword) {
       errorMessage = context.invalidPassword;
     } else if (s == _passwordConfirmController.text) {
-      _bloc.add(ValidateChanged(confirmPasswordMessage: Constants.kEmpty, confirmPassword: _passwordConfirmController.text));
+      _bloc.add(ValidateChanged(
+          confirmPasswordMessage: Constants.kEmpty,
+          confirmPassword: _passwordConfirmController.text));
     }
     _bloc.add(ValidateChanged(passwordMessage: errorMessage, password: s));
     return errorMessage;
@@ -421,7 +429,8 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
     } else if (s != _passwordController.text) {
       errorMessage = context.passwordNotMatching;
     }
-    _bloc.add(ValidateChanged(confirmPasswordMessage: errorMessage, confirmPassword: s));
+    _bloc.add(ValidateChanged(
+        confirmPasswordMessage: errorMessage, confirmPassword: s));
     return errorMessage;
   }
 

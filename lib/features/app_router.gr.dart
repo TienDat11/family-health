@@ -14,11 +14,12 @@ import 'package:glasses/domain/entities/accumulate_entity.dart' as _i89;
 import 'package:glasses/domain/entities/cart_entity.dart' as _i94;
 import 'package:glasses/domain/entities/chat_list_item_entity.dart' as _i88;
 import 'package:glasses/domain/entities/order_created_entity.dart' as _i92;
-import 'package:glasses/domain/entities/technician_order_entity.dart' as _i96;
+import 'package:glasses/domain/entities/technician_order_entity.dart' as _i97;
 import 'package:glasses/domain/entities/transaction_manipulate_entity.dart'
     as _i91;
-import 'package:glasses/domain/entities/voucher_user_entity.dart' as _i95;
+import 'package:glasses/domain/entities/voucher_user_entity.dart' as _i96;
 import 'package:glasses/domain/enums/payment_method.dart' as _i93;
+import 'package:glasses/domain/enums/user_type.dart' as _i95;
 import 'package:glasses/features/enums/enums.dart' as _i90;
 import 'package:glasses/features/pages/accumulated_point/accumulated_point_screen.dart'
     as _i1;
@@ -1718,10 +1719,17 @@ class SignInRoute extends _i86.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i53.SignUpScreen]
-class SignUpRoute extends _i86.PageRouteInfo<void> {
-  const SignUpRoute({List<_i86.PageRouteInfo>? children})
-      : super(
+class SignUpRoute extends _i86.PageRouteInfo<SignUpRouteArgs> {
+  SignUpRoute({
+    _i87.Key? key,
+    required _i95.UserType userType,
+    List<_i86.PageRouteInfo>? children,
+  }) : super(
           SignUpRoute.name,
+          args: SignUpRouteArgs(
+            key: key,
+            userType: userType,
+          ),
           initialChildren: children,
         );
 
@@ -1730,9 +1738,29 @@ class SignUpRoute extends _i86.PageRouteInfo<void> {
   static _i86.PageInfo page = _i86.PageInfo(
     name,
     builder: (data) {
-      return const _i53.SignUpScreen();
+      final args = data.argsAs<SignUpRouteArgs>();
+      return _i53.SignUpScreen(
+        key: args.key,
+        userType: args.userType,
+      );
     },
   );
+}
+
+class SignUpRouteArgs {
+  const SignUpRouteArgs({
+    this.key,
+    required this.userType,
+  });
+
+  final _i87.Key? key;
+
+  final _i95.UserType userType;
+
+  @override
+  String toString() {
+    return 'SignUpRouteArgs{key: $key, userType: $userType}';
+  }
 }
 
 /// generated route for
@@ -2291,7 +2319,7 @@ class VouchersDetailsRoute
     extends _i86.PageRouteInfo<VouchersDetailsRouteArgs> {
   VouchersDetailsRoute({
     _i87.Key? key,
-    required _i95.UserVoucherEntity entity,
+    required _i96.UserVoucherEntity entity,
     List<_i86.PageRouteInfo>? children,
   }) : super(
           VouchersDetailsRoute.name,
@@ -2324,7 +2352,7 @@ class VouchersDetailsRouteArgs {
 
   final _i87.Key? key;
 
-  final _i95.UserVoucherEntity entity;
+  final _i96.UserVoucherEntity entity;
 
   @override
   String toString() {
@@ -2404,7 +2432,7 @@ class WaitPaymentOrderPaymentRoute
     extends _i86.PageRouteInfo<WaitPaymentOrderPaymentRouteArgs> {
   WaitPaymentOrderPaymentRoute({
     _i87.Key? key,
-    required _i96.TechnicianOrderEntity entity,
+    required _i97.TechnicianOrderEntity entity,
     List<_i86.PageRouteInfo>? children,
   }) : super(
           WaitPaymentOrderPaymentRoute.name,
@@ -2437,7 +2465,7 @@ class WaitPaymentOrderPaymentRouteArgs {
 
   final _i87.Key? key;
 
-  final _i96.TechnicianOrderEntity entity;
+  final _i97.TechnicianOrderEntity entity;
 
   @override
   String toString() {

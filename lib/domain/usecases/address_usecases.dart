@@ -99,12 +99,12 @@ class GetDefaultAddressUseCase extends UseCase<AddressEntity?> {
   @override
   Future<AddressEntity?> exec() async {
     try {
-      final hasLocationPermission = await locationServices.requestLocationPermission();
-      
+      final hasLocationPermission =
+          await locationServices.requestLocationPermission();
+
       if (hasLocationPermission) {
-        await locationServices.getCurrentLocation();
         final locationAddress = locationServices.getAddress();
-        
+
         if (locationAddress != null && _isVietnamAddress(locationAddress)) {
           final parsedAddress = _parseLocationAddress(locationAddress);
           if (parsedAddress != null) {
@@ -122,7 +122,7 @@ class GetDefaultAddressUseCase extends UseCase<AddressEntity?> {
           }
         }
       }
-      
+
       return await fetchDefaultAddress.exec();
     } catch (e) {
       return await fetchDefaultAddress.exec();
@@ -131,11 +131,21 @@ class GetDefaultAddressUseCase extends UseCase<AddressEntity?> {
 
   bool _isVietnamAddress(String address) {
     final vietnamKeywords = [
-      'Vietnam', 'Việt Nam', 'VN', 'Hà Nội', 'TP.HCM', 'Ho Chi Minh',
-      'Đà Nẵng', 'Hải Phòng', 'Cần Thơ', 'Huế', 'Nha Trang', 'Vũng Tàu'
+      'Vietnam',
+      'Việt Nam',
+      'VN',
+      'Hà Nội',
+      'TP.HCM',
+      'Ho Chi Minh',
+      'Đà Nẵng',
+      'Hải Phòng',
+      'Cần Thơ',
+      'Huế',
+      'Nha Trang',
+      'Vũng Tàu'
     ];
-    return vietnamKeywords.any((keyword) => 
-        address.toLowerCase().contains(keyword.toLowerCase()));
+    return vietnamKeywords.any(
+        (keyword) => address.toLowerCase().contains(keyword.toLowerCase()));
   }
 
   Map<String, String>? _parseLocationAddress(String address) {
