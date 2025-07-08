@@ -35,8 +35,29 @@ class UserQrModel with _$UserQrModel {
     @JsonKey(name: 'img') required String? avatar,
   }) = _UserQrModel;
 
-  factory UserQrModel.fromJson(Map<String, dynamic> json) =>
-      _$UserQrModelFromJson(json);
+  factory UserQrModel.fromJson(Map<String, dynamic> json) {
+    final expertiseRaw = json['expertise'];
+    List<UserExpertiseModel>? expertises;
+    if (expertiseRaw is List) {
+      expertises = expertiseRaw
+          .where((e) => e is Map<String, dynamic>)
+          .map((e) => UserExpertiseModel.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } else {
+      expertises = null;
+    }
+    return UserQrModel(
+      uptime: (json['uptime'] as num).toInt(),
+      email: json['email'] as String,
+      role: json['role'] as String,
+      phone: json['phone'] as String,
+      gender: json['gender'] as String,
+      fullName: json['fullName'] as String,
+      expertises: expertises,
+      referralCode: json['referralCode'] as String,
+      avatar: json['img'] as String?,
+    );
+  }
 }
 
 extension UserQrModelExtension on UserQrModel {

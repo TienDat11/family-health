@@ -23,6 +23,7 @@ import 'package:glasses/plugins/countries/country_service.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 
 @RoutePage()
 class SignUpScreen extends StatefulWidget {
@@ -238,12 +239,55 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
             BlocSelector<SignUpBloc, SignUpState, String?>(
               selector: (state) => state.referralMessage,
               builder: (_, errorMessage) {
-                return UITextField(
-                  controller: _referralController,
-                  validator: _onReferralValidation,
-                  errorMessage: errorMessage,
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: UITextField(
+                        controller: _referralController,
+                        validator: _onReferralValidation,
+                        errorMessage: errorMessage,
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(left: UISizes.width.w8),
+                      child: GestureDetector(
+                        onTap: _onScanReferralQr,
+                        child: Container(
+                          width: UISizes.height.h48,
+                          height: UISizes.height.h48,
+                          decoration: BoxDecoration(
+                            color: UIColors.background,
+                            borderRadius: BorderRadius.circular(UISizes.square.r8),
+                            boxShadow: [
+                              BoxShadow(
+                                color: UIColors.black.withOpacity(0.04),
+                                blurRadius: UISizes.square.r12,
+                              ),
+                            ],
+                          ),
+                          alignment: Alignment.center,
+                          child: SvgPicture.asset(
+                            UISvgs.qrScanSvg,
+                            width: UISizes.square.r32,
+                            height: UISizes.square.r32,
+                            color: UIColors.primary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               },
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: UISizes.height.h4),
+              child: UIText(
+                title: 'Bạn có thể nhập hoặc quét mã QR giới thiệu.',
+                titleColor: UIColors.text,
+                titleSize: UISizes.font.sp12,
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ],
         ),
@@ -363,6 +407,15 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
       context.router.popForced();
     } else {
       context.replaceRoute(const SignInRoute());
+    }
+  }
+
+  Future<void> _onScanReferralQr() async {
+    final qrCode = await context.router.push<String>(QrScanRoute());
+    if (qrCode != null && qrCode.isNotEmpty) {
+      _referralController.text = qrCode;
+      _onReferralValidation(qrCode);
+      setState(() {});
     }
   }
 
