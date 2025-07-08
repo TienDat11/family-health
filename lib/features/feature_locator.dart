@@ -183,6 +183,7 @@ void setupFeatureLocator() {
       getRatingCountByStar: domainLocator(),
       orderFavouriteSave: domainLocator(),
       checkFavouritePackage: domainLocator(),
+      getPromotions: domainLocator(),
     ),
   );
 
