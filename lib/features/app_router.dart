@@ -6,6 +6,9 @@ import 'package:glasses/features/techpages/reviews/technician_review_management_
 import 'package:glasses/features/techpages/statistics/technician_statistics_screen.dart';
 import 'package:glasses/features/techpages/wait_payment_orders/wait_payment_order_list_screen.dart';
 import 'package:glasses/features/techpages/wallets/commission/wallet_commission_transaction_screen.dart';
+import 'package:glasses/features/pages/collaborator_wallet_commission_management/collaborator_wallet_commission_management_screen.dart';
+import 'package:glasses/features/pages/collaborator_wallet_commission_transaction/collaborator_wallet_commission_transaction_screen.dart';
+import 'package:glasses/features/pages/collaborator_wallet_commission_withdraw/collaborator_wallet_commission_withdraw_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -252,6 +255,9 @@ class AppRouter extends RootStackRouter {
         path: '/technician-notification',
       ),
       AutoRoute(page: QrScanRoute.page, path: '/qr-scan'),
+      AutoRoute(page: CollaboratorWalletCommissionManagementRoute.page, path: '/collaborator-commission-wallet'),
+      AutoRoute(page: CollaboratorWalletCommissionTransactionRoute.page, path: '/collaborator-commission-transaction'),
+      AutoRoute(page: CollaboratorWalletCommissionWithdrawRoute.page, path: '/collaborator-commission-withdraw'),
     ];
   }
 

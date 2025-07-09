@@ -1,0 +1,5 @@
+part of 'collaborator_wallet_commission_management_bloc.dart';
+
+class CollaboratorWalletCommissionManagementEvent extends BaseEvent {}
+
+class CollaboratorWalletCommissionManagementInitialEvent extends CollaboratorWalletCommissionManagementEvent {} 

@@ -8,6 +8,9 @@ import 'package:glasses/features/common/languages/language_bloc.dart';
 import 'package:glasses/features/pages/accumulated_point/bloc/accumulate_point_bloc.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/chat/bloc/chat_bloc.dart';
+import 'package:glasses/features/pages/collaborator_wallet_commission_management/bloc/collaborator_wallet_commission_management_bloc.dart';
+import 'package:glasses/features/pages/collaborator_wallet_commission_transaction/bloc/collaborator_wallet_commission_transaction_bloc.dart';
+import 'package:glasses/features/pages/collaborator_wallet_commission_withdraw/bloc/collaborator_wallet_commission_withdraw_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/pages/complain/bloc/complain_bloc.dart';
 import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
@@ -123,6 +126,14 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<WalletCommissionTechnicianBloc>(
     () => WalletCommissionTechnicianBloc(
       fetchAccumulateHistories: domainLocator(),
+      localStorage: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<CollaboratorWalletCommissionManagementBloc>(
+    () => CollaboratorWalletCommissionManagementBloc(
+      fetchReferralCode: domainLocator(),
+      fetchAccumulateCommissionStatistic: domainLocator(),
       localStorage: domainLocator(),
     ),
   );
@@ -548,6 +559,19 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<QrScanBloc>(
     () => QrScanBloc(
       getUserProfileByQRCodeUseCase: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<CollaboratorWalletCommissionTransactionBloc>(
+    () => CollaboratorWalletCommissionTransactionBloc(
+      fetchTransactions: domainLocator(),
+    ),
+  );
+  featureLocator.registerFactory<CollaboratorWalletCommissionWithdrawBloc>(
+    () => CollaboratorWalletCommissionWithdrawBloc(
+      fetchUserBanks: domainLocator(),
+      manipulateWithWallet: domainLocator(),
+      storage: dataLocator(),
     ),
   );
 }

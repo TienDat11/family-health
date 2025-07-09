@@ -280,8 +280,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                   icon: UISvgs.paymentManagementSvg,
                   title: context.commissionWallet,
                   onNavigate: () {
-                    // context.router
-                    //     .push(const WalletCommissionManagementRoute());
+                    context.router.push(
+                        const CollaboratorWalletCommissionManagementRoute());
                   },
                 ),
               ],
