@@ -28,6 +28,7 @@ class NotificationModel with _$NotificationModel {
     required DateTime createdAt,
     required DateTime updatedAt,
     @JsonKey(name: '__v') required int v,
+    @JsonKey(includeIfNull: true) Map<String, dynamic>? detail,
   }) = _NotificationModel;
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>

@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/notification/bloc/notification_bloc.dart';
 import 'package:glasses/features/pages/notification/widget/notification_item_widget.dart';
+import 'package:glasses/features/pages/notification/notification_extensions.dart';
 import 'package:glasses/features/shared/services/notification_service.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_strings.dart';

@@ -10,6 +10,7 @@ import 'package:glasses/features/pages/transaction/bloc/history_transaction_bloc
 import 'package:glasses/features/pages/transaction/bloc/history_transaction_event.dart';
 import 'package:glasses/features/pages/transaction/bloc/history_transaction_state.dart';
 import 'package:glasses/features/pages/transaction/histories_transaction_item.dart';
+import 'package:glasses/features/pages/transaction/histories_transaction_dialog_details.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -35,6 +36,7 @@ class HistoriesTransactionScreen extends StatefulWidget {
 class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
     with HistoryTransactionListFilterDelegate {
   late HistoryTransactionBloc _bloc;
+  String? pendingTransactionId;
 
   @override
   void initState() {
@@ -42,7 +44,35 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialHistoryTransactionEvent());
+      final uri = Uri.parse(ModalRoute.of(context)?.settings.name ?? '');
+      final transactionId = uri.queryParameters['transactionId'];
+      if (transactionId != null && transactionId.isNotEmpty) {
+        pendingTransactionId = transactionId;
+      }
     });
+  }
+
+  TransactionEntity? _findTransactionById(String id) {
+    final allTransactions = _bloc.state.monthTransactions.values.expand((e) => e);
+    try {
+      return allTransactions.firstWhere((t) => t.code == id || t.id == id);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void _showTransactionDialog(BuildContext context, TransactionEntity transaction) {
+    HistoriesTransactionDialog(
+      time: DatetimeUtils.formatDateTime(date: transaction.date),
+      amount: MoneyUtils.getServiceMoney(price: transaction.amount, discount: 0),
+      tradingType: transaction.type is TransactionHistoryType
+          ? transaction.type as TransactionHistoryType
+          : TransactionHistoryType.withdraw,
+      status: transaction.status ?? StatusTransactionHistoryType.dangXuLy,
+      transactionCode: transaction.code,
+    )
+      ..initialize(context: context)
+      ..show();
   }
 
   @override
@@ -76,6 +106,15 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
                 Map<DateTime, List<TransactionEntity>>>(
               selector: (state) => state.monthTransactions,
               builder: (_, monthTransactions) {
+                if (pendingTransactionId != null) {
+                  final transaction = _findTransactionById(pendingTransactionId!);
+                  if (transaction != null) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      _showTransactionDialog(context, transaction);
+                    });
+                    pendingTransactionId = null;
+                  }
+                }
                 final entries = monthTransactions.entries.toList()
                   ..sort((a, b) => b.key.compareTo(a.key));
                 return ListView.separated(
