@@ -462,6 +462,11 @@ void setupDomainLocator() {
       repository: dataLocator(),
     );
   });
+  domainLocator.registerFactory<GetOrderComplainsUseCase>(() {
+    return GetOrderComplainsUseCase(
+      repository: dataLocator(),
+    );
+  });
   domainLocator.registerFactory<TechnicianDailyStatisticsResponseUsecases>(() {
     return TechnicianDailyStatisticsResponseUsecases(
       repository: dataLocator(),
@@ -645,5 +650,8 @@ void setupDomainLocator() {
 
   domainLocator.registerLazySingleton<GetPromotionsUseCase>(() {
     return GetPromotionsUseCase(repository: dataLocator());
+  });
+  domainLocator.registerFactory<GetDetailComplainUseCase>(() {
+    return GetDetailComplainUseCase(repository: dataLocator());
   });
 }

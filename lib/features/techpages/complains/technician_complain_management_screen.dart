@@ -1,10 +1,13 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/complains/bloc/technician_complain_bloc.dart';
+import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
@@ -73,11 +76,11 @@ class _TechnicianComplainManagementScreenState
                               titleSize: UISizes.font.sp16,
                             ),
                             SizedBox(height: UISizes.height.h8),
-                            ElevatedButton(
+                            UIFullFillButton(
                               onPressed: () {
                                 _bloc.add(FetchTechnicianComplains());
                               },
-                              child: Text('Thử lại'),
+                              child: UIText(title: 'Thử lại'),
                             ),
                           ],
                         ),
@@ -100,10 +103,13 @@ class _TechnicianComplainManagementScreenState
                       separatorBuilder: (_, __) =>
                           SizedBox(height: UISizes.height.h12),
                       itemBuilder: (context, index) {
-                        final complain = state.complains[state.complains.length - index - 1];
+                        final complain =
+                            state.complains[state.complains.length - index - 1];
                         return TechnicianComplainItemWidget(
                           complain: complain,
-                          onDetail: () {},
+                          onDetail: () {
+                            context.router.push(TechnicianComplainDetailRoute(complainId: complain.id));
+                          },
                         );
                       },
                     );

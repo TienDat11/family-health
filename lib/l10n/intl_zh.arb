@@ -134,7 +134,7 @@
   "prepare": "准备中",
   "inProgress": "进行中",
   "completed": "已完成",
-  "cancelled": "已取消",
+  "cancelled": "投诉",
   "reviewed": "已评价",
   "ordered": "已下单",
   "orderDetail": "订单详情",

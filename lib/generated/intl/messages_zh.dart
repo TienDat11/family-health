@@ -186,7 +186,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelOrderReason": MessageLookupByLibrary.simpleMessage("取消原因"),
         "cancelOrderSucceed": MessageLookupByLibrary.simpleMessage(
             "您已成功取消订单！\n已支付金额将在 24 个工作小时内退还到您的家庭健康钱包！"),
-        "cancelled": MessageLookupByLibrary.simpleMessage("已取消"),
+        "cancelled": MessageLookupByLibrary.simpleMessage("投诉"),
         "cannotCombineWithOtherOffers":
             MessageLookupByLibrary.simpleMessage("不能与其他优惠叠加使用"),
         "cardAccountNumber": MessageLookupByLibrary.simpleMessage("账户号码"),

@@ -135,6 +135,7 @@
   "inProgress": "進行中",
   "completed": "完了",
   "cancelled": "キャンセル済み",
+  "complain": "苦情",
   "reviewed": "レビュー済み",
   "ordered": "注文済み",
   "orderDetail": "注文詳細",

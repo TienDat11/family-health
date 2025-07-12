@@ -5,7 +5,8 @@ enum OrderStatus {
   prepare("chuanBi"),
   progress("dangThucHien"),
   completed("hoanThanh"),
-  cancelled("daHuy");
+  cancelled("daHuy"),
+  complain("complain");
 
   const OrderStatus(this.value);
 
