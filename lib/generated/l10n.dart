@@ -1120,6 +1120,16 @@ class S {
     );
   }
 
+  /// `Khiếu nại`
+  String get complain {
+    return Intl.message(
+      'Khiếu nại',
+      name: 'complain',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Reviewed`
   String get reviewed {
     return Intl.message(
@@ -5295,16 +5305,6 @@ class S {
     return Intl.message(
       'Thông tin hướng dẫn',
       name: 'introductionInformation',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Khiếu nại`
-  String get complain {
-    return Intl.message(
-      'Khiếu nại',
-      name: 'complain',
       desc: '',
       args: [],
     );

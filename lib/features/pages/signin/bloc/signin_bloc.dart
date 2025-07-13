@@ -12,6 +12,8 @@ import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:glasses/services/location_services.dart';
 
 part 'signin_event.dart';
 part 'signin_state.dart';
@@ -64,11 +66,26 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
       try {
         emit(state.loading());
         final String? deviceId = await fetchFcmToken.exec();
+        double latitude = 0;
+        double longitude = 0;
+        try {
+          final hasPermission = await LocationServices().requestLocationPermission();
+          if (hasPermission) {
+            final position = await Geolocator.getCurrentPosition();
+            latitude = position.latitude;
+            longitude = position.longitude;
+          }
+        } catch (e) {
+          LogUtils.e('Could not get location: ${e.toString()}');
+        }
         loginUseCase.setParams(UserCredentials(
           username: username,
           password: password,
           deviceId: deviceId ?? '',
+          latitude: latitude,
+          longitude: longitude,
         ));
+        LogUtils.d('LOGIN LOCATION: latitude=$latitude, longitude=$longitude');
         await loginUseCase.exec();
         await fetchProfile.exec();
         event.onSignInSuccess?.call();

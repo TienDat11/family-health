@@ -108,4 +108,6 @@ class UISvgs {
   static const String confirmOrderSvg = "assets/svgs/order_confirm.svg";
   static const String scheduleSvg = "assets/svgs/calendar.svg";
   static const String approvalSvg = "assets/svgs/swap.svg";
+
+  static const String doneSvg = "assets/svgs/done.svg";
 }

@@ -134,7 +134,7 @@
   "prepare": "준비 중",
   "inProgress": "진행 중",
   "completed": "완료됨",
-  "cancelled": "취소됨",
+  "cancelled": "불만",
   "reviewed": "리뷰 작성됨",
   "ordered": "주문됨",
   "orderDetail": "주문 상세",

@@ -135,6 +135,7 @@
   "inProgress": "In Progress",
   "completed": "Completed",
   "cancelled": "Cancelled",
+  "complain": "Complaint",
   "reviewed": "Reviewed",
   "ordered": "Ordered",
   "orderDetail": "Order Details",

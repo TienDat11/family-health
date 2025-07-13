@@ -190,7 +190,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelOrderReason": MessageLookupByLibrary.simpleMessage("취소 사유"),
         "cancelOrderSucceed": MessageLookupByLibrary.simpleMessage(
             "주문이 성공적으로 취소되었습니다!\n결제 금액은 24시간 이내에 Family Health 지갑으로 환불됩니다."),
-        "cancelled": MessageLookupByLibrary.simpleMessage("취소됨"),
+        "cancelled": MessageLookupByLibrary.simpleMessage("불만"),
         "cannotCombineWithOtherOffers":
             MessageLookupByLibrary.simpleMessage("다른 혜택과 중복 적용 불가"),
         "cardAccountNumber": MessageLookupByLibrary.simpleMessage("계좌 번호"),

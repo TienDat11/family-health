@@ -13,6 +13,7 @@ import 'package:glasses/features/pages/collaborator_wallet_commission_transactio
 import 'package:glasses/features/pages/collaborator_wallet_commission_withdraw/bloc/collaborator_wallet_commission_withdraw_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/pages/complain/bloc/complain_bloc.dart';
+import 'package:glasses/features/pages/complain_detail/bloc/complain_detail_bloc.dart';
 import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
 import 'package:glasses/features/pages/favorite/bloc/favorite_bloc.dart';
@@ -72,6 +73,7 @@ import 'package:glasses/features/widgets/dialogs/payment_voucher_dialog_bloc.dar
 import 'package:glasses/features/techpages/notification/bloc/technician_notification_bloc.dart';
 import 'package:glasses/features/shared/services/notification_service.dart';
 import 'package:glasses/features/pages/qr_scan/bloc/qr_scan_bloc.dart';
+import 'package:glasses/features/techpages/complain_details/bloc/technician_complain_detail_bloc.dart';
 
 final featureLocator = GetIt.instance;
 
@@ -278,6 +280,7 @@ void setupFeatureLocator() {
     () => OrderBloc(
       fetchOrders: domainLocator(),
       cancelOrder: domainLocator(),
+      getOrderComplains: domainLocator(),
     ),
   );
 
@@ -391,6 +394,9 @@ void setupFeatureLocator() {
     );
   });
 
+  featureLocator.registerFactory<ComplainDetailBloc>(
+      () => ComplainDetailBloc(getDetailComplainUseCase: domainLocator()));
+
   featureLocator.registerFactory<TechnicianReviewManagementBloc>(
     () => TechnicianReviewManagementBloc(
       ratingListUsecase: domainLocator(),
@@ -408,6 +414,9 @@ void setupFeatureLocator() {
       getTechnicianComplainsUseCase: domainLocator(),
     ),
   );
+
+  featureLocator.registerFactory<TechnicianComplainDetailBloc>(() =>
+      TechnicianComplainDetailBloc(getDetailComplainUseCase: domainLocator()));
 
   featureLocator.registerCachedFactory<FamilyWalletBloc>(
     () => FamilyWalletBloc(
