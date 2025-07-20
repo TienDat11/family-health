@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -11,13 +12,12 @@ import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/technicians/technicians.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 class HomeNearbyTechnicianList extends StatelessWidget {
   final VoidCallback? onViewAll;
   final VoidCallback? onAddressChanged;
-  final Function(TechnicianEntity)? onItemPressed;
-  final List<TechnicianEntity> entities;
+  final Function(dynamic)? onItemPressed;
+  final List<dynamic> entities;
   final bool isInitialLoading;
 
   const HomeNearbyTechnicianList({
@@ -114,26 +114,21 @@ class HomeNearbyTechnicianList extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           itemBuilder: (_, idx) {
             final entity = entities.elementAt(idx);
-            final isFavorite =
-                technicianFavoriteStatus[entity.expertiseId] ?? false;
+            final isFavorite = entity is TechnicianEntity
+                ? (entity.isFavorite ?? false)
+                : (technicianFavoriteStatus[entity.id] ?? false);
             return SizedBox(
               width: UISizes.width.w174,
               child: UITechnicianHalfItem(
-                entity: TechnicianEntity(
-                  expertiseId: entity.expertiseId,
-                  id: entity.id,
-                  name: entity.name,
-                  thumbnail: entity.thumbnail,
-                  address: entity.address,
-                  ward: entity.ward,
-                  district: entity.district,
-                  province: entity.province,
-                  description: entity.description,
-                  isFavorite: isFavorite,
-                  images: entity.images,
-                ),
+                entity: entity,
+                distance: entity is ExpertiseTechnicianDistanceEntity ? entity.distance : null,
+                unit: entity is ExpertiseTechnicianDistanceEntity ? entity.unit : null,
+                isFavorite: isFavorite,
                 onDetailPressed: () {
                   onItemPressed?.call(entity);
+                },
+                onSelectedPressed: (e) {
+                  onItemPressed?.call(e);
                 },
                 isSelected: false,
               ),

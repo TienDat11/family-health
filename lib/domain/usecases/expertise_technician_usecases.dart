@@ -1,8 +1,11 @@
 import 'package:glasses/core/usecase.dart';
+import 'package:glasses/data/models/expertise_technician_distance_model.dart';
 import 'package:glasses/data/models/expertise_technician_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
+import 'package:glasses/data/models/expertise_technician_distance_response_model.dart';
 import 'package:glasses/domain/entities/expertise_technician_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/repositories/expertise_technician_repository.dart';
 
 class GetTechnicianListUseCase extends UseCase<List<TechnicianEntity>> {
@@ -62,5 +65,21 @@ class FetchExpertiseTechnicianListUseCase
   Future<List<ExpertiseTechnicianEntity>> exec() async {
     final response = await repository.fetchExpertiseTechnicians();
     return response.items.map((e) => e.toEntity()).toList();
+  }
+}
+
+class GetTechnicianListWithDistanceUseCase extends UseCase<List<ExpertiseTechnicianDistanceEntity>> {
+  final ExpertiseTechnicianRepository repository;
+
+  GetTechnicianListWithDistanceUseCase({
+    required this.repository,
+  });
+
+  Future<List<ExpertiseTechnicianDistanceEntity>> exec({double? currentLat, double? currentLon}) async {
+    final response = await repository.fetchExpertiseTechniciansWithDistance(
+      currentLat: currentLat,
+      currentLon: currentLon,
+    );
+    return response.data.map((e) => e.toEntity()).toList();
   }
 }
