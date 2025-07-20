@@ -12,6 +12,7 @@ import 'package:glasses/features/pages/collaborator_wallet_commission_management
 import 'package:glasses/features/pages/collaborator_wallet_commission_transaction/bloc/collaborator_wallet_commission_transaction_bloc.dart';
 import 'package:glasses/features/pages/collaborator_wallet_commission_withdraw/bloc/collaborator_wallet_commission_withdraw_bloc.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
+import 'package:glasses/features/pages/commission-policy/bloc/commission_policy_bloc.dart';
 import 'package:glasses/features/pages/complain/bloc/complain_bloc.dart';
 import 'package:glasses/features/pages/complain_detail/bloc/complain_detail_bloc.dart';
 import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart';
@@ -551,6 +552,12 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<TechnicianNotificationBloc>(
     () => TechnicianNotificationBloc(
       fetchTechnicianNotificationUsecases: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<CommissionPolicyBloc>(
+    () => CommissionPolicyBloc(
+      faqCommissionPolicyUsecases: domainLocator(),
     ),
   );
 

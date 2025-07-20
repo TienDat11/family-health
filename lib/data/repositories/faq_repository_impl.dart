@@ -21,6 +21,14 @@ class FaqRepositoryImpl extends FaqRepository {
   }
 
   @override
+  Future<FaqListResponseModel> fetchFaqCommissionPolicy() async {
+    Response response =
+        await client.get('${ApiEndpoints.faq}?type=chinhSach');
+    FaqListResponseModel faq = FaqListResponseModel.fromJson(response.data);
+    return faq;
+  }
+
+  @override
   Future<List<FaqCategoryEntity>> fetchFaqCategories() async {
     final Response response = await client.get(ApiEndpoints.faqCategory);
 

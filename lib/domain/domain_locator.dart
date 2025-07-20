@@ -10,6 +10,7 @@ import 'package:glasses/domain/usecases/complain_usecases.dart';
 import 'package:glasses/domain/usecases/confirm_payment_users_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/faq_category_usecases.dart';
+import 'package:glasses/domain/usecases/faq_commission_policy_usecases.dart';
 import 'package:glasses/domain/usecases/faq_usecases.dart';
 import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_notification_usecases.dart';
@@ -653,5 +654,8 @@ void setupDomainLocator() {
   });
   domainLocator.registerFactory<GetDetailComplainUseCase>(() {
     return GetDetailComplainUseCase(repository: dataLocator());
+  });
+  domainLocator.registerCachedFactory<FaqCommissionPolicyUsecases>(() {
+    return FaqCommissionPolicyUsecases(repository: dataLocator());
   });
 }

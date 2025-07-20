@@ -5939,6 +5939,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Chính sách hoa hồng`
+  String get comissionPolicy {
+    return Intl.message(
+      'Chính sách hoa hồng',
+      name: 'comissionPolicy',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
