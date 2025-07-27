@@ -55,6 +55,8 @@ import 'package:glasses/features/techpages/statistics/bloc/technician_statistics
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
+import 'package:glasses/features/techpages/upgrading_account/bloc/upgrading_account_bloc.dart';
+import 'package:glasses/features/techpages/upgrading_account_history/bloc/upgrading_account_transaction_bloc.dart';
 import 'package:glasses/features/techpages/wait_payment_orders/bloc/wait_payment_order_bloc.dart';
 import 'package:glasses/features/techpages/wait_payment_orders/detail_bloc/wait_payment_detail_order_bloc.dart';
 import 'package:glasses/features/techpages/wait_payment_orders/payment_bloc/wait_payment_bloc.dart';
@@ -583,11 +585,26 @@ void setupFeatureLocator() {
       fetchTransactions: domainLocator(),
     ),
   );
+
   featureLocator.registerFactory<CollaboratorWalletCommissionWithdrawBloc>(
     () => CollaboratorWalletCommissionWithdrawBloc(
       fetchUserBanks: domainLocator(),
       manipulateWithWallet: domainLocator(),
       storage: dataLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<UpgradingAccountBloc>(
+    () => UpgradingAccountBloc(
+      fetchMonthlyAccountPackages: domainLocator(),
+      fetchYearlyAccountPackages: domainLocator(),
+      upgradeAccountPackageUseCase: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<UpgradingAccountTransactionBloc>(
+    () => UpgradingAccountTransactionBloc(
+      fetchUpgradeAccountTransactions: domainLocator(),
     ),
   );
 }

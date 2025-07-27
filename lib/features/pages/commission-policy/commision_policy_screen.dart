@@ -6,6 +6,7 @@ import 'package:glasses/features/pages/commission-policy/bloc/commission_policy_
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_rich_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -26,70 +27,59 @@ class _CommisionPolicyScreenState extends State<CommisionPolicyScreen> {
   void initState() {
     super.initState();
     _bloc = featureLocator.get<CommissionPolicyBloc>();
-    _bloc.add(LoadCommissionPolicyEvent());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bloc.add(LoadCommissionPolicyEvent());
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _bloc,
-      child: Scaffold(
-        backgroundColor: UIColors.white,
-        body: SafeArea(
-          child: Column(
-            children: [
-              const BackTitleHeader(title: 'Chính sách hoa hồng'),
-              Expanded(
-                child: BlocBuilder<CommissionPolicyBloc, CommissionPolicyState>(
-                  builder: (context, state) {
-                    if (state.errorMessage != null) {
-                      return Center(
-                        child: UIText(title: 'Lỗi: ${state.errorMessage}'),
-                      );
-                    }
+    return BaseView.bloc(
+      bloc: _bloc,
+      header: const BackTitleHeader(title: 'Chính sách hoa hồng'),
+      body: BlocBuilder<CommissionPolicyBloc, CommissionPolicyState>(
+        builder: (context, state) {
+          if (state.errorMessage != null) {
+            return Center(
+              child: UIText(title: 'Lỗi: ${state.errorMessage}'),
+            );
+          }
 
-                    if (state.faqList != null &&
-                        state.faqList!.data.isNotEmpty) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: UISizes.width.w16,
-                              vertical: UISizes.height.h16,
-                            ),
-                            child: UIRichText(
-                              title:
-                                  'Giới thiệu *Family Health* cho bạn bè và cùng nhau tận hưởng những giây phút thư giãn tại spa với giá ưu đãi. Bạn sẽ nhận được [Số tiền/Phần trăm]% giá trị đơn hàng đầu tiên của người được giới thiệu. Càng giới thiệu, càng tiết kiệm!',
-                              titleColor: UIColors.text,
-                              titleSize: UISizes.font.sp16,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                          Expanded(
-                            child: _buildFaqList(state.faqList!.data),
-                          ),
-                        ],
-                      );
-                    }
-
-                    return const Center(
-                      child: UIText(
-                          title: 'Không có dữ liệu chính sách hoa hồng.'),
-                    );
-                  },
+          if (state.faqList != null && state.faqList!.data.isNotEmpty) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: UISizes.width.w16,
+                    vertical: UISizes.height.h16,
+                  ),
+                  child: UIRichText(
+                    title:
+                        'Giới thiệu *Family Health* cho bạn bè và cùng nhau tận hưởng những giây phút thư giãn tại spa với giá ưu đãi. Bạn sẽ nhận được [Số tiền/Phần trăm]% giá trị đơn hàng đầu tiên của người được giới thiệu. Càng giới thiệu, càng tiết kiệm!',
+                    titleColor: UIColors.title,
+                    titleSize: UISizes.font.sp16,
+                    fontWeight: FontWeight.w400,
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ),
+                Expanded(
+                  child: _buildFaqList(state.faqList!.data),
+                ),
+              ],
+            );
+          }
+
+          return const Center(
+            child: UIText(title: 'Không có dữ liệu chính sách hoa hồng.'),
+          );
+        },
       ),
     );
   }
 
   Widget _buildFaqList(List<FaqModel> faqs) {
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
       itemCount: faqs.length,
       itemBuilder: (context, index) {
         final faq = faqs[index];

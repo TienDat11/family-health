@@ -311,20 +311,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                   context.router.push(const HelpCenterRoute());
                 },
               ),
-              UINavigationLabel.navigate(
-                icon: UISvgs.handMoneySvg,
-                title: context.comissionPolicy,
-                onNavigate: () {
-                  context.router.push(const CommisionPolicyRoute());
-                },
-              ),
-              UINavigationLabel.navigate(
-                icon: UISvgs.commissionPolicySvg,
-                title: context.helpCenter,
-                onNavigate: () {
-                  context.router.push(const HelpCenterRoute());
-                },
-              ),
               UINavigationLabel(
                 icon: UISvgs.logoutSvg,
                 title: context.logout,
@@ -355,12 +341,23 @@ class _ProfileScreenState extends State<ProfileScreen>
               UINavigationLabel.navigate(
                 icon: UISvgs.luckyManagementSvg,
                 title: context.upgradeAccount,
-                onNavigate: () {},
+                onNavigate: () {
+                  context.router.push(const UpgradingAccountRoute());
+                },
+              ),
+              UINavigationLabel.navigate(
+                icon: UISvgs.commissionPolicySvg,
+                title: context.comissionPolicy,
+                onNavigate: () {
+                  context.router.push(const CommisionPolicyRoute());
+                },
               ),
               UINavigationLabel.navigate(
                 icon: UISvgs.commissionPolicySvg,
                 title: context.helpCenter,
-                onNavigate: () {},
+                onNavigate: () {
+                  context.router.push(const HelpCenterRoute());
+                },
               ),
               UINavigationLabel(
                 icon: UISvgs.logoutSvg,

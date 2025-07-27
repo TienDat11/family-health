@@ -35,6 +35,7 @@ import 'package:glasses/domain/usecases/technician_statistics_count_client_useca
 import 'package:glasses/domain/usecases/technician_statistics_count_work_hour_usecases.dart';
 import 'package:glasses/domain/usecases/technician_statistics_country_usecases.dart';
 import 'package:glasses/domain/usecases/technician_statistics_order_usecases.dart';
+import 'package:glasses/domain/usecases/upgrade_account_usecases.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
 import 'package:glasses/domain/usecases/technician_complain_usecases.dart';
 import 'package:glasses/domain/usecases/get_promotion_usecases.dart';
@@ -658,7 +659,25 @@ void setupDomainLocator() {
   domainLocator.registerFactory<GetDetailComplainUseCase>(() {
     return GetDetailComplainUseCase(repository: dataLocator());
   });
-  domainLocator.registerCachedFactory<FaqCommissionPolicyUsecases>(() {
+
+  /// upgrade-account
+  domainLocator.registerFactory<FetchYearlyAccountPackages>(() {
+    return FetchYearlyAccountPackages(repository: dataLocator());
+  });
+
+  domainLocator.registerFactory<FetchMonthlyAccountPackages>(() {
+    return FetchMonthlyAccountPackages(repository: dataLocator());
+  });
+
+  domainLocator.registerFactory<UpgradeAccountPackageUseCase>(() {
+    return UpgradeAccountPackageUseCase(repository: dataLocator());
+  });
+
+  domainLocator.registerFactory<FetchUpgradeAccountTransactionsUseCase>(() {
+    return FetchUpgradeAccountTransactionsUseCase(repository: dataLocator());
+  });
+
+  domainLocator.registerFactory<FaqCommissionPolicyUsecases>(() {
     return FaqCommissionPolicyUsecases(repository: dataLocator());
   });
 }

@@ -47,12 +47,13 @@ class TechnicianHomeBloc
       if (profile.wallet?.model?.toEntity() != null) {
         _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
       }
-      fetchOrders.setParams(OrderStatus.all);
+
       if (profile.id.isNotEmpty) {
         fetchOrders.setId(profile.id);
         fetchReferralCode.setParams(profile.id);
         accumulate = await fetchReferralCode.exec();
       }
+      fetchOrders.setParams(OrderStatus.all);
       List<TechnicianOrderEntity> orders = await fetchOrders.exec();
 
       emit(state.copyWith(
