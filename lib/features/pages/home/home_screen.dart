@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/banner_entity.dart';
 import 'package:glasses/domain/entities/combo_list_entity.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
@@ -15,17 +14,12 @@ import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/pages/home/widgets/banner_slider.dart';
 import 'package:glasses/features/pages/home/widgets/home_nearby_technician_list.dart';
 import 'package:glasses/features/pages/home/widgets/home_package_list.dart';
-import 'package:glasses/features/pages/home/widgets/home_promotion_list.dart';
 import 'package:glasses/features/pages/home/widgets/home_service_list.dart';
-import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
-import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
-import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 mixin HomeScreenInterface {
   void openCartScreen();
@@ -138,7 +132,7 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             );
           },
         ),
-        BlocSelector<HomeBloc, HomeState, List<TechnicianEntity>>(
+        BlocSelector<HomeBloc, HomeState, List<dynamic>>( // sửa selector về List<dynamic>
           selector: (state) => state.technicians,
           builder: (_, technicians) {
             return HomeNearbyTechnicianList(
@@ -163,7 +157,7 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
       ..show();
   }
 
-  void _onTechnicianItemPressed(TechnicianEntity entity) {
+  void _onTechnicianItemPressed(dynamic entity) {
     if (entity.expertiseId != null) {
       context.router.push(TechnicianDetailRoute(
         expertiseId: entity.expertiseId!,

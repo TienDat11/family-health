@@ -347,8 +347,10 @@ class _ProfileScreenState extends State<ProfileScreen>
               ),
               UINavigationLabel.navigate(
                 icon: UISvgs.commissionPolicySvg,
-                title: context.commissionPolicy,
-                onNavigate: () {},
+                title: context.comissionPolicy,
+                onNavigate: () {
+                  context.router.push(const CommisionPolicyRoute());
+                },
               ),
               UINavigationLabel.navigate(
                 icon: UISvgs.commissionPolicySvg,

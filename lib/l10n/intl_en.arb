@@ -640,5 +640,6 @@
   "serviceQuality": "Service quality",
   "paymentProblem": "Payment problem",
   "technicalProblem": "Technical problem",
-  "luckyRotation": "Vòng quay may mắn"
+  "luckyRotation": "Vòng quay may mắn",
+  "comissionPolicy": "Chính sách hoa hồng"
 }

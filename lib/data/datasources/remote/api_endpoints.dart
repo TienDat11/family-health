@@ -23,6 +23,7 @@ class ApiEndpoints {
   static const String services = "/services";
   static const String combos = "/month-combos";
   static const String technicians = "/expertise-technicians";
+  static const String techniciansIncludeDistance = "/expertise-technicians/technician-include-distance";
   static const String userOrders = "/orders/users";
   static const String technicianOrders = "/orders/order-technicians";
   static const String waitPaymentOrders = "/orders/technician";

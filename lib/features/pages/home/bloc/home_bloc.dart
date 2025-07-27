@@ -3,7 +3,6 @@ import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/combo_model.dart';
-import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/requests/service_params.dart';
@@ -18,15 +17,15 @@ import 'package:glasses/domain/usecases/accumulate_usecases.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
-import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/utils/package_utils.dart';
-import 'package:glasses/features/common/fh_wallet_bloc/fh_wallet_bloc.dart';
-import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:glasses/services/location_services.dart';
 
 part 'home_event.dart';
 part 'home_state.dart';
@@ -36,7 +35,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final ProfileGetUseCase fetchProfile;
   final FetchServiceListUseCase fetchPackages;
   final FetchComboListUseCase fetchCombos;
-  final GetTechnicianListUseCase fetchTechnicians;
+  final GetTechnicianListWithDistanceUseCase fetchTechniciansWithDistance;
   final GetReferralCodeUseCase fetchReferralCode;
   final StorageRepository storageRepository;
   final StatelessCheckFavouritePackageUseCase
@@ -50,7 +49,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
     required this.fetchProfile,
     required this.fetchPackages,
     required this.fetchCombos,
-    required this.fetchTechnicians,
+    required this.fetchTechniciansWithDistance,
     required this.fetchReferralCode,
     required this.storageRepository,
     required this.statelessCheckFavouritePackageUseCase,
@@ -75,16 +74,29 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       UserModel? profile;
       AccumulateEntity? accumulate;
       List<BannerEntity> banners = [];
-      List<TechnicianEntity> technicians = [];
+      List<ExpertiseTechnicianDistanceEntity> technicians = [];
       List<ServiceListEntity> packages = [];
       List<ComboListEntity> combos = [];
       AddressEntity? defaultAddress;
+
+      double? currentLat;
+      double? currentLon;
+      final locationService = LocationServices();
+      final hasPermission = await locationService.requestLocationPermission();
+      if (hasPermission) {
+        final position = await Geolocator.getCurrentPosition();
+        currentLat = position.latitude;
+        currentLon = position.longitude;
+      }
 
       if (!storageRepository.getAccessToken().isNullOrEmpty) {
         profile = await fetchProfile.exec();
         fetchReferralCode.setParams(profile.id);
         accumulate = await fetchReferralCode.exec();
-        technicians = await fetchTechnicians.exec();
+        technicians = await fetchTechniciansWithDistance.exec(
+          currentLat: currentLat,
+          currentLon: currentLon,
+        );
         defaultAddress = await getDefaultAddress.exec();
       }
 
@@ -115,7 +127,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       add(CheckPackagesFavoriteStatus(allPackageIds));
 
       final allTechnicianIds = technicians
-          .map((e) => e.expertiseId)
+          .map((e) => e.id)
           .whereType<String>()
           .toSet()
           .toList();

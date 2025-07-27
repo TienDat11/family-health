@@ -10,6 +10,7 @@ import 'package:glasses/domain/usecases/complain_usecases.dart';
 import 'package:glasses/domain/usecases/confirm_payment_users_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/faq_category_usecases.dart';
+import 'package:glasses/domain/usecases/faq_commission_policy_usecases.dart';
 import 'package:glasses/domain/usecases/faq_usecases.dart';
 import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/domain/usecases/fetch_notification_usecases.dart';
@@ -38,7 +39,6 @@ import 'package:glasses/domain/usecases/upgrade_account_usecases.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
 import 'package:glasses/domain/usecases/technician_complain_usecases.dart';
 import 'package:glasses/domain/usecases/get_promotion_usecases.dart';
-import 'package:glasses/domain/repositories/promotion_repository.dart';
 
 final domainLocator = GetIt.instance;
 void setupDomainLocator() {
@@ -270,6 +270,10 @@ void setupDomainLocator() {
     return GetTechnicianListUseCase(
       repository: dataLocator(),
     );
+  });
+
+  domainLocator.registerLazySingleton<GetTechnicianListWithDistanceUseCase>(() {
+    return GetTechnicianListWithDistanceUseCase(repository: dataLocator());
   });
 
   domainLocator.registerFactory<FetchTechnicianUseCase>(() {
@@ -671,5 +675,9 @@ void setupDomainLocator() {
 
   domainLocator.registerFactory<FetchUpgradeAccountTransactionsUseCase>(() {
     return FetchUpgradeAccountTransactionsUseCase(repository: dataLocator());
+  });
+
+  domainLocator.registerFactory<FaqCommissionPolicyUsecases>(() {
+    return FaqCommissionPolicyUsecases(repository: dataLocator());
   });
 }
