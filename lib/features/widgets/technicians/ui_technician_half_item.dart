@@ -8,7 +8,10 @@ class UITechnicianHalfItem extends StatelessWidget {
   final Border? border;
   final Border? selectedBorder;
   final bool isSelected;
-  final TechnicianEntity entity;
+  final dynamic entity; // TechnicianEntity hoặc ExpertiseTechnicianDistanceEntity
+  final double? distance;
+  final String? unit;
+  final bool? isFavorite;
 
   const UITechnicianHalfItem({
     super.key,
@@ -20,17 +23,30 @@ class UITechnicianHalfItem extends StatelessWidget {
     this.onAddFavorite,
     this.onDeleteFavorite,
     required this.entity,
+    this.distance,
+    this.unit,
+    this.isFavorite,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Lấy thông tin từ entity, fallback nếu null
+    final String name = entity is TechnicianEntity
+        ? (entity.name ?? '')
+        : (entity.technician.name ?? '');
+    final String thumbnail = entity is TechnicianEntity
+        ? (entity.thumbnail ?? '')
+        : (entity.technician.thumbnail ?? '');
+    final bool favorite = isFavorite ?? (entity is TechnicianEntity ? (entity.isFavorite ?? false) : false);
+    final double? dist = distance ?? (entity is ExpertiseTechnicianDistanceEntity ? entity.distance : null);
+    final String? distUnit = unit ?? (entity is ExpertiseTechnicianDistanceEntity ? entity.unit : null);
+
     return GestureDetector(
       onTap: () {
         if (onSelectedPressed != null) {
           onSelectedPressed?.call(entity);
           return;
         }
-
         onDetailPressed?.call();
       },
       child: Container(
@@ -54,7 +70,7 @@ class UITechnicianHalfItem extends StatelessWidget {
           Stack(
             children: [
               BorderImage.network(
-                url: entity.thumbnail,
+                url: thumbnail,
                 heightImage: UISizes.height.h100,
                 widthImage: double.infinity,
                 borderRadius: UISizes.square.r12,
@@ -63,7 +79,7 @@ class UITechnicianHalfItem extends StatelessWidget {
                 top: UISizes.square.r4,
                 right: UISizes.square.r4,
                 child: GestureDetector(
-                  onTap: entity.isFavorite ? onDeleteFavorite : onAddFavorite,
+                  onTap: favorite ? onDeleteFavorite : onAddFavorite,
                   child: Container(
                     decoration: BoxDecoration(
                       color: UIColors.white.withOpacity(0.56),
@@ -73,7 +89,7 @@ class UITechnicianHalfItem extends StatelessWidget {
                     width: UISizes.square.r32,
                     padding: EdgeInsets.all(UISizes.square.r6),
                     child: SvgPicture.asset(
-                      entity.isFavorite ? UISvgs.activeHeartSvg : UISvgs.heartSvg,
+                      favorite ? UISvgs.activeHeartSvg : UISvgs.heartSvg,
                     ),
                   ),
                 ),
@@ -87,7 +103,7 @@ class UITechnicianHalfItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UIText(
-                  title: entity.name,
+                  title: name,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp12,
                   titleColor: UIColors.text,
@@ -126,7 +142,9 @@ class UITechnicianHalfItem extends StatelessWidget {
                     ),
                     SizedBox(width: UISizes.width.w8),
                     UIText(
-                      title: "1,1 km",
+                      title: (dist != null && distUnit != null)
+                          ? "${dist.toStringAsFixed(1)} $distUnit"
+                          : "",
                       fontWeight: FontWeight.w500,
                       titleSize: UISizes.font.sp12,
                       titleColor: UIColors.text,

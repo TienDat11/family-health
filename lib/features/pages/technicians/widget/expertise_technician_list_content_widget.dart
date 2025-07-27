@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_entity.dart';
 import 'package:glasses/features/pages/technicians/bloc/technician_list_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -52,7 +53,7 @@ class ExpertiseTechnicianListContentWidget extends StatelessWidget {
     }
 
     final entities = context
-        .select<ExpertiseTechnicianListBloc, List<ExpertiseTechnicianEntity>>(
+        .select<ExpertiseTechnicianListBloc, List<dynamic>>( // sửa selector về List<dynamic>
       (b) => b.state.entities,
     );
 
@@ -77,9 +78,12 @@ class ExpertiseTechnicianListContentWidget extends StatelessWidget {
           itemBuilder: (_, idx) {
             final entity = entities.elementAt(idx);
             return UITechnicianHalfItem(
-              entity: entity.technician,
+              entity: entity,
+              distance: entity is ExpertiseTechnicianDistanceEntity ? entity.distance : null,
+              unit: entity is ExpertiseTechnicianDistanceEntity ? entity.unit : null,
+              isFavorite: null,
               onDetailPressed: () {
-                onItemPressed?.call(entities.elementAt(idx));
+                onItemPressed?.call(entity is ExpertiseTechnicianDistanceEntity ? entity.technician : entity);
               },
               isSelected: false,
             );

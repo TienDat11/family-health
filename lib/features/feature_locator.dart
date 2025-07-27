@@ -86,7 +86,7 @@ void setupFeatureLocator() {
       fetchProfile: domainLocator(),
       fetchPackages: domainLocator(),
       fetchCombos: domainLocator(),
-      fetchTechnicians: domainLocator(),
+      fetchTechniciansWithDistance: domainLocator(),
       fetchReferralCode: domainLocator(),
       storageRepository: dataLocator(),
       statelessCheckFavouritePackageUseCase: domainLocator(),

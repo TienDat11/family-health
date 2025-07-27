@@ -47,7 +47,7 @@ class FavoriteTechnicianList extends StatelessWidget {
     if (entities.isEmpty) {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
-        child: Center(
+        child: const Center(
           child: UIText(title: 'Bạn chưa lưu kỹ thuật viên nào.'),
         ),
       );
@@ -71,6 +71,9 @@ class FavoriteTechnicianList extends StatelessWidget {
                 description: entity.technician.description,
                 isFavorite: true,
               ),
+              distance: null,
+              unit: null,
+              isFavorite: true,
               onDetailPressed: () => onItemPressed?.call(entity),
               isSelected: false,
             ),

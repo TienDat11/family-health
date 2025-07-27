@@ -4,19 +4,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
-import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/domain/entities/expertise_technician_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:geolocator/geolocator.dart';
 
 part 'technician_list_event.dart';
 part 'technician_list_state.dart';
 
 class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
     ExpertiseTechnicianListState> {
-  final FetchExpertiseTechnicianListUseCase fetchExpertiseTechnicians;
+  final GetTechnicianListWithDistanceUseCase fetchExpertiseTechnicians;
 
   ExpertiseTechnicianListBloc({
     required this.fetchExpertiseTechnicians,
@@ -32,8 +33,20 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
   ) async {
     LogUtils.methodIn();
     try {
-      final technicians = await fetchExpertiseTechnicians.exec();
-      final address = LocationServices().getAddress();
+      double? currentLat;
+      double? currentLon;
+      final locationService = LocationServices();
+      final hasPermission = await locationService.requestLocationPermission();
+      if (hasPermission) {
+        final position = await Geolocator.getCurrentPosition();
+        currentLat = position.latitude;
+        currentLon = position.longitude;
+      }
+      final technicians = await fetchExpertiseTechnicians.exec(
+        currentLat: currentLat,
+        currentLon: currentLon,
+      );
+      final address = locationService.getAddress();
       LogUtils.e("address::: $address");
       emit(state.copyWith(
         isInitialLoading: false,
@@ -53,7 +66,19 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
   ) async {
     LogUtils.methodIn();
     try {
-      final technicians = await fetchExpertiseTechnicians.exec();
+      double? currentLat;
+      double? currentLon;
+      final locationService = LocationServices();
+      final hasPermission = await locationService.requestLocationPermission();
+      if (hasPermission) {
+        final position = await Geolocator.getCurrentPosition();
+        currentLat = position.latitude;
+        currentLon = position.longitude;
+      }
+      final technicians = await fetchExpertiseTechnicians.exec(
+        currentLat: currentLat,
+        currentLon: currentLon,
+      );
       emit(state.copyWith(technicians: technicians));
     } catch (e) {
       LogUtils.e(e.toString());

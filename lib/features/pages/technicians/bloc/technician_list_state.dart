@@ -3,9 +3,9 @@ part of 'technician_list_bloc.dart';
 class ExpertiseTechnicianListState extends BaseBlocState {
   final TechnicianMode tabSelected;
   final String? address;
-  final List<ExpertiseTechnicianEntity> technicians;
+  final List<ExpertiseTechnicianDistanceEntity> technicians;
 
-  List<ExpertiseTechnicianEntity> get entities {
+  List<ExpertiseTechnicianDistanceEntity> get entities {
     if (tabSelected == TechnicianMode.nearby) {
       return technicians;
     } else if (tabSelected == TechnicianMode.favorite) {
@@ -33,7 +33,7 @@ class ExpertiseTechnicianListState extends BaseBlocState {
     String? errorMessage,
     String? address,
     TechnicianMode? tabSelected,
-    List<ExpertiseTechnicianEntity>? technicians,
+    List<ExpertiseTechnicianDistanceEntity>? technicians,
   }) {
     return ExpertiseTechnicianListState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,

@@ -4,7 +4,7 @@ class HomeState extends BaseBlocState {
   final List<BannerEntity> banners;
   final List<ServiceListRowEntity> packages;
   final List<ComboListEntity> combos;
-  final List<TechnicianEntity> technicians;
+  final List<ExpertiseTechnicianDistanceEntity> technicians;
   final UserModel? profile;
   final AccumulateEntity? accumulate;
   final Map<String, bool> packageFavoriteStatus;
@@ -29,7 +29,7 @@ class HomeState extends BaseBlocState {
     List<BannerEntity>? banners,
     List<ServiceListRowEntity>? packages,
     List<ComboListEntity>? combos,
-    List<TechnicianEntity>? technicians,
+    List<ExpertiseTechnicianDistanceEntity>? technicians,
     UserModel? profile,
     AccumulateEntity? accumulate,
     bool? isInitialLoading,
