@@ -18,6 +18,7 @@ import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
+import 'package:glasses/domain/entities/upgrade_account_entity.dart';
 import 'package:glasses/domain/entities/user_qr_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
@@ -100,6 +101,8 @@ part 'accumulate_list_filter_dialog.dart';
 part 'complain_success_dialog.dart';
 part 'wait_payment_confirm_dialog.dart';
 part 'user_profile_dialog.dart';
+part 'upgrade_account_confirm_dialog.dart';
+part 'upgrade_account_failure_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;

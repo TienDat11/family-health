@@ -10,6 +10,7 @@ extension TransactionTypeExtension on TransactionType {
       case TransactionType.thanhToanTienMat:
       case TransactionType.thanhToanDonHang:
       case TransactionType.thanhToanTienCoc:
+      case TransactionType.nangCapTaiKhoan:
         return UISvgs.servicePayment;
       case TransactionType.napTienViFH:
       case TransactionType.napTienViHoaHong:

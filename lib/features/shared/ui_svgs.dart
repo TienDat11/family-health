@@ -101,7 +101,6 @@ class UISvgs {
   static const String addMoneyWallet = "assets/svgs/add_money_wallet.svg";
   static const String servicePayment = "assets/svgs/service_payment.svg";
 
-
   static const String feedBack = "assets/svgs/feed_back.svg";
   static const String sync = "assets/svgs/sync.svg";
   static const String complaintSvg = "assets/svgs/support.svg";
@@ -110,4 +109,6 @@ class UISvgs {
   static const String approvalSvg = "assets/svgs/swap.svg";
 
   static const String doneSvg = "assets/svgs/done.svg";
+  static const String diamondSvg = "assets/svgs/diamond.svg";
+  static const String crownSvg = "assets/svgs/crown.svg";
 }

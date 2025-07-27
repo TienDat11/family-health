@@ -95,4 +95,6 @@ class ApiEndpoints {
   static const String luckyNumber = "/lucky-number";
   static const String luckyNumberGifts = "/lucky-number/gifts";
   static const String promotions = "/promotions";
+  static const String upgradeAccount = "/account-upgrade";
+  static const String upgradeAccountPayment = "$upgradeAccount/payment";
 }

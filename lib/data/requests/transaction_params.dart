@@ -14,7 +14,8 @@ enum TransactionType {
   nhanTienHoaHong,
   thanhToanDonHang,
   thanhToanTienCoc,
-  thanhToanTienMat
+  thanhToanTienMat,
+  nangCapTaiKhoan,
 }
 
 class TransactionParams {

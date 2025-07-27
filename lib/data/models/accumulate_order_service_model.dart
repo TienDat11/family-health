@@ -1,6 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:glasses/data/models/order_service_model.dart';
-import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
 
 part 'accumulate_order_service_model.freezed.dart';

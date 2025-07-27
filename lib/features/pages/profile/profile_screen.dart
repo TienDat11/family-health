@@ -341,7 +341,9 @@ class _ProfileScreenState extends State<ProfileScreen>
               UINavigationLabel.navigate(
                 icon: UISvgs.luckyManagementSvg,
                 title: context.upgradeAccount,
-                onNavigate: () {},
+                onNavigate: () {
+                  context.router.push(const UpgradingAccountRoute());
+                },
               ),
               UINavigationLabel.navigate(
                 icon: UISvgs.commissionPolicySvg,
@@ -351,7 +353,9 @@ class _ProfileScreenState extends State<ProfileScreen>
               UINavigationLabel.navigate(
                 icon: UISvgs.commissionPolicySvg,
                 title: context.helpCenter,
-                onNavigate: () {},
+                onNavigate: () {
+                  context.router.push(const HelpCenterRoute());
+                },
               ),
               UINavigationLabel(
                 icon: UISvgs.logoutSvg,

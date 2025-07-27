@@ -28,7 +28,6 @@ class HistoriesTransactionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LogUtils.d("stauts::: $status");
     return GestureDetector(
       // onTap: () => HistoriesTransactionDialog(
       //     time: time,

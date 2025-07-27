@@ -13,6 +13,7 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -45,20 +46,18 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: UIColors.white,
-      body: SafeArea(
+    return BaseView(
+      header: BackTitleHeader(title: context.helpCenterTitle),
+      body: Container(
+        color: UIColors.white,
         child: Column(
           children: [
-            BackTitleHeader(title: context.helpCenterTitle),
-            const SizedBox(height: 12),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: FilterSearchWidget(onFilterPressed: () {}),
-            ),
-            const SizedBox(height: 12),
+            FilterSearchWidget(onFilterPressed: () {}),
             Expanded(
               child: SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).padding.bottom,
+                ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Column(
@@ -114,7 +113,8 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
         BlocBuilder<HelpCenterBloc, HelpCenterState>(
           bloc: _helpCenterBloc,
           builder: (context, state) {
-            if (state.faqCategory.isNotEmpty && state.selectedCategoryId == null) {
+            if (state.faqCategory.isNotEmpty &&
+                state.selectedCategoryId == null) {
               Future.microtask(() {
                 _helpCenterBloc.add(ChangeFaqCategoryEvent(
                   categoryId: state.faqCategory.first.id,
@@ -198,7 +198,8 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                 initiallyExpanded: isExpanded,
                 title: UIText(
                   title: faq.question,
-                  titleColor: isExpanded ? UIColors.primaryColor : UIColors.text,
+                  titleColor:
+                      isExpanded ? UIColors.primaryColor : UIColors.text,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,
                 ),
@@ -245,7 +246,8 @@ class _HelpCenterCards extends StatelessWidget {
               icon: UISvgs.sync,
               label: context.depositWithdrawAction,
               width: cardWidth,
-              onTap: () => context.router.push(const HelpCenterTransactionRoute()),
+              onTap: () =>
+                  context.router.push(const HelpCenterTransactionRoute()),
             ),
             _HelpCenterCard(
               icon: UISvgs.handMoneySvg,
@@ -333,7 +335,9 @@ class _FaqCategoryTabBar extends StatelessWidget {
                 color: isSelected ? UIColors.lightBlue50 : UIColors.white,
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: isSelected ? UIColors.primaryColor : UIColors.enableBorder,
+                  color: isSelected
+                      ? UIColors.primaryColor
+                      : UIColors.enableBorder,
                   width: 1,
                 ),
               ),

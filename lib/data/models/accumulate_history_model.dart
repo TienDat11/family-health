@@ -91,10 +91,10 @@ extension AccumulateHistoryModelExtension on AccumulateHistoryModel {
       orderPackages: List.of(order?["listOrderPackage"] ?? [])
           .map((e) => OrderPackageModel.fromJson(e))
           .toList(),
-      technicianServices: List.of(
-              userEnterCode?.expertiseId?['listServiceTypeTechnician'] ?? [])
-          .map((e) => TechnicianServiceTypeModel.fromJson(e))
-          .toList(),
+      // technicianServices: List.of(
+      //         userEnterCode?.expertiseId?['listServiceTypeTechnician'] ?? [])
+      //     .map((e) => TechnicianServiceTypeModel.fromJson(e))
+      //     .toList(),
       status: status ?? Constants.kEmpty,
       isRegistration: isRegister ?? false,
       isOrdered: isOrder ?? false,

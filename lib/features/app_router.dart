@@ -120,7 +120,9 @@ class AppRouter extends RootStackRouter {
       ),
       AutoRoute(page: ReviewRoute.page, path: '/reviews/:orderId'),
       AutoRoute(page: ComplainRoute.page, path: '/complains/:orderId'),
-      AutoRoute(page: TransactionComplainRoute.page, path: '/transaction-complains/:transactionId'),
+      AutoRoute(
+          page: TransactionComplainRoute.page,
+          path: '/transaction-complains/:transactionId'),
       AutoRoute(page: NotificationRoute.page, path: '/notifications'),
       AutoRoute(
         page: ServiceDetailRoute.page,
@@ -248,19 +250,44 @@ class AppRouter extends RootStackRouter {
       AutoRoute(
           page: HelpCenterTransactionRoute.page,
           path: "/help-center-transaction"),
-      AutoRoute(
-          page: HelpCenterWalletRoute.page,
-          path: "/help-center-wallet"),
+      AutoRoute(page: HelpCenterWalletRoute.page, path: "/help-center-wallet"),
       AutoRoute(
         page: TechnicianNotificationRoute.page,
         path: '/technician-notification',
       ),
       AutoRoute(page: QrScanRoute.page, path: '/qr-scan'),
-      AutoRoute(page: CollaboratorWalletCommissionManagementRoute.page, path: '/collaborator-commission-wallet'),
-      AutoRoute(page: CollaboratorWalletCommissionTransactionRoute.page, path: '/collaborator-commission-transaction'),
-      AutoRoute(page: CollaboratorWalletCommissionWithdrawRoute.page, path: '/collaborator-commission-withdraw'),
-      AutoRoute(page: ComplainDetailRoute.page, path: '/complain-detail/:id'),
-      AutoRoute(page: TechnicianComplainDetailRoute.page, path: '/tech-complain-detail/:id'),
+      AutoRoute(
+        page: CollaboratorWalletCommissionManagementRoute.page,
+        path: '/collaborator-commission-wallet',
+      ),
+      AutoRoute(
+        page: CollaboratorWalletCommissionTransactionRoute.page,
+        path: '/collaborator-commission-transaction',
+      ),
+      AutoRoute(
+        page: CollaboratorWalletCommissionWithdrawRoute.page,
+        path: '/collaborator-commission-withdraw',
+      ),
+      AutoRoute(
+        page: ComplainDetailRoute.page,
+        path: '/complain-detail/:id',
+      ),
+      AutoRoute(
+        page: TechnicianComplainDetailRoute.page,
+        path: '/tech-complain-detail/:id',
+      ),
+      AutoRoute(
+        page: UpgradingAccountRoute.page,
+        path: '/tech-upgrading-account',
+      ),
+      AutoRoute(
+        page: UpgradeAccountSuccessRoute.page,
+        path: '/tech-upgrading-account-success',
+      ),
+      AutoRoute(
+        page: UpgradingAccountHistoriesRoute.page,
+        path: '/tech-upgrading-account-transactions',
+      ),
     ];
   }
 
