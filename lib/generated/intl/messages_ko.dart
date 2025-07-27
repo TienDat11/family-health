@@ -221,6 +221,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "client": MessageLookupByLibrary.simpleMessage("고객"),
         "close": MessageLookupByLibrary.simpleMessage("닫기"),
         "collaborator": MessageLookupByLibrary.simpleMessage("협력자"),
+        "comissionPolicy":
+            MessageLookupByLibrary.simpleMessage("Chính sách hoa hồng"),
         "commissionPolicy": MessageLookupByLibrary.simpleMessage("커미션 정책"),
         "commissionReceived75LNR":
             MessageLookupByLibrary.simpleMessage("커미션 수령 (75% LNR)"),

@@ -27,18 +27,20 @@ class UIRichText extends StatelessWidget {
 
   final String? fontFamily;
 
-  const UIRichText({
-    super.key,
-    required this.title,
-    this.titleColor,
-    this.titleSize,
-    this.fontWeight,
-    this.fontStyle,
-    this.textAlign,
-    this.decoration,
-    this.strutStyle,
-    this.fontFamily,
-  });
+  final String? boldColor;
+
+  const UIRichText(
+      {super.key,
+      required this.title,
+      this.titleColor,
+      this.titleSize,
+      this.fontWeight,
+      this.fontStyle,
+      this.textAlign,
+      this.decoration,
+      this.strutStyle,
+      this.fontFamily,
+      this.boldColor});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +54,12 @@ class UIRichText extends StatelessWidget {
           matchBuilder: (BuildContext context, RegExpMatch? match) {
             return TextSpan(
               text: match?[0]?.replaceAll('*', ''),
-              style: const TextStyle(fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: _parseColor(boldColor) ??
+                    titleColor ??
+                    UIColors.primaryColor,
+              ),
             );
           },
         ),
@@ -67,5 +74,10 @@ class UIRichText extends StatelessWidget {
         height: 4 / 3,
       ),
     );
+  }
+
+  Color _parseColor(String? colorStr) {
+    if (colorStr == null) return UIColors.primaryColor;
+    return Color(int.parse(colorStr.replaceFirst('#', '0xff')));
   }
 }
