@@ -25,3 +25,9 @@ class FilterHistoryTransactionEvent extends HistoryTransactionEvent {
     this.filterTransactionStatus,
   });
 }
+
+class UpdateSearchTermEvent extends HistoryTransactionEvent {
+  final String searchTerm;
+
+  UpdateSearchTermEvent(this.searchTerm);
+}

@@ -14,7 +14,7 @@ class PhoneSearchWidget extends StatelessWidget {
     return Container(
       color: UIColors.white,
       child: UIOutlineSearchBox(
-        onSearch: () {},
+        onSearch: (onSearchTerm) {},
       ),
     );
   }

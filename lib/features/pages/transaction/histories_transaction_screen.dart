@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +39,7 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
     with HistoryTransactionListFilterDelegate {
   late HistoryTransactionBloc _bloc;
   String? pendingTransactionId;
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -53,7 +56,8 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
   }
 
   TransactionEntity? _findTransactionById(String id) {
-    final allTransactions = _bloc.state.monthTransactions.values.expand((e) => e);
+    final allTransactions =
+        _bloc.state.monthTransactions.values.expand((e) => e);
     try {
       return allTransactions.firstWhere((t) => t.code == id || t.id == id);
     } catch (_) {
@@ -61,10 +65,12 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
     }
   }
 
-  void _showTransactionDialog(BuildContext context, TransactionEntity transaction) {
+  void _showTransactionDialog(
+      BuildContext context, TransactionEntity transaction) {
     HistoriesTransactionDialog(
       time: DatetimeUtils.formatDateTime(date: transaction.date),
-      amount: MoneyUtils.getServiceMoney(price: transaction.amount, discount: 0),
+      amount:
+          MoneyUtils.getServiceMoney(price: transaction.amount, discount: 0),
       tradingType: transaction.type is TransactionHistoryType
           ? transaction.type as TransactionHistoryType
           : TransactionHistoryType.withdraw,
@@ -84,6 +90,7 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
         children: <Widget>[
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
+            onSearchChanged: _onSearchChanged,
           ),
           BlocSelector<HistoryTransactionBloc, HistoryTransactionState,
               HistoryTransactionTab>(
@@ -107,7 +114,8 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
               selector: (state) => state.monthTransactions,
               builder: (_, monthTransactions) {
                 if (pendingTransactionId != null) {
-                  final transaction = _findTransactionById(pendingTransactionId!);
+                  final transaction =
+                      _findTransactionById(pendingTransactionId!);
                   if (transaction != null) {
                     WidgetsBinding.instance.addPostFrameCallback((_) {
                       _showTransactionDialog(context, transaction);
@@ -218,5 +226,12 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
       filterTransactionType: selectedType,
       filterTransactionStatus: selectedStatus,
     ));
+  }
+
+  void _onSearchChanged(String searchTerm) {
+    if (_debounce?.isActive ?? false) _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      _bloc.add(UpdateSearchTermEvent(searchTerm));
+    });
   }
 }

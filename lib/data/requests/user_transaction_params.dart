@@ -7,6 +7,7 @@ class UserTransactionParams {
   final TransactionType? type;
   final WalletType? walletType;
   final StatusTransactionHistoryType? status;
+  final String? search;
 
   UserTransactionParams({
     this.type,
@@ -14,6 +15,7 @@ class UserTransactionParams {
     this.startDate,
     this.endDate,
     this.walletType,
+    this.search,
   });
 
   Map<String, dynamic> toJson() {
@@ -23,6 +25,7 @@ class UserTransactionParams {
       'startDate': startDate,
       'endDate': endDate,
       'walletType': walletType?.name,
+      'search': search,
     };
   }
 }

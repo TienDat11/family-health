@@ -1,58 +1,60 @@
 part of 'buttons.dart';
 
 class UIOutlineSearchBox extends StatelessWidget {
-  final VoidCallback? onSearch;
-  final EdgeInsets padding;
+  final ValueChanged<String>? onSearch;
 
   const UIOutlineSearchBox({
     super.key,
     this.onSearch,
-    this.padding = EdgeInsets.zero,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onSearch,
-      child: Container(
-        margin: padding,
-        height: UISizes.height.h48,
-        width: double.infinity,
-        alignment: Alignment.centerLeft,
-        decoration: BoxDecoration(
-          color: UIColors.white,
-          borderRadius: BorderRadius.circular(UISizes.height.h24),
-          border: Border.all(color: UIColors.enableBorder),
-          boxShadow: [
-            BoxShadow(
-              color: UIColors.black.withOpacity(0.04),
-              blurRadius: UISizes.square.r8,
-              spreadRadius: 0,
-            )
-          ],
-        ),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: UISizes.width.w12),
-          child: Wrap(
-            direction: Axis.horizontal,
-            spacing: UISizes.width.w8,
-            children: [
-              SvgPicture.asset(
-                UISvgs.searchSvg,
-                height: UISizes.square.r20,
-                width: UISizes.square.r20,
-              ),
-              UIText(
-                title: context.search,
-                fontStyle: FontStyle.italic,
-                titleColor: UIColors.hint,
-                titleSize: UISizes.font.sp14,
-                fontWeight: FontWeight.w300,
-              )
-            ],
+    return Container(
+      height: UISizes.height.h48,
+      width: double.infinity,
+      alignment: Alignment.centerLeft,
+      decoration: BoxDecoration(
+        color: UIColors.white,
+        borderRadius: BorderRadius.circular(UISizes.height.h24),
+        border: Border.all(color: UIColors.enableBorder),
+        boxShadow: [
+          BoxShadow(
+            color: UIColors.black.withOpacity(0.04),
+            blurRadius: UISizes.square.r8,
+            spreadRadius: 0,
+          )
+        ],
+      ),
+      child: TextField(
+        onChanged: onSearch,
+        textAlignVertical: TextAlignVertical.center,
+        decoration: InputDecoration(
+          isDense: true,
+          contentPadding: EdgeInsets.zero,
+          hintText: context.search,
+          hintStyle: TextStyle(
+            fontStyle: FontStyle.italic,
+            color: UIColors.hint,
+            fontSize: UISizes.font.sp14,
+            fontWeight: FontWeight.w300,
           ),
+          prefixIcon: Padding(
+            padding: EdgeInsetsDirectional.only(start: UISizes.width.w12, end: UISizes.width.w8),
+            child: SvgPicture.asset(
+              UISvgs.searchSvg,
+              height: UISizes.square.r20,
+              width: UISizes.square.r20,
+            ),
+          ),
+          prefixIconConstraints: BoxConstraints(
+            minWidth: UISizes.square.r20,
+            minHeight: UISizes.height.h48,
+          ),
+          border: InputBorder.none,
         ),
       ),
     );
   }
 }
+

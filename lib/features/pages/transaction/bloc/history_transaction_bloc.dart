@@ -21,6 +21,7 @@ class HistoryTransactionBloc
     on<InitialHistoryTransactionEvent>(_onInitialHistoryTransaction);
     on<TransactionTabChangedEvent>(_onTransactionTabChanged);
     on<FilterHistoryTransactionEvent>(_onFilterHistoryTransaction);
+    on<UpdateSearchTermEvent>(_onUpdateSearchTerm);
   }
 
   FutureOr<void> _onInitialHistoryTransaction(
@@ -129,5 +130,31 @@ class HistoryTransactionBloc
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onUpdateSearchTerm(
+    UpdateSearchTermEvent event,
+    Emitter<HistoryTransactionState> emit,
+  ) async {
+    try {
+      emit(state.copyWith(isLoading: true));
+      fetchHistoryTransactions.setParams(UserTransactionParams(
+        startDate: state.filterDateState,
+        endDate: state.filterDateEnd,
+        type: state.filterTransactionType,
+        status: state.filterTransactionStatus,
+        search: event.searchTerm,
+      ));
+      List<TransactionEntity> transactions =
+          await fetchHistoryTransactions.exec();
+      emit(state.copyWith(
+        isLoading: false,
+        searchTerm: event.searchTerm,
+        transactions: transactions,
+      ));
+    } catch (e) {
+      LogUtils.e(e.toString());
+      emit(state.copyWith(isLoading: false));
+    }
   }
 }
