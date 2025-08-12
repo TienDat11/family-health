@@ -39,33 +39,4 @@ class FilterSearchWidget extends StatelessWidget {
       ),
     );
   }
-
-  Future<String?> _showSearchDialog(BuildContext context) async {
-    final controller = TextEditingController();
-    return showDialog<String>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text(context.search),
-          content: TextField(
-            controller: controller,
-            decoration: InputDecoration(
-              hintText: context.search,
-              border: OutlineInputBorder(),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text("Cancel"),
-            ),
-            ElevatedButton(
-              onPressed: () => Navigator.pop(context, controller.text),
-              child: const Text("Search"),
-            ),
-          ],
-        );
-      },
-    );
-  }
 }

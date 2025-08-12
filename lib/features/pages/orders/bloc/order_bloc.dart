@@ -30,6 +30,7 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
     on<RefreshOrderListEvent>(_onRefreshOrderList);
     on<ChangedOrderStatusEvent>(_onChangedOrderStatus);
     on<CancelOrderStatusEvent>(_onCancelOrder);
+    on<SearchOrderEvent>(_onSearchOrder);
   }
 
   FutureOr<void> _onInitializeOrder(
@@ -38,6 +39,7 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   ) async {
     LogUtils.methodIn();
     try {
+      fetchOrders.setSearch(null);
       List<List<OrderEntity>> orders = await Future.wait([
         ...OrderStatus.values.where((e) => e != OrderStatus.complain).map((e) {
           fetchOrders.setParams(e);
@@ -47,11 +49,14 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
 
       Map<OrderStatus, List<OrderEntity>> mapEntities = {};
 
-      for (var i = 0; i < OrderStatus.values.where((e) => e != OrderStatus.complain).length; i++) {
-        mapEntities[OrderStatus.values.where((e) => e != OrderStatus.complain).elementAt(i)] = List.unmodifiable(orders[i]);
+      for (var i = 0;
+          i < OrderStatus.values.where((e) => e != OrderStatus.complain).length;
+          i++) {
+        mapEntities[OrderStatus.values
+            .where((e) => e != OrderStatus.complain)
+            .elementAt(i)] = List.unmodifiable(orders[i]);
       }
 
-      // Fetch complains for complain status
       List<TechnicianComplainEntity> complains = await getOrderComplains.exec();
       Map<OrderStatus, List<TechnicianComplainEntity>> mapComplainEntities = {
         OrderStatus.complain: List.unmodifiable(complains),
@@ -77,12 +82,13 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
     LogUtils.methodIn();
     try {
       if (state.isComplainTab) {
-        List<TechnicianComplainEntity> complains = await getOrderComplains.exec();
+        List<TechnicianComplainEntity> complains =
+            await getOrderComplains.exec();
         emit(state.copyWith(complainEntities: complains));
       } else {
-      fetchOrders.setParams(state.tabSelected);
-      List<OrderEntity> orders = await fetchOrders.exec();
-      emit(state.copyWith(entities: orders));
+        fetchOrders.setParams(state.tabSelected);
+        List<OrderEntity> orders = await fetchOrders.exec();
+        emit(state.copyWith(entities: orders));
       }
     } catch (e) {
       LogUtils.e(e.toString());
@@ -95,12 +101,15 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
     Emitter<OrderState> emit,
   ) async {
     LogUtils.methodIn();
+    fetchOrders.setSearch(null);
     if (event.status == OrderStatus.complain) {
       if (state.mapComplainEntities[event.status] == null ||
           state.mapComplainEntities[event.status]!.isEmpty) {
         try {
-          List<TechnicianComplainEntity> complains = await getOrderComplains.exec();
-          emit(state.copyWith(complainEntities: complains, tabSelected: event.status));
+          List<TechnicianComplainEntity> complains =
+              await getOrderComplains.exec();
+          emit(state.copyWith(
+              complainEntities: complains, tabSelected: event.status));
         } catch (e) {
           LogUtils.e(e.toString());
           emit(state.copyWith(tabSelected: event.status));
@@ -109,18 +118,18 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
         emit(state.copyWith(tabSelected: event.status));
       }
     } else {
-    if (state.mapEntities[event.status] == null ||
-        state.mapEntities[event.status]!.isEmpty) {
-      try {
-        fetchOrders.setParams(event.status);
-        List<OrderEntity> orders = await fetchOrders.exec();
-        emit(state.copyWith(entities: orders, tabSelected: event.status));
-      } catch (e) {
-        LogUtils.e(e.toString());
+      if (state.mapEntities[event.status] == null ||
+          state.mapEntities[event.status]!.isEmpty) {
+        try {
+          fetchOrders.setParams(event.status);
+          List<OrderEntity> orders = await fetchOrders.exec();
+          emit(state.copyWith(entities: orders, tabSelected: event.status));
+        } catch (e) {
+          LogUtils.e(e.toString());
+          emit(state.copyWith(tabSelected: event.status));
+        }
+      } else {
         emit(state.copyWith(tabSelected: event.status));
-      }
-    } else {
-      emit(state.copyWith(tabSelected: event.status));
       }
     }
     LogUtils.methodOut();
@@ -149,8 +158,12 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
 
       Map<OrderStatus, List<OrderEntity>> mapEntities = {};
 
-      for (var i = 0; i < OrderStatus.values.where((e) => e != OrderStatus.complain).length; i++) {
-        mapEntities[OrderStatus.values.where((e) => e != OrderStatus.complain).elementAt(i)] = List.unmodifiable(orders[i]);
+      for (var i = 0;
+          i < OrderStatus.values.where((e) => e != OrderStatus.complain).length;
+          i++) {
+        mapEntities[OrderStatus.values
+            .where((e) => e != OrderStatus.complain)
+            .elementAt(i)] = List.unmodifiable(orders[i]);
       }
 
       // Refresh complains
@@ -169,6 +182,32 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
       LogUtils.e(e.toString());
       event.onFailure?.call();
       emit(state.copyWith(isInitialLoading: false));
+    }
+  }
+
+  FutureOr<void> _onSearchOrder(
+    SearchOrderEvent event,
+    Emitter<OrderState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isLoading: true));
+
+      if (state.isComplainTab) {
+        emit(state.copyWith(isLoading: false));
+        return;
+      }
+
+      fetchOrders.setParams(state.tabSelected);
+      fetchOrders.setSearch(event.search);
+      List<OrderEntity> orders = await fetchOrders.exec();
+
+      emit(state.copyWith(entities: orders));
+    } catch (e) {
+      LogUtils.e(e.toString());
+    } finally {
+      emit(state.copyWith(isLoading: false));
+      LogUtils.methodOut();
     }
   }
 }
