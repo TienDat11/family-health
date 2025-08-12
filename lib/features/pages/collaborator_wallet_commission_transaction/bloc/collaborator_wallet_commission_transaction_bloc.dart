@@ -54,7 +54,6 @@ class CollaboratorWalletCommissionTransactionBloc extends BaseBloc<CollaboratorW
       emit(state.copyWith(currentTab: event.currentTab));
       emit(state.copyWith(isLoading: true));
       emit(state.clearFilter());
-      // TODO: Copy logic tab change nếu cần
       List<TransactionEntity> transactions = await fetchTransactions.exec();
       emit(state.copyWith(
         transactions: transactions,

@@ -1,16 +1,33 @@
 part of 'buttons.dart';
 
-class UIOutlineSearchBox extends StatelessWidget {
-  final ValueChanged<String>? onSearch;
+class UIOutlineSearchBox extends StatefulWidget {
+  final void Function(String value)? onSearch;
+  final EdgeInsets padding;
 
   const UIOutlineSearchBox({
     super.key,
     this.onSearch,
+    this.padding = EdgeInsets.zero,
   });
+
+  @override
+  State<UIOutlineSearchBox> createState() => _UIOutlineSearchBoxState();
+}
+
+class _UIOutlineSearchBoxState extends State<UIOutlineSearchBox> {
+  final TextEditingController _controller = TextEditingController();
+
+  void _handleSearch() {
+    final text = _controller.text.trim();
+    if (text.isNotEmpty) {
+      widget.onSearch?.call(text);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: widget.padding,
       height: UISizes.height.h48,
       width: double.infinity,
       alignment: Alignment.centerLeft,
@@ -26,35 +43,36 @@ class UIOutlineSearchBox extends StatelessWidget {
           )
         ],
       ),
-      child: TextField(
-        onChanged: onSearch,
-        textAlignVertical: TextAlignVertical.center,
-        decoration: InputDecoration(
-          isDense: true,
-          contentPadding: EdgeInsets.zero,
-          hintText: context.search,
-          hintStyle: TextStyle(
-            fontStyle: FontStyle.italic,
-            color: UIColors.hint,
-            fontSize: UISizes.font.sp14,
-            fontWeight: FontWeight.w300,
-          ),
-          prefixIcon: Padding(
-            padding: EdgeInsetsDirectional.only(start: UISizes.width.w12, end: UISizes.width.w8),
-            child: SvgPicture.asset(
-              UISvgs.searchSvg,
-              height: UISizes.square.r20,
-              width: UISizes.square.r20,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: UISizes.width.w12),
+        child: Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _controller,
+                decoration: InputDecoration(
+                  border: InputBorder.none,
+                  hintText: context.search,
+                  isDense: true,
+                  hintStyle: const TextStyle(
+                    fontStyle: FontStyle.italic,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+                onSubmitted: (_) => _handleSearch(),
+              ),
             ),
-          ),
-          prefixIconConstraints: BoxConstraints(
-            minWidth: UISizes.square.r20,
-            minHeight: UISizes.height.h48,
-          ),
-          border: InputBorder.none,
+            GestureDetector(
+              onTap: _handleSearch,
+              child: SvgPicture.asset(
+                UISvgs.searchSvg,
+                height: UISizes.square.r20,
+                width: UISizes.square.r20,
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
-

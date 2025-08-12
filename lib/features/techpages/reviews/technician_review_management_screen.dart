@@ -258,7 +258,6 @@ class _TechnicianReviewManagementScreenState
                             children: [
                               Expanded(
                                 child: UIOutlineSearchBox(
-                                  onSearch: (onSearchTerm) {},
                                 ),
                               ),
                               SizedBox(width: UISizes.width.w12),

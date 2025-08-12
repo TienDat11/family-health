@@ -21,7 +21,7 @@ class HistoryTransactionBloc
     on<InitialHistoryTransactionEvent>(_onInitialHistoryTransaction);
     on<TransactionTabChangedEvent>(_onTransactionTabChanged);
     on<FilterHistoryTransactionEvent>(_onFilterHistoryTransaction);
-    on<UpdateSearchTermEvent>(_onUpdateSearchTerm);
+    on<PerformSearchEvent>(_onPerformSearch);
   }
 
   FutureOr<void> _onInitialHistoryTransaction(
@@ -132,8 +132,8 @@ class HistoryTransactionBloc
     LogUtils.methodOut();
   }
 
-  FutureOr<void> _onUpdateSearchTerm(
-    UpdateSearchTermEvent event,
+  FutureOr<void> _onPerformSearch(
+    PerformSearchEvent event,
     Emitter<HistoryTransactionState> emit,
   ) async {
     try {
@@ -145,8 +145,7 @@ class HistoryTransactionBloc
         status: state.filterTransactionStatus,
         search: event.searchTerm,
       ));
-      List<TransactionEntity> transactions =
-          await fetchHistoryTransactions.exec();
+      final transactions = await fetchHistoryTransactions.exec();
       emit(state.copyWith(
         isLoading: false,
         searchTerm: event.searchTerm,

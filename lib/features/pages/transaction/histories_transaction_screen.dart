@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -39,7 +37,6 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
     with HistoryTransactionListFilterDelegate {
   late HistoryTransactionBloc _bloc;
   String? pendingTransactionId;
-  Timer? _debounce;
 
   @override
   void initState() {
@@ -90,7 +87,9 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
         children: <Widget>[
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
-            onSearchChanged: _onSearchChanged,
+            onSearchPressed: (term) {
+              _bloc.add(PerformSearchEvent(term));
+            },
           ),
           BlocSelector<HistoryTransactionBloc, HistoryTransactionState,
               HistoryTransactionTab>(
@@ -226,12 +225,5 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
       filterTransactionType: selectedType,
       filterTransactionStatus: selectedStatus,
     ));
-  }
-
-  void _onSearchChanged(String searchTerm) {
-    if (_debounce?.isActive ?? false) _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 500), () {
-      _bloc.add(UpdateSearchTermEvent(searchTerm));
-    });
   }
 }

@@ -26,8 +26,8 @@ class FilterHistoryTransactionEvent extends HistoryTransactionEvent {
   });
 }
 
-class UpdateSearchTermEvent extends HistoryTransactionEvent {
+class PerformSearchEvent extends HistoryTransactionEvent {
   final String searchTerm;
-
-  UpdateSearchTermEvent(this.searchTerm);
+  PerformSearchEvent(this.searchTerm);
 }
+

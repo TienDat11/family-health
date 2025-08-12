@@ -51,6 +51,9 @@ class _WalletCommissionTransactionScreenState
         children: <Widget>[
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
+            onSearchPressed: (value) {
+              _bloc.add(PerformSearchEvent(value));
+            },
           ),
           BlocSelector<
               WalletCommissionTransactionBloc,
