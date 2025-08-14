@@ -8,5 +8,6 @@ abstract class ExpertiseTechnicianRepository {
   Future<ExpertiseTechnicianDistanceResponseModel> fetchExpertiseTechniciansWithDistance({
     double? currentLat,
     double? currentLon,
+    String? search,
   });
 }
