@@ -194,7 +194,9 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
       emit(state.copyWith(isLoading: true));
 
       if (state.isComplainTab) {
-        emit(state.copyWith(isLoading: false));
+        getOrderComplains.setSearch(event.search);
+        final complains = await getOrderComplains.exec();
+        emit(state.copyWith(complainEntities: complains));
         return;
       }
 

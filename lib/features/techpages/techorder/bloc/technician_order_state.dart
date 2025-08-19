@@ -5,6 +5,7 @@ class TechnicianOrderState extends BaseBlocState {
   final Map<OrderStatus, List<TechnicianOrderEntity>> mapEntities;
 
   final Map<OrderStatus, bool> hasReachedEndMap;
+  final String? search;
 
   List<TechnicianOrderEntity> get entities {
     return mapEntities[tabSelected] ?? [];
@@ -17,6 +18,7 @@ class TechnicianOrderState extends BaseBlocState {
     this.tabSelected = OrderStatus.all,
     this.mapEntities = const {},
     this.hasReachedEndMap = const {},
+    this.search
   });
 
   factory TechnicianOrderState.initialize() {
@@ -43,6 +45,7 @@ class TechnicianOrderState extends BaseBlocState {
     OrderStatus? tabSelected,
     List<TechnicianOrderEntity>? entities,
     bool? hasReachedEnd,
+    String? search,
   }) {
     Map<OrderStatus, bool> newReachEndMap = Map.of(hasReachedEndMap);
     Map<OrderStatus, List<TechnicianOrderEntity>> newEntities =
@@ -62,6 +65,7 @@ class TechnicianOrderState extends BaseBlocState {
       tabSelected: tabSelected ?? this.tabSelected,
       mapEntities: newEntities,
       hasReachedEndMap: newReachEndMap,
+      search: search ?? this.search,
     );
   }
 }

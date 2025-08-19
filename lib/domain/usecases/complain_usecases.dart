@@ -29,9 +29,15 @@ class GetOrderComplainsUseCase extends UseCase<List<TechnicianComplainEntity>> {
 
   GetOrderComplainsUseCase({required this.repository});
 
+  String? _search;
+
+  void setSearch(String? search) {
+    _search = search;
+  }
+
   @override
   Future<List<TechnicianComplainEntity>> exec() async {
-    return await repository.getOrderComplains();
+    return await repository.getOrderComplains(_search);
   }
 }
 

@@ -16,9 +16,9 @@ class TechnicianComplainBloc
     required GetTechnicianComplainsUseCase getTechnicianComplainsUseCase,
   })  : _getTechnicianComplainsUseCase = getTechnicianComplainsUseCase,
         super(TechnicianComplainState.initialize()) {
-    
     on<OnInitializeTechnicianComplains>(_onInitializeTechnicianComplains);
     on<FetchTechnicianComplains>(_onFetchTechnicianComplains);
+    on<TechnicianComplainSearchEvent>(_onTechnicianSearchComplains);
   }
 
   Future<void> _onInitializeTechnicianComplains(
@@ -26,6 +26,7 @@ class TechnicianComplainBloc
     Emitter<TechnicianComplainState> emit,
   ) async {
     emit(state.copyWith(isInitialLoading: true));
+    _getTechnicianComplainsUseCase.setSearch(null);
     await _fetchTechnicianComplains(emit);
   }
 
@@ -36,12 +37,12 @@ class TechnicianComplainBloc
     await _fetchTechnicianComplains(emit);
   }
 
-  Future<void> _fetchTechnicianComplains(Emitter<TechnicianComplainState> emit) async {
+  Future<void> _fetchTechnicianComplains(
+      Emitter<TechnicianComplainState> emit) async {
     try {
       emit(state.copyWith(isLoading: true, hasError: false));
-      
       final complains = await _getTechnicianComplainsUseCase.exec();
-      
+
       emit(state.copyWith(
         complains: complains,
         isLoading: false,
@@ -53,6 +54,39 @@ class TechnicianComplainBloc
         errorMessage: e.toString(),
         isLoading: false,
         isInitialLoading: false,
+        hasError: true,
+      ));
+    }
+  }
+
+  Future<void> _onTechnicianSearchComplains(
+    TechnicianComplainSearchEvent event,
+    Emitter<TechnicianComplainState> emit,
+  ) async {
+    final String keyword = (event.search ?? '').trim();
+
+    if (keyword == (state.search ?? '').trim()) {
+      return;
+    }
+    emit(
+        state.copyWith(isLoading: true, hasError: false, search: event.search));
+
+    try {
+      _getTechnicianComplainsUseCase.setSearch(
+        keyword.isEmpty ? null : keyword,
+      );
+
+      final results = await _getTechnicianComplainsUseCase.exec();
+
+      emit(state.copyWith(
+        complains: results,
+        isLoading: false,
+        hasError: false,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        errorMessage: e.toString(),
+        isLoading: false,
         hasError: true,
       ));
     }

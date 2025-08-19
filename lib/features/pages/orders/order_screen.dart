@@ -78,7 +78,6 @@ class _OrderScreenState extends State<OrderScreen>
   }
 
   void onCancelPressed(OrderEntity entity) {
-    //dig log quản lý đơn hàng "huỷ đơn"
     OrderCancelFormDialog(entity: entity)
       ..initialize(context: context)
       ..delegate = this

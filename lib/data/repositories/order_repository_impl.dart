@@ -83,12 +83,17 @@ class OrderRepositoryImpl extends OrderRepository {
   Future<ApiListResponse<TechnicianOrderModel>> getStatusTechnicianOrders({
     required String id,
     required OrderStatus status,
+    String? search,
   }) async {
     Map<String, dynamic> queryParameters = {};
     queryParameters['technicianId'] = id;
     if (status != OrderStatus.all) {
       queryParameters['technicianStatus'] = status.value;
     }
+    if (search != null && search.isNotEmpty) {
+      queryParameters['search'] = search;
+    }
+
     LogUtils.d("msg: $queryParameters");
     Response response = await client.get(
       ApiEndpoints.technicianOrders,

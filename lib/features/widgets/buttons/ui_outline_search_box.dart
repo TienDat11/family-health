@@ -17,6 +17,12 @@ class UIOutlineSearchBox extends StatefulWidget {
 class _UIOutlineSearchBoxState extends State<UIOutlineSearchBox> {
   final TextEditingController _controller = TextEditingController();
 
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   void _handleSearch() {
     final text = _controller.text.trim();
     if (text.isNotEmpty) {

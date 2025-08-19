@@ -51,7 +51,11 @@ class _TechnicianComplainManagementScreenState
       body: Container(
         child: Column(
           children: [
-            FilterSearchWidget(),
+            FilterSearchWidget(
+              onSearchPressed: (search) {
+                _bloc.add(TechnicianComplainSearchEvent(search: search));
+              },
+            ),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(UISizes.width.w16, 0,
@@ -59,12 +63,6 @@ class _TechnicianComplainManagementScreenState
                 child: BlocBuilder<TechnicianComplainBloc,
                     TechnicianComplainState>(
                   builder: (context, state) {
-                    if (state.isInitialLoading) {
-                      return Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    }
-
                     if (state.hasError) {
                       return Center(
                         child: Column(
@@ -80,7 +78,7 @@ class _TechnicianComplainManagementScreenState
                               onPressed: () {
                                 _bloc.add(FetchTechnicianComplains());
                               },
-                              child: UIText(title: 'Thử lại'),
+                              child: const UIText(title: 'Thử lại'),
                             ),
                           ],
                         ),
@@ -108,7 +106,8 @@ class _TechnicianComplainManagementScreenState
                         return TechnicianComplainItemWidget(
                           complain: complain,
                           onDetail: () {
-                            context.router.push(TechnicianComplainDetailRoute(complainId: complain.id));
+                            context.router.push(TechnicianComplainDetailRoute(
+                                complainId: complain.id));
                           },
                         );
                       },

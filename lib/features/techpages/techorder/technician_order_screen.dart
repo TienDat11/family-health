@@ -46,9 +46,13 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
       header: TitleHeader(title: context.orderManagement),
       body: Column(
         children: [
+
           SizedBox(height: UISizes.height.h8),
           FilterSearchWidget(
             onFilterPressed: onTechnicianFilterPressed,
+            onSearchPressed: (value) {
+              _bloc.add(TechnicianOrderSearchEvent(search: value));
+            },
           ),
           BlocSelector<TechnicianOrderBloc, TechnicianOrderState, OrderStatus>(
             selector: (state) => state.tabSelected,

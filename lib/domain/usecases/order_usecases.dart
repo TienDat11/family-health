@@ -44,6 +44,7 @@ class FetchTechnicianOrderListUseCase
 
   late OrderStatus status;
   late String technicianId;
+  String? search;
 
   @override
   Future<List<TechnicianOrderEntity>> exec() async {
@@ -51,8 +52,13 @@ class FetchTechnicianOrderListUseCase
         await repository.getStatusTechnicianOrders(
       id: technicianId,
       status: status,
+      search: search,
     );
     return response.items.map((e) => e.toListEntity()).toList();
+  }
+
+  void setSearch(String? search) {
+    this.search = search;
   }
 
   void setId(String id) {

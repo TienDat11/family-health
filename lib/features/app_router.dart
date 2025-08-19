@@ -93,6 +93,7 @@ class AppRouter extends RootStackRouter {
       AutoRoute(
         page: HistoriesTransactionRoute.page,
         path: '/histories-transaction',
+        maintainState: false,
       ),
       AutoRoute(page: AccumulatedPointRoute.page, path: '/accumulates'),
       AutoRoute(
@@ -102,8 +103,16 @@ class AppRouter extends RootStackRouter {
           AutoRoute(page: TechnicianHomeRoute.page, path: 'technician_home'),
           AutoRoute(page: HomeRoute.page, path: 'home'),
           AutoRoute(page: ServiceListRoute.page, path: 'services/:type'),
-          AutoRoute(page: TechnicianOrderRoute.page, path: 'technician_orders'),
-          AutoRoute(page: OrderRoute.page, path: 'orders'),
+          AutoRoute(
+            page: TechnicianOrderRoute.page,
+            path: 'technician_orders',
+            maintainState: false,
+          ),
+          AutoRoute(
+            page: OrderRoute.page,
+            path: 'orders',
+            maintainState: false,
+          ),
           AutoRoute(page: ChatRoute.page, path: 'chats'),
           AutoRoute(page: ProfileRoute.page, path: 'profile'),
         ],

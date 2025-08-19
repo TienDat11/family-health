@@ -35,6 +35,7 @@ class TechnicianOrderBloc
     on<OnConfirmOrderRequestEvent>(_onConfirmOrderRequest);
     on<OnCancelOrderRequestEvent>(_onCancelOrderRequest);
     on<OnUpdateOrderRequestEvent>(_onUpdateOrderRequest);
+    on<TechnicianOrderSearchEvent>(_onTechnicianOrderSearch);
   }
 
   FutureOr<void> _onInitializeOrder(
@@ -42,6 +43,7 @@ class TechnicianOrderBloc
     Emitter<TechnicianOrderState> emit,
   ) async {
     LogUtils.methodIn();
+    fetchOrders.setSearch(null);
     try {
       List<List<TechnicianOrderEntity>> orders = await Future.wait([
         ...OrderStatus.values.map((e) {
@@ -75,6 +77,7 @@ class TechnicianOrderBloc
   ) async {
     LogUtils.methodIn();
     try {
+      fetchOrders.setSearch(null);
       fetchOrders.setParams(state.tabSelected);
       final String? profileId = storage.getProfileId();
       if (!profileId.isNullOrEmpty) {
@@ -92,6 +95,7 @@ class TechnicianOrderBloc
     required Emitter<TechnicianOrderState> emit,
   }) async {
     LogUtils.methodIn();
+    fetchOrders.setSearch(null);
     try {
       List<List<TechnicianOrderEntity>> orders = await Future.wait([
         ...OrderStatus.values.map((e) {
@@ -124,6 +128,7 @@ class TechnicianOrderBloc
     Emitter<TechnicianOrderState> emit,
   ) async {
     LogUtils.methodIn();
+    fetchOrders.setSearch(null);
     try {
       emit(state.copyWith(isLoading: true));
       confirmOrder.setParams(event.entity);
@@ -143,6 +148,7 @@ class TechnicianOrderBloc
     LogUtils.methodIn();
     try {
       emit(state.copyWith(isLoading: true));
+      fetchOrders.setSearch(null);
       // updateOrder.setParams(event.entity);
       updateOrder.setTechnicianOrderStatus(event.status);
       await updateOrder.exec();
@@ -159,6 +165,7 @@ class TechnicianOrderBloc
     Emitter<TechnicianOrderState> emit,
   ) async {
     LogUtils.methodIn();
+    fetchOrders.setSearch(null);
     try {
       emit(state.copyWith(isLoading: true));
       // cancelOrder.setParams();
@@ -176,6 +183,7 @@ class TechnicianOrderBloc
     Emitter<TechnicianOrderState> emit,
   ) async {
     LogUtils.methodIn();
+    fetchOrders.setSearch(null);
     emit(state.copyWith(tabSelected: event.status));
     if (state.mapEntities[event.status] == null ||
         state.mapEntities[event.status]!.isEmpty) {
@@ -192,5 +200,39 @@ class TechnicianOrderBloc
       }
     }
     LogUtils.methodOut();
+  }
+
+  Future<void> _onTechnicianOrderSearch(
+    TechnicianOrderSearchEvent event,
+    Emitter<TechnicianOrderState> emit,
+  ) async {
+    final keyword = (event.search)?.trim();
+
+    if (keyword == (state.search ?? '').trim()) {
+      return;
+    }
+
+    emit(state.copyWith(
+      isLoading: true,
+      search: keyword!.isEmpty ? null : keyword,
+    ));
+
+    try {
+      fetchOrders.setParams(state.tabSelected);
+
+      fetchOrders.setSearch(keyword.isEmpty ? null : keyword);
+
+      final results = await fetchOrders.exec();
+
+      emit(state.copyWith(
+        entities: results,
+        isLoading: false,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        errorMessage: e.toString(),
+        isLoading: false,
+      ));
+    }
   }
 }
