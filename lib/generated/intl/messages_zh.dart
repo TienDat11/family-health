@@ -470,6 +470,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "invalidPassword": MessageLookupByLibrary.simpleMessage(
             "密码必须至少包含 8 个字符，包括大写字母、数字和特殊字符。"),
         "invalidPhone": MessageLookupByLibrary.simpleMessage("无效的电话号码，请重新输入。"),
+        "invalidUsername": MessageLookupByLibrary.simpleMessage(
+            "Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại"),
         "inviteSuccessful": MessageLookupByLibrary.simpleMessage("邀请成功"),
         "invoiceManagementGuide_step1": MessageLookupByLibrary.simpleMessage(
             "Bước 1: Vào mục *Ví Hoa Hồng* trên tài khoản."),
@@ -630,6 +632,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneNumber": MessageLookupByLibrary.simpleMessage("电话号码"),
         "phoneNumberAlreadyRegisteredPleaseEnterAnother":
             MessageLookupByLibrary.simpleMessage("此电话号码已注册。\n请输入另一个号码！"),
+        "phoneNumberEmail":
+            MessageLookupByLibrary.simpleMessage("Số điện thoại/Email"),
         "pleaseAddIDCardImage":
             MessageLookupByLibrary.simpleMessage("请添加身份证照片。"),
         "pleaseAddSelfImage": MessageLookupByLibrary.simpleMessage("请添加个人照片。"),

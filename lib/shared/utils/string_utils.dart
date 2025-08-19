@@ -62,4 +62,9 @@ extension StringExtension on String? {
     if (isNullOrEmpty) return this;
     return this![0].toUpperCase() + this!.substring(1).toLowerCase();
   }
+
+  bool get isValidUsername {
+    if (this == null || this!.isEmpty) return false;
+    return this!.isValidEmail || this!.isValidPhoneNumber;
+  }
 }

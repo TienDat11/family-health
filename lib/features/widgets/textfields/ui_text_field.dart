@@ -8,6 +8,9 @@ class UITextField extends StatefulWidget {
   final String? errorMessage;
   final bool enabled;
   final int? maxLines;
+  final FocusNode? focusNode;
+  final bool validateOnChange;
+  final bool clearErrorOnFocus;
 
   const UITextField({
     super.key,
@@ -18,6 +21,9 @@ class UITextField extends StatefulWidget {
     this.errorMessage,
     this.enabled = true,
     this.maxLines = 1,
+    this.focusNode,
+    this.validateOnChange = true,
+    this.clearErrorOnFocus = true,
   });
 
   @override
@@ -27,18 +33,40 @@ class UITextField extends StatefulWidget {
 class _UITextFieldState extends State<UITextField> {
   late TextEditingController _controller;
   String? _errorMessage;
+  FocusNode? _focusNode;
+  bool _ownsFocusNode = false;
+
+  void _attachFocusListener(FocusNode node) {
+    node.addListener(() {
+      final hasFocus = node.hasFocus;
+      if (hasFocus) {
+        if (widget.clearErrorOnFocus) {
+          if ((_errorMessage ?? '').isNotEmpty) {
+            setState(() => _errorMessage = '');
+          }
+        }
+      } else {
+        if (widget.validator != null && !widget.validateOnChange) {
+          final msg = widget.validator!.call(_controller.text);
+          setState(() => _errorMessage = msg);
+        }
+      }
+    });
+  }
 
   @override
   void initState() {
     super.initState();
     _controller = widget.controller ?? TextEditingController();
     _errorMessage = widget.errorMessage;
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
+    if (widget.focusNode != null) {
+      _focusNode = widget.focusNode;
+      _ownsFocusNode = false;
+    } else {
+      _focusNode = FocusNode();
+      _ownsFocusNode = true;
+    }
+    _attachFocusListener(_focusNode!);
   }
 
   @override
@@ -48,6 +76,28 @@ class _UITextFieldState extends State<UITextField> {
       _errorMessage = widget.errorMessage;
       setState(() {});
     }
+    if (oldWidget.focusNode != widget.focusNode) {
+      if (_ownsFocusNode) {
+        _focusNode?.dispose();
+      }
+      if (widget.focusNode != null) {
+        _focusNode = widget.focusNode;
+        _ownsFocusNode = false;
+      } else {
+        _focusNode = FocusNode();
+        _ownsFocusNode = true;
+      }
+      _attachFocusListener(_focusNode!);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_ownsFocusNode) {
+      _focusNode?.dispose();
+    }
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -56,14 +106,16 @@ class _UITextFieldState extends State<UITextField> {
       runSpacing: UISizes.height.h4,
       children: [
         TextField(
+          focusNode: _focusNode,
           maxLines: widget.maxLines,
           enabled: widget.enabled,
           controller: _controller,
           maxLength: 60,
           onChanged: (s) {
             widget.onChanged?.call(s);
-            if (widget.validator != null) {
-              widget.validator!.call(s);
+            if (widget.validator != null && widget.validateOnChange) {
+              final msg = widget.validator!.call(s);
+              setState(() => _errorMessage = msg);
             }
           },
           style: TextStyle(

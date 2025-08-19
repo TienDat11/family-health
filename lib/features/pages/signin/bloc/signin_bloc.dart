@@ -62,14 +62,15 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
     LogUtils.methodIn();
     String username = event.username;
     String password = event.password;
-    if (username.isValidPhoneNumber && password.isValidPassword) {
+    if (username.isValidUsername && password.isValidPassword) {
       try {
         emit(state.loading());
         final String? deviceId = await fetchFcmToken.exec();
         double latitude = 0;
         double longitude = 0;
         try {
-          final hasPermission = await LocationServices().requestLocationPermission();
+          final hasPermission =
+              await LocationServices().requestLocationPermission();
           if (hasPermission) {
             final position = await Geolocator.getCurrentPosition();
             latitude = position.latitude;

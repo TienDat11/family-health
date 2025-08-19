@@ -5949,6 +5949,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Số điện thoại/Email`
+  String get phoneNumberEmail {
+    return Intl.message(
+      'Số điện thoại/Email',
+      name: 'phoneNumberEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại`
+  String get invalidUsername {
+    return Intl.message(
+      'Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại',
+      name: 'invalidUsername',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -35,11 +35,37 @@ class _SignInScreenState extends State<SignInScreen>
   late TextEditingController _usernameController;
   late TextEditingController _passwordController;
 
+  late final FocusNode _usernameFocusNode;
+  late final FocusNode _passwordFocusNode;
+
   @override
   void initState() {
     _bloc = featureLocator.get<SignInBloc>();
     _usernameController = TextEditingController();
     _passwordController = TextEditingController();
+
+    _usernameFocusNode = FocusNode();
+    _passwordFocusNode = FocusNode();
+
+    _usernameFocusNode.addListener(() {
+      final hasFocus = _usernameFocusNode.hasFocus;
+      if (!hasFocus) {
+        _onUsernameValidation(_usernameController.text);
+      } else {
+        _bloc.add(ValidateChanged(usernameMessage: Constants.kEmpty));
+      }
+      setState(() {});
+    });
+
+    _passwordFocusNode.addListener(() {
+      final hasFocus = _passwordFocusNode.hasFocus;
+      if (!hasFocus) {
+        _onPasswordValidation(_passwordController.text);
+      } else {
+        _bloc.add(ValidateChanged(passwordMessage: Constants.kEmpty));
+      }
+      setState(() {});
+    });
     super.initState();
   }
 
@@ -78,7 +104,7 @@ class _SignInScreenState extends State<SignInScreen>
           runSpacing: UISizes.height.h8,
           children: [
             UIText(
-              title: context.phoneNumber,
+              title: context.phoneNumberEmail,
               titleColor: UIColors.title,
               fontWeight: FontWeight.w400,
             ),
@@ -87,6 +113,12 @@ class _SignInScreenState extends State<SignInScreen>
               builder: (_, errorMessage) {
                 return UITextField(
                   controller: _usernameController,
+                  focusNode: _usernameFocusNode,
+                  validateOnChange: true,
+                  clearErrorOnFocus: true,
+                  onChanged: (_) {
+                    setState(() {});
+                  },
                   validator: _onUsernameValidation,
                   errorMessage: errorMessage,
                 );
@@ -243,9 +275,11 @@ class _SignInScreenState extends State<SignInScreen>
   void onSignInWithCredentials() {
     final username = _usernameController.text;
     final password = _passwordController.text;
+
+    _usernameFocusNode.unfocus();
+    _passwordFocusNode.unfocus();
     final usernameValidate = _onUsernameValidation(username);
     final passwordValidate = _onPasswordValidation(password);
-
     if (usernameValidate.isNullOrEmpty && passwordValidate.isNullOrEmpty) {
       LogUtils.d("{username: $username; password=$password}");
       _bloc.add(LoginRequestEvent(
@@ -279,11 +313,21 @@ class _SignInScreenState extends State<SignInScreen>
   /// - MARK: Validation
   String? _onUsernameValidation(String s) {
     String? errorMessage = Constants.kEmpty;
+
+    final hasFocus = _usernameFocusNode.hasFocus;
+
     if (s.isEmpty) {
-      errorMessage = context.errorEmpty(context.username.toLowerCase());
-    } else if (!s.isValidPhoneNumber) {
-      errorMessage = context.invalidPhone;
+      if (!hasFocus) {
+        errorMessage = context.errorEmpty(context.username.toLowerCase());
+      } else {
+        errorMessage = Constants.kEmpty;
+      }
+    } else {
+      if (!s.isValidUsername) {
+        errorMessage = context.invalidUsername;
+      }
     }
+
     _bloc.add(ValidateChanged(usernameMessage: errorMessage));
     return errorMessage;
   }

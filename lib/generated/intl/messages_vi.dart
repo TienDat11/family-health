@@ -556,6 +556,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ cái in hoa, số và ký tự đặc biệt."),
         "invalidPhone": MessageLookupByLibrary.simpleMessage(
             "Số điện thoại không hợp lệ. Vui lòng nhập lại."),
+        "invalidUsername": MessageLookupByLibrary.simpleMessage(
+            "Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại"),
         "inviteSuccessful":
             MessageLookupByLibrary.simpleMessage("Mời thành công"),
         "invoiceManagementGuide_step1": MessageLookupByLibrary.simpleMessage(
@@ -744,6 +746,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneNumberAlreadyRegisteredPleaseEnterAnother":
             MessageLookupByLibrary.simpleMessage(
                 "Số điện thoại đã đăng ký trước đó. \nVui lòng nhập số khác!"),
+        "phoneNumberEmail":
+            MessageLookupByLibrary.simpleMessage("Số điện thoại/Email"),
         "pleaseAddIDCardImage": MessageLookupByLibrary.simpleMessage(
             "Vui lòng thêm hình ảnh căn cước công dân."),
         "pleaseAddSelfImage": MessageLookupByLibrary.simpleMessage(
