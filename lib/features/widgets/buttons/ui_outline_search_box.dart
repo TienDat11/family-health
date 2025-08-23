@@ -2,11 +2,13 @@ part of 'buttons.dart';
 
 class UIOutlineSearchBox extends StatefulWidget {
   final void Function(String value)? onSearch;
+  final VoidCallback? onReset;
   final EdgeInsets padding;
 
   const UIOutlineSearchBox({
     super.key,
     this.onSearch,
+    this.onReset,
     this.padding = EdgeInsets.zero,
   });
 
@@ -16,6 +18,7 @@ class UIOutlineSearchBox extends StatefulWidget {
 
 class _UIOutlineSearchBoxState extends State<UIOutlineSearchBox> {
   final TextEditingController _controller = TextEditingController();
+  bool _hasActiveQuery = false; // đang ở trạng thái đã search hay chưa
 
   @override
   void dispose() {
@@ -27,7 +30,14 @@ class _UIOutlineSearchBoxState extends State<UIOutlineSearchBox> {
     final text = _controller.text.trim();
     if (text.isNotEmpty) {
       widget.onSearch?.call(text);
+      setState(() => _hasActiveQuery = true);
     }
+  }
+
+  void _handleReset() {
+    _controller.clear();
+    widget.onReset?.call();
+    setState(() => _hasActiveQuery = false);
   }
 
   @override
@@ -56,21 +66,40 @@ class _UIOutlineSearchBoxState extends State<UIOutlineSearchBox> {
             Expanded(
               child: TextField(
                 controller: _controller,
+                textInputAction: TextInputAction.search,
+                onSubmitted: (_) => _handleSearch(),
                 decoration: InputDecoration(
                   border: InputBorder.none,
                   hintText: context.search,
                   isDense: true,
-                  hintStyle: const TextStyle(
-                    fontStyle: FontStyle.italic,
+                  hintStyle: TextStyle(
+                    fontFamily: UIFonts.gilroy,
+                    fontSize: UISizes.font.sp14,
                     fontWeight: FontWeight.w300,
+                    fontStyle: FontStyle.normal,
+                    color: UIColors.hint,
+                    height: 4 / 3,
                   ),
                 ),
-                onSubmitted: (_) => _handleSearch(),
+                style: TextStyle(
+                  fontFamily: UIFonts.gilroy,
+                  fontSize: UISizes.font.sp14,
+                  fontWeight: FontWeight.w400,
+                  fontStyle: FontStyle.normal,
+                  color: UIColors.text,
+                  height: 4 / 3,
+                ),
               ),
             ),
             GestureDetector(
-              onTap: _handleSearch,
-              child: SvgPicture.asset(
+              onTap: _hasActiveQuery ? _handleReset : _handleSearch,
+              child: _hasActiveQuery
+                  ? Icon(
+                Icons.close,
+                size: UISizes.square.r20,
+                color: UIColors.title,
+              )
+                  : SvgPicture.asset(
                 UISvgs.searchSvg,
                 height: UISizes.square.r20,
                 width: UISizes.square.r20,

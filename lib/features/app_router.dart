@@ -288,6 +288,7 @@ class AppRouter extends RootStackRouter {
         path: '/tech-upgrading-account-transactions',
       ),
       AutoRoute(page: CommisionPolicyRoute.page, path: '/commission-policy'),
+      AutoRoute(page: HomeSearchResultRoute.page, path: '/home-search-result')
     ];
   }
 

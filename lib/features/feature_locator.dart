@@ -21,6 +21,7 @@ import 'package:glasses/features/pages/favorite/bloc/favorite_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
 import 'package:glasses/features/pages/help_center/bloc/help_center_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
+import 'package:glasses/features/pages/home_search_result/bloc/home_search_result_bloc.dart';
 import 'package:glasses/features/pages/notification/bloc/notification_bloc.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
@@ -605,6 +606,12 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<UpgradingAccountTransactionBloc>(
     () => UpgradingAccountTransactionBloc(
       fetchUpgradeAccountTransactions: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<HomeSearchResultBloc>(
+    () => HomeSearchResultBloc(
+      fetchCombos: domainLocator(),
     ),
   );
 }
