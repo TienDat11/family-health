@@ -491,6 +491,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "비밀번호는 대문자, 숫자, 특수문자를 포함하여 최소 8자 이상이어야 합니다."),
         "invalidPhone":
             MessageLookupByLibrary.simpleMessage("잘못된 전화번호입니다. 다시 입력해주세요."),
+        "invalidUsername": MessageLookupByLibrary.simpleMessage(
+            "Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại"),
         "inviteSuccessful": MessageLookupByLibrary.simpleMessage("초대 성공"),
         "invoiceManagementGuide_step1": MessageLookupByLibrary.simpleMessage(
             "Bước 1: Vào mục *Ví Hoa Hồng* trên tài khoản."),
@@ -657,6 +659,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneNumberAlreadyRegisteredPleaseEnterAnother":
             MessageLookupByLibrary.simpleMessage(
                 "이 전화번호는 이미 등록되었습니다.\n다른 번호를 입력해주세요!"),
+        "phoneNumberEmail":
+            MessageLookupByLibrary.simpleMessage("Số điện thoại/Email"),
         "pleaseAddIDCardImage":
             MessageLookupByLibrary.simpleMessage("신분증 사진을 추가해주세요."),
         "pleaseAddSelfImage":

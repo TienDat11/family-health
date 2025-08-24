@@ -559,6 +559,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Password must be at least 8 characters, including uppercase letters, numbers and special characters."),
         "invalidPhone": MessageLookupByLibrary.simpleMessage(
             "Invalid phone number. Please re-enter."),
+        "invalidUsername": MessageLookupByLibrary.simpleMessage(
+            "Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại"),
         "inviteSuccessful":
             MessageLookupByLibrary.simpleMessage("Invitation successful"),
         "invoiceManagementGuide_step1": MessageLookupByLibrary.simpleMessage(
@@ -746,6 +748,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneNumberAlreadyRegisteredPleaseEnterAnother":
             MessageLookupByLibrary.simpleMessage(
                 "This phone number has already been registered.\nPlease enter another number!"),
+        "phoneNumberEmail":
+            MessageLookupByLibrary.simpleMessage("Số điện thoại/Email"),
         "pleaseAddIDCardImage": MessageLookupByLibrary.simpleMessage(
             "Please add an ID card image."),
         "pleaseAddSelfImage": MessageLookupByLibrary.simpleMessage(

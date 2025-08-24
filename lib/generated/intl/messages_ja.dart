@@ -500,6 +500,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "パスワードには、大文字、数字、特殊文字を含む少なくとも 8 文字が必要です。"),
         "invalidPhone":
             MessageLookupByLibrary.simpleMessage("電話番号が無効です。再入力してください。"),
+        "invalidUsername": MessageLookupByLibrary.simpleMessage(
+            "Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại"),
         "inviteSuccessful": MessageLookupByLibrary.simpleMessage("招待に成功しました"),
         "invoiceManagementGuide_step1": MessageLookupByLibrary.simpleMessage(
             "Bước 1: Vào mục *Ví Hoa Hồng* trên tài khoản."),
@@ -666,6 +668,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneNumberAlreadyRegisteredPleaseEnterAnother":
             MessageLookupByLibrary.simpleMessage(
                 "この電話番号はすでに登録されています。\n別の番号を入力してください！"),
+        "phoneNumberEmail":
+            MessageLookupByLibrary.simpleMessage("Số điện thoại/Email"),
         "pleaseAddIDCardImage":
             MessageLookupByLibrary.simpleMessage("IDカードの画像を追加してください。"),
         "pleaseAddSelfImage":

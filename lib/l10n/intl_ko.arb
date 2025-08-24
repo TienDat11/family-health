@@ -640,5 +640,7 @@
   "paymentProblem": "Vấn đề thanh toán",
   "technicalProblem": "Vấn đề kỹ thuật",
   "luckyRotation": "Vòng quay may mắn",
-  "comissionPolicy": "Chính sách hoa hồng"
+  "comissionPolicy": "Chính sách hoa hồng",
+  "phoneNumberEmail": "Số điện thoại/Email",
+  "invalidUsername": "Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại"
 }
