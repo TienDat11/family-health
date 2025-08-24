@@ -51,6 +51,9 @@ class _ExpertiseTechnicianListScreenState
           SizedBox(height: UISizes.height.h8),
           FilterSearchWidget(
             onFilterPressed: () {},
+            onSearchPressed: (value) {
+              _bloc.add(SearchExpertiseTechnicianEvent(search: value));
+            },
           ),
           BlocSelector<ExpertiseTechnicianListBloc,
               ExpertiseTechnicianListState, TechnicianMode>(

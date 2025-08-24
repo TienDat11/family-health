@@ -96,15 +96,17 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
     required Map<String, bool> packageFavoriteStatus,
   }) {
     final allPackageIds = packages
-      .expand((row) => [row.first.id, if (row.second != null) row.second!.id])
-      .toSet()
-      .toList();
+        .expand((row) => [row.first.id, if (row.second != null) row.second!.id])
+        .toSet()
+        .toList();
 
     return Wrap(
       runSpacing: UISizes.height.h16,
       children: [
         UISearchBox(
-          onSearch: () {},
+          onSearch: () {
+            context.router.push(const HomeSearchResultRoute());
+          },
           padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
         ),
         BlocSelector<HomeBloc, HomeState, List<BannerEntity>>(
@@ -132,7 +134,8 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             );
           },
         ),
-        BlocSelector<HomeBloc, HomeState, List<dynamic>>( // sửa selector về List<dynamic>
+        BlocSelector<HomeBloc, HomeState, List<dynamic>>(
+          // sửa selector về List<dynamic>
           selector: (state) => state.technicians,
           builder: (_, technicians) {
             return HomeNearbyTechnicianList(

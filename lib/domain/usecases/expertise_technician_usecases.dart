@@ -75,11 +75,17 @@ class GetTechnicianListWithDistanceUseCase extends UseCase<List<ExpertiseTechnic
     required this.repository,
   });
 
-  Future<List<ExpertiseTechnicianDistanceEntity>> exec({double? currentLat, double? currentLon}) async {
+  Future<List<ExpertiseTechnicianDistanceEntity>> exec({
+    double? currentLat,
+    double? currentLon,
+    String? search,
+  }) async {
     final response = await repository.fetchExpertiseTechniciansWithDistance(
       currentLat: currentLat,
       currentLon: currentLon,
+      search: search,
     );
     return response.data.map((e) => e.toEntity()).toList();
   }
 }
+

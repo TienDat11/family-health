@@ -4,6 +4,6 @@ import 'package:glasses/domain/entities/complain_detail_entity.dart';
 
 abstract class ComplainRepository {
   Future<void> createComplain({required CreateComplainParams params});
-  Future<List<TechnicianComplainEntity>> getOrderComplains();
+  Future<List<TechnicianComplainEntity>> getOrderComplains(String? search);
   Future<ComplainDetailEntity> getDetailComplain({required String complainId});
 }

@@ -10,11 +10,18 @@ class TechnicianComplainRepositoryImpl extends TechnicianComplainRepository {
   TechnicianComplainRepositoryImpl({required this.client});
 
   @override
-  Future<List<TechnicianComplainEntity>> getTechnicianComplains() async {
-    final response = await client.get(ApiEndpoints.technicianComplains);
+  Future<List<TechnicianComplainEntity>> getTechnicianComplains(
+      String? search) async {
+    final response = await client.get(
+      ApiEndpoints.technicianComplains,
+      queryParameters: {
+        if (search?.isNotEmpty == true) 'search': search,
+      },
+    );
     final List<dynamic> data = response.data['data'] ?? [];
     return data
-        .map((e) => TechnicianComplainModel.fromJson(e as Map<String, dynamic>).toEntity())
+        .map((e) => TechnicianComplainModel.fromJson(e as Map<String, dynamic>)
+            .toEntity())
         .toList();
   }
-} 
+}

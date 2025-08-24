@@ -10,6 +10,7 @@ class HistoryTransactionState extends BaseBlocState {
   final DateTime? filterDateEnd;
   final TransactionType? filterTransactionType;
   final StatusTransactionHistoryType? filterTransactionStatus;
+  final String? searchTerm;
 
   Map<DateTime, List<TransactionEntity>> get monthTransactions {
     Map<DateTime, List<TransactionEntity>> grouped = {};
@@ -37,6 +38,7 @@ class HistoryTransactionState extends BaseBlocState {
     this.filterDateEnd,
     this.filterTransactionType,
     this.filterTransactionStatus,
+    this.searchTerm,
   });
 
   factory HistoryTransactionState.initialize() {
@@ -54,6 +56,7 @@ class HistoryTransactionState extends BaseBlocState {
       filterDateEnd: null,
       filterTransactionType: null,
       filterTransactionStatus: null,
+      searchTerm: null,
     );
   }
 
@@ -67,6 +70,7 @@ class HistoryTransactionState extends BaseBlocState {
     DateTime? filterDateEnd,
     TransactionType? filterTransactionType,
     StatusTransactionHistoryType? filterTransactionStatus,
+    String? searchTerm,
   }) {
     return HistoryTransactionState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -80,6 +84,7 @@ class HistoryTransactionState extends BaseBlocState {
           filterTransactionType ?? this.filterTransactionType,
       filterTransactionStatus:
           filterTransactionStatus ?? this.filterTransactionStatus,
+      searchTerm: searchTerm ?? this.searchTerm,
     );
   }
 }

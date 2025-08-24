@@ -28,3 +28,9 @@ class CancelOrderStatusEvent extends OrderEvent {
     this.onSuccess,
   });
 }
+
+class SearchOrderEvent extends OrderEvent {
+  final String search;
+
+  SearchOrderEvent({required this.search});
+}

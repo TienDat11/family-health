@@ -33,3 +33,9 @@ class OnConfirmOrderRequestEvent extends TechnicianOrderEvent {
 
   OnConfirmOrderRequestEvent({required this.entity});
 }
+
+class TechnicianOrderSearchEvent extends TechnicianOrderEvent {
+  final String? search;
+
+  TechnicianOrderSearchEvent({this.search});
+}

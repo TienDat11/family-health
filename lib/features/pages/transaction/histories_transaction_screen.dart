@@ -53,7 +53,8 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
   }
 
   TransactionEntity? _findTransactionById(String id) {
-    final allTransactions = _bloc.state.monthTransactions.values.expand((e) => e);
+    final allTransactions =
+        _bloc.state.monthTransactions.values.expand((e) => e);
     try {
       return allTransactions.firstWhere((t) => t.code == id || t.id == id);
     } catch (_) {
@@ -61,10 +62,12 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
     }
   }
 
-  void _showTransactionDialog(BuildContext context, TransactionEntity transaction) {
+  void _showTransactionDialog(
+      BuildContext context, TransactionEntity transaction) {
     HistoriesTransactionDialog(
       time: DatetimeUtils.formatDateTime(date: transaction.date),
-      amount: MoneyUtils.getServiceMoney(price: transaction.amount, discount: 0),
+      amount:
+          MoneyUtils.getServiceMoney(price: transaction.amount, discount: 0),
       tradingType: transaction.type is TransactionHistoryType
           ? transaction.type as TransactionHistoryType
           : TransactionHistoryType.withdraw,
@@ -84,6 +87,9 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
         children: <Widget>[
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
+            onSearchPressed: (term) {
+              _bloc.add(PerformSearchEvent(term));
+            },
           ),
           BlocSelector<HistoryTransactionBloc, HistoryTransactionState,
               HistoryTransactionTab>(
@@ -107,7 +113,8 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
               selector: (state) => state.monthTransactions,
               builder: (_, monthTransactions) {
                 if (pendingTransactionId != null) {
-                  final transaction = _findTransactionById(pendingTransactionId!);
+                  final transaction =
+                      _findTransactionById(pendingTransactionId!);
                   if (transaction != null) {
                     WidgetsBinding.instance.addPostFrameCallback((_) {
                       _showTransactionDialog(context, transaction);

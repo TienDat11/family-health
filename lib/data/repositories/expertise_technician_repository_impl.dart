@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/expertise_technician_model.dart';
 import 'package:glasses/data/models/expertise_technician_distance_response_model.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
@@ -40,25 +41,30 @@ class ExpertiseTechnicianRepositoryImpl extends ExpertiseTechnicianRepository {
   }
 
   @override
-  Future<ExpertiseTechnicianDistanceResponseModel> fetchExpertiseTechniciansWithDistance({
+  Future<ExpertiseTechnicianDistanceResponseModel>
+      fetchExpertiseTechniciansWithDistance({
     double? currentLat,
     double? currentLon,
+    String? search,
   }) async {
     String url = ApiEndpoints.techniciansIncludeDistance;
     Map<String, dynamic> queryParams = {};
-    
+
     if (currentLat != null) {
       queryParams['current_lat'] = currentLat;
     }
     if (currentLon != null) {
       queryParams['current_lon'] = currentLon;
     }
-    
+    if (search != null && search.trim().isNotEmpty) {
+      queryParams['search'] = search.trim();
+    }
+
     if (queryParams.isNotEmpty) {
       url += '?';
       url += queryParams.entries.map((e) => '${e.key}=${e.value}').join('&');
     }
-    
+
     Response response = await client.get(url);
     LogUtils.d("[DATA]:: ${response.data}");
     return ExpertiseTechnicianDistanceResponseModel.fromJson(response.data);

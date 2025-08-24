@@ -22,3 +22,8 @@ class TechnicianFilterHistoryWalletCommissionTransactionEvent
     this.filterDateEnd,
   });
 }
+
+class PerformSearchEvent extends WalletCommissionTransactionEvent {
+  final String searchTerm;
+  PerformSearchEvent(this.searchTerm);
+}

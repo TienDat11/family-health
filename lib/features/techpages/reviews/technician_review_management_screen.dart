@@ -1,22 +1,27 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import 'package:glasses/data/requests/rating_list_request.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
 import 'package:glasses/domain/entities/service_combo_detail_rating_count_entity.dart';
+
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+
 import 'package:glasses/features/techpages/reviews/bloc/technician_review_management_bloc.dart';
+
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+
 import 'package:glasses/shared/utils/datetime_utils.dart';
 
 @RoutePage()
@@ -56,7 +61,7 @@ class _TechnicianReviewManagementScreenState
     return BlocProvider.value(
       value: _bloc,
       child: BaseView(
-        header: BackTitleHeader(
+        header: const BackTitleHeader(
           title: "Quản lý đánh giá",
         ),
         body:
@@ -213,7 +218,6 @@ class _TechnicianReviewManagementScreenState
                                             ),
                                           ),
                                         ),
-                                        // Foreground colored bar
                                         FractionallySizedBox(
                                           widthFactor: percent,
                                           child: Container(
@@ -258,7 +262,22 @@ class _TechnicianReviewManagementScreenState
                             children: [
                               Expanded(
                                 child: UIOutlineSearchBox(
-                                  onSearch: () {},
+                                  onSearch: (query) {
+                                    context
+                                        .read<TechnicianReviewManagementBloc>()
+                                        .add(
+                                          FetchTechnicianReviewsEvent(
+                                            params: RatingListRequest(
+                                              search: query.trim(),
+                                            ),
+                                          ),
+                                        );
+                                  },
+                                  onReset: () {
+                                    context
+                                        .read<TechnicianReviewManagementBloc>()
+                                        .add(FetchTechnicianReviewsEvent());
+                                  },
                                 ),
                               ),
                               SizedBox(width: UISizes.width.w12),
@@ -267,21 +286,32 @@ class _TechnicianReviewManagementScreenState
                               ),
                             ],
                           ),
+                          SizedBox(height: UISizes.height.h12),
                           Expanded(
-                            child: ListView.separated(
-                              padding: EdgeInsets.symmetric(
-                                vertical: UISizes.height.h16,
-                              ),
-                              separatorBuilder: (_, __) =>
-                                  SizedBox(height: UISizes.height.h16),
-                              itemBuilder: (_, idx) {
-                                final review = state.reviews[idx];
-                                return CustomerReviewItem(
-                                  rating: review,
-                                );
-                              },
-                              itemCount: state.reviews.length,
-                            ),
+                            child: state.reviews.isEmpty
+                                ? Center(
+                                    child: UIText(
+                                      title: "Không có bình luận nào cả",
+                                      titleColor: UIColors.hint,
+                                      titleSize: UISizes.font.sp14,
+                                      fontWeight: FontWeight.w400,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  )
+                                : ListView.separated(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: UISizes.height.h16,
+                                    ),
+                                    separatorBuilder: (_, __) =>
+                                        SizedBox(height: UISizes.height.h16),
+                                    itemBuilder: (_, idx) {
+                                      final review = state.reviews[idx];
+                                      return CustomerReviewItem(
+                                        rating: review,
+                                      );
+                                    },
+                                    itemCount: state.reviews.length,
+                                  ),
                           ),
                         ],
                       ),
@@ -322,7 +352,6 @@ class CustomerReviewItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        print('Current route: ${context.router.current}');
         context.pushRoute(TechnicianReviewDetailRoute(id: rating.id));
       },
       child: Row(

@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
+import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/order_created_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/payment_details_confirm_model.dart';
@@ -44,11 +45,16 @@ class OrderRepositoryImpl extends OrderRepository {
   @override
   Future<ApiListResponse<OrderModel>> getStatusOrders({
     required OrderStatus status,
+    String? search,
   }) async {
     Map<String, dynamic> queryParameters = {};
     if (status != OrderStatus.all) {
       queryParameters['orderStatus'] = status.value;
     }
+    if (search != null && search.isNotEmpty) {
+      queryParameters['search'] = search;
+    }
+
     Response response = await client.get(
       ApiEndpoints.userOrders,
       queryParameters: queryParameters,
@@ -77,12 +83,17 @@ class OrderRepositoryImpl extends OrderRepository {
   Future<ApiListResponse<TechnicianOrderModel>> getStatusTechnicianOrders({
     required String id,
     required OrderStatus status,
+    String? search,
   }) async {
     Map<String, dynamic> queryParameters = {};
     queryParameters['technicianId'] = id;
     if (status != OrderStatus.all) {
       queryParameters['technicianStatus'] = status.value;
     }
+    if (search != null && search.isNotEmpty) {
+      queryParameters['search'] = search;
+    }
+
     LogUtils.d("msg: $queryParameters");
     Response response = await client.get(
       ApiEndpoints.technicianOrders,

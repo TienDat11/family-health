@@ -25,6 +25,7 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
     on<InitialExpertiseTechnicianListEvent>(_onInitialExpertiseList);
     on<RefreshExpertiseTechnicianListEvent>(_onRefreshExpertiseList);
     on<TabChangedEvent>(_onTabChanged);
+    on<SearchExpertiseTechnicianEvent>(_onSearchExpertiseList);
   }
 
   FutureOr<void> _onInitialExpertiseList(
@@ -90,6 +91,39 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
     TabChangedEvent event,
     Emitter<ExpertiseTechnicianListState> emit,
   ) {
-    emit(state.copyWith(tabSelected: event.newValue));
+    emit(state.copyWith(tabSelected: event.newValue, search: null));
+  }
+
+  FutureOr<void> _onSearchExpertiseList(
+    SearchExpertiseTechnicianEvent event,
+    Emitter<ExpertiseTechnicianListState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isLoading: true, search: event.search));
+
+      double? currentLat;
+      double? currentLon;
+      final locationService = LocationServices();
+      final hasPermission = await locationService.requestLocationPermission();
+      if (hasPermission) {
+        final position = await Geolocator.getCurrentPosition();
+        currentLat = position.latitude;
+        currentLon = position.longitude;
+      }
+
+      final technicians = await fetchExpertiseTechnicians.exec(
+        currentLat: currentLat,
+        currentLon: currentLon,
+        search: event.search,
+      );
+
+      emit(state.copyWith(technicians: technicians));
+    } catch (e) {
+      LogUtils.e(e.toString());
+    } finally {
+      emit(state.copyWith(isLoading: false));
+      LogUtils.methodOut();
+    }
   }
 }

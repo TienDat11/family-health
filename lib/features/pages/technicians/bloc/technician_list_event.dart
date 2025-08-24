@@ -14,3 +14,9 @@ class TabChangedEvent extends ExpertiseTechnicianListEvent {
   final TechnicianMode newValue;
   TabChangedEvent({required this.newValue});
 }
+
+class SearchExpertiseTechnicianEvent extends ExpertiseTechnicianListEvent {
+  final String search;
+
+  SearchExpertiseTechnicianEvent({required this.search});
+}

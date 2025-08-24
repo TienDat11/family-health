@@ -48,6 +48,9 @@ class _OrderScreenState extends State<OrderScreen>
           SizedBox(height: UISizes.height.h8),
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
+            onSearchPressed: (value) {
+              _bloc.add(SearchOrderEvent(search: value));
+            },
           ),
           BlocSelector<OrderBloc, OrderState, OrderStatus>(
             selector: (state) => state.tabSelected,
@@ -75,7 +78,6 @@ class _OrderScreenState extends State<OrderScreen>
   }
 
   void onCancelPressed(OrderEntity entity) {
-    //dig log quản lý đơn hàng "huỷ đơn"
     OrderCancelFormDialog(entity: entity)
       ..initialize(context: context)
       ..delegate = this

@@ -11,6 +11,7 @@ import 'package:glasses/domain/repositories/order_repository.dart';
 class FetchOrderListUseCase
     extends UseCaseParams<List<OrderEntity>, OrderStatus> {
   final OrderRepository repository;
+  String? search;
 
   FetchOrderListUseCase({required this.repository});
 
@@ -20,6 +21,7 @@ class FetchOrderListUseCase
   Future<List<OrderEntity>> exec() async {
     ApiListResponse<OrderModel> response = await repository.getStatusOrders(
       status: status,
+      search: search,
     );
     return response.items.map((e) => e.toListEntity()).toList();
   }
@@ -27,6 +29,10 @@ class FetchOrderListUseCase
   @override
   void setParams(OrderStatus params) {
     status = params;
+  }
+
+  void setSearch(String? s) {
+    search = (s?.trim().isEmpty ?? true) ? null : s?.trim();
   }
 }
 
@@ -38,6 +44,7 @@ class FetchTechnicianOrderListUseCase
 
   late OrderStatus status;
   late String technicianId;
+  String? search;
 
   @override
   Future<List<TechnicianOrderEntity>> exec() async {
@@ -45,8 +52,13 @@ class FetchTechnicianOrderListUseCase
         await repository.getStatusTechnicianOrders(
       id: technicianId,
       status: status,
+      search: search,
     );
     return response.items.map((e) => e.toListEntity()).toList();
+  }
+
+  void setSearch(String? search) {
+    this.search = search;
   }
 
   void setId(String id) {
