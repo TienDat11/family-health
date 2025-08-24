@@ -13,6 +13,8 @@ enum NotificationType {
   muaCombo,
   giaoDich,
   khieuNai,
+  truyenHinhTrucTiep,
+  trungThuongSoMayMan,
   unknown,
 }
 
@@ -30,6 +32,11 @@ NotificationType notificationTypeFromStatus(StatusNotification status) {
       return NotificationType.giaoDich;
     case StatusNotification.Complaint:
       return NotificationType.khieuNai;
+    case StatusNotification.LiveStream:
+      return NotificationType.truyenHinhTrucTiep;
+    case StatusNotification.LuckyNumber:
+      return NotificationType.trungThuongSoMayMan;
+
     default:
       return NotificationType.unknown;
   }
@@ -45,7 +52,9 @@ class OrderTechnicianIdOrModel {
     if (json is String) {
       return OrderTechnicianIdOrModel._(id: json);
     } else if (json is Map<String, dynamic>) {
-      return OrderTechnicianIdOrModel._(model: OrderTechnicianModel.fromJson(json));
+      return OrderTechnicianIdOrModel._(
+        model: OrderTechnicianModel.fromJson(json),
+      );
     } else {
       return OrderTechnicianIdOrModel._();
     }
@@ -59,11 +68,13 @@ class OrderTechnicianIdOrModel {
   }
 }
 
-class OrderTechnicianIdOrModelConverter implements JsonConverter<OrderTechnicianIdOrModel?, dynamic> {
+class OrderTechnicianIdOrModelConverter
+    implements JsonConverter<OrderTechnicianIdOrModel?, dynamic> {
   const OrderTechnicianIdOrModelConverter();
 
   @override
-  OrderTechnicianIdOrModel? fromJson(dynamic json) => OrderTechnicianIdOrModel.fromJson(json);
+  OrderTechnicianIdOrModel? fromJson(dynamic json) =>
+      OrderTechnicianIdOrModel.fromJson(json);
 
   @override
   dynamic toJson(OrderTechnicianIdOrModel? object) => object?.toJson();
@@ -84,6 +95,7 @@ extension NotificationModelX on NotificationModel {
     if (value is Map<String, dynamic>) return value['_id'] as String?;
     return null;
   }
+
   OrderTechnicianModel? get orderTechnicianModel {
     final value = detail?['orderTechnicianId'];
     if (value is Map<String, dynamic>) {
@@ -91,8 +103,12 @@ extension NotificationModelX on NotificationModel {
     }
     return null;
   }
+
   String? get transactionId => detail?['transactionId'] as String?;
   String? get complaintId => detail?['complaintId'] as String?;
+
+  String? get liveStreamUrl => detail?['liveStreamUrl'] as String?;
+  String? get liveStreamPlatform => detail?['platform'] as String?;
 
   Future<void> handleNavigation(BuildContext context) async {
     final router = AutoRouter.of(context);
@@ -101,20 +117,40 @@ extension NotificationModelX on NotificationModel {
       case NotificationType.xacNhanDonHang:
       case NotificationType.lich:
       case NotificationType.muaCombo:
-        final id = orderId ?? orderTechnicianId;
-        if (id != null) {
-          router.push(OrderDetailRoute(id: id));
+        {
+          final id = orderId ?? orderTechnicianId;
+          if (id != null) {
+            router.push(OrderDetailRoute(id: id));
+          }
+          break;
         }
-        break;
+
       case NotificationType.giaoDich:
-        if (transactionId != null) {
-          router.pushNamed('/histories-transaction?transactionId=$transactionId');
+        {
+          if (transactionId != null) {
+            router.pushNamed(
+                '/histories-transaction?transactionId=$transactionId');
+          }
+          break;
         }
-        break;
+
       case NotificationType.khieuNai:
+        {
+          // TODO: điều hướng khi có màn khiếu nại
+          break;
+        }
+
+      case NotificationType.truyenHinhTrucTiep:
+        {
+          // TODO: điều hướng khi có link trực tiếp (liveStreamUrl/platform)
+          break;
+        }
+      case NotificationType.trungThuongSoMayMan: {
+        // TODO: nếu có route LuckyNumber, điều hướng ở đây
         break;
+      }
       default:
         break;
     }
   }
-} 
+}

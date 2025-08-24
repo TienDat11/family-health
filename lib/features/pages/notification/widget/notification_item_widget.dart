@@ -2,7 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/data/models/notification_model.dart';
 import '../notification_extensions.dart';
-import 'package:glasses/features/techpages/notification/technician_notification_extensions.dart' as tech_ext;
+import 'package:glasses/features/techpages/notification/technician_notification_extensions.dart'
+    as tech_ext;
 import 'package:glasses/domain/enums/status_notification.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -48,6 +49,13 @@ class NotificationItemWidget extends StatelessWidget {
         return UISvgs.complaintSvg;
       case StatusNotification.BuyCombo:
         return UISvgs.confirmOrderSvg;
+      case StatusNotification.LiveStream:
+        return UISvgs.playSvg;
+      case StatusNotification.LuckyNumber:
+        return UISvgs.playSvg;
+      case StatusNotification.Unknown:
+      default:
+        return UISvgs.notificationSvg;
     }
   }
 
@@ -86,7 +94,8 @@ class NotificationItemWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SvgPicture.asset(_getIconForStatus(notification.labels.first.status)),
+            SvgPicture.asset(
+                _getIconForStatus(notification.labels.first.status)),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
