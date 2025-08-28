@@ -4,6 +4,8 @@ class TechnicianHomeState extends BaseBlocState {
   final UserModel? profile;
   final AccumulateEntity? accumulate;
   final List<TechnicianOrderEntity> orders;
+  final bool isReceiveTourOn;
+  final bool isReceiveTourUpdating;
 
   TechnicianHomeState({
     super.errorMessage,
@@ -12,6 +14,8 @@ class TechnicianHomeState extends BaseBlocState {
     this.profile,
     this.accumulate,
     this.orders = const [],
+    this.isReceiveTourOn = false,
+    this.isReceiveTourUpdating = false,
   });
 
   factory TechnicianHomeState.initialize() {
@@ -25,6 +29,8 @@ class TechnicianHomeState extends BaseBlocState {
     UserModel? profile,
     AccumulateEntity? accumulate,
     List<TechnicianOrderEntity>? orders,
+    bool? isReceiveTourOn,
+    bool? isReceiveTourUpdating,
   }) {
     return TechnicianHomeState(
       errorMessage: errorMessage ?? this.errorMessage,
@@ -33,6 +39,9 @@ class TechnicianHomeState extends BaseBlocState {
       profile: profile ?? this.profile,
       accumulate: accumulate ?? this.accumulate,
       orders: orders ?? this.orders,
+      isReceiveTourOn: isReceiveTourOn ?? this.isReceiveTourOn,
+      isReceiveTourUpdating:
+      isReceiveTourUpdating ?? this.isReceiveTourUpdating,
     );
   }
 }

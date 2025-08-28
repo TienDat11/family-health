@@ -111,6 +111,7 @@ void setupFeatureLocator() {
       fetchOrders: domainLocator(),
       fetchProfile: domainLocator(),
       fetchReferralCode: domainLocator(),
+      toggleReceiveTour: domainLocator()
     ),
   );
 

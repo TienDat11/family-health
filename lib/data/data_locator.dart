@@ -24,12 +24,14 @@ import 'package:glasses/data/repositories/service_repository_impl.dart';
 import 'package:glasses/data/repositories/chat_repository_imp.dart';
 import 'package:glasses/data/repositories/storage_repository_impl.dart';
 import 'package:glasses/data/repositories/profile_repository_impl.dart';
+import 'package:glasses/data/repositories/technician_repository_impl.dart';
 import 'package:glasses/data/repositories/transaction_repository_impl.dart';
 import 'package:glasses/data/repositories/upgrade_account_repository_impl.dart';
 import 'package:glasses/data/repositories/user_bank_repository_impl.dart';
 import 'package:glasses/data/repositories/technician_statistics_repository_impl.dart';
 import 'package:glasses/data/repositories/voucher_repository_impl.dart';
 import 'package:glasses/data/repositories/technician_complain_repository_impl.dart';
+import 'package:glasses/domain/repositories/technician_repository.dart';
 import 'package:glasses/domain/repositories/upgrade_account_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:glasses/domain/usecases/fetch_rating_detail_use_case.dart';
@@ -204,5 +206,11 @@ Future<void> setupDataLocator() async {
 
   dataLocator.registerLazySingleton<UpgradeAccountRepository>(
     () => UpgradeAccountRepositoryImpl(client: dataLocator()),
+  );
+  dataLocator.registerLazySingleton<TechnicianRepository>(
+    () => TechnicianRepositoryImpl(
+      apiClient: dataLocator(),
+      storage: dataLocator(),
+    ),
   );
 }
