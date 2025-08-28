@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/data/models/technician_service_type_model.dart';
 import 'package:glasses/domain/entities/expertise_technician_entity.dart';
@@ -10,7 +11,9 @@ part 'expertise_technician_model.g.dart';
 class ExpertiseTechnicianModel with _$ExpertiseTechnicianModel {
   factory ExpertiseTechnicianModel({
     @JsonKey(name: '_id') required String id,
-    @JsonKey(name: 'technicianId') required TechnicianModel technician,
+    @JsonKey(name: 'technicianId')
+    @TechnicianModelOrIdConverter()
+    required ModelOrId<TechnicianModel> technician,
     @JsonKey(name: 'createdAt') String? createdAt,
     @JsonKey(name: 'updatedAt') String? updatedAt,
     @JsonKey(name: "listServiceTypeTechnician")
@@ -28,10 +31,14 @@ extension ExpertiseTechnicianModelExtension on ExpertiseTechnicianModel {
   DateTime get updatedAtDateTime =>
       DateTime.parse(updatedAt ?? DateTime.now().toIso8601String());
 
-  ExpertiseTechnicianEntity toEntity() {
+  ExpertiseTechnicianEntity? toEntity() {
+    if (technician.model == null) {
+      return null;
+    }
+
     return ExpertiseTechnicianEntity(
       id: id,
-      technician: technician.toListEntity(),
+      technician: technician.model!.toListEntity(),
       updatedAt: updatedAtDateTime,
       createdAt: createdAtDateTime,
     );

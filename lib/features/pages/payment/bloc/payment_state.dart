@@ -5,6 +5,7 @@ class PaymentState extends BaseBlocState {
   final PaymentMethod? paymentMethod;
   final List<CartEntity> cartEntities;
   final Map<String, VoucherEntity> cartVouchers;
+  final Map<String, List<VoucherEntity>> voucherMap;
   final PaymentDetailsConfirmEntity? paymentDetails;
   // prices
   final int totalBeforePrice;
@@ -29,6 +30,7 @@ class PaymentState extends BaseBlocState {
     this.paymentMethod = PaymentMethod.cash,
     this.cartEntities = const [],
     this.cartVouchers = const {},
+    this.voucherMap = const {},
     this.paymentDetails,
     this.totalBeforePrice = 0,
     this.promotionPrice = 0,
@@ -56,6 +58,7 @@ class PaymentState extends BaseBlocState {
     AddressEntity? address,
     PaymentMethod? paymentMethod,
     List<CartEntity>? cartEntities,
+    Map<String, List<VoucherEntity>>? voucherMap,
     Map<String, VoucherEntity>? cartVouchers,
     PaymentDetailsConfirmEntity? paymentDetails,
     int? totalBeforePrice,
@@ -80,6 +83,7 @@ class PaymentState extends BaseBlocState {
       paymentMethod: paymentMethod ?? this.paymentMethod,
       cartEntities: cartEntities ?? this.cartEntities,
       cartVouchers: cartVouchers ?? this.cartVouchers,
+      voucherMap: voucherMap ?? this.voucherMap,
       paymentDetails: paymentDetails ?? this.paymentDetails,
       totalBeforePrice: totalBeforePrice ?? this.totalBeforePrice,
       promotionPrice: promotionPrice ?? this.promotionPrice,
@@ -88,7 +92,8 @@ class PaymentState extends BaseBlocState {
       totalPrice: totalPrice ?? this.totalPrice,
       luckyWheelItems: luckyWheelItems ?? this.luckyWheelItems,
       isLuckyWheelLoading: isLuckyWheelLoading ?? this.isLuckyWheelLoading,
-      luckyWheelErrorMessage: luckyWheelErrorMessage ?? this.luckyWheelErrorMessage,
+      luckyWheelErrorMessage:
+          luckyWheelErrorMessage ?? this.luckyWheelErrorMessage,
       luckyNumberIds: luckyNumberIds ?? this.luckyNumberIds,
       spinsLeft: spinsLeft ?? this.spinsLeft,
       currentPrize: currentPrize ?? this.currentPrize,

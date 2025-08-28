@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:glasses/data/models/client_model.dart';
 import 'package:glasses/data/models/package_model.dart';
+import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/domain/entities/lucky_number_entity.dart';
 
 part 'lucky_number_model.freezed.dart';
@@ -12,10 +12,10 @@ class LuckyNumberModel with _$LuckyNumberModel {
     @JsonKey(name: '_id') required String id,
     required String spinStatus,
     required String status,
-    required ClientModel clientId,
-    required PackageModel packageId,
+    required PackageOrString packageId,
     required int luckyNumberCode,
-    required String orderId,
+    required dynamic orderId,
+    String? transactionCode,
     required DateTime createdAt,
     required DateTime updatedAt,
   }) = _LuckyNumberModel;
@@ -28,8 +28,10 @@ extension LuckyNumberMapper on LuckyNumberModel {
   LuckyNumberEntity? toEntityOrNull() {
     if (spinStatus.toLowerCase() == 'pending') {
       return LuckyNumberEntity(
-        packageId: packageId.id,
+        packageId: packageId.packageId ?? packageId.packageModel?.id ?? '',
         luckyNumberCode: luckyNumberCode,
+        service: packageId.packageModel?.toEntity(),
+        transactionCode: transactionCode,
       );
     }
     return null;

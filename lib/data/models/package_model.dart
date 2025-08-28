@@ -1,15 +1,16 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/list_rating_model.dart';
+import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/surcharge_model.dart';
-import 'package:glasses/domain/entities/rating_client_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
+import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/shared/constants/constants.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
+import 'package:uuid/uuid.dart';
 
 part 'package_model.freezed.dart';
 part 'package_model.g.dart';
@@ -39,10 +40,52 @@ class PackageModel with _$PackageModel {
       defaultValue: <ListRatingModel>[],
     )
     List<ListRatingModel> listRating,
+    @JsonKey(name: 'listVoucher', defaultValue: [])
+    @PackageVoucherModelOrIdListConverter()
+    List<ModelOrId<PackageVoucherModel>>? listVoucher,
   }) = _PackageModel;
 
   factory PackageModel.fromJson(Map<String, dynamic> json) =>
       _$PackageModelFromJson(json);
+}
+
+@freezed
+class PackageVoucherModel with _$PackageVoucherModel {
+  factory PackageVoucherModel({
+    @JsonKey(name: 'code') String? code,
+    @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'percent') int? percent,
+    @JsonKey(name: 'quantity') int? quantity,
+    @JsonKey(name: 'objectOfUse') String? objectOfUse,
+    @JsonKey(name: 'isCumulative') bool? isCumulative,
+    @JsonKey(name: 'isChangeByPoint') bool? isChangeByPoint,
+    @JsonKey(name: 'isLocked') bool? isLocked,
+    @JsonKey(name: 'amount') int? amount,
+    @JsonKey(name: 'point') int? point,
+    @JsonKey(name: 'detail') String? detail,
+    @JsonKey(name: 'description') String? description,
+    @JsonKey(name: 'image') String? image,
+    @JsonKey(name: 'type') String? type,
+  }) = _PackageVoucherModel;
+
+  factory PackageVoucherModel.fromJson(Map<String, dynamic> json) =>
+      _$PackageVoucherModelFromJson(json);
+}
+
+extension PackageVoucherModelExtension on PackageVoucherModel {
+  VoucherEntity toListEntity() {
+    return VoucherEntity(
+      id: const Uuid().v1(),
+      code: code ?? Constants.kEmpty,
+      description: description ?? Constants.kEmpty,
+      name: name ?? Constants.kEmpty,
+      type: type ?? Constants.kEmpty,
+      percent: percent ?? 0,
+      quantity: quantity ?? 0,
+      point: point ?? 0,
+      updatedAt: DateTime.now(),
+    );
+  }
 }
 
 extension PackageModelExtension on PackageModel {
@@ -84,8 +127,11 @@ extension PackageModelExtension on PackageModel {
       rating: averageStar ?? 0,
       packages: (listService ?? []).map((e) => e.toEntity()).toList(),
       surcharges: (listSurcharge ?? []).map((e) => e.toEntity()).toList(),
-      listRatings:
-          (listRating ?? []).map((rating) => rating.toEntity()).toList(),
+      listRatings: listRating.map((rating) => rating.toEntity()).toList(),
+      listVouchers: (listVoucher ?? [])
+          .map((v) => v.model?.toListEntity())
+          .whereType<VoucherEntity>()
+          .toList(),
     );
   }
 }

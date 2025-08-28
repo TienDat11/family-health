@@ -23,7 +23,8 @@ class ApiEndpoints {
   static const String services = "/services";
   static const String combos = "/month-combos";
   static const String technicians = "/expertise-technicians";
-  static const String techniciansIncludeDistance = "/expertise-technicians/technician-include-distance";
+  static const String techniciansIncludeDistance =
+      "/expertise-technicians/technician-include-distance";
   static const String userOrders = "/orders/users";
   static const String technicianOrders = "/orders/order-technicians";
   static const String waitPaymentOrders = "/orders/technician";
@@ -95,6 +96,7 @@ class ApiEndpoints {
   static const String technicianComplains = "/complains/technician";
   static const String luckyNumber = "/lucky-number";
   static const String luckyNumberGifts = "/lucky-number/gifts";
+  static const String userLuckyNumbers = "/lucky-number/user";
   static const String promotions = "/promotions";
   static const String upgradeAccount = "/account-upgrade";
   static const String upgradeAccountPayment = "$upgradeAccount/payment";

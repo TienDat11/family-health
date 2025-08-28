@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
+import 'package:glasses/features/pages/fortune-wheel/fortune_wheel_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -26,6 +27,7 @@ class AppRouter extends RootStackRouter {
       AutoRoute(page: PaymentSuccessRoute.page, path: '/payment-success'),
       AutoRoute(page: ProfileSettingsRoute.page, path: '/profile-settings'),
       AutoRoute(page: ProfileEditRoute.page, path: '/profile-edit-info'),
+      AutoRoute(page: FortuneWheelRoute.page, path: '/profile-fortune-wheel'),
       AutoRoute(
         page: ProfileChangePasswordRoute.page,
         path: '/profile-change-password',

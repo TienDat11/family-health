@@ -63,6 +63,7 @@ class UISvgs {
   // profile
   static const String accountSettingSvg = "assets/svgs/account_settings.svg";
   static const String comboManagementSvg = "assets/svgs/combo.svg";
+  static const String fortuneWheelSvg = "assets/svgs/fortune-wheel.svg";
   static const String paymentManagementSvg = "assets/svgs/payment_wallet.svg";
   static const String familyHealthWalletSvg = "assets/svgs/wallet.svg";
   static const String savedManagementSvg = "assets/svgs/saved.svg";

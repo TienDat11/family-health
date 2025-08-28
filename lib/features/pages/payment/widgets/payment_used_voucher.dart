@@ -80,7 +80,7 @@ class PaymentUsedVoucher extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UIText(
-                      title: entity.name.capitalize() ?? '',
+                      title: entity.name.toUpperCase() ?? '',
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.green500,

@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/common/languages/language_bloc.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -274,7 +276,20 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void onNavigateToMainScreen() {
-    AutoRouter.of(context).replaceAll([const MainRoute()]);
+    UserType uRole = featureLocator.get<StorageRepository>().getProfileRole();
+    String? uId = featureLocator.get<StorageRepository>().getProfileId();
+    int techNumOfJobs = featureLocator.get<StorageRepository>().getNumOfJobs();
+    if (uRole == UserType.technician && uId != null && techNumOfJobs == 0) {
+      context.router.replaceAll([
+        ServiceRegistrationRoute(
+          technicianId: uId,
+        ),
+      ]);
+    } else {
+      context.router.replaceAll([
+        const MainRoute(),
+      ]);
+    }
   }
 }
 

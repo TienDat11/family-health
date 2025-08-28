@@ -86,7 +86,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                       }
 
                       return UIText(
-                        title: context.greeting(profile!.fullName),
+                        title: context.greeting(profile!.fullName ?? ''),
                         titleColor: UIColors.text,
                         titleSize: UISizes.font.sp16,
                         fontWeight: FontWeight.w800,

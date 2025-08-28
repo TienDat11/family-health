@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_fortune_wheel/flutter_fortune_wheel.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/user_model.dart';
@@ -233,11 +234,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                   context.router.push(const ProfileSettingsRoute());
                 },
               ),
-              // UINavigationLabel.navigate(
-              //   icon: UISvgs.comboManagementSvg,
-              //   title: context.monthlyCombo,
-              //   onNavigate: () {},
-              // ),
+              UINavigationLabel.navigate(
+                icon: UISvgs.fortuneWheelSvg,
+                title: "Số may mắn",
+                onNavigate: () {
+                  context.router.push(const FortuneWheelRoute());
+                },
+              ),
               // UINavigationLabel.navigate(
               //   icon: UISvgs.paymentManagementSvg,
               //   title: context.paymentManagement,

@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -64,22 +65,29 @@ class _ServiceRegistrationScreenState extends State<ServiceRegistrationScreen>
               ),
               top: UISizes.height.h16,
             ),
-            child: UIFullFillButton(
-              onPressed: () {
-                _bloc.add(UpdateServiceRegistrationEvent(
-                  technicianId: widget.technicianId,
-                  onSuccess: _onRegisterServiceSuccess,
-                  onFailure: _onRegisterServiceFailure,
-                ));
+            child: BlocSelector<ServiceRegistrationBloc,
+                ServiceRegistrationState, List<String>>(
+              selector: (state) => state.selectedIds,
+              builder: (_, selectedIds) {
+                return UIFullFillButton(
+                  isEnabled: selectedIds.isNotEmpty,
+                  onPressed: () {
+                    _bloc.add(UpdateServiceRegistrationEvent(
+                      technicianId: widget.technicianId,
+                      onSuccess: _onRegisterServiceSuccess,
+                      onFailure: _onRegisterServiceFailure,
+                    ));
+                  },
+                  backgroundColor: UIColors.primary,
+                  isFullWidth: true,
+                  child: UIText(
+                    title: context.completeRegistration,
+                    titleColor: UIColors.white,
+                    titleSize: UISizes.font.sp14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                );
               },
-              backgroundColor: UIColors.primary,
-              isFullWidth: true,
-              child: UIText(
-                title: context.completeRegistration,
-                titleColor: UIColors.white,
-                titleSize: UISizes.font.sp14,
-                fontWeight: FontWeight.w500,
-              ),
             ),
           ),
         ],
@@ -88,10 +96,9 @@ class _ServiceRegistrationScreenState extends State<ServiceRegistrationScreen>
   }
 
   void _onRegisterServiceSuccess() {
-    ServiceRegistrationSuccessDialog()
-      ..initialize(context: context)
-      ..delegate = this
-      ..show();
+    context.router.replaceAll([
+      const MainRoute(),
+    ]);
   }
 
   void _onRegisterServiceFailure() {
@@ -102,7 +109,7 @@ class _ServiceRegistrationScreenState extends State<ServiceRegistrationScreen>
   }
 
   @override
-  void onConfirm() {
+  void onRegistrationSuccessConfirm() {
     context.router.replaceAll([
       const SignInRoute(),
     ]);

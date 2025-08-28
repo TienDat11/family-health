@@ -59,6 +59,11 @@ class PaymentPackageItemList extends StatelessWidget
       (b) => b.state.cartVouchers,
     );
 
+    final packageVoucherMap =
+        context.select<PaymentBloc, Map<String, List<VoucherEntity>>>(
+      (b) => b.state.voucherMap,
+    );
+
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -100,6 +105,7 @@ class PaymentPackageItemList extends StatelessWidget
                     onPressed: () {
                       PaymentVoucherDialog(entity: entity)
                         ..initialize(context: context)
+                        ..packageVouchers = packageVoucherMap[entity.id] ?? []
                         ..delegate = this
                         ..show();
                     },

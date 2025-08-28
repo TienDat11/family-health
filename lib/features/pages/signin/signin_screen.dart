@@ -2,6 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/signin/bloc/signin_bloc.dart';
@@ -345,9 +347,20 @@ class _SignInScreenState extends State<SignInScreen>
 
   @override
   void onSignInSuccess() {
-    context.router.replaceAll([
-      const MainRoute(),
-    ]);
+    UserType uRole = featureLocator.get<StorageRepository>().getProfileRole();
+    String? uId = featureLocator.get<StorageRepository>().getProfileId();
+    int techNumOfJobs = featureLocator.get<StorageRepository>().getNumOfJobs();
+    if (uRole == UserType.technician && uId != null && techNumOfJobs == 0) {
+      context.router.replaceAll([
+        ServiceRegistrationRoute(
+          technicianId: uId,
+        ),
+      ]);
+    } else {
+      context.router.replaceAll([
+        const MainRoute(),
+      ]);
+    }
   }
 
   @override

@@ -19,6 +19,7 @@ class VoucherModel with _$VoucherModel {
     required bool? isLocked,
     required int? point,
     required String? description,
+    required String? type,
     required String? updatedAt,
   }) = _VoucherModel;
 
@@ -33,6 +34,7 @@ extension VoucherModelExtension on VoucherModel {
       code: code ?? Constants.kEmpty,
       description: description ?? Constants.kEmpty,
       name: name ?? Constants.kEmpty,
+      type: type ?? Constants.kEmpty,
       percent: percent ?? 0,
       quantity: quantity ?? 0,
       point: point ?? 0,
