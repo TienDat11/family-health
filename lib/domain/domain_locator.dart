@@ -29,6 +29,7 @@ import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecas
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/chat_usecase.dart';
 import 'package:glasses/domain/usecases/submit_feed_back_technician_usecases.dart';
+import 'package:glasses/domain/usecases/technician_toggle_receive_tour_usecase.dart';
 import 'package:glasses/domain/usecases/transaction_usecases.dart';
 import 'package:glasses/domain/usecases/technician_daily_statistics_response_usecases.dart';
 import 'package:glasses/domain/usecases/technician_statistics_count_client_usecases.dart';
@@ -680,4 +681,7 @@ void setupDomainLocator() {
   domainLocator.registerFactory<FaqCommissionPolicyUsecases>(() {
     return FaqCommissionPolicyUsecases(repository: dataLocator());
   });
+  domainLocator.registerLazySingleton<TechnicianToggleReceiveTourUseCase>(
+        () => TechnicianToggleReceiveTourUseCase(repository: dataLocator()),
+  );
 }

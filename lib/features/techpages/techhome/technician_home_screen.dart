@@ -12,6 +12,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/techpages/techhome/widgets/technician_feature_widget.dart';
+import 'package:glasses/features/techpages/techhome/widgets/technician_receive_tour_card.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -83,6 +84,10 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Padding(
+            padding: EdgeInsets.all(UISizes.square.r16),
+            child: const TechnicianReceiveTourCard(),
+          ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
             child: UIText(
