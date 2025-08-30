@@ -157,6 +157,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("アカウントをお持ちですか？"),
+        "alreadyResponded": MessageLookupByLibrary.simpleMessage("Đã phản hồi"),
         "amountToBePaid": MessageLookupByLibrary.simpleMessage("支払額："),
         "amountToDeposit": MessageLookupByLibrary.simpleMessage("入金額"),
         "appCost": MessageLookupByLibrary.simpleMessage("アプリ料金"),
@@ -216,6 +217,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "chatWithKTV": MessageLookupByLibrary.simpleMessage("技術者とチャットする"),
         "choose": MessageLookupByLibrary.simpleMessage("選択"),
         "choosePaymentMethod": MessageLookupByLibrary.simpleMessage("支払い方法を選択"),
+        "chooseTime": MessageLookupByLibrary.simpleMessage("Chọn thời gian"),
         "citizenIDNumber": MessageLookupByLibrary.simpleMessage("市民ID番号"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "市民IDカードの表と裏の画像を2枚アップロードしてください。"),
@@ -557,6 +559,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notPaid": MessageLookupByLibrary.simpleMessage("未払い"),
         "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
             "Không thực hiện theo gói đã chọn"),
+        "notYetResponded":
+            MessageLookupByLibrary.simpleMessage("Chưa phản hồi"),
         "note": MessageLookupByLibrary.simpleMessage("注意:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
@@ -751,6 +755,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "remainingUses07": MessageLookupByLibrary.simpleMessage("残り: 07 回"),
         "resendCodeNow": MessageLookupByLibrary.simpleMessage("今すぐコードを再送信！"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("パスワードをリセット"),
+        "responseStatus": MessageLookupByLibrary.simpleMessage("Phản hồi"),
         "reviewManagement": MessageLookupByLibrary.simpleMessage("レビュー管理"),
         "reviewed": MessageLookupByLibrary.simpleMessage("レビュー済み"),
         "sameTime": MessageLookupByLibrary.simpleMessage("同じ時間"),
@@ -833,6 +838,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "specificAddress": MessageLookupByLibrary.simpleMessage("詳細な住所"),
         "staff": MessageLookupByLibrary.simpleMessage("スタッフ"),
         "staffIssue": MessageLookupByLibrary.simpleMessage("Vấn đề nhân viên"),
+        "starCount": MessageLookupByLibrary.simpleMessage("Số sao"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("統計"),
         "status": MessageLookupByLibrary.simpleMessage("ステータス"),

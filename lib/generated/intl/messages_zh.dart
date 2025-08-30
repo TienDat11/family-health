@@ -149,6 +149,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "allHistoryTransactions":
             MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount": MessageLookupByLibrary.simpleMessage("已有账号？"),
+        "alreadyResponded": MessageLookupByLibrary.simpleMessage("Đã phản hồi"),
         "amountToBePaid": MessageLookupByLibrary.simpleMessage("需支付金额："),
         "amountToDeposit": MessageLookupByLibrary.simpleMessage("存款金额"),
         "appCost": MessageLookupByLibrary.simpleMessage("应用成本"),
@@ -207,6 +208,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "chatWithKTV": MessageLookupByLibrary.simpleMessage("与技师聊天"),
         "choose": MessageLookupByLibrary.simpleMessage("选择"),
         "choosePaymentMethod": MessageLookupByLibrary.simpleMessage("选择支付方式"),
+        "chooseTime": MessageLookupByLibrary.simpleMessage("Chọn thời gian"),
         "citizenIDNumber": MessageLookupByLibrary.simpleMessage("公民身份证号码"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage("请上传身份证的正反面照片。"),
         "citizenIdImage": MessageLookupByLibrary.simpleMessage("身份证照片"),
@@ -525,6 +527,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notPaid": MessageLookupByLibrary.simpleMessage("未支付"),
         "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
             "Không thực hiện theo gói đã chọn"),
+        "notYetResponded":
+            MessageLookupByLibrary.simpleMessage("Chưa phản hồi"),
         "note": MessageLookupByLibrary.simpleMessage("注意："),
         "noteOne":
             MessageLookupByLibrary.simpleMessage("请勿上传暴露的照片。图片应清晰、光线充足且专业。"),
@@ -713,6 +717,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "remainingUses07": MessageLookupByLibrary.simpleMessage("剩余次数：07"),
         "resendCodeNow": MessageLookupByLibrary.simpleMessage("立即重新发送！"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("重置密码"),
+        "responseStatus": MessageLookupByLibrary.simpleMessage("Phản hồi"),
         "reviewManagement": MessageLookupByLibrary.simpleMessage("评价管理"),
         "reviewed": MessageLookupByLibrary.simpleMessage("已评价"),
         "sameTime": MessageLookupByLibrary.simpleMessage("相同时间"),
@@ -788,6 +793,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "specificAddress": MessageLookupByLibrary.simpleMessage("具体地址"),
         "staff": MessageLookupByLibrary.simpleMessage("员工"),
         "staffIssue": MessageLookupByLibrary.simpleMessage("Vấn đề nhân viên"),
+        "starCount": MessageLookupByLibrary.simpleMessage("Số sao"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("统计"),
         "status": MessageLookupByLibrary.simpleMessage("状态"),

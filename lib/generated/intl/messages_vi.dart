@@ -164,6 +164,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Bạn đã có tài khoản?"),
+        "alreadyResponded": MessageLookupByLibrary.simpleMessage("Đã phản hồi"),
         "amountToBePaid":
             MessageLookupByLibrary.simpleMessage("Số tiền cần thanh toán:"),
         "amountToDeposit":
@@ -238,6 +239,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "choose": MessageLookupByLibrary.simpleMessage("Chọn"),
         "choosePaymentMethod":
             MessageLookupByLibrary.simpleMessage("Chọn hình thức"),
+        "chooseTime": MessageLookupByLibrary.simpleMessage("Chọn thời gian"),
         "citizenIDNumber": MessageLookupByLibrary.simpleMessage("Số CCCD"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "Vui lòng tải lên 2 hình ảnh mặt trước và sau thẻ căn cước công dân của bạn."),
@@ -621,6 +623,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notPaid": MessageLookupByLibrary.simpleMessage("Chưa thanh toán"),
         "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
             "Không thực hiện theo gói đã chọn"),
+        "notYetResponded":
+            MessageLookupByLibrary.simpleMessage("Chưa phản hồi"),
         "note": MessageLookupByLibrary.simpleMessage("Lưu ý:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "Không đăng ảnh hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc."),
@@ -844,6 +848,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Gửi lại mã ngay!"),
         "resetPassword":
             MessageLookupByLibrary.simpleMessage("Cấp lại mật khẩu"),
+        "responseStatus": MessageLookupByLibrary.simpleMessage("Phản hồi"),
         "reviewManagement":
             MessageLookupByLibrary.simpleMessage("Quản lý đánh giá"),
         "reviewed": MessageLookupByLibrary.simpleMessage("Đã đánh giá"),
@@ -940,6 +945,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Địa chỉ cụ thể"),
         "staff": MessageLookupByLibrary.simpleMessage("Nhân viên"),
         "staffIssue": MessageLookupByLibrary.simpleMessage("Vấn đề nhân viên"),
+        "starCount": MessageLookupByLibrary.simpleMessage("Số sao"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("Thống kê"),
         "status": MessageLookupByLibrary.simpleMessage("Trạng thái:"),

@@ -165,6 +165,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
+        "alreadyResponded": MessageLookupByLibrary.simpleMessage("Đã phản hồi"),
         "amountToBePaid":
             MessageLookupByLibrary.simpleMessage("Amount to be paid:"),
         "amountToDeposit":
@@ -240,6 +241,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "choose": MessageLookupByLibrary.simpleMessage("Choose"),
         "choosePaymentMethod":
             MessageLookupByLibrary.simpleMessage("Choose Payment Method"),
+        "chooseTime": MessageLookupByLibrary.simpleMessage("Chọn thời gian"),
         "citizenIDNumber":
             MessageLookupByLibrary.simpleMessage("Citizen ID number"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
@@ -623,6 +625,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notPaid": MessageLookupByLibrary.simpleMessage("Not paid"),
         "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
             "Không thực hiện theo gói đã chọn"),
+        "notYetResponded":
+            MessageLookupByLibrary.simpleMessage("Chưa phản hồi"),
         "note": MessageLookupByLibrary.simpleMessage("Note:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
@@ -844,6 +848,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "resendCodeNow":
             MessageLookupByLibrary.simpleMessage("Resend code now!"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("Reset Password"),
+        "responseStatus": MessageLookupByLibrary.simpleMessage("Phản hồi"),
         "reviewManagement":
             MessageLookupByLibrary.simpleMessage("Review management"),
         "reviewed": MessageLookupByLibrary.simpleMessage("Reviewed"),
@@ -940,6 +945,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Specific address"),
         "staff": MessageLookupByLibrary.simpleMessage("Staff"),
         "staffIssue": MessageLookupByLibrary.simpleMessage("Staff issue"),
+        "starCount": MessageLookupByLibrary.simpleMessage("Số sao"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("Statistics"),
         "status": MessageLookupByLibrary.simpleMessage("Status"),

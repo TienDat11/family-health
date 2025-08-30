@@ -7,6 +7,10 @@ class TechnicianReviewState extends BaseBlocState {
   final List<RatingEntity> reviews;
   final int? selectedStarFilter;
   final bool isExpanded;
+  final DateTime? filterDate;
+  final int? filterStar;
+  final String? filterResponseStatus;
+  final bool isLoadingList;
 
   TechnicianReviewState({
     super.isInitialLoading,
@@ -18,6 +22,10 @@ class TechnicianReviewState extends BaseBlocState {
     this.reviews = const [],
     this.selectedStarFilter,
     this.isExpanded = false,
+    this.filterDate,
+    this.filterStar,
+    this.filterResponseStatus,
+    this.isLoadingList = false,
   });
 
   factory TechnicianReviewState.initialize() {
@@ -34,6 +42,10 @@ class TechnicianReviewState extends BaseBlocState {
     List<RatingEntity>? reviews,
     int? selectedStarFilter,
     bool? isExpanded,
+    DateTime? filterDate,
+    int? filterStar,
+    String? filterResponseStatus,
+    bool? isLoadingList,
   }) {
     return TechnicianReviewState(
       isLoading: isLoading ?? this.isLoading,
@@ -45,6 +57,10 @@ class TechnicianReviewState extends BaseBlocState {
       reviews: reviews ?? this.reviews,
       selectedStarFilter: selectedStarFilter ?? this.selectedStarFilter,
       isExpanded: isExpanded ?? this.isExpanded,
+      filterDate: filterDate ?? this.filterDate,
+      filterStar: filterStar ?? this.filterStar,
+      filterResponseStatus: filterResponseStatus ?? this.filterResponseStatus,
+      isLoadingList: isLoadingList ?? this.isLoadingList,
     );
   }
 }

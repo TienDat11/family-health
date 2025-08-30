@@ -642,5 +642,10 @@
   "luckyRotation": "Vòng quay may mắn",
   "comissionPolicy": "Chính sách hoa hồng",
   "phoneNumberEmail": "Số điện thoại/Email",
-  "invalidUsername": "Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại"
+  "invalidUsername": "Số điện thoại hoặc Email không hợp lệ. Vui lòng nhập lại",
+  "starCount": "Số sao",
+  "responseStatus": "Phản hồi",
+  "alreadyResponded": "Đã phản hồi",
+  "notYetResponded": "Chưa phản hồi",
+  "chooseTime": "Chọn thời gian"
 }
