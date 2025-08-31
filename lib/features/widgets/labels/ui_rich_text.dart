@@ -1,4 +1,5 @@
 import 'package:easy_rich_text/easy_rich_text.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_fonts.dart';
@@ -27,20 +28,24 @@ class UIRichText extends StatelessWidget {
 
   final String? fontFamily;
 
-  final String? boldColor;
+  final Color? boldColor;
 
-  const UIRichText(
-      {super.key,
-      required this.title,
-      this.titleColor,
-      this.titleSize,
-      this.fontWeight,
-      this.fontStyle,
-      this.textAlign,
-      this.decoration,
-      this.strutStyle,
-      this.fontFamily,
-      this.boldColor});
+  final GestureTapCallback? onTap;
+
+  const UIRichText({
+    super.key,
+    required this.title,
+    this.titleColor,
+    this.titleSize,
+    this.fontWeight,
+    this.fontStyle,
+    this.textAlign,
+    this.decoration,
+    this.strutStyle,
+    this.fontFamily,
+    this.boldColor,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -51,14 +56,13 @@ class UIRichText extends StatelessWidget {
         ///bold font
         EasyRichTextPattern(
           targetString: '(\\*)(.*?)(\\*)',
+          recognizer: TapGestureRecognizer()..onTap = onTap,
           matchBuilder: (BuildContext context, RegExpMatch? match) {
             return TextSpan(
               text: match?[0]?.replaceAll('*', ''),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: _parseColor(boldColor) ??
-                    titleColor ??
-                    UIColors.primaryColor,
+                color: boldColor ?? titleColor ?? UIColors.primaryColor,
               ),
             );
           },

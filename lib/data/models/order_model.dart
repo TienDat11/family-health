@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/address_model.dart';
 import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/combo_package_model.dart';
+import 'package:glasses/data/models/lucky_number_model.dart';
 import 'package:glasses/data/models/order_cancel_model.dart';
 import 'package:glasses/data/models/order_combo_package_model.dart';
 import 'package:glasses/data/models/order_month_combo_model.dart';
@@ -10,13 +11,11 @@ import 'package:glasses/data/models/order_technician_model.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
-import 'package:glasses/data/models/technician_model.dart';
-import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/models/voucher_model.dart';
+import 'package:glasses/domain/entities/lucky_number_entity.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
-import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/shared/constants/constants.dart';
 
 part 'order_model.freezed.dart';
@@ -27,7 +26,7 @@ class OrderModel with _$OrderModel {
   const factory OrderModel({
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'code') required String code,
-    required DateTime date,
+    required DateTime? date,
     required String? bonusCode,
     required String? dateBonus,
     required int? numberTurnPrize,
@@ -46,6 +45,9 @@ class OrderModel with _$OrderModel {
     required DateTime? updatedAt,
     @JsonKey(name: 'listOrderMonthCombo')
     List<OrderMonthComboModel>? orderMonthCombos,
+    @JsonKey(name: 'luckyNumberIds')
+    @LuckyModelOrIdListConverter()
+    List<ModelOrId<LuckyNumberModel>>? luckyNumbers,
     @JsonKey(name: 'listOrderPackage') List<OrderPackageModel>? orderPackages,
     @JsonKey(name: 'clientCancelOrderId') OrderCancelModel? orderCancel,
   }) = _OrderModel;
@@ -73,8 +75,12 @@ extension OrderModelExtension on OrderModel {
         total: totalMoney,
         deposit: depositMoney,
         technicianAmount: technicianAmount,
-        orderDate: date,
+        orderDate: date ?? DateTime.now(),
         address: address?.model?.toEntity(),
+        luckyNumbers: (luckyNumbers ?? [])
+            .map((e) => e.model?.toEntityOrNull())
+            .whereType<LuckyNumberEntity>()
+            .toList(),
         cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
@@ -90,13 +96,17 @@ extension OrderModelExtension on OrderModel {
         status: orderStatus == null
             ? OrderStatus.cancelled
             : OrderStatus.fromValue(orderStatus!),
-        orderDate: date,
+        orderDate: date ?? DateTime.now(),
         isPayment: isPayment,
         isCashPayment: isCashPayment,
         total: totalMoney,
         deposit: depositMoney,
         technicianAmount: technicianAmount,
         address: address?.model?.toEntity(),
+        luckyNumbers: (luckyNumbers ?? [])
+            .map((e) => e.model?.toEntityOrNull())
+            .whereType<LuckyNumberEntity>()
+            .toList(),
         cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
         voucher: orderPackageModel.voucher?.toListEntity(),
         services: orderPackageModel.orderServices?.map((e) {

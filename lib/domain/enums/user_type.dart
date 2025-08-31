@@ -24,7 +24,7 @@ enum UserType with Localizable {
   final String value;
 
   // Method to parse a string into an OrderStatus
-  static UserType fromValue(String value) {
+  static UserType fromValue(String? value) {
     return UserType.values.firstWhere(
       (status) => status.value == value,
       orElse: () => UserType.client,

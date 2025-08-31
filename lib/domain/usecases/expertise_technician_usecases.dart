@@ -17,7 +17,8 @@ class GetTechnicianListUseCase extends UseCase<List<TechnicianEntity>> {
   Future<List<TechnicianEntity>> exec() async {
     final response = await repository.fetchExpertiseTechnicians();
     return response.items
-        .map((e) => e.technician.toListEntity(expertiseId: e.id))
+        .map((e) => e.technician.model?.toListEntity(expertiseId: e.id))
+        .whereType<TechnicianEntity>()
         .toList();
   }
 }
@@ -31,7 +32,8 @@ class FetchTechnicianListUseCase extends UseCase<List<TechnicianEntity>> {
   Future<List<TechnicianEntity>> exec() async {
     final response = await repository.fetchExpertiseTechnicians();
     return response.items
-        .map((e) => e.technician.toListEntity(expertiseId: e.id))
+        .map((e) => e.technician.model?.toListEntity(expertiseId: e.id))
+        .whereType<TechnicianEntity>()
         .toList();
   }
 }
@@ -64,17 +66,22 @@ class FetchExpertiseTechnicianListUseCase
   @override
   Future<List<ExpertiseTechnicianEntity>> exec() async {
     final response = await repository.fetchExpertiseTechnicians();
-    return response.items.map((e) => e.toEntity()).toList();
+    return response.items
+        .map((e) => e.toEntity())
+        .whereType<ExpertiseTechnicianEntity>()
+        .toList();
   }
 }
 
-class GetTechnicianListWithDistanceUseCase extends UseCase<List<ExpertiseTechnicianDistanceEntity>> {
+class GetTechnicianListWithDistanceUseCase
+    extends UseCase<List<ExpertiseTechnicianDistanceEntity>> {
   final ExpertiseTechnicianRepository repository;
 
   GetTechnicianListWithDistanceUseCase({
     required this.repository,
   });
 
+  @override
   Future<List<ExpertiseTechnicianDistanceEntity>> exec({
     double? currentLat,
     double? currentLon,
@@ -88,4 +95,3 @@ class GetTechnicianListWithDistanceUseCase extends UseCase<List<ExpertiseTechnic
     return response.data.map((e) => e.toEntity()).toList();
   }
 }
-

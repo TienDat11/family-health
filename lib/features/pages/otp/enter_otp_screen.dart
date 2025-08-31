@@ -43,7 +43,8 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
     with
         EnterOtpScreenMixin,
         WrongOtpDialogDelegate,
-        SucceedRegisterPasswordDelegate {
+        SucceedRegisterPasswordDelegate,
+        ServiceRegistrationSuccessDialogDelegate {
   late EnterOtpBloc _bloc;
 
   @override
@@ -78,7 +79,7 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
                     // context.enterTheOTPCode(
                     //   getLastFourDigits(widget.phoneNumber), )
                     // note: Tạm thời quên mật khẩu bằng Email,, nên để thông báo Email
-                    
+
                     textAlign: TextAlign.center,
                     titleColor: UIColors.title,
                     titleSize: UISizes.font.sp14,
@@ -146,6 +147,13 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
   }
 
   @override
+  void onRegistrationSuccessConfirm() {
+    context.router.replaceAll([
+      const SignInRoute(),
+    ]);
+  }
+
+  @override
   Future<void> onResendOTPNow() {
     _bloc.add(ResendOtpEvent(
       email: widget.email,
@@ -184,9 +192,10 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
 
   void onCheckOtpSuccess() {
     if (widget.screenType == OTPScreenType.technician) {
-      context.router.push(
-        ServiceRegistrationRoute(technicianId: widget.id!),
-      );
+      ServiceRegistrationSuccessDialog()
+        ..initialize(context: context)
+        ..delegate = this
+        ..show();
       return;
     }
     if (widget.screenType == OTPScreenType.client) {

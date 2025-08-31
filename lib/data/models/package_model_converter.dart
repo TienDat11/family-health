@@ -3,6 +3,7 @@ import 'package:glasses/data/models/accumulate_model.dart';
 import 'package:glasses/data/models/address_model.dart';
 import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/models/list_rating_model.dart';
+import 'package:glasses/data/models/lucky_number_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
@@ -184,4 +185,66 @@ class AddressModelOrId {
     }
     return id;
   }
+}
+
+class ModelOrId<T> {
+  final String? id;
+  final T? model;
+
+  ModelOrId.id(this.id) : model = null;
+  ModelOrId.model(this.model) : id = null;
+
+  bool get isId => id != null;
+}
+
+class ModelOrIdConverter<T> implements JsonConverter<ModelOrId<T>, Object> {
+  const ModelOrIdConverter(this.fromJsonFn);
+
+  final T Function(Map<String, dynamic>) fromJsonFn;
+
+  @override
+  ModelOrId<T> fromJson(Object json) {
+    if (json is String) {
+      return ModelOrId.id(json);
+    } else if (json is Map<String, dynamic>) {
+      return ModelOrId.model(fromJsonFn(json));
+    }
+    throw Exception("Invalid json for ModelOrId");
+  }
+
+  @override
+  Object toJson(ModelOrId<T> object) {
+    if (object.isId) return object.id!;
+    return object.model as Object;
+  }
+}
+
+class ModelOrIdListConverter<T>
+    implements JsonConverter<List<ModelOrId<T>>, List<dynamic>> {
+  const ModelOrIdListConverter(this.fromJsonFn);
+
+  final T Function(Map<String, dynamic>) fromJsonFn;
+
+  @override
+  List<ModelOrId<T>> fromJson(List<dynamic> json) =>
+      json.map((e) => ModelOrIdConverter(fromJsonFn).fromJson(e)).toList();
+
+  @override
+  List<dynamic> toJson(List<ModelOrId<T>> object) =>
+      object.map((e) => ModelOrIdConverter(fromJsonFn).toJson(e)).toList();
+}
+
+class PackageVoucherModelOrIdListConverter
+    extends ModelOrIdListConverter<PackageVoucherModel> {
+  const PackageVoucherModelOrIdListConverter()
+      : super(PackageVoucherModel.fromJson);
+}
+
+class OrderModelOrIdConverter extends ModelOrIdConverter<OrderModel> {
+  const OrderModelOrIdConverter() : super(OrderModel.fromJson);
+}
+
+class LuckyModelOrIdListConverter
+    extends ModelOrIdListConverter<LuckyNumberModel> {
+  const LuckyModelOrIdListConverter() : super(LuckyNumberModel.fromJson);
 }

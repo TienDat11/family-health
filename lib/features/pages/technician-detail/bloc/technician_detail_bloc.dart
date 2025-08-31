@@ -78,7 +78,7 @@ class TechnicianDetailBloc
     try {
       fetchTechnician.setParams(event.id);
       ExpertiseTechnicianModel model = await fetchTechnician.exec();
-      TechnicianEntity technician = model.technician.toListEntity();
+      TechnicianEntity? technician = model.technician.model?.toListEntity();
       List<PackageServiceEntity> services = covertToServices(
         services: model.technicianServices ?? [],
       );

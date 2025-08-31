@@ -9,7 +9,7 @@ import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/order_created_entity.dart';
 import 'package:glasses/domain/entities/payment_details_confirm_entity.dart';
-import 'package:glasses/domain/entities/user_bank_entity.dart';
+import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
@@ -18,7 +18,7 @@ import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/confirm_payment_users_usecases.dart';
 import 'package:glasses/domain/usecases/payment_details_confirm_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
-import 'package:glasses/plugins/countries/strings/en.dart';
+import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -41,6 +41,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   final PaymentDetailsConfirmUsecases fetchPaymentDetails;
   final GetLuckyWheelItemsUseCase getLuckyWheelItems;
   final GetLuckyNumberUseCase getLuckyNumberUseCase;
+  final FetchPackageDetailUseCase fetchPackageItem;
 
   PaymentBloc({
     required this.fetchDefaultAddress,
@@ -53,6 +54,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     required this.fetchPaymentDetails,
     required this.getLuckyWheelItems,
     required this.getLuckyNumberUseCase,
+    required this.fetchPackageItem,
   }) : super(PaymentState.initialize()) {
     on<InitialPaymentEvent>(_onInitialPayment);
     on<SelectPaymentAddressEvent>(_onSelectPaymentAddress);
@@ -75,8 +77,24 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       final List<CartEntity> cartEntities =
           event.cartEntities ?? await fetchCart.exec();
       final AddressEntity? address = await fetchDefaultAddress.exec();
+
+      List<ServiceEntity> services = await Future.wait([
+        ...cartEntities.map((e) {
+          fetchPackageItem.setParams(e.id);
+          return fetchPackageItem.exec();
+        }),
+      ]);
+      Map<String, List<VoucherEntity>> voucherMap = Map.fromEntries(
+        services.map((service) {
+          return MapEntry(
+            service.id,
+            service.listVouchers ?? [],
+          );
+        }),
+      );
       emit(state.copyWith(
         address: address,
+        voucherMap: voucherMap,
         isInitialLoading: false,
       ));
       _calculatePrice(cartEntities: cartEntities, cartVouchers: {}, emit: emit);
@@ -277,9 +295,12 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
             orderServices.add(orderServiceParams);
           }
 
+          final isNumberLucky =
+              (cartVouchers[cartEntity.id]?.type == 'voucherSoMayMan');
           OrderPackageParams orderPackageParams = OrderPackageParams(
             packageId: cartEntity.id,
-            voucherId: cartVouchers[cartEntity.id]?.id,
+            voucherId: isNumberLucky ? null : cartVouchers[cartEntity.id]?.id,
+            isNumberLucky: isNumberLucky,
             orderServices: orderServices,
           );
 
@@ -339,9 +360,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onConfirmPayment(
-      ConfirmPaymentEvent event,
-      Emitter<PaymentState> emit,
-      ) async {
+    ConfirmPaymentEvent event,
+    Emitter<PaymentState> emit,
+  ) async {
     try {
       confirmPayment.setParams(event.orderId);
       await confirmPayment.exec();
@@ -353,12 +374,13 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onFetchPaymentDetails(
-      FetchPaymentDetailsEvent event,
-      Emitter<PaymentState> emit,
-      ) async {
+    FetchPaymentDetailsEvent event,
+    Emitter<PaymentState> emit,
+  ) async {
     try {
       fetchPaymentDetails.setParams(event.orderId);
-      final PaymentDetailsConfirmEntity details = await fetchPaymentDetails.exec();
+      final PaymentDetailsConfirmEntity details =
+          await fetchPaymentDetails.exec();
       emit(state.copyWith(paymentDetails: details));
     } catch (e) {
       LogUtils.e(e.toString());
@@ -393,7 +415,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     SpinLuckyWheelEvent event,
     Emitter<PaymentState> emit,
   ) async {
-    if (state.isSpinning || state.luckyNumberIds.isEmpty || state.spinsLeft <= 0) {
+    if (state.isSpinning ||
+        state.luckyNumberIds.isEmpty ||
+        state.spinsLeft <= 0) {
       return;
     }
     emit(state.copyWith(isSpinning: true, spinError: null, currentPrize: null));

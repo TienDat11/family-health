@@ -69,7 +69,7 @@ class VoucherChoosenItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: UIText(
-                          title: voucherEntity?.name.capitalize() ?? '',
+                          title: voucherEntity?.name.toUpperCase() ?? '',
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.green500,
                           fontWeight: FontWeight.w600,
@@ -140,7 +140,7 @@ class VoucherChoosenItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: UIText(
-                          title: context.luckySpinCount,
+                          title: (voucherEntity?.name ?? '').toUpperCase(),
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.yellow500,
                           fontWeight: FontWeight.w600,
@@ -155,7 +155,7 @@ class VoucherChoosenItem extends StatelessWidget {
                   ),
                   SizedBox(height: UISizes.height.h4),
                   UIText(
-                    title: context.onlyApplicableWithAdvanceBookingDiscount,
+                    title: voucherEntity?.description ?? '',
                     titleSize: UISizes.font.sp12,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w400,

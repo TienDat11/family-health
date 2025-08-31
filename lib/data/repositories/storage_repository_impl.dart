@@ -22,6 +22,8 @@ class StorageRepositoryImpl extends StorageRepository {
 
   final String kLocaleKey = 'LOCALE_KEY';
 
+  final String kNumOfJobs = 'NUM_OF_JOBS';
+
   @override
   String? getAccessToken() {
     return preferences.getString(kAccessTokenKey);
@@ -109,5 +111,15 @@ class StorageRepositoryImpl extends StorageRepository {
   @override
   void setLocale(String locale) {
     preferences.setString(kLocaleKey, locale);
+  }
+
+  @override
+  void setNumOfJobs(int numOfJobs) {
+    preferences.setInt(kNumOfJobs, numOfJobs);
+  }
+
+  @override
+  int getNumOfJobs() {
+    return preferences.getInt(kNumOfJobs) ?? 0;
   }
 }

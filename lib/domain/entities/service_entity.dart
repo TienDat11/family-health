@@ -1,5 +1,6 @@
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
+import 'package:glasses/domain/entities/voucher_entity.dart';
 
 class PackageServiceOptionEntity extends CartItemOptionEntity {
   final int percent;
@@ -31,6 +32,7 @@ class ServiceEntity extends CartEntity {
   final String price;
   final List<PackageServiceEntity> packages;
   final List<RatingEntity>? listRatings;
+  final List<VoucherEntity>? listVouchers;
 
   ServiceEntity({
     required super.id,
@@ -43,6 +45,7 @@ class ServiceEntity extends CartEntity {
     this.packages = const [],
     super.surcharges = const [],
     this.listRatings = const [],
+    this.listVouchers = const [],
   }) : super(
           type: CartType.package,
         );

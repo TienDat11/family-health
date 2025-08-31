@@ -2,6 +2,7 @@ import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/domain/entities/lucky_number_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
@@ -23,6 +24,7 @@ class OrderEntity {
   final ComboEntity? combo;
   final PackageComboEntity? comboPackage;
   final List<OrderPackageServiceEntity>? services;
+  final List<LuckyNumberEntity>? luckyNumbers;
   final VoucherEntity? voucher;
   final String? cancelReason;
 
@@ -41,6 +43,7 @@ class OrderEntity {
     this.client,
     this.voucher,
     this.cancelReason,
+    this.luckyNumbers,
     required this.combo,
     required this.comboPackage,
   })  : type = CartType.combo,
@@ -61,6 +64,7 @@ class OrderEntity {
     this.client,
     this.voucher,
     this.cancelReason,
+    this.luckyNumbers,
     required this.services,
   })  : type = CartType.package,
         combo = null,

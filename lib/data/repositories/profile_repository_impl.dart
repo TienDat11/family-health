@@ -30,6 +30,11 @@ class ProfileRepositoryImpl implements ProfileRepository {
     profile = UserModel.fromJson(response.data);
     localStorage.setProfileRole(UserType.fromValue(profile.role));
     localStorage.setProfileId(profile.id);
+    UserType uRole = UserType.fromValue(profile.role);
+    int? numOfJobs = profile.expertise?.technicianServices?.length;
+    if (uRole == UserType.technician && (numOfJobs != null && numOfJobs != 0)) {
+      localStorage.setNumOfJobs(numOfJobs);
+    }
     return profile;
   }
 
@@ -79,7 +84,10 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<void> qrDownload() async {
-    Response response = await client.get(ApiEndpoints.usersQrCodeDownload, options: Options(responseType: ResponseType.bytes),);
+    Response response = await client.get(
+      ApiEndpoints.usersQrCodeDownload,
+      options: Options(responseType: ResponseType.bytes),
+    );
     await ImageDownloadService().saveHexImageToGallery(response.data);
   }
 

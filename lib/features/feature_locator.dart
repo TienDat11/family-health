@@ -19,6 +19,7 @@ import 'package:glasses/features/pages/conversation/bloc/conversation_bloc.dart'
 import 'package:glasses/features/pages/change-password/bloc/change_password_bloc.dart';
 import 'package:glasses/features/pages/favorite/bloc/favorite_bloc.dart';
 import 'package:glasses/features/pages/forgot/bloc/forgot_password_bloc.dart';
+import 'package:glasses/features/pages/fortune-wheel/bloc/fortune_wheel_bloc.dart';
 import 'package:glasses/features/pages/help_center/bloc/help_center_bloc.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/pages/home_search_result/bloc/home_search_result_bloc.dart';
@@ -27,6 +28,7 @@ import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart'
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/pages/otp/bloc/enter_otp_bloc.dart';
 import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc.dart';
+import 'package:glasses/features/pages/payment-done/bloc/payment_success_bloc.dart';
 import 'package:glasses/features/pages/payment-method/bloc/payment_method_bloc.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
@@ -108,11 +110,10 @@ void setupFeatureLocator() {
 
   featureLocator.registerCachedFactory<TechnicianHomeBloc>(
     () => TechnicianHomeBloc(
-      fetchOrders: domainLocator(),
-      fetchProfile: domainLocator(),
-      fetchReferralCode: domainLocator(),
-      toggleReceiveTour: domainLocator()
-    ),
+        fetchOrders: domainLocator(),
+        fetchProfile: domainLocator(),
+        fetchReferralCode: domainLocator(),
+        toggleReceiveTour: domainLocator()),
   );
 
   featureLocator.registerFactory<WalletCommissionBloc>(
@@ -348,6 +349,7 @@ void setupFeatureLocator() {
       fetchPaymentDetails: dataLocator(),
       getLuckyWheelItems: domainLocator(),
       getLuckyNumberUseCase: domainLocator(),
+      fetchPackageItem: domainLocator(),
     );
   });
 
@@ -613,6 +615,18 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<HomeSearchResultBloc>(
     () => HomeSearchResultBloc(
       fetchCombos: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<PaymentSuccessBloc>(
+    () => PaymentSuccessBloc(
+      fetchOrderDetail: domainLocator(),
+    ),
+  );
+
+  featureLocator.registerFactory<FortuneWheelBloc>(
+    () => FortuneWheelBloc(
+      fetchUserLuckyNumbers: domainLocator(),
     ),
   );
 }

@@ -1,7 +1,7 @@
 part of 'dialogs.dart';
 
 mixin ServiceRegistrationSuccessDialogDelegate {
-  void onConfirm();
+  void onRegistrationSuccessConfirm();
 }
 
 class ServiceRegistrationSuccessDialog extends BaseDialog {
@@ -35,8 +35,7 @@ class ServiceRegistrationSuccessDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h16),
             UIRichText(
-              title:
-                 context.systemRecorded ,
+              title: context.systemRecorded,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -46,12 +45,12 @@ class ServiceRegistrationSuccessDialog extends BaseDialog {
             UIFullFillButton(
               onPressed: () {
                 context.router.popForced();
-                delegate?.onConfirm();
+                delegate?.onRegistrationSuccessConfirm();
               },
               isFullWidth: true,
               backgroundColor: UIColors.primary,
               child: UIText(
-                title: context.goToLoginPage ,
+                title: context.goToLoginPage,
                 titleColor: UIColors.white,
                 fontWeight: FontWeight.w500,
               ),

@@ -654,6 +654,10 @@ void setupDomainLocator() {
     return GetLuckyNumberUseCase(repository: dataLocator());
   });
 
+  domainLocator.registerFactory<GetUserLuckyNumberUseCase>(() {
+    return GetUserLuckyNumberUseCase(repository: dataLocator());
+  });
+
   domainLocator.registerLazySingleton<GetPromotionsUseCase>(() {
     return GetPromotionsUseCase(repository: dataLocator());
   });
