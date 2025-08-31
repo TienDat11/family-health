@@ -577,6 +577,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<LuckyNumberFAQUseCase>(() {
+    return LuckyNumberFAQUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<OrderFavouriteSaveUsecase>(() {
     return OrderFavouriteSaveUsecase(
         repository: dataLocator(), storage: dataLocator());
@@ -686,6 +692,6 @@ void setupDomainLocator() {
     return FaqCommissionPolicyUsecases(repository: dataLocator());
   });
   domainLocator.registerLazySingleton<TechnicianToggleReceiveTourUseCase>(
-        () => TechnicianToggleReceiveTourUseCase(repository: dataLocator()),
+    () => TechnicianToggleReceiveTourUseCase(repository: dataLocator()),
   );
 }

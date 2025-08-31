@@ -5,4 +5,5 @@ abstract class FaqRepository {
   Future<FaqListResponseModel> fetchFaq(String faqId);
   Future<List<FaqCategoryEntity>> fetchFaqCategories();
   Future<FaqListResponseModel> fetchFaqCommissionPolicy();
+  Future<List<FaqModel>> fetchLuckyNumberFaqs();
 }

@@ -114,8 +114,8 @@ class StorageRepositoryImpl extends StorageRepository {
   }
 
   @override
-  void setNumOfJobs(int numOfJobs) {
-    preferences.setInt(kNumOfJobs, numOfJobs);
+  void setNumOfJobs(int? numOfJobs) {
+    preferences.setInt(kNumOfJobs, numOfJobs ?? 0);
   }
 
   @override
