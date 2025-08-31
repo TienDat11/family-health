@@ -15,14 +15,20 @@ import 'package:glasses/shared/utils/log_utils.dart';
 part 'collaborator_wallet_commission_transaction_event.dart';
 part 'collaborator_wallet_commission_transaction_state.dart';
 
-class CollaboratorWalletCommissionTransactionBloc extends BaseBloc<CollaboratorWalletCommissionTransactionEvent, CollaboratorWalletCommissionTransactionState> {
+class CollaboratorWalletCommissionTransactionBloc extends BaseBloc<
+    CollaboratorWalletCommissionTransactionEvent,
+    CollaboratorWalletCommissionTransactionState> {
   final GetHistoryTransactionsUseCase fetchTransactions;
   CollaboratorWalletCommissionTransactionBloc({
     required this.fetchTransactions,
   }) : super(CollaboratorWalletCommissionTransactionState.initialize()) {
-    on<InitialCollaboratorWalletCommissionTransactionEvent>(_onInitialHistoryTransaction);
-    on<ChangeTabCollaboratorWalletCommissionTransactionEvent>(_onTransactionTabChanged);
-    on<CollaboratorFilterHistoryWalletCommissionTransactionEvent>(_onFilterHistoryTransaction);
+    on<InitialCollaboratorWalletCommissionTransactionEvent>(
+        _onInitialHistoryTransaction);
+    on<ChangeTabCollaboratorWalletCommissionTransactionEvent>(
+        _onTransactionTabChanged);
+    on<CollaboratorFilterHistoryWalletCommissionTransactionEvent>(
+        _onFilterHistoryTransaction);
+    on<CollaboratorPerformSearchEvent>(_onPerformSearch);
   }
 
   FutureOr<void> _onInitialHistoryTransaction(
@@ -72,4 +78,30 @@ class CollaboratorWalletCommissionTransactionBloc extends BaseBloc<CollaboratorW
   ) async {
     LogUtils.methodOut();
   }
-} 
+
+  FutureOr<void> _onPerformSearch(
+    CollaboratorPerformSearchEvent event,
+    Emitter<CollaboratorWalletCommissionTransactionState> emit,
+  ) async {
+    try {
+      emit(state.copyWith(isLoading: true));
+      fetchTransactions.setParams(UserTransactionParams(
+        walletType: WalletType.viHoaHong,
+        startDate: state.filterDateStart,
+        endDate: state.filterDateEnd,
+        type: state.filterTransactionType,
+        status: state.filterTransactionStatus,
+        search: event.searchTerm,
+      ));
+      final transactions = await fetchTransactions.exec();
+      emit(state.copyWith(
+        isLoading: false,
+        searchTerm: event.searchTerm,
+        transactions: transactions,
+      ));
+    } catch (e) {
+      LogUtils.e(e.toString());
+      emit(state.copyWith(isLoading: false));
+    }
+  }
+}

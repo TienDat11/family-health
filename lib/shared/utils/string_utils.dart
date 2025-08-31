@@ -1,5 +1,7 @@
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/validation_utils.dart';
+import 'package:intl/intl.dart';
 
 class StringUtils {
   static String address({String? address, String? w, String? d, String? p}) {
@@ -67,4 +69,19 @@ extension StringExtension on String? {
     if (this == null || this!.isEmpty) return false;
     return this!.isValidEmail || this!.isValidPhoneNumber;
   }
+}
+
+String buildRangeLabel(int from, int? to) {
+  if (to == null) return 'Từ $from khách hàng trở lên';
+  return 'Từ $from - $to khách hàng';
+}
+
+String buildValueLabel(UserType role, num value) {
+  if (role == UserType.collaborator) {
+    final isInt = value % 1 == 0;
+    return isInt ? '${value.toInt()}%' : '$value%';
+  }
+  final f = NumberFormat.decimalPattern('vi_VN');
+  final intVal = value % 1 == 0 ? value.toInt() : value;
+  return '${f.format(intVal)} VNĐ';
 }

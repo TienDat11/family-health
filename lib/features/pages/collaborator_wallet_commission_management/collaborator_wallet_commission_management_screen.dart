@@ -2,12 +2,11 @@ import 'dart:math';
 
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/accumulate_commission_statistic_entity.dart';
-import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/domain/entities/commission_tier_entity.dart';
+import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/collaborator_wallet_commission_management/bloc/collaborator_wallet_commission_management_bloc.dart';
@@ -23,17 +22,21 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
+import 'package:intl/intl.dart';
 
 @RoutePage()
 class CollaboratorWalletCommissionManagementScreen extends StatefulWidget {
   const CollaboratorWalletCommissionManagementScreen({super.key});
 
   @override
-  State<CollaboratorWalletCommissionManagementScreen> createState() => _CollaboratorWalletCommissionManagementScreenState();
+  State<CollaboratorWalletCommissionManagementScreen> createState() =>
+      _CollaboratorWalletCommissionManagementScreenState();
 }
 
-class _CollaboratorWalletCommissionManagementScreenState extends State<CollaboratorWalletCommissionManagementScreen> {
+class _CollaboratorWalletCommissionManagementScreenState
+    extends State<CollaboratorWalletCommissionManagementScreen> {
   late CollaboratorWalletCommissionManagementBloc _bloc;
+
   @override
   void initState() {
     _bloc = featureLocator.get<CollaboratorWalletCommissionManagementBloc>();
@@ -69,12 +72,15 @@ class _CollaboratorWalletCommissionManagementScreenState extends State<Collabora
                 fontWeight: FontWeight.w400,
               ),
               SizedBox(height: UISizes.height.h8),
-              BlocSelector<CollaboratorWalletCommissionManagementBloc, CollaboratorWalletCommissionManagementState,
+              BlocSelector<
+                  CollaboratorWalletCommissionManagementBloc,
+                  CollaboratorWalletCommissionManagementState,
                   AccumulateCommissionStatisticEntity?>(
                 selector: (state) => state.statistic,
                 builder: (context, entity) {
-                  final isLoading = context.select<CollaboratorWalletCommissionManagementBloc, bool>(
-                        (bloc) => bloc.state.isInitialLoading,
+                  final isLoading = context
+                      .select<CollaboratorWalletCommissionManagementBloc, bool>(
+                    (bloc) => bloc.state.isInitialLoading,
                   );
                   if (isLoading) {
                     return LoadingSkeleton(
@@ -133,7 +139,8 @@ class _CollaboratorWalletCommissionManagementScreenState extends State<Collabora
           Flexible(
             child: UIOutlinedButton(
               onPressed: () {
-                context.router.push(const WalletCommissionTransactionRoute());
+                context.router
+                    .push(const CollaboratorWalletCommissionTransactionRoute());
               },
               style: AppButtonStyle.primaryOutlineButtonStyle,
               isFullWidth: true,
@@ -149,7 +156,8 @@ class _CollaboratorWalletCommissionManagementScreenState extends State<Collabora
           Flexible(
             child: UIFullFillButton(
               onPressed: () {
-                context.router.push(const WalletCommissionWithdrawRoute());
+                context.router
+                    .push(const CollaboratorWalletCommissionWithdrawRoute());
               },
               isFullWidth: true,
               backgroundColor: UIColors.primary,
@@ -182,92 +190,80 @@ class _CollaboratorWalletCommissionManagementScreenState extends State<Collabora
         borderRadius: BorderRadius.circular(UISizes.square.r12),
       ),
       clipBehavior: Clip.hardEdge,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          UIText(
-            title: context.customerReferralCommissionRate,
-            titleSize: UISizes.font.sp14,
-            titleColor: UIColors.text,
-            fontWeight: FontWeight.w600,
-          ),
-          SizedBox(height: UISizes.height.h12),
-          BlocSelector<CollaboratorWalletCommissionManagementBloc, CollaboratorWalletCommissionManagementState,
-              AccumulateCommissionStatisticEntity?>(
-            selector: (state) => state.statistic,
-            builder: (context, entity) {
-              final isLoading = context.select<CollaboratorWalletCommissionManagementBloc, bool>(
-                    (bloc) => bloc.state.isInitialLoading,
-              );
-              if (isLoading) {
-                return LoadingSkeleton(
+      child: BlocBuilder<CollaboratorWalletCommissionManagementBloc,
+          CollaboratorWalletCommissionManagementState>(
+        builder: (context, state) {
+          final isLoading = state.isInitialLoading;
+          final tiers = state.tiers;
+          final role = state.role ?? UserType.collaborator;
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              UIText(
+                title: context.customerReferralCommissionRate,
+                titleSize: UISizes.font.sp14,
+                titleColor: UIColors.text,
+                fontWeight: FontWeight.w600,
+              ),
+              SizedBox(height: UISizes.height.h12),
+              if (isLoading)
+                LoadingSkeleton(
                   height: UISizes.height.h204,
                   width: double.maxFinite,
                   borderRadius: UISizes.square.r16,
-                );
-              }
-              return Column(
-                children: [
-                  Row(
-                    children: [
-                      UIText(
-                        title: context.from1to99Customers,
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.title,
-                        fontWeight: FontWeight.w400,
+                )
+              else if (tiers.isEmpty)
+                UIText(
+                  title: 'Không có dữ liệu hoa hồng',
+                  titleSize: UISizes.font.sp14,
+                  titleColor: UIColors.title,
+                )
+              else
+                Column(
+                  children: tiers.map((t) {
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: UISizes.square.r12),
+                      child: Row(
+                        children: [
+                          UIText(
+                            title: _rangeLabel(t.from, t.to),
+                            titleSize: UISizes.font.sp14,
+                            titleColor: UIColors.title,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          const Spacer(),
+                          UIText(
+                            title: _valueLabel(role, t.value),
+                            titleSize: UISizes.font.sp14,
+                            titleColor: UIColors.title,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ],
                       ),
-                      const Spacer(),
-                      UIText(
-                        title: entity?.rateClient_1_99 ?? '0%',
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.title,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: UISizes.square.r12),
-                  Row(
-                    children: [
-                      UIText(
-                        title: context.from100To249Customers,
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.title,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      const Spacer(),
-                      UIText(
-                        title: entity?.rateClient_100_249 ?? '0%',
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.title,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: UISizes.square.r12),
-                  Row(
-                    children: [
-                      UIText(
-                        title: context.moreCustomers250Or,
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.title,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      const Spacer(),
-                      UIText(
-                        title: entity?.rateClient_250_plus ?? '0%',
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.title,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ],
-                  ),
-                ],
-              );
-            },
-          ),
-        ],
+                    );
+                  }).toList(),
+                ),
+            ],
+          );
+        },
       ),
     );
+  }
+
+  String _rangeLabel(int from, int? to) {
+    if (to == null) return 'Từ $from khách hàng trở lên';
+    return 'Từ $from - $to khách hàng';
+  }
+
+  String _valueLabel(UserType role, num value) {
+    if (role == UserType.collaborator) {
+      final isInt = value % 1 == 0;
+      return isInt ? '${value.toInt()}%' : '$value%';
+    }
+    final f = NumberFormat.decimalPattern('vi_VN');
+    final display = value % 1 == 0 ? value.toInt() : value;
+    return '${f.format(display)} VNĐ';
   }
 
   Widget _buildCommissionReferral({
@@ -284,12 +280,15 @@ class _CollaboratorWalletCommissionManagementScreenState extends State<Collabora
           fontWeight: FontWeight.w600,
         ),
         SizedBox(height: UISizes.height.h12),
-        BlocSelector<CollaboratorWalletCommissionManagementBloc, CollaboratorWalletCommissionManagementState,
+        BlocSelector<
+            CollaboratorWalletCommissionManagementBloc,
+            CollaboratorWalletCommissionManagementState,
             AccumulateCommissionStatisticEntity?>(
           selector: (state) => state.statistic,
           builder: (context, entity) {
-            final isLoading = context.select<CollaboratorWalletCommissionManagementBloc, bool>(
-                  (bloc) => bloc.state.isInitialLoading,
+            final isLoading = context
+                .select<CollaboratorWalletCommissionManagementBloc, bool>(
+              (bloc) => bloc.state.isInitialLoading,
             );
             if (isLoading) {
               return LoadingSkeleton(
@@ -428,12 +427,15 @@ class _CollaboratorWalletCommissionManagementScreenState extends State<Collabora
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: UISizes.height.h12),
-          BlocSelector<CollaboratorWalletCommissionManagementBloc, CollaboratorWalletCommissionManagementState,
+          BlocSelector<
+              CollaboratorWalletCommissionManagementBloc,
+              CollaboratorWalletCommissionManagementState,
               AccumulateCommissionStatisticEntity?>(
             selector: (state) => state.statistic,
             builder: (context, entity) {
-              final isLoading = context.select<CollaboratorWalletCommissionManagementBloc, bool>(
-                    (bloc) => bloc.state.isInitialLoading,
+              final isLoading = context
+                  .select<CollaboratorWalletCommissionManagementBloc, bool>(
+                (bloc) => bloc.state.isInitialLoading,
               );
               if (isLoading) {
                 return LoadingSkeleton(
@@ -525,4 +527,4 @@ class _CollaboratorWalletCommissionManagementScreenState extends State<Collabora
       ],
     );
   }
-} 
+}

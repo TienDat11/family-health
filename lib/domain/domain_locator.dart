@@ -6,6 +6,7 @@ import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/domain/usecases/bank_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
+import 'package:glasses/domain/usecases/commission_usecases.dart';
 import 'package:glasses/domain/usecases/complain_usecases.dart';
 import 'package:glasses/domain/usecases/confirm_payment_users_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
@@ -693,5 +694,8 @@ void setupDomainLocator() {
   });
   domainLocator.registerLazySingleton<TechnicianToggleReceiveTourUseCase>(
     () => TechnicianToggleReceiveTourUseCase(repository: dataLocator()),
+  );
+  domainLocator.registerLazySingleton<GetCommissionsUseCase>(
+        () => GetCommissionsUseCase(repository: dataLocator()),
   );
 }
