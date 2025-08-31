@@ -5,13 +5,6 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:glasses/features/shared/ui_colors.dart';
-import 'package:glasses/features/shared/ui_sizes.dart';
-import 'package:glasses/features/shared/ui_svgs.dart';
-import 'package:glasses/features/widgets/labels/ui_text.dart';
-
 class TechnicianStatisticsCard extends StatelessWidget {
   final String title;
   final int value;
@@ -29,6 +22,18 @@ class TechnicianStatisticsCard extends StatelessWidget {
     this.growth,
     this.colorGrowth,
   });
+
+  bool get _isGreen =>
+      (colorGrowth ?? '').toUpperCase().replaceAll('0X', '#') == '#22C55E';
+
+  double _valueFontSize(BuildContext context) {
+    final len = value.toString().length;
+    final base = UISizes.font.sp32;
+    if (len <= 5) return base;
+    if (len <= 7) return UISizes.font.sp28;
+    if (len <= 9) return UISizes.font.sp24;
+    return UISizes.font.sp20;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,9 +58,10 @@ class TechnicianStatisticsCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                flex: 2,
+                flex: 3,
                 child: UIText(
                   title: title,
                   titleSize: UISizes.font.sp14,
@@ -66,72 +72,86 @@ class TechnicianStatisticsCard extends StatelessWidget {
                 ),
               ),
               SizedBox(width: UISizes.width.w4),
-              Expanded(
+              Flexible(
                 flex: 2,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Flexible(
-                      child: UIText(
-                        title: growth ?? '',
-                        fontWeight: FontWeight.w500,
-                        titleColor: colorGrowth != '#22C55E'
-                            ? UIColors.red500
-                            : UIColors.green500,
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 1,
-                      ),
-                    ),
-                    if ((growth ?? '').isNotEmpty)
-                      Padding(
-                        padding: EdgeInsets.only(left: UISizes.width.w4),
-                        child: SvgPicture.asset(
-                          colorGrowth == '#22C55E'
-                              ? UISvgs.wrongSvg
-                              : UISvgs.warningSvg,
-                          width: UISizes.width.w16,
-                          height: UISizes.height.h16,
+                child: Align(
+                  alignment: Alignment.topRight,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if ((growth ?? '').isNotEmpty)
+                        Flexible(
+                          child: UIText(
+                            title: growth!,
+                            titleSize: UISizes.font.sp13,
+                            fontWeight: FontWeight.w600,
+                            titleColor:
+                                _isGreen ? UIColors.green500 : UIColors.red500,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                            textAlign: TextAlign.right,
+                          ),
                         ),
-                      ),
-                  ],
+                      if ((growth ?? '').isNotEmpty)
+                        Padding(
+                          padding: EdgeInsets.only(left: UISizes.width.w4),
+                          child: SvgPicture.asset(
+                            _isGreen ? UISvgs.wrongSvg : UISvgs.warningSvg,
+                            width: UISizes.width.w16,
+                            height: UISizes.height.h16,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
           SizedBox(height: UISizes.height.h12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              UIText(
-                title: value.toString(),
-                titleSize: UISizes.font.sp32,
-                titleColor: UIColors.primary,
-                fontWeight: FontWeight.w700,
+          Expanded(
+            child: Center(
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.end,
+                spacing: UISizes.width.w8,
+                runSpacing: UISizes.height.h4,
+                children: [
+                  UIText(
+                    title: value.toString(),
+                    titleSize: _valueFontSize(context),
+                    titleColor: UIColors.primary,
+                    fontWeight: FontWeight.w700,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(bottom: UISizes.height.h4),
+                    child: UIText(
+                      title: unit,
+                      titleSize: UISizes.font.sp18,
+                      titleColor: UIColors.primary,
+                      fontWeight: FontWeight.w500,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(width: UISizes.width.w8),
-              Padding(
-                padding: EdgeInsets.only(bottom: UISizes.height.h4),
-                child: UIText(
-                  title: unit,
-                  titleSize: UISizes.font.sp18,
-                  titleColor: UIColors.primary,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ],
+            ),
           ),
-          const Spacer(),
           Align(
             alignment: Alignment.center,
-            child: UIText(
-              title: comparison,
-              titleSize: UISizes.font.sp10,
-              titleColor: UIColors.title,
-              fontWeight: FontWeight.w400,
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
+            child: Padding(
+              padding: EdgeInsets.only(top: UISizes.height.h4),
+              child: UIText(
+                title: comparison,
+                titleSize: UISizes.font.sp10,
+                titleColor: UIColors.title,
+                fontWeight: FontWeight.w400,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+              ),
             ),
           ),
         ],

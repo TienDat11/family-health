@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -11,11 +12,51 @@ class TechnicianStatisticsOrderChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double maxVal = dataPoints.reduce((a, b) => a > b ? a : b);
+    if (dataPoints.isEmpty) {
+      return Container(
+        decoration: BoxDecoration(
+          color: UIColors.white,
+          boxShadow: [
+            BoxShadow(
+              color: UIColors.black.withOpacity(0.04),
+              blurRadius: UISizes.square.r12,
+            ),
+          ],
+          borderRadius: BorderRadius.circular(UISizes.square.r12),
+        ),
+        child: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.all(16),
+              child: UIText(
+                title: 'Thống kê đơn hàng',
+              ),
+            ),
+            SizedBox(
+              height: 358,
+              child: Center(
+                child: UIText(
+                  title: 'Chưa có dữ liệu',
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final double maxVal = dataPoints.fold<double>(
+      0,
+      (m, e) => math.max(m, e),
+    );
+
     const double horizontalInterval = 20.0;
-    double numberOfIntervalsNeeded =
+    final double numberOfIntervalsNeeded =
         (maxVal / horizontalInterval).ceil().toDouble();
-    double maxY = numberOfIntervalsNeeded * horizontalInterval;
+    final double maxY = numberOfIntervalsNeeded * horizontalInterval;
+    final double maxX = math.max(6, dataPoints.length - 1).toDouble();
+
     return Container(
       decoration: BoxDecoration(
         color: UIColors.white,
@@ -28,31 +69,29 @@ class TechnicianStatisticsOrderChart extends StatelessWidget {
         borderRadius: BorderRadius.circular(UISizes.square.r12),
       ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.all(16),
             child: UIText(
               title: 'Thống kê đơn hàng',
-              titleSize: UISizes.font.sp14,
-              fontWeight: FontWeight.w600,
-              titleColor: UIColors.text,
             ),
           ),
-          Container(
+          SizedBox(
             height: 358,
             child: LineChart(
               LineChartData(
                 lineBarsData: [
                   LineChartBarData(
-                    spots: List.generate(dataPoints.length,
-                        (index) => FlSpot(index.toDouble(), dataPoints[index])),
+                    spots: List.generate(
+                      dataPoints.length,
+                      (index) => FlSpot(index.toDouble(), dataPoints[index]),
+                    ),
                     isCurved: true,
                     gradient: LinearGradient(
                       colors: [
                         UIColors.primary,
-                        UIColors.primary.withOpacity(0.5)
+                        UIColors.primary.withOpacity(0.5),
                       ],
                     ),
                     barWidth: 4,
@@ -128,9 +167,7 @@ class TechnicianStatisticsOrderChart extends StatelessWidget {
                               fontWeight: FontWeight.w400,
                             );
                           default:
-                            return const UIText(
-                              title: '',
-                            );
+                            return const UIText(title: '');
                         }
                       },
                     ),
@@ -150,41 +187,42 @@ class TechnicianStatisticsOrderChart extends StatelessWidget {
                     ),
                   ),
                   topTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false)),
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
                   rightTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false)),
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
                 ),
                 gridData: FlGridData(
                   show: true,
                   drawVerticalLine: false,
                   horizontalInterval: 10,
-                  getDrawingHorizontalLine: (value) {
-                    return FlLine(
-                      color: UIColors.text.withOpacity(0.1),
-                      strokeWidth: 1,
-                    );
-                  },
+                  getDrawingHorizontalLine: (value) => FlLine(
+                    color: UIColors.text.withOpacity(0.1),
+                    strokeWidth: 1,
+                  ),
                 ),
                 borderData: FlBorderData(
                   show: true,
-                  border: Border.all(color: UIColors.text.withOpacity(0.2)),
+                  border: Border.all(
+                    color: UIColors.text.withOpacity(0.2),
+                  ),
                 ),
                 minX: 0,
-                maxX: 7,
+                maxX: maxX,
                 minY: 0,
                 maxY: maxY == 0 ? 140 : maxY,
                 lineTouchData: LineTouchData(
                   touchTooltipData: LineTouchTooltipData(
-                    getTooltipItems: (touchedSpots) {
-                      return touchedSpots.map((spot) {
-                        return LineTooltipItem(
-                          '${spot.y.toInt()}h\nT${(spot.x + 2).toInt()}',
-                          TextStyle(
-                              color: UIColors.white,
-                              fontWeight: FontWeight.w600),
-                        );
-                      }).toList();
-                    },
+                    getTooltipItems: (touchedSpots) => touchedSpots.map((spot) {
+                      return LineTooltipItem(
+                        '${spot.y.toInt()}h\nT${(spot.x + 2).toInt()}',
+                        TextStyle(
+                          color: UIColors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      );
+                    }).toList(),
                   ),
                 ),
               ),
