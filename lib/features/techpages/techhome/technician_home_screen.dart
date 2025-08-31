@@ -2,7 +2,6 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/enums/enums.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -81,51 +80,56 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
           );
         },
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.all(UISizes.square.r16),
-            child: const TechnicianReceiveTourCard(),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-            child: UIText(
-              title: context.familyHealthPartner,
-              titleSize: UISizes.font.sp12,
-              titleColor: UIColors.primaryColor,
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(UISizes.square.r16),
+              child: const TechnicianReceiveTourCard(),
             ),
           ),
-          SizedBox(height: UISizes.height.h8),
-          GridView.builder(
-            shrinkWrap: true,
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+              child: UIText(
+                title: context.familyHealthPartner,
+                titleSize: UISizes.font.sp12,
+                titleColor: UIColors.primaryColor,
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: UISizes.height.h8)),
+          SliverPadding(
             padding: EdgeInsets.all(UISizes.square.r8),
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisExtent: UISizes.height.h154 + UISizes.height.h16,
-            ),
-            itemCount: TechnicianManagementType.values.length,
-            itemBuilder: (context, index) {
-              if (TechnicianManagementType.values[index] ==
-                  TechnicianManagementType.order) {
-                return BlocSelector<TechnicianHomeBloc, TechnicianHomeState,
-                    int>(
-                  selector: (b) => b.orders.length,
-                  builder: (_, numOfOrders) => TechnicianFeatureWidget(
-                    type: TechnicianManagementType.values.elementAt(index),
-                    onPressed: openManagementScreen,
-                    numOfItems: numOfOrders,
-                  ),
-                );
-              }
+            sliver: SliverGrid(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisExtent: UISizes.height.h154 + UISizes.height.h16,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final type = TechnicianManagementType.values[index];
 
-              return TechnicianFeatureWidget(
-                type: TechnicianManagementType.values.elementAt(index),
-                onPressed: openManagementScreen,
-                numOfItems: 0,
-              );
-            },
+                  if (type == TechnicianManagementType.order) {
+                    return BlocSelector<TechnicianHomeBloc, TechnicianHomeState,
+                        int>(
+                      selector: (b) => b.orders.length,
+                      builder: (_, numOfOrders) => TechnicianFeatureWidget(
+                        type: type,
+                        onPressed: openManagementScreen,
+                        numOfItems: numOfOrders,
+                      ),
+                    );
+                  }
+                  return TechnicianFeatureWidget(
+                    type: type,
+                    onPressed: openManagementScreen,
+                    numOfItems: 0,
+                  );
+                },
+                childCount: TechnicianManagementType.values.length,
+              ),
+            ),
           ),
         ],
       ),
