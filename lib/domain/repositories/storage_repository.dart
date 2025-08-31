@@ -7,7 +7,7 @@ abstract class StorageRepository {
   String? getProfileId();
   int getNumOfJobs();
   void setProfileId(String profileId);
-  void setNumOfJobs(int numOfJobs);
+  void setNumOfJobs(int? numOfJobs);
   void setAccessToken(String accessToken);
   void setRefreshToken(String refreshToken);
   void clearProfileId();

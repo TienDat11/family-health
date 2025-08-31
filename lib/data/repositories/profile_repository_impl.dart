@@ -32,7 +32,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
     localStorage.setProfileId(profile.id);
     UserType uRole = UserType.fromValue(profile.role);
     int? numOfJobs = profile.expertise?.technicianServices?.length;
-    if (uRole == UserType.technician && (numOfJobs != null && numOfJobs != 0)) {
+    if (uRole == UserType.technician) {
       localStorage.setNumOfJobs(numOfJobs);
     }
     return profile;

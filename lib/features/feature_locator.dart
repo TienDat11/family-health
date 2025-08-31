@@ -627,6 +627,7 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<FortuneWheelBloc>(
     () => FortuneWheelBloc(
       fetchUserLuckyNumbers: domainLocator(),
+      fetchFaq: domainLocator(),
     ),
   );
 }

@@ -22,8 +22,7 @@ class FaqRepositoryImpl extends FaqRepository {
 
   @override
   Future<FaqListResponseModel> fetchFaqCommissionPolicy() async {
-    Response response =
-        await client.get('${ApiEndpoints.faq}?type=chinhSach');
+    Response response = await client.get('${ApiEndpoints.faq}?type=chinhSach');
     FaqListResponseModel faq = FaqListResponseModel.fromJson(response.data);
     return faq;
   }
@@ -43,5 +42,12 @@ class FaqRepositoryImpl extends FaqRepository {
     } else {
       throw Exception('Failed to load FAQ categories: ${response.statusCode}');
     }
+  }
+
+  @override
+  Future<List<FaqModel>> fetchLuckyNumberFaqs() async {
+    Response response = await client.get('${ApiEndpoints.faq}?type=soMayMan');
+    FaqListResponseModel faq = FaqListResponseModel.fromJson(response.data);
+    return faq.data;
   }
 }
