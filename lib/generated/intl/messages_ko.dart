@@ -153,6 +153,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Tất cả"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("이미 계정이 있으신가요?"),
+        "alreadyResponded": MessageLookupByLibrary.simpleMessage("Đã phản hồi"),
         "amountToBePaid": MessageLookupByLibrary.simpleMessage("결제할 금액:"),
         "amountToDeposit": MessageLookupByLibrary.simpleMessage("입금 금액"),
         "appCost": MessageLookupByLibrary.simpleMessage("앱 비용"),
@@ -212,6 +213,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "chatWithKTV": MessageLookupByLibrary.simpleMessage("기술자와 채팅"),
         "choose": MessageLookupByLibrary.simpleMessage("선택"),
         "choosePaymentMethod": MessageLookupByLibrary.simpleMessage("결제 방법 선택"),
+        "chooseTime": MessageLookupByLibrary.simpleMessage("Chọn thời gian"),
         "citizenIDNumber": MessageLookupByLibrary.simpleMessage("주민등록번호"),
         "citizenIdHint": MessageLookupByLibrary.simpleMessage(
             "주민등록증 앞면과 뒷면 사진을 각각 업로드해주세요."),
@@ -549,6 +551,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "notPaid": MessageLookupByLibrary.simpleMessage("미결제"),
         "notPerformAsAgreed": MessageLookupByLibrary.simpleMessage(
             "Không thực hiện theo gói đã chọn"),
+        "notYetResponded":
+            MessageLookupByLibrary.simpleMessage("Chưa phản hồi"),
         "note": MessageLookupByLibrary.simpleMessage("참고:"),
         "noteOne": MessageLookupByLibrary.simpleMessage(
             "노출이 심한 사진을 업로드하지 마세요. 사진은 선명하고 밝으며 전문적이어야 합니다."),
@@ -743,6 +747,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("남은 사용 횟수: 07회"),
         "resendCodeNow": MessageLookupByLibrary.simpleMessage("코드 다시 보내기!"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("비밀번호 재설정"),
+        "responseStatus": MessageLookupByLibrary.simpleMessage("Phản hồi"),
         "reviewManagement": MessageLookupByLibrary.simpleMessage("리뷰 관리"),
         "reviewed": MessageLookupByLibrary.simpleMessage("리뷰 작성됨"),
         "sameTime": MessageLookupByLibrary.simpleMessage("동일한 시간"),
@@ -824,6 +829,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "specificAddress": MessageLookupByLibrary.simpleMessage("상세 주소"),
         "staff": MessageLookupByLibrary.simpleMessage("직원"),
         "staffIssue": MessageLookupByLibrary.simpleMessage("Vấn đề nhân viên"),
+        "starCount": MessageLookupByLibrary.simpleMessage("Số sao"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("통계"),
         "status": MessageLookupByLibrary.simpleMessage("상태"),

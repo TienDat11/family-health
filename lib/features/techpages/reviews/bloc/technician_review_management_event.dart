@@ -14,6 +14,16 @@ class FetchTechnicianReviewsEvent extends TechnicianReviewEvent {
   });
 }
 
+class FetchInitalTechnicianReviewsEvent extends TechnicianReviewEvent {
+  final VoidCallback? onSuccess;
+  final VoidCallback? onFailure;
+
+  FetchInitalTechnicianReviewsEvent({
+    this.onSuccess,
+    this.onFailure,
+  });
+}
+
 class UpdateStarFilterEvent extends TechnicianReviewEvent {
   final int? starFilter;
 
@@ -24,4 +34,17 @@ class ToggleExpandedEvent extends TechnicianReviewEvent {
   final bool isExpanded;
 
   ToggleExpandedEvent(this.isExpanded);
+}
+
+class ApplyReviewFilterEvent extends TechnicianReviewEvent {
+  final DateTime? date;
+  final int? star;
+  final String? status;
+  final VoidCallback? onDone;
+  ApplyReviewFilterEvent({this.date, this.star, this.status, this.onDone});
+}
+
+class ResetReviewFiltersEvent extends TechnicianReviewEvent {
+  final VoidCallback? onDone;
+  ResetReviewFiltersEvent({this.onDone});
 }

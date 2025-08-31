@@ -15,6 +15,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 
 import 'package:glasses/features/techpages/reviews/bloc/technician_review_management_bloc.dart';
+import 'package:glasses/features/techpages/reviews/widgets/review_list_filter_dialog.dart';
 
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
@@ -34,7 +35,7 @@ class TechnicianReviewManagementScreen extends StatefulWidget {
 }
 
 class _TechnicianReviewManagementScreenState
-    extends State<TechnicianReviewManagementScreen> {
+    extends State<TechnicianReviewManagementScreen> with ReviewFilterDelegate {
   late final TechnicianReviewManagementBloc _bloc;
 
   @override
@@ -46,7 +47,7 @@ class _TechnicianReviewManagementScreenState
   void _initializeBloc() {
     _bloc = featureLocator.get<TechnicianReviewManagementBloc>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(FetchTechnicianReviewsEvent());
+      _bloc.add(FetchInitalTechnicianReviewsEvent());
     });
   }
 
@@ -54,6 +55,17 @@ class _TechnicianReviewManagementScreenState
   void dispose() {
     _bloc.close();
     super.dispose();
+  }
+
+  RatingListRequest _buildMergedSearchRequest(String search) {
+    return RatingListRequest.fromFilters(
+      date: _bloc.state.filterDate,
+      star: _bloc.state.filterStar,
+      responseStatus: _bloc.state.filterResponseStatus,
+      search: search,
+      page: 1,
+      limit: 20,
+    );
   }
 
   @override
@@ -69,16 +81,20 @@ class _TechnicianReviewManagementScreenState
           builder: (context, state) {
             if (state.isInitialLoading) {
               return const Center(child: CircularProgressIndicator());
-            } else if (state.errorMessage != null) {
+            }
+            if (state.errorMessage != null) {
               return Center(child: Text(state.errorMessage!));
-            } else {
-              final maxCount = state.ratingCounts
-                  .map((e) => e.count)
-                  .fold<int>(0, (prev, next) => next > prev ? next : prev);
+            }
 
-              return Column(
-                children: [
-                  Padding(
+            final maxCount = state.ratingCounts
+                .map((e) => e.count)
+                .fold<int>(0, (prev, next) => next > prev ? next : prev);
+
+            return CustomScrollView(
+              physics: const ClampingScrollPhysics(),
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
                     padding: EdgeInsets.symmetric(
                       vertical: UISizes.height.h16,
                       horizontal: UISizes.width.w16,
@@ -226,7 +242,8 @@ class _TechnicianReviewManagementScreenState
                                               color: _getColorForStar(star),
                                               borderRadius:
                                                   BorderRadius.circular(
-                                                      UISizes.height.h8),
+                                                UISizes.height.h8,
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -243,104 +260,131 @@ class _TechnicianReviewManagementScreenState
                             }),
                           ],
                         ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          UIText(
+                        SizedBox(height: UISizes.height.h16),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: UIText(
                             title: "Đánh giá của khách hàng",
                             fontWeight: FontWeight.w600,
                           ),
-                          SizedBox(height: UISizes.height.h12),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: UIOutlineSearchBox(
-                                  onSearch: (query) {
-                                    context
-                                        .read<TechnicianReviewManagementBloc>()
-                                        .add(
-                                          FetchTechnicianReviewsEvent(
-                                            params: RatingListRequest(
-                                              search: query.trim(),
-                                            ),
-                                          ),
-                                        );
-                                  },
-                                  onReset: () {
-                                    context
-                                        .read<TechnicianReviewManagementBloc>()
-                                        .add(FetchTechnicianReviewsEvent());
-                                  },
-                                ),
-                              ),
-                              SizedBox(width: UISizes.width.w12),
-                              UIIconButton(
-                                child: SvgPicture.asset(UISvgs.filterSvg),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: UISizes.height.h12),
-                          Expanded(
-                            child: state.reviews.isEmpty
-                                ? Center(
-                                    child: UIText(
-                                      title: "Không có bình luận nào cả",
-                                      titleColor: UIColors.hint,
-                                      titleSize: UISizes.font.sp14,
-                                      fontWeight: FontWeight.w400,
-                                      textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: UISizes.height.h12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: UIOutlineSearchBox(
+                                onSearch: (query) {
+                                  _bloc.add(
+                                    FetchTechnicianReviewsEvent(
+                                      params: _buildMergedSearchRequest(
+                                        query.trim(),
+                                      ),
                                     ),
-                                  )
-                                : ListView.separated(
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: UISizes.height.h16,
-                                    ),
-                                    separatorBuilder: (_, __) =>
-                                        SizedBox(height: UISizes.height.h16),
-                                    itemBuilder: (_, idx) {
-                                      final review = state.reviews[idx];
-                                      return CustomerReviewItem(
-                                        rating: review,
-                                      );
-                                    },
-                                    itemCount: state.reviews.length,
-                                  ),
-                          ),
-                        ],
+                                  );
+                                },
+                                onReset: () {
+                                  _bloc.add(
+                                    FetchInitalTechnicianReviewsEvent()
+                                  );
+                                },
+                              ),
+                            ),
+                            SizedBox(width: UISizes.width.w12),
+                            UIIconButton(
+                              onPressed: _openFilter,
+                              child: SvgPicture.asset(UISvgs.filterSvg),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: UISizes.height.h12),
+                      ],
+                    ),
+                  ),
+                ),
+
+                if (state.reviews.isEmpty)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(
+                      child: UIText(
+                        title: "Không có bình luận nào cả",
+                        titleColor: UIColors.hint,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  )
+                else
+                  SliverPadding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: UISizes.width.w16,
+                    ),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, idx) {
+                          if (idx.isOdd) {
+                            return SizedBox(height: UISizes.height.h16);
+                          }
+                          final itemIndex = idx ~/ 2;
+                          final review = state.reviews[itemIndex];
+                          return CustomerReviewItem(rating: review);
+                        },
+                        childCount: state.reviews.isEmpty
+                            ? 0
+                            : state.reviews.length * 2 - 1,
                       ),
                     ),
                   ),
-                ],
-              );
-            }
+                SliverToBoxAdapter(
+                  child: SizedBox(height: UISizes.height.h16),
+                ),
+              ],
+            );
           },
         ),
       ),
     );
   }
 
-  Color _getColorForStar(int star) {
-    switch (star) {
-      case 5:
-        return UIColors.yellow500;
-      case 4:
-        return UIColors.green500;
-      case 3:
-        return UIColors.cyan500;
-      case 2:
-        return UIColors.orange500;
-      case 1:
-        return UIColors.red500;
-      default:
-        return UIColors.gray500;
-    }
+  void _openFilter() {
+    ReviewListFilterDialog(
+      bloc: _bloc,
+      date: null,
+      star: null,
+      status: null,
+    )
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
+  }
+
+  @override
+  void onApply({DateTime? date, int? star, ResponseStatus? status}) {
+    _bloc.add(
+      ApplyReviewFilterEvent(
+        date: date,
+        star: star,
+        status: status?.apiValue,
+      ),
+    );
+  }
+}
+
+Color _getColorForStar(int star) {
+  switch (star) {
+    case 5:
+      return UIColors.yellow500;
+    case 4:
+      return UIColors.green500;
+    case 3:
+      return UIColors.cyan500;
+    case 2:
+      return UIColors.orange500;
+    case 1:
+      return UIColors.red500;
+    default:
+      return UIColors.gray500;
   }
 }
 

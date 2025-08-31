@@ -5969,6 +5969,56 @@ class S {
       args: [],
     );
   }
+
+  /// `Số sao`
+  String get starCount {
+    return Intl.message(
+      'Số sao',
+      name: 'starCount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phản hồi`
+  String get responseStatus {
+    return Intl.message(
+      'Phản hồi',
+      name: 'responseStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đã phản hồi`
+  String get alreadyResponded {
+    return Intl.message(
+      'Đã phản hồi',
+      name: 'alreadyResponded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chưa phản hồi`
+  String get notYetResponded {
+    return Intl.message(
+      'Chưa phản hồi',
+      name: 'notYetResponded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chọn thời gian`
+  String get chooseTime {
+    return Intl.message(
+      'Chọn thời gian',
+      name: 'chooseTime',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
