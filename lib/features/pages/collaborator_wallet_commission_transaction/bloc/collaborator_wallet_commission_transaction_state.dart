@@ -1,21 +1,25 @@
 part of 'collaborator_wallet_commission_transaction_bloc.dart';
 
+enum CollaboratorCommissionTransactionTab {
+  all,
+  napTienViHoaHong,
+  nhanTienHoaHong,
+}
+
 class CollaboratorWalletCommissionTransactionState extends BaseBlocState {
   final List<TransactionEntity> transactions;
-  final dynamic currentTab;
+  final CollaboratorCommissionTransactionTab currentTab;
   final DateTime? filterDateStart;
   final DateTime? filterDateEnd;
-  final dynamic filterTransactionType;
-  final dynamic filterTransactionStatus;
+  final TransactionType? filterTransactionType;
+  final StatusTransactionHistoryType? filterTransactionStatus;
+  final String? searchTerm;
 
   Map<DateTime, List<TransactionEntity>> get monthTransactions {
-    Map<DateTime, List<TransactionEntity>> grouped = {};
-    for (var tx in transactions) {
+    final Map<DateTime, List<TransactionEntity>> grouped = {};
+    for (final tx in transactions) {
       final key = DateTime(tx.date.year, tx.date.month, 1);
-      if (!grouped.containsKey(key)) {
-        grouped[key] = [];
-      }
-      grouped[key]!.add(tx);
+      (grouped[key] ??= []).add(tx);
     }
     return grouped;
   }
@@ -25,11 +29,12 @@ class CollaboratorWalletCommissionTransactionState extends BaseBlocState {
     super.isInitialLoading,
     super.isLoading,
     this.transactions = const [],
-    this.currentTab,
+    this.currentTab = CollaboratorCommissionTransactionTab.all,
     this.filterDateStart,
     this.filterDateEnd,
     this.filterTransactionType,
     this.filterTransactionStatus,
+    this.searchTerm,
   });
 
   factory CollaboratorWalletCommissionTransactionState.initialize() {
@@ -47,6 +52,7 @@ class CollaboratorWalletCommissionTransactionState extends BaseBlocState {
       filterDateEnd: null,
       filterTransactionType: null,
       filterTransactionStatus: null,
+      searchTerm: null,
     );
   }
 
@@ -55,11 +61,12 @@ class CollaboratorWalletCommissionTransactionState extends BaseBlocState {
     bool? isInitialLoading,
     String? errorMessage,
     List<TransactionEntity>? transactions,
-    dynamic currentTab,
+    CollaboratorCommissionTransactionTab? currentTab,
     DateTime? filterDateStart,
     DateTime? filterDateEnd,
-    dynamic filterTransactionType,
-    dynamic filterTransactionStatus,
+    TransactionType? filterTransactionType,
+    StatusTransactionHistoryType? filterTransactionStatus,
+    String? searchTerm,
   }) {
     return CollaboratorWalletCommissionTransactionState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -69,8 +76,11 @@ class CollaboratorWalletCommissionTransactionState extends BaseBlocState {
       currentTab: currentTab ?? this.currentTab,
       filterDateStart: filterDateStart ?? this.filterDateStart,
       filterDateEnd: filterDateEnd ?? this.filterDateEnd,
-      filterTransactionType: filterTransactionType ?? this.filterTransactionType,
-      filterTransactionStatus: filterTransactionStatus ?? this.filterTransactionStatus,
+      filterTransactionType:
+          filterTransactionType ?? this.filterTransactionType,
+      filterTransactionStatus:
+          filterTransactionStatus ?? this.filterTransactionStatus,
+      searchTerm: searchTerm ?? this.searchTerm,
     );
   }
-} 
+}

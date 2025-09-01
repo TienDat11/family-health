@@ -1,13 +1,19 @@
 part of 'collaborator_wallet_commission_management_bloc.dart';
 
 class CollaboratorWalletCommissionManagementState extends BaseBlocState {
-  AccumulateCommissionStatisticEntity? statistic;
+  final AccumulateCommissionStatisticEntity? statistic;
+
+  // NEW:
+  final List<CommissionTierEntity> tiers;
+  final UserType? role;
 
   CollaboratorWalletCommissionManagementState({
     super.errorMessage,
     super.isInitialLoading,
     super.isLoading,
     this.statistic,
+    this.tiers = const [],
+    this.role,
   });
 
   factory CollaboratorWalletCommissionManagementState.initialize() {
@@ -19,12 +25,16 @@ class CollaboratorWalletCommissionManagementState extends BaseBlocState {
     bool? isInitialLoading,
     String? errorMessage,
     AccumulateCommissionStatisticEntity? statistic,
+    List<CommissionTierEntity>? tiers,
+    UserType? role,
   }) {
     return CollaboratorWalletCommissionManagementState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       statistic: statistic ?? this.statistic,
+      tiers: tiers ?? this.tiers,
+      role: role ?? this.role,
     );
   }
-} 
+}

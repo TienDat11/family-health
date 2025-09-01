@@ -121,6 +121,7 @@ void setupFeatureLocator() {
       fetchReferralCode: domainLocator(),
       fetchAccumulateCommissionStatistic: domainLocator(),
       localStorage: domainLocator(),
+      fetchCommissions: domainLocator(),
     ),
   );
 
@@ -143,6 +144,7 @@ void setupFeatureLocator() {
       fetchReferralCode: domainLocator(),
       fetchAccumulateCommissionStatistic: domainLocator(),
       localStorage: domainLocator(),
+      fetchCommissions: domainLocator(),
     ),
   );
 

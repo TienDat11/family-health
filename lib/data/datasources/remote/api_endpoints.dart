@@ -101,4 +101,5 @@ class ApiEndpoints {
   static const String upgradeAccount = "/account-upgrade";
   static const String upgradeAccountPayment = "$upgradeAccount/payment";
   static String technicianToggleReceiveTour(String userId) => '/users/on-off/$userId';
+  static const String commissions = "/commissions";
 }

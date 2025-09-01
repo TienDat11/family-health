@@ -24,10 +24,13 @@ class CollaboratorWalletCommissionTransactionScreen extends StatefulWidget {
   const CollaboratorWalletCommissionTransactionScreen({super.key});
 
   @override
-  State<CollaboratorWalletCommissionTransactionScreen> createState() => _CollaboratorWalletCommissionTransactionScreenState();
+  State<CollaboratorWalletCommissionTransactionScreen> createState() =>
+      _CollaboratorWalletCommissionTransactionScreenState();
 }
 
-class _CollaboratorWalletCommissionTransactionScreenState extends State<CollaboratorWalletCommissionTransactionScreen> with HistoryCommissionTransactionListFilterDialogDelegate {
+class _CollaboratorWalletCommissionTransactionScreenState
+    extends State<CollaboratorWalletCommissionTransactionScreen>
+    with HistoryCommissionTransactionListFilterDialogDelegate {
   late CollaboratorWalletCommissionTransactionBloc _bloc;
 
   @override
@@ -48,17 +51,24 @@ class _CollaboratorWalletCommissionTransactionScreenState extends State<Collabor
         children: <Widget>[
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
+            onSearchPressed: (value) {
+              _bloc.add(CollaboratorPerformSearchEvent(value));
+            },
           ),
-          BlocSelector<CollaboratorWalletCommissionTransactionBloc, CollaboratorWalletCommissionTransactionState, dynamic>(
+          BlocSelector<
+              CollaboratorWalletCommissionTransactionBloc,
+              CollaboratorWalletCommissionTransactionState,
+              CollaboratorCommissionTransactionTab>(
             selector: (state) => state.currentTab,
             builder: (_, currentTab) {
               return TabBarWidget(
                 type: TabBarType.fixed,
-                tabItems: [],
+                tabItems: CollaboratorCommissionTransactionTab.values,
                 selected: currentTab,
                 onChanged: (newValue) {
                   if (newValue != currentTab) {
-                    _bloc.add(ChangeTabCollaboratorWalletCommissionTransactionEvent(
+                    _bloc.add(
+                        ChangeTabCollaboratorWalletCommissionTransactionEvent(
                       currentTab: newValue,
                     ));
                   }
@@ -67,7 +77,10 @@ class _CollaboratorWalletCommissionTransactionScreenState extends State<Collabor
             },
           ),
           Expanded(
-            child: BlocSelector<CollaboratorWalletCommissionTransactionBloc, CollaboratorWalletCommissionTransactionState, Map<DateTime, List<TransactionEntity>>>(
+            child: BlocSelector<
+                CollaboratorWalletCommissionTransactionBloc,
+                CollaboratorWalletCommissionTransactionState,
+                Map<DateTime, List<TransactionEntity>>>(
               selector: (state) => state.monthTransactions,
               builder: (_, monthTransactions) {
                 final entries = monthTransactions.entries.toList()
@@ -79,27 +92,27 @@ class _CollaboratorWalletCommissionTransactionScreenState extends State<Collabor
                     final date = entry.key;
                     final transactions = entry.value;
                     return _buildMonthSection(
-                        DatetimeUtils.toMonthYear(context, date), [
-                      ...transactions.map((transaction) {
-                        return HistoriesTransactionItem(
-                          time: DatetimeUtils.formatDateTime(
-                            date: transaction.date,
-                          ),
-                          amount: MoneyUtils.getServiceMoney(
-                            price: transaction.amount,
-                            discount: 0,
-                          ),
-                          title: transaction.title,
-                          type: transaction.type ?? TransactionType.thanhToanDonHang,
-                          status: transaction.status ?? StatusTransactionHistoryType.dangXuLy,
-                          transactionCode: transaction.code,
-                        );
-                      })
-                    ]);
+                      DatetimeUtils.toMonthYear(context, date),
+                      [
+                        ...transactions.map((transaction) {
+                          return HistoriesTransactionItem(
+                            time: DatetimeUtils.formatDateTime(
+                                date: transaction.date),
+                            amount: MoneyUtils.getServiceMoney(
+                                price: transaction.amount, discount: 0),
+                            title: transaction.title,
+                            type: transaction.type ??
+                                TransactionType.thanhToanDonHang,
+                            status: transaction.status ??
+                                StatusTransactionHistoryType.dangXuLy,
+                            transactionCode: transaction.code,
+                          );
+                        })
+                      ],
+                    );
                   },
-                  separatorBuilder: (context, index) {
-                    return SizedBox(height: UISizes.height.h16);
-                  },
+                  separatorBuilder: (context, index) =>
+                      SizedBox(height: UISizes.height.h16),
                   itemCount: entries.length,
                 );
               },
@@ -143,9 +156,8 @@ class _CollaboratorWalletCommissionTransactionScreenState extends State<Collabor
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemCount: transactions.length,
-            separatorBuilder: (context, index) {
-              return SizedBox(height: UISizes.height.h16);
-            },
+            separatorBuilder: (context, index) =>
+                SizedBox(height: UISizes.height.h16),
             itemBuilder: (context, index) => transactions[index],
           ),
         ],
@@ -160,4 +172,4 @@ class _CollaboratorWalletCommissionTransactionScreenState extends State<Collabor
     TransactionType? selectedType,
     StatusTransactionHistoryType? selectedStatus,
   }) {}
-} 
+}
