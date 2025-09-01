@@ -64,7 +64,9 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
             return ListView(
               padding: EdgeInsets.zero,
               children: [
-                Row(
+                Wrap(
+                  spacing: UISizes.width.w14,
+                  runSpacing: UISizes.height.h12,
                   children: [
                     TechnicianStatisticsCard(
                       title: "Số giờ làm",
@@ -76,7 +78,6 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
                       colorGrowth:
                           state.countUserMonth?.percentChangeDisplayColor,
                     ),
-                    SizedBox(width: UISizes.width.w14),
                     TechnicianStatisticsCard(
                       title: "Số khách hàng",
                       value: state.countClient?.currentTotalClient ?? 0,
