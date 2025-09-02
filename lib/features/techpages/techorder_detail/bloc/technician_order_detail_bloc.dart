@@ -152,7 +152,9 @@ class TechnicianOrderDetailBloc
         technicianOrder: technicianOrder,
         client: entity.client,
       ));
+      event.onSuccess?.call();
     } catch (e) {
+      event.onFailure?.call();
       LogUtils.e(e.toString());
     }
     emit(state.copyWith(isLoading: false));

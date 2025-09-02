@@ -1,13 +1,18 @@
 part of 'dialogs.dart';
 
 mixin TechnicianCancelOngoingOrderDialogDelegate {
-  void onRequestCancelOngoingOrder(OrderEntity entity);
+  void onRequestCancelOngoingOrder({
+    required String technicalOrderId,
+    required String orderId,
+  });
 }
 
 class TechnicianCancelOngoingOrderDialog extends BaseDialog {
-  final OrderEntity entity;
+  final String technicalOrderId;
+  final String orderId;
   TechnicianCancelOngoingOrderDialog({
-    required this.entity,
+    required this.technicalOrderId,
+    required this.orderId,
   });
 
   TechnicianCancelOngoingOrderDialogDelegate? delegate;
@@ -40,8 +45,7 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
             ),
             SizedBox(height: UISizes.height.h8),
             UIText(
-              title:
-                context.confirmOrderCancellationWithPenalty,
+              title: context.confirmOrderCancellationWithPenalty,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -62,14 +66,12 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
                   child: UIOutlinedButton(
                     onPressed: () {
                       context.router.popForced();
-                      delegate?.onRequestCancelOngoingOrder(entity);
                     },
-                    style: AppButtonStyle.cancelOutlineButtonStyle,
                     isFullWidth: true,
+                    style: AppButtonStyle.primaryOutlineButtonStyle,
                     child: UIText(
-                      title: context.continueCancelOrder,
-                      titleColor: UIColors.red500,
-                      titleSize: UISizes.font.sp12,
+                      title: context.goBack,
+                      titleColor: UIColors.primary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -79,11 +81,15 @@ class TechnicianCancelOngoingOrderDialog extends BaseDialog {
                   child: UIFullFillButton(
                     onPressed: () {
                       context.router.popForced();
+                      delegate?.onRequestCancelOngoingOrder(
+                        technicalOrderId: technicalOrderId,
+                        orderId: orderId,
+                      );
                     },
                     isFullWidth: true,
-                    backgroundColor: UIColors.primary,
+                    backgroundColor: UIColors.red500,
                     child: UIText(
-                      title: context.goBack,
+                      title: context.continueCancelOrder,
                       titleColor: UIColors.white,
                       fontWeight: FontWeight.w500,
                     ),

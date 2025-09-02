@@ -1,7 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:glasses/data/models/user_model.dart';
-import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -123,8 +122,10 @@ class _TechnicianOrderDetailScreenState
   void onChatWithCustomer(UserModel client) {}
 
   void onCancelOngoingOrder() {
-    if (_bloc.state.entity == null) return;
-    TechnicianCancelOngoingOrderDialog(entity: _bloc.state.entity!)
+    TechnicianCancelOngoingOrderDialog(
+      technicalOrderId: widget.technicianOrderId,
+      orderId: widget.orderId,
+    )
       ..initialize(context: context)
       ..delegate = this
       ..show();
@@ -165,25 +166,25 @@ class _TechnicianOrderDetailScreenState
   }
 
   @override
-  void onRequestCancelOngoingOrder(OrderEntity entity) {
-    TechnicianCancelOrderFormDialog()
+  void onRequestCancelOngoingOrder({
+    required String technicalOrderId,
+    required String orderId,
+  }) {
+    TechnicianCancelOrderFormDialog(
+      technicianOrderId: widget.technicianOrderId,
+      orderId: widget.orderId,
+    )
       ..initialize(context: context)
       ..delegate = this
       ..show();
   }
 
   @override
-  void onCancelOrderRequest({
-    required String reason,
-    required int penalty,
-    String? note,
-  }) {
-    _bloc.add(OnCancelOrderDetailRequestEvent(
+  void onRequestConfirm(TechnicianOrderEntity entity) {
+    _bloc.add(OnUpdateOrderDetailRequestEvent(
       techOrderId: widget.technicianOrderId,
       orderId: widget.orderId,
-      reason: reason,
-      note: note,
-      penaltyMoney: penalty,
+      status: OrderStatus.received,
       onSuccess: () {
         featureLocator.get<TechnicianOrderBloc>().add(RefreshOrderListEvent());
       },
@@ -198,13 +199,23 @@ class _TechnicianOrderDetailScreenState
   }
 
   @override
-  void onRequestConfirm(TechnicianOrderEntity entity) {
-    _bloc.add(OnUpdateOrderDetailRequestEvent(
-      techOrderId: widget.technicianOrderId,
-      orderId: widget.orderId,
-      status: OrderStatus.received,
+  void onCancelOrderRequest({
+    required String technicianOrderId,
+    required String orderId,
+    required String reason,
+    required int penalty,
+    String? note,
+  }) {
+    _bloc.add(OnCancelOrderDetailRequestEvent(
+      techOrderId: technicianOrderId,
+      orderId: orderId,
+      reason: reason,
+      note: note,
+      penaltyMoney: penalty,
       onSuccess: () {
-        featureLocator.get<TechnicianOrderBloc>().add(RefreshOrderListEvent());
+        featureLocator
+            .get<TechnicianOrderBloc>()
+            .add(RefreshAllOrderListEvent());
       },
       onFailure: () {
         ToastUtils.show(

@@ -45,7 +45,9 @@ class UserModel with _$UserModel {
     @JsonKey(name: 'birth') required String? birth,
     @JsonKey(name: 'nationality') required String? nationality,
     @JsonKey(name: 'accumulateId') required AccumulateModelOrId? accumulate,
-    @JsonKey(name: 'expertiseId') required ExpertiseTechnicianModel? expertise,
+    @ExpertiseTechnicianModelOrIdConverter()
+    @JsonKey(name: 'expertiseId')
+    required ModelOrId<ExpertiseTechnicianModel>? expertise,
     @JsonKey(name: 'walletId') required FHWalletModelOrId? wallet,
     @JsonKey(name: 'listTechnicianImage')
     required List<UserImageModel>? technicianImages,

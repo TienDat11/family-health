@@ -46,40 +46,61 @@ class TechnicianHomeBloc
   ) async {
     LogUtils.methodIn();
 
-    try {
-      UserModel profile = await fetchProfile.exec();
-      AccumulateEntity? accumulate;
-      if (profile.wallet?.model?.toEntity() != null) {
-        _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
-      }
-
-      if (profile.id.isNotEmpty) {
-        fetchOrders.setId(profile.id);
-        fetchReferralCode.setParams(profile.id);
-        accumulate = await fetchReferralCode.exec();
-      }
-      fetchOrders.setParams(OrderStatus.all);
-      List<TechnicianOrderEntity> orders = await fetchOrders.exec();
-
-      emit(state.copyWith(
-        profile: profile,
-        orders: orders,
-        accumulate: accumulate,
-        isInitialLoading: false,
-      ));
-    } on Exception catch (e) {
-      LogUtils.e(e.toString());
-      emit(state.copyWith(
-        isInitialLoading: false,
-      ));
+    UserModel profile = await fetchProfile.exec();
+    AccumulateEntity? accumulate;
+    if (profile.wallet?.model?.toEntity() != null) {
+      _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
     }
+
+    if (profile.id.isNotEmpty) {
+      fetchOrders.setId(profile.id);
+      fetchReferralCode.setParams(profile.id);
+      accumulate = await fetchReferralCode.exec();
+    }
+    fetchOrders.setParams(OrderStatus.all);
+    List<TechnicianOrderEntity> orders = await fetchOrders.exec();
+
+    emit(state.copyWith(
+      profile: profile,
+      orders: orders,
+      accumulate: accumulate,
+      isInitialLoading: false,
+    ));
+
+    // try {
+    //   UserModel profile = await fetchProfile.exec();
+    //   AccumulateEntity? accumulate;
+    //   if (profile.wallet?.model?.toEntity() != null) {
+    //     _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
+    //   }
+    //
+    //   if (profile.id.isNotEmpty) {
+    //     fetchOrders.setId(profile.id);
+    //     fetchReferralCode.setParams(profile.id);
+    //     accumulate = await fetchReferralCode.exec();
+    //   }
+    //   fetchOrders.setParams(OrderStatus.all);
+    //   List<TechnicianOrderEntity> orders = await fetchOrders.exec();
+    //
+    //   emit(state.copyWith(
+    //     profile: profile,
+    //     orders: orders,
+    //     accumulate: accumulate,
+    //     isInitialLoading: false,
+    //   ));
+    // } on Exception catch (e) {
+    //   LogUtils.e(e.toString());
+    //   emit(state.copyWith(
+    //     isInitialLoading: false,
+    //   ));
+    // }
     LogUtils.methodOut();
   }
 
   FutureOr<void> _onToggleReceiveTour(
-      TechnicianToggleReceiveTourEvent event,
-      Emitter<TechnicianHomeState> emit,
-      ) async {
+    TechnicianToggleReceiveTourEvent event,
+    Emitter<TechnicianHomeState> emit,
+  ) async {
     final bool isOff = !event.enable;
     emit(state.copyWith(isReceiveTourUpdating: true, errorMessage: null));
 

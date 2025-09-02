@@ -2,10 +2,20 @@ part of 'dialogs.dart';
 
 mixin TechnicianCancelOrderFormDialogDelegate {
   void onCancelOrderRequest({
+    required String technicianOrderId,
+    required String orderId,
     required String reason,
     required int penalty,
     String? note,
   });
+}
+
+class TechnicianOrderCancelController extends ValueNotifier<String?> {
+  TechnicianOrderCancelController() : super(null);
+}
+
+class TechnicianOrderCancelPenaltyController extends ValueNotifier<int?> {
+  TechnicianOrderCancelPenaltyController() : super(null);
 }
 
 enum CancelReasonEnum {
@@ -18,13 +28,19 @@ enum CancelReasonEnum {
 
 class TechnicianCancelOrderFormDialog extends BaseDialog {
   TechnicianCancelOrderFormDialogDelegate? delegate;
+  late TechnicianOrderCancelController _controller;
+  late TechnicianOrderCancelPenaltyController _penaltyController;
+  late TextEditingController _otherReasonController;
 
-  late TextEditingController _controller;
-  late String reason;
-  late int penalty;
-
-  TechnicianCancelOrderFormDialog() {
-    _controller = TextEditingController();
+  final String technicianOrderId;
+  final String orderId;
+  TechnicianCancelOrderFormDialog({
+    required this.technicianOrderId,
+    required this.orderId,
+  }) {
+    _controller = TechnicianOrderCancelController();
+    _penaltyController = TechnicianOrderCancelPenaltyController();
+    _otherReasonController = TextEditingController();
   }
 
   @override
@@ -82,7 +98,20 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                     ),
                     Row(
                       children: [
-                        const UICheckboxButton(isSelected: false),
+                        ValueListenableBuilder<String?>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) {
+                            return UICheckboxButton(
+                              isSelected: (_controller.value == context.urgent),
+                              onChanged: (isSelected) {
+                                if (isSelected) {
+                                  _controller.value = context.urgent;
+                                  _penaltyController.value = 20000;
+                                }
+                              },
+                            );
+                          },
+                        ),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
                           title: context.urgent,
@@ -97,7 +126,22 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                     ),
                     Row(
                       children: [
-                        const UICheckboxButton(isSelected: true),
+                        ValueListenableBuilder<String?>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) {
+                            return UICheckboxButton(
+                              isSelected: (_controller.value ==
+                                  context.healthNotGuaranteed),
+                              onChanged: (isSelected) {
+                                if (isSelected) {
+                                  _controller.value =
+                                      context.healthNotGuaranteed;
+                                  _penaltyController.value = 50000;
+                                }
+                              },
+                            );
+                          },
+                        ),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
                           title: context.healthNotGuaranteed,
@@ -112,7 +156,21 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                     ),
                     Row(
                       children: [
-                        const UICheckboxButton(isSelected: false),
+                        ValueListenableBuilder<String?>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) {
+                            return UICheckboxButton(
+                              isSelected:
+                                  (_controller.value == context.scheduleIssue),
+                              onChanged: (isSelected) {
+                                if (isSelected) {
+                                  _controller.value = context.scheduleIssue;
+                                  _penaltyController.value = 100000;
+                                }
+                              },
+                            );
+                          },
+                        ),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
                           title: context.scheduleIssue,
@@ -127,7 +185,20 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                     ),
                     Row(
                       children: [
-                        const UICheckboxButton(isSelected: false),
+                        ValueListenableBuilder<String?>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) {
+                            return UICheckboxButton(
+                              isSelected: (_controller.value == context.optOut),
+                              onChanged: (isSelected) {
+                                if (isSelected) {
+                                  _controller.value = context.optOut;
+                                  _penaltyController.value = 200000;
+                                }
+                              },
+                            );
+                          },
+                        ),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
                           title: context.optOut,
@@ -142,7 +213,21 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                     ),
                     Row(
                       children: [
-                        const UICheckboxButton(isSelected: false),
+                        ValueListenableBuilder<String?>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) {
+                            return UICheckboxButton(
+                              isSelected:
+                                  (_controller.value == context.otherReason),
+                              onChanged: (isSelected) {
+                                if (isSelected) {
+                                  _controller.value = context.otherReason;
+                                  _penaltyController.value = 100000;
+                                }
+                              },
+                            );
+                          },
+                        ),
                         SizedBox(width: UISizes.square.r8),
                         _buildReason(
                           title: context.otherReason,
@@ -171,26 +256,52 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
                       fontWeight: FontWeight.w400,
                     ),
                     SizedBox(height: UISizes.height.h8),
-                    UITextArea(controller: _controller),
+                    ValueListenableBuilder<String?>(
+                      valueListenable: _controller,
+                      builder: (context, value, child) {
+                        LogUtils.d('value: $value');
+                        if (!(_controller.value != context.changeCoupon &&
+                            _controller.value != context.urgent &&
+                            _controller.value != context.dontWannaUseService)) {
+                          _otherReasonController = TextEditingController();
+                        }
+                        LogUtils.d(
+                            '_otherReasonController: ${_otherReasonController.text}');
+                        return UITextArea(
+                          controller: _otherReasonController,
+                          onChanged: (s) {
+                            _controller.value = s;
+                          },
+                        );
+                      },
+                    ),
                   ],
                 ),
                 SizedBox(height: UISizes.height.h28),
-                UIFullFillButton(
-                  onPressed: () {
-                    context.router.popForced();
-                    delegate?.onCancelOrderRequest(
-                      reason: reason,
-                      penalty: penalty,
-                      note: _controller.text,
+                ValueListenableBuilder<String?>(
+                  valueListenable: _controller,
+                  builder: (context, value, child) {
+                    return UIFullFillButton(
+                      onPressed: () {
+                        context.router.popForced();
+                        delegate?.onCancelOrderRequest(
+                          technicianOrderId: technicianOrderId,
+                          orderId: orderId,
+                          reason: value ?? '',
+                          penalty: _penaltyController.value ?? 0,
+                          note: _otherReasonController.text,
+                        );
+                      },
+                      isEnabled: !value.isNullOrEmpty,
+                      isFullWidth: true,
+                      backgroundColor: UIColors.red500,
+                      child: UIText(
+                        title: context.confirmCancelOrder,
+                        titleColor: UIColors.white,
+                        fontWeight: FontWeight.w500,
+                      ),
                     );
                   },
-                  isFullWidth: true,
-                  backgroundColor: UIColors.red500,
-                  child: UIText(
-                    title: context.confirmCancelOrder,
-                    titleColor: UIColors.white,
-                    fontWeight: FontWeight.w500,
-                  ),
                 ),
               ],
             ),
@@ -200,10 +311,11 @@ class TechnicianCancelOrderFormDialog extends BaseDialog {
     );
   }
 
-  Widget _buildReason(
-      {required String title,
-      required String price,
-      required BuildContext context}) {
+  Widget _buildReason({
+    required String title,
+    required String price,
+    required BuildContext context,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

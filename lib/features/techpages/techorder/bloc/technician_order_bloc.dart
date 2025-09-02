@@ -31,6 +31,7 @@ class TechnicianOrderBloc
   }) : super(TechnicianOrderState.initialize()) {
     on<InitializeOrderEvent>(_onInitializeOrder);
     on<RefreshOrderListEvent>(_onRefreshOrderList);
+    on<RefreshAllOrderListEvent>(_onRefreshAllOrderList);
     on<ChangedOrderStatusEvent>(_onChangedOrderStatus);
     on<OnConfirmOrderRequestEvent>(_onConfirmOrderRequest);
     on<OnCancelOrderRequestEvent>(_onCancelOrderRequest);
@@ -68,6 +69,21 @@ class TechnicianOrderBloc
       emit(state.copyWith(entities: [], isInitialLoading: false));
       LogUtils.e(e.toString());
     }
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onRefreshAllOrderList(
+    RefreshAllOrderListEvent event,
+    Emitter<TechnicianOrderState> emit,
+  ) async {
+    LogUtils.methodIn();
+    try {
+      emit(state.copyWith(isLoading: true));
+      await refreshing(emit: emit);
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
+    emit(state.copyWith(isLoading: false));
     LogUtils.methodOut();
   }
 

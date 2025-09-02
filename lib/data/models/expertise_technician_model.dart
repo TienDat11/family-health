@@ -7,6 +7,12 @@ import 'package:glasses/domain/entities/expertise_technician_entity.dart';
 part 'expertise_technician_model.freezed.dart';
 part 'expertise_technician_model.g.dart';
 
+class ExpertiseTechnicianModelOrIdConverter
+    extends ModelOrIdConverter<ExpertiseTechnicianModel> {
+  const ExpertiseTechnicianModelOrIdConverter()
+      : super(ExpertiseTechnicianModel.fromJson);
+}
+
 @freezed
 class ExpertiseTechnicianModel with _$ExpertiseTechnicianModel {
   factory ExpertiseTechnicianModel({

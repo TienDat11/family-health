@@ -6,6 +6,8 @@ class InitializeOrderEvent extends TechnicianOrderEvent {}
 
 class RefreshOrderListEvent extends TechnicianOrderEvent {}
 
+class RefreshAllOrderListEvent extends TechnicianOrderEvent {}
+
 class ChangedOrderStatusEvent extends TechnicianOrderEvent {
   final OrderStatus status;
 
