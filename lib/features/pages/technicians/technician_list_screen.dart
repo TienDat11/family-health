@@ -54,6 +54,9 @@ class _ExpertiseTechnicianListScreenState
             onSearchPressed: (value) {
               _bloc.add(SearchExpertiseTechnicianEvent(search: value));
             },
+            onReset: () {
+              _bloc.add(SearchExpertiseTechnicianEvent(search: ""));
+            },
           ),
           BlocSelector<ExpertiseTechnicianListBloc,
               ExpertiseTechnicianListState, TechnicianMode>(

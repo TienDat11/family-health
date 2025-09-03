@@ -22,3 +22,8 @@ class FilterUpgradeAccountTransactionEvent
     this.filterDateEnd,
   });
 }
+
+class PerformSearchEvent extends UpgradingAccountTransactionEvent {
+  final String searchTerm;
+  PerformSearchEvent(this.searchTerm);
+}

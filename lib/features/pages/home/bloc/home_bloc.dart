@@ -126,11 +126,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
           .toList();
       add(CheckPackagesFavoriteStatus(allPackageIds));
 
-      final allTechnicianIds = technicians
-          .map((e) => e.id)
-          .whereType<String>()
-          .toSet()
-          .toList();
+      final allTechnicianIds = technicians.map((e) => e.id).toSet().toList();
       add(CheckTechniciansFavoriteStatus(allTechnicianIds));
     } on Exception catch (e) {
       LogUtils.e(e.toString());

@@ -54,6 +54,9 @@ class _WalletCommissionTransactionScreenState
             onSearchPressed: (value) {
               _bloc.add(PerformSearchEvent(value));
             },
+            onReset: () {
+              _bloc.add(PerformSearchEvent(""));
+            },
           ),
           BlocSelector<
               WalletCommissionTransactionBloc,

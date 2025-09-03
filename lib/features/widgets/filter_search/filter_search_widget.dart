@@ -9,11 +9,13 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 class FilterSearchWidget extends StatelessWidget {
   final VoidCallback? onFilterPressed;
   final ValueChanged<String>? onSearchPressed;
+  final VoidCallback? onReset;
 
   const FilterSearchWidget({
     super.key,
     this.onFilterPressed,
     this.onSearchPressed,
+    this.onReset
   });
 
   @override
@@ -27,7 +29,8 @@ class FilterSearchWidget extends StatelessWidget {
             child: UIOutlineSearchBox(
               onSearch: (value) {
                 onSearchPressed?.call(value);
-              }
+              },
+              onReset: onReset,
             ),
           ),
           SizedBox(width: UISizes.width.w12),

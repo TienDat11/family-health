@@ -26,3 +26,8 @@ class TechnicianFilterHistoryWalletFamilyTransactionEvent
     this.filterTransactionType,
   });
 }
+
+class PerformSearchWalletFamilyEvent extends WalletFamilyTransactionEvent {
+  final String searchTerm;
+  PerformSearchWalletFamilyEvent(this.searchTerm);
+}

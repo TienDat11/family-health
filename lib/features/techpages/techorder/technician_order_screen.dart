@@ -59,6 +59,9 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
             onSearchPressed: (value) {
               _bloc.add(TechnicianOrderSearchEvent(search: value));
             },
+            onReset: () {
+              _bloc.add(TechnicianOrderSearchEvent(search: ""));
+            },
           ),
           BlocSelector<TechnicianOrderBloc, TechnicianOrderState, OrderStatus>(
             selector: (state) => state.tabSelected,

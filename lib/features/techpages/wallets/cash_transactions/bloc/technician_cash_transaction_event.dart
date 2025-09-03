@@ -22,3 +22,8 @@ class TechnicianFilterHistoryCashTransactionEvent
     this.filterDateEnd,
   });
 }
+
+class PerformSearchEvent extends TechnicianCashTransactionEvent {
+  final String searchTerm;
+  PerformSearchEvent(this.searchTerm);
+}
