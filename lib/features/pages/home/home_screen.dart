@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/banner_entity.dart';
 import 'package:glasses/domain/entities/combo_list_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
@@ -160,12 +161,8 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
       ..show();
   }
 
-  void _onTechnicianItemPressed(dynamic entity) {
-    if (entity.expertiseId != null) {
-      context.router.push(TechnicianDetailRoute(
-        expertiseId: entity.expertiseId!,
-      ));
-    }
+  void _onTechnicianItemPressed(String routeId) {
+    context.router.push(TechnicianDetailRoute(expertiseId: routeId));
   }
 
   @override

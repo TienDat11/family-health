@@ -90,6 +90,9 @@ class _HistoriesTransactionScreenState extends State<HistoriesTransactionScreen>
             onSearchPressed: (term) {
               _bloc.add(PerformSearchEvent(term));
             },
+            onReset: () {
+              _bloc.add(PerformSearchEvent(""));
+            },
           ),
           BlocSelector<HistoryTransactionBloc, HistoryTransactionState,
               HistoryTransactionTab>(

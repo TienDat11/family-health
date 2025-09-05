@@ -26,3 +26,8 @@ class TechnicianFilterHistoryTransactionEvent
     this.filterTransactionStatus,
   });
 }
+
+class PerformSearchEvent extends TechnicianHistoryTransactionEvent {
+  final String searchTerm;
+  PerformSearchEvent(this.searchTerm);
+}

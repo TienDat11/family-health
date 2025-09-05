@@ -23,6 +23,7 @@ class UpgradingAccountTransactionBloc extends BaseBloc<
     on<FetchUpgradeAccountTransactionEvent>(_onFetchUpgradeAccountTransactions);
     on<UpgradeAccountTransactionTabChangedEvent>(_onChangeTab);
     on<FilterUpgradeAccountTransactionEvent>(_onFilterTransactions);
+    on<PerformSearchEvent>(_onPerformSearch);
   }
 
   FutureOr<void> _onFetchUpgradeAccountTransactions(
@@ -122,5 +123,28 @@ class UpgradingAccountTransactionBloc extends BaseBloc<
       emit(state.copyWith(isLoading: false));
     }
     LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onPerformSearch(
+    PerformSearchEvent event,
+    Emitter<UpgradingAccountTransactionState> emit,
+  ) async {
+    try {
+      emit(state.copyWith(isLoading: true));
+      fetchUpgradeAccountTransactions.setParams(UserTransactionParams(
+        startDate: state.filterDateStart,
+        endDate: state.filterDateEnd,
+        search: event.searchTerm,
+        status: state.status,
+      ));
+      final transactions = await fetchUpgradeAccountTransactions.exec();
+      emit(state.copyWith(
+        isLoading: false,
+        transactions: transactions,
+      ));
+    } catch (e) {
+      LogUtils.e(e.toString());
+      emit(state.copyWith(isLoading: false));
+    }
   }
 }

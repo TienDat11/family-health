@@ -64,18 +64,16 @@ class TechnicianComplainBloc
     Emitter<TechnicianComplainState> emit,
   ) async {
     final String keyword = (event.search ?? '').trim();
-
-    if (keyword == (state.search ?? '').trim()) {
-      return;
-    }
-    emit(
-        state.copyWith(isLoading: true, hasError: false, search: event.search));
+    _getTechnicianComplainsUseCase.setSearch(
+      keyword.isEmpty ? null : keyword,
+    );
+    emit(state.copyWith(
+      isLoading: true,
+      hasError: false,
+      search: keyword.isEmpty ? null : keyword,
+    ));
 
     try {
-      _getTechnicianComplainsUseCase.setSearch(
-        keyword.isEmpty ? null : keyword,
-      );
-
       final results = await _getTechnicianComplainsUseCase.exec();
 
       emit(state.copyWith(

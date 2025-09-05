@@ -51,8 +51,11 @@ class _CollaboratorWalletCommissionTransactionScreenState
         children: <Widget>[
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
-            onSearchPressed: (value) {
-              _bloc.add(CollaboratorPerformSearchEvent(value));
+            onSearchPressed: (searchTerm) {
+              _bloc.add(PerformSearchEvent(searchTerm));
+            },
+            onReset: () {
+              _bloc.add(PerformSearchEvent(""));
             },
           ),
           BlocSelector<

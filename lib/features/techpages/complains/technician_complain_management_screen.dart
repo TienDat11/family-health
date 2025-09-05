@@ -53,7 +53,10 @@ class _TechnicianComplainManagementScreenState
           children: [
             FilterSearchWidget(
               onSearchPressed: (search) {
-                _bloc.add(TechnicianComplainSearchEvent(search: search));
+                _bloc.add(TechnicianComplainSearchEvent(search: search ?? ''));
+              },
+              onReset: () {
+                _bloc.add(TechnicianComplainSearchEvent(search: ''));
               },
             ),
             Expanded(

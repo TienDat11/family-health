@@ -1,22 +1,27 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
+
+import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/technicians/technicians.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 
 class HomeNearbyTechnicianList extends StatelessWidget {
   final VoidCallback? onViewAll;
   final VoidCallback? onAddressChanged;
-  final Function(dynamic)? onItemPressed;
+
+  /// Nhận về routeId (String) để điều hướng `/expertise-technicians/:id`
+  final Function(String routeId)? onItemPressed;
   final List<dynamic> entities;
   final bool isInitialLoading;
 
@@ -80,27 +85,22 @@ class HomeNearbyTechnicianList extends StatelessWidget {
         context.select<HomeBloc, Map<String, bool>>(
       (bloc) => bloc.state.technicianFavoriteStatus,
     );
+
     if (isInitialLoading) {
       return SizedBox(
         height: UISizes.height.h190,
         child: ListView.separated(
           padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
           scrollDirection: Axis.horizontal,
-          itemBuilder: (_, idx) {
-            return SizedBox(
-              width: UISizes.width.w174,
-              child: LoadingSkeleton(
-                height: UISizes.height.h190,
-                width: double.maxFinite,
-                borderRadius: UISizes.square.r16,
-              ),
-            );
-          },
-          separatorBuilder: (_, __) {
-            return SizedBox(
-              width: UISizes.width.w12,
-            );
-          },
+          itemBuilder: (_, __) => SizedBox(
+            width: UISizes.width.w174,
+            child: LoadingSkeleton(
+              height: UISizes.height.h190,
+              width: double.maxFinite,
+              borderRadius: UISizes.square.r16,
+            ),
+          ),
+          separatorBuilder: (_, __) => SizedBox(width: UISizes.width.w12),
           itemCount: 3,
         ),
       );
@@ -113,32 +113,39 @@ class HomeNearbyTechnicianList extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
           scrollDirection: Axis.horizontal,
           itemBuilder: (_, idx) {
-            final entity = entities.elementAt(idx);
-            final isFavorite = entity is TechnicianEntity
-                ? (entity.isFavorite ?? false)
-                : (technicianFavoriteStatus[entity.id] ?? false);
+            final raw = entities.elementAt(idx);
+
+            final TechnicianEntity tech =
+                raw is ExpertiseTechnicianDistanceEntity
+                    ? raw.technician
+                    : raw as TechnicianEntity;
+
+            final double? distance =
+                raw is ExpertiseTechnicianDistanceEntity ? raw.distance : null;
+            final String? unit =
+                raw is ExpertiseTechnicianDistanceEntity ? raw.unit : null;
+            final String routeId =
+                raw is ExpertiseTechnicianDistanceEntity ? raw.id : tech.id;
+
+            final String favKey =
+                raw is ExpertiseTechnicianDistanceEntity ? raw.id : tech.id;
+            final bool isFavorite =
+                technicianFavoriteStatus[favKey] ?? (tech.isFavorite);
+
             return SizedBox(
               width: UISizes.width.w174,
               child: UITechnicianHalfItem(
-                entity: entity,
-                distance: entity is ExpertiseTechnicianDistanceEntity ? entity.distance : null,
-                unit: entity is ExpertiseTechnicianDistanceEntity ? entity.unit : null,
+                entity: tech,
+                distance: distance,
+                unit: unit,
                 isFavorite: isFavorite,
-                onDetailPressed: () {
-                  onItemPressed?.call(entity);
-                },
-                onSelectedPressed: (e) {
-                  onItemPressed?.call(e);
-                },
+                onDetailPressed: () => onItemPressed?.call(routeId),
+                onSelectedPressed: (_) => onItemPressed?.call(routeId),
                 isSelected: false,
               ),
             );
           },
-          separatorBuilder: (_, __) {
-            return SizedBox(
-              width: UISizes.width.w12,
-            );
-          },
+          separatorBuilder: (_, __) => SizedBox(width: UISizes.width.w12),
           itemCount: entities.length,
         ),
       );

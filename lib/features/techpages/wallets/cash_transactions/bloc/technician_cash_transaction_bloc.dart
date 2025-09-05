@@ -25,6 +25,7 @@ class TechnicianCashTransactionBloc extends BaseBloc<
     on<TechnicianTechnicianCashTransactionEvent>(_onTransactionTabChanged);
     on<TechnicianFilterHistoryCashTransactionEvent>(
         _onFilterHistoryTransaction);
+    on<PerformSearchEvent>(_onPerformSearch);
   }
 
   FutureOr<void> _onInitialHistoryTransaction(
@@ -125,5 +126,28 @@ class TechnicianCashTransactionBloc extends BaseBloc<
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onPerformSearch(
+    PerformSearchEvent event,
+    Emitter<TechnicianCashTransactionState> emit,
+  ) async {
+    try {
+      emit(state.copyWith(isLoading: true));
+      fetchTransactions.setParams(UserTransactionParams(
+        startDate: state.filterDateStart,
+        endDate: state.filterDateEnd,
+        status: state.status,
+        search: event.searchTerm,
+      ));
+      final transactions = await fetchTransactions.exec();
+      emit(state.copyWith(
+        isLoading: false,
+        transactions: transactions,
+      ));
+    } catch (e) {
+      LogUtils.e(e.toString());
+      emit(state.copyWith(isLoading: false));
+    }
   }
 }

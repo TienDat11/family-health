@@ -20,8 +20,7 @@ class CollaboratorFilterHistoryWalletCommissionTransactionEvent
       {this.filterDateStart, this.filterDateEnd});
 }
 
-class CollaboratorPerformSearchEvent
-    extends CollaboratorWalletCommissionTransactionEvent {
+class PerformSearchEvent extends CollaboratorWalletCommissionTransactionEvent {
   final String searchTerm;
-  CollaboratorPerformSearchEvent(this.searchTerm);
+  PerformSearchEvent(this.searchTerm);
 }

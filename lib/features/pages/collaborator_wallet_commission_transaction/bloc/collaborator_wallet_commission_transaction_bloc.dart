@@ -28,7 +28,7 @@ class CollaboratorWalletCommissionTransactionBloc extends BaseBloc<
         _onTransactionTabChanged);
     on<CollaboratorFilterHistoryWalletCommissionTransactionEvent>(
         _onFilterHistoryTransaction);
-    on<CollaboratorPerformSearchEvent>(_onPerformSearch);
+    on<PerformSearchEvent>(_onPerformSearch);
   }
 
   FutureOr<void> _onInitialHistoryTransaction(
@@ -80,7 +80,7 @@ class CollaboratorWalletCommissionTransactionBloc extends BaseBloc<
   }
 
   FutureOr<void> _onPerformSearch(
-    CollaboratorPerformSearchEvent event,
+    PerformSearchEvent event,
     Emitter<CollaboratorWalletCommissionTransactionState> emit,
   ) async {
     try {

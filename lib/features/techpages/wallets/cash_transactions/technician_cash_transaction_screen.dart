@@ -54,6 +54,12 @@ class _TechnicianCashTransactionScreenState
         children: <Widget>[
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
+            onSearchPressed: (searchTerm) {
+              _bloc.add(PerformSearchEvent(searchTerm));
+            },
+            onReset: () {
+              _bloc.add(PerformSearchEvent(""));
+            },
           ),
           BlocSelector<TechnicianCashTransactionBloc,
               TechnicianCashTransactionState, TechnicianCashTransactionTab>(

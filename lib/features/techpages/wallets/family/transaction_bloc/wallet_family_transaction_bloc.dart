@@ -25,6 +25,7 @@ class WalletFamilyTransactionBloc extends BaseBloc<WalletFamilyTransactionEvent,
     on<ChangeTabWalletFamilyTransactionEvent>(_onTransactionTabChanged);
     on<TechnicianFilterHistoryWalletFamilyTransactionEvent>(
         _onFilterHistoryTransaction);
+    on<PerformSearchWalletFamilyEvent>(_onPerformSearch);
   }
 
   FutureOr<void> _onInitialHistoryTransaction(
@@ -135,5 +136,29 @@ class WalletFamilyTransactionBloc extends BaseBloc<WalletFamilyTransactionEvent,
       LogUtils.e(e.toString());
     }
     LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onPerformSearch(
+    PerformSearchWalletFamilyEvent event,
+    Emitter<WalletFamilyTransactionState> emit,
+  ) async {
+    try {
+      emit(state.copyWith(isLoading: true));
+      fetchTransactions.setParams(UserTransactionParams(
+        startDate: state.filterDateStart,
+        endDate: state.filterDateEnd,
+        status: state.filterTransactionStatus,
+        type: state.filterTransactionType,
+        search: event.searchTerm,
+      ));
+      final transactions = await fetchTransactions.exec();
+      emit(state.copyWith(
+        isLoading: false,
+        transactions: transactions,
+      ));
+    } catch (e) {
+      LogUtils.e(e.toString());
+      emit(state.copyWith(isLoading: false));
+    }
   }
 }

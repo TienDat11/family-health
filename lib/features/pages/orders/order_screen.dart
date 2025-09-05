@@ -51,6 +51,9 @@ class _OrderScreenState extends State<OrderScreen>
             onSearchPressed: (value) {
               _bloc.add(SearchOrderEvent(search: value));
             },
+            onReset: () {
+              _bloc.add(SearchOrderEvent(search: ""));
+            },
           ),
           BlocSelector<OrderBloc, OrderState, OrderStatus>(
             selector: (state) => state.tabSelected,

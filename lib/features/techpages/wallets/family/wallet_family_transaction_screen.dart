@@ -53,6 +53,12 @@ class _WalletFamilyTransactionScreenState
         children: <Widget>[
           FilterSearchWidget(
             onFilterPressed: onOrderFilterPressed,
+            onSearchPressed: (searchTerm) {
+              _bloc.add(PerformSearchWalletFamilyEvent(searchTerm));
+            },
+            onReset: () {
+              _bloc.add(PerformSearchWalletFamilyEvent(""));
+            },
           ),
           BlocSelector<WalletFamilyTransactionBloc,
               WalletFamilyTransactionState, TechnicianFamilyTransactionTab>(

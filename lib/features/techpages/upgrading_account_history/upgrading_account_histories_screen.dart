@@ -67,6 +67,12 @@ class _UpgradingAccountHistoriesScreenState
           children: [
             FilterSearchWidget(
               onFilterPressed: onOrderFilterPressed,
+              onSearchPressed: (searchTerm) {
+                _bloc.add(PerformSearchEvent(searchTerm));
+              },
+              onReset: () {
+                _bloc.add(PerformSearchEvent(""));
+              },
             ),
             BlocSelector<UpgradingAccountTransactionBloc,
                 UpgradingAccountTransactionState, TechnicianCashTransactionTab>(
