@@ -51,6 +51,7 @@ class UserModel with _$UserModel {
     @JsonKey(name: 'walletId') required FHWalletModelOrId? wallet,
     @JsonKey(name: 'listTechnicianImage')
     required List<UserImageModel>? technicianImages,
+    @JsonKey(name: "isTechnicianOff") @Default(false) bool isTechnicianOff,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>

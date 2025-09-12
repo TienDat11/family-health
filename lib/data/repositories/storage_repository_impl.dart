@@ -24,6 +24,8 @@ class StorageRepositoryImpl extends StorageRepository {
 
   final String kNumOfJobs = 'NUM_OF_JOBS';
 
+  final String kIsTechnicianOffKey = 'IS_TECHNICIAN_OFF';
+
   @override
   String? getAccessToken() {
     return preferences.getString(kAccessTokenKey);
@@ -50,6 +52,7 @@ class StorageRepositoryImpl extends StorageRepository {
     clearProfileId();
     clearRefreshToken();
     clearProfileRole();
+    preferences.remove(kIsTechnicianOffKey);
   }
 
   @override
@@ -121,5 +124,15 @@ class StorageRepositoryImpl extends StorageRepository {
   @override
   int getNumOfJobs() {
     return preferences.getInt(kNumOfJobs) ?? 0;
+  }
+
+  @override
+  bool getIsTechnicianOff() {
+    return preferences.getBool(kIsTechnicianOffKey) ?? false;
+  }
+
+  @override
+  void setIsTechnicianOff(bool isTechnicianOff) {
+    preferences.setBool(kIsTechnicianOffKey, isTechnicianOff);
   }
 }

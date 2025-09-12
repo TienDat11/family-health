@@ -1,86 +1,82 @@
-import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:geolocator/geolocator.dart';
+
+enum LocationGateResult {
+  granted,
+  serviceDisabled,
+  denied,
+  deniedForever,
+  error
+}
 
 class LocationServices {
-  // 🔹 Singleton instance
   static final LocationServices _instance = LocationServices._internal();
-
-  // 🔹 Private constructor
   LocationServices._internal();
-
-  // 🔹 Factory constructor để đảm bảo chỉ có 1 instance duy nhất
   factory LocationServices() => _instance;
 
   String? _address;
 
   Future<bool> requestLocationPermission() async {
-    bool hasEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!hasEnabled) {
-      return false;
-    }
-
-    // Kiểm tra quyền hiện tại
-    LocationPermission permission = await Geolocator.checkPermission();
+    final enabled = await Geolocator.isLocationServiceEnabled();
+    if (!enabled) return false;
+    var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        return false; // Người dùng từ chối quyền
-      }
+      if (permission == LocationPermission.denied) return false;
     }
-
-    if (permission == LocationPermission.deniedForever) {
-      return false; // Người dùng từ chối quyền vĩnh viễn
-    }
-
+    if (permission == LocationPermission.deniedForever) return false;
     return true;
   }
 
-  Future<void> getCurrentLocation() async {
-    // Kiểm tra dịch vụ có bật không
-    bool enabled = await Geolocator.isLocationServiceEnabled();
-    if (!enabled) {
-      return null;
-    }
+  Future<LocationGateResult> ensureReady() async {
+    final enabled = await Geolocator.isLocationServiceEnabled();
+    if (!enabled) return LocationGateResult.serviceDisabled;
 
-    // Kiểm tra quyền
-    LocationPermission permission = await Geolocator.checkPermission();
+    var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        return null;
-      }
+      if (permission == LocationPermission.denied)
+        return LocationGateResult.denied;
     }
+    if (permission == LocationPermission.deniedForever)
+      return LocationGateResult.deniedForever;
 
-    if (permission == LocationPermission.deniedForever) {
-      return null;
+    try {
+      final position = await Geolocator.getCurrentPosition();
+      _address = await getAddressFromPosition(position);
+      return LocationGateResult.granted;
+    } catch (_) {
+      return LocationGateResult.error;
     }
+  }
 
-    // Lấy vị trí hiện tại
-    Position position = await Geolocator.getCurrentPosition();
+  Future<void> openLocationSettings() => Geolocator.openLocationSettings();
+  Future<void> openAppSettings() => Geolocator.openAppSettings();
 
+  Future<void> getCurrentLocation() async {
+    final enabled = await Geolocator.isLocationServiceEnabled();
+    if (!enabled) return;
+    var permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) return;
+    }
+    if (permission == LocationPermission.deniedForever) return;
+    final position = await Geolocator.getCurrentPosition();
     _address = await getAddressFromPosition(position);
   }
 
   Future<String?> getAddressFromPosition(Position position) async {
-    LogUtils.methodIn(message: "position: $position");
     try {
-      List<Placemark> placemarks = await placemarkFromCoordinates(
-        position.latitude,
-        position.longitude,
-      );
-      LogUtils.methodIn(message: "placemarks: ${placemarks.length}");
+      final placemarks =
+          await placemarkFromCoordinates(position.latitude, position.longitude);
       if (placemarks.isNotEmpty) {
-        Placemark place = placemarks.first;
+        final place = placemarks.first;
         return "${place.street}, ${place.locality}, ${place.country}";
       }
-    } catch (e) {
-      LogUtils.e(e.toString());
-    }
+    } catch (_) {}
     return null;
   }
 
-  String? getAddress() {
-    return _address;
-  }
+  String? getAddress() => _address;
 }

@@ -6,6 +6,9 @@ class TechnicianHomeState extends BaseBlocState {
   final List<TechnicianOrderEntity> orders;
   final bool isReceiveTourOn;
   final bool isReceiveTourUpdating;
+  final String? toast;
+  final double? syncedLat;
+  final double? syncedLon;
 
   TechnicianHomeState({
     super.errorMessage,
@@ -16,6 +19,9 @@ class TechnicianHomeState extends BaseBlocState {
     this.orders = const [],
     this.isReceiveTourOn = false,
     this.isReceiveTourUpdating = false,
+    this.toast,
+    this.syncedLat,
+    this.syncedLon,
   });
 
   factory TechnicianHomeState.initialize() {
@@ -31,6 +37,9 @@ class TechnicianHomeState extends BaseBlocState {
     List<TechnicianOrderEntity>? orders,
     bool? isReceiveTourOn,
     bool? isReceiveTourUpdating,
+    String? toast,
+    double? syncedLat,
+    double? syncedLon,
   }) {
     return TechnicianHomeState(
       errorMessage: errorMessage ?? this.errorMessage,
@@ -41,7 +50,10 @@ class TechnicianHomeState extends BaseBlocState {
       orders: orders ?? this.orders,
       isReceiveTourOn: isReceiveTourOn ?? this.isReceiveTourOn,
       isReceiveTourUpdating:
-      isReceiveTourUpdating ?? this.isReceiveTourUpdating,
+          isReceiveTourUpdating ?? this.isReceiveTourUpdating,
+      toast: toast,
+      syncedLat: syncedLat ?? this.syncedLat,
+      syncedLon: syncedLon ?? this.syncedLon,
     );
   }
 }

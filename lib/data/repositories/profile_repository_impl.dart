@@ -34,6 +34,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
     int? numOfJobs = profile.expertise?.model?.technicianServices?.length;
     if (uRole == UserType.technician) {
       localStorage.setNumOfJobs(numOfJobs);
+      localStorage.setIsTechnicianOff(profile.isTechnicianOff);
+    } else {
+      localStorage.setIsTechnicianOff(false);
     }
     return profile;
   }

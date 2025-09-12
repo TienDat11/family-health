@@ -37,6 +37,7 @@ import 'package:glasses/domain/usecases/technician_statistics_count_client_useca
 import 'package:glasses/domain/usecases/technician_statistics_count_work_hour_usecases.dart';
 import 'package:glasses/domain/usecases/technician_statistics_country_usecases.dart';
 import 'package:glasses/domain/usecases/technician_statistics_order_usecases.dart';
+import 'package:glasses/domain/usecases/update_location_technician_usecase.dart';
 import 'package:glasses/domain/usecases/upgrade_account_usecases.dart';
 import 'package:glasses/domain/usecases/voucher_usecases.dart';
 import 'package:glasses/domain/usecases/technician_complain_usecases.dart';
@@ -696,6 +697,10 @@ void setupDomainLocator() {
     () => TechnicianToggleReceiveTourUseCase(repository: dataLocator()),
   );
   domainLocator.registerLazySingleton<GetCommissionsUseCase>(
-        () => GetCommissionsUseCase(repository: dataLocator()),
+    () => GetCommissionsUseCase(repository: dataLocator()),
+  );
+
+  domainLocator.registerLazySingleton<UpdateLocationTechnicianUseCase>(
+    () => UpdateLocationTechnicianUseCase(repository: dataLocator()),
   );
 }
