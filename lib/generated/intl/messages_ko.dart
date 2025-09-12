@@ -194,6 +194,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelled": MessageLookupByLibrary.simpleMessage("불만"),
         "cannotCombineWithOtherOffers":
             MessageLookupByLibrary.simpleMessage("다른 혜택과 중복 적용 불가"),
+        "cannotGetCurrentLocation":
+            MessageLookupByLibrary.simpleMessage("Bạn chưa bật định vị"),
         "cardAccountNumber": MessageLookupByLibrary.simpleMessage("계좌 번호"),
         "cardHolderName": MessageLookupByLibrary.simpleMessage("카드 소유자 이름"),
         "cardNumber": MessageLookupByLibrary.simpleMessage("카드 번호"),
@@ -920,6 +922,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "urgent": MessageLookupByLibrary.simpleMessage("긴급"),
         "usageTime": m37,
         "usageTimeFormatted": m38,
+        "useCurrentLocation":
+            MessageLookupByLibrary.simpleMessage("Sử dụng vị trí hiện tại"),
         "useMonthlyComboNormal60ForThisService":
             MessageLookupByLibrary.simpleMessage("이 서비스에 월간 콤보 노멀 60 사용"),
         "useNow": MessageLookupByLibrary.simpleMessage("지금 사용"),

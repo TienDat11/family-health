@@ -125,9 +125,9 @@ class _ExpertiseTechnicianListScreenState
     );
   }
 
-  void _onTechnicianItemPressed(ExpertiseTechnicianEntity entity) {
-    context.router.push(TechnicianDetailRoute(
-      expertiseId: entity.id,
-    ));
+  void _onTechnicianItemPressed(String routeId) {
+    context.router.push(
+      TechnicianDetailRoute(expertiseId: routeId),
+    );
   }
 }

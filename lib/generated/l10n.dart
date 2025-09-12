@@ -6019,6 +6019,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Sử dụng vị trí hiện tại`
+  String get useCurrentLocation {
+    return Intl.message(
+      'Sử dụng vị trí hiện tại',
+      name: 'useCurrentLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bạn chưa bật định vị`
+  String get cannotGetCurrentLocation {
+    return Intl.message(
+      'Bạn chưa bật định vị',
+      name: 'cannotGetCurrentLocation',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
