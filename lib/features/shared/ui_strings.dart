@@ -914,4 +914,6 @@ extension AppTexts on BuildContext {
   String get alreadyResponded => S.of(this).alreadyResponded;
   String get notYetResponded => S.of(this).notYetResponded;
   String get chooseTime => S.of(this).chooseTime;
+  String get useCurrentLocation => S.of(this).useCurrentLocation;
+  String get cannotGetCurrentLocation => S.of(this).cannotGetCurrentLocation;
 }

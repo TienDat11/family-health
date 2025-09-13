@@ -2,8 +2,9 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
-import 'package:glasses/domain/entities/expertise_technician_entity.dart';
+import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/features/pages/technicians/bloc/technician_list_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -14,7 +15,7 @@ import 'package:glasses/features/widgets/technicians/technicians.dart';
 
 class ExpertiseTechnicianListContentWidget extends StatelessWidget {
   final RefreshCallback? onRefresh;
-  final Function(ExpertiseTechnicianEntity)? onItemPressed;
+  final Function(String routeId)? onItemPressed;
 
   const ExpertiseTechnicianListContentWidget({
     super.key,
@@ -41,7 +42,7 @@ class ExpertiseTechnicianListContentWidget extends StatelessWidget {
           mainAxisSpacing: UISizes.height.h16,
         ),
         padding: EdgeInsets.all(UISizes.square.r16),
-        itemBuilder: (_, idx) {
+        itemBuilder: (_, __) {
           return LoadingSkeleton(
             height: double.maxFinite,
             width: double.maxFinite,
@@ -52,8 +53,7 @@ class ExpertiseTechnicianListContentWidget extends StatelessWidget {
       );
     }
 
-    final entities = context
-        .select<ExpertiseTechnicianListBloc, List<dynamic>>( // sửa selector về List<dynamic>
+    final entities = context.select<ExpertiseTechnicianListBloc, List<dynamic>>(
       (b) => b.state.entities,
     );
 
@@ -76,15 +76,27 @@ class ExpertiseTechnicianListContentWidget extends StatelessWidget {
             ),
           ),
           itemBuilder: (_, idx) {
-            final entity = entities.elementAt(idx);
+            final raw = entities.elementAt(idx);
+
+            final TechnicianEntity tech =
+                raw is ExpertiseTechnicianDistanceEntity
+                    ? raw.technician
+                    : raw as TechnicianEntity;
+
+            final double? distance =
+                raw is ExpertiseTechnicianDistanceEntity ? raw.distance : null;
+            final String? unit =
+                raw is ExpertiseTechnicianDistanceEntity ? raw.unit : null;
+            final String routeId =
+                raw is ExpertiseTechnicianDistanceEntity ? raw.id : tech.id;
+
             return UITechnicianHalfItem(
-              entity: entity,
-              distance: entity is ExpertiseTechnicianDistanceEntity ? entity.distance : null,
-              unit: entity is ExpertiseTechnicianDistanceEntity ? entity.unit : null,
+              entity: tech,
+              distance: distance,
+              unit: unit,
               isFavorite: null,
-              onDetailPressed: () {
-                onItemPressed?.call(entity is ExpertiseTechnicianDistanceEntity ? entity.technician : entity);
-              },
+              onDetailPressed: () => onItemPressed?.call(routeId),
+              onSelectedPressed: (_) => onItemPressed?.call(routeId),
               isSelected: false,
             );
           },

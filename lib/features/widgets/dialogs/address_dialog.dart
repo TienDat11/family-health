@@ -13,13 +13,23 @@ class AddressDialog extends BaseDialog {
   final AddressType type;
   final String? provinceName;
   final String? districtName;
-
+  final String? selectedProvinceName;
+  final String? selectedDistrictName;
+  final String? selectedWardName;
+  final String? fullAddressText;
+  bool _autoProvinceDone = false;
+  bool _autoDistrictDone = false;
+  bool _autoWardDone = false;
   AddressDialogDelegate? delegate;
 
   AddressDialog({
     required this.type,
     this.provinceName,
     this.districtName,
+    this.selectedProvinceName,
+    this.selectedDistrictName,
+    this.selectedWardName,
+    this.fullAddressText,
   }) {
     _bloc = featureLocator.get<AddressBloc>();
     if (type == AddressType.province) {
@@ -50,9 +60,7 @@ class AddressDialog extends BaseDialog {
             ),
             const Spacer(),
             GestureDetector(
-              onTap: () {
-                context.router.popForced();
-              },
+              onTap: () => context.router.popForced(),
               child: SvgPicture.asset(UISvgs.closeSvg),
             ),
           ],
@@ -72,9 +80,7 @@ class AddressDialog extends BaseDialog {
           child: Column(
             children: [
               Container(
-                decoration: BoxDecoration(
-                  color: UIColors.gray200,
-                ),
+                decoration: BoxDecoration(color: UIColors.gray200),
                 padding: EdgeInsets.all(UISizes.square.r16),
                 child: UISearchTextField(
                   onChanged: (newVal) {
@@ -90,24 +96,18 @@ class AddressDialog extends BaseDialog {
               ),
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: UISizes.square.r16,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
                   child: BlocSelector<AddressBloc, AddressState, bool>(
                     selector: (state) => state.isInitialLoading,
                     builder: (ctx, isInitialLoading) {
                       if (isInitialLoading) {
                         return ListView.separated(
                           padding: EdgeInsets.zero,
-                          itemBuilder: (_, idx) {
-                            return LoadingSkeleton(
+                          itemBuilder: (_, __) => LoadingSkeleton(
                               height: UISizes.height.h22,
-                              width: double.maxFinite,
-                            );
-                          },
-                          separatorBuilder: (_, __) {
-                            return SizedBox(height: UISizes.height.h16);
-                          },
+                              width: double.maxFinite),
+                          separatorBuilder: (_, __) =>
+                              SizedBox(height: UISizes.height.h16),
                           itemCount: 30,
                         );
                       }
@@ -115,23 +115,38 @@ class AddressDialog extends BaseDialog {
                       if (type == AddressType.province) {
                         final provinces =
                             ctx.select<AddressBloc, List<ProvinceModel>>(
-                          (b) => b.state.searchProvinces,
-                        );
+                                (b) => b.state.searchProvinces);
                         final selected =
                             ctx.select<AddressBloc, ProvinceModel?>(
-                          (b) => b.state.provinceSelected,
-                        );
+                                (b) => b.state.provinceSelected);
+                        if (!_autoProvinceDone &&
+                            selected == null &&
+                            provinces.isNotEmpty) {
+                          final byDisplay = selectedProvinceName;
+                          final byFull = _extractFromFullAddress(
+                              fullAddressText, AddressType.province);
+                          final target = byDisplay?.trim().isNotEmpty == true
+                              ? byDisplay!
+                              : (byFull ?? '');
+                          if (target.isNotEmpty) {
+                            final best = _pickBest<ProvinceModel>(
+                                provinces, (p) => p.name, target);
+                            if (best != null) {
+                              _autoProvinceDone = true;
+                              _bloc.add(
+                                  ChangeAddressEvent.province(province: best));
+                            }
+                          }
+                        }
                         return ListView.separated(
                           padding: EdgeInsets.symmetric(
-                            vertical: UISizes.height.h16,
-                          ),
+                              vertical: UISizes.height.h16),
                           itemBuilder: (_, idx) {
-                            final entity = provinces.elementAt(idx);
+                            final entity = provinces[idx];
                             return Container(
                               padding: EdgeInsets.symmetric(
-                                vertical: UISizes.height.h16,
-                                horizontal: UISizes.width.w8,
-                              ),
+                                  vertical: UISizes.height.h16,
+                                  horizontal: UISizes.width.w8),
                               color: UIColors.white,
                               child: Row(
                                 children: [
@@ -142,22 +157,18 @@ class AddressDialog extends BaseDialog {
                                         _bloc.add(ClearAddressEvent.province());
                                       } else {
                                         _bloc.add(ChangeAddressEvent.province(
-                                          province: entity,
-                                        ));
+                                            province: entity));
                                       }
                                     },
                                   ),
                                   SizedBox(width: UISizes.width.w8),
-                                  UIText(
-                                    title: entity.name,
-                                  ),
+                                  UIText(title: entity.name),
                                 ],
                               ),
                             );
                           },
-                          separatorBuilder: (_, __) {
-                            return SizedBox(height: UISizes.height.h16);
-                          },
+                          separatorBuilder: (_, __) =>
+                              SizedBox(height: UISizes.height.h16),
                           itemCount: provinces.length,
                         );
                       }
@@ -165,23 +176,38 @@ class AddressDialog extends BaseDialog {
                       if (type == AddressType.district) {
                         final districts =
                             ctx.select<AddressBloc, List<DistrictModel>>(
-                          (b) => b.state.searchDistricts,
-                        );
+                                (b) => b.state.searchDistricts);
                         final selected =
                             ctx.select<AddressBloc, DistrictModel?>(
-                          (b) => b.state.districtSelected,
-                        );
+                                (b) => b.state.districtSelected);
+                        if (!_autoDistrictDone &&
+                            selected == null &&
+                            districts.isNotEmpty) {
+                          final byDisplay = selectedDistrictName;
+                          final byFull = _extractFromFullAddress(
+                              fullAddressText, AddressType.district);
+                          final target = byDisplay?.trim().isNotEmpty == true
+                              ? byDisplay!
+                              : (byFull ?? '');
+                          if (target.isNotEmpty) {
+                            final best = _pickBest<DistrictModel>(
+                                districts, (d) => d.name, target);
+                            if (best != null) {
+                              _autoDistrictDone = true;
+                              _bloc.add(
+                                  ChangeAddressEvent.district(district: best));
+                            }
+                          }
+                        }
                         return ListView.separated(
                           padding: EdgeInsets.symmetric(
-                            vertical: UISizes.height.h16,
-                          ),
+                              vertical: UISizes.height.h16),
                           itemBuilder: (_, idx) {
-                            final entity = districts.elementAt(idx);
+                            final entity = districts[idx];
                             return Container(
                               padding: EdgeInsets.symmetric(
-                                vertical: UISizes.height.h16,
-                                horizontal: UISizes.width.w8,
-                              ),
+                                  vertical: UISizes.height.h16,
+                                  horizontal: UISizes.width.w8),
                               color: UIColors.white,
                               child: Row(
                                 children: [
@@ -192,44 +218,54 @@ class AddressDialog extends BaseDialog {
                                         _bloc.add(ClearAddressEvent.district());
                                       } else {
                                         _bloc.add(ChangeAddressEvent.district(
-                                          district: entity,
-                                        ));
+                                            district: entity));
                                       }
                                     },
                                   ),
                                   SizedBox(width: UISizes.width.w8),
-                                  UIText(
-                                    title: entity.name,
-                                  ),
+                                  UIText(title: entity.name),
                                 ],
                               ),
                             );
                           },
-                          separatorBuilder: (_, __) {
-                            return SizedBox(height: UISizes.height.h16);
-                          },
+                          separatorBuilder: (_, __) =>
+                              SizedBox(height: UISizes.height.h16),
                           itemCount: districts.length,
                         );
                       }
 
                       if (type == AddressType.ward) {
                         final wards = ctx.select<AddressBloc, List<WardModel>>(
-                          (b) => b.state.searchWards,
-                        );
+                            (b) => b.state.searchWards);
                         final selected = ctx.select<AddressBloc, WardModel?>(
-                          (b) => b.state.wardSelected,
-                        );
+                            (b) => b.state.wardSelected);
+                        if (!_autoWardDone &&
+                            selected == null &&
+                            wards.isNotEmpty) {
+                          final byDisplay = selectedWardName;
+                          final byFull = _extractFromFullAddress(
+                              fullAddressText, AddressType.ward);
+                          final target = byDisplay?.trim().isNotEmpty == true
+                              ? byDisplay!
+                              : (byFull ?? '');
+                          if (target.isNotEmpty) {
+                            final best = _pickBest<WardModel>(
+                                wards, (w) => w.name, target);
+                            if (best != null) {
+                              _autoWardDone = true;
+                              _bloc.add(ChangeAddressEvent.ward(ward: best));
+                            }
+                          }
+                        }
                         return ListView.separated(
                           padding: EdgeInsets.symmetric(
-                            vertical: UISizes.height.h16,
-                          ),
+                              vertical: UISizes.height.h16),
                           itemBuilder: (_, idx) {
-                            final entity = wards.elementAt(idx);
+                            final entity = wards[idx];
                             return Container(
                               padding: EdgeInsets.symmetric(
-                                vertical: UISizes.height.h16,
-                                horizontal: UISizes.width.w8,
-                              ),
+                                  vertical: UISizes.height.h16,
+                                  horizontal: UISizes.width.w8),
                               color: UIColors.white,
                               child: Row(
                                 children: [
@@ -240,25 +276,22 @@ class AddressDialog extends BaseDialog {
                                         _bloc.add(ClearAddressEvent.ward());
                                       } else {
                                         _bloc.add(ChangeAddressEvent.ward(
-                                          ward: entity,
-                                        ));
+                                            ward: entity));
                                       }
                                     },
                                   ),
                                   SizedBox(width: UISizes.width.w8),
-                                  UIText(
-                                    title: entity.name,
-                                  ),
+                                  UIText(title: entity.name),
                                 ],
                               ),
                             );
                           },
-                          separatorBuilder: (_, __) {
-                            return SizedBox(height: UISizes.height.h16);
-                          },
+                          separatorBuilder: (_, __) =>
+                              SizedBox(height: UISizes.height.h16),
                           itemCount: wards.length,
                         );
                       }
+
                       return const SizedBox.shrink();
                     },
                   ),
@@ -281,10 +314,9 @@ class AddressDialog extends BaseDialog {
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(
-                    title: context.confirm,
-                    titleColor: UIColors.white,
-                    fontWeight: FontWeight.w500,
-                  ),
+                      title: context.confirm,
+                      titleColor: UIColors.white,
+                      fontWeight: FontWeight.w500),
                 ),
               ),
             ],
@@ -293,14 +325,99 @@ class AddressDialog extends BaseDialog {
       },
     );
   }
+
+  String? _extractFromFullAddress(String? full, AddressType t) {
+    if (full == null || full.trim().isEmpty) return null;
+    final parts = full.split(',').map((e) => e.trim()).toList();
+    if (parts.length < 3) return null;
+    switch (t) {
+      case AddressType.province:
+        return parts.last;
+      case AddressType.district:
+        return parts[parts.length - 2];
+      case AddressType.ward:
+        return parts[parts.length - 3];
+    }
+  }
+
+  T? _pickBest<T>(List<T> items, String Function(T) getName, String target) {
+    final normTarget = _norm(getNameLike(target));
+    double bestScore = 0;
+    T? best;
+    for (final it in items) {
+      final s = _score(_norm(getName(it)), normTarget);
+      if (s > bestScore) {
+        bestScore = s;
+        best = it;
+      }
+    }
+    return (bestScore >= 0.4) ? best : null;
+  }
+
+  String _norm(String s) {
+    s = _removeDiacritics(s).toLowerCase().trim();
+    for (final p in const [
+      'tinh ',
+      'thanh pho ',
+      'tp. ',
+      'tp ',
+      'quan ',
+      'huyen ',
+      'thi xa ',
+      'thi tran ',
+      'phuong ',
+      'xa '
+    ]) {
+      if (s.startsWith(p)) {
+        s = s.substring(p.length).trim();
+        break;
+      }
+    }
+    return s;
+  }
+
+  String getNameLike(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
+
+  double _score(String a, String b) {
+    if (a == b) return 1.0;
+    final at = _tokens(a);
+    final bt = _tokens(b);
+    if (at.isEmpty || bt.isEmpty) return 0.0;
+    final inter = at.intersection(bt).length.toDouble();
+    final uni = at.union(bt).length.toDouble();
+    var sc = inter / uni;
+    if (a.contains(b) || b.contains(a)) sc = (sc + 1.0) / 2.0;
+    return sc;
+  }
+
+  Set<String> _tokens(String s) {
+    final raw = s.split(RegExp(r'[^0-9a-zA-Z]+')).where((e) => e.isNotEmpty);
+    return raw.map((e) => e).toSet();
+  }
+
+  String _removeDiacritics(String str) {
+    const src =
+        'àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ'
+        'ÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ';
+    const dst =
+        'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyyd'
+        'AAAAAAAAAAAAAAAAAEEEEEEEEEEEIIIIIoooooooooooooooooUUUUUUUUUUUYYYYYĐ';
+    final map = <String, String>{};
+    for (var i = 0; i < src.length; i++) {
+      map[src[i]] = dst[i];
+    }
+    final sb = StringBuffer();
+    for (final ch in str.split('')) {
+      sb.write(map[ch] ?? ch);
+    }
+    return sb.toString();
+  }
 }
 
 class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
   final ProvinceRepository repository;
 
-  AddressBloc({
-    required this.repository,
-  }) : super(AddressState.initialize()) {
+  AddressBloc({required this.repository}) : super(AddressState.initialize()) {
     on<InitialAddressEvent>(_onInitialAddress);
     on<ClearAddressEvent>(_onClearAddress);
     on<ChangeAddressEvent>(_onChangeAddress);
@@ -310,9 +427,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
   }
 
   Future<void> _onSearchWard(
-    AddressSearchWard event,
-    Emitter<AddressState> emit,
-  ) async {
+      AddressSearchWard event, Emitter<AddressState> emit) async {
     emit(state.copyWith(
       searchWards: state.wards.where((e) {
         return e.name.contains(event.text) || e.codename.contains(event.text);
@@ -321,9 +436,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
   }
 
   Future<void> _onSearchDistrict(
-    AddressSearchDistrict event,
-    Emitter<AddressState> emit,
-  ) async {
+      AddressSearchDistrict event, Emitter<AddressState> emit) async {
     emit(state.copyWith(
       searchDistricts: state.districts.where((e) {
         return e.name.contains(event.text) || e.codename.contains(event.text);
@@ -332,9 +445,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
   }
 
   Future<void> _onSearchProvince(
-    AddressSearchProvince event,
-    Emitter<AddressState> emit,
-  ) async {
+      AddressSearchProvince event, Emitter<AddressState> emit) async {
     emit(state.copyWith(
       searchProvinces: state.provinces.where((e) {
         return e.name.contains(event.text) || e.codename.contains(event.text);
@@ -343,14 +454,7 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
   }
 
   Future<void> _onInitialAddress(
-    InitialAddressEvent event,
-    Emitter<AddressState> emit,
-  ) async {
-    LogUtils.methodIn(
-      message:
-          "event.provinceName: ${event.provinceName}, {${event.districtName}",
-    );
-
+      InitialAddressEvent event, Emitter<AddressState> emit) async {
     try {
       final response = await repository.getProvinces();
       emit(state.copyWith(
@@ -360,81 +464,54 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
       ));
 
       if (event.type == AddressType.district) {
-        final idx = state.provinces.indexWhere((e) {
-          return e.name == event.provinceName;
-        });
+        final idx =
+            state.provinces.indexWhere((e) => e.name == event.provinceName);
         if (idx == -1) {
           emit(state.copyWith(
-            districts: [],
-            searchDistricts: [],
-            isInitialLoading: false,
-          ));
+              districts: [], searchDistricts: [], isInitialLoading: false));
           return;
         }
-        final results = await repository.getDistricts(
-          provinceId: state.provinces[idx].id,
-        );
+        final results =
+            await repository.getDistricts(provinceId: state.provinces[idx].id);
         emit(state.copyWith(
-          districts: results,
-          searchDistricts: results,
-          isInitialLoading: false,
-        ));
+            districts: results,
+            searchDistricts: results,
+            isInitialLoading: false));
       } else if (event.type == AddressType.ward) {
-        final idx = state.provinces.indexWhere((e) {
-          return e.name == event.provinceName;
-        });
+        final idx =
+            state.provinces.indexWhere((e) => e.name == event.provinceName);
         if (idx == -1) {
           emit(state.copyWith(
-            districts: [],
-            searchDistricts: [],
-            isInitialLoading: false,
-          ));
+              districts: [], searchDistricts: [], isInitialLoading: false));
           return;
         }
-        final results = await repository.getDistricts(
-          provinceId: state.provinces[idx].id,
-        );
+        final results =
+            await repository.getDistricts(provinceId: state.provinces[idx].id);
         emit(state.copyWith(
-          districts: results,
-          searchDistricts: results,
-          isInitialLoading: false,
-        ));
-        final jdx = state.districts.indexWhere((e) {
-          return e.name == event.districtName;
-        });
-        LogUtils.d("jdx: $jdx");
+            districts: results,
+            searchDistricts: results,
+            isInitialLoading: false));
+        final jdx =
+            state.districts.indexWhere((e) => e.name == event.districtName);
         if (jdx == -1) {
-          emit(state.copyWith(
-            wards: [],
-            searchWards: [],
-            isInitialLoading: false,
-          ));
+          emit(state
+              .copyWith(wards: [], searchWards: [], isInitialLoading: false));
           return;
         }
-        LogUtils.d("state.districts[jdx].code: ${state.districts[jdx].code}");
         final wards = await repository.getWards(
           provinceId: state.provinces[idx].id,
           districtCode: state.districts[jdx].code,
         );
-        LogUtils.d("wards: ${wards.length}");
         emit(state.copyWith(
-          wards: wards,
-          searchWards: wards,
-          isInitialLoading: false,
-        ));
+            wards: wards, searchWards: wards, isInitialLoading: false));
       }
     } on Exception catch (e) {
       LogUtils.e(e.toString());
     }
-    LogUtils.methodOut();
   }
 
   Future<void> _onClearAddress(
-    ClearAddressEvent event,
-    Emitter<AddressState> emit,
-  ) async {
-    LogUtils.methodIn();
-
+      ClearAddressEvent event, Emitter<AddressState> emit) async {
     try {
       switch (event.type) {
         case AddressType.province:
@@ -450,15 +527,10 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
     } on Exception catch (e) {
       LogUtils.e(e.toString());
     }
-    LogUtils.methodOut();
   }
 
   Future<void> _onChangeAddress(
-    ChangeAddressEvent event,
-    Emitter<AddressState> emit,
-  ) async {
-    LogUtils.methodIn();
-
+      ChangeAddressEvent event, Emitter<AddressState> emit) async {
     try {
       switch (event.type) {
         case AddressType.province:
@@ -474,7 +546,6 @@ class AddressBloc extends BaseBloc<AddressEvent, AddressState> {
     } on Exception catch (e) {
       LogUtils.e(e.toString());
     }
-    LogUtils.methodOut();
   }
 }
 
@@ -523,25 +594,18 @@ class ClearAddressEvent extends AddressEvent {
 
 class InitialAddressEvent extends AddressEvent {
   final AddressType type;
-
   InitialAddressEvent.province()
       : type = AddressType.province,
         provinceName = null,
         districtName = null;
-
   final String? provinceName;
-
-  InitialAddressEvent.district({
-    required this.provinceName,
-  })  : type = AddressType.district,
+  InitialAddressEvent.district({required this.provinceName})
+      : type = AddressType.district,
         districtName = null;
-
   final String? districtName;
-
-  InitialAddressEvent.ward({
-    required this.provinceName,
-    required this.districtName,
-  }) : type = AddressType.ward;
+  InitialAddressEvent.ward(
+      {required this.provinceName, required this.districtName})
+      : type = AddressType.ward;
 }
 
 class AddressState extends BaseBlocState {
@@ -551,7 +615,6 @@ class AddressState extends BaseBlocState {
   final List<DistrictModel> searchDistricts;
   final List<WardModel> searchWards;
   final List<WardModel> wards;
-
   final ProvinceModel? provinceSelected;
   final DistrictModel? districtSelected;
   final WardModel? wardSelected;
