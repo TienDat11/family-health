@@ -215,6 +215,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelled": MessageLookupByLibrary.simpleMessage("Đã huỷ"),
         "cannotCombineWithOtherOffers": MessageLookupByLibrary.simpleMessage(
             "Không áp dụng đồng thời các yêu đãi khác"),
+        "cannotGetCurrentLocation":
+            MessageLookupByLibrary.simpleMessage("Bạn chưa bật định vị"),
         "cardAccountNumber":
             MessageLookupByLibrary.simpleMessage("Số tài khoản"),
         "cardHolderName":
@@ -1049,6 +1051,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "urgent": MessageLookupByLibrary.simpleMessage("Có việc gấp"),
         "usageTime": m37,
         "usageTimeFormatted": m38,
+        "useCurrentLocation":
+            MessageLookupByLibrary.simpleMessage("Sử dụng vị trí hiện tại"),
         "useMonthlyComboNormal60ForThisService":
             MessageLookupByLibrary.simpleMessage(
                 "Sử dụng Combo tháng Normal 60 để dùng cho dịch vụ này."),

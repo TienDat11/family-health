@@ -298,10 +298,13 @@ void setupDomainLocator() {
   domainLocator.registerFactory<GetDefaultAddressUseCase>(() {
     return GetDefaultAddressUseCase(
       fetchDefaultAddress: domainLocator(),
+    );
+  });
+  domainLocator.registerFactory<GetLocationAddressUseCase>(() {
+    return GetLocationAddressUseCase(
       locationServices: dataLocator(),
     );
   });
-
   domainLocator.registerFactory<FetchAddressByIdUseCase>(() {
     return FetchAddressByIdUseCase(
       repository: dataLocator(),
@@ -696,6 +699,6 @@ void setupDomainLocator() {
     () => TechnicianToggleReceiveTourUseCase(repository: dataLocator()),
   );
   domainLocator.registerLazySingleton<GetCommissionsUseCase>(
-        () => GetCommissionsUseCase(repository: dataLocator()),
+    () => GetCommissionsUseCase(repository: dataLocator()),
   );
 }

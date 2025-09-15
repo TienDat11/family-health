@@ -4,6 +4,7 @@ import 'package:glasses/data/requests/address_params.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/repositories/address_repository.dart';
 import 'package:glasses/services/location_services.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class FetchPaymentAddressUseCase extends UseCase<List<AddressEntity>> {
   final AddressRepository repository;
@@ -89,53 +90,60 @@ class CreateAddressUseCase extends UseCaseParams<AddressEntity, AddressParams> {
 
 class GetDefaultAddressUseCase extends UseCase<AddressEntity?> {
   final FetchDefaultAddressUseCase fetchDefaultAddress;
-  final LocationServices locationServices;
 
   GetDefaultAddressUseCase({
     required this.fetchDefaultAddress,
-    required this.locationServices,
   });
 
   @override
   Future<AddressEntity?> exec() async {
+    return await fetchDefaultAddress.exec();
+  }
+}
+
+class GetLocationAddressUseCase extends UseCase<AddressEntity?> {
+  final LocationServices locationServices;
+
+  GetLocationAddressUseCase({required this.locationServices});
+
+  @override
+  Future<AddressEntity?> exec() async {
     try {
-      final hasLocationPermission =
-          await locationServices.requestLocationPermission();
+      final granted = await locationServices.requestLocationPermission();
+      if (!granted) return null;
 
-      if (hasLocationPermission) {
-        final locationAddress = locationServices.getAddress();
+      final addr = await locationServices.getAddress();
+      if (addr == null) return null;
+      if (!_isVietnamAddress(addr)) return null;
 
-        if (locationAddress != null && _isVietnamAddress(locationAddress)) {
-          final parsedAddress = _parseLocationAddress(locationAddress);
-          if (parsedAddress != null) {
-            return AddressEntity(
-              id: 'location',
-              name: 'Current Location',
-              phone: '',
-              address: locationAddress,
-              isDefault: true,
-              province: parsedAddress['province'],
-              district: parsedAddress['district'],
-              ward: parsedAddress['ward'],
-              street: parsedAddress['street'],
-            );
-          }
-        }
-      }
+      final parsed = _parseLocationAddress(addr);
+      if (parsed == null) return null;
 
-      return await fetchDefaultAddress.exec();
+      return AddressEntity(
+        id: 'location',
+        name: 'Current Location',
+        phone: '',
+        address: addr,
+        isDefault: false,
+        province: parsed['province'],
+        district: parsed['district'],
+        ward: parsed['ward'],
+        street: parsed['street'],
+      );
     } catch (e) {
-      return await fetchDefaultAddress.exec();
+      LogUtils.e('GetLocationAddressUseCase: $e');
+      return null;
     }
   }
 
   bool _isVietnamAddress(String address) {
-    final vietnamKeywords = [
-      'Vietnam',
+    const keys = [
       'Việt Nam',
+      'Vietnam',
       'VN',
       'Hà Nội',
       'TP.HCM',
+      'Thành phố Hồ Chí Minh',
       'Ho Chi Minh',
       'Đà Nẵng',
       'Hải Phòng',
@@ -144,24 +152,71 @@ class GetDefaultAddressUseCase extends UseCase<AddressEntity?> {
       'Nha Trang',
       'Vũng Tàu'
     ];
-    return vietnamKeywords.any(
-        (keyword) => address.toLowerCase().contains(keyword.toLowerCase()));
+    final low = address.toLowerCase();
+    return keys.any((k) => low.contains(k.toLowerCase()));
   }
 
   Map<String, String>? _parseLocationAddress(String address) {
     try {
-      final parts = address.split(', ');
-      if (parts.length >= 3) {
-        return {
-          'street': parts[0],
-          'ward': parts[1],
-          'district': parts[2],
-          'province': parts.length > 3 ? parts[3] : parts[2],
-        };
-      }
-    } catch (e) {
+      final parts = address.split(',').map((e) => e.trim()).toList();
+      if (parts.length < 3) return null;
+
+      String province = _normalizeAdmin(parts.last);
+      String district = _normalizeAdmin(parts[parts.length - 2]);
+      String ward = _normalizeAdmin(parts[parts.length - 3]);
+
+      final streetParts = parts.sublist(0, parts.length - 3);
+      final street = streetParts.join(', ').trim();
+
+      return {
+        'province': province,
+        'district': district,
+        'ward': ward,
+        'street': street,
+      };
+    } catch (_) {
       return null;
     }
-    return null;
+  }
+
+  static String _normalizeAdmin(String s) {
+    var x = _removeDiacritics(s).toLowerCase().trim();
+    for (final p in const [
+      'tinh ',
+      'thanh pho ',
+      'tp. ',
+      'tp ',
+      'quan ',
+      'huyen ',
+      'thi xa ',
+      'thi tran ',
+      'phuong ',
+      'xa '
+    ]) {
+      if (x.startsWith(p)) {
+        x = x.substring(p.length).trim();
+        break;
+      }
+    }
+    if (x.isEmpty) return s.trim();
+    return x[0].toUpperCase() + x.substring(1);
+  }
+
+  static String _removeDiacritics(String str) {
+    const src =
+        'àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ'
+        'ÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ';
+    const dst =
+        'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyyd'
+        'AAAAAAAAAAAAAAAAAEEEEEEEEEEEIIIIIoooooooooooooooooUUUUUUUUUUUYYYYYĐ';
+    final map = <String, String>{};
+    for (var i = 0; i < src.length; i++) {
+      map[src[i]] = dst[i];
+    }
+    final sb = StringBuffer();
+    for (final ch in str.split('')) {
+      sb.write(map[ch] ?? ch);
+    }
+    return sb.toString();
   }
 }

@@ -198,6 +198,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelled": MessageLookupByLibrary.simpleMessage("キャンセル済み"),
         "cannotCombineWithOtherOffers":
             MessageLookupByLibrary.simpleMessage("他のオファーと併用不可"),
+        "cannotGetCurrentLocation":
+            MessageLookupByLibrary.simpleMessage("Bạn chưa bật định vị"),
         "cardAccountNumber": MessageLookupByLibrary.simpleMessage("口座番号"),
         "cardHolderName": MessageLookupByLibrary.simpleMessage("カード名義人"),
         "cardNumber": MessageLookupByLibrary.simpleMessage("Card Number"),
@@ -927,6 +929,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "urgent": MessageLookupByLibrary.simpleMessage("緊急"),
         "usageTime": m37,
         "usageTimeFormatted": m38,
+        "useCurrentLocation":
+            MessageLookupByLibrary.simpleMessage("Sử dụng vị trí hiện tại"),
         "useMonthlyComboNormal60ForThisService":
             MessageLookupByLibrary.simpleMessage("このサービスに月額コンボ ノーマル60を使用"),
         "useNow": MessageLookupByLibrary.simpleMessage("今すぐ使用"),

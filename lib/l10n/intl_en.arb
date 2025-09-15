@@ -648,5 +648,7 @@
   "responseStatus": "Phản hồi",
   "alreadyResponded": "Đã phản hồi",
   "notYetResponded": "Chưa phản hồi",
-  "chooseTime": "Chọn thời gian"
+  "chooseTime": "Chọn thời gian",
+  "useCurrentLocation": "Sử dụng vị trí hiện tại",
+  "cannotGetCurrentLocation": "Bạn chưa bật định vị"
 }
