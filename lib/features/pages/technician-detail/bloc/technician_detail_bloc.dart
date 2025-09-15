@@ -34,6 +34,7 @@ class TechnicianDetailBloc
   }) : super(TechnicianDetailState.initial()) {
     on<InitialStaffDetailEvent>(_onInitialStaffDetail);
     on<OnPackageSelectedEvent>(_onPackageSelectedEvent);
+    on<ToggleFavoriteEvent>(_onToggleFavorite);
   }
 
   List<ServiceEntity> covertToPackages({

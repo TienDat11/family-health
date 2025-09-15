@@ -15,8 +15,7 @@ class ExpertiseTechnicianDistanceModel with _$ExpertiseTechnicianDistanceModel {
     @JsonKey(name: 'updatedAt') String? updatedAt,
     @JsonKey(name: "listServiceTypeTechnician")
     List<TechnicianServiceTypeModel>? technicianServices,
-    @JsonKey(name: 'unit') required String unit,
-    @JsonKey(name: 'distance') required double distance,
+    @JsonKey(name: 'distanceString') required String distanceString,
   }) = _ExpertiseTechnicianDistanceModel;
 
   factory ExpertiseTechnicianDistanceModel.fromJson(Map<String, dynamic> json) =>
@@ -36,8 +35,7 @@ extension ExpertiseTechnicianDistanceModelExtension on ExpertiseTechnicianDistan
       technician: technician.toListEntity(),
       updatedAt: updatedAtDateTime,
       createdAt: createdAtDateTime,
-      unit: unit,
-      distance: distance,
+      distanceString: distanceString,
     );
   }
 } 
