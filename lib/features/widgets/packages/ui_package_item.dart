@@ -122,8 +122,9 @@ class UIPackageItem extends StatelessWidget {
                               children: [
                                 UIText(
                                   title: context.vnd(MoneyUtils.getServiceMoney(
-                                    price: entity.packages.first.price,
-                                    discount: entity.packages.first.discount,
+                                    price: entity.packages.firstOrNull?.price,
+                                    discount:
+                                        entity.packages.firstOrNull?.discount,
                                   )),
                                   titleColor: UIColors.primaryColor,
                                   titleSize: UISizes.font.sp16,
@@ -132,7 +133,7 @@ class UIPackageItem extends StatelessWidget {
                                 SizedBox(width: UISizes.width.w8),
                                 UIText(
                                   title: context.vnd(MoneyUtils.getServiceMoney(
-                                    price: entity.packages.first.price,
+                                    price: entity.packages.firstOrNull?.price,
                                     discount: 0,
                                   )),
                                   titleColor: UIColors.discountPrice,

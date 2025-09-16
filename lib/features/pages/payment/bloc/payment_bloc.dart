@@ -79,11 +79,12 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       final AddressEntity? address = await fetchDefaultAddress.exec();
 
       List<ServiceEntity> services = await Future.wait([
-        ...cartEntities.map((e) {
+        ...cartEntities.where((e) => e.type == CartType.package).map((e) {
           fetchPackageItem.setParams(e.id);
           return fetchPackageItem.exec();
         }),
       ]);
+
       Map<String, List<VoucherEntity>> voucherMap = Map.fromEntries(
         services.map((service) {
           return MapEntry(
@@ -92,6 +93,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
           );
         }),
       );
+
       emit(state.copyWith(
         address: address,
         voucherMap: voucherMap,

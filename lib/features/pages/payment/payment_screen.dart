@@ -11,15 +11,12 @@ import 'package:glasses/features/pages/payment/widgets/payment_detail_method_wid
 import 'package:glasses/features/pages/payment/widgets/payment_detail_price_widget.dart';
 import 'package:glasses/features/pages/payment/widgets/payment_note_widget.dart';
 import 'package:glasses/features/pages/payment/widgets/payment_package_item_list.dart';
-import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
-import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/widgets/buttons/buttons.dart';
 
 @RoutePage()
 class PaymentScreen extends StatefulWidget {

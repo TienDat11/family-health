@@ -151,24 +151,27 @@ class PaymentPackageItemList extends StatelessWidget
                 cartItem: entity.items.firstOrNull,
               ),
               SizedBox(height: UISizes.square.r12),
-              UIOutlinedButton(
-                onPressed: () {
-                  PaymentVoucherDialog(entity: entity)
-                    ..initialize(context: context)
-                    ..delegate = this
-                    ..show();
-                },
-                style: OutlinedButton.styleFrom(
-                  fixedSize: Size(double.infinity, UISizes.height.h40),
-                ).merge(AppButtonStyle.primaryOutlineButtonStyle),
-                isFullWidth: false,
-                child: UIText(
-                  title: context.selectPromotion,
-                  titleColor: UIColors.primary,
-                  titleSize: UISizes.font.sp12,
-                  fontWeight: FontWeight.w500,
+              if (voucherMap[entity.id] == null) ...[
+                UIOutlinedButton(
+                  onPressed: () {
+                    PaymentVoucherDialog(entity: entity)
+                      ..initialize(context: context)
+                      ..packageVouchers = packageVoucherMap[entity.id] ?? []
+                      ..delegate = this
+                      ..show();
+                  },
+                  style: OutlinedButton.styleFrom(
+                    fixedSize: Size(double.infinity, UISizes.height.h40),
+                  ).merge(AppButtonStyle.primaryOutlineButtonStyle),
+                  isFullWidth: false,
+                  child: UIText(
+                    title: context.selectPromotion,
+                    titleColor: UIColors.primary,
+                    titleSize: UISizes.font.sp12,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              ),
+              ],
               if (voucherMap[entity.id] != null) ...[
                 PaymentUsedVoucher(
                   entity: voucherMap[entity.id]!,

@@ -28,7 +28,7 @@ class PaymentVoucherDialog extends BaseDialog {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             UIText(
-              title: context.voucherText(context.voucher),
+              title: entity.title.toUpperCase(),
               titleSize: UISizes.font.sp16,
               fontWeight: FontWeight.w600,
               titleColor: UIColors.text,
@@ -95,50 +95,52 @@ class PaymentVoucherDialog extends BaseDialog {
         return FlexibleScrollView(
           child: Column(
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: UISizes.width.w16,
-                  vertical: UISizes.height.h12,
+              if (_packageVouchers.isNotEmpty) ...[
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: UISizes.width.w16,
+                    vertical: UISizes.height.h12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: UIColors.lightBlue50,
+                  ),
+                  child: Row(
+                    children: [
+                      UIText(
+                        title: "MÃ GIẢM GIÁ CỦA GÓI",
+                        titleColor: UIColors.text,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ],
+                  ),
                 ),
-                decoration: BoxDecoration(
-                  color: UIColors.lightBlue50,
+                ListView.separated(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: UISizes.width.w16,
+                    vertical: UISizes.square.r16,
+                  ),
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (_, idx) {
+                    return VoucherChoosenItem.lucky(
+                      onChoose: () {
+                        context.router.popForced();
+                        delegate?.onChoose(
+                          entity,
+                          _packageVouchers.elementAt(idx),
+                        );
+                      },
+                      onDetailInfo: onDetailInfo,
+                      voucherEntity: _packageVouchers.elementAt(idx),
+                    );
+                  },
+                  separatorBuilder: (_, __) {
+                    return SizedBox(height: UISizes.square.r16);
+                  },
+                  itemCount: _packageVouchers.length,
                 ),
-                child: Row(
-                  children: [
-                    UIText(
-                      title: "MÃ GIẢM GIÁ CỦA TÔI",
-                      titleColor: UIColors.text,
-                      titleSize: UISizes.font.sp14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ],
-                ),
-              ),
-              ListView.separated(
-                padding: EdgeInsets.symmetric(
-                  horizontal: UISizes.width.w16,
-                  vertical: UISizes.square.r16,
-                ),
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (_, idx) {
-                  return VoucherChoosenItem.lucky(
-                    onChoose: () {
-                      context.router.popForced();
-                      delegate?.onChoose(
-                        entity,
-                        _packageVouchers.elementAt(idx),
-                      );
-                    },
-                    onDetailInfo: onDetailInfo,
-                    voucherEntity: _packageVouchers.elementAt(idx),
-                  );
-                },
-                separatorBuilder: (_, __) {
-                  return SizedBox(height: UISizes.square.r16);
-                },
-                itemCount: _packageVouchers.length,
-              ),
+              ],
               Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: UISizes.width.w16,
