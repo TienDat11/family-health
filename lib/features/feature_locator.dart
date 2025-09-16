@@ -50,6 +50,7 @@ import 'package:glasses/features/pages/usertype/bloc/user_type_bloc.dart';
 import 'package:glasses/features/pages/vouchers/bloc/voucher_list_bloc.dart';
 import 'package:glasses/features/pages/wallet/bloc/family_wallet_bloc.dart';
 import 'package:glasses/features/techpages/complains/bloc/technician_complain_bloc.dart';
+import 'package:glasses/features/techpages/realtime/realtime_bloc.dart';
 import 'package:glasses/features/techpages/review_details/bloc/technician_review_detail_bloc.dart';
 import 'package:glasses/features/techpages/reviews/bloc/technician_review_management_bloc.dart';
 import 'package:glasses/features/techpages/service-registration/bloc/service_registration_bloc.dart';
@@ -396,6 +397,7 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<ExpertiseTechnicianListBloc>(
     () => ExpertiseTechnicianListBloc(
       fetchExpertiseTechnicians: domainLocator(),
+      fetchFavouriteTechnicianUseCase: domainLocator(),
     ),
   );
 
@@ -634,5 +636,9 @@ void setupFeatureLocator() {
       fetchUserLuckyNumbers: domainLocator(),
       fetchFaq: domainLocator(),
     ),
+  );
+
+  featureLocator.registerFactory<RealtimeBloc>(
+    () => RealtimeBloc(),
   );
 }

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/enums/user_type.dart';
@@ -12,8 +13,14 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/techpages/realtime/realtime_bloc.dart';
+import 'package:glasses/features/widgets/buttons/app_button_style.dart';
+import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/features/widgets/labels/ui_rich_text.dart';
+import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/services/realtime_notification_service.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 mixin DialogLoginMixin {
@@ -30,6 +37,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
   late CartBloc _cartBloc;
+  late RealtimeBloc _realtimeBloc;
   late FhWalletBloc _fhWalletBloc;
   late StorageRepository _storage;
   late UserType _userType;
@@ -39,6 +47,7 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
   void initState() {
     localStorage = featureLocator.get<StorageRepository>();
     _cartBloc = featureLocator.get<CartBloc>();
+    _realtimeBloc = featureLocator.get<RealtimeBloc>();
     _fhWalletBloc = featureLocator.get<FhWalletBloc>();
     _storage = dataLocator.get<StorageRepository>();
     super.initState();
@@ -48,6 +57,17 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
         _cartBloc.add(InitializeCartEvent());
       });
     }
+    final String? profileId = _storage.getProfileId();
+    if (profileId != null) {
+      RealtimeNotificationService().setUserId(profileId);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      RealtimeNotificationService().startListening(() async {
+        final List<String> orderIds =
+            await RealtimeNotificationService().getCreatedNotifications();
+        _realtimeBloc.add(RealtimeOrderEvent(orderIds: orderIds));
+      });
+    });
   }
 
   final List<PageRouteInfo<dynamic>> authRoutes = [
@@ -69,9 +89,57 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
   Widget build(BuildContext context) {
     LogUtils.d("_userType: $_userType");
     if (_userType == UserType.technician) {
-      return BaseView(
+      return BaseView.bloc(
+        bloc: _realtimeBloc,
         body: AutoTabsScaffold(
           routes: technicianRoutes,
+          floatingActionButtonBuilder: (_, __) {
+            return BlocBuilder<RealtimeBloc, RealtimeState>(
+              builder: (_, state) {
+                if (state.orderIds.isEmpty) {
+                  return const SizedBox.shrink();
+                }
+                return Container(
+                  padding: EdgeInsets.all(UISizes.square.r16),
+                  decoration: BoxDecoration(
+                    color: UIColors.white,
+                    borderRadius: BorderRadius.circular(UISizes.square.r8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: UIColors.black.withOpacity(0.20),
+                        blurRadius: UISizes.square.r12,
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      UIRichText(
+                        title:
+                            "Bạn đang có *${state.orderIds.length} đơn hàng* đang chờ!",
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.text,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(height: UISizes.height.h8),
+                      UIFullFillButton(
+                        isEnabled: true,
+                        onPressed: () {},
+                        isFullWidth: false,
+                        style: AppButtonStyle.fulfillPrimaryButtonStyle,
+                        child: UIText(
+                          title: "Xem ngay!",
+                          titleColor: UIColors.white,
+                          titleSize: UISizes.font.sp12,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      )
+                    ],
+                  ),
+                );
+              },
+            );
+          },
           bottomNavigationBuilder: (context, tabRouter) {
             return BottomNavigationBar(
               backgroundColor: UIColors.white,
@@ -194,5 +262,11 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
     SkipDialog()
       ..initialize(context: context)
       ..show();
+  }
+
+  @override
+  void dispose() {
+    RealtimeNotificationService().stopListening();
+    super.dispose();
   }
 }

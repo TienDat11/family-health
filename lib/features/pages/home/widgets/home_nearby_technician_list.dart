@@ -120,10 +120,8 @@ class HomeNearbyTechnicianList extends StatelessWidget {
                     ? raw.technician
                     : raw as TechnicianEntity;
 
-            final double? distance =
-                raw is ExpertiseTechnicianDistanceEntity ? raw.distance : null;
-            final String? unit =
-                raw is ExpertiseTechnicianDistanceEntity ? raw.unit : null;
+            final String? distanceString =
+                raw is ExpertiseTechnicianDistanceEntity ? raw.distanceString : null;
             final String routeId =
                 raw is ExpertiseTechnicianDistanceEntity ? raw.id : tech.id;
 
@@ -136,8 +134,7 @@ class HomeNearbyTechnicianList extends StatelessWidget {
               width: UISizes.width.w174,
               child: UITechnicianHalfItem(
                 entity: tech,
-                distance: distance,
-                unit: unit,
+                distanceString: distanceString,
                 isFavorite: isFavorite,
                 onDetailPressed: () => onItemPressed?.call(routeId),
                 onSelectedPressed: (_) => onItemPressed?.call(routeId),

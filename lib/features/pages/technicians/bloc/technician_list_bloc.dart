@@ -4,10 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
-import 'package:glasses/domain/entities/expertise_technician_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
+import 'package:glasses/domain/entities/favourites_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
+import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:geolocator/geolocator.dart';
@@ -18,14 +19,75 @@ part 'technician_list_state.dart';
 class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
     ExpertiseTechnicianListState> {
   final GetTechnicianListWithDistanceUseCase fetchExpertiseTechnicians;
+  final FetchFavouriteTechnicianUseCase fetchFavouriteTechnicianUseCase;
 
   ExpertiseTechnicianListBloc({
     required this.fetchExpertiseTechnicians,
+    required this.fetchFavouriteTechnicianUseCase,
   }) : super(ExpertiseTechnicianListState.initial()) {
     on<InitialExpertiseTechnicianListEvent>(_onInitialExpertiseList);
     on<RefreshExpertiseTechnicianListEvent>(_onRefreshExpertiseList);
     on<TabChangedEvent>(_onTabChanged);
     on<SearchExpertiseTechnicianEvent>(_onSearchExpertiseList);
+  }
+
+  Future<(double?, double?)> _getCurrentLatLon() async {
+    double? currentLat;
+    double? currentLon;
+    final locationService = LocationServices();
+    final hasPermission = await locationService.requestLocationPermission();
+    if (hasPermission) {
+      final position = await Geolocator.getCurrentPosition();
+      currentLat = position.latitude;
+      currentLon = position.longitude;
+    }
+    return (currentLat, currentLon);
+  }
+
+  Set<String> _buildFavouriteIdSet(List<FavouriteEntity> favourites) {
+    final ids = favourites
+        .where((f) => f.isFavourite && f.expertiseTechnicianId != null)
+        .map((f) => f.expertiseTechnicianId!.id)
+        .where((id) => id.isNotEmpty)
+        .toSet();
+    LogUtils.d("Favourite expertise IDs => $ids");
+    return ids;
+  }
+
+  Future<
+      ({
+        List<ExpertiseTechnicianDistanceEntity> technicians,
+        Set<String> favouriteExpertiseIds,
+        String? address,
+      })> _loadData({String? search}) async {
+    LogUtils.methodIn();
+    try {
+      final (lat, lon) = await _getCurrentLatLon();
+      final locationService = LocationServices();
+      final address = locationService.getAddress();
+
+      final technicians = await fetchExpertiseTechnicians.exec(
+        currentLat: lat,
+        currentLon: lon,
+        search: (search?.isEmpty ?? true) ? null : search,
+      );
+
+      List<FavouriteEntity> favourites = [];
+      try {
+        favourites = await fetchFavouriteTechnicianUseCase.exec();
+      } catch (e) {
+        LogUtils.e("fetchFavouriteTechnicianUseCase error: $e");
+      }
+      final favIds = _buildFavouriteIdSet(favourites);
+
+      return (
+        technicians: technicians,
+        favouriteExpertiseIds: favIds,
+        address: address
+      );
+    } finally {
+      LogUtils.methodOut();
+    }
   }
 
   FutureOr<void> _onInitialExpertiseList(
@@ -34,29 +96,16 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
   ) async {
     LogUtils.methodIn();
     try {
-      double? currentLat;
-      double? currentLon;
-      final locationService = LocationServices();
-      final hasPermission = await locationService.requestLocationPermission();
-      if (hasPermission) {
-        final position = await Geolocator.getCurrentPosition();
-        currentLat = position.latitude;
-        currentLon = position.longitude;
-      }
-      final technicians = await fetchExpertiseTechnicians.exec(
-        currentLat: currentLat,
-        currentLon: currentLon,
-      );
-      final address = locationService.getAddress();
-      LogUtils.e("address::: $address");
+      final data = await _loadData();
       emit(state.copyWith(
         isInitialLoading: false,
-        technicians: technicians,
-        address: address,
+        technicians: data.technicians,
+        favouriteExpertiseIds: data.favouriteExpertiseIds,
+        address: data.address,
       ));
     } catch (e) {
-      emit(state.copyWith(isInitialLoading: false));
       LogUtils.e(e.toString());
+      emit(state.copyWith(isInitialLoading: false));
     }
     LogUtils.methodOut();
   }
@@ -67,20 +116,12 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
   ) async {
     LogUtils.methodIn();
     try {
-      double? currentLat;
-      double? currentLon;
-      final locationService = LocationServices();
-      final hasPermission = await locationService.requestLocationPermission();
-      if (hasPermission) {
-        final position = await Geolocator.getCurrentPosition();
-        currentLat = position.latitude;
-        currentLon = position.longitude;
-      }
-      final technicians = await fetchExpertiseTechnicians.exec(
-        currentLat: currentLat,
-        currentLon: currentLon,
-      );
-      emit(state.copyWith(technicians: technicians));
+      final data = await _loadData(search: state.search);
+      emit(state.copyWith(
+        technicians: data.technicians,
+        favouriteExpertiseIds: data.favouriteExpertiseIds,
+        address: data.address ?? state.address,
+      ));
     } catch (e) {
       LogUtils.e(e.toString());
     }
@@ -91,7 +132,7 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
     TabChangedEvent event,
     Emitter<ExpertiseTechnicianListState> emit,
   ) {
-    emit(state.copyWith(tabSelected: event.newValue, search: null));
+    emit(state.copyWith(tabSelected: event.newValue));
   }
 
   FutureOr<void> _onSearchExpertiseList(
@@ -102,23 +143,12 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
     try {
       emit(state.copyWith(isLoading: true, search: event.search));
 
-      double? currentLat;
-      double? currentLon;
-      final locationService = LocationServices();
-      final hasPermission = await locationService.requestLocationPermission();
-      if (hasPermission) {
-        final position = await Geolocator.getCurrentPosition();
-        currentLat = position.latitude;
-        currentLon = position.longitude;
-      }
-
-      final technicians = await fetchExpertiseTechnicians.exec(
-        currentLat: currentLat,
-        currentLon: currentLon,
-        search: event.search,
-      );
-
-      emit(state.copyWith(technicians: technicians));
+      final data = await _loadData(search: event.search);
+      emit(state.copyWith(
+        technicians: data.technicians,
+        favouriteExpertiseIds: data.favouriteExpertiseIds,
+        address: data.address ?? state.address,
+      ));
     } catch (e) {
       LogUtils.e(e.toString());
     } finally {

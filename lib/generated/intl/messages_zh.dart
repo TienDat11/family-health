@@ -190,6 +190,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelled": MessageLookupByLibrary.simpleMessage("投诉"),
         "cannotCombineWithOtherOffers":
             MessageLookupByLibrary.simpleMessage("不能与其他优惠叠加使用"),
+        "cannotGetCurrentLocation":
+            MessageLookupByLibrary.simpleMessage("Bạn chưa bật định vị"),
         "cardAccountNumber": MessageLookupByLibrary.simpleMessage("账户号码"),
         "cardHolderName": MessageLookupByLibrary.simpleMessage("持卡人姓名"),
         "cardNumber": MessageLookupByLibrary.simpleMessage("卡号"),
@@ -879,6 +881,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "urgent": MessageLookupByLibrary.simpleMessage("紧急"),
         "usageTime": m37,
         "usageTimeFormatted": m38,
+        "useCurrentLocation":
+            MessageLookupByLibrary.simpleMessage("Sử dụng vị trí hiện tại"),
         "useMonthlyComboNormal60ForThisService":
             MessageLookupByLibrary.simpleMessage("使用每月套餐 Normal 60 进行此服务。"),
         "useNow": MessageLookupByLibrary.simpleMessage("立即使用"),

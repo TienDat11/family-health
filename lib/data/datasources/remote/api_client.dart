@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:glasses/application.dart';
+import 'package:glasses/data/datasources/remote/api_interceptor.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
@@ -11,6 +13,8 @@ class ApiClient {
   ApiClient({required this.storage}) {
     _dio = Dio();
     _settingDefaultHeaders();
+    // add the interceptor here:
+    _dio.interceptors.add(ApiInterceptor());
   }
 
   void _settingDefaultHeaders() {
