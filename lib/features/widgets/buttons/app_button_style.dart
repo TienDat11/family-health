@@ -54,6 +54,19 @@ class AppButtonStyle {
     );
   }
 
+  static ButtonStyle get fulfillPrimaryButtonStyle {
+    return ElevatedButton.styleFrom(
+      backgroundColor: UIColors.primary,
+      padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(UISizes.square.r12),
+      ),
+      fixedSize: Size(double.infinity, UISizes.height.h1),
+      elevation: 0,
+      shadowColor: Colors.transparent,
+    );
+  }
+
   static ButtonStyle get outlinedButtonStyle {
     return OutlinedButton.styleFrom(
       padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
