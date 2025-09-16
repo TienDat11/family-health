@@ -56,4 +56,5 @@ class UIImages {
   static const String washingMachine = "assets/images/washing_machine.png";
   static const String gift = "assets/images/gift.png";
   static const String tivi = "assets/images/tivi.png";
+  static const String oops = "assets/images/oops.png";
 }

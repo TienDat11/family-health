@@ -11,6 +11,7 @@ class AppRouter extends RootStackRouter {
   List<AutoRoute> get routes {
     return [
       AutoRoute(page: SplashRoute.page, path: '/'),
+      AutoRoute(page: OopsRoute.page, path: '/oops'),
       AutoRoute(page: SignInRoute.page, path: '/sign-in'),
       AutoRoute(page: UserTypeRoute.page, path: '/user-type'),
       AutoRoute(page: SignUpRoute.page, path: '/sign-up'),

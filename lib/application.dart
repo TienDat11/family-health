@@ -17,15 +17,24 @@ abstract class INavigationService {
 }
 
 class AppNavigationService implements INavigationService {
-  final AppRouter _appRouter;
-  
-  AppNavigationService(this._appRouter);
+  AppNavigationService._();
+
+  static final AppNavigationService instance = AppNavigationService._();
+
+  late AppRouter _appRouter;
+
+  void init(AppRouter router) {
+    _appRouter = router;
+  }
 
   @override
   void navigateToRoute(String route) {
     switch (route) {
       case '/notification':
         _appRouter.push(const NotificationRoute());
+        break;
+      case '/oops':
+        _appRouter.push(const OopsRoute());
         break;
       case '/technician-notification':
         _appRouter.push(const TechnicianNotificationRoute());
@@ -62,8 +71,9 @@ class _GlassesApplicationState extends State<GlassesApplication> {
   }
 
   void _setupNotificationNavigation() {
-    _navigationService = AppNavigationService(_appRouter);
-    NotificationService.setNavigationCallback(_navigationService.navigateToRoute);
+    AppNavigationService.instance.init(_appRouter);
+    NotificationService.setNavigationCallback(
+        AppNavigationService.instance.navigateToRoute);
   }
 
   @override

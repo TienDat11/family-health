@@ -14,6 +14,7 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/services/realtime_notification_service.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 mixin DialogLoginMixin {
@@ -48,6 +49,11 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
         _cartBloc.add(InitializeCartEvent());
       });
     }
+    final String? profileId = _storage.getProfileId();
+    if (profileId != null) {
+      RealtimeNotificationService().setUserId(profileId);
+    }
+    RealtimeNotificationService().startListening();
   }
 
   final List<PageRouteInfo<dynamic>> authRoutes = [
@@ -194,5 +200,11 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
     SkipDialog()
       ..initialize(context: context)
       ..show();
+  }
+
+  @override
+  void dispose() {
+    RealtimeNotificationService().stopListening();
+    super.dispose();
   }
 }
