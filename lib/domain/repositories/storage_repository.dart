@@ -6,10 +6,12 @@ abstract class StorageRepository {
   String? getRefreshToken();
   String? getProfileId();
   int getNumOfJobs();
+  bool getIsTechnicianOff();
   void setProfileId(String profileId);
   void setNumOfJobs(int? numOfJobs);
   void setAccessToken(String accessToken);
   void setRefreshToken(String refreshToken);
+  void setIsTechnicianOff(bool isTechnicianOff);
   void clearProfileId();
   void clearAccessToken();
   void clearRefreshToken();

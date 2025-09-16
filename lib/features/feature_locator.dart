@@ -111,10 +111,13 @@ void setupFeatureLocator() {
 
   featureLocator.registerCachedFactory<TechnicianHomeBloc>(
     () => TechnicianHomeBloc(
-        fetchOrders: domainLocator(),
-        fetchProfile: domainLocator(),
-        fetchReferralCode: domainLocator(),
-        toggleReceiveTour: domainLocator()),
+      fetchOrders: domainLocator(),
+      fetchProfile: domainLocator(),
+      fetchReferralCode: domainLocator(),
+      toggleReceiveTour: domainLocator(),
+      storage: dataLocator(),
+      updateLocation: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<WalletCommissionBloc>(

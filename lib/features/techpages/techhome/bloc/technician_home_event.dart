@@ -8,3 +8,5 @@ class TechnicianToggleReceiveTourEvent extends TechnicianHomeEvent {
   final bool enable;
   TechnicianToggleReceiveTourEvent(this.enable);
 }
+
+class _ClearToastEvent extends TechnicianHomeEvent {}

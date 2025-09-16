@@ -15,6 +15,7 @@ import 'package:glasses/features/techpages/techhome/widgets/technician_receive_t
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 @RoutePage()
 class TechnicianHomeScreen extends StatefulWidget {
@@ -85,7 +86,11 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.all(UISizes.square.r16),
-              child: const TechnicianReceiveTourCard(),
+              child: BlocListener<TechnicianHomeBloc, TechnicianHomeState>(
+                listenWhen: (p, c) => p.toast != c.toast && c.toast != null,
+                listener: (ctx, s) => ToastUtils.show(ctx, message: s.toast!),
+                child: const TechnicianReceiveTourCard(),
+              ),
             ),
           ),
           SliverToBoxAdapter(
