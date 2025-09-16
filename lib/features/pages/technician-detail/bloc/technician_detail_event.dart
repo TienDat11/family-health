@@ -19,14 +19,5 @@ class ToggleExpandedEvent extends TechnicianDetailEvent {
 }
 
 class ToggleFavoriteEvent extends TechnicianDetailEvent {
-  final String technicianId;
-  final VoidCallback? onSuccess;
-  final VoidCallback? onFailure;
-
-  ToggleFavoriteEvent({
-    required this.technicianId,
-    this.onSuccess,
-    this.onFailure,
-  });
 }
 

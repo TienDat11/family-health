@@ -28,6 +28,7 @@ class TechnicianDetailInfoWidget extends StatefulWidget {
 class _TechnicianDetailInfoWidgetState
     extends State<TechnicianDetailInfoWidget> {
   int _initialPage = 0;
+
   @override
   void initState() {
     _initialPage = 0;
@@ -76,7 +77,7 @@ class _TechnicianDetailInfoWidgetState
                 ),
                 SizedBox(width: UISizes.width.w4),
                 UIText(
-                  title: "5.0".toString(),
+                  title: "5.0",
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w500,
                   titleColor: UIColors.text,
@@ -167,7 +168,7 @@ class _TechnicianDetailInfoWidgetState
 
               return Stack(
                 children: [
-                  if (technician.thumbnail.isNullOrEmpty) ...[
+                  if (technician.images.isEmpty) ...[
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(UISizes.square.r16),
@@ -179,7 +180,7 @@ class _TechnicianDetailInfoWidgetState
                       ),
                     ),
                   ],
-                  if (technician.thumbnail?.isNotEmpty == true) ...[
+                  if (technician.images.isNotEmpty) ...[
                     Column(
                       children: [
                         CarouselSlider.builder(
@@ -259,20 +260,21 @@ class _TechnicianDetailInfoWidgetState
                         ],
                       ),
                       padding: EdgeInsets.all(UISizes.square.r10),
-                      child: BlocSelector<TechnicianDetailBloc, TechnicianDetailState, bool>(
+                      child: BlocSelector<TechnicianDetailBloc,
+                          TechnicianDetailState, bool>(
                         selector: (state) => state.isFavorite,
                         builder: (context, isFavorite) {
                           return GestureDetector(
                             onTap: () {
-                              final technician = context.read<TechnicianDetailBloc>().state.technician;
-                              if (technician != null) {
-                                context.read<TechnicianDetailBloc>().add(
-                                  ToggleFavoriteEvent(technicianId: technician.id),
-                                );
-                              }
+                              final bloc = context.read<TechnicianDetailBloc>();
+                              final id = bloc.state.expertiseId;
+                              if (id == null || id.isEmpty) return;
+                              bloc.add(ToggleFavoriteEvent());
                             },
                             child: SvgPicture.asset(
-                              isFavorite ? UISvgs.activeHeartSvg : UISvgs.heartSvg,
+                              isFavorite
+                                  ? UISvgs.activeHeartSvg
+                                  : UISvgs.heartSvg,
                               height: UISizes.square.r24,
                               width: UISizes.square.r24,
                             ),
@@ -309,7 +311,7 @@ class _TechnicianDetailInfoWidgetState
               ),
               SizedBox(width: UISizes.width.w4),
               UIText(
-                title: "5.0".toString(),
+                title: "5.0",
                 titleSize: UISizes.font.sp14,
                 fontWeight: FontWeight.w500,
                 titleColor: UIColors.text,
