@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_database/firebase_database.dart';
+import 'package:flutter/foundation.dart';
 
 class RealtimeNotificationService {
   final FirebaseDatabase database = FirebaseDatabase.instance;
@@ -20,9 +21,27 @@ class RealtimeNotificationService {
     this.userId = userId;
   }
 
-  void startListening() {
+  void startListening(VoidCallback onNotification) {
     _notifySubscription?.cancel();
-    _notifySubscription = _notifyRef.onChildAdded.listen((event) async {});
+    _notifySubscription = _notifyRef.onChildAdded.listen((event) async {
+      onNotification.call();
+    });
+  }
+
+  Future<List<String>> getCreatedNotifications() async {
+    final ref = FirebaseDatabase.instance.ref('notifications/$userId');
+
+    final snapshot = await ref.orderByChild('status').equalTo('CREATED').get();
+
+    if (!snapshot.exists) return [];
+
+    return snapshot.children
+        .map((child) {
+          final data = child.value as Map?;
+          return data?['orderId'] as String? ?? '';
+        })
+        .where((id) => id.isNotEmpty)
+        .toList();
   }
 
   void stopListening() {
