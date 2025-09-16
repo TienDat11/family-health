@@ -5,12 +5,10 @@ class ExpertiseTechnicianListState extends BaseBlocState {
   final String? address;
   final List<ExpertiseTechnicianDistanceEntity> technicians;
   final String? search;
-
+  final Set<String> favouriteExpertiseIds;
   List<ExpertiseTechnicianDistanceEntity> get entities {
-    if (tabSelected == TechnicianMode.nearby) {
-      return technicians;
-    } else if (tabSelected == TechnicianMode.favorite) {
-      return technicians.where((e) => e.technician.isFavorite).toList();
+    if (tabSelected == TechnicianMode.favorite) {
+      return technicians.where((e) => favouriteExpertiseIds.contains(e.id)).toList();
     }
     return technicians;
   }
@@ -23,6 +21,7 @@ class ExpertiseTechnicianListState extends BaseBlocState {
     this.tabSelected = TechnicianMode.nearby,
     this.address,
     this.search,
+    this.favouriteExpertiseIds = const {},
   });
 
   factory ExpertiseTechnicianListState.initial() {
@@ -37,6 +36,7 @@ class ExpertiseTechnicianListState extends BaseBlocState {
     TechnicianMode? tabSelected,
     List<ExpertiseTechnicianDistanceEntity>? technicians,
     String? search,
+    Set<String>? favouriteExpertiseIds,
   }) {
     return ExpertiseTechnicianListState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -46,6 +46,7 @@ class ExpertiseTechnicianListState extends BaseBlocState {
       technicians: technicians ?? this.technicians,
       tabSelected: tabSelected ?? this.tabSelected,
       search: search ?? this.search,
+      favouriteExpertiseIds: favouriteExpertiseIds ?? this.favouriteExpertiseIds,
     );
   }
 }

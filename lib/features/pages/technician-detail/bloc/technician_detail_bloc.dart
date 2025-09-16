@@ -34,6 +34,7 @@ class TechnicianDetailBloc
   }) : super(TechnicianDetailState.initial()) {
     on<InitialStaffDetailEvent>(_onInitialStaffDetail);
     on<OnPackageSelectedEvent>(_onPackageSelectedEvent);
+    on<ToggleFavoriteEvent>(_onToggleFavorite);
   }
 
   List<ServiceEntity> covertToPackages({
@@ -89,6 +90,7 @@ class TechnicianDetailBloc
       final checkResult = await checkFavouriteTechnician.exec();
       emit(state.copyWith(
         technician: technician,
+        expertiseId: event.id,
         isInitialLoading: false,
         services: services,
         packages: packages,
@@ -123,12 +125,18 @@ class TechnicianDetailBloc
   ) async {
     LogUtils.methodIn();
     try {
+      final id = state.expertiseId;
+      if (id == null || id.isEmpty) {
+        LogUtils.e("Technician id is null/empty – cannot toggle favorite.");
+        return;
+      }
+
       if (state.isFavoritedInBackend) {
         emit(state.copyWith(isFavorite: false));
         return;
       }
 
-      technicianFavouriteSave.setParams(event.technicianId);
+      technicianFavouriteSave.setParams(id);
       await technicianFavouriteSave.exec();
       emit(state.copyWith(
         isFavorite: true,

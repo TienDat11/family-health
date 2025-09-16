@@ -9,6 +9,8 @@ class TechnicianDetailState extends BaseBlocState {
   final bool isFavorite;
   final bool isFavoritedInBackend;
 
+  final String? expertiseId;
+
   TechnicianDetailState({
     super.isInitialLoading,
     super.isLoading,
@@ -20,6 +22,7 @@ class TechnicianDetailState extends BaseBlocState {
     this.isFavorite = false,
     this.isFavoritedInBackend = false,
     this.isExpanded = false,
+    this.expertiseId, // NEW
   });
 
   factory TechnicianDetailState.initial() {
@@ -37,6 +40,7 @@ class TechnicianDetailState extends BaseBlocState {
     bool? isFavorite,
     bool? isFavoritedInBackend,
     bool? isExpanded,
+    String? expertiseId,
   }) {
     return TechnicianDetailState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -49,6 +53,7 @@ class TechnicianDetailState extends BaseBlocState {
       isFavorite: isFavorite ?? this.isFavorite,
       isFavoritedInBackend: isFavoritedInBackend ?? this.isFavoritedInBackend,
       isExpanded: isExpanded ?? this.isExpanded,
+      expertiseId: expertiseId ?? this.expertiseId,
     );
   }
 }

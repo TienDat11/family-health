@@ -8,9 +8,8 @@ class UITechnicianHalfItem extends StatelessWidget {
   final Border? border;
   final Border? selectedBorder;
   final bool isSelected;
-  final dynamic entity; // TechnicianEntity hoặc ExpertiseTechnicianDistanceEntity
-  final double? distance;
-  final String? unit;
+  final dynamic entity;
+  final String? distanceString;
   final bool? isFavorite;
 
   const UITechnicianHalfItem({
@@ -23,14 +22,12 @@ class UITechnicianHalfItem extends StatelessWidget {
     this.onAddFavorite,
     this.onDeleteFavorite,
     required this.entity,
-    this.distance,
-    this.unit,
+    this.distanceString,
     this.isFavorite,
   });
 
   @override
   Widget build(BuildContext context) {
-    // Lấy thông tin từ entity, fallback nếu null
     final String name = entity is TechnicianEntity
         ? (entity.name ?? '')
         : (entity.technician.name ?? '');
@@ -38,8 +35,6 @@ class UITechnicianHalfItem extends StatelessWidget {
         ? (entity.thumbnail ?? '')
         : (entity.technician.thumbnail ?? '');
     final bool favorite = isFavorite ?? (entity is TechnicianEntity ? (entity.isFavorite ?? false) : false);
-    final double? dist = distance ?? (entity is ExpertiseTechnicianDistanceEntity ? entity.distance : null);
-    final String? distUnit = unit ?? (entity is ExpertiseTechnicianDistanceEntity ? entity.unit : null);
 
     return GestureDetector(
       onTap: () {
@@ -140,11 +135,9 @@ class UITechnicianHalfItem extends StatelessWidget {
                       height: UISizes.square.r16,
                       width: UISizes.square.r16,
                     ),
-                    SizedBox(width: UISizes.width.w8),
+                    SizedBox(width: UISizes.width.w4),
                     UIText(
-                      title: (dist != null && distUnit != null)
-                          ? "${dist.toStringAsFixed(1)} $distUnit"
-                          : "",
+                      title: distanceString ?? "",
                       fontWeight: FontWeight.w500,
                       titleSize: UISizes.font.sp12,
                       titleColor: UIColors.text,

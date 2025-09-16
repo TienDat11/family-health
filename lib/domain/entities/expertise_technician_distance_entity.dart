@@ -5,15 +5,13 @@ class ExpertiseTechnicianDistanceEntity {
   final TechnicianEntity technician;
   final DateTime updatedAt;
   final DateTime createdAt;
-  final String unit;
-  final double distance;
+  final String distanceString;
 
   ExpertiseTechnicianDistanceEntity({
     required this.id,
     required this.technician,
     required this.updatedAt,
     required this.createdAt,
-    required this.unit,
-    required this.distance,
+    required this.distanceString,
   });
 } 

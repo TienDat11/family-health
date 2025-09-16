@@ -393,6 +393,7 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<ExpertiseTechnicianListBloc>(
     () => ExpertiseTechnicianListBloc(
       fetchExpertiseTechnicians: domainLocator(),
+      fetchFavouriteTechnicianUseCase: domainLocator(),
     ),
   );
 

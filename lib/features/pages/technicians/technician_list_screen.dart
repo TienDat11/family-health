@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:glasses/domain/entities/expertise_technician_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -76,9 +75,7 @@ class _ExpertiseTechnicianListScreenState
             selector: (state) => state.address,
             builder: (_, address) {
               if (address == null) {
-                return SizedBox(
-                  height: UISizes.height.h16,
-                );
+                return SizedBox(height: UISizes.height.h16);
               }
               return Container(
                 margin: EdgeInsets.symmetric(vertical: UISizes.height.h16),
@@ -125,9 +122,7 @@ class _ExpertiseTechnicianListScreenState
     );
   }
 
-  void _onTechnicianItemPressed(String routeId) {
-    context.router.push(
-      TechnicianDetailRoute(expertiseId: routeId),
-    );
+  void _onTechnicianItemPressed(String expertiseId) {
+    context.router.push(TechnicianDetailRoute(expertiseId: expertiseId));
   }
 }

@@ -71,8 +71,6 @@ class FavoriteTechnicianList extends StatelessWidget {
                 description: entity.technician.description,
                 isFavorite: true,
               ),
-              distance: null,
-              unit: null,
               isFavorite: true,
               onDetailPressed: () => onItemPressed?.call(entity),
               isSelected: false,
