@@ -13,6 +13,7 @@ class RefreshExpertiseTechnicianListEvent extends ExpertiseTechnicianListEvent {
 class TabChangedEvent extends ExpertiseTechnicianListEvent {
   final TechnicianMode newValue;
   TabChangedEvent({required this.newValue});
+
 }
 
 class SearchExpertiseTechnicianEvent extends ExpertiseTechnicianListEvent {
@@ -20,3 +21,5 @@ class SearchExpertiseTechnicianEvent extends ExpertiseTechnicianListEvent {
 
   SearchExpertiseTechnicianEvent({required this.search});
 }
+
+class RefreshTechnicianFavoritesScreenEvent extends ExpertiseTechnicianListEvent {}

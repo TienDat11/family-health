@@ -5,10 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/data/requests/service_combo_detail_rating_count_request.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/service_combo_detail_rating_count_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
+import 'package:glasses/domain/enums/favorite_type.dart';
 import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecase.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
@@ -106,6 +108,7 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
 
       monthComboFavouriteSave.setParams(event.comboId);
       await monthComboFavouriteSave.exec();
+      FavoriteEventBus.I.fire(type: FavouriteType.comboPackage);
       emit(state.copyWith(
         isFavorite: true,
         isFavoritedInBackend: true,

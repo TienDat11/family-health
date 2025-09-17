@@ -98,6 +98,8 @@ void setupFeatureLocator() {
       statelessCheckFavouritePackageUseCase: domainLocator(),
       statelessCheckFavouriteTechnicianUseCase: domainLocator(),
       getDefaultAddress: domainLocator(),
+      fetchFavouriteTechnicianUseCase: domainLocator(),
+      fetchFavouriteUserUseCase: domainLocator(),
     ),
   );
 
