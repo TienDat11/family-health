@@ -7,3 +7,8 @@ class RealtimeOrderEvent extends RealtimeEvent {
 
   RealtimeOrderEvent({required this.orderIds});
 }
+
+class RealtimeAcknowledgeEvent extends RealtimeEvent {
+  final List<String> acknowledgedIds;
+  RealtimeAcknowledgeEvent({required this.acknowledgedIds});
+}

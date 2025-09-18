@@ -2,8 +2,10 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
@@ -92,7 +94,6 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
   void onTechnicianFilterPressed() {
     TechnicianListFilterDialog()
       ..initialize(context: context)
-      // ..delegate = this
       ..show();
   }
 
@@ -153,6 +154,15 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
       penaltyMoney: penalty,
       onSuccess: () {
         _bloc.add(RefreshAllOrderListEvent());
+        final storage = dataLocator.get<StorageRepository>();
+        final tid = storage.getProfileId() ?? '';
+        if (tid.isNotEmpty) {
+          _bloc.add(TechnicianRealtimeSyncEvent(
+            technicianId: tid,
+            orderId: orderId,
+            status: 'REJECTED',
+          ));
+        }
         ToastUtils.show(
           context,
           title: "Cập nhật trạng thái đơn hàng thành công!",

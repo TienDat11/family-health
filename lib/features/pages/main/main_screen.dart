@@ -44,6 +44,8 @@ class _MainScreenState extends State<MainScreen>
   late UserType _userType;
   late final StorageRepository localStorage;
 
+  bool _isShowingNewOrdersDialog = false;
+
   @override
   void initState() {
     localStorage = featureLocator.get<StorageRepository>();
@@ -60,29 +62,30 @@ class _MainScreenState extends State<MainScreen>
     }
     final String? profileId = _storage.getProfileId();
     if (profileId != null) {
-      RealtimeNotificationService().setUserId(profileId);
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      RealtimeNotificationService().startListening(() async {
-        final List<String> orderIds =
-            await RealtimeNotificationService().getCreatedNotifications();
-        _realtimeBloc.add(RealtimeOrderEvent(orderIds: orderIds));
+      final rns = RealtimeNotificationService()..setUserId(profileId);
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        final ids = await rns.getCreatedNotifications();
+        _realtimeBloc.add(RealtimeOrderEvent(orderIds: ids));
       });
-    });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        rns.startListening(() async {
+          final ids = await rns.getCreatedNotifications();
+          _realtimeBloc.add(RealtimeOrderEvent(orderIds: ids));
+        });
+      });
+    }
   }
 
   final List<PageRouteInfo<dynamic>> authRoutes = [
     const HomeRoute(),
     ServiceListRoute(),
     const OrderRoute(),
-    // const ChatRoute(),
     const ProfileRoute()
   ];
 
   final List<PageRouteInfo<dynamic>> technicianRoutes = [
     const TechnicianHomeRoute(),
     const TechnicianOrderRoute(),
-    // const ChatRoute(),
     const ProfileRoute()
   ];
 
@@ -90,21 +93,26 @@ class _MainScreenState extends State<MainScreen>
   Widget build(BuildContext context) {
     LogUtils.d("_userType: $_userType");
     if (_userType == UserType.technician) {
-      return MultiBlocProvider(
-        providers: [
-          BlocProvider<RealtimeBloc>(
-            create: (_) => _realtimeBloc,
-          ),
-        ],
-        child: BaseView(
-          body: AutoTabsScaffold(
+      return BlocProvider<RealtimeBloc>.value(
+        value: _realtimeBloc,
+        child: BlocListener<RealtimeBloc, RealtimeState>(
+          listenWhen: (prev, curr) => prev.orderIds != curr.orderIds,
+          listener: (context, state) {
+            if (state.orderIds.isNotEmpty && !_isShowingNewOrdersDialog) {
+              _isShowingNewOrdersDialog = true;
+              TechnicianNewOrdersDialog.show(
+                context,
+                realtimeBloc: _realtimeBloc,
+                useRootNavigator: false,
+              ).whenComplete(() => _isShowingNewOrdersDialog = false);
+            }
+          },
+          child: AutoTabsScaffold(
             routes: technicianRoutes,
             floatingActionButtonBuilder: (_, __) {
               return BlocBuilder<RealtimeBloc, RealtimeState>(
                 builder: (_, state) {
-                  if (state.orderIds.isEmpty) {
-                    return const SizedBox.shrink();
-                  }
+                  if (state.orderIds.isEmpty) return const SizedBox.shrink();
                   return Container(
                     padding: EdgeInsets.all(UISizes.square.r16),
                     decoration: BoxDecoration(
@@ -121,8 +129,8 @@ class _MainScreenState extends State<MainScreen>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         UIRichText(
-                          title:
-                              "Bạn đang có *${state.orderIds.length} đơn hàng* đang chờ!",
+                          title: context.technicianPendingOrdersBanner(
+                              state.orderIds.length),
                           titleSize: UISizes.font.sp14,
                           titleColor: UIColors.text,
                           fontWeight: FontWeight.w500,
@@ -130,11 +138,20 @@ class _MainScreenState extends State<MainScreen>
                         SizedBox(height: UISizes.height.h8),
                         UIFullFillButton(
                           isEnabled: true,
-                          onPressed: () {},
+                          onPressed: () {
+                            if (_isShowingNewOrdersDialog) return;
+                            _isShowingNewOrdersDialog = true;
+                            TechnicianNewOrdersDialog.show(
+                              context,
+                              realtimeBloc: _realtimeBloc,
+                              useRootNavigator: false,
+                            ).whenComplete(
+                                () => _isShowingNewOrdersDialog = false);
+                          },
                           isFullWidth: false,
                           style: AppButtonStyle.fulfillPrimaryButtonStyle,
                           child: UIText(
-                            title: "Xem ngay!",
+                            title: context.viewNow,
                             titleColor: UIColors.white,
                             titleSize: UISizes.font.sp12,
                             fontWeight: FontWeight.w500,
@@ -205,8 +222,6 @@ class _MainScreenState extends State<MainScreen>
             enableFeedback: false,
             type: BottomNavigationBarType.fixed,
             useLegacyColorScheme: false,
-            // showUnselectedLabels: false,
-            // showSelectedLabels: false,
             selectedLabelStyle: TextStyle(
               fontSize: UISizes.font.sp10,
               fontWeight: FontWeight.w500,
@@ -217,7 +232,6 @@ class _MainScreenState extends State<MainScreen>
               fontWeight: FontWeight.w400,
               color: UIColors.title,
             ),
-            // onTap: tabRouter.setActiveIndex,
             onTap: (index) {
               if (localStorage.getAccessToken() == null ||
                   localStorage.getAccessToken()!.isEmpty) {
@@ -247,11 +261,6 @@ class _MainScreenState extends State<MainScreen>
                 icon: SvgPicture.asset(UISvgs.bagOffSvg),
                 label: context.orders,
               ),
-              // BottomNavigationBarItem(
-              //   activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
-              //   icon: SvgPicture.asset(UISvgs.chatOffSvg),
-              //   label: context.chat,
-              // ),
               BottomNavigationBarItem(
                 activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
                 icon: SvgPicture.asset(UISvgs.profileOffSvg),

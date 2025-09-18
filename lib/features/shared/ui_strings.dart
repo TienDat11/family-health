@@ -935,4 +935,13 @@ extension AppTexts on BuildContext {
   String get selectTechnicianAgain => S.of(this).selectTechnicianAgain;
   String get addAddress => S.of(this).addAddress;
   String get enterAddressInstruction => S.of(this).enterAddressInstruction;
+  String technicianPendingOrdersBanner(int count) =>
+      S.of(this).technicianPendingOrdersBanner(count);
+  String get viewNow => S.of(this).viewNow;
+  String get newOrdersTitle => S.of(this).newOrdersTitle;
+  String newOrdersCountBanner(int count) => S.of(this).newOrdersCountBanner(count);
+  String get newOrdersError => S.of(this).newOrdersError;
+  String get retry => S.of(this).retry;
+  String get seeLater => S.of(this).seeLater;
+  String get viewOrders => S.of(this).viewOrders;
 }
