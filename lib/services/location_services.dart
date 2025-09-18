@@ -15,6 +15,10 @@ class LocationServices {
   factory LocationServices() => _instance;
 
   String? _address;
+  Position? _lastPosition;
+
+  Position? get lastPosition => _lastPosition;
+  String? getAddress() => _address;
 
   Future<bool> requestLocationPermission() async {
     final enabled = await Geolocator.isLocationServiceEnabled();
@@ -43,6 +47,7 @@ class LocationServices {
 
     try {
       final position = await Geolocator.getCurrentPosition();
+      _lastPosition = position;
       _address = await getAddressFromPosition(position);
       return LocationGateResult.granted;
     } catch (_) {
@@ -63,6 +68,7 @@ class LocationServices {
     }
     if (permission == LocationPermission.deniedForever) return;
     final position = await Geolocator.getCurrentPosition();
+    _lastPosition = position;
     _address = await getAddressFromPosition(position);
   }
 
@@ -77,6 +83,4 @@ class LocationServices {
     } catch (_) {}
     return null;
   }
-
-  String? getAddress() => _address;
 }

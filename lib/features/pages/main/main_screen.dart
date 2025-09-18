@@ -9,11 +9,13 @@ import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/common/fh_wallet_bloc/fh_wallet_bloc.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
+import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/techpages/realtime/realtime_bloc.dart';
+import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
@@ -35,7 +37,8 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
+class _MainScreenState extends State<MainScreen>
+    with DialogLoginMixin, WidgetsBindingObserver {
   late CartBloc _cartBloc;
   late RealtimeBloc _realtimeBloc;
   late FhWalletBloc _fhWalletBloc;
@@ -51,6 +54,7 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
     _fhWalletBloc = featureLocator.get<FhWalletBloc>();
     _storage = dataLocator.get<StorageRepository>();
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _userType = _storage.getProfileRole();
     if (_userType == UserType.client) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -89,100 +93,106 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
   Widget build(BuildContext context) {
     LogUtils.d("_userType: $_userType");
     if (_userType == UserType.technician) {
-      return BaseView.bloc(
-        bloc: _realtimeBloc,
-        body: AutoTabsScaffold(
-          routes: technicianRoutes,
-          floatingActionButtonBuilder: (_, __) {
-            return BlocBuilder<RealtimeBloc, RealtimeState>(
-              builder: (_, state) {
-                if (state.orderIds.isEmpty) {
-                  return const SizedBox.shrink();
-                }
-                return Container(
-                  padding: EdgeInsets.all(UISizes.square.r16),
-                  decoration: BoxDecoration(
-                    color: UIColors.white,
-                    borderRadius: BorderRadius.circular(UISizes.square.r8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: UIColors.black.withOpacity(0.20),
-                        blurRadius: UISizes.square.r12,
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      UIRichText(
-                        title:
-                            "Bạn đang có *${state.orderIds.length} đơn hàng* đang chờ!",
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.text,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      SizedBox(height: UISizes.height.h8),
-                      UIFullFillButton(
-                        isEnabled: true,
-                        onPressed: () {},
-                        isFullWidth: false,
-                        style: AppButtonStyle.fulfillPrimaryButtonStyle,
-                        child: UIText(
-                          title: "Xem ngay!",
-                          titleColor: UIColors.white,
-                          titleSize: UISizes.font.sp12,
+      return MultiBlocProvider(
+        providers: [
+          BlocProvider<RealtimeBloc>(
+            create: (_) => _realtimeBloc,
+          ),
+        ],
+        child: BaseView(
+          body: AutoTabsScaffold(
+            routes: technicianRoutes,
+            floatingActionButtonBuilder: (_, __) {
+              return BlocBuilder<RealtimeBloc, RealtimeState>(
+                builder: (_, state) {
+                  if (state.orderIds.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+                  return Container(
+                    padding: EdgeInsets.all(UISizes.square.r16),
+                    decoration: BoxDecoration(
+                      color: UIColors.white,
+                      borderRadius: BorderRadius.circular(UISizes.square.r8),
+                      boxShadow: [
+                        BoxShadow(
+                          color: UIColors.black.withOpacity(0.20),
+                          blurRadius: UISizes.square.r12,
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        UIRichText(
+                          title:
+                              "Bạn đang có *${state.orderIds.length} đơn hàng* đang chờ!",
+                          titleSize: UISizes.font.sp14,
+                          titleColor: UIColors.text,
                           fontWeight: FontWeight.w500,
                         ),
-                      )
-                    ],
+                        SizedBox(height: UISizes.height.h8),
+                        UIFullFillButton(
+                          isEnabled: true,
+                          onPressed: () {},
+                          isFullWidth: false,
+                          style: AppButtonStyle.fulfillPrimaryButtonStyle,
+                          child: UIText(
+                            title: "Xem ngay!",
+                            titleColor: UIColors.white,
+                            titleSize: UISizes.font.sp12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        )
+                      ],
+                    ),
+                  );
+                },
+              );
+            },
+            bottomNavigationBuilder: (context, tabRouter) {
+              return BottomNavigationBar(
+                backgroundColor: UIColors.white,
+                fixedColor: UIColors.white,
+                enableFeedback: false,
+                type: BottomNavigationBarType.fixed,
+                useLegacyColorScheme: false,
+                selectedLabelStyle: TextStyle(
+                  fontSize: UISizes.font.sp10,
+                  fontWeight: FontWeight.w500,
+                  color: UIColors.primaryColor,
+                ),
+                unselectedLabelStyle: TextStyle(
+                  fontSize: UISizes.font.sp10,
+                  fontWeight: FontWeight.w400,
+                  color: UIColors.title,
+                ),
+                onTap: tabRouter.setActiveIndex,
+                currentIndex: tabRouter.activeIndex,
+                items: <BottomNavigationBarItem>[
+                  BottomNavigationBarItem(
+                    activeIcon: SvgPicture.asset(UISvgs.homeOnSvg),
+                    icon: SvgPicture.asset(UISvgs.homeOffSvg),
+                    label: context.home,
                   ),
-                );
-              },
-            );
-          },
-          bottomNavigationBuilder: (context, tabRouter) {
-            return BottomNavigationBar(
-              backgroundColor: UIColors.white,
-              fixedColor: UIColors.white,
-              enableFeedback: false,
-              type: BottomNavigationBarType.fixed,
-              useLegacyColorScheme: false,
-              selectedLabelStyle: TextStyle(
-                fontSize: UISizes.font.sp10,
-                fontWeight: FontWeight.w500,
-                color: UIColors.primaryColor,
-              ),
-              unselectedLabelStyle: TextStyle(
-                fontSize: UISizes.font.sp10,
-                fontWeight: FontWeight.w400,
-                color: UIColors.title,
-              ),
-              onTap: tabRouter.setActiveIndex,
-              currentIndex: tabRouter.activeIndex,
-              items: <BottomNavigationBarItem>[
-                BottomNavigationBarItem(
-                  activeIcon: SvgPicture.asset(UISvgs.homeOnSvg),
-                  icon: SvgPicture.asset(UISvgs.homeOffSvg),
-                  label: context.home,
-                ),
-                BottomNavigationBarItem(
-                  activeIcon: SvgPicture.asset(UISvgs.bagOnSvg),
-                  icon: SvgPicture.asset(UISvgs.bagOffSvg),
-                  label: context.orders,
-                ),
-                // BottomNavigationBarItem(
-                //   activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
-                //   icon: SvgPicture.asset(UISvgs.chatOffSvg),
-                //   label: context.chat,
-                // ),
-                BottomNavigationBarItem(
-                  activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
-                  icon: SvgPicture.asset(UISvgs.profileOffSvg),
-                  label: context.profile,
-                ),
-              ],
-            );
-          },
+                  BottomNavigationBarItem(
+                    activeIcon: SvgPicture.asset(UISvgs.bagOnSvg),
+                    icon: SvgPicture.asset(UISvgs.bagOffSvg),
+                    label: context.orders,
+                  ),
+                  // BottomNavigationBarItem(
+                  //   activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
+                  //   icon: SvgPicture.asset(UISvgs.chatOffSvg),
+                  //   label: context.chat,
+                  // ),
+                  BottomNavigationBarItem(
+                    activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
+                    icon: SvgPicture.asset(UISvgs.profileOffSvg),
+                    label: context.profile,
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       );
     }
@@ -265,8 +275,32 @@ class _MainScreenState extends State<MainScreen> with DialogLoginMixin {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // App has come to foreground
+      debugPrint("MICA:::: App in Foreground");
+      featureLocator.get<ProfileBloc>().add(
+        ProfileEventInitialize(onProfileSuccess: (isOff) {
+          if (isOff) return;
+          featureLocator
+              .get<TechnicianHomeBloc>()
+              .add(TechnicianUpdateLocationEvent());
+        }),
+      );
+    } else if (state == AppLifecycleState.paused) {
+      // App in background (Android)
+      debugPrint("MICA:::: App in Background");
+    } else if (state == AppLifecycleState.inactive) {
+      // Transition state (e.g., phone call)
+    } else if (state == AppLifecycleState.detached) {
+      // App still hosted but detached
+    }
+  }
+
+  @override
   void dispose() {
     RealtimeNotificationService().stopListening();
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 }

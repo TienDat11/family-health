@@ -1,17 +1,18 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
-import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/services/location_services.dart';
 
 class TechnicianReceiveTourCard extends StatelessWidget {
-  const TechnicianReceiveTourCard();
+  const TechnicianReceiveTourCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -66,16 +67,32 @@ class TechnicianReceiveTourCard extends StatelessWidget {
                   backgroundColor: UIColors.primaryColor,
                   isFullWidth: true,
                   isEnabled: !isUpdating,
-                  onPressed: () => context
-                      .read<TechnicianHomeBloc>()
-                      .add(TechnicianToggleReceiveTourEvent(true)),
+                  onPressed: isUpdating
+                      ? null
+                      : () async {
+                          final gate = await LocationServices().ensureReady();
+                          if (gate == LocationGateResult.granted) {
+                            if (context.mounted) {
+                              context
+                                  .read<TechnicianHomeBloc>()
+                                  .add(TechnicianToggleReceiveTourEvent(true));
+                            }
+                          } else {
+                            if (context.mounted) {
+                              TechnicianLocationPermissionDialog.show(
+                                context,
+                                onReadyToEnable: () {
+                                  context.read<TechnicianHomeBloc>().add(
+                                      TechnicianToggleReceiveTourEvent(true));
+                                },
+                              );
+                            }
+                          }
+                        },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SvgPicture.asset(
-                        UISvgs.powerSvg,
-                        color: UIColors.white,
-                      ),
+                      SvgPicture.asset(UISvgs.powerSvg, color: UIColors.white),
                       SizedBox(width: UISizes.width.w8),
                       UIText(
                         title: isUpdating ? 'Đang bật...' : 'Bật Nhận tour',

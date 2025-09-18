@@ -44,6 +44,7 @@ class TechnicianHomeBloc
   }) : super(TechnicianHomeState.initialize()) {
     on<InitialTechnicianHomeEvent>(_onInitialTechnicianHome);
     on<TechnicianToggleReceiveTourEvent>(_onToggleReceiveTour);
+    on<TechnicianUpdateLocationEvent>(_onUpdateLocation);
     on<_ClearToastEvent>((e, emit) => emit(state.copyWith(toast: null)));
   }
 
@@ -93,36 +94,34 @@ class TechnicianHomeBloc
     Position? pos;
 
     if (event.enable) {
-      final ok = await LocationServices().requestLocationPermission();
-      if (!ok) {
-        await Geolocator.openLocationSettings();
+      final gate = await LocationServices().ensureReady();
+      if (gate != LocationGateResult.granted) {
+        await LocationServices().openLocationSettings();
         emit(state.copyWith(
           isReceiveTourUpdating: false,
-          toast:
-              'Vui lòng bật dịch vụ vị trí và cấp quyền truy cập để nhận tour.',
         ));
         add(_ClearToastEvent());
         return;
       }
-      try {
-        pos = await Geolocator.getCurrentPosition();
-      } catch (_) {
-        await Geolocator.openLocationSettings();
-        emit(state.copyWith(
-          isReceiveTourUpdating: false,
-          toast:
-              'Vui lòng bật dịch vụ vị trí và cấp quyền truy cập để nhận tour.',
-        ));
-        add(_ClearToastEvent());
-        return;
+      pos = LocationServices().lastPosition;
+      if (pos == null) {
+        await LocationServices().getCurrentLocation();
+        pos = LocationServices().lastPosition;
+        if (pos == null) {
+          await LocationServices().openLocationSettings();
+          emit(state.copyWith(
+            isReceiveTourUpdating: false,
+          ));
+          add(_ClearToastEvent());
+          return;
+        }
       }
     }
 
     try {
       final isOff = !event.enable;
-      await toggleReceiveTour.exec(
-        TechnicianToggleReceiveTourRequest(isTechnicianOff: isOff),
-      );
+      await toggleReceiveTour
+          .exec(TechnicianToggleReceiveTourRequest(isTechnicianOff: isOff));
       storage.setIsTechnicianOff(isOff);
 
       emit(state.copyWith(
@@ -162,6 +161,63 @@ class TechnicianHomeBloc
           LogUtils.e('updateLocation error: $e');
         }
       }
+    }
+  }
+
+  FutureOr<void> _onUpdateLocation(
+    TechnicianUpdateLocationEvent event,
+    Emitter<TechnicianHomeState> emit,
+  ) async {
+    try {
+      Position? pos;
+      final gate = await LocationServices().ensureReady();
+      if (gate != LocationGateResult.granted) {
+        await LocationServices().openLocationSettings();
+        emit(state.copyWith(
+          isReceiveTourUpdating: false,
+        ));
+        add(_ClearToastEvent());
+        return;
+      }
+
+      pos = LocationServices().lastPosition;
+      if (pos == null) {
+        await LocationServices().getCurrentLocation();
+        pos = LocationServices().lastPosition;
+        if (pos == null) {
+          await LocationServices().openLocationSettings();
+          emit(state.copyWith(
+            isReceiveTourUpdating: false,
+          ));
+          add(_ClearToastEvent());
+          return;
+        }
+      }
+
+      final techId = state.profile?.id ?? storage.getProfileId() ?? '';
+      final alreadySynced = state.syncedLat != null &&
+          state.syncedLon != null &&
+          (state.syncedLat! - pos.latitude).abs() < 1e-6 &&
+          (state.syncedLon! - pos.longitude).abs() < 1e-6;
+
+      if (techId.isNotEmpty &&
+          !alreadySynced &&
+          pos.latitude != 0 &&
+          pos.longitude != 0) {
+        try {
+          await updateLocation.exec(UpdateLocationTechnicianParams(
+            technicianId: techId,
+            latitude: pos.latitude,
+            longitude: pos.longitude,
+          ));
+          emit(state.copyWith(
+              syncedLat: pos.latitude, syncedLon: pos.longitude));
+        } catch (e) {
+          LogUtils.e('updateLocation error: $e');
+        }
+      }
+    } catch (e) {
+      LogUtils.e('updateLocation error: $e');
     }
   }
 }

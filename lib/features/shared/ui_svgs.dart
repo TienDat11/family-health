@@ -116,4 +116,5 @@ class UISvgs {
 
   static const String playSvg = "assets/svgs/play.svg";
   static const String powerSvg = "assets/svgs/power.svg";
+  static const String locationSvg = "assets/svgs/location.svg";
 }

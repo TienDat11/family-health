@@ -53,6 +53,7 @@ import 'package:glasses/features/widgets/technicians/technicians.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/features/widgets/textfields/ui_search_text_field.dart';
 import 'package:glasses/features/widgets/vouchers/vouchers.dart';
+import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -104,6 +105,8 @@ part 'wait_payment_confirm_dialog.dart';
 part 'user_profile_dialog.dart';
 part 'upgrade_account_confirm_dialog.dart';
 part 'upgrade_account_failure_dialog.dart';
+
+part 'technician_location_permission_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;

@@ -4,6 +4,8 @@ sealed class TechnicianHomeEvent extends BaseEvent {}
 
 class InitialTechnicianHomeEvent extends TechnicianHomeEvent {}
 
+class TechnicianUpdateLocationEvent extends TechnicianHomeEvent {}
+
 class TechnicianToggleReceiveTourEvent extends TechnicianHomeEvent {
   final bool enable;
   TechnicianToggleReceiveTourEvent(this.enable);
