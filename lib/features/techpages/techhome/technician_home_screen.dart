@@ -36,7 +36,10 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialTechnicianHomeEvent());
-      _profileBloc.add(ProfileEventInitialize());
+      _profileBloc.add(ProfileEventInitialize(onProfileSuccess: (isOff) {
+        if (isOff) return;
+        _bloc.add(TechnicianUpdateLocationEvent());
+      }));
     });
   }
 

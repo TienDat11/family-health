@@ -2,7 +2,13 @@ part of 'profile_bloc.dart';
 
 sealed class ProfileEvent extends BaseEvent {}
 
-class ProfileEventInitialize extends ProfileEvent {}
+class ProfileEventInitialize extends ProfileEvent {
+  final void Function(bool)? onProfileSuccess;
+
+  ProfileEventInitialize({
+    this.onProfileSuccess,
+  });
+}
 
 class DownloadQRCodeEvent extends ProfileEvent {
   final VoidCallback? onDownloadSuccess;

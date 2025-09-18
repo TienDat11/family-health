@@ -87,6 +87,7 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
         _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
       }
       QRCodeEntity qrCode = await fetchQRCode.exec();
+      event.onProfileSuccess?.call(profile.isTechnicianOff);
       emit(state.copyWith(
         profile: profile,
         qrCode: qrCode,
