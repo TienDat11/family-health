@@ -5,11 +5,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/data/requests/service_combo_detail_rating_count_request.dart';
 import 'package:glasses/domain/entities/prize_entity.dart';
 import 'package:glasses/domain/entities/service_combo_detail_rating_count_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/promotion_entity.dart';
+import 'package:glasses/domain/enums/favorite_type.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecase.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
@@ -134,6 +136,7 @@ class ServiceDetailBloc
 
       orderFavouriteSave.setParams(event.packageId);
       await orderFavouriteSave.exec();
+      FavoriteEventBus.I.fire(type: FavouriteType.singlePackage);
       emit(state.copyWith(
         isFavorite: true,
         isFavoritedInBackend: true,

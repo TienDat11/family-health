@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/favourites_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
@@ -21,6 +22,7 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
   final GetTechnicianListWithDistanceUseCase fetchExpertiseTechnicians;
   final FetchFavouriteTechnicianUseCase fetchFavouriteTechnicianUseCase;
 
+  late final StreamSubscription _favSub;
   ExpertiseTechnicianListBloc({
     required this.fetchExpertiseTechnicians,
     required this.fetchFavouriteTechnicianUseCase,
@@ -29,6 +31,13 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
     on<RefreshExpertiseTechnicianListEvent>(_onRefreshExpertiseList);
     on<TabChangedEvent>(_onTabChanged);
     on<SearchExpertiseTechnicianEvent>(_onSearchExpertiseList);
+
+    on<RefreshTechnicianFavoritesScreenEvent>(
+        _onRefreshTechnicianFavoritesScreen);
+
+    _favSub = FavoriteEventBus.I.stream.listen((_) {
+      add(RefreshTechnicianFavoritesScreenEvent());
+    });
   }
 
   Future<(double?, double?)> _getCurrentLatLon() async {
@@ -155,5 +164,24 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
       emit(state.copyWith(isLoading: false));
       LogUtils.methodOut();
     }
+  }
+
+  FutureOr<void> _onRefreshTechnicianFavoritesScreen(
+    RefreshTechnicianFavoritesScreenEvent event,
+    Emitter<ExpertiseTechnicianListState> emit,
+  ) async {
+    try {
+      final favourites = await fetchFavouriteTechnicianUseCase.exec();
+      final favIds = _buildFavouriteIdSet(favourites);
+      emit(state.copyWith(favouriteExpertiseIds: favIds));
+    } catch (e) {
+      LogUtils.e("refresh fav only error: $e");
+    }
+  }
+
+  @override
+  Future<void> close() {
+    _favSub.cancel();
+    return super.close();
   }
 }

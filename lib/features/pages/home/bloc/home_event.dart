@@ -16,4 +16,9 @@ class CheckTechniciansFavoriteStatus extends HomeEvent {
   CheckTechniciansFavoriteStatus(this.technicianIds);
 }
 
+class RefreshFavoritesStatus extends HomeEvent {
+  final FavouriteType? type;
+  RefreshFavoritesStatus({this.type});
+}
+
 class FetchDefaultAddressEvent extends HomeEvent {}

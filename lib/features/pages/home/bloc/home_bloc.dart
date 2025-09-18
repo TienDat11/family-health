@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/user_model.dart';
@@ -10,22 +13,23 @@ import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/banner_entity.dart';
 import 'package:glasses/domain/entities/combo_list_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/domain/enums/favorite_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/accumulate_usecases.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/banner_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
+import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/utils/package_utils.dart';
+import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
-import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
-import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:glasses/services/location_services.dart';
 
 part 'home_event.dart';
 part 'home_state.dart';
@@ -38,11 +42,16 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final GetTechnicianListWithDistanceUseCase fetchTechniciansWithDistance;
   final GetReferralCodeUseCase fetchReferralCode;
   final StorageRepository storageRepository;
-  final StatelessCheckFavouritePackageUseCase
-      statelessCheckFavouritePackageUseCase;
-  final StatelessCheckFavouriteTechnicianUseCase
-      statelessCheckFavouriteTechnicianUseCase;
+
+  final StatelessCheckFavouritePackageUseCase statelessCheckFavouritePackageUseCase;
+  final StatelessCheckFavouriteTechnicianUseCase statelessCheckFavouriteTechnicianUseCase;
+
   final GetDefaultAddressUseCase getDefaultAddress;
+
+  final FetchFavouriteUserUseCase fetchFavouriteUserUseCase;
+  final FetchFavouriteTechnicianUseCase fetchFavouriteTechnicianUseCase;
+
+  late final StreamSubscription _favSub;
 
   HomeBloc({
     required this.fetchAllBanners,
@@ -55,18 +64,26 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
     required this.statelessCheckFavouritePackageUseCase,
     required this.statelessCheckFavouriteTechnicianUseCase,
     required this.getDefaultAddress,
+    required this.fetchFavouriteUserUseCase,
+    required this.fetchFavouriteTechnicianUseCase,
   }) : super(InitialState()) {
     on<OnInitialize>(_onInitialize);
     on<UpdateProfileEvent>(_onUpdateProfile);
     on<CheckPackagesFavoriteStatus>(_onCheckPackagesFavoriteStatus);
     on<CheckTechniciansFavoriteStatus>(_onCheckTechniciansFavoriteStatus);
     on<FetchDefaultAddressEvent>(_onFetchDefaultAddress);
+
+    on<RefreshFavoritesStatus>(_onRefreshFavoritesStatus);
+
+    _favSub = FavoriteEventBus.I.stream.listen((e) {
+      add(RefreshFavoritesStatus(type: e.type));
+    });
   }
 
   Future<void> _onInitialize(
-    OnInitialize event,
-    Emitter<HomeState> emit,
-  ) async {
+      OnInitialize event,
+      Emitter<HomeState> emit,
+      ) async {
     try {
       fetchPackages.setParams(ServiceParams(page: 1, limited: 5));
       fetchCombos.setParams(ServiceParams(page: 1, limited: 3));
@@ -120,8 +137,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       ));
 
       final allPackageIds = parsedRows
-          .expand(
-              (row) => [row.first.id, if (row.second != null) row.second!.id])
+          .expand((row) => [row.first.id, if (row.second != null) row.second!.id])
           .toSet()
           .toList();
       add(CheckPackagesFavoriteStatus(allPackageIds));
@@ -134,9 +150,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onUpdateProfile(
-    UpdateProfileEvent event,
-    Emitter<HomeState> emit,
-  ) async {
+      UpdateProfileEvent event,
+      Emitter<HomeState> emit,
+      ) async {
     try {
       emit(state.copyWith(isInitialLoading: true));
       UserModel? profile;
@@ -146,9 +162,10 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         defaultAddress = await getDefaultAddress.exec();
       }
       emit(state.copyWith(
-          profile: profile,
-          defaultAddress: defaultAddress,
-          isInitialLoading: false));
+        profile: profile,
+        defaultAddress: defaultAddress,
+        isInitialLoading: false,
+      ));
     } on Exception catch (e) {
       emit(state.copyWith(isInitialLoading: false));
       LogUtils.e(e.toString());
@@ -156,9 +173,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onCheckPackagesFavoriteStatus(
-    CheckPackagesFavoriteStatus event,
-    Emitter<HomeState> emit,
-  ) async {
+      CheckPackagesFavoriteStatus event,
+      Emitter<HomeState> emit,
+      ) async {
     try {
       final ids = event.packageIds;
       final results = await Future.wait(ids.map((id) async {
@@ -173,9 +190,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onCheckTechniciansFavoriteStatus(
-    CheckTechniciansFavoriteStatus event,
-    Emitter<HomeState> emit,
-  ) async {
+      CheckTechniciansFavoriteStatus event,
+      Emitter<HomeState> emit,
+      ) async {
     try {
       final ids = event.technicianIds;
       final results = await Future.wait(ids.map((id) async {
@@ -190,14 +207,67 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onFetchDefaultAddress(
-    FetchDefaultAddressEvent event,
-    Emitter<HomeState> emit,
-  ) async {
+      FetchDefaultAddressEvent event,
+      Emitter<HomeState> emit,
+      ) async {
     try {
       final defaultAddress = await getDefaultAddress.exec();
       emit(state.copyWith(defaultAddress: defaultAddress));
     } catch (e) {
       LogUtils.e('FetchDefaultAddressEvent error: $e');
     }
+  }
+
+  Future<void> _onRefreshFavoritesStatus(
+      RefreshFavoritesStatus event,
+      Emitter<HomeState> emit,
+      ) async {
+    final visibleServiceIds = state.packages
+        .expand((row) => [row.first.id, if (row.second != null) row.second!.id])
+        .whereType<String>()
+        .toSet();
+
+    final visibleTechIds = state.technicians.map((e) => e.id).toSet();
+
+    if (event.type == null || event.type == FavouriteType.singlePackage) {
+      try {
+        final favServices = await fetchFavouriteUserUseCase.exec();
+        final favServiceIdSet = favServices
+            .where((f) => f.isFavourite && f.service?.id != null)
+            .map((f) => f.service!.id)
+            .toSet();
+
+        final newMap = {
+          for (final id in visibleServiceIds) id: favServiceIdSet.contains(id),
+        };
+        emit(state.copyWith(packageFavoriteStatus: newMap));
+      } catch (e) {
+        LogUtils.e('Refresh service favourites error: $e');
+      }
+    }
+
+    if (event.type == null || event.type == FavouriteType.technician) {
+      try {
+        final favTechs = await fetchFavouriteTechnicianUseCase.exec();
+        final favTechIdSet = favTechs
+            .where((f) => f.isFavourite && f.expertiseTechnicianId?.id != null)
+            .map((f) => f.expertiseTechnicianId!.id)
+            .toSet();
+
+        final newMap = {
+          for (final id in visibleTechIds) id: favTechIdSet.contains(id),
+        };
+        emit(state.copyWith(technicianFavoriteStatus: newMap));
+      } catch (e) {
+        LogUtils.e('Refresh technician favourites error: $e');
+      }
+    }
+
+  }
+
+  @override
+  Future<void> close() {
+    _favSub.cancel();
+    return super.close();
   }
 }

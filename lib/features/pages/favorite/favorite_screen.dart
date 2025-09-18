@@ -79,7 +79,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                       .toList(),
                   isInitialLoading: state.isInitialLoading,
                   onItemPressed: (expertiseTechnician) {
-                    context.router.push(TechnicianDetailRoute(expertiseId: expertiseTechnician.id));
+                    context.router.push(TechnicianDetailRoute(
+                        expertiseId: expertiseTechnician.id));
                   },
                 ),
               ),

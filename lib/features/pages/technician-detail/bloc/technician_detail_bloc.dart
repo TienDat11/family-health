@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
+import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/data/models/expertise_technician_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/service_model.dart';
@@ -13,9 +14,11 @@ import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/data/models/technician_service_type_model.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/domain/enums/favorite_type.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'technician_detail_event.dart';
@@ -138,6 +141,7 @@ class TechnicianDetailBloc
 
       technicianFavouriteSave.setParams(id);
       await technicianFavouriteSave.exec();
+      FavoriteEventBus.I.fire(type: FavouriteType.technician);
       emit(state.copyWith(
         isFavorite: true,
         isFavoritedInBackend: true,
