@@ -93,36 +93,34 @@ class TechnicianHomeBloc
     Position? pos;
 
     if (event.enable) {
-      final ok = await LocationServices().requestLocationPermission();
-      if (!ok) {
-        await Geolocator.openLocationSettings();
+      final gate = await LocationServices().ensureReady();
+      if (gate != LocationGateResult.granted) {
+        await LocationServices().openLocationSettings();
         emit(state.copyWith(
           isReceiveTourUpdating: false,
-          toast:
-              'Vui lòng bật dịch vụ vị trí và cấp quyền truy cập để nhận tour.',
         ));
         add(_ClearToastEvent());
         return;
       }
-      try {
-        pos = await Geolocator.getCurrentPosition();
-      } catch (_) {
-        await Geolocator.openLocationSettings();
-        emit(state.copyWith(
-          isReceiveTourUpdating: false,
-          toast:
-              'Vui lòng bật dịch vụ vị trí và cấp quyền truy cập để nhận tour.',
-        ));
-        add(_ClearToastEvent());
-        return;
+      pos = LocationServices().lastPosition;
+      if (pos == null) {
+        await LocationServices().getCurrentLocation();
+        pos = LocationServices().lastPosition;
+        if (pos == null) {
+          await LocationServices().openLocationSettings();
+          emit(state.copyWith(
+            isReceiveTourUpdating: false,
+          ));
+          add(_ClearToastEvent());
+          return;
+        }
       }
     }
 
     try {
       final isOff = !event.enable;
-      await toggleReceiveTour.exec(
-        TechnicianToggleReceiveTourRequest(isTechnicianOff: isOff),
-      );
+      await toggleReceiveTour
+          .exec(TechnicianToggleReceiveTourRequest(isTechnicianOff: isOff));
       storage.setIsTechnicianOff(isOff);
 
       emit(state.copyWith(
