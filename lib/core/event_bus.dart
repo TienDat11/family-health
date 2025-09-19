@@ -23,17 +23,27 @@ class EventBus {
 }
 
 class FavoriteChanged {
-  final FavouriteType? type;
-  const FavoriteChanged({this.type});
+  final FavouriteType type;
+  final String targetId;
+  final bool isFavorite;
+  const FavoriteChanged(
+      {required this.type, required this.targetId, required this.isFavorite});
 }
 
 class FavoriteEventBus {
   FavoriteEventBus._();
   static final FavoriteEventBus I = FavoriteEventBus._();
 
-  final _ctrl = StreamController<FavoriteChanged>.broadcast();
-  Stream<FavoriteChanged> get stream => _ctrl.stream;
+  final StreamController<FavoriteChanged> _controller =
+      StreamController<FavoriteChanged>.broadcast();
 
-  void fire({FavouriteType? type}) => _ctrl.add(FavoriteChanged(type: type));
-  void dispose() => _ctrl.close();
+  Stream<FavoriteChanged> get stream => _controller.stream;
+
+  void fire(
+      {required FavouriteType type,
+      required String targetId,
+      required bool isFavorite}) {
+    _controller.add(FavoriteChanged(
+        type: type, targetId: targetId, isFavorite: isFavorite));
+  }
 }

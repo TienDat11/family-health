@@ -108,6 +108,7 @@ void setupFeatureLocator() {
       fetchTechnician: domainLocator(),
       technicianFavouriteSave: domainLocator(),
       checkFavouriteTechnician: domainLocator(),
+      favouriteUpdateUseCase: domainLocator(),
     );
   });
 
@@ -211,6 +212,7 @@ void setupFeatureLocator() {
       orderFavouriteSave: domainLocator(),
       checkFavouritePackage: domainLocator(),
       getPromotions: domainLocator(),
+      favouriteUpdateUseCase: domainLocator(),
     ),
   );
 
@@ -220,6 +222,7 @@ void setupFeatureLocator() {
       getRatingCountByStar: domainLocator(),
       monthComboFavouriteSave: domainLocator(),
       checkFavouritePackage: domainLocator(),
+      favouriteUpdateUseCase: domainLocator(),
     ),
   );
 

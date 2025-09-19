@@ -31,6 +31,7 @@ class ServiceDetailBloc
   final OrderFavouriteSaveUsecase orderFavouriteSave;
   final CheckFavouritePackageUseCase checkFavouritePackage;
   final GetPromotionsUseCase getPromotions;
+  final FavouriteUpdateUseCase favouriteUpdateUseCase;
 
   ServiceDetailBloc({
     required this.fetchPackage,
@@ -38,6 +39,7 @@ class ServiceDetailBloc
     required this.orderFavouriteSave,
     required this.checkFavouritePackage,
     required this.getPromotions,
+    required this.favouriteUpdateUseCase,
   }) : super(ServiceDetailState.initialize()) {
     on<FetchServiceDetailEvent>(_fetchServiceDetail);
     on<SelectedPackageEvent>(_onSelectedPackage);
@@ -54,7 +56,6 @@ class ServiceDetailBloc
     FetchServiceDetailEvent event,
     Emitter<ServiceDetailState> emit,
   ) async {
-    LogUtils.methodIn();
     try {
       fetchPackage.setParams(event.id);
       ServiceEntity entity = await fetchPackage.exec();
@@ -68,25 +69,21 @@ class ServiceDetailBloc
 
       bool isFavorite = false;
       bool isFavoritedInBackend = false;
+      String? favouriteId;
 
       try {
         checkFavouritePackage.setParams(event.id);
         final favouriteCheck = await checkFavouritePackage.exec();
         isFavoritedInBackend = favouriteCheck.isFavourite;
-
         isFavorite = favouriteCheck.favourites?.isFavourite ?? false;
-      } catch (e) {
-        LogUtils.e('Error checking favourite status: ${e.toString()}');
-      }
+        favouriteId = favouriteCheck.favourites?.id;
+      } catch (e) {}
 
-      // Fetch promotions
       List<PromotionEntity> promotions = [];
       try {
         getPromotions.setParams(GetPromotionsParams(packageId: event.id));
         promotions = await getPromotions.exec();
-      } catch (e) {
-        LogUtils.e('Error fetching promotions: ${e.toString()}');
-      }
+      } catch (e) {}
 
       emit(state.copyWith(
         entity: entity,
@@ -95,18 +92,15 @@ class ServiceDetailBloc
         isFavorite: isFavorite,
         isFavoritedInBackend: isFavoritedInBackend,
         promotions: promotions,
+        favouriteId: favouriteId,
       ));
-    } catch (e) {
-      LogUtils.e("msg: ${e.toString()}");
-    }
-    LogUtils.methodOut();
+    } catch (e) {}
   }
 
   FutureOr<void> _onSelectedPackage(
     SelectedPackageEvent event,
     Emitter<ServiceDetailState> emit,
   ) {
-    LogUtils.methodIn();
     List<PackageServiceEntity> selectedPackages =
         List.from(state.selectedPackages);
     List<PackageServiceEntity>? packages = state.entity?.packages;
@@ -120,30 +114,45 @@ class ServiceDetailBloc
       }
     }
     emit(state.copyWith(selectedPackages: selectedPackages));
-    LogUtils.methodOut();
   }
 
-  FutureOr<void> _onToggleFavorite(
-    ToggleFavoriteEvent event,
-    Emitter<ServiceDetailState> emit,
-  ) async {
-    LogUtils.methodIn();
+  Future<void> _onToggleFavorite(
+      ToggleFavoriteEvent event, Emitter<ServiceDetailState> emit) async {
     try {
-      if (state.isFavoritedInBackend) {
-        emit(state.copyWith(isFavorite: false));
+      if (state.isFavoritedInBackend && state.favouriteId != null) {
+        final next = !state.isFavorite;
+        favouriteUpdateUseCase.setParams(FavouriteUpdateParams(
+          favouriteId: state.favouriteId!,
+          type: FavouriteType.singlePackage,
+          targetId: event.packageId,
+          isFavorite: next,
+        ));
+        await favouriteUpdateUseCase.exec();
+        emit(state.copyWith(isFavorite: next));
+        FavoriteEventBus.I.fire(
+            type: FavouriteType.singlePackage,
+            targetId: event.packageId,
+            isFavorite: next);
         return;
       }
 
       orderFavouriteSave.setParams(event.packageId);
       await orderFavouriteSave.exec();
-      FavoriteEventBus.I.fire(type: FavouriteType.singlePackage);
+
+      checkFavouritePackage.setParams(event.packageId);
+      final checked = await checkFavouritePackage.exec();
+
       emit(state.copyWith(
         isFavorite: true,
         isFavoritedInBackend: true,
+        favouriteId: checked.favourites?.id,
       ));
+      FavoriteEventBus.I.fire(
+          type: FavouriteType.singlePackage,
+          targetId: event.packageId,
+          isFavorite: true);
     } catch (e) {
       LogUtils.e("msg: ${e.toString()}");
     }
-    LogUtils.methodOut();
   }
 }
