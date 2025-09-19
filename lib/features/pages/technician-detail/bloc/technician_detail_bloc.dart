@@ -29,11 +29,13 @@ class TechnicianDetailBloc
   final FetchTechnicianUseCase fetchTechnician;
   final TechnicianFavouriteSaveUsecase technicianFavouriteSave;
   final CheckFavouriteTechnicianUseCase checkFavouriteTechnician;
+  final FavouriteUpdateUseCase favouriteUpdateUseCase;
 
   TechnicianDetailBloc({
     required this.fetchTechnician,
     required this.technicianFavouriteSave,
     required this.checkFavouriteTechnician,
+    required this.favouriteUpdateUseCase,
   }) : super(TechnicianDetailState.initial()) {
     on<InitialStaffDetailEvent>(_onInitialStaffDetail);
     on<OnPackageSelectedEvent>(_onPackageSelectedEvent);
@@ -43,9 +45,11 @@ class TechnicianDetailBloc
   List<ServiceEntity> covertToPackages({
     required List<TechnicianServiceTypeModel> services,
   }) {
-    List<ServiceEntity> results = [];
-    for (TechnicianServiceTypeModel e in services) {
-      results.add(e.package!.toEntity());
+    final results = <ServiceEntity>[];
+    for (final e in services) {
+      if (e.package != null) {
+        results.add(e.package!.toEntity());
+      }
     }
     return results;
   }
@@ -53,19 +57,19 @@ class TechnicianDetailBloc
   List<PackageServiceEntity> covertToServices({
     required List<TechnicianServiceTypeModel> services,
   }) {
-    List<PackageServiceEntity> results = [];
-    for (TechnicianServiceTypeModel e in services) {
+    final results = <PackageServiceEntity>[];
+    for (final e in services) {
       final idx = results.indexWhere((item) => item.id == e.service?.id);
       if (idx == -1) {
-        PackageServiceEntity? service = e.service?.toEntity();
-        if (e.comboPackage != null) {
-          service?.options.add(e.comboPackage!.toEntity());
-        }
+        final service = e.service?.toEntity();
         if (service != null) {
+          if (e.comboPackage != null) {
+            service.options.add(e.comboPackage!.toEntity());
+          }
           results.add(service);
         }
       } else {
-        PackageServiceEntity service = results.elementAt(idx);
+        final service = results.elementAt(idx);
         if (e.comboPackage != null) {
           service.options.add(e.comboPackage!.toEntity());
         }
@@ -74,23 +78,22 @@ class TechnicianDetailBloc
     return results;
   }
 
-  FutureOr<void> _onInitialStaffDetail(
+  Future<void> _onInitialStaffDetail(
     InitialStaffDetailEvent event,
     Emitter<TechnicianDetailState> emit,
   ) async {
-    LogUtils.methodIn();
     try {
       fetchTechnician.setParams(event.id);
-      ExpertiseTechnicianModel model = await fetchTechnician.exec();
-      TechnicianEntity? technician = model.technician.model?.toListEntity();
-      List<PackageServiceEntity> services = covertToServices(
-        services: model.technicianServices ?? [],
-      );
-      List<ServiceEntity> packages = covertToPackages(
-        services: model.technicianServices ?? [],
-      );
+      final model = await fetchTechnician.exec();
+      final technician = model.technician.model?.toListEntity();
+      final services =
+          covertToServices(services: model.technicianServices ?? []);
+      final packages =
+          covertToPackages(services: model.technicianServices ?? []);
+
       checkFavouriteTechnician.setParams(event.id);
       final checkResult = await checkFavouriteTechnician.exec();
+
       emit(state.copyWith(
         technician: technician,
         expertiseId: event.id,
@@ -99,56 +102,64 @@ class TechnicianDetailBloc
         packages: packages,
         isFavorite: checkResult.favourites?.isFavourite ?? false,
         isFavoritedInBackend: checkResult.isFavourite,
+        favouriteId: checkResult.favourites?.id,
       ));
     } catch (e) {
       emit(state.copyWith(isInitialLoading: false));
       LogUtils.e(e.toString());
     }
-    LogUtils.methodOut();
   }
 
-  FutureOr<void> _onPackageSelectedEvent(
+  Future<void> _onPackageSelectedEvent(
     OnPackageSelectedEvent event,
     Emitter<TechnicianDetailState> emit,
   ) async {
-    List<PackageServiceEntity> selectedPackages =
-        List.from(state.selectedPackages);
-    List<PackageServiceEntity> packages = List.from(state.services);
-    if (!selectedPackages.map((e) => e.id).contains(event.id)) {
-      selectedPackages.add(packages.firstWhere((e) => e.id == event.id));
+    final selected = List<PackageServiceEntity>.from(state.selectedPackages);
+    final packages = List<PackageServiceEntity>.from(state.services);
+    if (!selected.map((e) => e.id).contains(event.id)) {
+      selected.add(packages.firstWhere((e) => e.id == event.id));
     } else {
-      selectedPackages.removeWhere((e) => e.id == event.id);
+      selected.removeWhere((e) => e.id == event.id);
     }
-    emit(state.copyWith(selectedPackages: selectedPackages));
+    emit(state.copyWith(selectedPackages: selected));
   }
 
-  FutureOr<void> _onToggleFavorite(
-    ToggleFavoriteEvent event,
-    Emitter<TechnicianDetailState> emit,
-  ) async {
-    LogUtils.methodIn();
+  Future<void> _onToggleFavorite(
+      ToggleFavoriteEvent event, Emitter<TechnicianDetailState> emit) async {
     try {
       final id = state.expertiseId;
-      if (id == null || id.isEmpty) {
-        LogUtils.e("Technician id is null/empty – cannot toggle favorite.");
-        return;
-      }
+      if (id == null || id.isEmpty) return;
 
-      if (state.isFavoritedInBackend) {
-        emit(state.copyWith(isFavorite: false));
+      if (state.isFavoritedInBackend && state.favouriteId != null) {
+        final next = !state.isFavorite;
+        favouriteUpdateUseCase.setParams(FavouriteUpdateParams(
+          favouriteId: state.favouriteId!,
+          type: FavouriteType.technician,
+          targetId: id,
+          isFavorite: next,
+        ));
+        await favouriteUpdateUseCase.exec();
+        emit(state.copyWith(isFavorite: next));
+        FavoriteEventBus.I.fire(
+            type: FavouriteType.technician, targetId: id, isFavorite: next);
         return;
       }
 
       technicianFavouriteSave.setParams(id);
       await technicianFavouriteSave.exec();
-      FavoriteEventBus.I.fire(type: FavouriteType.technician);
+
+      checkFavouriteTechnician.setParams(id);
+      final checked = await checkFavouriteTechnician.exec();
+
       emit(state.copyWith(
         isFavorite: true,
         isFavoritedInBackend: true,
+        favouriteId: checked.favourites?.id,
       ));
+      FavoriteEventBus.I
+          .fire(type: FavouriteType.technician, targetId: id, isFavorite: true);
     } catch (e) {
       LogUtils.e("msg: ${e.toString()}");
     }
-    LogUtils.methodOut();
   }
 }

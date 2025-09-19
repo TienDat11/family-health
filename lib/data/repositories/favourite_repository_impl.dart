@@ -5,6 +5,7 @@ import 'package:glasses/data/models/favourites_details_model.dart';
 import 'package:glasses/data/requests/favourites_fetch_params.dart';
 import 'package:glasses/data/requests/favourites_params.dart';
 import 'package:glasses/data/requests/favourites_request.dart';
+import 'package:glasses/data/requests/favourites_patch_request.dart';
 import 'package:glasses/domain/entities/favourites_entity.dart';
 import 'package:glasses/domain/repositories/favourite_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -16,9 +17,14 @@ class FavouriteRepositoryImpl extends FavouriteRepository {
 
   @override
   Future<void> orderFavouriteSave(FavouritesRequest request) async {
-    LogUtils.d(
-        "Đã vào đây tôi sẽ xem request ra sao ${request.userId},packageId: ${request.packageId}, ${request.type}, comboId: ${request.monthComboId},technicianId: ${request.expertiseTechnicianId}");
     await client.post(ApiEndpoints.favourites, data: request.toJson());
+  }
+
+  @override
+  Future<void> updateFavourite(
+      String favouriteId, FavouritesPatchRequest request) async {
+    await client.patch("${ApiEndpoints.favourites}/$favouriteId",
+        data: request.toJson());
   }
 
   @override
@@ -35,27 +41,15 @@ class FavouriteRepositoryImpl extends FavouriteRepository {
       response = await client.get(
           '${ApiEndpoints.favourites}?type=${params.type.label}&userid=${params.userId}&monthComboId=${params.monthComboId}');
     }
-    FavouriteCheckEntity isCheck =
-        FavoriteResponse.fromJson(response.data).toCheckEntity();
-    return isCheck;
+    return FavoriteResponse.fromJson(response.data).toCheckEntity();
   }
 
   @override
-  Future<List<FavouriteEntity>> fetchFavouriteUser(FavoriteFetchParams params) async {
-    Response response =
-        await client.get('${ApiEndpoints.favourites}?type=${params.type.label}&userid=${params.userId}');
-    
-    LogUtils.d('FetchFavouriteUser response data: ${response.data}');
-    
-    try {
-      List<FavouriteEntity> data =
-          FavoriteResponse.fromJson(response.data).toEntities();
-      LogUtils.d('FetchFavouriteUser parsed data length: ${data.length}');
-      return data;
-    } catch (e, stackTrace) {
-      LogUtils.d('FetchFavouriteUser parse error: $e');
-      LogUtils.d('FetchFavouriteUser stack trace: $stackTrace');
-      rethrow;
-    }
+  Future<List<FavouriteEntity>> fetchFavouriteUser(
+      FavoriteFetchParams params) async {
+    final response = await client.get(
+        '${ApiEndpoints.favourites}?type=${params.type.label}&userid=${params.userId}');
+    final data = FavoriteResponse.fromJson(response.data).toEntities();
+    return data;
   }
 }

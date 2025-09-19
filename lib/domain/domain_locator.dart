@@ -706,4 +706,9 @@ void setupDomainLocator() {
   domainLocator.registerLazySingleton<UpdateLocationTechnicianUseCase>(
     () => UpdateLocationTechnicianUseCase(repository: dataLocator()),
   );
+
+  domainLocator.registerLazySingleton<FavouriteUpdateUseCase>(
+    () => FavouriteUpdateUseCase(
+        repository: dataLocator(), storage: dataLocator()),
+  );
 }

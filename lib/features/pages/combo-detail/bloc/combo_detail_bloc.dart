@@ -25,12 +25,14 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
   final ServiceComboDetailRatingCountUseCase getRatingCountByStar;
   final MonthComboFavouriteSaveUsecase monthComboFavouriteSave;
   final CheckFavouriteComboUseCase checkFavouritePackage;
+  final FavouriteUpdateUseCase favouriteUpdateUseCase;
 
   ComboDetailBloc({
     required this.fetchCombo,
     required this.getRatingCountByStar,
     required this.monthComboFavouriteSave,
     required this.checkFavouritePackage,
+    required this.favouriteUpdateUseCase,
   }) : super(ComboDetailState.initialize()) {
     on<FetchComboDetailEvent>(_fetchServiceDetail);
     on<SelectedPackageEvent>(_onSelectedPackage);
@@ -47,11 +49,10 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
     FetchComboDetailEvent event,
     Emitter<ComboDetailState> emit,
   ) async {
-    LogUtils.methodIn();
     try {
       fetchCombo.setParams(event.id);
       ComboEntity entity = await fetchCombo.exec();
-      
+
       getRatingCountByStar.setParams(
         ServiceComboDetailRatingCountRequest(
           monthComboId: entity.id,
@@ -61,17 +62,16 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
 
       bool isFavorite = false;
       bool isFavoritedInBackend = false;
+      String? favouriteId;
 
       try {
         checkFavouritePackage.setParams(event.id);
         final favouriteCheck = await checkFavouritePackage.exec();
         isFavoritedInBackend = favouriteCheck.isFavourite;
-
         isFavorite = favouriteCheck.favourites?.isFavourite ?? false;
-      } catch (e) {
-        LogUtils.e('Error checking favourite status: ${e.toString()}');
-      }
-      
+        favouriteId = favouriteCheck.favourites?.id;
+      } catch (e) {}
+
       emit(state.copyWith(
         entity: entity,
         isInitialLoading: false,
@@ -79,43 +79,51 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
         ratingCounts: ratingResult.data,
         isFavorite: isFavorite,
         isFavoritedInBackend: isFavoritedInBackend,
+        favouriteId: favouriteId,
       ));
-    } catch (e) {
-      LogUtils.e("msg: ${e.toString()}");
-    }
-    LogUtils.methodOut();
+    } catch (e) {}
   }
 
   FutureOr<void> _onSelectedPackage(
     SelectedPackageEvent event,
     Emitter<ComboDetailState> emit,
   ) {
-    LogUtils.methodIn();
     emit(state.copyWith(selectedPackage: event.entity));
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onToggleFavorite(
     ToggleFavoriteEvent event,
     Emitter<ComboDetailState> emit,
   ) async {
-    LogUtils.methodIn();
     try {
-      if (state.isFavoritedInBackend) {
-        emit(state.copyWith(isFavorite: false));
+      if (state.favouriteId != null) {
+        favouriteUpdateUseCase.setParams(FavouriteUpdateParams(
+          favouriteId: state.favouriteId!,
+          type: FavouriteType.comboPackage,
+          targetId: event.comboId,
+          isFavorite: !state.isFavorite,
+        ));
+        await favouriteUpdateUseCase.exec();
+        emit(state.copyWith(
+          isFavorite: !state.isFavorite,
+          isFavoritedInBackend: true,
+        ));
+        FavoriteEventBus.I.fire(type: FavouriteType.comboPackage, targetId: event.comboId, isFavorite: !state.isFavorite);
         return;
       }
 
       monthComboFavouriteSave.setParams(event.comboId);
       await monthComboFavouriteSave.exec();
-      FavoriteEventBus.I.fire(type: FavouriteType.comboPackage);
+
+      checkFavouritePackage.setParams(event.comboId);
+      final favouriteCheck = await checkFavouritePackage.exec();
+
       emit(state.copyWith(
         isFavorite: true,
         isFavoritedInBackend: true,
+        favouriteId: favouriteCheck.favourites?.id,
       ));
-    } catch (e) {
-      LogUtils.e("msg: ${e.toString()}");
-    }
-    LogUtils.methodOut();
+      FavoriteEventBus.I.fire(type: FavouriteType.comboPackage, targetId: event.comboId, isFavorite: true);
+    } catch (e) {}
   }
 }
