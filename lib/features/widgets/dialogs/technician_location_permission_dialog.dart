@@ -36,7 +36,8 @@ class TechnicianLocationPermissionDialog extends StatelessWidget {
       insetAnimationDuration: const Duration(milliseconds: 180),
       insetPadding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(UISizes.square.r16)),
+        borderRadius: BorderRadius.circular(UISizes.square.r16),
+      ),
       child: Padding(
         padding: EdgeInsets.all(UISizes.square.r16),
         child: Column(
@@ -54,7 +55,7 @@ class TechnicianLocationPermissionDialog extends StatelessWidget {
             ),
             SizedBox(height: UISizes.height.h12),
             UIText(
-              title: "Cho phép dùng vị trí của bạn",
+              title: context.locationPermissionTitle,
               titleSize: UISizes.font.sp18,
               fontWeight: FontWeight.w700,
               titleColor: UIColors.dialogTitle,
@@ -62,8 +63,7 @@ class TechnicianLocationPermissionDialog extends StatelessWidget {
             ),
             SizedBox(height: UISizes.height.h8),
             UIText(
-              title:
-                  "Ứng dụng cần vị trí của bạn để tính khoảng cách. Chỉ KTV trong bán kính 10km mới được hiển thị đơn hàng.",
+              title: context.locationPermissionDescription('10km'),
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp14,
               fontWeight: FontWeight.w400,
@@ -77,7 +77,7 @@ class TechnicianLocationPermissionDialog extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: UISizes.height.h6),
                 child: UIText(
-                  title: "Cho phép truy cập vị trí",
+                  title: context.allowLocationAccess,
                   titleColor: UIColors.white,
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w600,

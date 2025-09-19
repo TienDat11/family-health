@@ -10,6 +10,7 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/services/location_services.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 
 class TechnicianReceiveTourCard extends StatelessWidget {
   const TechnicianReceiveTourCard({super.key});
@@ -51,8 +52,8 @@ class TechnicianReceiveTourCard extends StatelessWidget {
                     SizedBox(width: UISizes.width.w8),
                     UIText(
                       title: isOn
-                          ? 'Bạn đang BẬT chế độ nhận tour'
-                          : 'Bạn đang TẮT chế độ nhận tour',
+                          ? context.receiveTourOnStatus
+                          : context.receiveTourOffStatus,
                       textAlign: TextAlign.center,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w600,
@@ -95,7 +96,9 @@ class TechnicianReceiveTourCard extends StatelessWidget {
                       SvgPicture.asset(UISvgs.powerSvg, color: UIColors.white),
                       SizedBox(width: UISizes.width.w8),
                       UIText(
-                        title: isUpdating ? 'Đang bật...' : 'Bật Nhận tour',
+                        title: isUpdating
+                            ? context.turningOn
+                            : context.turnOnReceiveTour,
                         titleColor: UIColors.white,
                         fontWeight: FontWeight.w500,
                         titleSize: UISizes.font.sp14,
@@ -121,7 +124,9 @@ class TechnicianReceiveTourCard extends StatelessWidget {
                       ),
                       SizedBox(width: UISizes.width.w8),
                       UIText(
-                        title: isUpdating ? 'Đang tắt...' : 'Tắt Nhận tour',
+                        title: isUpdating
+                            ? context.turningOff
+                            : context.turnOffReceiveTour,
                         fontWeight: FontWeight.w500,
                         titleSize: UISizes.font.sp14,
                         titleColor: UIColors.primaryColor,

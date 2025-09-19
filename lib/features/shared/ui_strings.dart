@@ -916,4 +916,14 @@ extension AppTexts on BuildContext {
   String get chooseTime => S.of(this).chooseTime;
   String get useCurrentLocation => S.of(this).useCurrentLocation;
   String get cannotGetCurrentLocation => S.of(this).cannotGetCurrentLocation;
+  String get locationPermissionTitle => S.of(this).locationPermissionTitle;
+  String locationPermissionDescription(String radius) =>
+      S.of(this).locationPermissionDescription(radius);
+  String get allowLocationAccess => S.of(this).allowLocationAccess;
+  String get receiveTourOnStatus => S.of(this).receiveTourOnStatus;
+  String get receiveTourOffStatus => S.of(this).receiveTourOffStatus;
+  String get turningOn => S.of(this).turningOn;
+  String get turnOnReceiveTour => S.of(this).turnOnReceiveTour;
+  String get turningOff => S.of(this).turningOff;
+  String get turnOffReceiveTour => S.of(this).turnOffReceiveTour;
 }

@@ -6039,6 +6039,96 @@ class S {
       args: [],
     );
   }
+
+  /// `Cho phép dùng vị trí của bạn`
+  String get locationPermissionTitle {
+    return Intl.message(
+      'Cho phép dùng vị trí của bạn',
+      name: 'locationPermissionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ứng dụng cần vị trí của bạn để tính khoảng cách. Chỉ KTV trong bán kính {radius} mới được hiển thị đơn hàng.`
+  String locationPermissionDescription(String radius) {
+    return Intl.message(
+      'Ứng dụng cần vị trí của bạn để tính khoảng cách. Chỉ KTV trong bán kính $radius mới được hiển thị đơn hàng.',
+      name: 'locationPermissionDescription',
+      desc: 'Mô tả vì sao cần vị trí, có tham số bán kính',
+      args: [radius],
+    );
+  }
+
+  /// `Cho phép truy cập vị trí`
+  String get allowLocationAccess {
+    return Intl.message(
+      'Cho phép truy cập vị trí',
+      name: 'allowLocationAccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bạn đang BẬT chế độ nhận tour`
+  String get receiveTourOnStatus {
+    return Intl.message(
+      'Bạn đang BẬT chế độ nhận tour',
+      name: 'receiveTourOnStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bạn đang TẮT chế độ nhận tour`
+  String get receiveTourOffStatus {
+    return Intl.message(
+      'Bạn đang TẮT chế độ nhận tour',
+      name: 'receiveTourOffStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đang bật...`
+  String get turningOn {
+    return Intl.message(
+      'Đang bật...',
+      name: 'turningOn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bật Nhận tour`
+  String get turnOnReceiveTour {
+    return Intl.message(
+      'Bật Nhận tour',
+      name: 'turnOnReceiveTour',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đang tắt...`
+  String get turningOff {
+    return Intl.message(
+      'Đang tắt...',
+      name: 'turningOff',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tắt Nhận tour`
+  String get turnOffReceiveTour {
+    return Intl.message(
+      'Tắt Nhận tour',
+      name: 'turnOffReceiveTour',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
