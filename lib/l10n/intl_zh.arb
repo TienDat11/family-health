@@ -649,5 +649,19 @@
   "notYetResponded": "Chưa phản hồi",
   "chooseTime": "Chọn thời gian",
   "useCurrentLocation": "Sử dụng vị trí hiện tại",
-  "cannotGetCurrentLocation": "Bạn chưa bật định vị"
+  "cannotGetCurrentLocation": "Bạn chưa bật định vị",
+  "locationPermissionTitle": "Cho phép dùng vị trí của bạn",
+  "locationPermissionDescription": "Ứng dụng cần vị trí của bạn để tính khoảng cách. Chỉ KTV trong bán kính {radius} mới được hiển thị đơn hàng.",
+  "@locationPermissionDescription": {
+    "description": "Mô tả vì sao cần vị trí, có tham số bán kính",
+    "placeholders": { "radius": { "type": "String" } }
+  },
+  "allowLocationAccess": "Cho phép truy cập vị trí",
+
+  "receiveTourOnStatus": "Bạn đang BẬT chế độ nhận tour",
+  "receiveTourOffStatus": "Bạn đang TẮT chế độ nhận tour",
+  "turningOn": "Đang bật...",
+  "turnOnReceiveTour": "Bật Nhận tour",
+  "turningOff": "Đang tắt...",
+  "turnOffReceiveTour": "Tắt Nhận tour"
 }

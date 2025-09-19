@@ -41,71 +41,74 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m8(file) => "こんにちは、${file}";
 
-  static String m9(monday, friday) => "${monday} - ${friday}";
+  static String m9(radius) =>
+      "Ứng dụng cần vị trí của bạn để tính khoảng cách. Chỉ KTV trong bán kính ${radius} mới được hiển thị đơn hàng.";
 
-  static String m10(file) => "${file}";
+  static String m10(monday, friday) => "${monday} - ${friday}";
 
-  static String m11(numOfItems) => "${numOfItems} 個が使用されました";
+  static String m11(file) => "${file}";
 
-  static String m12(time) => "${time} 分:";
+  static String m12(numOfItems) => "${numOfItems} 個が使用されました";
 
-  static String m13(field) => "x${field}";
+  static String m13(time) => "${time} 分:";
 
-  static String m14(file) => "数量: ${file}";
+  static String m14(field) => "x${field}";
 
-  static String m15(numOfReviews) => "${numOfReviews} 件のレビュー";
+  static String m15(file) => "数量: ${file}";
 
-  static String m16(numOfServices) => "${numOfServices} サービス";
+  static String m16(numOfReviews) => "${numOfReviews} 件のレビュー";
 
-  static String m17(file) => "${file} 回";
+  static String m17(numOfServices) => "${numOfServices} サービス";
 
-  static String m18(file) => "${file}:";
+  static String m18(file) => "${file} 回";
 
-  static String m19(file) => "${file}%";
+  static String m19(file) => "${file}:";
 
   static String m20(file) => "${file}%";
 
-  static String m21(file) => "#${file}";
+  static String m21(file) => "${file}%";
 
-  static String m22(file) => "${file}";
+  static String m22(file) => "#${file}";
 
   static String m23(file) => "${file}";
 
-  static String m24(file) => "x${file}";
+  static String m24(file) => "${file}";
 
   static String m25(file) => "x${file}";
 
-  static String m26(file) => "${file}";
+  static String m26(file) => "x${file}";
 
-  static String m27(file1, file2) => "${file1}/${file2}";
+  static String m27(file) => "${file}";
 
-  static String m28(file) => "${file}:";
+  static String m28(file1, file2) => "${file1}/${file2}";
 
-  static String m29(field) => "送信済み ${field}";
+  static String m29(file) => "${file}:";
 
-  static String m30(field) => "${field}時間前に送";
+  static String m30(field) => "送信済み ${field}";
 
-  static String m31(field) => "${field}分前に送信";
+  static String m31(field) => "${field}時間前に送";
 
-  static String m32(file1, file2) => "${file1} ${file2}";
+  static String m32(field) => "${field}分前に送信";
 
-  static String m33(file) => "${file}:";
+  static String m33(file1, file2) => "${file1} ${file2}";
 
   static String m34(file) => "${file}:";
 
-  static String m35(file) => "ステータス::: ${file}";
+  static String m35(file) => "${file}:";
 
-  static String m36(file) => "${file} をカートに更新しました。";
+  static String m36(file) => "ステータス::: ${file}";
 
-  static String m37(file) => "${file} 分/回";
+  static String m37(file) => "${file} をカートに更新しました。";
 
   static String m38(file) => "${file} 分/回";
 
-  static String m39(numOfMoney) => "${numOfMoney} đ";
+  static String m39(file) => "${file} 分/回";
 
-  static String m40(file) => "${file} - お得なパッケージ";
+  static String m40(numOfMoney) => "${numOfMoney} đ";
 
-  static String m41(saturday, sunday) => "${saturday}, ${sunday}";
+  static String m41(file) => "${file} - お得なパッケージ";
+
+  static String m42(saturday, sunday) => "${saturday}, ${sunday}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -155,6 +158,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "all": MessageLookupByLibrary.simpleMessage("すべて"),
         "allHistoryTransactions":
             MessageLookupByLibrary.simpleMessage("Tất cả"),
+        "allowLocationAccess":
+            MessageLookupByLibrary.simpleMessage("Cho phép truy cập vị trí"),
         "alreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("アカウントをお持ちですか？"),
         "alreadyResponded": MessageLookupByLibrary.simpleMessage("Đã phản hồi"),
@@ -522,6 +527,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "leaveGroup": MessageLookupByLibrary.simpleMessage("グループを退出"),
         "liveStreamingPlatform":
             MessageLookupByLibrary.simpleMessage("ライブ配信プラットフォーム"),
+        "locationPermissionDescription": m9,
+        "locationPermissionTitle": MessageLookupByLibrary.simpleMessage(
+            "Cho phép dùng vị trí của bạn"),
         "login": MessageLookupByLibrary.simpleMessage("ログイン"),
         "loginNow": MessageLookupByLibrary.simpleMessage("今すぐログイン"),
         "loginToUseService":
@@ -540,7 +548,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "massageTechnician": MessageLookupByLibrary.simpleMessage("マッサージ技術者"),
         "messages": MessageLookupByLibrary.simpleMessage("メッセージ"),
         "monday": MessageLookupByLibrary.simpleMessage("月曜日"),
-        "mondayToFriday": m9,
+        "mondayToFriday": m10,
         "moneyDepositedIntoFamilyHealthWallet":
             MessageLookupByLibrary.simpleMessage("ファミリーヘルスウォレットに入金されました"),
         "monthlyCombo": MessageLookupByLibrary.simpleMessage("月間コンボ"),
@@ -574,14 +582,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
         "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
-        "numOfItems": m10,
-        "numOfItemsUsed": m11,
-        "numOfMinutes": m12,
-        "numOfOption": m13,
-        "numOfOptionFormatted": m14,
-        "numOfReviews": m15,
-        "numOfSelectedServices": m16,
-        "numOfTimes": m17,
+        "numOfItems": m11,
+        "numOfItemsUsed": m12,
+        "numOfMinutes": m13,
+        "numOfOption": m14,
+        "numOfOptionFormatted": m15,
+        "numOfReviews": m16,
+        "numOfSelectedServices": m17,
+        "numOfTimes": m18,
         "oilMassage30Minutes":
             MessageLookupByLibrary.simpleMessage("オイルマッサージ 30分"),
         "oilMassage60mX1":
@@ -630,7 +638,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "package": MessageLookupByLibrary.simpleMessage("パッケージ"),
         "packageNotSelected":
             MessageLookupByLibrary.simpleMessage("パッケージが選択されていません"),
-        "packageTitle": m18,
+        "packageTitle": m19,
         "paid": MessageLookupByLibrary.simpleMessage("支払い済み"),
         "paidHistoryTransactions":
             MessageLookupByLibrary.simpleMessage("Thanh toán"),
@@ -657,14 +665,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "pendingConfirmation": MessageLookupByLibrary.simpleMessage("確認待ち"),
         "pendingTransaction":
             MessageLookupByLibrary.simpleMessage("Đang xử lý"),
-        "percent": m19,
+        "percent": m20,
         "percent10DiscountForSelectedPackage":
             MessageLookupByLibrary.simpleMessage("選択したパッケージの10%割引"),
         "percentDiscountForAdvanceBooking10":
             MessageLookupByLibrary.simpleMessage("事前予約で10%割引"),
         "percentPackageDiscountCode10":
             MessageLookupByLibrary.simpleMessage("10% 割引パッケージコード"),
-        "percentage": m20,
+        "percentage": m21,
         "personalImageWarning":
             MessageLookupByLibrary.simpleMessage("少なくとも2枚の画像を追加してください"),
         "personalImages": MessageLookupByLibrary.simpleMessage("個人の画像を追加"),
@@ -714,12 +722,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "profilePicture": MessageLookupByLibrary.simpleMessage("プロフィール写真"),
         "programDuration": MessageLookupByLibrary.simpleMessage("プログラム期間"),
         "promotion": MessageLookupByLibrary.simpleMessage("プロモーション"),
-        "promotionCode": m21,
+        "promotionCode": m22,
         "promotionOrDiscountProgram":
             MessageLookupByLibrary.simpleMessage("プロモーション/割引プログラム"),
         "promotionPrice": MessageLookupByLibrary.simpleMessage("プロモーション"),
-        "provinceName": m22,
-        "provinceNamed": m23,
+        "provinceName": m23,
+        "provinceNamed": m24,
         "provinceOrCity": MessageLookupByLibrary.simpleMessage("都道府県"),
         "q100000VNDPerKm":
             MessageLookupByLibrary.simpleMessage("*100,000 VND/km*"),
@@ -728,16 +736,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "qrCodeManagement": MessageLookupByLibrary.simpleMessage("個人QRコード管理"),
         "qualityOfService":
             MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
-        "quantity": m24,
-        "quantityFormatted": m25,
+        "quantity": m25,
+        "quantityFormatted": m26,
         "raffleNumber": MessageLookupByLibrary.simpleMessage("抽選番号:"),
-        "rating": m26,
+        "rating": m27,
         "reOrder": MessageLookupByLibrary.simpleMessage("再注文"),
         "reason": MessageLookupByLibrary.simpleMessage("Vấn đề gặp phải"),
         "reasonDetail": MessageLookupByLibrary.simpleMessage("発生した問題の詳細"),
         "receive": MessageLookupByLibrary.simpleMessage("Nhận tiền hoa hồng"),
         "receiveHistoryTransactions":
             MessageLookupByLibrary.simpleMessage("Nhận tiền"),
+        "receiveTourOffStatus": MessageLookupByLibrary.simpleMessage(
+            "Bạn đang TẮT chế độ nhận tour"),
+        "receiveTourOnStatus": MessageLookupByLibrary.simpleMessage(
+            "Bạn đang BẬT chế độ nhận tour"),
         "received": MessageLookupByLibrary.simpleMessage("受信済み"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("受取アカウント："),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("ポイント交換"),
@@ -795,16 +807,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectTechnician": MessageLookupByLibrary.simpleMessage("技術者を選択"),
         "selectTime": MessageLookupByLibrary.simpleMessage("時間を選択"),
         "selected": MessageLookupByLibrary.simpleMessage("選択済み"),
-        "selectedCount": m27,
-        "selectedText": m28,
+        "selectedCount": m28,
+        "selectedText": m29,
         "sendYourInformation": MessageLookupByLibrary.simpleMessage("情報を送信する"),
         "sent": MessageLookupByLibrary.simpleMessage("送信済み"),
-        "sentDate": m29,
-        "sentHoursAgo": m30,
-        "sentMinutesAgo": m31,
+        "sentDate": m30,
+        "sentHoursAgo": m31,
+        "sentMinutesAgo": m32,
         "serveTime": MessageLookupByLibrary.simpleMessage("サービス時間"),
-        "serveTimeFormatted": m32,
-        "serveTimed": m33,
+        "serveTimeFormatted": m33,
+        "serveTimed": m34,
         "service": MessageLookupByLibrary.simpleMessage("サービス"),
         "serviceBookingSuccessfulNotification":
             MessageLookupByLibrary.simpleMessage(
@@ -845,8 +857,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "statistics": MessageLookupByLibrary.simpleMessage("統計"),
         "status": MessageLookupByLibrary.simpleMessage("ステータス"),
         "statusL": MessageLookupByLibrary.simpleMessage("ステータス:"),
-        "statusText": m34,
-        "statusValue": m35,
+        "statusText": m35,
+        "statusValue": m36,
         "step1LoginToFamilyHealthApp": MessageLookupByLibrary.simpleMessage(
             "Bước 1: Đăng nhập vào tài khoản trên ứng dụng Family Health"),
         "step2AccessWalletInPersonalSection":
@@ -917,9 +929,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Chuyển khoản thất bại"),
         "tuesday": MessageLookupByLibrary.simpleMessage("火曜日"),
         "turn": MessageLookupByLibrary.simpleMessage("回"),
+        "turnOffReceiveTour":
+            MessageLookupByLibrary.simpleMessage("Tắt Nhận tour"),
+        "turnOnReceiveTour":
+            MessageLookupByLibrary.simpleMessage("Bật Nhận tour"),
+        "turningOff": MessageLookupByLibrary.simpleMessage("Đang tắt..."),
+        "turningOn": MessageLookupByLibrary.simpleMessage("Đang bật..."),
         "unprofessional": MessageLookupByLibrary.simpleMessage(
             "Kỹ thuật massage không chuyên nghiệp"),
-        "updateCartMessage": m36,
+        "updateCartMessage": m37,
         "updateInformationFailed":
             MessageLookupByLibrary.simpleMessage("情報の更新に失敗しました"),
         "updateInformationSuccessful":
@@ -927,8 +945,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "updateOrderJourney": MessageLookupByLibrary.simpleMessage("注文状況を更新"),
         "upgradeAccount": MessageLookupByLibrary.simpleMessage("アカウントをアップグレード"),
         "urgent": MessageLookupByLibrary.simpleMessage("緊急"),
-        "usageTime": m37,
-        "usageTimeFormatted": m38,
+        "usageTime": m38,
+        "usageTimeFormatted": m39,
         "useCurrentLocation":
             MessageLookupByLibrary.simpleMessage("Sử dụng vị trí hiện tại"),
         "useMonthlyComboNormal60ForThisService":
@@ -944,15 +962,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "viewOrderJourney": MessageLookupByLibrary.simpleMessage("注文の進捗を見る"),
         "viewOrderJourneyy": MessageLookupByLibrary.simpleMessage("注文履歴を表示"),
         "viewed": MessageLookupByLibrary.simpleMessage("閲覧済み"),
-        "vnd": m39,
+        "vnd": m40,
         "voucher": MessageLookupByLibrary.simpleMessage("バウチャー"),
         "voucherDetails": MessageLookupByLibrary.simpleMessage("バウチャーの詳細"),
         "voucherManagement": MessageLookupByLibrary.simpleMessage("バウチャー管理"),
-        "voucherText": m40,
+        "voucherText": m41,
         "walletManagement": MessageLookupByLibrary.simpleMessage("ウォレット管理"),
         "wardOrCommune": MessageLookupByLibrary.simpleMessage("町/村"),
         "wednesday": MessageLookupByLibrary.simpleMessage("水曜日"),
-        "weekend": m41,
+        "weekend": m42,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("あなたは誰ですか？"),
         "withdraw": MessageLookupByLibrary.simpleMessage("Thanh toán dịch vụ"),
         "withdrawHistoryTransactions":
