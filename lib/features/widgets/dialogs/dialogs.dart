@@ -61,6 +61,7 @@ import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import 'package:uuid/uuid.dart';
+import 'package:geocoding/geocoding.dart' as geocoding;
 
 part 'skip_dialog.dart';
 part 'wrong_otp_dialog.dart';

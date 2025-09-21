@@ -10,6 +10,13 @@ class HomeState extends BaseBlocState {
   final Map<String, bool> packageFavoriteStatus;
   final Map<String, bool> technicianFavoriteStatus;
   final AddressEntity? defaultAddress;
+  final String? currentAddressText;
+  final double? currentLat;
+  final double? currentLon;
+  final String? currentProvince;
+  final String? currentDistrict;
+  final String? currentWard;
+  final String? currentStreet;
 
   HomeState({
     required this.banners,
@@ -23,6 +30,13 @@ class HomeState extends BaseBlocState {
     this.packageFavoriteStatus = const {},
     this.technicianFavoriteStatus = const {},
     this.defaultAddress,
+    this.currentAddressText,
+    this.currentLat,
+    this.currentLon,
+    this.currentProvince,
+    this.currentDistrict,
+    this.currentWard,
+    this.currentStreet,
   });
 
   HomeState copyWith({
@@ -37,6 +51,13 @@ class HomeState extends BaseBlocState {
     Map<String, bool>? packageFavoriteStatus,
     Map<String, bool>? technicianFavoriteStatus,
     AddressEntity? defaultAddress,
+    String? currentAddressText,
+    double? currentLat,
+    double? currentLon,
+    String? currentProvince,
+    String? currentDistrict,
+    String? currentWard,
+    String? currentStreet,
   }) {
     return HomeState(
       banners: banners ?? this.banners,
@@ -47,9 +68,18 @@ class HomeState extends BaseBlocState {
       accumulate: accumulate ?? this.accumulate,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
-      packageFavoriteStatus: packageFavoriteStatus ?? this.packageFavoriteStatus,
-      technicianFavoriteStatus: technicianFavoriteStatus ?? this.technicianFavoriteStatus,
+      packageFavoriteStatus:
+          packageFavoriteStatus ?? this.packageFavoriteStatus,
+      technicianFavoriteStatus:
+          technicianFavoriteStatus ?? this.technicianFavoriteStatus,
       defaultAddress: defaultAddress ?? this.defaultAddress,
+      currentAddressText: currentAddressText ?? this.currentAddressText,
+      currentLat: currentLat ?? this.currentLat,
+      currentLon: currentLon ?? this.currentLon,
+      currentProvince: currentProvince ?? this.currentProvince,
+      currentDistrict: currentDistrict ?? this.currentDistrict,
+      currentWard: currentWard ?? this.currentWard,
+      currentStreet: currentStreet ?? this.currentStreet,
     );
   }
 }
@@ -67,5 +97,12 @@ class InitialState extends HomeState {
           packageFavoriteStatus: const {},
           technicianFavoriteStatus: const {},
           defaultAddress: null,
+          currentAddressText: null,
+          currentLat: null,
+          currentLon: null,
+          currentProvince: null,
+          currentDistrict: null,
+          currentWard: null,
+          currentStreet: null,
         );
 }

@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
@@ -24,11 +23,12 @@ import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
+import 'package:glasses/domain/usecases/address_usecases.dart'
+    show ForwardGeocodeAddressUseCase;
 import 'package:glasses/domain/utils/package_utils.dart';
 import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
-import 'package:geolocator/geolocator.dart';
 
 part 'home_event.dart';
 part 'home_state.dart';
@@ -48,9 +48,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       statelessCheckFavouriteTechnicianUseCase;
 
   final GetDefaultAddressUseCase getDefaultAddress;
-
   final FetchFavouriteUserUseCase fetchFavouriteUserUseCase;
   final FetchFavouriteTechnicianUseCase fetchFavouriteTechnicianUseCase;
+  final ForwardGeocodeAddressUseCase forwardGeocodeAddress;
 
   late final StreamSubscription _favSub;
 
@@ -67,14 +67,15 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
     required this.getDefaultAddress,
     required this.fetchFavouriteUserUseCase,
     required this.fetchFavouriteTechnicianUseCase,
+    required this.forwardGeocodeAddress,
   }) : super(InitialState()) {
     on<OnInitialize>(_onInitialize);
     on<UpdateProfileEvent>(_onUpdateProfile);
     on<CheckPackagesFavoriteStatus>(_onCheckPackagesFavoriteStatus);
     on<CheckTechniciansFavoriteStatus>(_onCheckTechniciansFavoriteStatus);
     on<FetchDefaultAddressEvent>(_onFetchDefaultAddress);
-
     on<RefreshFavoritesStatus>(_onRefreshFavoritesStatus);
+    on<UpdateCurrentAddressEvent>(_onUpdateCurrentAddress);
 
     _favSub = FavoriteEventBus.I.stream.listen((e) {
       add(RefreshFavoritesStatus(type: e.type));
@@ -82,9 +83,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onInitialize(
-    OnInitialize event,
-    Emitter<HomeState> emit,
-  ) async {
+      OnInitialize event, Emitter<HomeState> emit) async {
     try {
       fetchPackages.setParams(ServiceParams(page: 1, limited: 5));
       fetchCombos.setParams(ServiceParams(page: 1, limited: 3));
@@ -99,29 +98,45 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
 
       double? currentLat;
       double? currentLon;
+      String? currentAddressText;
+
       final locationService = LocationServices();
       final hasPermission = await locationService.requestLocationPermission();
       if (hasPermission) {
-        final position = await Geolocator.getCurrentPosition();
-        currentLat = position.latitude;
-        currentLon = position.longitude;
+        final gate = await locationService.ensureReady();
+        if (gate == LocationGateResult.granted) {
+          currentLat = locationService.lastPosition?.latitude;
+          currentLon = locationService.lastPosition?.longitude;
+        }
       }
 
       if (!storageRepository.getAccessToken().isNullOrEmpty) {
         profile = await fetchProfile.exec();
         fetchReferralCode.setParams(profile.id);
         accumulate = await fetchReferralCode.exec();
+        defaultAddress = await getDefaultAddress.exec();
+        currentAddressText = defaultAddress?.address;
+
+        // Nếu chưa có tọa độ nhưng có địa chỉ text -> forward geocode
+        if ((currentLat == null || currentLon == null) &&
+            (currentAddressText?.isNotEmpty ?? false)) {
+          LogUtils.d('ForwardGeocode:init:addr="$currentAddressText"');
+          final geo = await forwardGeocodeAddress.exec(currentAddressText!);
+          currentLat = geo?.latitude;
+          currentLon = geo?.longitude;
+          LogUtils.d('ForwardGeocode:init:lat=$currentLat lon=$currentLon');
+        }
+
+        LogUtils.d('FetchTech:init:lat=$currentLat lon=$currentLon');
         technicians = await fetchTechniciansWithDistance.exec(
           currentLat: currentLat,
           currentLon: currentLon,
         );
-        defaultAddress = await getDefaultAddress.exec();
       }
 
       banners = await fetchAllBanners.exec();
       final packageResponse = await fetchPackages.exec();
       packages = packageResponse.items.map((e) => e.toListEntity()).toList();
-
       final comboResponse = await fetchCombos.exec();
       combos = comboResponse.items.map((e) => e.toListEntity()).toList();
 
@@ -134,6 +149,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         accumulate: accumulate,
         technicians: technicians,
         defaultAddress: defaultAddress,
+        currentAddressText: currentAddressText,
+        currentLat: currentLat,
+        currentLon: currentLon,
         isInitialLoading: false,
       ));
 
@@ -152,9 +170,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onUpdateProfile(
-    UpdateProfileEvent event,
-    Emitter<HomeState> emit,
-  ) async {
+      UpdateProfileEvent event, Emitter<HomeState> emit) async {
     try {
       emit(state.copyWith(isInitialLoading: true));
       UserModel? profile;
@@ -175,9 +191,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onCheckPackagesFavoriteStatus(
-    CheckPackagesFavoriteStatus event,
-    Emitter<HomeState> emit,
-  ) async {
+      CheckPackagesFavoriteStatus event, Emitter<HomeState> emit) async {
     try {
       final ids = event.packageIds;
       final results = await Future.wait(ids.map((id) async {
@@ -192,9 +206,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onCheckTechniciansFavoriteStatus(
-    CheckTechniciansFavoriteStatus event,
-    Emitter<HomeState> emit,
-  ) async {
+      CheckTechniciansFavoriteStatus event, Emitter<HomeState> emit) async {
     try {
       final ids = event.technicianIds;
       final results = await Future.wait(ids.map((id) async {
@@ -209,9 +221,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onFetchDefaultAddress(
-    FetchDefaultAddressEvent event,
-    Emitter<HomeState> emit,
-  ) async {
+      FetchDefaultAddressEvent event, Emitter<HomeState> emit) async {
     try {
       final defaultAddress = await getDefaultAddress.exec();
       emit(state.copyWith(defaultAddress: defaultAddress));
@@ -221,9 +231,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onRefreshFavoritesStatus(
-    RefreshFavoritesStatus event,
-    Emitter<HomeState> emit,
-  ) async {
+      RefreshFavoritesStatus event, Emitter<HomeState> emit) async {
     final visibleServiceIds = state.packages
         .expand((row) => [row.first.id, if (row.second != null) row.second!.id])
         .whereType<String>()
@@ -240,7 +248,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
             .toSet();
 
         final newMap = {
-          for (final id in visibleServiceIds) id: favServiceIdSet.contains(id),
+          for (final id in visibleServiceIds) id: favServiceIdSet.contains(id)
         };
         emit(state.copyWith(packageFavoriteStatus: newMap));
       } catch (e) {
@@ -257,12 +265,73 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
             .toSet();
 
         final newMap = {
-          for (final id in visibleTechIds) id: favTechIdSet.contains(id),
+          for (final id in visibleTechIds) id: favTechIdSet.contains(id)
         };
         emit(state.copyWith(technicianFavoriteStatus: newMap));
       } catch (e) {
         LogUtils.e('Refresh technician favourites error: $e');
       }
+    }
+  }
+
+  Future<void> _onUpdateCurrentAddress(
+      UpdateCurrentAddressEvent event, Emitter<HomeState> emit) async {
+    try {
+      emit(state.copyWith(isInitialLoading: true));
+
+      final parts = <String>[];
+      if ((event.street ?? '').trim().isNotEmpty) {
+        parts.add((event.street ?? '').trim());
+      }
+      if ((event.ward ?? '').trim().isNotEmpty) {
+        parts.add((event.ward ?? '').trim());
+      }
+      if ((event.district ?? '').trim().isNotEmpty) {
+        parts.add((event.district ?? '').trim());
+      }
+      if ((event.province ?? '').trim().isNotEmpty) {
+        parts.add((event.province ?? '').trim());
+      }
+      final fullText =
+          parts.isEmpty ? (event.fullAddressText ?? '') : parts.join(', ');
+
+      LogUtils.d(
+          'UpdateAddr:inputText="$fullText" lat=${event.lat} lon=${event.lon}');
+
+      double? lat = event.lat;
+      double? lon = event.lon;
+
+      if ((lat == null || lon == null) && fullText.isNotEmpty) {
+        LogUtils.d('ForwardGeocode:update:addr="$fullText"');
+        final geo = await forwardGeocodeAddress.exec(fullText);
+        lat = geo?.latitude;
+        lon = geo?.longitude;
+        LogUtils.d('ForwardGeocode:update:lat=$lat lon=$lon');
+      }
+
+      LogUtils.d('FetchTech:update:lat=$lat lon=$lon');
+      final technicians = await fetchTechniciansWithDistance.exec(
+        currentLat: lat,
+        currentLon: lon,
+      );
+
+      emit(state.copyWith(
+        technicians: technicians,
+        currentAddressText: fullText.isEmpty ? null : fullText,
+        currentLat: lat,
+        currentLon: lon,
+        currentProvince: event.province,
+        currentDistrict: event.district,
+        currentWard: event.ward,
+        currentStreet: event.street,
+        isInitialLoading: false,
+      ));
+
+      final allTechIds = technicians.map((e) => e.id).toSet().toList();
+      add(CheckTechniciansFavoriteStatus(allTechIds));
+    } catch (e) {
+      LogUtils.e('UpdateCurrentAddressEvent error: $e');
+      emit(state.copyWith(isInitialLoading: false));
     }
   }
 

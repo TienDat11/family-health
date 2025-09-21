@@ -12,6 +12,7 @@ import 'package:glasses/data/repositories/expertise_technician_repository_impl.d
 import 'package:glasses/data/repositories/faq_repository_impl.dart';
 import 'package:glasses/data/repositories/favourite_repository_impl.dart';
 import 'package:glasses/data/repositories/fcm_repository_impl.dart';
+import 'package:glasses/data/repositories/geocoding_repository_impl.dart';
 import 'package:glasses/data/repositories/lucky_number_repository_impl.dart';
 import 'package:glasses/data/repositories/lucky_wheel_repository_impl.dart';
 import 'package:glasses/data/repositories/notification_repository_impl.dart';
@@ -33,6 +34,7 @@ import 'package:glasses/data/repositories/technician_statistics_repository_impl.
 import 'package:glasses/data/repositories/voucher_repository_impl.dart';
 import 'package:glasses/data/repositories/technician_complain_repository_impl.dart';
 import 'package:glasses/domain/repositories/commission_repository.dart';
+import 'package:glasses/domain/repositories/geocoding_repository.dart';
 import 'package:glasses/domain/repositories/technician_repository.dart';
 import 'package:glasses/domain/repositories/upgrade_account_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -216,6 +218,10 @@ Future<void> setupDataLocator() async {
     ),
   );
   dataLocator.registerLazySingleton<CommissionRepository>(
-        () => CommissionRepositoryImpl(client: dataLocator<ApiClient>()),
+    () => CommissionRepositoryImpl(client: dataLocator<ApiClient>()),
+  );
+
+  dataLocator.registerLazySingleton<GeocodingRepository>(
+    () => GeocodingRepositoryImpl(client: dataLocator<ApiClient>()),
   );
 }

@@ -721,4 +721,8 @@ void setupDomainLocator() {
   domainLocator.registerLazySingleton<UnReadNotificationUseCase>(
         () => UnReadNotificationUseCase(repository: dataLocator()),
   );
+  
+  domainLocator.registerLazySingleton<ForwardGeocodeAddressUseCase>(
+    () => ForwardGeocodeAddressUseCase(repository: dataLocator()),
+  );
 }

@@ -104,4 +104,5 @@ class ApiEndpoints {
   static String technicianToggleReceiveTour(String userId) => '/users/on-off/$userId';
   static const String commissions = "/commissions";
   static const String updateTechnicianLocation = "/expertise-technicians/update-location";
+  static const String externalGeocodeSearch = 'https://nominatim.openstreetmap.org/search';
 }

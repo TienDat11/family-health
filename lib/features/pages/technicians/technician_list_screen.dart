@@ -15,6 +15,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/tabbar/tab_bar_widget.dart';
+import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 
 @RoutePage()
 class ExpertiseTechnicianListScreen extends StatefulWidget {
@@ -28,10 +29,19 @@ class ExpertiseTechnicianListScreen extends StatefulWidget {
 class _ExpertiseTechnicianListScreenState
     extends State<ExpertiseTechnicianListScreen> {
   late ExpertiseTechnicianListBloc _bloc;
+  HomeBloc? _homeBloc;
 
   @override
   void initState() {
     _bloc = featureLocator.get<ExpertiseTechnicianListBloc>();
+    try {
+      // Nếu dùng get_it:
+      if (featureLocator.isRegistered<HomeBloc>()) {
+        _homeBloc = featureLocator.get<HomeBloc>();
+      }
+    } catch (_) {
+      _homeBloc = null;
+    }
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialExpertiseTechnicianListEvent());
@@ -42,7 +52,7 @@ class _ExpertiseTechnicianListScreenState
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: const BackTitleHeader(
+      header: BackTitleHeader(
         title: "Danh sách kỹ thuật viên",
       ),
       body: Column(
@@ -70,45 +80,49 @@ class _ExpertiseTechnicianListScreenState
               );
             },
           ),
-          BlocSelector<ExpertiseTechnicianListBloc,
-              ExpertiseTechnicianListState, String?>(
-            selector: (state) => state.address,
-            builder: (_, address) {
-              if (address == null) {
-                return SizedBox(height: UISizes.height.h16);
-              }
-              return Container(
-                margin: EdgeInsets.symmetric(vertical: UISizes.height.h16),
-                padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    UIText(
-                      title: address,
-                      titleColor: UIColors.title,
-                      titleSize: UISizes.font.sp12,
-                      fontStyle: FontStyle.italic,
-                    ),
-                    SizedBox(width: UISizes.width.w12),
-                    GestureDetector(
-                      onTap: () {},
-                      child: SizedBox(
-                        width: UISizes.square.r16,
-                        height: UISizes.square.r16,
-                        child: SvgPicture.asset(
-                          UISvgs.editSvg,
-                          colorFilter: ColorFilter.mode(
-                            UIColors.primary,
-                            BlendMode.srcIn,
+          if (_homeBloc != null)
+            BlocSelector<HomeBloc, HomeState, String?>(
+              bloc: _homeBloc,
+              selector: (state) =>
+              state.currentAddressText ?? state.defaultAddress?.address,
+              builder: (_, addressText) {
+                if (addressText == null) {
+                  return SizedBox(height: UISizes.height.h16);
+                }
+                return Container(
+                  margin: EdgeInsets.symmetric(vertical: UISizes.height.h16),
+                  padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      UIText(
+                        title: addressText,
+                        titleColor: UIColors.title,
+                        titleSize: UISizes.font.sp12,
+                        fontStyle: FontStyle.italic,
+                      ),
+                      SizedBox(width: UISizes.width.w12),
+                      GestureDetector(
+                        onTap: () {},
+                        child: SizedBox(
+                          width: UISizes.square.r16,
+                          height: UISizes.square.r16,
+                          child: SvgPicture.asset(
+                            UISvgs.editSvg,
+                            colorFilter: ColorFilter.mode(
+                              UIColors.primary,
+                              BlendMode.srcIn,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
+                    ],
+                  ),
+                );
+              },
+            )
+          else
+            SizedBox(height: UISizes.height.h16),
           Expanded(
             child: ExpertiseTechnicianListContentWidget(
               onRefresh: () async {

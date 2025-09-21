@@ -70,15 +70,22 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
           BlocBuilder<HomeBloc, HomeState>(
             builder: (context, state) {
               return Expanded(
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.only(
-                    bottom: UISizes.height.h16,
-                    top: UISizes.height.h8,
-                  ),
-                  child: _buildBody(
-                    isInitialLoading: state.isInitialLoading,
-                    packages: state.packages,
-                    packageFavoriteStatus: state.packageFavoriteStatus,
+                child: RefreshIndicator(
+                  onRefresh: () async {
+                    context.read<HomeBloc>().add(OnInitialize());
+                    context.read<HomeBloc>().add(FetchDefaultAddressEvent());
+                  },
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: EdgeInsets.only(
+                      bottom: UISizes.height.h16,
+                      top: UISizes.height.h8,
+                    ),
+                    child: _buildBody(
+                      isInitialLoading: state.isInitialLoading,
+                      packages: state.packages,
+                      packageFavoriteStatus: state.packageFavoriteStatus,
+                    ),
                   ),
                 ),
               );
@@ -129,7 +136,6 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
           },
         ),
         BlocSelector<HomeBloc, HomeState, List<dynamic>>(
-          // sửa selector về List<dynamic>
           selector: (state) => state.technicians,
           builder: (_, technicians) {
             return HomeNearbyTechnicianList(
@@ -141,9 +147,6 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
             );
           },
         ),
-        // HomePromotionList(
-        //   isInitialLoading: isInitialLoading,
-        // ),
       ],
     );
   }
