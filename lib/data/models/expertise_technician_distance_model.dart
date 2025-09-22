@@ -22,20 +22,28 @@ class ExpertiseTechnicianDistanceModel with _$ExpertiseTechnicianDistanceModel {
       _$ExpertiseTechnicianDistanceModelFromJson(json);
 }
 
-extension ExpertiseTechnicianDistanceModelExtension on ExpertiseTechnicianDistanceModel {
+
+
+
+extension ExpertiseTechnicianDistanceModelExtension
+on ExpertiseTechnicianDistanceModel {
   DateTime get createdAtDateTime =>
       DateTime.parse(createdAt ?? DateTime.now().toIso8601String());
 
   DateTime get updatedAtDateTime =>
       DateTime.parse(updatedAt ?? DateTime.now().toIso8601String());
 
-    ExpertiseTechnicianDistanceEntity toEntity() {
+  ExpertiseTechnicianDistanceEntity toEntity() {
+    final int totalComment = (technicianServices ?? [])
+        .fold<int>(0, (sum, s) => sum + ((s.package?.listRating ?? const <dynamic>[]).length));
     return ExpertiseTechnicianDistanceEntity(
       id: id,
       technician: technician.toListEntity(),
       updatedAt: updatedAtDateTime,
       createdAt: createdAtDateTime,
       distanceString: distanceString,
+      totalComment: totalComment,
     );
   }
-} 
+}
+

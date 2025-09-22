@@ -10,6 +10,7 @@ class TechnicianEntity {
   final String? description;
   final bool isFavorite;
   final List<String> images;
+  final int averageStar;
 
   TechnicianEntity({
     this.expertiseId,
@@ -23,6 +24,7 @@ class TechnicianEntity {
     this.description,
     this.isFavorite = false,
     this.images = const [],
+    this.averageStar = 0,
   });
 
   Map<String, dynamic> toJson() {
@@ -33,6 +35,7 @@ class TechnicianEntity {
       "thumbnail": thumbnail,
       "isFavorite": isFavorite,
       "images": images,
+      "averageStar": averageStar,
     };
   }
 }

@@ -109,22 +109,31 @@ class TechnicianSelectController extends ValueNotifier<List<TechnicianEntity>> {
   TechnicianSelectController() : super([]);
 
   void addList(List<TechnicianEntity> entities) {
-    value.addAll(entities);
+    for (final e in entities) {
+      final key = e.expertiseId ?? e.id;
+      if (!value.any((x) => (x.expertiseId ?? x.id) == key)) {
+        value.add(e);
+      }
+    }
     notifyListeners();
   }
 
   void add(TechnicianEntity entity) {
-    value.add(entity);
-    notifyListeners();
+    final key = entity.expertiseId ?? entity.id;
+    if (!value.any((x) => (x.expertiseId ?? x.id) == key)) {
+      value.add(entity);
+      notifyListeners();
+    }
   }
 
   void remove(TechnicianEntity entity) {
-    value.removeWhere((e) => e.id == entity.id);
+    final key = entity.expertiseId ?? entity.id;
+    value.removeWhere((e) => (e.expertiseId ?? e.id) == key);
     notifyListeners();
   }
 
   void removeAll() {
-    value = List.empty();
+    value = <TechnicianEntity>[];
     notifyListeners();
   }
 
@@ -162,27 +171,21 @@ class _UICartServiceTechniciansWidgetState
   @override
   void initState() {
     super.initState();
-
     _controller = widget.controller ?? TechnicianSelectController();
-
     final techOfOptions = widget.bloc.state.techOfOptions;
-
     Map<int, List<TechnicianEntity>> techOfOption =
         techOfOptions?[widget.entity.id] ?? {};
-
     List<TechnicianEntity> techSelected = techOfOption[widget.idx] ?? [];
-
     selectedIds.clear();
     _controller.addList(techSelected);
     for (var e in techSelected) {
-      selectedIds.add(e.id);
+      selectedIds.add(e.expertiseId ?? e.id);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final technicians =
-        context.select<CartServiceItemEditBloc, List<TechnicianEntity>>(
+    final technicians = context.select<CartServiceItemEditBloc, List<dynamic>>(
       (b) => b.state.technicians,
     );
 
@@ -318,35 +321,58 @@ class _UICartServiceTechniciansWidgetState
   Widget _buildTechnicianItem(
     int idx,
     int frameIdx,
-    List<TechnicianEntity> entities,
+    List<dynamic> entities,
   ) {
-    if ((idx * UICartServiceTechniciansWidget.kNumOfTechInFrame + frameIdx) >=
-        entities.length) {
-      return const SizedBox.shrink();
-    }
-    final entity = entities.elementAt(
-        idx * UICartServiceTechniciansWidget.kNumOfTechInFrame + frameIdx);
+    final index =
+        idx * UICartServiceTechniciansWidget.kNumOfTechInFrame + frameIdx;
+    if (index >= entities.length) return const SizedBox.shrink();
+
+    final raw = entities[index];
+
+    final TechnicianEntity tech = raw is ExpertiseTechnicianDistanceEntity
+        ? TechnicianEntity(
+            id: raw.technician.id,
+            name: raw.technician.name,
+            thumbnail: raw.technician.thumbnail,
+            expertiseId: raw.id,
+            description: raw.technician.description,
+            isFavorite: raw.technician.isFavorite,
+            images: raw.technician.images,
+            averageStar: raw.technician.averageStar,
+          )
+        : raw as TechnicianEntity;
+
+    final String itemKey = tech.expertiseId ?? tech.id;
+
     return Flexible(
       child: UITechnicianHalfItem(
-        entity: entity,
+        entity: raw,
+        distanceString: raw is ExpertiseTechnicianDistanceEntity
+            ? ((raw.distanceString?.trim() == 'Không xác định')
+                ? 'Không rõ'
+                : raw.distanceString)
+            : null,
         onDetailPressed: () {},
-        onSelectedPressed: (entity) {
-          if (!selectedIds.contains(entity.id)) {
-            if (selectedIds.length >= widget.limited) {
-              return;
-            }
-            _controller.add(entity);
-            selectedIds.add(entity.id);
+        onSelectedPressed: (_) {
+          if (!selectedIds.contains(itemKey)) {
+            if (selectedIds.length >= widget.limited) return;
+            _controller.add(tech);
+            selectedIds.add(itemKey);
             setState(() {});
           } else {
-            _controller.remove(entity);
-            selectedIds.removeWhere((id) => id == entity.id);
+            _controller.remove(tech);
+            selectedIds.removeWhere((id) => id == itemKey);
             setState(() {});
           }
         },
         border: Border.all(color: UIColors.packageDot),
         selectedBorder: Border.all(color: UIColors.focusBorder),
-        isSelected: selectedIds.contains(entity.id),
+        isSelected: selectedIds.contains(itemKey),
+        averageStar: raw is ExpertiseTechnicianDistanceEntity
+            ? raw.technician.averageStar
+            : tech.averageStar,
+        totalComment:
+            raw is ExpertiseTechnicianDistanceEntity ? raw.totalComment : 0,
       ),
     );
   }

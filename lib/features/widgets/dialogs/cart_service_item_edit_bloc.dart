@@ -7,6 +7,7 @@ import 'package:glasses/core/base_state.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/features/pages/service-detail/bloc/service_detail_bloc.dart';
@@ -124,7 +125,7 @@ class CartServiceItemEditState extends BaseBlocState {
   final Map<String, Map<int, int>>? minuteOfOptions;
   final Map<String, Map<int, int>>? surchargeOfOptions;
   final Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions;
-  final List<TechnicianEntity> technicians;
+  final List<dynamic> technicians;
 
   CartServiceItemEditState({
     super.isInitialLoading,
@@ -167,7 +168,7 @@ class CartServiceItemEditState extends BaseBlocState {
     PackageServiceEntity? entity,
     List<CartItemOptionEntity>? selectedOptions,
     Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions,
-    List<TechnicianEntity>? technicians,
+    List<dynamic>? technicians,
   }) {
     return CartServiceItemEditState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -206,7 +207,7 @@ class CartServiceItemEditState extends BaseBlocState {
 
 class CartServiceItemEditBloc
     extends BaseBloc<CartServiceItemEditEvent, CartServiceItemEditState> {
-  final GetTechnicianListUseCase fetchTechnicians;
+  final GetTechnicianListWithDistanceUseCase fetchTechnicians;
   final FetchPackageServiceItemUseCase fetchPackageService;
 
   CartServiceItemEditBloc({
@@ -229,16 +230,13 @@ class CartServiceItemEditBloc
     CartServiceItemClearEvent event,
     Emitter<CartServiceItemEditState> emit,
   ) async {
-    LogUtils.methodIn();
     emit(state.clear());
-    LogUtils.methodOut();
   }
 
   Future<void> _onCartItemEdit(
     OnCartItemEditEvent event,
     Emitter<CartServiceItemEditState> emit,
   ) async {
-    LogUtils.methodIn();
     emit(state.copyWith(
       selectedOptions: event.selectedOptions,
       numOfOptions: event.numOfOptions,
@@ -248,18 +246,16 @@ class CartServiceItemEditBloc
       multiTimesOfOptions: event.multiTimesOfOptions,
       techOfOptions: event.techOfOptions,
     ));
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onInitialize(
     OnInitializeEvent event,
     Emitter<CartServiceItemEditState> emit,
   ) async {
-    LogUtils.methodIn();
     try {
-      List<TechnicianEntity> entities = await fetchTechnicians.exec();
+      final entities = await fetchTechnicians.exec(currentLat: 0, currentLon: 0);
       fetchPackageService.setParams(event.packageServiceId);
-      PackageServiceEntity packageService = await fetchPackageService.exec();
+      final packageService = await fetchPackageService.exec();
       emit(state.copyWith(
         technicians: entities,
         isInitialLoading: false,
@@ -268,14 +264,12 @@ class CartServiceItemEditBloc
     } catch (e) {
       LogUtils.e(e.toString());
     }
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onUnselectPackageOption(
     UnselectPackageOption event,
     Emitter<CartServiceItemEditState> emit,
   ) {
-    LogUtils.methodIn();
     List<CartItemOptionEntity> selectedOptions =
         List.of(state.selectedOptions ?? []);
     selectedOptions.removeWhere((e) => e.id == event.option.id);
@@ -287,14 +281,12 @@ class CartServiceItemEditBloc
       selectedOptions: selectedOptions,
       numOfOptions: numOfOptions,
     ));
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onToggleMultipleOption(
     ToggleMultipleOption event,
     Emitter<CartServiceItemEditState> emit,
   ) {
-    LogUtils.methodIn();
     Map<String, bool> multiTimesOfOptions =
         Map.of(state.multiTimesOfOptions ?? {});
     Map<String, Map<int, List<TechnicianEntity>>> techOfOptions =
@@ -309,14 +301,12 @@ class CartServiceItemEditBloc
       multiTimesOfOptions: multiTimesOfOptions,
       techOfOptions: techOfOptions,
     ));
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onSelectPackageOption(
     SelectPackageOption event,
     Emitter<CartServiceItemEditState> emit,
   ) {
-    LogUtils.methodIn();
     List<CartItemOptionEntity> selectedOptions =
         List.of(state.selectedOptions ?? []);
     selectedOptions.add(event.option);
@@ -327,7 +317,6 @@ class CartServiceItemEditBloc
       selectedOptions: selectedOptions,
       numOfOptions: numOfOptions,
     ));
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onSelectTechnician(
@@ -341,25 +330,21 @@ class CartServiceItemEditBloc
     techOfOption[event.idx] = List.of(event.entities);
     techOfOptions[event.option.id] = techOfOption;
     emit(state.copyWith(techOfOptions: techOfOptions));
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onOptionAmountChanged(
     PackageOptionAmountChanged event,
     Emitter<CartServiceItemEditState> emit,
   ) {
-    LogUtils.methodIn();
     Map<String, int> numOfOptions = Map.of(state.numOfOptions ?? {});
     numOfOptions[event.option.id] = event.numOfOption;
     emit(state.copyWith(numOfOptions: numOfOptions));
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onChangeBookingDate(
     ChangeBookingDateEvent event,
     Emitter<CartServiceItemEditState> emit,
   ) {
-    LogUtils.methodIn();
     Map<String, Map<int, DateTime>> dateOfOptions =
         Map.of(state.dateOfOptions ?? {});
     Map<int, DateTime> datesOfOption =
@@ -367,14 +352,12 @@ class CartServiceItemEditBloc
     datesOfOption[event.idx] = event.datetime;
     dateOfOptions[event.option.id] = datesOfOption;
     emit(state.copyWith(dateOfOptions: dateOfOptions));
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onChangeBookingHourMinute(
     ChangeBookingHourMinuteEvent event,
     Emitter<CartServiceItemEditState> emit,
   ) {
-    LogUtils.methodIn();
     Map<String, Map<int, int>> hourOfOptions =
         Map.of(state.hourOfOptions ?? {});
     Map<int, int> hourOfOption = Map.of(hourOfOptions[event.option.id] ?? {});
@@ -388,10 +371,6 @@ class CartServiceItemEditBloc
     minuteOfOption[event.idx] = event.minute;
     minuteOfOptions[event.option.id] = minuteOfOption;
 
-    for (var surcharge in event.cartEntity.surcharges) {
-      print("MICA::: [f:${surcharge.from}, t: ${surcharge.to}]");
-    }
-
     Map<String, Map<int, int>> surchargeOfOptions =
         Map.of(state.surchargeOfOptions ?? {});
     Map<int, int> surchargeOfOption =
@@ -403,12 +382,11 @@ class CartServiceItemEditBloc
           .toList(),
     );
     surchargeOfOptions[event.option.id] = surchargeOfOption;
-    print("MICA::: $surchargeOfOptions :::");
+
     emit(state.copyWith(
       hourOfOptions: hourOfOptions,
       minuteOfOptions: minuteOfOptions,
       surchargeOfOptions: surchargeOfOptions,
     ));
-    LogUtils.methodOut();
   }
 }
