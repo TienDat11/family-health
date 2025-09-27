@@ -387,6 +387,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "downloadQRCode": MessageLookupByLibrary.simpleMessage("QRコードをダウンロード"),
         "duplicateTransaction":
             MessageLookupByLibrary.simpleMessage("Giao dịch trùng lặp"),
+        "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
         "email": MessageLookupByLibrary.simpleMessage("メール"),
         "emailNotFound": MessageLookupByLibrary.simpleMessage("メールが見つかりません"),
         "enterDiscountCodeVoucher":
@@ -582,6 +583,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
         "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
+        "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
         "numOfItems": m11,
         "numOfItemsUsed": m12,
         "numOfMinutes": m13,
@@ -901,6 +903,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
         "technician": MessageLookupByLibrary.simpleMessage("技術者"),
         "technicianDetails": MessageLookupByLibrary.simpleMessage("技術者の詳細"),
+        "technicianImplemented":
+            MessageLookupByLibrary.simpleMessage("Kỹ thuật viên thực hiện"),
         "technicianInProgressed":
             MessageLookupByLibrary.simpleMessage("技術者が進行中です"),
         "technicianNotSelected":

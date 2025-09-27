@@ -11,6 +11,8 @@ class TechnicianEntity {
   final bool isFavorite;
   final List<String> images;
   final int averageStar;
+  final double longitude;
+  final double latitude;
 
   TechnicianEntity({
     this.expertiseId,
@@ -25,6 +27,8 @@ class TechnicianEntity {
     this.isFavorite = false,
     this.images = const [],
     this.averageStar = 0,
+    this.latitude = 0.0,
+    this.longitude = 0.0,
   });
 
   Map<String, dynamic> toJson() {

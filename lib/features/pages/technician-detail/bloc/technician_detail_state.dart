@@ -5,11 +5,16 @@ class TechnicianDetailState extends BaseBlocState {
   final List<PackageServiceEntity> services;
   final List<PackageServiceEntity> selectedPackages;
   final List<ServiceEntity> packages;
+  final Map<String, String> serviceToPackageId;
   final bool isExpanded;
   final bool isFavorite;
   final bool isFavoritedInBackend;
   final String? favouriteId;
   final String? expertiseId;
+
+  final List<ExpertiseTechnicianDistanceEntity> techniciansDistance;
+  final double? currentLat;
+  final double? currentLon;
 
   TechnicianDetailState({
     super.isInitialLoading,
@@ -19,11 +24,15 @@ class TechnicianDetailState extends BaseBlocState {
     this.services = const [],
     this.packages = const [],
     this.selectedPackages = const [],
+    this.serviceToPackageId = const {},
     this.isFavorite = false,
     this.isFavoritedInBackend = false,
     this.isExpanded = false,
     this.expertiseId,
     this.favouriteId,
+    this.techniciansDistance = const [],
+    this.currentLat,
+    this.currentLon,
   });
 
   factory TechnicianDetailState.initial() {
@@ -38,11 +47,15 @@ class TechnicianDetailState extends BaseBlocState {
     List<PackageServiceEntity>? services,
     List<ServiceEntity>? packages,
     List<PackageServiceEntity>? selectedPackages,
+    Map<String, String>? serviceToPackageId,
     bool? isFavorite,
     bool? isFavoritedInBackend,
     bool? isExpanded,
     String? expertiseId,
     String? favouriteId,
+    List<ExpertiseTechnicianDistanceEntity>? techniciansDistance,
+    double? currentLat,
+    double? currentLon,
   }) {
     return TechnicianDetailState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -52,11 +65,15 @@ class TechnicianDetailState extends BaseBlocState {
       services: services ?? this.services,
       packages: packages ?? this.packages,
       selectedPackages: selectedPackages ?? this.selectedPackages,
+      serviceToPackageId: serviceToPackageId ?? this.serviceToPackageId,
       isFavorite: isFavorite ?? this.isFavorite,
       isFavoritedInBackend: isFavoritedInBackend ?? this.isFavoritedInBackend,
       isExpanded: isExpanded ?? this.isExpanded,
       expertiseId: expertiseId ?? this.expertiseId,
       favouriteId: favouriteId ?? this.favouriteId,
+      techniciansDistance: techniciansDistance ?? this.techniciansDistance,
+      currentLat: currentLat ?? this.currentLat,
+      currentLon: currentLon ?? this.currentLon,
     );
   }
 }

@@ -437,6 +437,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Download QR code"),
         "duplicateTransaction":
             MessageLookupByLibrary.simpleMessage("Duplicate transaction"),
+        "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "emailNotFound":
             MessageLookupByLibrary.simpleMessage("Email not found"),
@@ -649,6 +650,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
         "notificationTitle":
             MessageLookupByLibrary.simpleMessage("Notification"),
+        "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
         "numOfItems": m11,
         "numOfItemsUsed": m12,
         "numOfMinutes": m13,
@@ -1011,6 +1013,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "technician": MessageLookupByLibrary.simpleMessage("Technician"),
         "technicianDetails":
             MessageLookupByLibrary.simpleMessage("Technician details"),
+        "technicianImplemented":
+            MessageLookupByLibrary.simpleMessage("Kỹ thuật viên thực hiện"),
         "technicianInProgressed":
             MessageLookupByLibrary.simpleMessage("Technician In Progress"),
         "technicianNotSelected":

@@ -122,14 +122,14 @@ class TechnicianResponseListWidget extends StatelessWidget {
                         return Row(
                           children: [
                             BorderImage.network(
-                              url: technician.thumbnail,
+                              url: technician.technician.thumbnail,
                               widthImage: UISizes.square.r16,
                               heightImage: UISizes.square.r16,
                               borderRadius: UISizes.square.r2,
                             ),
                             SizedBox(width: UISizes.width.w8),
                             UIText(
-                              title: technician.name,
+                              title: technician.technician.name,
                               titleColor: UIColors.title,
                               titleSize: UISizes.font.sp12,
                               fontWeight: FontWeight.w500,

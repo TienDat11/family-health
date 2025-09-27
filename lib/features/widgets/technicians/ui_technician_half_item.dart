@@ -1,8 +1,10 @@
 part of 'technicians.dart';
 
+typedef OnSelectedTechnicianPressed = void Function(TechnicianEntity tapped);
+
 class UITechnicianHalfItem extends StatelessWidget {
   final OnTechnicianDetailPressed? onDetailPressed;
-  final OnSelectedPressed? onSelectedPressed;
+  final OnSelectedTechnicianPressed? onSelectedPressed;
   final OnDeleteFavoriteItemClick? onDeleteFavorite;
   final OnAddFavoriteItemClick? onAddFavorite;
   final Border? border;
@@ -11,7 +13,6 @@ class UITechnicianHalfItem extends StatelessWidget {
   final dynamic entity;
   final String? distanceString;
   final bool? isFavorite;
-
   final int? averageStar;
   final int? totalComment;
 
@@ -27,26 +28,20 @@ class UITechnicianHalfItem extends StatelessWidget {
     required this.entity,
     this.distanceString,
     this.isFavorite,
-
-     this.averageStar,
-     this.totalComment,
+    this.averageStar,
+    this.totalComment,
   });
 
   @override
   Widget build(BuildContext context) {
-    final String name = entity is TechnicianEntity
-        ? (entity.name ?? '')
-        : (entity.technician.name ?? '');
-    final String thumbnail = entity is TechnicianEntity
-        ? (entity.thumbnail ?? '')
-        : (entity.technician.thumbnail ?? '');
-    final bool favorite = isFavorite ??
-        (entity is TechnicianEntity ? (entity.isFavorite ?? false) : false);
+    final String name = entity is TechnicianEntity ? (entity.name ?? '') : (entity.technician.name ?? '');
+    final String thumbnail = entity is TechnicianEntity ? (entity.thumbnail ?? '') : (entity.technician.thumbnail ?? '');
+    final bool favorite = isFavorite ?? (entity is TechnicianEntity ? (entity.isFavorite ?? false) : false);
 
     return GestureDetector(
       onTap: () {
         if (onSelectedPressed != null) {
-          onSelectedPressed?.call(entity);
+          onSelectedPressed!.call(entity as TechnicianEntity);
           return;
         }
         onDetailPressed?.call();
@@ -127,8 +122,7 @@ class UITechnicianHalfItem extends StatelessWidget {
                       width: UISizes.square.r12,
                     ),
                     UIText(
-                      title:
-                      "${averageStar?.toString() ?? "–"} (${_formatCount(totalComment ?? 0)})",
+                      title: "${averageStar?.toString() ?? "–"} (${_formatCount(totalComment ?? 0)})",
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp10,
                       titleColor: UIColors.text,

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:dots_indicator/dots_indicator.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,6 +35,7 @@ import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart' as home;
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/pages/payment-method/widgets/payment_method_item_widget.dart';
+import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
 import 'package:glasses/features/pages/service-detail/widgets/service_promotion_widget.dart';
 import 'package:glasses/features/shared/money_utils.dart';
@@ -107,11 +111,13 @@ part 'wait_payment_confirm_dialog.dart';
 part 'user_profile_dialog.dart';
 part 'upgrade_account_confirm_dialog.dart';
 part 'upgrade_account_failure_dialog.dart';
-
 part 'technician_location_permission_dialog.dart';
+part 'cart_service_item_select_time_dialog_v2.dart';
+part 'cart_service_item_select_technician_dialog_v2.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;
+  bool _onShownCalled = false;
 
   void initialize({required BuildContext context}) {
     contextParent = context;
@@ -141,21 +147,24 @@ abstract class BaseDialog {
     );
   }
 
-  Widget headerBuilder(BuildContext context) {
-    return const SizedBox.shrink();
-  }
+  @protected
+  void onShown(BuildContext context) {}
 
-  Widget contentBuilder(BuildContext context) {
-    return const SizedBox.shrink();
-  }
+  Widget headerBuilder(BuildContext context) => const SizedBox.shrink();
+  Widget contentBuilder(BuildContext context) => const SizedBox.shrink();
 
   Future<dynamic> show() {
     return showDialog(
       barrierDismissible: false,
       context: contextParent,
       builder: (context) {
+        if (!_onShownCalled) {
+          _onShownCalled = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) => onShown(context));
+        }
         return build(context);
       },
     );
   }
 }
+

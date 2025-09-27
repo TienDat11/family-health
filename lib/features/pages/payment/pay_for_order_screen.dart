@@ -133,6 +133,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
         child: BlocBuilder<PaymentBloc, PaymentState>(
           builder: (context, state) {
             final paymentDetails = state.paymentDetails;
+            final totalPrice = state.totalPrice;
             if (paymentDetails == null) {
               return Center(child: CircularProgressIndicator());
             }
@@ -239,6 +240,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                         fontWeight: FontWeight.w400,
                         titleColor: UIColors.title,
                       ),
+                      // o day
                       const Spacer(),
                       SizedBox(width: UISizes.width.w16),
                       UIText(

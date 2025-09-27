@@ -82,3 +82,21 @@ class FetchLuckyWheelItemsEvent extends PaymentEvent {
 }
 
 class SpinLuckyWheelEvent extends PaymentEvent {}
+
+class UpdateCartItemOptionAtIndexEvent extends PaymentEvent {
+  final String cartId;
+  final String itemId;
+  final int optionIndex;
+  final CartItemOptionEntity option;
+  UpdateCartItemOptionAtIndexEvent({
+    required this.cartId,
+    required this.itemId,
+    required this.optionIndex,
+    required this.option,
+  });
+}
+
+class RefreshAddressAndLocationEvent extends PaymentEvent {
+  final String? addressId;
+  RefreshAddressAndLocationEvent({this.addressId});
+}

@@ -379,6 +379,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "downloadQRCode": MessageLookupByLibrary.simpleMessage("QR 코드 다운로드"),
         "duplicateTransaction":
             MessageLookupByLibrary.simpleMessage("Giao dịch trùng lặp"),
+        "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
         "email": MessageLookupByLibrary.simpleMessage("이메일"),
         "emailNotFound": MessageLookupByLibrary.simpleMessage("이메일을 찾을 수 없습니다"),
         "enterDiscountCodeVoucher":
@@ -574,6 +575,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "노출이 심한 사진을 업로드하지 마세요. 사진은 선명하고 밝으며 전문적이어야 합니다."),
         "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
+        "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
         "numOfItems": m11,
         "numOfItemsUsed": m12,
         "numOfMinutes": m13,
@@ -892,6 +894,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
         "technician": MessageLookupByLibrary.simpleMessage("기술자"),
         "technicianDetails": MessageLookupByLibrary.simpleMessage("기술자 세부 정보"),
+        "technicianImplemented":
+            MessageLookupByLibrary.simpleMessage("Kỹ thuật viên thực hiện"),
         "technicianInProgressed":
             MessageLookupByLibrary.simpleMessage("기술자가 작업 중"),
         "technicianNotSelected":

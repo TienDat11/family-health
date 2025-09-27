@@ -6,12 +6,14 @@ import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment-address/bloc/payment_address_bloc.dart';
 import 'package:glasses/features/pages/payment-address/widgets/payment_address_list_content_widget.dart';
+import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/address/add_new_payment_address_button.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 mixin _PaymentAddressScreenStateInterface {
   void onBackPressed();
@@ -82,6 +84,10 @@ class _PaymentAddressScreenState extends State<PaymentAddressScreen>
   @override
   void onBackPressed() {
     final AddressEntity? addressSelected = _bloc.state.selected;
+    final paymentBloc = featureLocator.get<PaymentBloc>();
+    paymentBloc.add(
+      RefreshAddressAndLocationEvent(addressId: addressSelected?.id),
+    );
     context.router.popForced(addressSelected);
   }
 

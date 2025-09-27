@@ -21,7 +21,8 @@ class PaymentState extends BaseBlocState {
   final PrizeEntity? currentPrize;
   final bool isSpinning;
   final String? spinError;
-
+  final double currentLat;
+  final double currentLon;
   PaymentState({
     super.isInitialLoading,
     super.isLoading,
@@ -45,6 +46,8 @@ class PaymentState extends BaseBlocState {
     this.currentPrize,
     this.isSpinning = false,
     this.spinError,
+    this.currentLat = 0,
+    this.currentLon = 0,
   });
 
   factory PaymentState.initialize() {
@@ -74,6 +77,8 @@ class PaymentState extends BaseBlocState {
     PrizeEntity? currentPrize,
     bool? isSpinning,
     String? spinError,
+    double? currentLat,
+    double? currentLon,
   }) {
     return PaymentState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -99,6 +104,8 @@ class PaymentState extends BaseBlocState {
       currentPrize: currentPrize ?? this.currentPrize,
       isSpinning: isSpinning ?? this.isSpinning,
       spinError: spinError ?? this.spinError,
+      currentLon: currentLon ?? this.currentLon,
+      currentLat: currentLat ?? this.currentLat,
     );
   }
 

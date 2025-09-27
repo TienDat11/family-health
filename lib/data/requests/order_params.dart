@@ -1,6 +1,35 @@
 import 'dart:convert';
-
 import 'package:glasses/shared/utils/log_utils.dart';
+
+Map<String, dynamic> _cleanMap(Map<String, dynamic> map) {
+  final result = <String, dynamic>{};
+  map.forEach((k, v) {
+    if (v == null) return;
+    if (v is Map<String, dynamic>) {
+      final cleaned = _cleanMap(v);
+      if (cleaned.isNotEmpty) result[k] = cleaned;
+    } else if (v is List) {
+      final cleanedList = v.map((e) {
+        if (e is Map<String, dynamic>) return _cleanMap(e);
+        return e;
+      }).where((e) {
+        if (e is Map<String, dynamic>) return e.isNotEmpty;
+        return e != null;
+      }).toList();
+      result[k] = cleanedList;
+    } else {
+      result[k] = v;
+    }
+  });
+  return result;
+}
+
+String _formatYmd(DateTime date) {
+  final y = date.year.toString().padLeft(4, '0');
+  final m = date.month.toString().padLeft(2, '0');
+  final d = date.day.toString().padLeft(2, '0');
+  return '$y-$m-$d';
+}
 
 class OrderParams {
   final String clientId;
@@ -24,19 +53,19 @@ class OrderParams {
   });
 
   Map<String, dynamic> toJson() {
-    final jsonData = {
+    final jsonData = _cleanMap({
+      'onWeb': onWeb,
       'clientId': clientId,
       'addressId': addressId,
       'userBankId': userBankId,
       'isCashPayment': isCashPayment,
       'note': note,
+      'listOrderMonthCombo':
+      orderMonthCombos.map((e) => e.toJson()).toList(),
       'listOrderPackage': orderPackages.map((e) => e.toJson()).toList(),
-      'listOrderMonthCombo': orderMonthCombos.map((e) => e.toJson()).toList(),
-      'onWeb': onWeb,
-    };
+    });
 
     LogUtils.d('OrderParams.toJson: ${jsonEncode(jsonData)}');
-
     return jsonData;
   }
 }
@@ -49,20 +78,18 @@ class OrderPackageParams {
 
   OrderPackageParams({
     required this.packageId,
-    this.isNumberLucky = true,
+    this.isNumberLucky = false,
     this.voucherId,
     this.orderServices = const [],
   });
 
   Map<String, dynamic> toJson() {
-    return {
+    return _cleanMap({
       'packageId': packageId,
       'isNumberLucky': isNumberLucky,
       'voucherId': voucherId,
-      'listOrderService': orderServices.map((e) {
-        return e.toJson();
-      }).toList(),
-    };
+      'listOrderService': orderServices.map((e) => e.toJson()).toList(),
+    });
   }
 }
 
@@ -76,10 +103,11 @@ class OrderServiceParams {
   });
 
   Map<String, dynamic> toJson() {
-    return {
+    return _cleanMap({
       'serviceId': serviceId,
-      'listOrderServiceType': orderServiceTypes.map((e) => e.toJson()).toList(),
-    };
+      'listOrderServiceType':
+      orderServiceTypes.map((e) => e.toJson()).toList(),
+    });
   }
 }
 
@@ -93,41 +121,50 @@ class OrderServiceTypeParams {
   OrderServiceTypeParams({
     this.serviceTypeId,
     this.comboPackageId,
-    this.isAddSurcharge,
     required this.quantity,
+    this.isAddSurcharge,
     this.listOrderTechnician,
   });
 
   Map<String, dynamic> toJson() {
-    return {
+    return _cleanMap({
       'serviceTypeId': serviceTypeId,
       'comboPackageId': comboPackageId,
       'quantity': quantity,
       'isAddSurcharge': isAddSurcharge,
-      'listOrderTechnician': listOrderTechnician?.map((e) {
-        return e.toJson();
-      }).toList(),
-    };
+      'listOrderTechnician':
+      listOrderTechnician?.map((e) => e.toJson()).toList(),
+    });
   }
 }
 
 class OrderServiceTechnicianParams {
   final DateTime schedule;
   final String serveTime;
+  final double? currentLat;
+  final double? currentLon;
+  final bool isBookingNow;
   final String? technicianId;
 
   OrderServiceTechnicianParams({
     required this.schedule,
     required this.serveTime,
+    required this.isBookingNow,
+    this.currentLat,
+    this.currentLon,
     this.technicianId,
   });
 
   Map<String, dynamic> toJson() {
-    return {
-      'schedule': schedule.toIso8601String(),
+    final map = <String, dynamic>{
+      'schedule': _formatYmd(schedule),
       'serveTime': serveTime,
+      'current_lat': currentLat,
+      'current_lon': currentLon,
+      'isBookingNow': isBookingNow,
       'technicianId': technicianId,
     };
+    return _cleanMap(map);
   }
 }
 
@@ -141,12 +178,11 @@ class OrderMonthComboParams {
   });
 
   Map<String, dynamic> toJson() {
-    return {
+    return _cleanMap({
       'monthComboId': monthComboId,
-      'listOrderComboPackage': orderComboPackages.map((e) {
-        return e.toJson();
-      }).toList(),
-    };
+      'listOrderComboPackage':
+      orderComboPackages.map((e) => e.toJson()).toList(),
+    });
   }
 }
 
@@ -162,10 +198,10 @@ class OrderComboPackageParams {
   });
 
   Map<String, dynamic> toJson() {
-    return {
+    return _cleanMap({
       'serviceTypeId': serviceTypeId,
       'comboPackageId': comboPackageId,
       'quantity': quantity,
-    };
+    });
   }
 }

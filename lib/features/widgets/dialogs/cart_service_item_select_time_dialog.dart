@@ -10,63 +10,83 @@ mixin CartServiceItemTimeDialogDelegate {
 class CartServiceItemSelectTimeDialog extends BaseDialog {
   late CartServiceItemEditBloc _bloc;
   CartServiceItemTimeDialogDelegate? delegate;
+  late PaymentBloc _paymentBloc;
+  final double? initialLat;
+  final double? initialLon;
 
   CartServiceItemSelectTimeDialog({
     required this.cartEntity,
     required this.entity,
+    this.initialLat,
+    this.initialLon,
   }) {
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
-    Map<String, int>? numOfOptions = {};
-    Map<String, bool> multiTimesOfOptions = {};
+    _paymentBloc = featureLocator.get<PaymentBloc>();
+    final Map<String, int> numOfOptions = {};
+    final Map<String, bool> multiTimesOfOptions = {};
+    final List<CartItemOptionEntity> options = [];
 
-    List<CartItemOptionEntity> options = [];
+    final prevMulti = _bloc.state.multiTimesOfOptions ?? {};
 
     for (var opt in entity.selectedOptions) {
-      opt = opt.clone();
-      numOfOptions[opt.id] = opt.numOfOption;
-      final idx = options.indexWhere((e) => e.id == opt.id);
-      if (idx != -1) {
-        options[idx].numOfOption += 1;
-        multiTimesOfOptions[opt.id] = false;
-      } else {
-        opt.numOfOption = opt.numOfOption;
-        options.add(opt);
-        multiTimesOfOptions[opt.id] = true;
+      final cloned = opt.clone();
+      numOfOptions[cloned.id] = (numOfOptions[cloned.id] ?? 0) + cloned.numOfOption;
+      final i = options.indexWhere((e) => e.id == cloned.id);
+      if (i == -1) {
+        options.add(cloned..numOfOption = cloned.numOfOption);
+        if (prevMulti.containsKey(cloned.id)) {
+          multiTimesOfOptions[cloned.id] = prevMulti[cloned.id]!;
+        } else {
+          multiTimesOfOptions[cloned.id] = (opt.date == null || opt.time == null);
+        }
       }
     }
-    Map<String, Map<int, int>>? hourOfOptions = {};
-    Map<String, Map<int, int>>? minuteOfOptions = {};
-    Map<String, Map<int, DateTime>>? dateOfOptions = {};
-    Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions = {};
+
+    final Map<String, Map<int, int>> hourOfOptions = {};
+    final Map<String, Map<int, int>> minuteOfOptions = {};
+    final Map<String, Map<int, DateTime>> dateOfOptions = {};
+    final Map<String, Map<int, List<ExpertiseTechnicianDistanceEntity>>> techOfOptions = {};
 
     for (var opt in entity.selectedOptions) {
-      Map<int, int> hourOfOption = hourOfOptions[opt.id] ?? {};
-      Map<int, int> minuteOfOption = minuteOfOptions[opt.id] ?? {};
+      final oId = opt.id;
+
+      final hMap = hourOfOptions[oId] ?? <int, int>{};
+      final mMap = minuteOfOptions[oId] ?? <int, int>{};
       if (opt.time != null) {
-        final [hour, minute] = opt.time!.split(":");
-        final hourIdx = hourOfOption.keys.length;
-        final minuteIdx = minuteOfOption.keys.length;
-        hourOfOption[hourIdx] = int.tryParse(hour) ?? 0;
-        minuteOfOption[minuteIdx] = int.tryParse(minute) ?? 0;
+        final parts = opt.time!.split(':');
+        hMap[0] = int.tryParse(parts[0]) ?? 0;
+        mMap[0] = int.tryParse(parts[1]) ?? 0;
       }
+      hourOfOptions[oId] = hMap;
+      minuteOfOptions[oId] = mMap;
 
-      hourOfOptions[opt.id] = hourOfOption;
-      minuteOfOptions[opt.id] = minuteOfOption;
-
-      Map<int, DateTime> dateOfOption = dateOfOptions[opt.id] ?? {};
+      final dMap = dateOfOptions[oId] ?? <int, DateTime>{};
       if (opt.date != null) {
-        final dateIdx = dateOfOption.keys.length;
-        dateOfOption[dateIdx] = opt.date!;
+        dMap[0] = opt.date!;
       }
-      dateOfOptions[opt.id] = dateOfOption;
+      dateOfOptions[oId] = dMap;
 
-      Map<int, List<TechnicianEntity>> techOfOption =
-          techOfOptions[opt.id] ?? {};
-      if (opt.technicians != null) {
-        final techIdx = techOfOption.keys.length;
-        techOfOption[techIdx] = opt.technicians!;
+      final pool = _bloc.state.technicians;
+      final tMap = techOfOptions[oId] ?? <int, List<ExpertiseTechnicianDistanceEntity>>{};
+      if (opt.technicians != null && opt.technicians!.isNotEmpty) {
+        final mapped = <ExpertiseTechnicianDistanceEntity>[];
+        for (final t in opt.technicians!) {
+          final key1 = t.id.trim();
+          final key2 = t.technician.id.trim();
+          for (final it in pool) {
+            if (it is ExpertiseTechnicianDistanceEntity) {
+              if (it.id == key1 || it.technician.id == key2) {
+                mapped.add(it);
+                break;
+              }
+            }
+          }
+        }
+        if (mapped.isNotEmpty) {
+          tMap[0] = mapped;
+        }
       }
-      techOfOptions[opt.id] = techOfOption;
+      techOfOptions[oId] = tMap;
     }
 
     _bloc.add(OnCartItemEditEvent(
@@ -79,7 +99,10 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
       techOfOptions: techOfOptions,
     ));
 
-    _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
+    _bloc.add(ResolveLocationEvent(
+      currentLat: initialLat ?? _paymentBloc.state.currentLat,
+      currentLon: initialLon ?? _paymentBloc.state.currentLon,
+    ));
   }
 
   late CartEntity cartEntity;
@@ -110,9 +133,7 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
               ),
             ),
             GestureDetector(
-              onTap: () {
-                context.router.popForced();
-              },
+              onTap: () => context.router.popForced(),
               child: SvgPicture.asset(UISvgs.closeSvg),
             ),
           ],
@@ -151,9 +172,7 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
                 child: UIFullFillButton(
-                  onPressed: () {
-                    _onContinueSelectTime(context);
-                  },
+                  onPressed: () => _onContinueSelectTime(context),
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(
@@ -171,119 +190,61 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
   }
 
   void _onContinueSelectTime(BuildContext context) {
-    Map<String, Map<int, DateTime>>? dateOfOptions = _bloc.state.dateOfOptions;
-    Map<String, Map<int, int>>? hourOfOptions = _bloc.state.hourOfOptions;
-    Map<String, Map<int, int>>? minuteOfOptions = _bloc.state.minuteOfOptions;
-    Map<String, Map<int, int>>? surchargeOfOptions =
-        _bloc.state.surchargeOfOptions;
-    Map<String, Map<int, List<TechnicianEntity>>>? techOfOptions =
-        _bloc.state.techOfOptions;
-    Map<String, bool>? multiTimesOfOptions = _bloc.state.multiTimesOfOptions;
-    List<CartItemOptionEntity>? selectedOptions = _bloc.state.selectedOptions;
-    List<CartItemOptionEntity> options = [];
-    final numOfOptions = dateOfOptions?.values.fold<int>(0, (total, map) {
-          return total + map.length;
-        }) ??
-        0;
+    final dateOfOptions = _bloc.state.dateOfOptions ?? {};
+    final hourOfOptions = _bloc.state.hourOfOptions ?? {};
+    final minuteOfOptions = _bloc.state.minuteOfOptions ?? {};
+    final surchargeOfOptions = _bloc.state.surchargeOfOptions ?? {};
+    final techOfOptions = _bloc.state.techOfOptions ?? {};
+    final selectedOptions = _bloc.state.selectedOptions ?? [];
 
-    final numOfHours = hourOfOptions?.values.fold<int>(0, (total, map) {
-          return total + map.length;
-        }) ??
-        0;
+    for (final s in selectedOptions) {
+      final d = dateOfOptions[s.id]?[0];
+      final h = hourOfOptions[s.id]?[0];
+      final m = minuteOfOptions[s.id]?[0];
+      if (d == null || h == null || m == null) {
+        ToastUtils.show(context, message: context.pleaseFillAllRequiredFields);
+        return;
+      }
+    }
 
-    final numOfMinutes = minuteOfOptions?.values.fold<int>(0, (total, map) {
-          return total + map.length;
-        }) ??
-        0;
+    final List<CartItemOptionEntity> out = [];
+    for (final selected in selectedOptions) {
+      final d = dateOfOptions[selected.id]![0]!;
+      final h = hourOfOptions[selected.id]![0]!;
+      final m = minuteOfOptions[selected.id]![0]!;
+      final surcharge = surchargeOfOptions[selected.id]?[0] ?? 0;
 
-    final numOfTechnicians = techOfOptions?.values.fold<int>(0, (total, map) {
-          return total + map.length;
-        }) ??
-        0;
+      final picked = techOfOptions[selected.id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
+      for (int i = 0; i < selected.numOfOption; i++) {
+        final opt = selected.clone();
+        opt.uuid = const Uuid().v4();
+        opt.date = d;
+        opt.time = "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+        opt.numOfOption = 1;
+        opt.timeSurcharge = surcharge;
+        opt.distanceSurcharge = 0;
 
-    for (CartItemOptionEntity sOptions in (selectedOptions ?? [])) {
-      final multiTimesOfOption = multiTimesOfOptions?[sOptions.id];
-      if (multiTimesOfOption ?? false) {
-        if (dateOfOptions?[sOptions.id] == null ||
-            dateOfOptions![sOptions.id]!.keys.isEmpty) {
-          ToastUtils.show(
-            context,
-            message: context.pleaseFillAllRequiredFields,
-          );
-          return;
+        final tech = (i < picked.length) ? picked[i] : null;
+        if (tech != null) {
+          opt.technicians = [
+            ExpertiseTechnicianDistanceEntity(
+              id: tech.technician.id,
+              technician: tech.technician,
+              distanceString: tech.distanceString,
+              totalComment: tech.totalComment,
+              updatedAt: tech.updatedAt,
+              createdAt: tech.createdAt,
+            ),
+          ];
+        } else {
+          opt.technicians = [];
         }
-      } else {
-        if (dateOfOptions?[sOptions.id] == null ||
-            dateOfOptions![sOptions.id]!.keys.length != sOptions.numOfOption) {
-          ToastUtils.show(
-            context,
-            message: context.pleaseFillAllRequiredFields,
-          );
-          return;
-        }
+
+        out.add(opt);
       }
     }
 
-    if ((numOfOptions == 0) ||
-        (numOfOptions != numOfHours || numOfHours != numOfMinutes)) {
-      ToastUtils.show(
-        context,
-        message: context.pleaseFillAllRequiredFields,
-      );
-      return;
-    }
-
-    /// [START] Check Num of technicians
-    bool isEnoughTechnician = true;
-    dateOfOptions?.forEach((optionId, dateOfOption) {
-      final selectedOption = selectedOptions?.lastWhere((e) {
-        return e.id == optionId;
-      });
-      Map<int, List<TechnicianEntity>> techOfOption =
-          techOfOptions?[optionId] ?? {};
-
-      int numOfTechOption =
-          techOfOption.values.fold(0, (sum, techList) => sum + techList.length);
-      if (selectedOption?.numOfOption != numOfTechOption) {
-        isEnoughTechnician = false;
-      }
-    });
-
-    if (!isEnoughTechnician) {
-      ToastUtils.show(
-        context,
-        message: context.pleaseFillAllRequiredFields,
-      );
-
-      return;
-    }
-
-    /// [END] Check Num of technicians
-
-    dateOfOptions?.forEach((optionId, dateOfOption) {
-      final selectedOption = selectedOptions?.lastWhere((e) {
-        return e.id == optionId;
-      });
-
-      if (selectedOption != null) {
-        dateOfOption.forEach((key, value) {
-          final option = selectedOption.clone();
-          option.uuid = const Uuid().v4();
-          option.date = value;
-          option.time =
-              "${hourOfOptions![optionId]![key].toString().padLeft(2, '0')}:${minuteOfOptions![optionId]![key].toString().padLeft(2, '0')}";
-          if (!(multiTimesOfOptions?[optionId] ?? false)) {
-            option.numOfOption = 1;
-          }
-          option.timeSurcharge = surchargeOfOptions?[optionId]?[key] ?? 0;
-          option.distanceSurcharge = 0;
-          option.technicians = techOfOptions?[optionId]?[key];
-          options.add(option);
-        });
-      }
-    });
-
-    delegate?.onTimeDialogConfirm(entity: entity, options: options);
+    delegate?.onTimeDialogConfirm(entity: entity, options: out);
     context.router.popForced();
   }
 }
@@ -301,16 +262,14 @@ class UIServiceSelectTimeContentList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selectedOptions =
-        context.select<CartServiceItemEditBloc, List<CartItemOptionEntity>?>(
-      (b) => b.state.selectedOptions,
+    context.select<CartServiceItemEditBloc, List<CartItemOptionEntity>?>(
+          (b) => b.state.selectedOptions,
     );
 
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      separatorBuilder: (_, __) {
-        return SizedBox(height: UISizes.height.h16);
-      },
+      separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h16),
       itemBuilder: (_, idx) {
         return UIServiceUpdateTimeWidget(
           bloc: bloc,
@@ -335,44 +294,83 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
     required this.entity,
   });
 
+  void _setNow(BuildContext context) {
+    final now = DateTime.now();
+    bloc.add(ChangeBookingDateEvent(
+      datetime: DateTime(now.year, now.month, now.day),
+      idx: 0,
+      option: entity,
+    ));
+    bloc.add(ChangeBookingHourMinuteEvent(
+      cartEntity: cartEntity,
+      option: entity,
+      idx: 0,
+      hour: now.hour,
+      minute: now.minute,
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     final multiTimeOfOptions =
-        context.select<CartServiceItemEditBloc, Map<String, bool>?>((b) {
-      return b.state.multiTimesOfOptions;
-    });
+    context.select<CartServiceItemEditBloc, Map<String, bool>?>(
+          (b) => b.state.multiTimesOfOptions,
+    );
 
-    final dateOfOptions = context
-        .select<CartServiceItemEditBloc, Map<String, Map<int, DateTime>>?>((b) {
-      return b.state.dateOfOptions;
-    });
+    final dateOfOptions =
+    context.select<CartServiceItemEditBloc, Map<String, Map<int, DateTime>>?>(
+          (b) => b.state.dateOfOptions,
+    );
 
-    final hourOfOptions = context
-        .select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>((b) {
-      return b.state.hourOfOptions;
-    });
+    final hourOfOptions =
+    context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
+          (b) => b.state.hourOfOptions,
+    );
 
-    final minuteOfOptions = context
-        .select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>((b) {
-      return b.state.minuteOfOptions;
-    });
+    final minuteOfOptions =
+    context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
+          (b) => b.state.minuteOfOptions,
+    );
 
-    final surchargeOfOptions = context
-        .select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>((b) {
-      return b.state.surchargeOfOptions;
-    });
+    final surchargeOfOptions =
+    context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
+          (b) => b.state.surchargeOfOptions,
+    );
 
-    final techOfOptions = context.select<CartServiceItemEditBloc,
-        Map<String, Map<int, List<TechnicianEntity>>>?>((b) {
-      return b.state.techOfOptions;
-    });
+    final techOfOptions = context.select<
+        CartServiceItemEditBloc,
+        Map<String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>?>(
+          (b) => b.state.techOfOptions,
+    );
 
-    Map<int, DateTime> datesOfOption = dateOfOptions?[entity.id] ?? {};
-    Map<int, int> hourOfOption = hourOfOptions?[entity.id] ?? {};
-    Map<int, int> minuteOfOption = minuteOfOptions?[entity.id] ?? {};
-    Map<int, List<TechnicianEntity>> techOfOption =
-        techOfOptions?[entity.id] ?? {};
-    Map<int, int> surchargeOfOption = surchargeOfOptions?[entity.id] ?? {};
+    final datesOfOption = dateOfOptions?[entity.id] ?? {};
+    final hourOfOption = hourOfOptions?[entity.id] ?? {};
+    final minuteOfOption = minuteOfOptions?[entity.id] ?? {};
+    final surchargeOfOption = surchargeOfOptions?[entity.id] ?? {};
+    final techOfOption = techOfOptions?[entity.id] ?? {};
+
+    List<TechnicianEntity> _toTechList(List<ExpertiseTechnicianDistanceEntity> l) {
+      return l
+          .map((e) => TechnicianEntity(
+        id: e.technician.id,
+        name: e.technician.name,
+        thumbnail: e.technician.thumbnail,
+        expertiseId: e.id,
+        description: e.technician.description,
+        isFavorite: e.technician.isFavorite,
+        images: e.technician.images,
+        averageStar: e.technician.averageStar,
+      ))
+          .toList();
+    }
+
+    TechnicianEntity? _techAt(int j) {
+      final l = techOfOption[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
+      if (j < 0 || j >= l.length) return null;
+      return _toTechList(l)[j];
+    }
+
+    final useNow = multiTimeOfOptions?[entity.id] ?? false;
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
@@ -395,149 +393,98 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
                 fontStyle: FontStyle.italic,
               ),
               const Spacer(),
-              Row(children: [
-                CustomSwitch(
-                  value: multiTimeOfOptions?[entity.id] ?? false,
-                  onChanged: (newValue) {
-                    bloc.add(ToggleMultipleOption(option: entity));
-                  },
-                  width: UISizes.square.r36,
-                  height: UISizes.square.r20,
-                  activeColor: UIColors.primary,
-                  inactiveColor: Colors.grey,
-                ),
-                SizedBox(width: UISizes.width.w8),
-                UIText(
-                  title: context.sameTime,
-                  titleSize: UISizes.font.sp14,
-                  fontWeight: FontWeight.w500,
-                  titleColor: UIColors.title,
-                ),
-              ]),
+              Row(
+                children: [
+                  CustomSwitch(
+                    value: useNow,
+                    onChanged: (newValue) {
+                      bloc.add(ToggleMultipleOption(option: entity));
+                      if (newValue) _setNow(context);
+                    },
+                    width: UISizes.square.r36,
+                    height: UISizes.square.r20,
+                    activeColor: UIColors.primary,
+                    inactiveColor: Colors.grey,
+                  ),
+                  SizedBox(width: UISizes.width.w8),
+                  UIText(
+                    title: context.now,
+                    titleSize: UISizes.font.sp14,
+                    fontWeight: FontWeight.w500,
+                    titleColor: UIColors.title,
+                  ),
+                ],
+              ),
             ],
           ),
+          SizedBox(height: UISizes.height.h12),
+          if (!useNow) ...[
+            Row(
+              children: [
+                UIDateCalendarField(
+                  selectedDate: datesOfOption[0],
+                  onChanged: (DateTime newValue) {
+                    bloc.add(ChangeBookingDateEvent(
+                      datetime: newValue,
+                      idx: 0,
+                      option: entity,
+                    ));
+                  },
+                ),
+                SizedBox(width: UISizes.width.w12),
+                const Spacer(),
+                UiHourMinuteField(
+                  hour: hourOfOption[0],
+                  minute: minuteOfOption[0],
+                  onChanged: (hour, minute) {
+                    bloc.add(ChangeBookingHourMinuteEvent(
+                      hour: hour,
+                      minute: minute,
+                      idx: 0,
+                      option: entity,
+                      cartEntity: cartEntity,
+                    ));
+                  },
+                ),
+              ],
+            ),
+            if (surchargeOfOption[0] != null && surchargeOfOption[0] != -1) ...[
+              SizedBox(height: UISizes.height.h12),
+              UIRichText(
+                title:
+                "Bạn đang chọn thời gian ngoài giờ phục vụ. Phí phụ thu thêm: *${MoneyUtils.getServiceMoney(price: surchargeOfOption[0]!, discount: 0)} đ*",
+                titleSize: UISizes.font.sp12,
+                fontWeight: FontWeight.w400,
+                titleColor: UIColors.red500,
+                fontStyle: FontStyle.italic,
+              ),
+            ],
+          ],
           SizedBox(height: UISizes.height.h12),
           ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (_, idx) {
-              return Column(
-                children: [
-                  Row(
-                    children: [
-                      UIDateCalendarField(
-                        selectedDate: datesOfOption[idx],
-                        onChanged: (DateTime newValue) {
-                          bloc.add(ChangeBookingDateEvent(
-                            datetime: newValue,
-                            idx: idx,
-                            option: entity,
-                          ));
-                        },
-                      ),
-                      SizedBox(width: UISizes.width.w12),
-                      const Spacer(),
-                      UiHourMinuteField(
-                        hour: hourOfOption[idx],
-                        minute: minuteOfOption[idx],
-                        onChanged: (hour, minute) {
-                          bloc.add(ChangeBookingHourMinuteEvent(
-                            hour: hour,
-                            minute: minute,
-                            idx: idx,
-                            option: entity,
-                            cartEntity: cartEntity,
-                          ));
-                        },
-                      ),
-                    ],
-                  ),
-                  if (surchargeOfOption[idx] != null &&
-                      surchargeOfOption[idx] != -1) ...[
-                    SizedBox(height: UISizes.height.h12),
-                    UIRichText(
-                      title:
-                          "Bạn đang chọn thời gian ngoài giờ phục vụ. Phí phụ thu thêm: *${MoneyUtils.getServiceMoney(price: surchargeOfOption[idx]!, discount: 0)} đ*",
-                      titleSize: UISizes.font.sp12,
-                      fontWeight: FontWeight.w400,
-                      titleColor: UIColors.red500,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ],
-                  SizedBox(height: UISizes.height.h12),
-                  if (multiTimeOfOptions?[entity.id] == true) ...[
-                    ListView.separated(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      separatorBuilder: (BuildContext context, int index) {
-                        return SizedBox(height: UISizes.height.h12);
-                      },
-                      itemBuilder: (_, jdx) {
-                        if (techOfOption[idx] != null &&
-                            techOfOption[idx]!.isNotEmpty &&
-                            jdx < techOfOption[idx]!.length) {
-                          final technician = techOfOption[idx]!.elementAt(jdx);
-                          return UIServiceUpdateTechnicianWidget(
-                            technician: technician,
-                            onTechnicianUpdate: () {
-                              onTechnicianUpdate(
-                                  context, idx, entity.numOfOption);
-                            },
-                          );
-                        }
-                        return UIServiceUpdateTechnicianWidget(
-                          onTechnicianUpdate: () {
-                            onTechnicianUpdate(
-                                context, idx, entity.numOfOption);
-                          },
-                        );
-                      },
-                      itemCount: entity.numOfOption,
-                    ),
-                  ],
-                  if (!(multiTimeOfOptions?[entity.id] == true)) ...[
-                    if (techOfOption[idx] != null &&
-                        techOfOption[idx]!.isNotEmpty) ...[
-                      UIServiceUpdateTechnicianWidget(
-                        technician: techOfOption[idx]!.first,
-                        onTechnicianUpdate: () {
-                          onTechnicianUpdate(context, idx, 1);
-                        },
-                      ),
-                    ],
-                    if (techOfOption[idx] == null ||
-                        techOfOption[idx]!.isEmpty) ...[
-                      UIServiceUpdateTechnicianWidget(
-                        onTechnicianUpdate: () {
-                          onTechnicianUpdate(context, idx, 1);
-                        },
-                      ),
-                    ],
-                  ],
-                ],
+            separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
+            itemBuilder: (_, jdx) {
+              return UIServiceUpdateTechnicianWidget(
+                idx: jdx,
+                technician: _techAt(jdx),
+                onTechnicianUpdate: () {
+                  onTechnicianUpdate(context, 0, entity.numOfOption);
+                },
               );
             },
-            separatorBuilder: (_, __) {
-              return Container(
-                color: UIColors.enableBorder,
-                height: UISizes.height.h1,
-                width: double.maxFinite,
-                margin: EdgeInsets.symmetric(vertical: UISizes.height.h12),
-              );
-            },
-            itemCount: (multiTimeOfOptions?[entity.id] == true)
-                ? 1
-                : entity.numOfOption,
+            itemCount: entity.numOfOption,
           ),
         ],
       ),
     );
   }
 
-  void onTechnicianUpdate(BuildContext context, int idx, int? limited) {
+  void onTechnicianUpdate(BuildContext context, int idxKey0, int? limited) {
     CartServiceItemSelectTechnicianDialog(
       entity: entity,
-      idx: idx,
+      idx: 0,
       limited: limited ?? 0,
     )
       ..initialize(context: context)

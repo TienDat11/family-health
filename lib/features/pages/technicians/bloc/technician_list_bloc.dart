@@ -17,12 +17,12 @@ import 'package:geolocator/geolocator.dart';
 part 'technician_list_event.dart';
 part 'technician_list_state.dart';
 
-class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
-    ExpertiseTechnicianListState> {
+class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent, ExpertiseTechnicianListState> {
   final GetTechnicianListWithDistanceUseCase fetchExpertiseTechnicians;
   final FetchFavouriteTechnicianUseCase fetchFavouriteTechnicianUseCase;
 
   late final StreamSubscription _favSub;
+
   ExpertiseTechnicianListBloc({
     required this.fetchExpertiseTechnicians,
     required this.fetchFavouriteTechnicianUseCase,
@@ -31,16 +31,17 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
     on<RefreshExpertiseTechnicianListEvent>(_onRefreshExpertiseList);
     on<TabChangedEvent>(_onTabChanged);
     on<SearchExpertiseTechnicianEvent>(_onSearchExpertiseList);
-
-    on<RefreshTechnicianFavoritesScreenEvent>(
-        _onRefreshTechnicianFavoritesScreen);
+    on<RefreshTechnicianFavoritesScreenEvent>(_onRefreshTechnicianFavoritesScreen);
 
     _favSub = FavoriteEventBus.I.stream.listen((_) {
       add(RefreshTechnicianFavoritesScreenEvent());
     });
   }
 
-  Future<(double?, double?)> _getCurrentLatLon() async {
+  Future<(double?, double?)> _getCurrentLatLon({double? preferLat, double? preferLon}) async {
+    if (preferLat != null && preferLon != null) {
+      return (preferLat, preferLon);
+    }
     double? currentLat;
     double? currentLon;
     final locationService = LocationServices();
@@ -63,17 +64,25 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
     return ids;
   }
 
-  Future<
-      ({
-        List<ExpertiseTechnicianDistanceEntity> technicians,
-        Set<String> favouriteExpertiseIds,
-        String? address,
-      })> _loadData({String? search}) async {
+  Future<({
+  List<ExpertiseTechnicianDistanceEntity> technicians,
+  Set<String> favouriteExpertiseIds,
+  String? address,
+  })> _loadData({
+    String? search,
+    double? preferLat,
+    double? preferLon,
+    String? preferAddress,
+  }) async {
     LogUtils.methodIn();
     try {
-      final (lat, lon) = await _getCurrentLatLon();
-      final locationService = LocationServices();
-      final address = locationService.getAddress();
+      final (lat, lon) = await _getCurrentLatLon(preferLat: preferLat, preferLon: preferLon);
+
+      String? address = preferAddress;
+      if ((address == null || address.isEmpty)) {
+        final locationService = LocationServices();
+        address = locationService.getAddress();
+      }
 
       final technicians = await fetchExpertiseTechnicians.exec(
         currentLat: lat,
@@ -89,23 +98,23 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
       }
       final favIds = _buildFavouriteIdSet(favourites);
 
-      return (
-        technicians: technicians,
-        favouriteExpertiseIds: favIds,
-        address: address
-      );
+      return (technicians: technicians, favouriteExpertiseIds: favIds, address: address);
     } finally {
       LogUtils.methodOut();
     }
   }
 
   FutureOr<void> _onInitialExpertiseList(
-    InitialExpertiseTechnicianListEvent event,
-    Emitter<ExpertiseTechnicianListState> emit,
-  ) async {
+      InitialExpertiseTechnicianListEvent event,
+      Emitter<ExpertiseTechnicianListState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
-      final data = await _loadData();
+      final data = await _loadData(
+        preferLat: event.initialLat,
+        preferLon: event.initialLon,
+        preferAddress: event.initialAddress,
+      );
       emit(state.copyWith(
         isInitialLoading: false,
         technicians: data.technicians,
@@ -120,9 +129,9 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
   }
 
   FutureOr<void> _onRefreshExpertiseList(
-    RefreshExpertiseTechnicianListEvent event,
-    Emitter<ExpertiseTechnicianListState> emit,
-  ) async {
+      RefreshExpertiseTechnicianListEvent event,
+      Emitter<ExpertiseTechnicianListState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
       final data = await _loadData(search: state.search);
@@ -138,20 +147,19 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
   }
 
   FutureOr<void> _onTabChanged(
-    TabChangedEvent event,
-    Emitter<ExpertiseTechnicianListState> emit,
-  ) {
+      TabChangedEvent event,
+      Emitter<ExpertiseTechnicianListState> emit,
+      ) {
     emit(state.copyWith(tabSelected: event.newValue));
   }
 
   FutureOr<void> _onSearchExpertiseList(
-    SearchExpertiseTechnicianEvent event,
-    Emitter<ExpertiseTechnicianListState> emit,
-  ) async {
+      SearchExpertiseTechnicianEvent event,
+      Emitter<ExpertiseTechnicianListState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
       emit(state.copyWith(isLoading: true, search: event.search));
-
       final data = await _loadData(search: event.search);
       emit(state.copyWith(
         technicians: data.technicians,
@@ -167,9 +175,9 @@ class ExpertiseTechnicianListBloc extends BaseBloc<ExpertiseTechnicianListEvent,
   }
 
   FutureOr<void> _onRefreshTechnicianFavoritesScreen(
-    RefreshTechnicianFavoritesScreenEvent event,
-    Emitter<ExpertiseTechnicianListState> emit,
-  ) async {
+      RefreshTechnicianFavoritesScreenEvent event,
+      Emitter<ExpertiseTechnicianListState> emit,
+      ) async {
     try {
       final favourites = await fetchFavouriteTechnicianUseCase.exec();
       final favIds = _buildFavouriteIdSet(favourites);

@@ -13,6 +13,7 @@ class ExpertiseTechnicianDistanceModel with _$ExpertiseTechnicianDistanceModel {
     @JsonKey(name: 'technicianId') required TechnicianModel technician,
     @JsonKey(name: 'createdAt') String? createdAt,
     @JsonKey(name: 'updatedAt') String? updatedAt,
+    @JsonKey(name: "distance") required double distance,
     @JsonKey(name: "listServiceTypeTechnician")
     List<TechnicianServiceTypeModel>? technicianServices,
     @JsonKey(name: 'distanceString') required String distanceString,
@@ -43,6 +44,7 @@ on ExpertiseTechnicianDistanceModel {
       createdAt: createdAtDateTime,
       distanceString: distanceString,
       totalComment: totalComment,
+      distance: distance,
     );
   }
 }

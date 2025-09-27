@@ -367,6 +367,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "downloadQRCode": MessageLookupByLibrary.simpleMessage("下载二维码"),
         "duplicateTransaction":
             MessageLookupByLibrary.simpleMessage("Giao dịch trùng lặp"),
+        "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
         "email": MessageLookupByLibrary.simpleMessage("电子邮件"),
         "emailNotFound": MessageLookupByLibrary.simpleMessage("未找到电子邮件"),
         "enterDiscountCodeVoucher":
@@ -550,6 +551,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noteTwo":
             MessageLookupByLibrary.simpleMessage("请勿上传暴露的照片。图片应清晰、光线充足且专业。"),
         "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
+        "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
         "numOfItems": m11,
         "numOfItemsUsed": m12,
         "numOfMinutes": m13,
@@ -855,6 +857,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
         "technician": MessageLookupByLibrary.simpleMessage("技术员"),
         "technicianDetails": MessageLookupByLibrary.simpleMessage("技师详情"),
+        "technicianImplemented":
+            MessageLookupByLibrary.simpleMessage("Kỹ thuật viên thực hiện"),
         "technicianInProgressed":
             MessageLookupByLibrary.simpleMessage("技师正在处理"),
         "technicianNotSelected": MessageLookupByLibrary.simpleMessage("未选择技师"),

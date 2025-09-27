@@ -11,4 +11,5 @@ class Constants {
   static const double originalBeltHeight = 481.0;
   static const double originalCircularPartHeight = 409.0;
   static const double offsetYOriginal = 0.0;
+  static const String kDefaultEstimateTime = '4 phút 55 giây';
 }

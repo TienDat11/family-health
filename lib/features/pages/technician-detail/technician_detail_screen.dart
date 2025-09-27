@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
@@ -26,10 +27,7 @@ import 'package:uuid/uuid.dart';
 @RoutePage()
 class TechnicianDetailScreen extends StatefulWidget {
   final String expertiseId;
-  const TechnicianDetailScreen({
-    super.key,
-    required this.expertiseId,
-  });
+  const TechnicianDetailScreen({super.key, required this.expertiseId});
 
   @override
   State<TechnicianDetailScreen> createState() => _TechnicianDetailScreenState();
@@ -39,9 +37,8 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
     with
         DialogLoginMixin,
         CartServiceItemSelectPackageDialogDelegate,
-        CartServiceItemTimeDialogDelegate {
+        CartServiceItemTimeDialogV2Delegate {
   late TechnicianDetailBloc _bloc;
-
   late CartBloc _cartBloc;
   late StorageRepository _storage;
 
@@ -60,9 +57,7 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: BackTitleHeader(
-        title: context.technicianDetails,
-      ),
+      header: BackTitleHeader(title: context.technicianDetails),
       body: Column(
         children: [
           Expanded(
@@ -70,7 +65,7 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const TechnicianDetailInfoWidget(),
+                  TechnicianDetailInfoWidget(),
                   SizedBox(height: UISizes.height.h16),
                   TechnicianDetailServicesWidget(bloc: _bloc),
                 ],
@@ -93,34 +88,48 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
       ..show();
   }
 
+  String? _resolvePackageId(PackageServiceEntity p) {
+    final sid = p.id.trim();
+    return _bloc.state.serviceToPackageId[sid];
+  }
+
+  ServiceEntity? _findServiceByPackageId(String packageId) {
+    final list = _bloc.state.packages;
+    final i = list.indexWhere((e) => e.id.trim() == packageId.trim());
+    return (i >= 0) ? list[i] : null;
+  }
+
+  List<PackageServiceEntity> _itemsOfSamePackage(String packageId) {
+    final map = _bloc.state.serviceToPackageId;
+    return _bloc.state.selectedPackages
+        .where((p) => map[p.id.trim()] == packageId)
+        .toList();
+  }
+
   void addComboToCart() {
     if (_storage.getAccessToken().isNullOrEmpty) {
       requestLogin();
       return;
     }
-    if (_bloc.state.selectedPackages.isEmpty) {
+    final sp = List<PackageServiceEntity>.from(_bloc.state.selectedPackages);
+    if (sp.isEmpty) {
       ToastUtils.show(context, message: context.pleaseSelectService);
       return;
     }
-
-    List<ServiceEntity> selectedServices = List.from(_bloc.state.packages);
-    List<ServiceEntity> entities = [];
-    List<PackageServiceEntity> selectedPackages =
-        List.from(_bloc.state.selectedPackages);
-
-    for (final selectedPackage in selectedPackages) {
-      if (!entities.map((e) => e.id).contains(selectedPackage.packageId)) {
-        entities.add(selectedServices
-            .firstWhere((e) => e.id == selectedPackage.packageId));
-      }
+    final active = sp.first;
+    final packageId = _resolvePackageId(active);
+    if (packageId == null) {
+      ToastUtils.show(context, message: 'Không tìm thấy dịch vụ đã chọn.');
+      return;
     }
-
-    for (final entity in entities) {
-      _cartBloc.add(AddToCartEvent(
-        entity: entity,
-        items: _bloc.state.selectedPackages,
-      ));
+    final target = _findServiceByPackageId(packageId);
+    if (target == null) {
+      ToastUtils.show(context, message: 'Không tìm thấy dịch vụ đã chọn.');
+      return;
     }
+    final itemsOfTarget = _itemsOfSamePackage(packageId);
+
+    _cartBloc.add(AddToCartEvent(entity: target, items: itemsOfTarget));
 
     ToastUtils.show(
       context,
@@ -131,34 +140,49 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
     );
   }
 
-  void purchaseCombo() {
+  void purchaseCombo() async {
     if (_storage.getAccessToken().isNullOrEmpty) {
       requestLogin();
       return;
     }
-    if (_bloc.state.selectedPackages.isEmpty) {
+    final sp = List<PackageServiceEntity>.from(_bloc.state.selectedPackages);
+    if (sp.isEmpty) {
       ToastUtils.show(context, message: context.pleaseSelectService);
       return;
     }
-
-    List<ServiceEntity> selectedServices = List.from(_bloc.state.packages);
-    List<ServiceEntity> entities = [];
-    List<PackageServiceEntity> selectedPackages =
-        List.from(_bloc.state.selectedPackages);
-
-    for (final selectedPackage in selectedPackages) {
-      if (!entities.map((e) => e.id).contains(selectedPackage.packageId)) {
-        entities.add(selectedServices
-            .firstWhere((e) => e.id == selectedPackage.packageId));
+    double? distanceKm;
+    ExpertiseTechnicianDistanceEntity? picked;
+    final expertiseId = _bloc.state.expertiseId;
+    final techList = _bloc.state.techniciansDistance;
+    if (expertiseId != null && techList.isNotEmpty) {
+      final i = techList.indexWhere((e) => e.id == expertiseId);
+      if (i >= 0) {
+        picked = techList[i];
+        distanceKm = picked.distance.toDouble();
       }
     }
-
-    for (final entity in entities) {
-      _cartBloc.add(AddToCartEvent(
-        entity: entity,
-        items: _bloc.state.selectedPackages,
-      ));
+    if (distanceKm == null || distanceKm >= 10) {
+      ToastUtils.show(
+        context,
+        message: 'Vui lòng chọn Kỹ thuật viên khác (khoảng cách < 10km).',
+      );
+      return;
     }
+
+    final active = sp.first;
+    final packageId = _resolvePackageId(active);
+    if (packageId == null) {
+      ToastUtils.show(context, message: 'Không tìm thấy dịch vụ đã chọn.');
+      return;
+    }
+    final target = _findServiceByPackageId(packageId);
+    if (target == null) {
+      ToastUtils.show(context, message: 'Không tìm thấy dịch vụ đã chọn.');
+      return;
+    }
+    final itemsOfTarget = _itemsOfSamePackage(packageId);
+
+    _cartBloc.add(AddToCartEvent(entity: target, items: itemsOfTarget));
 
     ToastUtils.show(
       context,
@@ -168,36 +192,54 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
       prColor: UIColors.green500,
     );
 
-    for (final entity in entities) {
-      onEditPackages(entity, _bloc.state.selectedPackages);
-    }
+    await onEditPackages(target, itemsOfTarget, picked);
   }
 
-  void onEditPackages(
+  Future<void> onEditPackages(
     ServiceEntity cartEntity,
     List<PackageServiceEntity> entities,
+    ExpertiseTechnicianDistanceEntity? picked,
   ) async {
     for (CartItemEntity entity in entities) {
       if (!mounted) return;
-      final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
-        ..initialize(context: context)
-        ..delegate = this;
 
-      final cartTimes = CartServiceItemSelectTimeDialog(
-        cartEntity: cartEntity,
+      final cartPackages = CartServiceItemSelectPackageDialog(
         entity: entity,
+        limitToOne: true,
       )
         ..initialize(context: context)
         ..delegate = this;
 
       final result = await cartPackages.show();
-      if (result) {
-        await cartTimes.show();
+      if (!result) continue;
+
+      if (picked != null) {
+        for (final opt in entity.selectedOptions) {
+          opt.technicians = [picked];
+          if (opt.numOfOption <= 0) opt.numOfOption = 1;
+        }
       }
+
+      final cartTimes = CartServiceItemSelectTimeDialogV2(
+        cartEntity: CartEntity(
+          id: cartEntity.id,
+          title: cartEntity.title,
+          thumbnail: cartEntity.thumbnail,
+          type: CartType.package,
+          items: [entity],
+          surcharges: cartEntity.surcharges ?? [],
+          usageTime: cartEntity.usageTime,
+        ),
+        entity: entity,
+      )
+        ..initialize(context: context)
+        ..delegate = this;
+
+      final ok = await cartTimes.show();
+      if (!ok) return;
     }
 
     if (mounted) {
-      // Safely access context after the loop
       context.router.push(PaymentRoute(entities: [cartEntity]));
     }
   }
@@ -208,23 +250,24 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
     required List<CartItemOptionEntity> selectedOptions,
     required Map<String, int> numOfOptions,
   }) {
-    for (var option in selectedOptions) {
-      option.uuid = const Uuid().v4();
-      option.numOfOption = numOfOptions[option.id] ?? 0;
-    }
-    entity.selectedOptions = selectedOptions;
+    if (selectedOptions.isEmpty) return;
+    final one = selectedOptions.first;
+    one.uuid = const Uuid().v4();
+    one.numOfOption = 1;
+    entity.selectedOptions = [one];
     _cartBloc.add(UpdateCartItemEvent(entity: entity));
   }
 
   @override
-  void onTimeDialogConfirm({
+  void onTimeDialogV2Confirm({
     required CartItemEntity entity,
     required List<CartItemOptionEntity> options,
   }) {
-    for (var o in options) {
-      o.isSelected = true;
-    }
-    entity.selectedOptions = options;
+    if (options.isEmpty) return;
+    final one = options.first;
+    one.isSelected = true;
+    one.numOfOption = 1;
+    entity.selectedOptions = [one];
     _cartBloc.add(UpdateCartItemEvent(entity: entity));
   }
 }

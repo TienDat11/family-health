@@ -11,10 +11,15 @@ import 'package:glasses/shared/utils/string_utils.dart';
 
 class UIPaymentPackageItem extends StatelessWidget {
   final CartItemEntity entity;
+  final bool isValid;
+  final void Function(int optionIndex, CartItemOptionEntity option)?
+      onEditOption;
 
   const UIPaymentPackageItem({
     super.key,
     required this.entity,
+    this.isValid = true,
+    this.onEditOption,
   });
 
   @override
@@ -27,6 +32,7 @@ class UIPaymentPackageItem extends StatelessWidget {
         return _buildOptionWidget(
           context,
           option: entity.selectedOptions.elementAt(idx),
+          index: idx,
         );
       },
       separatorBuilder: (_, __) {
@@ -38,6 +44,7 @@ class UIPaymentPackageItem extends StatelessWidget {
 
   Widget _buildOptionWidget(
     BuildContext context, {
+    required int index,
     required CartItemOptionEntity option,
   }) {
     return Row(
@@ -56,46 +63,81 @@ class UIPaymentPackageItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                UIText(
-                  title: entity.title.toUpperCase(),
-                  maxLines: 2,
-                  fontWeight: FontWeight.w600,
-                  titleSize: UISizes.font.sp14,
-                  titleColor: UIColors.text,
-                  overflow: TextOverflow.ellipsis,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: UIText(
+                        title: "${entity.title} - ${option.title}",
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        fontWeight: FontWeight.w600,
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.text,
+                      ),
+                    ),
+                    SizedBox(width: UISizes.width.w8),
+
+                    ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: UISizes.width.w72),
+                      child: Align(
+                        alignment: Alignment.topRight,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.topRight,
+                          child: UIText(
+                            title: context.vnd(
+                              MoneyUtils.getServiceMoney(
+                                price: option.price,
+                                discount: option.discount,
+                              ),
+                            ),
+                            titleColor: UIColors.green500,
+                            titleSize: UISizes.font.sp14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                SizedBox(height: UISizes.height.h8),
+                SizedBox(height: UISizes.height.h12),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        UIText(
-                          title: option.title,
-                          titleColor: UIColors.title,
-                          titleSize: UISizes.font.sp12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        SizedBox(width: UISizes.square.r8),
-                        UIText(
-                          title: context.numOfOption(option.numOfOption),
-                          titleColor: UIColors.title,
-                          titleSize: UISizes.font.sp12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        SizedBox(width: UISizes.square.r8),
-                        UIText(
-                          title: context.vnd(MoneyUtils.getServiceMoney(
-                            price: option.price,
-                            discount: option.discount,
-                          )),
-                          titleColor: UIColors.primaryColor,
-                          titleSize: UISizes.font.sp12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ],
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (_, idx) {
+                        if (idx >= (option.technicians?.length ?? 0)) {
+                          return const SizedBox.shrink();
+                        }
+                        final technician = option.technicians!.elementAt(idx);
+                        return Row(
+                          children: [
+                            BorderImage.network(
+                              url: technician.technician.thumbnail,
+                              widthImage: UISizes.square.r16,
+                              heightImage: UISizes.square.r16,
+                              borderRadius: UISizes.square.r2,
+                            ),
+                            SizedBox(width: UISizes.width.w8),
+                            UIText(
+                              title: technician.technician.name,
+                              titleColor: UIColors.title,
+                              titleSize: UISizes.font.sp12,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ],
+                        );
+                      },
+                      separatorBuilder: (_, __) {
+                        return SizedBox(height: UISizes.height.h2);
+                      },
+                      itemCount: option.technicians?.length ?? 1,
                     ),
-                    SizedBox(height: UISizes.square.r8),
+                    SizedBox(height: UISizes.height.h8),
                     UIText(
                       title: context.serveTimeFormatted(
                         DatetimeUtils.serveTime(
@@ -110,38 +152,29 @@ class UIPaymentPackageItem extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                     SizedBox(height: UISizes.square.r8),
-                    ListView.separated(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      padding: EdgeInsets.zero,
-                      itemBuilder: (_, idx) {
-                        if (idx >= (option.technicians?.length ?? 0)) {
-                          return Container();
-                        }
-                        final technician = option.technicians!.elementAt(idx);
-                        return Row(
-                          children: [
-                            BorderImage.network(
-                              url: technician.thumbnail,
-                              widthImage: UISizes.square.r16,
-                              heightImage: UISizes.square.r16,
-                              borderRadius: UISizes.square.r2,
-                            ),
-                            SizedBox(width: UISizes.width.w8),
-                            UIText(
-                              title: technician.name,
-                              titleColor: UIColors.title,
-                              titleSize: UISizes.font.sp12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ],
-                        );
-                      },
-                      separatorBuilder: (_, __) {
-                        return SizedBox(height: UISizes.height.h2);
-                      },
-                      itemCount: option.technicians?.length ?? 1,
-                    ),
+                    if (onEditOption != null)
+                      GestureDetector(
+                        onTap: () => onEditOption!(index, option),
+                        child: UIText(
+                          title: context.edit,
+                          titleColor: UIColors.primary,
+                          titleSize: UISizes.font.sp12,
+                          fontWeight: FontWeight.w600,
+                          fontStyle: FontStyle.italic,
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                    if (!isValid)
+                      Padding(
+                        padding: EdgeInsets.only(top: UISizes.height.h8),
+                        child: UIText(
+                          title:
+                              "Kỹ Thuật viên này cách bạn hơn 10km. Xin vui lòng chọn lại KTV !!!",
+                          titleSize: UISizes.font.sp12,
+                          titleColor: UIColors.red500,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                   ],
                 ),
               ],

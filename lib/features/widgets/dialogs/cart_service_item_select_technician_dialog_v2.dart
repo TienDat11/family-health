@@ -1,0 +1,284 @@
+part of 'dialogs.dart';
+
+class _TechSlot {
+  final CartItemOptionEntity option;
+  final int idx;
+  final int limited;
+  const _TechSlot(
+      {required this.option, required this.idx, required this.limited});
+}
+
+class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
+  final CartEntity cartEntity;
+  final CartItemEntity entity;
+  final CartServiceItemEditBloc bloc;
+  CartServiceItemSelectTechnicianDialogV2({
+    required this.cartEntity,
+    required this.entity,
+    required this.bloc,
+  });
+
+  late final List<_TechSlot> _slots = _buildSlots();
+  int _current = 0;
+  final Map<int, TechnicianSelectController> _controllers = {};
+
+  List<_TechSlot> _buildSlots() {
+    final selectedOptions =
+        bloc.state.selectedOptions ?? const <CartItemOptionEntity>[];
+    return selectedOptions
+        .map((opt) => _TechSlot(option: opt, idx: 0, limited: opt.numOfOption))
+        .toList();
+  }
+
+  TechnicianSelectController _controllerFor(int pageIdx) {
+    if (_controllers[pageIdx] != null) return _controllers[pageIdx]!;
+    final slot = _slots[pageIdx];
+    final c = TechnicianSelectController();
+    final techOfOptions = bloc.state.techOfOptions ?? {};
+    final list = (techOfOptions[slot.option.id] ?? {})[slot.idx] ??
+        const <ExpertiseTechnicianDistanceEntity>[];
+    final mapped = list.map((e) {
+      return TechnicianEntity(
+        id: e.technician.id,
+        name: e.technician.name,
+        thumbnail: e.technician.thumbnail,
+        expertiseId: e.id,
+        description: e.technician.description,
+        isFavorite: e.technician.isFavorite,
+        images: e.technician.images,
+        averageStar: e.technician.averageStar,
+      );
+    }).toList();
+    c.addList(mapped);
+    _controllers[pageIdx] = c;
+    return c;
+  }
+
+  @override
+  Widget headerBuilder(BuildContext context) {
+    if (_slots.isEmpty) {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          UIText(
+            title: context.selectTechnician,
+            titleSize: UISizes.font.sp16,
+            fontWeight: FontWeight.w600,
+            titleColor: UIColors.text,
+          ),
+          GestureDetector(
+            onTap: () {
+              bloc.add(CartServiceItemClearEvent());
+              context.router.popForced(false);
+            },
+            child: SvgPicture.asset(UISvgs.closeSvg),
+          ),
+        ],
+      );
+    }
+
+    return Column(
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: UIText(
+                title: context.selectTechnician,
+                titleSize: UISizes.font.sp16,
+                fontWeight: FontWeight.w600,
+                titleColor: UIColors.text,
+              ),
+            ),
+            GestureDetector(
+              onTap: () => context.router.popForced(false),
+              child: SvgPicture.asset(UISvgs.closeSvg),
+            ),
+          ],
+        ),
+        SizedBox(height: UISizes.height.h12),
+        Divider(color: UIColors.enableBorder, height: UISizes.height.h1),
+      ],
+    );
+  }
+
+  @override
+  Widget contentBuilder(BuildContext context) {
+    return AppBlocBuilder(
+      bloc: bloc,
+      builder: (_, __) {
+        final slot = _slots[_current];
+        final controller = _controllerFor(_current);
+        return Column(
+          children: [
+            SizedBox(height: UISizes.height.h12),
+            UICartServiceTechniciansWidget(
+              bloc: bloc,
+              entity: slot.option,
+              idx: slot.idx,
+              limited: slot.limited,
+              controller: controller,
+            ),
+            SizedBox(height: UISizes.height.h16),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: UIFullFillButton(
+                      onPressed: () async {
+                        final isLast = (_current == _slots.length - 1);
+                        final applied = await _applyCurrent(context);
+                        if (!applied) return;
+                        if (isLast) {
+                          await _finish(context);
+                        } else {
+                          _goto(context, _current + 1);
+                        }
+                      },
+                      isFullWidth: true,
+                      backgroundColor: UIColors.primary,
+                      child: UIText(
+                        title: (_current == _slots.length - 1)
+                            ? context.confirm
+                            : context.continuation,
+                        titleColor: UIColors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _goto(BuildContext context, int page) {
+    _current = page;
+    (context as Element).markNeedsBuild();
+  }
+
+  List<ExpertiseTechnicianDistanceEntity> _mapSelectedToDistanceEntities(
+      List<TechnicianEntity> selected, List<dynamic> pool) {
+    final res = <ExpertiseTechnicianDistanceEntity>[];
+    for (final t in selected) {
+      final key1 = (t.expertiseId ?? '').trim();
+      final key2 = t.id.trim();
+      for (final item in pool) {
+        if (item is ExpertiseTechnicianDistanceEntity) {
+          if (item.id == key1 || item.technician.id == key2) {
+            res.add(item);
+            break;
+          }
+        }
+      }
+    }
+    return res;
+  }
+
+  Future<bool> _applyCurrent(BuildContext context) async {
+    final slot = _slots[_current];
+    final selectedUi = _controllerFor(_current).entities;
+    final need = (slot.limited <= 0) ? 1 : slot.limited;
+
+    final pool = bloc.state.technicians;
+    final selected = _mapSelectedToDistanceEntities(selectedUi, pool);
+
+    for (final e in selected) {
+      final raw = e.distanceString.trim();
+      final norm =
+          raw.toLowerCase().replaceAll('km', '').trim().replaceAll(',', '.');
+      final km = double.tryParse(norm);
+      if (km == null) {
+        ToastUtils.show(context,
+            message:
+                'Vui lòng chọn Kỹ thuật viên khác (khoảng cách không xác định).');
+        return false;
+      }
+      if (km > 10.0) {
+        ToastUtils.show(context,
+            message: 'Vui lòng chọn Kỹ thuật viên khác (khoảng cách > 10km).');
+        return false;
+      }
+    }
+
+    if (selected.length != need) {
+      ToastUtils.show(
+        context,
+        message: (need == 1)
+            ? 'Vui lòng chọn 1 Kỹ thuật viên.'
+            : 'Vui lòng chọn đủ $need Kỹ thuật viên.',
+      );
+      return false;
+    }
+
+    final beforeMap = bloc.state.techOfOptions?[slot.option.id] ??
+        const <int, List<ExpertiseTechnicianDistanceEntity>>{};
+    final beforeLen =
+        (beforeMap[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[])
+            .length;
+
+    bloc.add(SelectTechnicianEvent(
+      option: slot.option,
+      idx: slot.idx,
+      entities: selected,
+    ));
+
+    try {
+      await bloc.stream.firstWhere((s) {
+        final m = s.techOfOptions?[slot.option.id] ??
+            const <int, List<ExpertiseTechnicianDistanceEntity>>{};
+        final cur =
+            (m[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[]).length;
+        return cur == selected.length && cur != beforeLen;
+      }).timeout(const Duration(milliseconds: 500));
+      return true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  Future<void> _finish(BuildContext context) async {
+    bool enough(CartServiceItemEditState s) {
+      final selectedOptions =
+          s.selectedOptions ?? const <CartItemOptionEntity>[];
+      final techOfOptions = s.techOfOptions ??
+          const <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
+      for (final opt in selectedOptions) {
+        final m = techOfOptions[opt.id] ??
+            const <int, List<ExpertiseTechnicianDistanceEntity>>{};
+        final total =
+            m.values.fold<int>(0, (sum, list) => sum + (list?.length ?? 0));
+        if (total != opt.numOfOption) return false;
+      }
+      return true;
+    }
+
+    if (!enough(bloc.state)) {
+      try {
+        await bloc.stream
+            .firstWhere((s) => enough(s) == true)
+            .timeout(const Duration(milliseconds: 500));
+      } catch (_) {}
+    }
+
+    final s1 = bloc.state;
+    final selectedOptions = s1.selectedOptions ?? [];
+    final techOfOptions = s1.techOfOptions ?? {};
+    for (final opt in selectedOptions) {
+      final m = techOfOptions[opt.id] ?? {};
+      final total =
+          m.values.fold<int>(0, (sum, list) => sum + (list?.length ?? 0));
+      if (total != opt.numOfOption) {
+        ToastUtils.show(context,
+            message: 'Vui lòng chọn đủ số Kỹ thuật viên cho từng dịch vụ.');
+        return;
+      }
+    }
+
+    context.router.popForced(true);
+  }
+}

@@ -26,12 +26,14 @@ import 'package:glasses/domain/usecases/get_lucky_wheel_items_usecases.dart';
 import 'package:glasses/domain/entities/prize_entity.dart';
 import 'package:glasses/domain/usecases/get_lucky_number_usecases.dart';
 import 'package:collection/collection.dart';
+import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 
 part 'payment_state.dart';
 part 'payment_event.dart';
 
 class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
-  final FetchDefaultAddressUseCase fetchDefaultAddress;
+  final FetchPaymentAddressUseCase fetchPaymentAddresses;
   final FetchPaymentEntitiesUseCase fetchCart;
   final PostCheckoutUseCase postCheckout;
   final StorageRepository localStorage;
@@ -42,9 +44,10 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   final GetLuckyWheelItemsUseCase getLuckyWheelItems;
   final GetLuckyNumberUseCase getLuckyNumberUseCase;
   final FetchPackageDetailUseCase fetchPackageItem;
+  final ForwardGeocodeAddressUseCase forwardGeocodeAddress;
 
   PaymentBloc({
-    required this.fetchDefaultAddress,
+    required this.fetchPaymentAddresses,
     required this.fetchCart,
     required this.postCheckout,
     required this.localStorage,
@@ -55,6 +58,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     required this.getLuckyWheelItems,
     required this.getLuckyNumberUseCase,
     required this.fetchPackageItem,
+    required this.forwardGeocodeAddress,
   }) : super(PaymentState.initialize()) {
     on<InitialPaymentEvent>(_onInitialPayment);
     on<SelectPaymentAddressEvent>(_onSelectPaymentAddress);
@@ -66,6 +70,34 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     on<FetchPaymentDetailsEvent>(_onFetchPaymentDetails);
     on<FetchLuckyWheelItemsEvent>(_fetchLuckyWheelItems);
     on<SpinLuckyWheelEvent>(_onSpinLuckyWheel);
+    on<UpdateCartItemOptionAtIndexEvent>(_onUpdateCartItemOptionAtIndex);
+    on<RefreshAddressAndLocationEvent>(_onRefreshAddressAndLocation);
+  }
+
+  AddressEntity? _pickLast(List<AddressEntity>? list) {
+    if (list == null || list.isEmpty) return null;
+    return list.last;
+  }
+
+  AddressEntity? _findAddressById(List<AddressEntity> list, String id) {
+    for (final a in list) {
+      if (a.id == id) return a;
+    }
+    return null;
+  }
+
+  Future<(double?, double?)> _geocodeLatLonFromAddress(
+      String? fullAddressText) async {
+    if (fullAddressText == null || fullAddressText.trim().isEmpty) {
+      return (null, null);
+    }
+    try {
+      final geo = await forwardGeocodeAddress.exec(fullAddressText.trim());
+      return (geo?.latitude, geo?.longitude);
+    } catch (e) {
+      LogUtils.e('Payment geocode error: $e');
+      return (null, null);
+    }
   }
 
   FutureOr<void> _onInitialPayment(
@@ -76,27 +108,26 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     try {
       final List<CartEntity> cartEntities =
           event.cartEntities ?? await fetchCart.exec();
-      final AddressEntity? address = await fetchDefaultAddress.exec();
-
-      List<ServiceEntity> services = await Future.wait([
+      final List<AddressEntity> addrList = await fetchPaymentAddresses.exec();
+      final AddressEntity? address = _pickLast(addrList);
+      final String? fullAddressText = address?.address;
+      final (double? currentLat, double? currentLon) =
+          await _geocodeLatLonFromAddress(fullAddressText);
+      final List<ServiceEntity> services = await Future.wait([
         ...cartEntities.where((e) => e.type == CartType.package).map((e) {
           fetchPackageItem.setParams(e.id);
           return fetchPackageItem.exec();
         }),
       ]);
-
-      Map<String, List<VoucherEntity>> voucherMap = Map.fromEntries(
-        services.map((service) {
-          return MapEntry(
-            service.id,
-            service.listVouchers ?? [],
-          );
-        }),
+      final Map<String, List<VoucherEntity>> voucherMap = Map.fromEntries(
+        services
+            .map((service) => MapEntry(service.id, service.listVouchers ?? [])),
       );
-
       emit(state.copyWith(
         address: address,
         voucherMap: voucherMap,
+        currentLat: currentLat,
+        currentLon: currentLon,
         isInitialLoading: false,
       ));
       _calculatePrice(cartEntities: cartEntities, cartVouchers: {}, emit: emit);
@@ -179,9 +210,17 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   FutureOr<void> _onSelectPaymentAddress(
     SelectPaymentAddressEvent event,
     Emitter<PaymentState> emit,
-  ) {
+  ) async {
     LogUtils.methodIn();
-    emit(state.copyWith(address: event.entity));
+    try {
+      final addrList = await fetchPaymentAddresses.exec();
+      final chosen =
+          _findAddressById(addrList, event.entity.id) ?? event.entity;
+      final (lat, lon) = await _geocodeLatLonFromAddress(chosen.address);
+      emit(state.copyWith(address: chosen, currentLat: lat, currentLon: lon));
+    } catch (_) {
+      emit(state.copyWith(address: event.entity));
+    }
     LogUtils.methodOut();
   }
 
@@ -200,19 +239,10 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   ) {
     LogUtils.methodIn();
     final Map<String, VoucherEntity> vouchers = Map.from(state.cartVouchers);
-
     vouchers[event.entityId] = event.voucher;
-
-    emit(state.copyWith(
-      cartVouchers: vouchers,
-    ));
-
+    emit(state.copyWith(cartVouchers: vouchers));
     _calculatePrice(
-      cartEntities: state.cartEntities,
-      cartVouchers: vouchers,
-      emit: emit,
-    );
-
+        cartEntities: state.cartEntities, cartVouchers: vouchers, emit: emit);
     LogUtils.methodOut();
   }
 
@@ -222,20 +252,76 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   ) {
     LogUtils.methodIn();
     final Map<String, VoucherEntity> vouchers = Map.from(state.cartVouchers);
-
     vouchers.remove(event.entityId);
-
-    emit(state.copyWith(
-      cartVouchers: vouchers,
-    ));
-
+    emit(state.copyWith(cartVouchers: vouchers));
     _calculatePrice(
-      cartEntities: state.cartEntities,
-      cartVouchers: vouchers,
-      emit: emit,
-    );
-
+        cartEntities: state.cartEntities, cartVouchers: vouchers, emit: emit);
     LogUtils.methodOut();
+  }
+
+  String? _distStr(dynamic t) {
+    if (t is ExpertiseTechnicianDistanceEntity) return t.distanceString;
+    try {
+      if (t.distanceString is String) return t.distanceString as String;
+      final tech = t.technician;
+      if (tech != null && tech.distanceString is String) {
+        return tech.distanceString as String;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  double _distKm(dynamic t) {
+    final s = _distStr(t);
+    final d = parseDistanceKm(s);
+    return d ?? 0.0;
+  }
+
+  String _techId(dynamic t) {
+    if (t is ExpertiseTechnicianDistanceEntity) return t.technician.id;
+    if (t is TechnicianEntity) return t.id;
+    try {
+      if (t.technician?.id is String) return t.technician.id as String;
+      if (t.id is String) return t.id as String;
+    } catch (_) {}
+    return '';
+  }
+
+  bool _optionIsBookingNow(dynamic option) {
+    try {
+      final DateTime d = _optionDateOrNow(option);
+      final String t = _optionTimeOrNow(option);
+      final parts = t.split(':');
+      final h = int.tryParse(parts.elementAt(0)) ?? 0;
+      final m = int.tryParse(parts.elementAt(1)) ?? 0;
+      final scheduled = DateTime(d.year, d.month, d.day, h, m);
+      final now = DateTime.now();
+      final sameDay = scheduled.year == now.year &&
+          scheduled.month == now.month &&
+          scheduled.day == now.day;
+      if (!sameDay) return false;
+      final diff = scheduled.difference(now).inMinutes.abs();
+      return diff <= 10;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  DateTime _optionDateOrNow(dynamic option) {
+    try {
+      final d = option.date;
+      if (d is DateTime) return d;
+    } catch (_) {}
+    return DateTime.now();
+  }
+
+  String _optionTimeOrNow(dynamic option) {
+    try {
+      final t = option.time;
+      if (t is String && t.isNotEmpty) return t;
+    } catch (_) {}
+    final now = DateTime.now();
+    return "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}";
   }
 
   FutureOr<void> _onCheckoutPayment(
@@ -256,75 +342,99 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       final PaymentMethod? method = state.paymentMethod;
       const String note = Constants.kEmpty;
 
-      List<OrderPackageParams> orderPackages = [];
-      List<OrderMonthComboParams> orderMonthCombos = [];
-      Map<String, VoucherEntity> cartVouchers = Map.from(state.cartVouchers);
+      final List<AddressEntity> addrList = await fetchPaymentAddresses.exec();
+      final AddressEntity? chosenAddress =
+          _findAddressById(addrList, addressId!);
+      final String? fullAddressText = chosenAddress?.address;
+      final (double? currentLat, double? currentLon) =
+          await _geocodeLatLonFromAddress(fullAddressText);
+      emit(state.copyWith(currentLat: currentLat, currentLon: currentLon));
 
-      for (var cartEntity in state.cartEntities) {
-        List<OrderServiceParams> orderServices = [];
+      final List<OrderPackageParams> orderPackages = [];
+      final List<OrderMonthComboParams> orderMonthCombos = [];
+      final Map<String, VoucherEntity> cartVouchers =
+          Map.from(state.cartVouchers);
+
+      for (final cartEntity in state.cartEntities) {
+        final List<OrderServiceParams> orderServices = [];
 
         if (cartEntity.type == CartType.package) {
-          for (var item in cartEntity.items) {
-            List<OrderServiceTypeParams> orderServiceTypes = [];
+          for (final item in cartEntity.items) {
+            final List<OrderServiceTypeParams> orderServiceTypes = [];
 
-            for (var option in item.selectedOptions) {
-              List<OrderServiceTechnicianParams> listOrderTechnicians = [];
+            for (final option in item.selectedOptions) {
+              final List<OrderServiceTechnicianParams> listOrderTechnicians =
+                  [];
+              final List<dynamic> selectedTechs =
+                  (option.technicians ?? <dynamic>[]) as List<dynamic>;
 
-              for (var technician in (option.technicians ?? [])) {
-                final orderTechnicianParams = OrderServiceTechnicianParams(
-                  serveTime: option.time!,
-                  schedule: option.date!,
-                  technicianId: technician.id,
+              for (final tech in selectedTechs) {
+                final techId = _techId(tech);
+                final isNow = _optionIsBookingNow(option);
+
+                listOrderTechnicians.add(
+                  OrderServiceTechnicianParams(
+                    schedule: _optionDateOrNow(option),
+                    serveTime: _optionTimeOrNow(option),
+                    isBookingNow: isNow,
+                    currentLat: currentLat,
+                    currentLon: currentLon,
+                    technicianId: techId,
+                  ),
                 );
-
-                listOrderTechnicians.add(orderTechnicianParams);
               }
 
-              orderServiceTypes.add(OrderServiceTypeParams(
-                serviceTypeId: option.id,
-                comboPackageId: null,
-                quantity: option.numOfOption ?? 0,
-                isAddSurcharge: false,
-                listOrderTechnician: listOrderTechnicians,
-              ));
+              orderServiceTypes.add(
+                OrderServiceTypeParams(
+                  serviceTypeId: option.id,
+                  comboPackageId: null,
+                  quantity: option.numOfOption ?? 0,
+                  isAddSurcharge: false,
+                  listOrderTechnician: listOrderTechnicians,
+                ),
+              );
             }
 
-            OrderServiceParams orderServiceParams = OrderServiceParams(
-              serviceId: item.id,
-              orderServiceTypes: orderServiceTypes,
+            orderServices.add(
+              OrderServiceParams(
+                serviceId: item.id,
+                orderServiceTypes: orderServiceTypes,
+              ),
             );
-
-            orderServices.add(orderServiceParams);
           }
 
           final isNumberLucky =
               (cartVouchers[cartEntity.id]?.type == 'voucherSoMayMan');
-          OrderPackageParams orderPackageParams = OrderPackageParams(
-            packageId: cartEntity.id,
-            voucherId: isNumberLucky ? null : cartVouchers[cartEntity.id]?.id,
-            isNumberLucky: isNumberLucky,
-            orderServices: orderServices,
+          orderPackages.add(
+            OrderPackageParams(
+              packageId: cartEntity.id,
+              voucherId: isNumberLucky ? null : cartVouchers[cartEntity.id]?.id,
+              isNumberLucky: isNumberLucky,
+              orderServices: orderServices,
+            ),
           );
-
-          orderPackages.add(orderPackageParams);
         } else if (cartEntity.type == CartType.combo) {
-          List<OrderComboPackageParams> orderComboPackages = [];
-          for (var item in cartEntity.items) {
-            orderComboPackages.add(OrderComboPackageParams(
-              comboPackageId: item.id,
-              quantity: item.numberUse + item.giveMore,
-            ));
+          final List<OrderComboPackageParams> orderComboPackages = [];
+          for (final item in cartEntity.items) {
+            orderComboPackages.add(
+              OrderComboPackageParams(
+                comboPackageId: item.id,
+                quantity: item.numberUse + item.giveMore,
+              ),
+            );
           }
-          orderMonthCombos.add(OrderMonthComboParams(
-            monthComboId: cartEntity.id,
-            orderComboPackages: orderComboPackages,
-          ));
+          orderMonthCombos.add(
+            OrderMonthComboParams(
+              monthComboId: cartEntity.id,
+              orderComboPackages: orderComboPackages,
+            ),
+          );
         }
       }
 
-      OrderParams params = OrderParams(
+      final OrderParams params = OrderParams(
         clientId: profileId!,
-        addressId: addressId!,
+        addressId: addressId,
         userBankId: null,
         isCashPayment: (method == PaymentMethod.cash),
         note: note,
@@ -335,10 +445,10 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       postCheckout.setParams(params);
       final OrderCreatedEntity result = await postCheckout.exec();
 
-      for (var cartEntity in state.cartEntities) {
+      for (final cartEntity in state.cartEntities) {
         if (cartEntity.type == CartType.package) {
-          for (var item in cartEntity.items) {
-            for (var option
+          for (final item in cartEntity.items) {
+            for (final option
                 in item.selectedOptions.where((e) => e.isSelected)) {
               deleteItemFromCart.setParams(cartEntity);
               deleteItemFromCart.setItemParams(item);
@@ -351,6 +461,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
           await deleteComboFromCart.exec();
         }
       }
+
       emit(state.unloading());
       event.onSuccess?.call(result);
     } catch (e) {
@@ -462,6 +573,84 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         isSpinning: false,
         spinError: 'Có lỗi xảy ra khi quay: ${e.toString()}',
       ));
+    }
+  }
+
+  FutureOr<void> _onUpdateCartItemOptionAtIndex(
+    UpdateCartItemOptionAtIndexEvent event,
+    Emitter<PaymentState> emit,
+  ) {
+    final updatedCarts = state.cartEntities.map((c) {
+      if (c.id != event.cartId) return c;
+
+      final newItems = c.items.map((it) {
+        if (it.id != event.itemId) return it;
+
+        final newOptions = List<CartItemOptionEntity>.from(it.selectedOptions);
+        if (event.optionIndex >= 0 && event.optionIndex < newOptions.length) {
+          newOptions[event.optionIndex] = event.option;
+        }
+
+        return CartItemEntity(
+          id: it.id,
+          thumbnail: it.thumbnail,
+          title: it.title,
+          selectedOptions: newOptions,
+          price: it.price,
+          discount: it.discount,
+          numberUse: it.numberUse,
+          giveMore: it.giveMore,
+          isSelected: it.isSelected,
+        );
+      }).toList();
+
+      return CartEntity(
+        id: c.id,
+        title: c.title,
+        thumbnail: c.thumbnail,
+        type: c.type,
+        usageTime: c.usageTime,
+        surcharges: c.surcharges,
+        items: newItems,
+      );
+    }).toList();
+
+    _calculatePrice(
+      cartEntities: updatedCarts,
+      cartVouchers: state.cartVouchers,
+      emit: emit,
+    );
+  }
+
+  FutureOr<void> _onRefreshAddressAndLocation(
+    RefreshAddressAndLocationEvent event,
+    Emitter<PaymentState> emit,
+  ) async {
+    emit(state.copyWith(
+      isLoading: true,
+    ));
+    LogUtils.d(
+        "[Payment] RefreshAddressAndLocation started; id=${event.addressId}");
+    try {
+      final List<AddressEntity> addrList = await fetchPaymentAddresses.exec();
+      AddressEntity? address = (event.addressId != null)
+          ? _findAddressById(addrList, event.addressId!)
+          : null;
+      address ??= _pickLast(addrList);
+      final String? fullAddress = address?.address;
+      final (double? currentLat, double? currentLon) =
+          await _geocodeLatLonFromAddress(fullAddress);
+
+      emit(state.copyWith(
+        isLoading: false,
+        address: address,
+        currentLat: currentLat,
+        currentLon: currentLon,
+      ));
+      LogUtils.d(
+          "[Payment] Refresh done: addrId=${address?.id}, lat=$currentLat, lon=$currentLon");
+    } catch (e) {
+      LogUtils.e("[Payment] RefreshAddressAndLocation error: $e");
     }
   }
 }

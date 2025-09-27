@@ -23,6 +23,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -51,7 +52,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
     with
         ServiceDetailScreenInterface,
         CartServiceItemSelectPackageDialogDelegate,
-        CartServiceItemTimeDialogDelegate,
+        CartServiceItemTimeDialogV2Delegate,
         DialogLoginMixin {
   late ServiceDetailBloc _bloc;
   late CartBloc _cartBloc;
@@ -255,21 +256,31 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
         ..initialize(context: context)
         ..delegate = this;
 
-      final cartTimes = CartServiceItemSelectTimeDialog(
-        cartEntity: cartEntity,
+      final result = await cartPackages.show();
+      if (!result) continue;
+
+      final CartEntity tempCart = CartEntity(
+        id: cartEntity.id,
+        title: cartEntity.title,
+        thumbnail: cartEntity.thumbnail,
+        type: CartType.package,
+        items: [entity],
+        surcharges: cartEntity.surcharges ?? [],
+        usageTime: cartEntity.usageTime,
+      );
+
+      final cartTimesV2 = CartServiceItemSelectTimeDialogV2(
+        cartEntity: tempCart,
         entity: entity,
       )
         ..initialize(context: context)
         ..delegate = this;
 
-      final result = await cartPackages.show();
-      if (result) {
-        await cartTimes.show();
-      }
+      final resultTime = await cartTimesV2.show();
+      if (!resultTime) return;
     }
 
     if (mounted) {
-      // Safely access context after the loop
       context.router.push(PaymentRoute(entities: [cartEntity]));
     }
   }
@@ -337,7 +348,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
   }
 
   @override
-  void onTimeDialogConfirm({
+  void onTimeDialogV2Confirm({
     required CartItemEntity entity,
     required List<CartItemOptionEntity> options,
   }) {
