@@ -12,6 +12,9 @@ class UITechnicianHalfItem extends StatelessWidget {
   final String? distanceString;
   final bool? isFavorite;
 
+  final int? averageStar;
+  final int? totalComment;
+
   const UITechnicianHalfItem({
     super.key,
     this.onDetailPressed,
@@ -24,6 +27,9 @@ class UITechnicianHalfItem extends StatelessWidget {
     required this.entity,
     this.distanceString,
     this.isFavorite,
+
+     this.averageStar,
+     this.totalComment,
   });
 
   @override
@@ -34,7 +40,8 @@ class UITechnicianHalfItem extends StatelessWidget {
     final String thumbnail = entity is TechnicianEntity
         ? (entity.thumbnail ?? '')
         : (entity.technician.thumbnail ?? '');
-    final bool favorite = isFavorite ?? (entity is TechnicianEntity ? (entity.isFavorite ?? false) : false);
+    final bool favorite = isFavorite ??
+        (entity is TechnicianEntity ? (entity.isFavorite ?? false) : false);
 
     return GestureDetector(
       onTap: () {
@@ -108,7 +115,7 @@ class UITechnicianHalfItem extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: context.massage ,
+                        title: context.massage,
                         fontWeight: FontWeight.w400,
                         titleSize: UISizes.font.sp10,
                         titleColor: UIColors.text,
@@ -120,7 +127,8 @@ class UITechnicianHalfItem extends StatelessWidget {
                       width: UISizes.square.r12,
                     ),
                     UIText(
-                      title: "4,8 (320)",
+                      title:
+                      "${averageStar?.toString() ?? "–"} (${_formatCount(totalComment ?? 0)})",
                       fontWeight: FontWeight.w400,
                       titleSize: UISizes.font.sp10,
                       titleColor: UIColors.text,
@@ -147,7 +155,7 @@ class UITechnicianHalfItem extends StatelessWidget {
                       GestureDetector(
                         onTap: onDetailPressed,
                         child: UIText(
-                          title: context.details ,
+                          title: context.details,
                           fontWeight: FontWeight.w500,
                           titleSize: UISizes.font.sp12,
                           titleColor: UIColors.primaryColor,
@@ -164,4 +172,12 @@ class UITechnicianHalfItem extends StatelessWidget {
       ),
     );
   }
+}
+
+String _formatCount(int n) {
+  if (n >= 1000) {
+    final d = (n / 100).round() / 10.0;
+    return d.toStringAsFixed(d.truncateToDouble() == d ? 0 : 1) + "k";
+  }
+  return n.toString();
 }

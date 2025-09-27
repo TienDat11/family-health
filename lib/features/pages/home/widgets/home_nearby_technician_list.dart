@@ -130,6 +130,9 @@ class HomeNearbyTechnicianList extends StatelessWidget {
             final bool isFavorite =
                 technicianFavoriteStatus[favKey] ?? (tech.isFavorite);
 
+            final int averageStar = tech.averageStar;
+            final int totalComment =
+            raw is ExpertiseTechnicianDistanceEntity ? raw.totalComment : 0;
             return SizedBox(
               width: UISizes.width.w174,
               child: UITechnicianHalfItem(
@@ -138,6 +141,8 @@ class HomeNearbyTechnicianList extends StatelessWidget {
                 isFavorite: isFavorite,
                 onDetailPressed: () => onItemPressed?.call(routeId),
                 onSelectedPressed: (_) => onItemPressed?.call(routeId),
+                averageStar: averageStar,
+                totalComment: totalComment,
                 isSelected: false,
               ),
             );

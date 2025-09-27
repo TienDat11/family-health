@@ -6,6 +6,7 @@ class ExpertiseTechnicianDistanceEntity {
   final DateTime updatedAt;
   final DateTime createdAt;
   final String distanceString;
+  final int totalComment;
 
   ExpertiseTechnicianDistanceEntity({
     required this.id,
@@ -13,5 +14,6 @@ class ExpertiseTechnicianDistanceEntity {
     required this.updatedAt,
     required this.createdAt,
     required this.distanceString,
+    this.totalComment = 0,
   });
-} 
+}

@@ -96,6 +96,8 @@ class ExpertiseTechnicianListContentWidget extends StatelessWidget {
                   onDetailPressed: () => onItemPressed?.call(routeId),
                   onSelectedPressed: (_) => onItemPressed?.call(routeId),
                   isSelected: false,
+                  totalComment: raw.totalComment,
+                  averageStar: tech.averageStar,
                 );
               },
               itemCount: entities.length,
