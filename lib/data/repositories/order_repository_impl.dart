@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
-import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/order_created_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/payment_details_confirm_model.dart';
@@ -9,14 +8,12 @@ import 'package:glasses/data/models/technician_order_model.dart';
 import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/data/requests/wait_payment_order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
-import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/payment_details_confirm_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 class OrderRepositoryImpl extends OrderRepository {
-  final List<OrderEntity> _entities = List.empty();
   int _totalElements = 0;
 
   final ApiClient client;

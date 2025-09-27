@@ -1,5 +1,3 @@
-import 'package:glasses/domain/enums/favorite_type.dart';
-
 class FavouritesRequest {
   final bool isFavorite;
   final String userId;

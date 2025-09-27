@@ -15,7 +15,6 @@ import 'package:glasses/domain/entities/banner_entity.dart';
 import 'package:glasses/domain/entities/combo_list_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
-import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/enums/favorite_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/accumulate_usecases.dart';
@@ -43,8 +42,10 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final GetReferralCodeUseCase fetchReferralCode;
   final StorageRepository storageRepository;
 
-  final StatelessCheckFavouritePackageUseCase statelessCheckFavouritePackageUseCase;
-  final StatelessCheckFavouriteTechnicianUseCase statelessCheckFavouriteTechnicianUseCase;
+  final StatelessCheckFavouritePackageUseCase
+      statelessCheckFavouritePackageUseCase;
+  final StatelessCheckFavouriteTechnicianUseCase
+      statelessCheckFavouriteTechnicianUseCase;
 
   final GetDefaultAddressUseCase getDefaultAddress;
 
@@ -81,9 +82,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onInitialize(
-      OnInitialize event,
-      Emitter<HomeState> emit,
-      ) async {
+    OnInitialize event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       fetchPackages.setParams(ServiceParams(page: 1, limited: 5));
       fetchCombos.setParams(ServiceParams(page: 1, limited: 3));
@@ -137,7 +138,8 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       ));
 
       final allPackageIds = parsedRows
-          .expand((row) => [row.first.id, if (row.second != null) row.second!.id])
+          .expand(
+              (row) => [row.first.id, if (row.second != null) row.second!.id])
           .toSet()
           .toList();
       add(CheckPackagesFavoriteStatus(allPackageIds));
@@ -150,9 +152,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onUpdateProfile(
-      UpdateProfileEvent event,
-      Emitter<HomeState> emit,
-      ) async {
+    UpdateProfileEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       emit(state.copyWith(isInitialLoading: true));
       UserModel? profile;
@@ -173,9 +175,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onCheckPackagesFavoriteStatus(
-      CheckPackagesFavoriteStatus event,
-      Emitter<HomeState> emit,
-      ) async {
+    CheckPackagesFavoriteStatus event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       final ids = event.packageIds;
       final results = await Future.wait(ids.map((id) async {
@@ -190,9 +192,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onCheckTechniciansFavoriteStatus(
-      CheckTechniciansFavoriteStatus event,
-      Emitter<HomeState> emit,
-      ) async {
+    CheckTechniciansFavoriteStatus event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       final ids = event.technicianIds;
       final results = await Future.wait(ids.map((id) async {
@@ -207,9 +209,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onFetchDefaultAddress(
-      FetchDefaultAddressEvent event,
-      Emitter<HomeState> emit,
-      ) async {
+    FetchDefaultAddressEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     try {
       final defaultAddress = await getDefaultAddress.exec();
       emit(state.copyWith(defaultAddress: defaultAddress));
@@ -219,9 +221,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onRefreshFavoritesStatus(
-      RefreshFavoritesStatus event,
-      Emitter<HomeState> emit,
-      ) async {
+    RefreshFavoritesStatus event,
+    Emitter<HomeState> emit,
+  ) async {
     final visibleServiceIds = state.packages
         .expand((row) => [row.first.id, if (row.second != null) row.second!.id])
         .whereType<String>()
@@ -262,7 +264,6 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         LogUtils.e('Refresh technician favourites error: $e');
       }
     }
-
   }
 
   @override

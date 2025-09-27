@@ -6,7 +6,6 @@ import 'package:glasses/data/data_locator.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/common/fh_wallet_bloc/fh_wallet_bloc.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 import 'package:glasses/features/pages/profile/bloc/profile_bloc.dart';
@@ -41,7 +40,6 @@ class _MainScreenState extends State<MainScreen>
     with DialogLoginMixin, WidgetsBindingObserver {
   late CartBloc _cartBloc;
   late RealtimeBloc _realtimeBloc;
-  late FhWalletBloc _fhWalletBloc;
   late StorageRepository _storage;
   late UserType _userType;
   late final StorageRepository localStorage;
@@ -51,7 +49,6 @@ class _MainScreenState extends State<MainScreen>
     localStorage = featureLocator.get<StorageRepository>();
     _cartBloc = featureLocator.get<CartBloc>();
     _realtimeBloc = featureLocator.get<RealtimeBloc>();
-    _fhWalletBloc = featureLocator.get<FhWalletBloc>();
     _storage = dataLocator.get<StorageRepository>();
     super.initState();
     WidgetsBinding.instance.addObserver(this);

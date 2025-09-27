@@ -3,8 +3,6 @@ import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
-import 'package:glasses/shared/constants/constants.dart';
-import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'technician_model.freezed.dart';
 part 'technician_model.g.dart';

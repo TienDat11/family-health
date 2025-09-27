@@ -108,7 +108,7 @@ class _CommisionPolicyScreenState extends State<CommisionPolicyScreen> {
               },
               initiallyExpanded: isExpanded,
               title: UIText(
-                title: faq.question ?? '',
+                title: faq.question,
                 titleColor: isExpanded ? UIColors.primaryColor : UIColors.text,
                 fontWeight: FontWeight.w600,
                 titleSize: UISizes.font.sp14,
@@ -118,7 +118,7 @@ class _CommisionPolicyScreenState extends State<CommisionPolicyScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
                   child: UIText(
-                    title: faq.answer ?? '',
+                    title: faq.answer,
                     titleColor: UIColors.primaryColor,
                     titleSize: UISizes.font.sp14,
                   ),

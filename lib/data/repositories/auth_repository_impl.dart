@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
-import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/models/user_qr_model.dart';
 import 'package:glasses/data/requests/check_otp_credentials.dart';
 import 'package:glasses/data/requests/forgot_password_credentials.dart';

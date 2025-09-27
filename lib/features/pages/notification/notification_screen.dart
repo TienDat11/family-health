@@ -5,7 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/notification/bloc/notification_bloc.dart';
 import 'package:glasses/features/pages/notification/widget/notification_item_widget.dart';
-import 'package:glasses/features/pages/notification/notification_extensions.dart';
 import 'package:glasses/features/shared/services/notification_service.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -61,9 +60,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 children: [
                   BlocBuilder<NotificationBloc, NotificationState>(
                     builder: (context, state) {
-                      if (state.notifications == null) return const SizedBox.shrink();
-                      
-                      final unreadCount = state.notifications!.data.where((notification) => !notification.isReaded).length;
+                      if (state.notifications == null)
+                        return const SizedBox.shrink();
+
+                      final unreadCount = state.notifications!.data
+                          .where((notification) => !notification.isReaded)
+                          .length;
                       return UIText(
                         title: context.notificationWithCount(unreadCount),
                         titleColor: UIColors.primaryColor,
@@ -107,7 +109,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   return ListView.separated(
                     padding: EdgeInsets.zero,
                     itemCount: state.notifications!.data.length,
-                    separatorBuilder: (context, index) => const SizedBox(height: 0),
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 0),
                     itemBuilder: (context, index) {
                       final notification = state.notifications!.data[index];
                       return NotificationItemWidget(notification: notification);

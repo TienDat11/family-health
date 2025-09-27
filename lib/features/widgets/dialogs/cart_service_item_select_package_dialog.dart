@@ -204,8 +204,8 @@ class UsingServiceOptionsWidget extends StatelessWidget {
           titleColor: UIColors.text,
         ),
         Visibility(
-          visible: isInitialLoading,
-          child: ListView.separated(
+          visible: !isInitialLoading,
+          replacement: ListView.separated(
             shrinkWrap: true,
             padding: EdgeInsets.zero,
             physics: const NeverScrollableScrollPhysics(),
@@ -221,9 +221,6 @@ class UsingServiceOptionsWidget extends StatelessWidget {
             },
             itemCount: 3,
           ),
-        ),
-        Visibility(
-          visible: !isInitialLoading,
           child: ListView.separated(
             shrinkWrap: true,
             padding: EdgeInsets.zero,

@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment-method/bloc/payment_method_bloc.dart';
-import 'package:glasses/features/pages/payment-method/widgets/add_new_payment_method_button.dart';
 import 'package:glasses/features/pages/payment-method/widgets/payment_method_item_widget.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';

@@ -1,5 +1,4 @@
 import 'package:glasses/core/usecase.dart';
-import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/models/user_qr_model.dart';
 import 'package:glasses/data/requests/check_otp_credentials.dart';
 import 'package:glasses/data/requests/forgot_password_credentials.dart';
@@ -11,7 +10,6 @@ import 'package:glasses/data/requests/technician_register_credentials.dart';
 import 'package:glasses/data/requests/user_credentials.dart';
 import 'package:glasses/data/responses/api_auth_response.dart';
 import 'package:glasses/data/responses/api_token_response.dart';
-import 'package:glasses/domain/entities/user_entity.dart';
 import 'package:glasses/domain/entities/user_qr_entity.dart';
 import 'package:glasses/domain/repositories/auth_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';

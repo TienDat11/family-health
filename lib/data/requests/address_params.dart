@@ -1,5 +1,3 @@
-import 'package:glasses/shared/utils/log_utils.dart';
-
 class UpdateAddressParams {
   final String id;
   final String fullName;

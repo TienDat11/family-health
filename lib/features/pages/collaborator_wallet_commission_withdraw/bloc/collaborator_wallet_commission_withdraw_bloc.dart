@@ -1,16 +1,12 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/transaction_params.dart';
-import 'package:glasses/data/requests/user_transaction_params.dart';
-import 'package:glasses/domain/entities/transaction_entity.dart';
 import 'package:glasses/domain/entities/transaction_manipulate_entity.dart';
 import 'package:glasses/domain/entities/user_bank_entity.dart';
-import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/bank_usecases.dart';
 import 'package:glasses/domain/usecases/transaction_usecases.dart';
@@ -19,7 +15,9 @@ import 'package:glasses/shared/utils/log_utils.dart';
 part 'collaborator_wallet_commission_withdraw_event.dart';
 part 'collaborator_wallet_commission_withdraw_state.dart';
 
-class CollaboratorWalletCommissionWithdrawBloc extends BaseBloc<CollaboratorWalletCommissionWithdrawEvent, CollaboratorWalletCommissionWithdrawState> {
+class CollaboratorWalletCommissionWithdrawBloc extends BaseBloc<
+    CollaboratorWalletCommissionWithdrawEvent,
+    CollaboratorWalletCommissionWithdrawState> {
   final GetUserBanksUseCase fetchUserBanks;
   final TransactionManipulateWithWalletUseCase manipulateWithWallet;
   final StorageRepository storage;
@@ -29,9 +27,12 @@ class CollaboratorWalletCommissionWithdrawBloc extends BaseBloc<CollaboratorWall
     required this.manipulateWithWallet,
     required this.storage,
   }) : super(CollaboratorWalletCommissionWithdrawState.initialize()) {
-    on<InitialCollaboratorWalletCommissionWithdrawEvent>(_onInitialHistoryTransaction);
-    on<UserBankSelectedCollaboratorWalletCommissionWithdrawEvent>(_onUserBankSelected);
-    on<WithdrawMoneyFromCollaboratorWalletCommissionEvent>(_onWithdrawMoneyFromWallet);
+    on<InitialCollaboratorWalletCommissionWithdrawEvent>(
+        _onInitialHistoryTransaction);
+    on<UserBankSelectedCollaboratorWalletCommissionWithdrawEvent>(
+        _onUserBankSelected);
+    on<WithdrawMoneyFromCollaboratorWalletCommissionEvent>(
+        _onWithdrawMoneyFromWallet);
   }
 
   FutureOr<void> _onInitialHistoryTransaction(
@@ -82,7 +83,8 @@ class CollaboratorWalletCommissionWithdrawBloc extends BaseBloc<CollaboratorWall
         type: TransactionType.rutTienViHoaHong,
         bank: state.bankSelected!,
       ));
-      final TransactionManipulateEntity entity = await manipulateWithWallet.exec();
+      final TransactionManipulateEntity entity =
+          await manipulateWithWallet.exec();
       event.onAddMoneySuccess?.call(entity);
     } on Exception catch (e) {
       LogUtils.e(e.toString());
@@ -91,4 +93,4 @@ class CollaboratorWalletCommissionWithdrawBloc extends BaseBloc<CollaboratorWall
     emit(state.copyWith(isLoading: false));
     LogUtils.methodOut();
   }
-} 
+}

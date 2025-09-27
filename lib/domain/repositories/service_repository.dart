@@ -10,6 +10,10 @@ abstract class ServiceRepository {
     ServiceParams params,
   );
   Future postRegistrationServiceList(RegistrationServiceParams params);
+  Future updateRegistrationServiceList({
+    required String expertiseId,
+    required UpdateRegistrationServiceParams params,
+  });
   Future<ApiListResponse<ComboModel>> fetchComboList(ServiceParams params);
   Future<PackageModel> fetchPackage({required String id});
   Future<ComboModel> fetchCombo({required String id});

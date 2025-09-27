@@ -4,9 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:glasses/domain/entities/chat_list_item_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
-import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
-import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class ConversationHeader extends StatelessWidget {
   final ChatListItemEntity chatListItemEntity;

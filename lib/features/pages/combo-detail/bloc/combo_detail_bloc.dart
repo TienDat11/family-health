@@ -9,13 +9,11 @@ import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/data/requests/service_combo_detail_rating_count_request.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/service_combo_detail_rating_count_entity.dart';
-import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/enums/favorite_type.dart';
 import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecase.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
 import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
 import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'combo_detail_event.dart';
 part 'combo_detail_state.dart';
@@ -108,7 +106,10 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
           isFavorite: !state.isFavorite,
           isFavoritedInBackend: true,
         ));
-        FavoriteEventBus.I.fire(type: FavouriteType.comboPackage, targetId: event.comboId, isFavorite: !state.isFavorite);
+        FavoriteEventBus.I.fire(
+            type: FavouriteType.comboPackage,
+            targetId: event.comboId,
+            isFavorite: !state.isFavorite);
         return;
       }
 
@@ -123,7 +124,10 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
         isFavoritedInBackend: true,
         favouriteId: favouriteCheck.favourites?.id,
       ));
-      FavoriteEventBus.I.fire(type: FavouriteType.comboPackage, targetId: event.comboId, isFavorite: true);
+      FavoriteEventBus.I.fire(
+          type: FavouriteType.comboPackage,
+          targetId: event.comboId,
+          isFavorite: true);
     } catch (e) {}
   }
 }

@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
-import 'package:glasses/shared/constants/constants.dart';
 import 'package_model.dart';
 import 'client_model.dart';
 

@@ -8,7 +8,6 @@ import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/data/models/user_model.dart';
-import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 class PackageOrString {

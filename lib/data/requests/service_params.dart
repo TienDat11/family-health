@@ -76,3 +76,20 @@ class RegistrationServiceParams {
     };
   }
 }
+
+class UpdateRegistrationServiceParams {
+  final String id;
+  final List<RegistrationServiceItemParams> items;
+
+  UpdateRegistrationServiceParams({
+    required this.id,
+    required this.items,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      "technicianId": id,
+      "listServiceTypeTechnicianNew": items.map((e) => e.toJson()).toList(),
+    };
+  }
+}

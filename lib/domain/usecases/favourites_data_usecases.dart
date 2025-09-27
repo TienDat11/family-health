@@ -26,18 +26,17 @@ class CheckFavouritePackageUseCase
   @override
   Future<FavouriteCheckEntity> exec() async {
     String? userId = storage.getProfileId();
-    LogUtils.d(
-        'CheckFavouritePackageUseCase.exec: userId=$userId, packageId=$_params');
     if (userId == null) {
       throw Exception('User not logged in');
     }
-    if (_params == null) {
-      throw Exception('PackageId khong ton tai');
-    }
+
     CheckFavouriteParams isCheckParams = CheckFavouriteParams(
-        userId: userId, type: FavouriteType.singlePackage, packageId: _params);
+      userId: userId,
+      type: FavouriteType.singlePackage,
+      packageId: _params,
+    );
+
     final result = await repository.checkFavouritePackage(isCheckParams);
-    LogUtils.d('CheckFavouritePackageUseCase.exec: result=$result');
     return result;
   }
 }
@@ -59,20 +58,15 @@ class CheckFavouriteComboUseCase
   @override
   Future<FavouriteCheckEntity> exec() async {
     String? userId = storage.getProfileId();
-    LogUtils.d(
-        'CheckFavouritePackageUseCase.exec: userId=$userId, packageId=$_params');
     if (userId == null) {
       throw Exception('User not logged in');
     }
-    if (_params == null) {
-      throw Exception('PackageId khong ton tai');
-    }
     CheckFavouriteParams isCheckParams = CheckFavouriteParams(
-        userId: userId,
-        type: FavouriteType.comboPackage,
-        monthComboId: _params);
+      userId: userId,
+      type: FavouriteType.comboPackage,
+      monthComboId: _params,
+    );
     final result = await repository.checkFavouritePackage(isCheckParams);
-    LogUtils.d('CheckFavouritePackageUseCase.exec: result=$result');
     return result;
   }
 }
@@ -88,27 +82,21 @@ class CheckFavouriteTechnicianUseCase
 
   @override
   void setParams(String params) {
-    LogUtils.d('CheckFavouritePackageUseCase.setParams: $params');
     _params = params;
   }
 
   @override
   Future<FavouriteCheckEntity> exec() async {
     String? userId = storage.getProfileId();
-    LogUtils.d(
-        'CheckFavouritePackageUseCase.exec: userId=$userId, packageId=$_params');
     if (userId == null) {
       throw Exception('User not logged in');
     }
-    if (_params == null) {
-      throw Exception('PackageId khong ton tai');
-    }
     CheckFavouriteParams isCheckParams = CheckFavouriteParams(
-        userId: userId,
-        type: FavouriteType.technician,
-        expertiseTechnicianId: _params);
+      userId: userId,
+      type: FavouriteType.technician,
+      expertiseTechnicianId: _params,
+    );
     final result = await repository.checkFavouritePackage(isCheckParams);
-    LogUtils.d('CheckFavouritePackageUseCase.exec: result=$result');
     return result;
   }
 }
@@ -187,9 +175,6 @@ class StatelessCheckFavouritePackageUseCase
     if (userId == null) {
       throw Exception('User not logged in');
     }
-    if (params == null) {
-      throw Exception('PackageId khong ton tai');
-    }
     CheckFavouriteParams isCheckParams = CheckFavouriteParams(
       userId: userId,
       type: FavouriteType.singlePackage,
@@ -215,9 +200,6 @@ class StatelessCheckFavouriteTechnicianUseCase
     String? userId = storage.getProfileId();
     if (userId == null) {
       throw Exception('User not logged in');
-    }
-    if (params == null) {
-      throw Exception('TechnicianId khong ton tai');
     }
     CheckFavouriteParams isCheckParams = CheckFavouriteParams(
       userId: userId,

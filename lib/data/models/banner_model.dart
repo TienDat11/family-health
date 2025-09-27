@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/domain/entities/banner_entity.dart';
-import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'banner_model.freezed.dart';
 part 'banner_model.g.dart';

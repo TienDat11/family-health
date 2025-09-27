@@ -1,21 +1,17 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/complain/bloc/complain_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
-import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
-import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/textfields/textfields.dart';
@@ -26,7 +22,7 @@ import 'package:image_picker/image_picker.dart';
 class ComplainScreen extends StatefulWidget {
   final String? orderId;
   final String? transactionid;
-  
+
   const ComplainScreen({
     super.key,
     this.orderId,
@@ -57,8 +53,8 @@ class _ComplainScreenState extends State<ComplainScreen> {
     return BaseView.bloc(
       bloc: _bloc,
       header: BackTitleHeader(
-        title: _bloc.state.isTransactionComplain 
-            ? "Khiếu nại giao dịch" 
+        title: _bloc.state.isTransactionComplain
+            ? "Khiếu nại giao dịch"
             : "Khiếu nại đơn hàng",
       ),
       body: SingleChildScrollView(
@@ -80,7 +76,7 @@ class _ComplainScreenState extends State<ComplainScreen> {
       selector: (state) => state.isTransactionComplain,
       builder: (context, isTransactionComplain) {
         if (isTransactionComplain) return const SizedBox.shrink();
-        
+
         return Container(
           padding: EdgeInsets.all(UISizes.square.r16),
           decoration: BoxDecoration(
@@ -110,7 +106,8 @@ class _ComplainScreenState extends State<ComplainScreen> {
                         title: issueType.localized(context),
                         onChanged: (bool newVal) {
                           if (newVal) {
-                            _bloc.add(OnChangedIssueTypeEvent(issueType: issueType));
+                            _bloc.add(
+                                OnChangedIssueTypeEvent(issueType: issueType));
                           }
                         },
                       );
@@ -140,7 +137,7 @@ class _ComplainScreenState extends State<ComplainScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIText(
-                title: isTransactionComplain 
+                title: isTransactionComplain
                     ? "Loại vấn đề giao dịch"
                     : context.qualityOfService,
                 titleSize: UISizes.font.sp16,
@@ -187,7 +184,8 @@ class _ComplainScreenState extends State<ComplainScreen> {
   }
 
   Widget _buildOrderComplainTypes() {
-    return BlocSelector<ComplainBloc, ComplainState, QualityOfServiceComplainType?>(
+    return BlocSelector<ComplainBloc, ComplainState,
+        QualityOfServiceComplainType?>(
       selector: (state) => state.orderComplainType,
       builder: (context, selectedType) {
         return ListView.separated(
@@ -406,7 +404,7 @@ class _ComplainScreenState extends State<ComplainScreen> {
   Future<void> onSendComplain() async {
     final state = _bloc.state;
     final isTransactionComplain = state.isTransactionComplain;
-    
+
     // Validate based on complain type
     if (isTransactionComplain) {
       if (state.transactionComplainType == null || state.complain == null) {
@@ -417,7 +415,9 @@ class _ComplainScreenState extends State<ComplainScreen> {
         return;
       }
     } else {
-      if (state.issueType == null || state.orderComplainType == null || state.complain == null) {
+      if (state.issueType == null ||
+          state.orderComplainType == null ||
+          state.complain == null) {
         ToastUtils.show(
           context,
           message: "Vui lòng chọn đầy đủ thông tin và nhập chi tiết khiếu nại!",
@@ -426,10 +426,10 @@ class _ComplainScreenState extends State<ComplainScreen> {
       }
     }
 
-    final reason = isTransactionComplain 
+    final reason = isTransactionComplain
         ? state.transactionComplainType!.localized(context)
         : state.orderComplainType!.localized(context);
-    
+
     final issue = isTransactionComplain
         ? "Vấn đề giao dịch"
         : state.issueType!.localized(context);
@@ -444,7 +444,8 @@ class _ComplainScreenState extends State<ComplainScreen> {
         context.router.popForced(false);
         ToastUtils.show(
           context,
-          message: "Có lỗi xảy ra trong quá trình gửi khiếu nại. Vui lòng thử lại!",
+          message:
+              "Có lỗi xảy ra trong quá trình gửi khiếu nại. Vui lòng thử lại!",
         );
       },
       onSuccess: () {
@@ -464,7 +465,7 @@ class _ComplainScreenState extends State<ComplainScreen> {
     final ImagePicker picker = ImagePicker();
     final response = await picker.pickMultiImage(limit: 3);
     if (response.isEmpty) return;
-    
+
     final List<XFile> issueImages = response;
     _bloc.add(OnSelectIssueImageEvent(issueImages: issueImages));
   }

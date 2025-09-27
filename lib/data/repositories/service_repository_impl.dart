@@ -81,4 +81,15 @@ class ServiceRepositoryImpl extends ServiceRepository {
       data: params.toJson(),
     );
   }
+
+  @override
+  Future updateRegistrationServiceList({
+    required String expertiseId,
+    required UpdateRegistrationServiceParams params,
+  }) {
+    return client.patch(
+      '${ApiEndpoints.technicians}/$expertiseId',
+      data: params.toJson(),
+    );
+  }
 }

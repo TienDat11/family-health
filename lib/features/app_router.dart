@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glasses/features/app_router.gr.dart';
-import 'package:glasses/features/pages/fortune-wheel/fortune_wheel_screen.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Screen|Page,Route")
 class AppRouter extends RootStackRouter {
@@ -69,6 +68,10 @@ class AppRouter extends RootStackRouter {
       AutoRoute(
         page: TechnicianDetailRoute.page,
         path: '/staffs/:id',
+      ),
+      AutoRoute(
+        page: TechnicianServicesRoute.page,
+        path: '/my-services/:id',
       ),
       AutoRoute(
         page: FamilyWalletRoute.page,

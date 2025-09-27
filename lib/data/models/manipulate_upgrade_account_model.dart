@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/domain/entities/manipulate_upgrade_account_entity.dart';
-import 'package:glasses/domain/entities/upgrade_account_entity.dart';
 
 part 'manipulate_upgrade_account_model.freezed.dart';
 part 'manipulate_upgrade_account_model.g.dart';

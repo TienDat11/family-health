@@ -1,10 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:glasses/data/models/accumulate_expertise_service_model.dart';
-import 'package:glasses/data/models/accumulate_order_model.dart';
-import 'package:glasses/data/models/accumulate_order_service_model.dart';
 import 'package:glasses/data/models/order_package_model.dart';
-import 'package:glasses/data/models/order_service_model.dart';
-import 'package:glasses/data/models/technician_service_type_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/domain/entities/user_entity.dart';

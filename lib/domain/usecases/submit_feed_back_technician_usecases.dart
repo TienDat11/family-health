@@ -1,10 +1,10 @@
 import 'package:glasses/core/usecase.dart';
-import 'package:glasses/data/requests/rating_request.dart';
 import 'package:glasses/data/requests/technician_review_feed_back_request.dart';
 import 'package:glasses/domain/repositories/rating_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
-class SubmitFeedBackTechnicianUsecases extends UseCaseParams<void, TechnicianReviewFeedBackRequest> {
+class SubmitFeedBackTechnicianUsecases
+    extends UseCaseParams<void, TechnicianReviewFeedBackRequest> {
   final RatingRepository repository;
 
   SubmitFeedBackTechnicianUsecases({required this.repository});
@@ -16,7 +16,7 @@ class SubmitFeedBackTechnicianUsecases extends UseCaseParams<void, TechnicianRev
     try {
       LogUtils.methodIn();
       repository.submitFeedBack(params);
-    } catch(e) {
+    } catch (e) {
       throw Exception(e);
     }
   }

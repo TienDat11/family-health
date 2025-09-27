@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/user_bank_model.dart';
 import 'package:glasses/data/requests/transaction_params.dart';

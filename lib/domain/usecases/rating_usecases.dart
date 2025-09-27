@@ -1,5 +1,4 @@
 import 'package:glasses/core/usecase.dart';
-import 'package:glasses/data/models/rating_model.dart';
 import 'package:glasses/data/requests/rating_request.dart';
 import 'package:glasses/domain/repositories/rating_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';

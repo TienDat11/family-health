@@ -1,12 +1,10 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/domain/entities/accumulate_commission_statistic_entity.dart';
-import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/domain/entities/commission_tier_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';

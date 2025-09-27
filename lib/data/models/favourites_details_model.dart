@@ -4,7 +4,6 @@ import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/expertise_technician_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
-import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/domain/entities/favourites_entity.dart';
 import 'package:glasses/domain/enums/favorite_type.dart';
 
@@ -32,7 +31,8 @@ class FavoriteData with _$FavoriteData {
     @JsonKey(name: 'technicianName') String? technicianName,
     @JsonKey(name: 'userId') required ClientModel user,
     @JsonKey(name: 'packageId') required PackageOrString package,
-    @JsonKey(name: 'expertiseTechnicianId') ExpertiseTechnicianModel? expertiseTechnicianId,
+    @JsonKey(name: 'expertiseTechnicianId')
+    ExpertiseTechnicianModel? expertiseTechnicianId,
     @JsonKey(name: 'monthComboId') ComboModel? monthComboId,
     @JsonKey(name: 'type', fromJson: _typeFromJson) FavouriteType? type,
     required DateTime createdAt,

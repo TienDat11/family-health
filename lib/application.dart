@@ -8,7 +8,6 @@ import 'package:glasses/features/common/languages/language_bloc.dart';
 import 'package:glasses/generated/l10n.dart';
 import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/global_key_utils.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/features/shared/services/notification_service.dart';
 import 'package:glasses/features/app_router.gr.dart';
 

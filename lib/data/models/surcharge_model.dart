@@ -1,10 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:glasses/data/datasources/remote/remote_config.dart';
-import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
-import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/shared/constants/constants.dart';
-import 'package:glasses/shared/utils/string_utils.dart';
 
 part 'surcharge_model.freezed.dart';
 part 'surcharge_model.g.dart';

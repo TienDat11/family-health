@@ -5,7 +5,6 @@ import 'package:glasses/data/models/combo_package_model.dart';
 import 'package:glasses/data/models/order_combo_package_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/order_month_combo_model.dart';
-import 'package:glasses/data/models/order_package_model.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';

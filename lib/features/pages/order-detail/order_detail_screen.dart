@@ -7,7 +7,6 @@ import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_actions_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_address_widget.dart';
-import 'package:glasses/features/pages/order-detail/widgets/order_detail_complain_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_information_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_package_list.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_payment_detail.dart';
@@ -78,7 +77,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
             OrderDetailActionsWidget(
               onComplainPressed: onComplainPressed,
               openCancelOrderDialog: openCancelOrderDialog,
-              onTakeReviewPressed:() {
+              onTakeReviewPressed: () {
                 context.router.push(ReviewRoute(orderId: widget.id));
               },
             ),

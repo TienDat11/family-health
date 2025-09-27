@@ -1,6 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
@@ -17,10 +16,11 @@ abstract class ILocalNotificationService {
 
 class LocalNotificationService implements ILocalNotificationService {
   final FlutterLocalNotificationsPlugin _localNotificationsPlugin;
-  
+
   LocalNotificationService({
     FlutterLocalNotificationsPlugin? localNotificationsPlugin,
-  }) : _localNotificationsPlugin = localNotificationsPlugin ?? FlutterLocalNotificationsPlugin();
+  }) : _localNotificationsPlugin =
+            localNotificationsPlugin ?? FlutterLocalNotificationsPlugin();
 
   @override
   Future<void> initialize() async {
@@ -29,7 +29,8 @@ class LocalNotificationService implements ILocalNotificationService {
   }
 
   Future<void> _initializePlatformSettings() async {
-    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
     const iosSettings = DarwinInitializationSettings();
     const settings = InitializationSettings(
       android: androidSettings,
@@ -45,9 +46,10 @@ class LocalNotificationService implements ILocalNotificationService {
       description: 'This channel is used for important notifications.',
       importance: Importance.high,
     );
-    
+
     await _localNotificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
   }
 
@@ -65,7 +67,8 @@ class LocalNotificationService implements ILocalNotificationService {
           android: AndroidNotificationDetails(
             'high_importance_channel',
             'High Importance Notifications',
-            channelDescription: 'This channel is used for important notifications.',
+            channelDescription:
+                'This channel is used for important notifications.',
             importance: Importance.max,
             priority: Priority.high,
             icon: android.smallIcon,
@@ -80,13 +83,13 @@ class LocalNotificationService implements ILocalNotificationService {
 class FCMService implements IFCMService {
   final FirebaseMessaging _firebaseMessaging;
   final LocalNotificationService _localNotificationService;
-  
+
   FCMService({
     FirebaseMessaging? firebaseMessaging,
     LocalNotificationService? localNotificationService,
-  }) : 
-    _firebaseMessaging = firebaseMessaging ?? FirebaseMessaging.instance,
-    _localNotificationService = localNotificationService ?? LocalNotificationService();
+  })  : _firebaseMessaging = firebaseMessaging ?? FirebaseMessaging.instance,
+        _localNotificationService =
+            localNotificationService ?? LocalNotificationService();
 
   @override
   Future<void> initialize() async {
@@ -115,7 +118,8 @@ class FCMService implements IFCMService {
     LogUtils.i('Message data: ${message.data}');
 
     if (message.notification != null) {
-      LogUtils.i('Message also contained a notification: ${message.notification}');
+      LogUtils.i(
+          'Message also contained a notification: ${message.notification}');
       await _localNotificationService.showNotification(message);
     }
   }
@@ -148,4 +152,4 @@ class FCMService implements IFCMService {
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   LogUtils.i('Handling a background message: ${message.messageId}');
-} 
+}

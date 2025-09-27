@@ -138,3 +138,30 @@ class PostServiceRegistrationUseCase
     this.params = params;
   }
 }
+
+class UpdateServiceRegistrationUseCase
+    extends UseCaseParams<void, UpdateRegistrationServiceParams> {
+  final ServiceRepository repository;
+  UpdateServiceRegistrationUseCase({required this.repository});
+
+  @override
+  Future<void> exec() {
+    return repository.updateRegistrationServiceList(
+      expertiseId: expertiseId,
+      params: params,
+    );
+  }
+
+  late UpdateRegistrationServiceParams params;
+
+  late String expertiseId;
+
+  void setExpertiseId(id) {
+    expertiseId = id;
+  }
+
+  @override
+  void setParams(UpdateRegistrationServiceParams params) {
+    this.params = params;
+  }
+}

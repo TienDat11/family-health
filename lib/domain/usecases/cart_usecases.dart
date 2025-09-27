@@ -1,7 +1,6 @@
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/repositories/cart_repository.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 class InitialCartUseCase extends UseCase<List<CartEntity>> {
   final CartRepository repository;

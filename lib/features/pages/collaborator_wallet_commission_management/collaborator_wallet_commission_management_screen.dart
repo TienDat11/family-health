@@ -5,7 +5,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/accumulate_commission_statistic_entity.dart';
-import 'package:glasses/domain/entities/commission_tier_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';

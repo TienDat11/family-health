@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:glasses/application.dart';
 import 'package:glasses/data/datasources/remote/api_interceptor.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/domain/enums/user_type.dart';

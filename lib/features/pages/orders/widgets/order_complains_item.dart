@@ -5,7 +5,6 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/orders/widgets/ui_order_package_item.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
-import 'package:intl/intl.dart';
 
 class OrderComplainsItem extends StatelessWidget {
   final TechnicianComplainEntity complain;
@@ -18,7 +17,6 @@ class OrderComplainsItem extends StatelessWidget {
     this.onReOrder,
     this.onDetail,
   });
-
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +57,9 @@ class OrderComplainsItem extends StatelessWidget {
               ],
             ),
           ),
-          if (order != null && order.services != null && order.services!.isNotEmpty)
+          if (order != null &&
+              order.services != null &&
+              order.services!.isNotEmpty)
             ListView.separated(
               padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
@@ -147,4 +147,4 @@ class OrderComplainsItem extends StatelessWidget {
       ),
     );
   }
-} 
+}

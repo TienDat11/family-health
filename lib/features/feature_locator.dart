@@ -57,6 +57,7 @@ import 'package:glasses/features/techpages/service-registration/bloc/service_reg
 import 'package:glasses/features/techpages/signup/bloc/technician_sign_up_bloc.dart';
 import 'package:glasses/features/techpages/statistics/bloc/technician_statistics_bloc.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
+import 'package:glasses/features/techpages/technician-services/bloc/technician_services_bloc.dart';
 import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
 import 'package:glasses/features/techpages/upgrading_account/bloc/upgrading_account_bloc.dart';
@@ -645,5 +646,13 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<RealtimeBloc>(
     () => RealtimeBloc(),
+  );
+
+  featureLocator.registerFactory<TechnicianServicesBloc>(
+    () => TechnicianServicesBloc(
+      fetchTechnician: domainLocator(),
+      fetchRegistrationServices: domainLocator(),
+      updateServiceRegistrationUseCase: domainLocator(),
+    ),
   );
 }

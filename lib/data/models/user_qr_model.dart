@@ -1,8 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
-import 'package:glasses/data/models/fh_wallet_model.dart';
-import 'package:glasses/data/models/package_model_converter.dart';
-import 'package:glasses/domain/entities/user_entity.dart';
 import 'package:glasses/domain/entities/user_qr_entity.dart';
 
 part 'user_qr_model.freezed.dart';

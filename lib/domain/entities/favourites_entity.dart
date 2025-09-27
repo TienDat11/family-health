@@ -2,7 +2,6 @@ import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/rating_client_entity.dart';
-import 'package:glasses/domain/entities/service_list_entity.dart';
 import 'package:glasses/domain/enums/favorite_type.dart';
 
 class FavouriteCheckEntity {
@@ -40,5 +39,3 @@ class FavouriteEntity {
     required this.updatedAt,
   });
 }
-
-

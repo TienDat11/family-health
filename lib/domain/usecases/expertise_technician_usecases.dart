@@ -2,7 +2,6 @@ import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/models/expertise_technician_distance_model.dart';
 import 'package:glasses/data/models/expertise_technician_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
-import 'package:glasses/data/models/expertise_technician_distance_response_model.dart';
 import 'package:glasses/domain/entities/expertise_technician_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';

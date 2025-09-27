@@ -48,7 +48,6 @@ class CartBottomBar extends StatelessWidget {
           )
         ],
       ),
-
       child: Row(
         children: [
           Expanded(
@@ -116,7 +115,7 @@ class CartBottomBar extends StatelessWidget {
                           totalPrices += MoneyUtils.getTotalServiceMoney(
                             price: option.price,
                             discount: option.discount,
-                            amount: option.numOfOption ?? 0,
+                            amount: option.numOfOption,
                           );
                         });
                       } else {

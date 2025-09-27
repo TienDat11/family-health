@@ -9,7 +9,6 @@ import 'package:glasses/domain/repositories/profile_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/services/image_download_service.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
-import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ProfileRepositoryImpl implements ProfileRepository {

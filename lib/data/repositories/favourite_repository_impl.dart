@@ -8,7 +8,6 @@ import 'package:glasses/data/requests/favourites_request.dart';
 import 'package:glasses/data/requests/favourites_patch_request.dart';
 import 'package:glasses/domain/entities/favourites_entity.dart';
 import 'package:glasses/domain/repositories/favourite_repository.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 class FavouriteRepositoryImpl extends FavouriteRepository {
   final ApiClient client;

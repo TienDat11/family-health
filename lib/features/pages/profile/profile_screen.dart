@@ -342,6 +342,17 @@ class _ProfileScreenState extends State<ProfileScreen>
                 },
               ),
               UINavigationLabel.navigate(
+                icon: UISvgs.categorySvg,
+                title: "Dịch vụ của tôi",
+                onNavigate: () {
+                  context.router.push(TechnicianServicesRoute(
+                    expertiseId:
+                        _bloc.state.profile?.expertise?.model?.id ?? '',
+                    technicianId: _bloc.state.profile?.id ?? '',
+                  ));
+                },
+              ),
+              UINavigationLabel.navigate(
                 icon: UISvgs.luckyManagementSvg,
                 title: context.upgradeAccount,
                 onNavigate: () {

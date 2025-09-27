@@ -1,8 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
-import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/expertise_technician_model.dart';
 import 'package:glasses/data/models/expertise_technician_distance_response_model.dart';
 import 'package:glasses/data/responses/api_list_response.dart';

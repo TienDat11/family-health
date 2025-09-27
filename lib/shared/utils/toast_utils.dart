@@ -13,6 +13,19 @@ class ToastUtils {
     fToast.showToast(child: UIText(title: message));
   }
 
+  static void showSuccess(
+    BuildContext context, {
+    required String message,
+  }) {
+    return show(
+      context,
+      title: "Xử lý thành công!",
+      message: message,
+      bgColor: UIColors.green300,
+      prColor: UIColors.green500,
+    );
+  }
+
   static void show(
     BuildContext context, {
     String? title,

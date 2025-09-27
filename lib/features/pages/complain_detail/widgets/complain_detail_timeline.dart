@@ -5,7 +5,6 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/shared/ui_images.dart';
 
 class ComplainDetailTimeline extends StatelessWidget {
   final ComplainDetailEntity complain;

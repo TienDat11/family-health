@@ -8,7 +8,6 @@ import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/transaction_entity.dart';
 import 'package:glasses/domain/entities/transaction_manipulate_entity.dart';
 import 'package:glasses/domain/repositories/transaction_repository.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 class TransactionManipulateWithWalletUseCase
     extends UseCaseParams<TransactionManipulateEntity, TransactionParams> {

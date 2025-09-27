@@ -5,7 +5,6 @@ import 'package:glasses/data/models/accumulate_history_model.dart';
 import 'package:glasses/data/models/accumulate_model.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/repositories/accumulate_repository.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 class AccumulateRepositoryImpl extends AccumulateRepository {
   final ApiClient client;

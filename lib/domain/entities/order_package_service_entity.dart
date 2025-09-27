@@ -1,6 +1,5 @@
 import 'package:glasses/domain/entities/order_technician_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
-import 'package:glasses/domain/entities/voucher_entity.dart';
 
 class OrderPackageServiceEntity {
   final String id;

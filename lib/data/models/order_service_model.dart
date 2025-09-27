@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/order_service_type_model.dart';
-import 'package:glasses/data/models/order_technician_model.dart';
 import 'package:glasses/data/models/service_model.dart';
 
 part 'order_service_model.freezed.dart';

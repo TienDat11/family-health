@@ -1,5 +1,3 @@
-import 'package:glasses/domain/enums/user_type.dart';
-
 class CashTransactionParams {
   final String userId;
   final String walletId;

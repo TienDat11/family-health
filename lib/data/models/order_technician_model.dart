@@ -1,7 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:glasses/data/models/package_model.dart';
-import 'package:glasses/data/models/package_model_converter.dart';
-import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/domain/entities/order_technician_entity.dart';
 

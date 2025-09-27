@@ -2,7 +2,6 @@ import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/requests/favourites_request.dart';
 import 'package:glasses/domain/enums/favorite_type.dart';
 import 'package:glasses/domain/repositories/favourite_repository.dart';
-import 'package:glasses/domain/repositories/fcm_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 

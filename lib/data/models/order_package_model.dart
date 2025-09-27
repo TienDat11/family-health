@@ -1,6 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:glasses/data/models/combo_model.dart';
-import 'package:glasses/data/models/order_combo_package_model.dart';
 import 'package:glasses/data/models/order_service_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/voucher_model.dart';

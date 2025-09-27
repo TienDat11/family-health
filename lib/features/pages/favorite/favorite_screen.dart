@@ -14,7 +14,6 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_entity.dart';
 
 @RoutePage()

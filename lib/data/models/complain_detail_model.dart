@@ -4,7 +4,6 @@ import 'order_model.dart';
 import 'transaction_model.dart';
 import 'package:glasses/domain/entities/complain_detail_entity.dart';
 import 'package:glasses/domain/entities/user_entity.dart';
-import 'package:glasses/features/feature_locator.dart';
 
 part 'complain_detail_model.freezed.dart';
 part 'complain_detail_model.g.dart';
@@ -76,4 +75,4 @@ extension ComplainDetailModelMapper on ComplainDetailModel {
       plan: plan,
     );
   }
-} 
+}

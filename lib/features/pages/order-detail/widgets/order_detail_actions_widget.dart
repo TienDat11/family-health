@@ -10,7 +10,6 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 class OrderDetailActionsWidget extends StatelessWidget {
   final VoidCallback? onTakeReviewPressed;

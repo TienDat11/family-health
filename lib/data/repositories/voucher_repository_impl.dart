@@ -10,7 +10,6 @@ import 'package:glasses/domain/entities/voucher_details_entity.dart';
 import 'package:glasses/domain/entities/voucher_user_entity.dart';
 import 'package:glasses/domain/repositories/voucher_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
-import 'package:glasses/shared/utils/string_utils.dart';
 
 class VoucherRepositoryImpl extends VoucherRepository {
   List<UserVoucherEntity> _vouchers = [];
@@ -89,9 +88,7 @@ class VoucherRepositoryImpl extends VoucherRepository {
       if (response.statusCode != 201) {
         throw Exception('Failed to change voucher: ${response.statusCode}');
       }
-
-      LogUtils.d('Change voucher successfully: ${response.data['message']}');
-    } catch (e, stack) {
+    } catch (e, _) {
       LogUtils.e('Voucher đổi điểm thất bại: $e');
       rethrow;
     }
@@ -102,7 +99,6 @@ class VoucherRepositoryImpl extends VoucherRepository {
     final response = await client.get('${ApiEndpoints.vouchers}/$id');
     final vouchersDetails =
         VoucherDetailsModel.fromJson(response.data).toEntity();
-    LogUtils.d('Tôi xem data $id nhé: ${response.data}');
     return vouchersDetails;
   }
 }

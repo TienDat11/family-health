@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/accumulate_history_model.dart';
-import 'package:glasses/data/models/commission_model.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
 
 part 'accumulate_model.freezed.dart';
