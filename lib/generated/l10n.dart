@@ -6129,6 +6129,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Hoa hồng giới thiệu kỹ thuật viên theo cấp`
+  String get referralBonusTechnicianByLevel {
+    return Intl.message(
+      'Hoa hồng giới thiệu kỹ thuật viên theo cấp',
+      name: 'referralBonusTechnicianByLevel',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -839,6 +839,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "recipientAccount":
             MessageLookupByLibrary.simpleMessage("Recipient account:"),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("Redeem points"),
+        "referralBonusTechnicianByLevel": MessageLookupByLibrary.simpleMessage(
+            "Hoa hồng giới thiệu kỹ thuật viên theo cấp"),
         "referralCode":
             MessageLookupByLibrary.simpleMessage("Referral Code (if any)"),
         "referralCodeAlreadyUsed": MessageLookupByLibrary.simpleMessage(

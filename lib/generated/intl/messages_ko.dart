@@ -744,6 +744,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "received": MessageLookupByLibrary.simpleMessage("접수됨"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("수취인 계좌:"),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("포인트 사용"),
+        "referralBonusTechnicianByLevel": MessageLookupByLibrary.simpleMessage(
+            "Hoa hồng giới thiệu kỹ thuật viên theo cấp"),
         "referralCode": MessageLookupByLibrary.simpleMessage("추천 코드 (있다면)"),
         "referralCodeAlreadyUsed":
             MessageLookupByLibrary.simpleMessage("추천 코드가 이미 사용되었습니다."),

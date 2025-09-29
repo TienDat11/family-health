@@ -131,6 +131,7 @@ void setupFeatureLocator() {
       fetchAccumulateCommissionStatistic: domainLocator(),
       localStorage: domainLocator(),
       fetchCommissions: domainLocator(),
+      fetchCommissions_2: domainLocator(),
     ),
   );
 
