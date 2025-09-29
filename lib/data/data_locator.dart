@@ -216,6 +216,6 @@ Future<void> setupDataLocator() async {
     ),
   );
   dataLocator.registerLazySingleton<CommissionRepository>(
-        () => CommissionRepositoryImpl(client: dataLocator<ApiClient>()),
+    () => CommissionRepositoryImpl(client: dataLocator<ApiClient>()),
   );
 }

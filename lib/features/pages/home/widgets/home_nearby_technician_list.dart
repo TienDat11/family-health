@@ -2,16 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
-
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
-
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/technicians/technicians.dart';
@@ -19,8 +16,6 @@ import 'package:glasses/features/widgets/technicians/technicians.dart';
 class HomeNearbyTechnicianList extends StatelessWidget {
   final VoidCallback? onViewAll;
   final VoidCallback? onAddressChanged;
-
-  /// Nhận về routeId (String) để điều hướng `/expertise-technicians/:id`
   final Function(String routeId)? onItemPressed;
   final List<dynamic> entities;
   final bool isInitialLoading;
@@ -36,6 +31,15 @@ class HomeNearbyTechnicianList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final addressText = context.select<HomeBloc, String?>(
+      (bloc) =>
+          bloc.state.currentAddressText ?? bloc.state.defaultAddress?.address,
+    );
+    final currentLat =
+        context.select<HomeBloc, double?>((b) => b.state.currentLat);
+    final currentLon =
+        context.select<HomeBloc, double?>((b) => b.state.currentLon);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -48,11 +52,29 @@ class HomeNearbyTechnicianList extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  UIText(
-                    title: context.address120NguyenVanLinhHaiChauDaNang,
-                    titleColor: UIColors.title,
-                    titleSize: UISizes.font.sp12,
-                    fontStyle: FontStyle.italic,
+                  Expanded(
+                    child: UIText(
+                      title: (addressText?.isNotEmpty ?? false)
+                          ? addressText!
+                          : context.address120NguyenVanLinhHaiChauDaNang,
+                      titleColor: UIColors.title,
+                      titleSize: UISizes.font.sp12,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                  SizedBox(width: UISizes.width.w8),
+                  GestureDetector(
+                    onTap: () {
+                      final text = addressText ?? '';
+                      context.read<HomeBloc>().add(UpdateCurrentAddressEvent(
+                            fullAddressText: text,
+                            setAsDefault: false,
+                            lat: currentLat,
+                            lon: currentLon,
+                          ));
+                    },
+                    child:
+                        Icon(Icons.refresh, size: 30, color: UIColors.primary),
                   ),
                   SizedBox(width: UISizes.width.w12),
                   GestureDetector(
@@ -63,9 +85,7 @@ class HomeNearbyTechnicianList extends StatelessWidget {
                       child: SvgPicture.asset(
                         UISvgs.editSvg,
                         colorFilter: ColorFilter.mode(
-                          UIColors.primary,
-                          BlendMode.srcIn,
-                        ),
+                            UIColors.primary, BlendMode.srcIn),
                       ),
                     ),
                   ),
@@ -114,17 +134,16 @@ class HomeNearbyTechnicianList extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           itemBuilder: (_, idx) {
             final raw = entities.elementAt(idx);
-
             final TechnicianEntity tech =
                 raw is ExpertiseTechnicianDistanceEntity
                     ? raw.technician
                     : raw as TechnicianEntity;
-
             final String? distanceString =
-                raw is ExpertiseTechnicianDistanceEntity ? raw.distanceString : null;
+                raw is ExpertiseTechnicianDistanceEntity
+                    ? raw.distanceString
+                    : null;
             final String routeId =
                 raw is ExpertiseTechnicianDistanceEntity ? raw.id : tech.id;
-
             final String favKey =
                 raw is ExpertiseTechnicianDistanceEntity ? raw.id : tech.id;
             final bool isFavorite =

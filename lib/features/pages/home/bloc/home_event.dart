@@ -22,3 +22,25 @@ class RefreshFavoritesStatus extends HomeEvent {
 }
 
 class FetchDefaultAddressEvent extends HomeEvent {}
+
+class UpdateCurrentAddressEvent extends HomeEvent {
+  final String fullAddressText;
+  final String? province;
+  final String? district;
+  final String? ward;
+  final String? street;
+  final bool setAsDefault;
+  final double? lat;
+  final double? lon;
+
+  UpdateCurrentAddressEvent({
+    required this.fullAddressText,
+    this.province,
+    this.district,
+    this.ward,
+    this.street,
+    required this.setAsDefault,
+    this.lat,
+    this.lon,
+  });
+}

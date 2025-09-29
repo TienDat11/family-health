@@ -2,6 +2,7 @@ import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/models/address_model.dart';
 import 'package:glasses/data/requests/address_params.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
+import 'package:glasses/domain/entities/geo_point_entity.dart';
 import 'package:glasses/domain/repositories/address_repository.dart';
 import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -218,5 +219,13 @@ class GetLocationAddressUseCase extends UseCase<AddressEntity?> {
       sb.write(map[ch] ?? ch);
     }
     return sb.toString();
+  }
+}
+
+class ForwardGeocodeAddressUseCase
+    extends StatelessUseCase<GeoPointEntity?, String> {
+  @override
+  Future<GeoPointEntity?> exec(String params) {
+    return LocationServices().forwardGeocode(params);
   }
 }

@@ -101,6 +101,7 @@ void setupFeatureLocator() {
       getDefaultAddress: domainLocator(),
       fetchFavouriteTechnicianUseCase: domainLocator(),
       fetchFavouriteUserUseCase: domainLocator(),
+      forwardGeocodeAddress: domainLocator(),
     ),
   );
 
