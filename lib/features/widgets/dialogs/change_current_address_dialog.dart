@@ -107,49 +107,49 @@ class ChangeCurrentAddressDialog extends BaseDialog
                 padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
                 child: Column(
                   children: [
-                    GestureDetector(
-                      onTap: _isLocating
-                          ? null
-                          : () => _useCurrentLocation(context),
-                      child: Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.all(UISizes.square.r12),
-                        decoration: BoxDecoration(
-                          color: UIColors.gray200,
-                          borderRadius:
-                              BorderRadius.circular(UISizes.square.r12),
-                          border: Border.all(color: UIColors.enableBorder),
-                        ),
-                        child: Row(
-                          children: [
-                            SvgPicture.asset(UISvgs.mapSvg,
-                                height: UISizes.height.h20),
-                            SizedBox(width: UISizes.square.r8),
-                            Expanded(
-                              child: UIText(
-                                title: context.useCurrentLocation,
-                                titleColor: UIColors.text,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                            SizedBox(
-                              width: UISizes.square.r20,
-                              height: UISizes.square.r20,
-                              child: _isLocating
-                                  ? Padding(
-                                      padding:
-                                          EdgeInsets.all(UISizes.square.r2),
-                                      child: CircularProgressIndicator(
-                                          strokeWidth: 2),
-                                    )
-                                  : Icon(Icons.chevron_right,
-                                      color: UIColors.text),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: UISizes.square.r16),
+                    // GestureDetector(
+                    //   onTap: _isLocating
+                    //       ? null
+                    //       : () => _useCurrentLocation(context),
+                    //   child: Container(
+                    //     width: double.infinity,
+                    //     padding: EdgeInsets.all(UISizes.square.r12),
+                    //     decoration: BoxDecoration(
+                    //       color: UIColors.gray200,
+                    //       borderRadius:
+                    //           BorderRadius.circular(UISizes.square.r12),
+                    //       border: Border.all(color: UIColors.enableBorder),
+                    //     ),
+                    //     child: Row(
+                    //       children: [
+                    //         SvgPicture.asset(UISvgs.mapSvg,
+                    //             height: UISizes.height.h20),
+                    //         SizedBox(width: UISizes.square.r8),
+                    //         Expanded(
+                    //           child: UIText(
+                    //             title: context.useCurrentLocation,
+                    //             titleColor: UIColors.text,
+                    //             fontWeight: FontWeight.w500,
+                    //           ),
+                    //         ),
+                    //         SizedBox(
+                    //           width: UISizes.square.r20,
+                    //           height: UISizes.square.r20,
+                    //           child: _isLocating
+                    //               ? Padding(
+                    //                   padding:
+                    //                       EdgeInsets.all(UISizes.square.r2),
+                    //                   child: CircularProgressIndicator(
+                    //                       strokeWidth: 2),
+                    //                 )
+                    //               : Icon(Icons.chevron_right,
+                    //                   color: UIColors.text),
+                    //         ),
+                    //       ],
+                    //     ),
+                    //   ),
+                    // ),
+                    // SizedBox(height: UISizes.square.r16),
                     Row(
                       children: [
                         Flexible(

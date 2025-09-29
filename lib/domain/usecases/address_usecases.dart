@@ -4,7 +4,6 @@ import 'package:glasses/data/requests/address_params.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/geo_point_entity.dart';
 import 'package:glasses/domain/repositories/address_repository.dart';
-import 'package:glasses/domain/repositories/geocoding_repository.dart';
 import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
@@ -225,12 +224,8 @@ class GetLocationAddressUseCase extends UseCase<AddressEntity?> {
 
 class ForwardGeocodeAddressUseCase
     extends StatelessUseCase<GeoPointEntity?, String> {
-  final GeocodingRepository repository;
-
-  ForwardGeocodeAddressUseCase({required this.repository});
-
   @override
   Future<GeoPointEntity?> exec(String params) {
-    return repository.forwardGeocode(params);
+    return LocationServices().forwardGeocode(params);
   }
 }

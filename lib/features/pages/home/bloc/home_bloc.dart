@@ -23,8 +23,6 @@ import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
-import 'package:glasses/domain/usecases/address_usecases.dart'
-    show ForwardGeocodeAddressUseCase;
 import 'package:glasses/domain/utils/package_utils.dart';
 import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -117,7 +115,6 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         defaultAddress = await getDefaultAddress.exec();
         currentAddressText = defaultAddress?.address;
 
-        // Nếu chưa có tọa độ nhưng có địa chỉ text -> forward geocode
         if ((currentLat == null || currentLon == null) &&
             (currentAddressText?.isNotEmpty ?? false)) {
           LogUtils.d('ForwardGeocode:init:addr="$currentAddressText"');
@@ -295,17 +292,31 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       final fullText =
           parts.isEmpty ? (event.fullAddressText ?? '') : parts.join(', ');
 
-      LogUtils.d(
-          'UpdateAddr:inputText="$fullText" lat=${event.lat} lon=${event.lon}');
-
       double? lat = event.lat;
       double? lon = event.lon;
 
-      if ((lat == null || lon == null) && fullText.isNotEmpty) {
+      final oldText = (state.currentAddressText ?? '').trim().toLowerCase();
+      final newText = (fullText ?? '').trim().toLowerCase();
+      final addressChanged = newText.isNotEmpty && newText != oldText;
+      final nearlySameAsOld = _nearlyEqual(lat, state.currentLat) &&
+          _nearlyEqual(lon, state.currentLon);
+
+      LogUtils.d('UpdateAddr:prevText="$oldText" newText="$newText" '
+          'prevLat=${state.currentLat} prevLon=${state.currentLon} '
+          'eventLat=$lat eventLon=$lon');
+
+      final shouldForward = (addressChanged && newText.isNotEmpty) ||
+          (lat == null || lon == null) ||
+          nearlySameAsOld;
+
+      LogUtils.d('ForwardGeocode:shouldForward=$shouldForward '
+          '[addressChanged=$addressChanged, latNull=${lat == null}, lonNull=${lon == null}, nearlySame=$nearlySameAsOld]');
+
+      if (shouldForward && newText.isNotEmpty) {
         LogUtils.d('ForwardGeocode:update:addr="$fullText"');
         final geo = await forwardGeocodeAddress.exec(fullText);
-        lat = geo?.latitude;
-        lon = geo?.longitude;
+        lat = geo?.latitude ?? lat;
+        lon = geo?.longitude ?? lon;
         LogUtils.d('ForwardGeocode:update:lat=$lat lon=$lon');
       }
 
@@ -333,6 +344,11 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       LogUtils.e('UpdateCurrentAddressEvent error: $e');
       emit(state.copyWith(isInitialLoading: false));
     }
+  }
+
+  bool _nearlyEqual(double? a, double? b, [double eps = 1e-6]) {
+    if (a == null || b == null) return false;
+    return (a - b).abs() < eps;
   }
 
   @override

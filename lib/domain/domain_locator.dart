@@ -723,6 +723,6 @@ void setupDomainLocator() {
   );
   
   domainLocator.registerLazySingleton<ForwardGeocodeAddressUseCase>(
-    () => ForwardGeocodeAddressUseCase(repository: dataLocator()),
+    () => ForwardGeocodeAddressUseCase(),
   );
 }

@@ -1,13 +1,9 @@
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:glasses/domain/entities/geo_point_entity.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
-enum LocationGateResult {
-  granted,
-  serviceDisabled,
-  denied,
-  deniedForever,
-  error
-}
+enum LocationGateResult { granted, serviceDisabled, denied, deniedForever, error }
 
 class LocationServices {
   static final LocationServices _instance = LocationServices._internal();
@@ -19,6 +15,81 @@ class LocationServices {
 
   Position? get lastPosition => _lastPosition;
   String? getAddress() => _address;
+
+  final Map<String, GeoPointEntity> _forwardCache = {};
+
+  Future<GeoPointEntity?> forwardGeocode(String input) async {
+    final q = input.trim();
+    LogUtils.d('[FG] input="$q"');
+    if (q.isEmpty) {
+      LogUtils.d('[FG] empty input');
+      return null;
+    }
+
+    final key = q.toLowerCase();
+    if (_forwardCache.containsKey(key)) {
+      final cached = _forwardCache[key]!;
+      LogUtils.d('[FG] cache-hit "$key" -> lat=${cached.latitude} lon=${cached.longitude}');
+      return cached;
+    }
+
+    final parsed = _tryParseLatLon(q);
+    if (parsed != null) {
+      _forwardCache[key] = parsed;
+      LogUtils.d('[FG] parsed-latlon success lat=${parsed.latitude} lon=${parsed.longitude}');
+      return parsed;
+    } else {
+      LogUtils.d('[FG] parsed-latlon failed for "$q"');
+    }
+
+    final candidates = <String>{
+      q,
+      if (!_hasVietnam(q)) '$q, Việt Nam',
+      if (!_hasVietnam(q)) '$q, VN',
+    }.toList();
+
+    for (var i = 0; i < candidates.length; i++) {
+      final cand = candidates[i];
+      LogUtils.d('[FG] try candidate #${i + 1}: "$cand"');
+      try {
+        final results = await locationFromAddress(cand);
+        LogUtils.d('[FG] candidate #${i + 1} results=${results.length}');
+        if (results.isNotEmpty) {
+          final loc = results.first;
+          final entity = GeoPointEntity(latitude: loc.latitude, longitude: loc.longitude);
+          _forwardCache[key] = entity;
+          LogUtils.d('[FG] success lat=${entity.latitude} lon=${entity.longitude} from "$cand"');
+          return entity;
+        }
+      } catch (e) {
+        LogUtils.d('[FG] candidate #${i + 1} error: $e');
+      }
+    }
+
+    LogUtils.d('[FG] no result for "$q"');
+    return null;
+  }
+
+  bool _hasVietnam(String q) {
+    final lower = q.toLowerCase();
+    return lower.contains('việt nam') ||
+        lower.contains('viet nam') ||
+        lower.contains('vietnam') ||
+        RegExp(r'(^|[\s,])vn($|[\s,])').hasMatch(lower);
+  }
+
+  GeoPointEntity? _tryParseLatLon(String s) {
+    final cleaned = s.replaceAll(';', ' ').replaceAll(',', ' ');
+    final parts = cleaned.split(RegExp(r'\s+')).where((e) => e.isNotEmpty).toList();
+    if (parts.length == 2) {
+      final lat = double.tryParse(parts[0]);
+      final lon = double.tryParse(parts[1]);
+      if (lat != null && lon != null && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
+        return GeoPointEntity(latitude: lat, longitude: lon);
+      }
+    }
+    return null;
+  }
 
   Future<bool> requestLocationPermission() async {
     final enabled = await Geolocator.isLocationServiceEnabled();
@@ -39,11 +110,9 @@ class LocationServices {
     var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied)
-        return LocationGateResult.denied;
+      if (permission == LocationPermission.denied) return LocationGateResult.denied;
     }
-    if (permission == LocationPermission.deniedForever)
-      return LocationGateResult.deniedForever;
+    if (permission == LocationPermission.deniedForever) return LocationGateResult.deniedForever;
 
     try {
       final position = await Geolocator.getCurrentPosition();
@@ -74,8 +143,7 @@ class LocationServices {
 
   Future<String?> getAddressFromPosition(Position position) async {
     try {
-      final placemarks =
-          await placemarkFromCoordinates(position.latitude, position.longitude);
+      final placemarks = await placemarkFromCoordinates(position.latitude, position.longitude);
       if (placemarks.isNotEmpty) {
         final place = placemarks.first;
         return "${place.street}, ${place.locality}, ${place.country}";
