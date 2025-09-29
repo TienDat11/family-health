@@ -35,6 +35,7 @@ class ToastUtils {
   }) {
     Color backgroundColor = bgColor ?? UIColors.red300;
     Color primaryColor = prColor ?? UIColors.red500;
+    toastification.dismissAll();
     toastification.show(
       context: context,
       type: ToastificationType.success,

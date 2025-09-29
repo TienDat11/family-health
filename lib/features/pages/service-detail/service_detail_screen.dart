@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -67,7 +65,6 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(FetchServiceDetailEvent(id: widget.id));
-      LogUtils.d("Id của tôi là ${widget.id}");
     });
   }
 
@@ -133,7 +130,8 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
                   ],
                 ),
                 padding: EdgeInsets.all(UISizes.square.r10),
-                child: BlocSelector<ServiceDetailBloc, ServiceDetailState, bool>(
+                child:
+                    BlocSelector<ServiceDetailBloc, ServiceDetailState, bool>(
                   selector: (state) => state.isFavorite,
                   builder: (context, isFavorite) {
                     return SvgPicture.asset(

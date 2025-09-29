@@ -62,7 +62,7 @@ class ServicePackageItem extends StatelessWidget {
               widthImage: UISizes.square.r124,
               heightImage: UISizes.square.r124,
             ),
-            SizedBox(width: UISizes.width.w12),
+            SizedBox(width: UISizes.width.w8),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -91,8 +91,8 @@ class ServicePackageItem extends StatelessWidget {
                     itemBuilder: (_, idx) {
                       final option = options.elementAt(idx);
                       return Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Expanded(
                             child: UIText(
@@ -102,7 +102,7 @@ class ServicePackageItem extends StatelessWidget {
                               titleSize: UISizes.font.sp14,
                             ),
                           ),
-                          SizedBox(width: UISizes.width.w8),
+                          SizedBox(width: UISizes.width.w2),
                           Visibility(
                             visible: option.discount != 0,
                             child: UIText(
@@ -114,12 +114,12 @@ class ServicePackageItem extends StatelessWidget {
                               ),
                               titleColor: UIColors.discountPrice,
                               fontWeight: FontWeight.w300,
-                              titleSize: UISizes.font.sp10,
+                              titleSize: UISizes.font.sp12,
                               fontStyle: FontStyle.italic,
                               decoration: TextDecoration.lineThrough,
                             ),
                           ),
-                          SizedBox(width: UISizes.width.w8),
+                          SizedBox(width: UISizes.width.w4),
                           UIText(
                             title: context.vnd(
                               MoneyUtils.getServiceMoney(
