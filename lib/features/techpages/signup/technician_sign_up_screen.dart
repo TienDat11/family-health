@@ -853,7 +853,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen>
   }
 
   void onSignInNowPressed() {
-    context.replaceRoute(const SignInRoute());
+    context.router.replaceAll([const SignInRoute()]);
   }
 
   /// MARK: - Validation

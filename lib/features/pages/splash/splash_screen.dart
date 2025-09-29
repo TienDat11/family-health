@@ -79,7 +79,7 @@ class _SplashScreenState extends State<SplashScreen>
                       child: DropdownButton2(
                         customButton: Container(
                           height: 40,
-                          width: UISizes.width.w94,
+                          width: UISizes.width.w100,
                           padding: EdgeInsets.symmetric(
                             vertical: UISizes.height.h4,
                             horizontal: UISizes.width.w8,
@@ -281,9 +281,7 @@ class _SplashScreenState extends State<SplashScreen>
     int techNumOfJobs = featureLocator.get<StorageRepository>().getNumOfJobs();
     if (uRole == UserType.technician && uId != null && techNumOfJobs == 0) {
       context.router.replaceAll([
-        ServiceRegistrationRoute(
-          technicianId: uId,
-        ),
+        ServiceRegistrationRoute(technicianId: uId, prevRoute: '/sign-in'),
       ]);
     } else {
       context.router.replaceAll([

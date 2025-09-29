@@ -88,8 +88,7 @@ class UpdateRegistrationServiceParams {
 
   Map<String, dynamic> toJson() {
     return {
-      "technicianId": id,
-      "listServiceTypeTechnicianNew": items.map((e) => e.toJson()).toList(),
+      "listServiceTypeTechnician": items.map((e) => e.toJson()).toList(),
     };
   }
 }

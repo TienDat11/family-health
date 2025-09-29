@@ -1895,12 +1895,14 @@ class ServiceRegistrationRoute
   ServiceRegistrationRoute({
     _i101.Key? key,
     required String technicianId,
+    required String prevRoute,
     List<_i100.PageRouteInfo>? children,
   }) : super(
           ServiceRegistrationRoute.name,
           args: ServiceRegistrationRouteArgs(
             key: key,
             technicianId: technicianId,
+            prevRoute: prevRoute,
           ),
           initialChildren: children,
         );
@@ -1914,6 +1916,7 @@ class ServiceRegistrationRoute
       return _i60.ServiceRegistrationScreen(
         key: args.key,
         technicianId: args.technicianId,
+        prevRoute: args.prevRoute,
       );
     },
   );
@@ -1923,15 +1926,18 @@ class ServiceRegistrationRouteArgs {
   const ServiceRegistrationRouteArgs({
     this.key,
     required this.technicianId,
+    required this.prevRoute,
   });
 
   final _i101.Key? key;
 
   final String technicianId;
 
+  final String prevRoute;
+
   @override
   String toString() {
-    return 'ServiceRegistrationRouteArgs{key: $key, technicianId: $technicianId}';
+    return 'ServiceRegistrationRouteArgs{key: $key, technicianId: $technicianId, prevRoute: $prevRoute}';
   }
 }
 

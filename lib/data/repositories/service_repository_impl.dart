@@ -88,7 +88,7 @@ class ServiceRepositoryImpl extends ServiceRepository {
     required UpdateRegistrationServiceParams params,
   }) {
     return client.patch(
-      '${ApiEndpoints.technicians}/$expertiseId',
+      '${ApiEndpoints.technicians}/expertise/$expertiseId',
       data: params.toJson(),
     );
   }

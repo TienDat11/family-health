@@ -144,9 +144,9 @@ class ServiceRegistrationContent extends StatelessWidget {
                                 serviceId: entity.id,
                               ));
                             } else {
-                              // bloc.add(UnselectServiceRegistrationEvent(
-                              //   serviceId: entity.id,
-                              // ));
+                              bloc.add(UnselectServiceRegistrationEvent(
+                                serviceId: entity.id,
+                              ));
                             }
                           },
                         ),
