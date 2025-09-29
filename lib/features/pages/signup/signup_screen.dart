@@ -258,7 +258,8 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
                           height: UISizes.height.h48,
                           decoration: BoxDecoration(
                             color: UIColors.background,
-                            borderRadius: BorderRadius.circular(UISizes.square.r8),
+                            borderRadius:
+                                BorderRadius.circular(UISizes.square.r8),
                             boxShadow: [
                               BoxShadow(
                                 color: UIColors.black.withOpacity(0.04),
@@ -403,11 +404,7 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
   @override
   void onSignInNowPressed() {
-    if (context.router.canPop()) {
-      context.router.popForced();
-    } else {
-      context.replaceRoute(const SignInRoute());
-    }
+    context.router.replaceAll([const SignInRoute()]);
   }
 
   Future<void> _onScanReferralQr() async {

@@ -309,7 +309,7 @@ class _SignInScreenState extends State<SignInScreen>
   @override
   void onSignUpNowPressed() {
     LogUtils.methodIn();
-    context.router.push(const UserTypeRoute());
+    context.router.replaceAll([const UserTypeRoute()]);
   }
 
   /// - MARK: Validation

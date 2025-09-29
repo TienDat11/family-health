@@ -79,7 +79,7 @@ class _SplashScreenState extends State<SplashScreen>
                       child: DropdownButton2(
                         customButton: Container(
                           height: 40,
-                          width: UISizes.width.w94,
+                          width: UISizes.width.w100,
                           padding: EdgeInsets.symmetric(
                             vertical: UISizes.height.h4,
                             horizontal: UISizes.width.w8,
