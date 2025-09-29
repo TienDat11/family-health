@@ -715,6 +715,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "received": MessageLookupByLibrary.simpleMessage("已接收"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("收款账户："),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("兑换积分"),
+        "referralBonusTechnicianByLevel": MessageLookupByLibrary.simpleMessage(
+            "Hoa hồng giới thiệu kỹ thuật viên theo cấp"),
         "referralCode": MessageLookupByLibrary.simpleMessage("推荐码（如果有）"),
         "referralCodeAlreadyUsed":
             MessageLookupByLibrary.simpleMessage("推荐码已被使用。"),

@@ -104,6 +104,8 @@ class _WalletCommissionManagementScreenState
                 onTechnicianList: onNavigateToTechnicianList,
               ),
               SizedBox(height: UISizes.height.h16),
+              _buildCommissionRating2(),
+              SizedBox(height: UISizes.height.h16),
               _buildCommissionRating(),
               SizedBox(height: UISizes.height.h28),
               _buildCommissionActions(),
@@ -195,7 +197,7 @@ class _WalletCommissionManagementScreenState
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               UIText(
-                title: context.customerReferralCommissionRate,
+                title: context.referralBonusTechnicianByLevel,
                 titleSize: UISizes.font.sp14,
                 titleColor: UIColors.text,
                 fontWeight: FontWeight.w600,
@@ -245,6 +247,83 @@ class _WalletCommissionManagementScreenState
     );
   }
 
+  Widget _buildCommissionRating2() {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        vertical: UISizes.height.h16,
+        horizontal: UISizes.width.w16,
+      ),
+      decoration: BoxDecoration(
+        color: UIColors.white,
+        boxShadow: [
+          BoxShadow(
+            color: UIColors.black.withOpacity(0.04),
+            blurRadius: UISizes.square.r12,
+          ),
+        ],
+        borderRadius: BorderRadius.circular(UISizes.square.r12),
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: BlocBuilder<WalletCommissionBloc, WalletCommissionState>(
+        builder: (context, state) {
+          final isLoading = state.isInitialLoading;
+          final tiers2 = state.tiers_2;
+          final role = state.role ?? UserType.technician;
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              UIText(
+                title: context.customerReferralCommissionRate,
+                titleSize: UISizes.font.sp14,
+                titleColor: UIColors.text,
+                fontWeight: FontWeight.w600,
+              ),
+              SizedBox(height: UISizes.height.h12),
+              if (isLoading)
+                LoadingSkeleton(
+                  height: UISizes.height.h204,
+                  width: double.maxFinite,
+                  borderRadius: UISizes.square.r16,
+                )
+              else if (tiers2.isEmpty)
+                UIText(
+                  title: 'Không có dữ liệu hoa hồng',
+                  titleSize: UISizes.font.sp14,
+                  titleColor: UIColors.title,
+                )
+              else
+                Column(
+                  children: tiers2.map((t) {
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: UISizes.square.r12),
+                      child: Row(
+                        children: [
+                          UIText(
+                            title: _rangeLabel(t.from, t.to),
+                            titleSize: UISizes.font.sp14,
+                            titleColor: UIColors.title,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          const Spacer(),
+                          UIText(
+                            title: _valueLabel(role, t.value),
+                            titleSize: UISizes.font.sp14,
+                            titleColor: UIColors.title,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ],
+                      ),
+                    );
+                  }).toList(),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
   String _rangeLabelLayer(int layer) {
     if (layer == 1) {
       return "Giới thiệu trực tiêp (Cấp ${layer + 1})";
@@ -257,6 +336,21 @@ class _WalletCommissionManagementScreenState
     final f = NumberFormat.decimalPattern('vi_VN');
     final display = amount % 1 == 0 ? amount.toInt() : amount;
     return '${f.format(display)} VNĐ';
+  }
+
+  String _rangeLabel(int from, int? to) {
+    if (to == null) return 'Từ $from khách hàng trở lên';
+    return 'Từ $from - $to khách hàng';
+  }
+
+  String _valueLabel(UserType role, num value) {
+    // if (role == UserType.collaborator) {
+    final isInt = value % 1 == 0;
+    return isInt ? '${value.toInt()}%' : '$value%';
+    // }
+    // final f = NumberFormat.decimalPattern('vi_VN');
+    // final display = value % 1 == 0 ? value.toInt() : value;
+    // return '${f.format(display)} VNĐ';
   }
 
   Widget _buildCommissionReferral({

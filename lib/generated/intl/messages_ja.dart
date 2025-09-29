@@ -753,6 +753,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "received": MessageLookupByLibrary.simpleMessage("受信済み"),
         "recipientAccount": MessageLookupByLibrary.simpleMessage("受取アカウント："),
         "redeemPoints": MessageLookupByLibrary.simpleMessage("ポイント交換"),
+        "referralBonusTechnicianByLevel": MessageLookupByLibrary.simpleMessage(
+            "Hoa hồng giới thiệu kỹ thuật viên theo cấp"),
         "referralCode": MessageLookupByLibrary.simpleMessage("紹介コード（あれば）"),
         "referralCodeAlreadyUsed":
             MessageLookupByLibrary.simpleMessage("この紹介コードはすでに使用されています。"),
