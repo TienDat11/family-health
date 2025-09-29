@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,10 +19,12 @@ import 'package:glasses/shared/utils/toast_utils.dart';
 @RoutePage()
 class ServiceRegistrationScreen extends StatefulWidget {
   final String technicianId;
+  final String prevRoute;
 
   const ServiceRegistrationScreen({
     super.key,
     required this.technicianId,
+    required this.prevRoute,
   });
 
   @override
@@ -96,9 +97,17 @@ class _ServiceRegistrationScreenState extends State<ServiceRegistrationScreen>
   }
 
   void _onRegisterServiceSuccess() {
-    context.router.replaceAll([
-      const MainRoute(),
-    ]);
+    if (widget.prevRoute == '/sign-in') {
+      context.router.replaceAll([
+        const MainRoute(),
+      ]);
+      return;
+    }
+
+    ServiceRegistrationSuccessDialog()
+      ..initialize(context: context)
+      ..delegate = this
+      ..show();
   }
 
   void _onRegisterServiceFailure() {

@@ -43,8 +43,7 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
     with
         EnterOtpScreenMixin,
         WrongOtpDialogDelegate,
-        SucceedRegisterPasswordDelegate,
-        ServiceRegistrationSuccessDialogDelegate {
+        SucceedRegisterPasswordDelegate {
   late EnterOtpBloc _bloc;
 
   @override
@@ -192,10 +191,12 @@ class _EnterOTPScreenState extends State<EnterOTPScreen>
 
   void onCheckOtpSuccess() {
     if (widget.screenType == OTPScreenType.technician) {
-      ServiceRegistrationSuccessDialog()
-        ..initialize(context: context)
-        ..delegate = this
-        ..show();
+      context.router.push(
+        ServiceRegistrationRoute(
+          technicianId: widget.id!,
+          prevRoute: '/sign-up',
+        ),
+      );
       return;
     }
     if (widget.screenType == OTPScreenType.client) {

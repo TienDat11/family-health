@@ -352,9 +352,7 @@ class _SignInScreenState extends State<SignInScreen>
     int techNumOfJobs = featureLocator.get<StorageRepository>().getNumOfJobs();
     if (uRole == UserType.technician && uId != null && techNumOfJobs == 0) {
       context.router.replaceAll([
-        ServiceRegistrationRoute(
-          technicianId: uId,
-        ),
+        ServiceRegistrationRoute(technicianId: uId, prevRoute: '/sign-in'),
       ]);
     } else {
       context.router.replaceAll([
