@@ -24,3 +24,19 @@ class FetchTechnicianNotificationUsecases
     return await repository.fetchTechnicianNotification();
   }
 }
+
+class UnReadNotificationUseCase extends UseCaseParams<void, String> {
+  final NotificationRepository repository;
+  late String notificationId;
+
+  UnReadNotificationUseCase({required this.repository});
+  @override
+  void setParams(String params) {
+    notificationId = params;
+  }
+
+  @override
+  Future<void> exec() async{
+    await repository.unReaderNotification(notificationId);
+  }
+}
