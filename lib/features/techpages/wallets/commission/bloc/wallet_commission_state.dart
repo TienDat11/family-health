@@ -2,9 +2,7 @@ part of 'wallet_commission_bloc.dart';
 
 class WalletCommissionState extends BaseBlocState {
   final AccumulateCommissionStatisticEntity? statistic;
-
-  // NEW:
-  final List<CommissionTierEntity> tiers;
+  final List<CommissionLayerEntity> tiers;
   final UserType? role;
 
   WalletCommissionState({
@@ -25,7 +23,7 @@ class WalletCommissionState extends BaseBlocState {
     bool? isInitialLoading,
     String? errorMessage,
     AccumulateCommissionStatisticEntity? statistic,
-    List<CommissionTierEntity>? tiers,
+    List<CommissionLayerEntity>? tiers,
     UserType? role,
   }) {
     return WalletCommissionState(

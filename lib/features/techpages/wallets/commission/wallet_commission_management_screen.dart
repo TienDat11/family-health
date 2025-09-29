@@ -215,28 +215,28 @@ class _WalletCommissionManagementScreenState
                 )
               else
                 Column(
-                  children: tiers.map((t) {
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: UISizes.square.r12),
-                      child: Row(
-                        children: [
-                          UIText(
-                            title: _rangeLabel(t.from, t.to),
-                            titleSize: UISizes.font.sp14,
-                            titleColor: UIColors.title,
-                            fontWeight: FontWeight.w400,
+                  children: [
+                    ...tiers.map((t) => Padding(
+                          padding: EdgeInsets.only(bottom: UISizes.square.r12),
+                          child: Row(
+                            children: [
+                              UIText(
+                                title: _rangeLabelLayer(t.layer),
+                                titleSize: UISizes.font.sp14,
+                                titleColor: UIColors.title,
+                                fontWeight: FontWeight.w400,
+                              ),
+                              const Spacer(),
+                              UIText(
+                                title: _amountLabelVnd(t.amount),
+                                titleSize: UISizes.font.sp14,
+                                titleColor: UIColors.title,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ],
                           ),
-                          const Spacer(),
-                          UIText(
-                            title: _valueLabel(role, t.value),
-                            titleSize: UISizes.font.sp14,
-                            titleColor: UIColors.title,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ],
-                      ),
-                    );
-                  }).toList(),
+                        )),
+                  ],
                 ),
             ],
           );
@@ -245,19 +245,18 @@ class _WalletCommissionManagementScreenState
     );
   }
 
-  String _rangeLabel(int from, int? to) {
-    if (to == null) return 'Từ $from khách hàng trở lên';
-    return 'Từ $from - $to khách hàng';
+  String _rangeLabelLayer(int layer) {
+    if (layer == 1) {
+      return "Giới thiệu trực tiêp (Cấp ${layer + 1})";
+    } else {
+      return "Cấp ${layer} giới thiệu cấp ${layer + 1} ";
+    }
   }
 
-  String _valueLabel(UserType role, num value) {
-    // if (role == UserType.collaborator) {
-      final isInt = value % 1 == 0;
-      return isInt ? '${value.toInt()}%' : '$value%';
-    // }
-    // final f = NumberFormat.decimalPattern('vi_VN');
-    // final display = value % 1 == 0 ? value.toInt() : value;
-    // return '${f.format(display)} VNĐ';
+  String _amountLabelVnd(num amount) {
+    final f = NumberFormat.decimalPattern('vi_VN');
+    final display = amount % 1 == 0 ? amount.toInt() : amount;
+    return '${f.format(display)} VNĐ';
   }
 
   Widget _buildCommissionReferral({

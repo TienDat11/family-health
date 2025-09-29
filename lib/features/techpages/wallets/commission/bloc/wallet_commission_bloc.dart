@@ -7,11 +7,13 @@ import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/domain/entities/accumulate_commission_statistic_entity.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
+import 'package:glasses/domain/entities/commission_layer_entity.dart';
 import 'package:glasses/domain/entities/commission_tier_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/domain/usecases/accumulate_usecases.dart';
 import 'package:glasses/domain/usecases/commission_usecases.dart';
+import 'package:glasses/domain/usecases/get_commission_layers_usecase.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'wallet_commission_event.dart';
@@ -22,9 +24,7 @@ class WalletCommissionBloc
   final GetReferralCodeUseCase fetchReferralCode;
   final GetAccumulateCommissionStatisticUseCase fetchAccumulateCommissionStatistic;
   final StorageRepository localStorage;
-
-  // NEW:
-  final GetCommissionsUseCase fetchCommissions;
+  final GetCommissionLayersUseCase fetchCommissions;
 
   WalletCommissionBloc({
     required this.fetchReferralCode,
@@ -59,15 +59,15 @@ class WalletCommissionBloc
       final results = await Future.wait(futures);
 
       AccumulateCommissionStatisticEntity? statistic;
-      List<CommissionTierEntity> tiers = const [];
+      List<CommissionLayerEntity> tiers = const [];
 
       if (profileId != null) {
         statistic = results[0] as AccumulateCommissionStatisticEntity;
         tiers = results.length > 1
-            ? results[1] as List<CommissionTierEntity>
+            ? results[1] as List<CommissionLayerEntity>
             : const [];
       } else {
-        tiers = results[0] as List<CommissionTierEntity>;
+        tiers = results[0] as List<CommissionLayerEntity>;
       }
 
       emit(state.copyWith(
