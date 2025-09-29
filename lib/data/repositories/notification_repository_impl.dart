@@ -9,15 +9,22 @@ class NotificationRepositoryImpl extends NotificationRepository {
   NotificationRepositoryImpl({required this.client});
 
   @override
-  Future<NotificationsResponse> fetchNotification() async{
-    Response response = await client.get(ApiEndpoints.notification);
+  Future<NotificationsResponse> fetchNotification() async {
+    Response response = await client.get(ApiEndpoints.notificationUser);
     NotificationsResponse data = NotificationsResponse.fromJson(response.data);
     return data;
   }
+
   @override
-  Future<NotificationsResponse> fetchTechnicianNotification() async{
-    Response response = await client.get("${ApiEndpoints.notification}/?role=technician");
+  Future<NotificationsResponse> fetchTechnicianNotification() async {
+    Response response =
+        await client.get("${ApiEndpoints.notificationUser}/?role=technician");
     NotificationsResponse data = NotificationsResponse.fromJson(response.data);
     return data;
+  }
+
+  @override
+  Future<void> unReaderNotification(String id) async {
+    await client.patch("${ApiEndpoints.notification}/$id");
   }
 }

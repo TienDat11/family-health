@@ -1,11 +1,14 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 enum StatusNotification {
-  @JsonValue('dangKyMoi')
-  NewSignUp,
+  @JsonValue('tinNhan')
+  Chat,
 
-  @JsonValue('ctvKtvMoi')
-  NewCtvKtv,
+  @JsonValue('donHang')
+  Order,
+
+  @JsonValue('lich')
+  Schedule,
 
   @JsonValue('suaChua')
   Repair,
@@ -13,29 +16,29 @@ enum StatusNotification {
   @JsonValue('danhGia')
   Rating,
 
-  @JsonValue('giaoDich')
-  Transaction,
-
-  @JsonValue('donHang')
-  Order,
-
-  @JsonValue('tinNhan')
-  Chat,
+  @JsonValue('muaCombo')
+  BuyCombo,
 
   @JsonValue('xetDuyet')
   Approval,
 
-  @JsonValue('lich')
-  Schedule,
-
-  @JsonValue('xacNhanDonHang')
-  ConfirmOrder,
-
   @JsonValue('khieuNai')
   Complaint,
 
-  @JsonValue('muaCombo')
-  BuyCombo,
+  @JsonValue('dangKyMoi')
+  NewSignUp,
+
+  @JsonValue('ctvKtvMoi')
+  NewCtvKtv,
+
+  @JsonValue('giaoDich')
+  Transaction,
+
+  @JsonValue('huyDonHang')
+  CancelOrder,
+
+  @JsonValue('xacNhanDonHang')
+  ConfirmOrder,
 
   @JsonValue('truyenHinhTrucTiep')
   LiveStream,

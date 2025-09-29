@@ -7,12 +7,19 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/order_technician_model.dart';
 
 enum NotificationType {
+  tinNhan,
   donHang,
   xacNhanDonHang,
+  huyDonHang,
   lich,
   muaCombo,
   giaoDich,
   khieuNai,
+  suaChua,
+  danhGia,
+  xetDuyet,
+  dangKyMoi,
+  ctvKtvMoi,
   truyenHinhTrucTiep,
   trungThuongSoMayMan,
   unknown,
@@ -20,10 +27,14 @@ enum NotificationType {
 
 NotificationType notificationTypeFromStatus(StatusNotification status) {
   switch (status) {
+    case StatusNotification.Chat:
+      return NotificationType.tinNhan;
     case StatusNotification.Order:
       return NotificationType.donHang;
     case StatusNotification.ConfirmOrder:
       return NotificationType.xacNhanDonHang;
+    case StatusNotification.CancelOrder:
+      return NotificationType.huyDonHang;
     case StatusNotification.Schedule:
       return NotificationType.lich;
     case StatusNotification.BuyCombo:
@@ -32,12 +43,21 @@ NotificationType notificationTypeFromStatus(StatusNotification status) {
       return NotificationType.giaoDich;
     case StatusNotification.Complaint:
       return NotificationType.khieuNai;
+    case StatusNotification.Repair:
+      return NotificationType.suaChua;
+    case StatusNotification.Rating:
+      return NotificationType.danhGia;
+    case StatusNotification.Approval:
+      return NotificationType.xetDuyet;
+    case StatusNotification.NewSignUp:
+      return NotificationType.dangKyMoi;
+    case StatusNotification.NewCtvKtv:
+      return NotificationType.ctvKtvMoi;
     case StatusNotification.LiveStream:
       return NotificationType.truyenHinhTrucTiep;
     case StatusNotification.LuckyNumber:
       return NotificationType.trungThuongSoMayMan;
-
-    default:
+    case StatusNotification.Unknown:
       return NotificationType.unknown;
   }
 }
@@ -81,12 +101,8 @@ class OrderTechnicianIdOrModelConverter
 }
 
 extension NotificationModelX on NotificationModel {
-  NotificationType get type {
-    if (labels.isNotEmpty) {
-      return notificationTypeFromStatus(labels.first.status);
-    }
-    return NotificationType.unknown;
-  }
+  NotificationType get type =>
+      labels.isNotEmpty ? notificationTypeFromStatus(labels.first.status) : NotificationType.unknown;
 
   String? get orderId => detail?['orderId'] as String?;
   String? get orderTechnicianId {
@@ -106,51 +122,56 @@ extension NotificationModelX on NotificationModel {
 
   String? get transactionId => detail?['transactionId'] as String?;
   String? get complaintId => detail?['complaintId'] as String?;
-
   String? get liveStreamUrl => detail?['liveStreamUrl'] as String?;
   String? get liveStreamPlatform => detail?['platform'] as String?;
 
-  Future<void> handleNavigation(BuildContext context) async {
+  Future<bool> handleNavigation(BuildContext context) async {
     final router = AutoRouter.of(context);
+
     switch (type) {
       case NotificationType.donHang:
       case NotificationType.xacNhanDonHang:
+      case NotificationType.huyDonHang:
       case NotificationType.lich:
       case NotificationType.muaCombo:
-        {
-          final id = orderId ?? orderTechnicianId;
-          if (id != null) {
-            router.push(OrderDetailRoute(id: id));
-          }
-          break;
+        final id = orderId ?? orderTechnicianId;
+        if (id != null) {
+          router.push(OrderDetailRoute(id: id));
+          return true;
         }
+        return false;
 
       case NotificationType.giaoDich:
-        {
-          if (transactionId != null) {
-            router.pushNamed(
-                '/histories-transaction?transactionId=$transactionId');
-          }
-          break;
+        if (transactionId != null) {
+          router.pushNamed('/histories-transaction?transactionId=$transactionId');
+          return true;
         }
+        return false;
 
       case NotificationType.khieuNai:
-        {
-          // TODO: điều hướng khi có màn khiếu nại
-          break;
+        if(complaintId != null) {
+          router.push(ComplainDetailRoute(id: complaintId!));
+          return true;
         }
+        return false;
 
+    // Live stream & Số may mắn (TODO)
       case NotificationType.truyenHinhTrucTiep:
-        {
-          // TODO: điều hướng khi có link trực tiếp (liveStreamUrl/platform)
-          break;
-        }
-      case NotificationType.trungThuongSoMayMan: {
-        // TODO: nếu có route LuckyNumber, điều hướng ở đây
-        break;
-      }
-      default:
-        break;
+      // if (liveStreamUrl != null) router.push(WebViewRoute(url: liveStreamUrl!));
+        return false;
+      case NotificationType.trungThuongSoMayMan:
+      // router.push(LuckyNumberRoute(...));
+        return false;
+
+      case NotificationType.tinNhan:
+      case NotificationType.suaChua:
+      case NotificationType.danhGia:
+      case NotificationType.xetDuyet:
+      case NotificationType.dangKyMoi:
+      case NotificationType.ctvKtvMoi:
+      case NotificationType.unknown:
+        return false;
     }
   }
 }
+

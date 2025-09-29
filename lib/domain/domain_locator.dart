@@ -717,4 +717,8 @@ void setupDomainLocator() {
     () => FavouriteUpdateUseCase(
         repository: dataLocator(), storage: dataLocator()),
   );
+
+  domainLocator.registerLazySingleton<UnReadNotificationUseCase>(
+        () => UnReadNotificationUseCase(repository: dataLocator()),
+  );
 }

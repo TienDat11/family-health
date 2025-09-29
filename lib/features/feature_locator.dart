@@ -565,6 +565,7 @@ void setupFeatureLocator() {
   featureLocator.registerFactory<NotificationBloc>(
     () => NotificationBloc(
       fetchNotificationUsecases: domainLocator(),
+      unReadNotificationUseCase: domainLocator(),
     ),
   );
 

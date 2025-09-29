@@ -13,11 +13,14 @@ part 'notification_state.dart';
 
 class NotificationBloc extends BaseBloc<NotificationEvent, NotificationState> {
   final FetchNotificationUsecases fetchNotificationUsecases;
+  final UnReadNotificationUseCase unReadNotificationUseCase;
 
   NotificationBloc({
     required this.fetchNotificationUsecases,
+    required this.unReadNotificationUseCase,
   }) : super(NotificationState.initialize()) {
     on<InitialNotificationEvent>(_onInitialNotification);
+    on<MarkAsReadNotificationEvent>(_onMarkAsReadNotification);
   }
 
   FutureOr<void> _onInitialNotification(
@@ -39,5 +42,44 @@ class NotificationBloc extends BaseBloc<NotificationEvent, NotificationState> {
       ));
     }
     LogUtils.methodOut();
+  }
+  FutureOr<void> _onMarkAsReadNotification(
+      MarkAsReadNotificationEvent event,
+      Emitter<NotificationState> emit,
+      ) async {
+    final resp = state.notifications;
+    if (resp == null) return;
+
+    final list = List<NotificationModel>.from(resp.data);
+
+    final idx = list.indexWhere((n) => n.id == event.notificationId);
+    if (idx < 0) return;
+
+    final current = list[idx];
+
+    if (current.isReaded == true) return;
+
+    final prev = current;
+    final updated = current.copyWith(isReaded: true);
+    list[idx] = updated;
+
+    emit(state.copyWith(
+      notifications: resp.copyWith(
+        data: list,
+      ),
+    ));
+
+    try {
+      unReadNotificationUseCase.setParams(event.notificationId);
+      await unReadNotificationUseCase.exec();
+    } catch (e) {
+      list[idx] = prev;
+      emit(state.copyWith(
+        errorMessage: e.toString(),
+        notifications: resp.copyWith(
+          data: list,
+        ),
+      ));
+    }
   }
 }

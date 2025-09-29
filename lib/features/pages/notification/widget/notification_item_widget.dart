@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/data/models/notification_model.dart';
+import 'package:glasses/features/pages/notification/bloc/notification_bloc.dart';
 import '../notification_extensions.dart';
 import 'package:glasses/features/techpages/notification/technician_notification_extensions.dart'
     as tech_ext;
@@ -24,30 +26,31 @@ class NotificationItemWidget extends StatelessWidget {
 
   String _getIconForStatus(StatusNotification status) {
     switch (status) {
-      case StatusNotification.NewSignUp:
-        return UISvgs.notificationSvg;
-      case StatusNotification.NewCtvKtv:
-        return UISvgs.notificationSvg;
-      case StatusNotification.Repair:
-        return UISvgs.notificationSvg;
-      case StatusNotification.Rating:
-        return UISvgs.notificationSvg;
-      case StatusNotification.Transaction:
-        return UISvgs.approvalSvg;
-      case StatusNotification.Order:
-        return UISvgs.confirmOrderSvg;
       case StatusNotification.Chat:
         return UISvgs.chatSvg;
-      case StatusNotification.Approval:
-        return UISvgs.approvalSvg;
-      case StatusNotification.Schedule:
-        return UISvgs.scheduleSvg;
+      case StatusNotification.Order:
+        return UISvgs.confirmOrderSvg;
       case StatusNotification.ConfirmOrder:
         return UISvgs.confirmOrderSvg;
+      case StatusNotification.CancelOrder:
+        return UISvgs.cancelSvg;
+      case StatusNotification.Schedule:
+        return UISvgs.scheduleSvg;
+      case StatusNotification.Transaction:
+        return UISvgs.approvalSvg;
+      case StatusNotification.Approval:
+        return UISvgs.approvalSvg;
       case StatusNotification.Complaint:
         return UISvgs.complaintSvg;
       case StatusNotification.BuyCombo:
         return UISvgs.confirmOrderSvg;
+      case StatusNotification.Repair:
+        return UISvgs.scheduleSvg; // chua co icon
+      case StatusNotification.Rating:
+        return UISvgs.scheduleSvg; // chua co icon
+      case StatusNotification.NewSignUp:
+      case StatusNotification.NewCtvKtv:
+        return UISvgs.notificationSvg;
       case StatusNotification.LiveStream:
         return UISvgs.playSvg;
       case StatusNotification.LuckyNumber:
@@ -74,15 +77,23 @@ class NotificationItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        if (notification.detail != null && notification.labels.isNotEmpty) {
-          final localStorage = featureLocator.get<StorageRepository>();
-          final role = localStorage.getProfileRole();
-          if (role == UserType.technician) {
-            notification.handleTechnicianNavigation(context);
-          } else {
-            notification.handleNavigation(context);
-          }
+      onTap: () async {
+        if (notification.detail == null || notification.labels.isEmpty) return;
+
+        final localStorage = featureLocator.get<StorageRepository>();
+        final role = localStorage.getProfileRole();
+
+        bool navigated = false;
+        if (role == UserType.technician) {
+          navigated = await notification.handleTechnicianNavigation(context);
+        } else {
+          navigated = await notification.handleNavigation(context);
+        }
+
+        if (navigated && !notification.isReaded) {
+          context.read<NotificationBloc>().add(
+            MarkAsReadNotificationEvent(notification.id),
+          );
         }
       },
       child: Container(
