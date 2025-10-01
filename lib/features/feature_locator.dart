@@ -663,6 +663,7 @@ void setupFeatureLocator() {
       fetchTechnician: domainLocator(),
       fetchRegistrationServices: domainLocator(),
       updateServiceRegistrationUseCase: domainLocator(),
+      removeServiceRegistrationUseCase: domainLocator(),
     ),
   );
 }
