@@ -6139,6 +6139,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Sử dụng ngay`
+  String get now {
+    return Intl.message(
+      'Sử dụng ngay',
+      name: 'now',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chỉnh sửa`
+  String get edit {
+    return Intl.message(
+      'Chỉnh sửa',
+      name: 'edit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Kỹ thuật viên thực hiện`
+  String get technicianImplemented {
+    return Intl.message(
+      'Kỹ thuật viên thực hiện',
+      name: 'technicianImplemented',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

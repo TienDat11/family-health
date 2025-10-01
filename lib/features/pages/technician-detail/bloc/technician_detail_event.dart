@@ -12,12 +12,4 @@ class OnPackageSelectedEvent extends TechnicianDetailEvent {
   OnPackageSelectedEvent({required this.id});
 }
 
-class ToggleExpandedEvent extends TechnicianDetailEvent {
-  final bool isExpanded;
-
-  ToggleExpandedEvent(this.isExpanded);
-}
-
-class ToggleFavoriteEvent extends TechnicianDetailEvent {
-}
-
+class ToggleFavoriteEvent extends TechnicianDetailEvent {}

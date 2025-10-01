@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_swipe_action_cell/core/cell.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -281,18 +282,18 @@ class UiCartPackageServiceItem extends StatelessWidget {
       padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (_, idx) {
-        final TechnicianEntity technician = option.technicians!.elementAt(idx);
+        final ExpertiseTechnicianDistanceEntity technician = option.technicians!.elementAt(idx);
         return Row(
           children: [
             BorderImage.network(
-              url: technician.thumbnail,
+              url: technician.technician.thumbnail,
               borderRadius: UISizes.square.r2,
               widthImage: UISizes.square.r16,
               heightImage: UISizes.square.r16,
             ),
             SizedBox(width: UISizes.width.w8),
             UIText(
-              title: technician.name,
+              title: technician.technician.name,
               titleColor: UIColors.title,
               titleSize: UISizes.font.sp12,
               fontWeight: FontWeight.w500,

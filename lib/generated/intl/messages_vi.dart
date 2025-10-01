@@ -433,6 +433,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Tải xuống mã QR"),
         "duplicateTransaction":
             MessageLookupByLibrary.simpleMessage("Giao dịch trùng lặp"),
+        "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "emailNotFound":
             MessageLookupByLibrary.simpleMessage("Không tìm thấy Email"),
@@ -646,6 +647,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Không đăng ảnh hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc."),
         "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
+        "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
         "numOfItems": m11,
         "numOfItemsUsed": m12,
         "numOfMinutes": m13,
@@ -1011,6 +1013,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "technician": MessageLookupByLibrary.simpleMessage("Kỹ thuật viên"),
         "technicianDetails":
             MessageLookupByLibrary.simpleMessage("Chi tiết kỹ thuật viên"),
+        "technicianImplemented":
+            MessageLookupByLibrary.simpleMessage("Kỹ thuật viên thực hiện"),
         "technicianInProgressed": MessageLookupByLibrary.simpleMessage(
             "Kỹ thuật viên đang thực hiện"),
         "technicianNotSelected":

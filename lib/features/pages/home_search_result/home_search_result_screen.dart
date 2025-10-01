@@ -11,6 +11,7 @@ import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/pages/home_search_result/bloc/home_search_result_bloc.dart';
+import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
 
 @RoutePage()
 class HomeSearchResultScreen extends StatefulWidget {
@@ -37,27 +38,34 @@ class _HomeSearchResultScreenState extends State<HomeSearchResultScreen> {
       body: BlocBuilder<HomeSearchResultBloc, HomeSearchResultState>(
         bloc: bloc,
         builder: (context, state) {
-          return Wrap(
-            runSpacing: UISizes.height.h16,
-            children: [
-              UISearchInput(
-                padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-                initialText: state.searchQuery,
-                onChanged: (text) => bloc.add(SearchCombosEvent(text)),
-                onSubmitted: (text) => bloc.add(SearchCombosEvent(text)),
-              ),
-              SizedBox(height: UISizes.height.h16),
-              BlocSelector<HomeSearchResultBloc, HomeSearchResultState, List<ComboListEntity>>(
-                selector: (state) => state.combos,
-                builder: (context, combos) {
-                  return HomePackageList(
-                    combos: combos,
-                    onClicked: openComboDetail,
-                    isInitialLoading: state.isInitialLoading,
-                  );
-                },
-              ),
-            ],
+          return FlexibleScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                UISearchInput(
+                  padding: EdgeInsets.only(
+                    top: UISizes.height.h12,
+                    left: UISizes.width.w16,
+                    right: UISizes.width.w16,
+                  ),
+                  initialText: state.searchQuery,
+                  onChanged: (text) => bloc.add(SearchCombosEvent(text)),
+                  onSubmitted: (text) => bloc.add(SearchCombosEvent(text)),
+                ),
+                SizedBox(height: UISizes.height.h16),
+                BlocSelector<HomeSearchResultBloc, HomeSearchResultState,
+                    List<ComboListEntity>>(
+                  selector: (state) => state.combos,
+                  builder: (context, combos) {
+                    return HomePackageList(
+                      combos: combos,
+                      onClicked: openComboDetail,
+                      isInitialLoading: state.isInitialLoading,
+                    );
+                  },
+                ),
+              ],
+            ),
           );
         },
       ),

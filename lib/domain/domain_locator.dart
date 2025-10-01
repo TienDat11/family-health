@@ -720,13 +720,16 @@ void setupDomainLocator() {
   );
 
   domainLocator.registerLazySingleton<UnReadNotificationUseCase>(
-        () => UnReadNotificationUseCase(repository: dataLocator()),
+    () => UnReadNotificationUseCase(repository: dataLocator()),
   );
-  
+
   domainLocator.registerLazySingleton<ForwardGeocodeAddressUseCase>(
     () => ForwardGeocodeAddressUseCase(),
   );
   domainLocator.registerLazySingleton<GetCommissionLayersUseCase>(
     () => GetCommissionLayersUseCase(repository: dataLocator()),
+  );
+  domainLocator.registerLazySingleton<CheckTechnicianAvailabilityUseCase>(
+    () => CheckTechnicianAvailabilityUseCase(repo: dataLocator()),
   );
 }

@@ -1,4 +1,5 @@
 import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 
 enum CartType {
   combo("combo"),
@@ -16,7 +17,6 @@ class CartEntity {
   final CartType type;
   List<CartItemEntity> items;
   List<SurchargeEntity> surcharges;
-  // combo
   final int usageTime;
 
   CartEntity({
@@ -73,9 +73,7 @@ class CartItemEntity {
   final String id;
   final String? thumbnail;
   final String title;
-  // package
   List<CartItemOptionEntity> selectedOptions;
-  // combo
   int price;
   int discount;
   int numberUse;
@@ -111,7 +109,9 @@ class CartItemOptionEntity {
   String? time;
   int timeSurcharge;
   int distanceSurcharge;
-  List<TechnicianEntity>? technicians;
+
+  List<ExpertiseTechnicianDistanceEntity>? technicians;
+
   bool isSelected;
 
   bool get isEnabled {
@@ -146,7 +146,9 @@ class CartItemOptionEntity {
       time: time,
       timeSurcharge: timeSurcharge,
       distanceSurcharge: distanceSurcharge,
-      technicians: technicians,
+      technicians: technicians == null
+          ? null
+          : List<ExpertiseTechnicianDistanceEntity>.from(technicians!),
     );
   }
 

@@ -1,12 +1,12 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:glasses/domain/entities/banner_entity.dart';
 import 'package:glasses/domain/entities/combo_list_entity.dart';
 import 'package:glasses/domain/entities/service_list_entity.dart';
+
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
@@ -14,11 +14,13 @@ import 'package:glasses/features/pages/home/widgets/banner_slider.dart';
 import 'package:glasses/features/pages/home/widgets/home_nearby_technician_list.dart';
 import 'package:glasses/features/pages/home/widgets/home_package_list.dart';
 import 'package:glasses/features/pages/home/widgets/home_service_list.dart';
+import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
+
 
 mixin HomeScreenInterface {
   void openCartScreen();
@@ -38,11 +40,14 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
   late HomeBloc _bloc;
+  late AddressCreatedBloc _addressCreatedBloc;
 
   @override
   void initState() {
-    _bloc = featureLocator.get<HomeBloc>();
     super.initState();
+    _bloc = featureLocator.get<HomeBloc>();
+    _addressCreatedBloc = featureLocator.get<AddressCreatedBloc>();
+
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _bloc.add(OnInitialize());
       _bloc.add(FetchDefaultAddressEvent());
@@ -51,47 +56,50 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
 
   @override
   Widget build(BuildContext context) {
-    return BaseView.bloc(
-      bloc: _bloc,
-      header: BlocConsumer<HomeBloc, HomeState>(
-        listener: (context, state) => state.isInitialLoading,
-        builder: (_, state) {
-          return CommonHeader<HomeBloc>(
-            profile: state.profile,
-            accumulate: state.accumulate,
-            onOpenCart: openCartScreen,
-            onOpenNotification: openNotificationScreen,
-          );
-        },
-      ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          BlocBuilder<HomeBloc, HomeState>(
-            builder: (context, state) {
-              return Expanded(
-                child: RefreshIndicator(
-                  onRefresh: () async {
-                    context.read<HomeBloc>().add(OnInitialize());
-                    context.read<HomeBloc>().add(FetchDefaultAddressEvent());
-                  },
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: EdgeInsets.only(
-                      bottom: UISizes.height.h16,
-                      top: UISizes.height.h8,
-                    ),
-                    child: _buildBody(
-                      isInitialLoading: state.isInitialLoading,
-                      packages: state.packages,
-                      packageFavoriteStatus: state.packageFavoriteStatus,
+    return BlocProvider<AddressCreatedBloc>.value(
+      value: _addressCreatedBloc,
+      child: BaseView.bloc(
+        bloc: _bloc,
+        header: BlocConsumer<HomeBloc, HomeState>(
+          listener: (context, state) => state.isInitialLoading,
+          builder: (_, state) {
+            return CommonHeader<HomeBloc>(
+              profile: state.profile,
+              accumulate: state.accumulate,
+              onOpenCart: openCartScreen,
+              onOpenNotification: openNotificationScreen,
+            );
+          },
+        ),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            BlocBuilder<HomeBloc, HomeState>(
+              builder: (context, state) {
+                return Expanded(
+                  child: RefreshIndicator(
+                    onRefresh: () async {
+                      context.read<HomeBloc>().add(OnInitialize());
+                      context.read<HomeBloc>().add(FetchDefaultAddressEvent());
+                    },
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: EdgeInsets.only(
+                        bottom: UISizes.height.h16,
+                        top: UISizes.height.h8,
+                      ),
+                      child: _buildBody(
+                        isInitialLoading: state.isInitialLoading,
+                        packages: state.packages,
+                        packageFavoriteStatus: state.packageFavoriteStatus,
+                      ),
                     ),
                   ),
-                ),
-              );
-            },
-          ),
-        ],
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

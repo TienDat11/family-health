@@ -927,4 +927,7 @@ extension AppTexts on BuildContext {
   String get turningOff => S.of(this).turningOff;
   String get turnOffReceiveTour => S.of(this).turnOffReceiveTour;
   String get referralBonusTechnicianByLevel => S.of(this).referralBonusTechnicianByLevel;
+  String get now => S.of(this).now;
+  String get edit => S.of(this).edit;
+  String get technicianImplemented => S.of(this).technicianImplemented;
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,85 +15,122 @@ import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/data/models/technician_service_type_model.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/enums/favorite_type.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
+import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'technician_detail_event.dart';
 part 'technician_detail_state.dart';
 
-class TechnicianDetailBloc
-    extends BaseBloc<TechnicianDetailEvent, TechnicianDetailState> {
+class TechnicianDetailBloc extends BaseBloc<TechnicianDetailEvent, TechnicianDetailState> {
   final FetchTechnicianUseCase fetchTechnician;
   final TechnicianFavouriteSaveUsecase technicianFavouriteSave;
   final CheckFavouriteTechnicianUseCase checkFavouriteTechnician;
   final FavouriteUpdateUseCase favouriteUpdateUseCase;
+
+  final GetTechnicianListWithDistanceUseCase fetchTechniciansWithDistance;
+  final FetchPaymentAddressUseCase fetchPaymentAddresses;
+  final ForwardGeocodeAddressUseCase forwardGeocodeAddress;
 
   TechnicianDetailBloc({
     required this.fetchTechnician,
     required this.technicianFavouriteSave,
     required this.checkFavouriteTechnician,
     required this.favouriteUpdateUseCase,
+    required this.fetchTechniciansWithDistance,
+    required this.fetchPaymentAddresses,
+    required this.forwardGeocodeAddress,
   }) : super(TechnicianDetailState.initial()) {
     on<InitialStaffDetailEvent>(_onInitialStaffDetail);
     on<OnPackageSelectedEvent>(_onPackageSelectedEvent);
     on<ToggleFavoriteEvent>(_onToggleFavorite);
   }
 
-  List<ServiceEntity> covertToPackages({
-    required List<TechnicianServiceTypeModel> services,
-  }) {
+  List<ServiceEntity> _convertToPackages({required List<TechnicianServiceTypeModel> src}) {
     final results = <ServiceEntity>[];
-    for (final e in services) {
-      if (e.package != null) {
-        results.add(e.package!.toEntity());
-      }
+    for (final e in src) {
+      final pkg = e.package?.toEntity();
+      if (pkg == null) continue;
+      final i = results.indexWhere((x) => (x.id).trim() == (pkg.id).trim());
+      if (i == -1) results.add(pkg);
     }
     return results;
   }
 
-  List<PackageServiceEntity> covertToServices({
-    required List<TechnicianServiceTypeModel> services,
-  }) {
-    final results = <PackageServiceEntity>[];
-    for (final e in services) {
-      final idx = results.indexWhere((item) => item.id == e.service?.id);
-      if (idx == -1) {
-        final service = e.service?.toEntity();
-        if (service != null) {
-          if (e.comboPackage != null) {
-            service.options.add(e.comboPackage!.toEntity());
-          }
-          results.add(service);
-        }
-      } else {
-        final service = results.elementAt(idx);
-        if (e.comboPackage != null) {
-          service.options.add(e.comboPackage!.toEntity());
-        }
-      }
+  ({List<PackageServiceEntity> services, Map<String, String> map}) _convertToServices({required List<TechnicianServiceTypeModel> src}) {
+    final byServiceId = <String, PackageServiceEntity>{};
+    final map = <String, String>{};
+    for (final e in src) {
+      final sModel = e.service;
+      final stModel = e.comboPackage;
+      final pModel = e.package;
+      if (sModel == null || stModel == null || pModel == null) continue;
+
+      final serviceId = (sModel.id ?? '').trim();
+      final packageId = (pModel.id ?? '').trim();
+      if (serviceId.isEmpty || packageId.isEmpty) continue;
+
+      final existed = byServiceId[serviceId];
+      final holder = existed ?? sModel.toEntity();
+
+      final opt = stModel.toEntity();
+      final has = holder.options.any((o) => o.id.trim() == opt.id.trim());
+      if (!has) holder.options.add(opt);
+
+      byServiceId[serviceId] = holder;
+      map[serviceId] = packageId;
     }
-    return results;
+    return (services: byServiceId.values.toList(), map: map);
   }
 
-  Future<void> _onInitialStaffDetail(
-    InitialStaffDetailEvent event,
-    Emitter<TechnicianDetailState> emit,
-  ) async {
+  Future<void> _onInitialStaffDetail(InitialStaffDetailEvent event, Emitter<TechnicianDetailState> emit) async {
     try {
       fetchTechnician.setParams(event.id);
       final model = await fetchTechnician.exec();
+
       final technician = model.technician.model?.toListEntity();
-      final services =
-          covertToServices(services: model.technicianServices ?? []);
-      final packages =
-          covertToPackages(services: model.technicianServices ?? []);
+      final converted = _convertToServices(src: model.technicianServices ?? []);
+      final services = converted.services;
+      final packages = _convertToPackages(src: model.technicianServices ?? []);
+      final map = converted.map;
 
       checkFavouriteTechnician.setParams(event.id);
       final checkResult = await checkFavouriteTechnician.exec();
+
+      List<ExpertiseTechnicianDistanceEntity> techniciansDistance = [];
+      double? curLat;
+      double? curLon;
+
+      try {
+        final addresses = await fetchPaymentAddresses.exec();
+        if (addresses.isNotEmpty) {
+          final a = addresses.last;
+          final text = (a.address?.trim().isNotEmpty == true)
+              ? a.address!.trim()
+              : [
+            if ((a.street ?? '').trim().isNotEmpty) a.street!.trim(),
+            if ((a.ward ?? '').trim().isNotEmpty) a.ward!.trim(),
+            if ((a.district ?? '').trim().isNotEmpty) a.district!.trim(),
+            if ((a.province ?? '').trim().isNotEmpty) a.province!.trim(),
+          ].where((e) => e.isNotEmpty).join(', ');
+          if (text.isNotEmpty) {
+            final geo = await forwardGeocodeAddress.exec(text);
+            curLat = geo?.latitude;
+            curLon = geo?.longitude;
+          }
+        }
+        techniciansDistance = await fetchTechniciansWithDistance.exec(
+          currentLat: curLat,
+          currentLon: curLon,
+        );
+      } catch (e) {
+        LogUtils.e('[TechDetail/Init/Distance] ${e.toString()}');
+      }
 
       emit(state.copyWith(
         technician: technician,
@@ -100,32 +138,32 @@ class TechnicianDetailBloc
         isInitialLoading: false,
         services: services,
         packages: packages,
+        serviceToPackageId: map,
         isFavorite: checkResult.favourites?.isFavourite ?? false,
         isFavoritedInBackend: checkResult.isFavourite,
         favouriteId: checkResult.favourites?.id,
+        techniciansDistance: techniciansDistance,
+        currentLat: curLat,
+        currentLon: curLon,
       ));
     } catch (e) {
       emit(state.copyWith(isInitialLoading: false));
-      LogUtils.e(e.toString());
+      LogUtils.e('[TechDetail/Init][Error] ${e.toString()}');
     }
   }
 
-  Future<void> _onPackageSelectedEvent(
-    OnPackageSelectedEvent event,
-    Emitter<TechnicianDetailState> emit,
-  ) async {
-    final selected = List<PackageServiceEntity>.from(state.selectedPackages);
-    final packages = List<PackageServiceEntity>.from(state.services);
-    if (!selected.map((e) => e.id).contains(event.id)) {
-      selected.add(packages.firstWhere((e) => e.id == event.id));
-    } else {
-      selected.removeWhere((e) => e.id == event.id);
+  Future<void> _onPackageSelectedEvent(OnPackageSelectedEvent event, Emitter<TechnicianDetailState> emit) async {
+    final list = List<PackageServiceEntity>.from(state.services);
+    final i = list.indexWhere((e) => e.id.trim() == event.id.trim());
+    if (i < 0) {
+      LogUtils.d('[TechDetail/Select] not_found serviceId=${event.id}');
+      return;
     }
+    final selected = [list[i]];
     emit(state.copyWith(selectedPackages: selected));
   }
 
-  Future<void> _onToggleFavorite(
-      ToggleFavoriteEvent event, Emitter<TechnicianDetailState> emit) async {
+  Future<void> _onToggleFavorite(ToggleFavoriteEvent event, Emitter<TechnicianDetailState> emit) async {
     try {
       final id = state.expertiseId;
       if (id == null || id.isEmpty) return;
@@ -140,8 +178,7 @@ class TechnicianDetailBloc
         ));
         await favouriteUpdateUseCase.exec();
         emit(state.copyWith(isFavorite: next));
-        FavoriteEventBus.I.fire(
-            type: FavouriteType.technician, targetId: id, isFavorite: next);
+        FavoriteEventBus.I.fire(type: FavouriteType.technician, targetId: id, isFavorite: next);
         return;
       }
 
@@ -156,10 +193,9 @@ class TechnicianDetailBloc
         isFavoritedInBackend: true,
         favouriteId: checked.favourites?.id,
       ));
-      FavoriteEventBus.I
-          .fire(type: FavouriteType.technician, targetId: id, isFavorite: true);
+      FavoriteEventBus.I.fire(type: FavouriteType.technician, targetId: id, isFavorite: true);
     } catch (e) {
-      LogUtils.e("msg: ${e.toString()}");
+      LogUtils.e('[TechDetail/Fav][Error] ${e.toString()}');
     }
   }
 }

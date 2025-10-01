@@ -85,3 +85,24 @@ String buildValueLabel(UserType role, num value) {
   final intVal = value % 1 == 0 ? value.toInt() : value;
   return '${f.format(intVal)} VNĐ';
 }
+
+double? parseDistanceKm(String? distanceString) {
+  if (distanceString == null) return null;
+  final s = distanceString.trim();
+  if (s.isEmpty || s == 'Không xác định') return null;
+  final m = RegExp(r'^\s*([0-9]+(?:[.,][0-9]+)?)').firstMatch(s);
+  if (m == null) return null;
+  final raw = m.group(1)!.replaceAll(',', '.');
+  return double.tryParse(raw);
+}
+
+String? extractDistanceString(dynamic e) {
+  try {
+    if (e.distanceString is String) return e.distanceString as String;
+    final tech = (e.technician);
+    if (tech != null && tech.distanceString is String) {
+      return tech.distanceString as String;
+    }
+  } catch (_) {}
+  return null;
+}

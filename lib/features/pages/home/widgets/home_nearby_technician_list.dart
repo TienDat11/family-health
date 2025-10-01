@@ -62,20 +62,6 @@ class HomeNearbyTechnicianList extends StatelessWidget {
                       fontStyle: FontStyle.italic,
                     ),
                   ),
-                  SizedBox(width: UISizes.width.w8),
-                  GestureDetector(
-                    onTap: () {
-                      final text = addressText ?? '';
-                      context.read<HomeBloc>().add(UpdateCurrentAddressEvent(
-                            fullAddressText: text,
-                            setAsDefault: false,
-                            lat: currentLat,
-                            lon: currentLon,
-                          ));
-                    },
-                    child:
-                        Icon(Icons.refresh, size: 30, color: UIColors.primary),
-                  ),
                   SizedBox(width: UISizes.width.w12),
                   GestureDetector(
                     onTap: onAddressChanged,

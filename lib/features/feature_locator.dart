@@ -111,6 +111,9 @@ void setupFeatureLocator() {
       technicianFavouriteSave: domainLocator(),
       checkFavouriteTechnician: domainLocator(),
       favouriteUpdateUseCase: domainLocator(),
+      forwardGeocodeAddress: domainLocator(),
+      fetchTechniciansWithDistance: domainLocator(),
+      fetchPaymentAddresses: domainLocator(),
     );
   });
 
@@ -353,7 +356,7 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<PaymentBloc>(() {
     return PaymentBloc(
-      fetchDefaultAddress: domainLocator(),
+      fetchPaymentAddresses: domainLocator(),
       fetchCart: domainLocator(),
       postCheckout: domainLocator(),
       localStorage: dataLocator(),
@@ -364,6 +367,7 @@ void setupFeatureLocator() {
       getLuckyWheelItems: domainLocator(),
       getLuckyNumberUseCase: domainLocator(),
       fetchPackageItem: domainLocator(),
+      forwardGeocodeAddress: domainLocator(),
     );
   });
 
@@ -380,6 +384,9 @@ void setupFeatureLocator() {
     () => CartServiceItemEditBloc(
       fetchPackageService: domainLocator(),
       fetchTechnicians: domainLocator(),
+      forwardGeocodeAddress: domainLocator(),
+      fetchPaymentAddresses: domainLocator(),
+      checkTechAvailability: domainLocator(),
     ),
   );
 

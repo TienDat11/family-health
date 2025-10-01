@@ -35,7 +35,6 @@ class _ExpertiseTechnicianListScreenState
   void initState() {
     _bloc = featureLocator.get<ExpertiseTechnicianListBloc>();
     try {
-      // Nếu dùng get_it:
       if (featureLocator.isRegistered<HomeBloc>()) {
         _homeBloc = featureLocator.get<HomeBloc>();
       }
@@ -44,7 +43,12 @@ class _ExpertiseTechnicianListScreenState
     }
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(InitialExpertiseTechnicianListEvent());
+      final hs = _homeBloc?.state;
+      _bloc.add(InitialExpertiseTechnicianListEvent(
+        initialLat: hs?.currentLat,
+        initialLon: hs?.currentLon,
+        initialAddress: hs?.currentAddressText ?? hs?.defaultAddress?.address,
+      ));
     });
   }
 
@@ -84,7 +88,7 @@ class _ExpertiseTechnicianListScreenState
             BlocSelector<HomeBloc, HomeState, String?>(
               bloc: _homeBloc,
               selector: (state) =>
-              state.currentAddressText ?? state.defaultAddress?.address,
+                  state.currentAddressText ?? state.defaultAddress?.address,
               builder: (_, addressText) {
                 if (addressText == null) {
                   return SizedBox(height: UISizes.height.h16);
@@ -95,27 +99,29 @@ class _ExpertiseTechnicianListScreenState
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      UIText(
-                        title: addressText,
-                        titleColor: UIColors.title,
-                        titleSize: UISizes.font.sp12,
-                        fontStyle: FontStyle.italic,
-                      ),
-                      SizedBox(width: UISizes.width.w12),
-                      GestureDetector(
-                        onTap: () {},
-                        child: SizedBox(
-                          width: UISizes.square.r16,
-                          height: UISizes.square.r16,
-                          child: SvgPicture.asset(
-                            UISvgs.editSvg,
-                            colorFilter: ColorFilter.mode(
-                              UIColors.primary,
-                              BlendMode.srcIn,
-                            ),
-                          ),
+                      Expanded(
+                        child: UIText(
+                          title: addressText,
+                          titleColor: UIColors.title,
+                          titleSize: UISizes.font.sp12,
+                          fontStyle: FontStyle.italic,
                         ),
                       ),
+                      // SizedBox(width: UISizes.width.w12),
+                      // GestureDetector(
+                      //   onTap: () {},
+                      //   child: SizedBox(
+                      //     width: UISizes.square.r16,
+                      //     height: UISizes.square.r16,
+                      //     child: SvgPicture.asset(
+                      //       UISvgs.editSvg,
+                      //       colorFilter: ColorFilter.mode(
+                      //         UIColors.primary,
+                      //         BlendMode.srcIn,
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
                     ],
                   ),
                 );

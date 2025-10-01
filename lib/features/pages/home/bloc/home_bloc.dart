@@ -45,7 +45,8 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final StatelessCheckFavouriteTechnicianUseCase
       statelessCheckFavouriteTechnicianUseCase;
 
-  final GetDefaultAddressUseCase getDefaultAddress;
+  final FetchPaymentAddressUseCase getDefaultAddress;
+
   final FetchFavouriteUserUseCase fetchFavouriteUserUseCase;
   final FetchFavouriteTechnicianUseCase fetchFavouriteTechnicianUseCase;
   final ForwardGeocodeAddressUseCase forwardGeocodeAddress;
@@ -80,6 +81,12 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
     });
   }
 
+  AddressEntity? _pickDefaultFromList(List<AddressEntity>? list) {
+    if (list == null || list.isEmpty) return null;
+    final idx = list.lastIndexWhere((e) => e.isDefault);
+    return idx >= 0 ? list[idx] : list.last;
+  }
+
   Future<void> _onInitialize(
       OnInitialize event, Emitter<HomeState> emit) async {
     try {
@@ -112,11 +119,12 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         profile = await fetchProfile.exec();
         fetchReferralCode.setParams(profile.id);
         accumulate = await fetchReferralCode.exec();
-        defaultAddress = await getDefaultAddress.exec();
+
+        final addrList = await getDefaultAddress.exec();
+        defaultAddress = _pickDefaultFromList(addrList);
         currentAddressText = defaultAddress?.address;
 
-        if ((currentLat == null || currentLon == null) &&
-            (currentAddressText?.isNotEmpty ?? false)) {
+        if ((currentAddressText?.isNotEmpty ?? false)) {
           LogUtils.d('ForwardGeocode:init:addr="$currentAddressText"');
           final geo = await forwardGeocodeAddress.exec(currentAddressText!);
           currentLat = geo?.latitude;
@@ -174,7 +182,8 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       AddressEntity? defaultAddress;
       if (!storageRepository.getAccessToken().isNullOrEmpty) {
         profile = await fetchProfile.exec();
-        defaultAddress = await getDefaultAddress.exec();
+        final addrList = await getDefaultAddress.exec();
+        defaultAddress = _pickDefaultFromList(addrList);
       }
       emit(state.copyWith(
         profile: profile,
@@ -220,7 +229,8 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   Future<void> _onFetchDefaultAddress(
       FetchDefaultAddressEvent event, Emitter<HomeState> emit) async {
     try {
-      final defaultAddress = await getDefaultAddress.exec();
+      final addrList = await getDefaultAddress.exec();
+      final defaultAddress = _pickDefaultFromList(addrList);
       emit(state.copyWith(defaultAddress: defaultAddress));
     } catch (e) {
       LogUtils.e('FetchDefaultAddressEvent error: $e');
@@ -277,18 +287,14 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       emit(state.copyWith(isInitialLoading: true));
 
       final parts = <String>[];
-      if ((event.street ?? '').trim().isNotEmpty) {
+      if ((event.street ?? '').trim().isNotEmpty)
         parts.add((event.street ?? '').trim());
-      }
-      if ((event.ward ?? '').trim().isNotEmpty) {
+      if ((event.ward ?? '').trim().isNotEmpty)
         parts.add((event.ward ?? '').trim());
-      }
-      if ((event.district ?? '').trim().isNotEmpty) {
+      if ((event.district ?? '').trim().isNotEmpty)
         parts.add((event.district ?? '').trim());
-      }
-      if ((event.province ?? '').trim().isNotEmpty) {
+      if ((event.province ?? '').trim().isNotEmpty)
         parts.add((event.province ?? '').trim());
-      }
       final fullText =
           parts.isEmpty ? (event.fullAddressText ?? '') : parts.join(', ');
 
@@ -296,21 +302,20 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
       double? lon = event.lon;
 
       final oldText = (state.currentAddressText ?? '').trim().toLowerCase();
-      final newText = (fullText ?? '').trim().toLowerCase();
+      final newText = fullText.trim().toLowerCase();
       final addressChanged = newText.isNotEmpty && newText != oldText;
       final nearlySameAsOld = _nearlyEqual(lat, state.currentLat) &&
           _nearlyEqual(lon, state.currentLon);
 
-      LogUtils.d('UpdateAddr:prevText="$oldText" newText="$newText" '
-          'prevLat=${state.currentLat} prevLon=${state.currentLon} '
-          'eventLat=$lat eventLon=$lon');
+      LogUtils.d(
+          'UpdateAddr:prevText="$oldText" newText="$newText" prevLat=${state.currentLat} prevLon=${state.currentLon} eventLat=$lat eventLon=$lon');
 
       final shouldForward = (addressChanged && newText.isNotEmpty) ||
           (lat == null || lon == null) ||
           nearlySameAsOld;
 
-      LogUtils.d('ForwardGeocode:shouldForward=$shouldForward '
-          '[addressChanged=$addressChanged, latNull=${lat == null}, lonNull=${lon == null}, nearlySame=$nearlySameAsOld]');
+      LogUtils.d(
+          'ForwardGeocode:shouldForward=$shouldForward [addressChanged=$addressChanged, latNull=${lat == null}, lonNull=${lon == null}, nearlySame=$nearlySameAsOld]');
 
       if (shouldForward && newText.isNotEmpty) {
         LogUtils.d('ForwardGeocode:update:addr="$fullText"');

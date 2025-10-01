@@ -665,5 +665,8 @@
   "turnOnReceiveTour": "Bật Nhận tour",
   "turningOff": "Đang tắt...",
   "turnOffReceiveTour": "Tắt Nhận tour",
-  "referralBonusTechnicianByLevel": "Hoa hồng giới thiệu kỹ thuật viên theo cấp"
+  "referralBonusTechnicianByLevel": "Hoa hồng giới thiệu kỹ thuật viên theo cấp",
+  "now": "Sử dụng ngay",
+  "edit": "Chỉnh sửa",
+  "technicianImplemented": "Kỹ thuật viên thực hiện"
 }

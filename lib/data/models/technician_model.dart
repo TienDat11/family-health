@@ -35,6 +35,8 @@ class TechnicianModel with _$TechnicianModel {
     @JsonKey(name: 'updatedAt') required String? updatedAt,
     @JsonKey(name: 'listTechnicianImage')
     required List<UserImageModel>? technicianImages,
+    @JsonKey(name: 'latitude') required double latitude,
+    @JsonKey(name: 'longitude') required double longitude,
   }) = _TechnicianModel;
 
   factory TechnicianModel.fromJson(Map<String, dynamic> json) =>
@@ -69,6 +71,8 @@ extension TechnicianModelExtension on TechnicianModel {
       images: (technicianImages ?? [])
           .map((e) => _getTechnicianImageUrl(e))
           .toList(),
+      latitude: latitude,
+      longitude: longitude,
     );
   }
 }
