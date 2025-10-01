@@ -184,6 +184,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerLazySingleton<RemoveServiceRegistrationUseCase>(() {
+    return RemoveServiceRegistrationUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerLazySingleton<FetchComboDetailUseCase>(() {
     return FetchComboDetailUseCase(
       repository: dataLocator(),

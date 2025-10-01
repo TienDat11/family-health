@@ -165,3 +165,22 @@ class UpdateServiceRegistrationUseCase
     this.params = params;
   }
 }
+
+class RemoveServiceRegistrationUseCase extends UseCaseParams<void, String> {
+  final ServiceRepository repository;
+  RemoveServiceRegistrationUseCase({required this.repository});
+
+  @override
+  Future<void> exec() {
+    return repository.removeRegistrationServiceList(
+      serviceTypeTechnicianId: params,
+    );
+  }
+
+  late String params;
+
+  @override
+  void setParams(String params) {
+    this.params = params;
+  }
+}

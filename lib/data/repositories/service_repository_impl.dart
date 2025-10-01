@@ -92,4 +92,13 @@ class ServiceRepositoryImpl extends ServiceRepository {
       data: params.toJson(),
     );
   }
+
+  @override
+  Future removeRegistrationServiceList({
+    required String serviceTypeTechnicianId,
+  }) {
+    return client.patch(
+      '${ApiEndpoints.technicians}/get-out/$serviceTypeTechnicianId',
+    );
+  }
 }

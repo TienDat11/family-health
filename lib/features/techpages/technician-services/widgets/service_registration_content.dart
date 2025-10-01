@@ -135,6 +135,7 @@ class ServiceRegistrationContent extends StatelessWidget {
                 child: Column(
                   children: [
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         UICheckboxButton(
                           isSelected: ids.contains(entity.id),
@@ -151,11 +152,13 @@ class ServiceRegistrationContent extends StatelessWidget {
                           },
                         ),
                         SizedBox(width: UISizes.width.w8),
-                        UIText(
-                          title: entity.title.toUpperCase(),
-                          fontWeight: FontWeight.w600,
-                          titleSize: UISizes.font.sp14,
-                          titleColor: UIColors.text,
+                        Expanded(
+                          child: UIText(
+                            title: entity.title.toUpperCase(),
+                            fontWeight: FontWeight.w600,
+                            titleSize: UISizes.font.sp14,
+                            titleColor: UIColors.text,
+                          ),
                         ),
                       ],
                     ),

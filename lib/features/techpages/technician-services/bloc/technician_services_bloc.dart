@@ -24,11 +24,13 @@ class TechnicianServicesBloc
     extends BaseBloc<TechnicianServicesEvent, TechnicianServicesState> {
   final FetchServiceRegistrationUseCase fetchRegistrationServices;
   final UpdateServiceRegistrationUseCase updateServiceRegistrationUseCase;
+  final RemoveServiceRegistrationUseCase removeServiceRegistrationUseCase;
   final FetchTechnicianUseCase fetchTechnician;
 
   TechnicianServicesBloc({
     required this.fetchRegistrationServices,
     required this.updateServiceRegistrationUseCase,
+    required this.removeServiceRegistrationUseCase,
     required this.fetchTechnician,
   }) : super(TechnicianServicesState.initialize()) {
     on<InitialServiceRegistrationEvent>(_onInitialServiceRegistration);
@@ -52,6 +54,7 @@ class TechnicianServicesBloc
       emit(state.copyWith(
         isInitialLoading: false,
         entities: results.items.map((e) => e.toEntity()).toList(),
+        beforeIds: model.technicianServices ?? [],
       ));
 
       for (TechnicianServiceTypeModel technicianService
@@ -145,9 +148,14 @@ class TechnicianServicesBloc
     try {
       emit(state.copyWith(isLoading: true));
       List<RegistrationServiceItemParams> items = [];
+      final beforePackageIds = state.beforeIds
+          .map((e) => e.comboPackage?.id)
+          .whereType<String>()
+          .toList();
       for (var e in state.entities) {
         for (var o in e.options) {
-          if (state.selectedIds.contains(o.id)) {
+          if (state.selectedIds.contains(o.id) &&
+              !beforePackageIds.contains(o.id)) {
             items.add(RegistrationServiceItemParams(
               serviceId: e.id,
               serviceTypeComboPackageId: o.id,
@@ -164,7 +172,23 @@ class TechnicianServicesBloc
         items: items,
       ));
 
+      final removedRecordIds = state.beforeIds
+          .where((e) {
+            return e.comboPackage != null &&
+                !state.selectedIds.contains(e.comboPackage!.id);
+          })
+          .map((e) => e.id) // record id in DB
+          .toList();
+
+      await Future.wait([
+        ...removedRecordIds.map((id) {
+          removeServiceRegistrationUseCase.setParams(id);
+          return removeServiceRegistrationUseCase.exec();
+        }),
+      ]);
+
       await updateServiceRegistrationUseCase.exec();
+
       emit(state.copyWith(isLoading: false));
       event.onSuccess?.call();
     } catch (e) {
