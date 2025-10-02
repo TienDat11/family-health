@@ -687,6 +687,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("올바른 추천 코드를 입력하세요"),
         "pleaseEnterReferralCode":
             MessageLookupByLibrary.simpleMessage("추천 코드를 입력하세요"),
+        "pleaseEnterTheTechnician":
+            MessageLookupByLibrary.simpleMessage("Vui lòng nhập Kỹ Thuật Viên"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("입력해주세요"),
         "pleaseFillAllRequiredFields":
             MessageLookupByLibrary.simpleMessage("모든 필수 필드를 입력해주세요!"),
@@ -801,6 +803,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectSpecificServiceTime":
             MessageLookupByLibrary.simpleMessage("특정 서비스 시간을 선택하세요"),
         "selectTechnician": MessageLookupByLibrary.simpleMessage("기술자 선택"),
+        "selectTechnicianAgain":
+            MessageLookupByLibrary.simpleMessage("Chọn lại KTV"),
         "selectTime": MessageLookupByLibrary.simpleMessage("시간 선택"),
         "selected": MessageLookupByLibrary.simpleMessage("선택됨"),
         "selectedCount": m28,
@@ -907,6 +911,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("기술자 추천 세부 정보"),
         "technicianReferralList":
             MessageLookupByLibrary.simpleMessage("기술자 추천 목록"),
+        "technicianTooFarMessage": MessageLookupByLibrary.simpleMessage(
+            "KTV bạn chọn hiện đang ở xa vị trí của bạn. Vui lòng chọn lại KTV."),
         "techniciansNearYou": MessageLookupByLibrary.simpleMessage("내 주변 기술자"),
         "thursday": MessageLookupByLibrary.simpleMessage("목요일"),
         "time": MessageLookupByLibrary.simpleMessage("시간"),

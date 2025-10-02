@@ -6169,6 +6169,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Vui lòng nhập Kỹ Thuật Viên`
+  String get pleaseEnterTheTechnician {
+    return Intl.message(
+      'Vui lòng nhập Kỹ Thuật Viên',
+      name: 'pleaseEnterTheTechnician',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `KTV bạn chọn hiện đang ở xa vị trí của bạn. Vui lòng chọn lại KTV.`
+  String get technicianTooFarMessage {
+    return Intl.message(
+      'KTV bạn chọn hiện đang ở xa vị trí của bạn. Vui lòng chọn lại KTV.',
+      name: 'technicianTooFarMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chọn lại KTV`
+  String get selectTechnicianAgain {
+    return Intl.message(
+      'Chọn lại KTV',
+      name: 'selectTechnicianAgain',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

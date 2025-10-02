@@ -930,4 +930,7 @@ extension AppTexts on BuildContext {
   String get now => S.of(this).now;
   String get edit => S.of(this).edit;
   String get technicianImplemented => S.of(this).technicianImplemented;
+  String get pleaseEnterTheTechnician => S.of(this).pleaseEnterTheTechnician;
+  String get technicianTooFarMessage => S.of(this).technicianTooFarMessage;
+  String get selectTechnicianAgain => S.of(this).selectTechnicianAgain;
 }

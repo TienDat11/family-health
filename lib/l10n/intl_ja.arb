@@ -666,5 +666,7 @@
   "referralBonusTechnicianByLevel": "Hoa hồng giới thiệu kỹ thuật viên theo cấp",
   "now": "Sử dụng ngay",
   "edit": "Chỉnh sửa",
-  "technicianImplemented": "Kỹ thuật viên thực hiện"
+  "technicianImplemented": "Kỹ thuật viên thực hiện",
+  "pleaseEnterTheTechnician": "Vui lòng nhập Kỹ Thuật Viên",
+  "technicianTooFarMessage": "KTV bạn chọn hiện đang ở xa vị trí của bạn. Vui lòng chọn lại KTV."
 }

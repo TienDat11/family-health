@@ -92,17 +92,18 @@ class PaymentDetailMethodWidget extends StatelessWidget {
               ),
               const Spacer(),
               SizedBox(width: UISizes.square.r8),
-              GestureDetector(
-                onTap: () {
-                  _onSelectPaymentMethod(context);
-                },
-                child: UIText(
-                  title: context.changePaymentMethod,
-                  titleSize: UISizes.font.sp14,
-                  fontWeight: FontWeight.w400,
-                  titleColor: UIColors.primaryColor,
-                ),
-              ),
+              // TODO: CODE SHOW POPUP CHANGE METHOD PAYMENT
+              // GestureDetector(
+              //   onTap: () {
+              //     _onSelectPaymentMethod(context);
+              //   },
+              //   child: UIText(
+              //     title: context.changePaymentMethod,
+              //     titleSize: UISizes.font.sp14,
+              //     fontWeight: FontWeight.w400,
+              //     titleColor: UIColors.primaryColor,
+              //   ),
+              // ),
             ],
           ),
           SizedBox(height: UISizes.square.r12),

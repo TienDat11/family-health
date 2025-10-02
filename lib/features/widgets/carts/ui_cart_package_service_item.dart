@@ -258,16 +258,28 @@ class UiCartPackageServiceItem extends StatelessWidget {
     }
 
     if (option!.technicians!.isEmpty) {
+      // return Row(
+      //   children: [
+      //     SvgPicture.asset(
+      //       UISvgs.system,
+      //       width: UISizes.square.r16,
+      //       height: UISizes.square.r16,
+      //     ),
+      //     SizedBox(width: UISizes.width.w8),
+      //     UIText(
+      //       title: context.systemAllocation,
+      //       titleColor: UIColors.red500,
+      //       titleSize: UISizes.font.sp12,
+      //       fontWeight: FontWeight.w400,
+      //       fontStyle: FontStyle.italic,
+      //     ),
+      //   ],
+      // );
+      // TODO: ĐỢI CHỨC NĂNG TỰ PHÂN BỐ HOÀN THÀNH
       return Row(
         children: [
-          SvgPicture.asset(
-            UISvgs.system,
-            width: UISizes.square.r16,
-            height: UISizes.square.r16,
-          ),
-          SizedBox(width: UISizes.width.w8),
           UIText(
-            title: context.systemAllocation,
+            title: context.pleaseEnterTheTechnician,
             titleColor: UIColors.red500,
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w400,
