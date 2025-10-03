@@ -17,6 +17,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
+import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 
 @RoutePage()
 class PaymentScreen extends StatefulWidget {
@@ -37,10 +38,12 @@ class _PaymentScreenState extends State<PaymentScreen>
         PaymentConfirmDialogDelegate,
         PaymentDepositDialogDelegate {
   late PaymentBloc _bloc;
+  late CartBloc _cartBloc;
 
   @override
   void initState() {
     _bloc = featureLocator.get<PaymentBloc>();
+    _cartBloc = featureLocator.get<CartBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialPaymentEvent(cartEntities: widget.entities));
@@ -51,7 +54,10 @@ class _PaymentScreenState extends State<PaymentScreen>
   Widget build(BuildContext context) {
     return BaseView.bloc(
       bloc: _bloc,
-      header: BackTitleHeader(title: context.pay),
+      header: BackTitleHeader(
+        title: context.pay,
+        onBackPressed: _persistCartAndBack,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -75,6 +81,16 @@ class _PaymentScreenState extends State<PaymentScreen>
         ],
       ),
     );
+  }
+
+  void _persistCartAndBack() {
+    final entities = _bloc.state.cartEntities;
+    for (final e in entities) {
+      for (final item in e.items) {
+        _cartBloc.add(UpdateCartItemEvent(entity: item));
+      }
+    }
+    context.router.popForced();
   }
 
   @override
@@ -110,14 +126,14 @@ class _PaymentScreenState extends State<PaymentScreen>
         ToastUtils.showSuccess(
           context,
           message:
-              "Bạn đã thanh toán thành công, hệ thống sẽ kiểm tra và xác nhận đơn hàng.",
+          "Bạn đã thanh toán thành công, hệ thống sẽ kiểm tra và xác nhận đơn hàng.",
         );
       },
       onFailure: () {
         ToastUtils.show(
           context,
           message:
-              "Đã có lỗi xảy ra trong quá trình tạo đơn hàng. Vui lòng thử lại!",
+          "Đã có lỗi xảy ra trong quá trình tạo đơn hàng. Vui lòng thử lại!",
         );
       },
     ));

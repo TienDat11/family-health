@@ -32,6 +32,9 @@ class PaymentBottomBar extends StatelessWidget {
     final totalPrice = context.select<PaymentBloc, int>(
       (b) => b.state.totalPrice,
     );
+    final isTechDistanceValid = context.select<PaymentBloc, bool>(
+          (b) => b.state.isTechDistanceValid,
+    );
     return Container(
       padding: EdgeInsets.only(
         bottom: paddingBottom,
@@ -88,6 +91,7 @@ class PaymentBottomBar extends StatelessWidget {
           UIFullFillButton(
             onPressed: confirmCheckout,
             backgroundColor: UIColors.primary,
+            isEnabled: isTechDistanceValid,
             child: Row(
               children: [
                 UIText(

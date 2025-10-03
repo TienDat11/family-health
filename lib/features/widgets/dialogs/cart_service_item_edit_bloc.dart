@@ -341,26 +341,28 @@ class CartServiceItemEditBloc
   }
 
   FutureOr<void> _onInitialize(
-      OnInitializeEvent event, Emitter<CartServiceItemEditState> emit) async {
+      OnInitializeEvent event,
+      Emitter<CartServiceItemEditState> emit,
+      ) async {
     try {
-      if (event.currentLon != null && event.currentLon != null) {
-        final (lat, lon) =
-            await _resolveLatLon(event.currentLat, event.currentLon);
-        fetchPackageService.setParams(event.packageServiceId);
-        final techniciansFuture =
-            fetchTechnicians.exec(currentLat: lat, currentLon: lon);
-        final packageFuture = fetchPackageService.exec();
-        final technicians = await techniciansFuture;
-        final packageService = await packageFuture;
-        emit(state.copyWith(
-            technicians: technicians,
-            entity: packageService,
-            isInitialLoading: false));
-      }
+      emit(state.copyWith(isInitialLoading: true));
+
       fetchPackageService.setParams(event.packageServiceId);
       final packageFuture = fetchPackageService.exec();
+
+      List<dynamic> technicians = const [];
+      if (event.currentLat != null && event.currentLon != null) {
+        final (lat, lon) = await _resolveLatLon(event.currentLat, event.currentLon);
+        technicians = await fetchTechnicians.exec(currentLat: lat, currentLon: lon);
+      }
+
       final packageService = await packageFuture;
-      emit(state.copyWith(entity: packageService, isInitialLoading: false));
+
+      emit(state.copyWith(
+        technicians: technicians,
+        entity: packageService,
+        isInitialLoading: false,
+      ));
     } catch (e) {
       LogUtils.e('CartServiceItemEditBloc._onInitialize error: $e');
       emit(state.copyWith(isInitialLoading: false));
@@ -368,20 +370,22 @@ class CartServiceItemEditBloc
   }
 
   Future<void> _onResolveLocation(
-    ResolveLocationEvent event,
-    Emitter<CartServiceItemEditState> emit,
-  ) async {
-    LogUtils.d(
-        '[CartServiceItemEditBloc._onResolveLocation] start: evtLat=${event.currentLat}, evtLon=${event.currentLon}');
-    final (lat, lon) = await _resolveLatLon(event.currentLat, event.currentLon);
-    LogUtils.d(
-        '[CartServiceItemEditBloc._onResolveLocation] effective lat/lon=($lat, $lon) -> fetch technicians');
-    final technicians =
-        await fetchTechnicians.exec(currentLat: lat, currentLon: lon);
-    emit(state.copyWith(technicians: technicians));
-    LogUtils.d(
-        '[CartServiceItemEditBloc._onResolveLocation] done: technicians=${technicians.length}');
+      ResolveLocationEvent event,
+      Emitter<CartServiceItemEditState> emit,
+      ) async {
+    try {
+      emit(state.copyWith(isLoading: true));
+      final (lat, lon) = await _resolveLatLon(event.currentLat, event.currentLon);
+      final technicians =
+      await fetchTechnicians.exec(currentLat: lat, currentLon: lon);
+      emit(state.copyWith(technicians: technicians, isLoading: false));
+    } catch (e) {
+      LogUtils.e('[ResolveLocation] $e');
+      emit(state.copyWith(isLoading: false));
+    }
   }
+
+
 
   FutureOr<void> _onUnselectPackageOption(
       UnselectPackageOption event, Emitter<CartServiceItemEditState> emit) {

@@ -100,17 +100,14 @@ class _CartScreenState extends State<CartScreen>
   @override
   void pay() {
     int totalServices = 0;
-    for (var e in _bloc.state.entities) {
+    for (final e in _bloc.state.entities) {
       if (e.type == CartType.package) {
-        totalServices += e.items.expand((e) {
-          return e.selectedOptions;
-        }).where((e) {
-          return e.isSelected;
-        }).length;
+        totalServices += e.items
+            .expand((i) => i.selectedOptions)
+            .where((o) => o.isSelected)
+            .length;
       } else {
-        totalServices += e.items.where((e) {
-          return e.isSelected;
-        }).length;
+        totalServices += e.items.where((i) => i.isSelected).length;
       }
     }
     if (totalServices == 0) {
@@ -121,19 +118,69 @@ class _CartScreenState extends State<CartScreen>
       );
       return;
     }
-    context.router.push(PaymentRoute());
+
+    final filtered = <CartEntity>[];
+    for (final e in _bloc.state.entities) {
+      if (e.type == CartType.package) {
+        final newItems = <CartItemEntity>[];
+        for (final i in e.items) {
+          final pickedOpts =
+              i.selectedOptions.where((o) => o.isSelected).toList();
+          if (pickedOpts.isNotEmpty) {
+            newItems.add(CartItemEntity(
+              id: i.id,
+              title: i.title,
+              thumbnail: i.thumbnail,
+              price: i.price,
+              discount: i.discount,
+              numberUse: i.numberUse,
+              giveMore: i.giveMore,
+              isSelected: true,
+              selectedOptions: pickedOpts,
+            ));
+          }
+        }
+        if (newItems.isNotEmpty) {
+          filtered.add(CartEntity(
+            id: e.id,
+            title: e.title,
+            thumbnail: e.thumbnail,
+            type: e.type,
+            items: newItems,
+            surcharges: e.surcharges,
+            usageTime: e.usageTime,
+          ));
+        }
+      } else {
+        final picked = e.items.where((i) => i.isSelected).toList();
+        if (picked.isNotEmpty) {
+          filtered.add(CartEntity(
+            id: e.id,
+            title: e.title,
+            thumbnail: e.thumbnail,
+            type: e.type,
+            items: picked,
+            surcharges: e.surcharges,
+            usageTime: e.usageTime,
+          ));
+        }
+      }
+    }
+
+    context.router.push(PaymentRoute(entities: filtered));
   }
 
   @override
   void onOptionEditPressed(CartEntity cartEntity, CartItemEntity entity) async {
-    final cartTimes = CartServiceItemSelectTimeDialog(
+    final dlg = CartServiceItemQuickEditDialog(
       cartEntity: cartEntity,
       entity: entity,
-    )
-      ..initialize(context: context)
-      ..delegate = this;
-
-    await cartTimes.show();
+      onApply: (editedItem, options) {
+        editedItem.selectedOptions = options;
+        _bloc.add(UpdateCartItemEvent(entity: editedItem));
+      },
+    )..initialize(context: context);
+    await dlg.show();
   }
 
   @override

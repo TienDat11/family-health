@@ -72,6 +72,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     on<SpinLuckyWheelEvent>(_onSpinLuckyWheel);
     on<UpdateCartItemOptionAtIndexEvent>(_onUpdateCartItemOptionAtIndex);
     on<RefreshAddressAndLocationEvent>(_onRefreshAddressAndLocation);
+    on<SetTechnicianDistanceValidityEvent>(_onSetTechDistanceValidity);
+    on<UpdateCartItemFullOptionsEvent>(_onUpdateCartItemFullOptions);
   }
 
   AddressEntity? _pickLast(List<AddressEntity>? list) {
@@ -654,4 +656,54 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       LogUtils.e("[Payment] RefreshAddressAndLocation error: $e");
     }
   }
+
+  FutureOr<void> _onSetTechDistanceValidity(
+      SetTechnicianDistanceValidityEvent event,
+      Emitter<PaymentState> emit,
+      ) {
+    if (state.isTechDistanceValid != event.isValid) {
+      emit(state.copyWith(isTechDistanceValid: event.isValid));
+    }
+  }
+
+  FutureOr<void> _onUpdateCartItemFullOptions(
+      UpdateCartItemFullOptionsEvent event,
+      Emitter<PaymentState> emit,
+      ) {
+    final updatedCarts = state.cartEntities.map((c) {
+      if (c.id != event.cartId) return c;
+
+      final newItems = c.items.map((it) {
+        if (it.id != event.itemId) return it;
+        return CartItemEntity(
+          id: it.id,
+          thumbnail: it.thumbnail,
+          title: it.title,
+          selectedOptions: List<CartItemOptionEntity>.from(event.options),
+          price: it.price,
+          discount: it.discount,
+          numberUse: it.numberUse,
+          giveMore: it.giveMore,
+          isSelected: it.isSelected,
+        );
+      }).toList();
+
+      return CartEntity(
+        id: c.id,
+        title: c.title,
+        thumbnail: c.thumbnail,
+        type: c.type,
+        usageTime: c.usageTime,
+        surcharges: c.surcharges,
+        items: newItems,
+      );
+    }).toList();
+
+    _calculatePrice(
+      cartEntities: updatedCarts,
+      cartVouchers: state.cartVouchers,
+      emit: emit,
+    );
+  }
+
 }

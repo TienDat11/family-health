@@ -18,7 +18,6 @@ import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/vouchers/vouchers.dart';
-import 'dart:math' as math;
 
 class _PaymentEditTimeDelegate implements CartServiceItemTimeDialogDelegate {
   final void Function(List<CartItemOptionEntity> options) onConfirmed;
@@ -33,36 +32,29 @@ class _PaymentEditTimeDelegate implements CartServiceItemTimeDialogDelegate {
   }
 }
 
-class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDelegate {
+class PaymentPackageItemList extends StatelessWidget
+    with PaymentVoucherDialogDelegate {
   final PaymentBloc bloc;
   const PaymentPackageItemList({super.key, required this.bloc});
 
   static const double _kMaxKm = 10.0;
-  double _deg2rad(double deg) => deg * (math.pi / 180.0);
 
-  double? _distanceKm(double? lat1, double? lon1, double? lat2, double? lon2) {
-    if (lat1 == null || lon1 == null || lat2 == null || lon2 == null) return null;
-    const double R = 6371.0;
-    final double dLat = _deg2rad(lat2 - lat1);
-    final double dLon = _deg2rad(lon2 - lon1);
-    final double a = math.sin(dLat / 2) * math.sin(dLat / 2) +
-        math.cos(_deg2rad(lat1)) * math.cos(_deg2rad(lat2)) *
-            math.sin(dLon / 2) * math.sin(dLon / 2);
-    final double c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
-    return R * c;
+  double? _parseDistanceKm(String? s) {
+    if (s == null) return null;
+    final raw = s.toLowerCase().replaceAll('km', '').trim();
+    final match = RegExp(r'([\d]+([.,]\d+)?)').firstMatch(raw);
+    if (match == null) return null;
+    return double.tryParse(match.group(1)!.replaceAll(',', '.'));
   }
 
   bool _isTooFarItem({
     required CartItemEntity cartItem,
-    required double? currentLat,
-    required double? currentLon,
   }) {
-    if (currentLat == null || currentLon == null) return false;
     for (final opt in cartItem.selectedOptions) {
-      final techs = opt.technicians ?? const <ExpertiseTechnicianDistanceEntity>[];
-      for (final etd in techs) {
-        final t = etd.technician;
-        final km = _distanceKm(currentLat, currentLon, t.latitude, t.longitude);
+      final techs =
+          opt.technicians ?? const <ExpertiseTechnicianDistanceEntity>[];
+      for (final e in techs) {
+        final km = _parseDistanceKm(e.distanceString);
         if (km != null && km > _kMaxKm) return true;
       }
     }
@@ -71,7 +63,8 @@ class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDe
 
   @override
   Widget build(BuildContext context) {
-    final isInitialLoading = context.select<PaymentBloc, bool>((b) => b.state.isInitialLoading);
+    final isInitialLoading =
+    context.select<PaymentBloc, bool>((b) => b.state.isInitialLoading);
     if (isInitialLoading) {
       return ListView.builder(
         shrinkWrap: true,
@@ -90,11 +83,16 @@ class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDe
       );
     }
 
-    final entities = context.select<PaymentBloc, List<CartEntity>>((b) => b.state.cartEntities);
-    final voucherMap = context.select<PaymentBloc, Map<String, VoucherEntity>>((b) => b.state.cartVouchers);
-    final packageVoucherMap = context.select<PaymentBloc, Map<String, List<VoucherEntity>>>((b) => b.state.voucherMap);
-    final currentLat = context.select<PaymentBloc, double?>((b) => b.state.currentLat);
-    final currentLon = context.select<PaymentBloc, double?>((b) => b.state.currentLon);
+    final entities =
+    context.select<PaymentBloc, List<CartEntity>>((b) => b.state.cartEntities);
+    final voucherMap = context
+        .select<PaymentBloc, Map<String, VoucherEntity>>((b) => b.state.cartVouchers);
+    final packageVoucherMap = context.select<PaymentBloc,
+        Map<String, List<VoucherEntity>>>((b) => b.state.voucherMap);
+    final currentLat =
+    context.select<PaymentBloc, double?>((b) => b.state.currentLat);
+    final currentLon =
+    context.select<PaymentBloc, double?>((b) => b.state.currentLon);
 
     return ListView.separated(
       shrinkWrap: true,
@@ -123,11 +121,7 @@ class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDe
                   shrinkWrap: true,
                   itemBuilder: (_, jdx) {
                     final cartItem = entity.items.elementAt(jdx);
-                    final isValid = !_isTooFarItem(
-                      cartItem: cartItem,
-                      currentLat: currentLat,
-                      currentLon: currentLon,
-                    );
+                    final isValid = !_isTooFarItem(cartItem: cartItem);
 
                     return UIPaymentPackageItem(
                       entity: cartItem,
@@ -182,10 +176,12 @@ class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDe
 
                         final selectedOptions = [opt.clone()..numOfOption = 1];
                         final numOfOptions = <String, int>{opt.id: 1};
-
-                        final techOfOptions =
-                        <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{
-                          opt.id: {0: List<ExpertiseTechnicianDistanceEntity>.from(opt.technicians ?? const [])}
+                        final techOfOptions = <String,
+                            Map<int, List<ExpertiseTechnicianDistanceEntity>>>{
+                          opt.id: {
+                            0: List<ExpertiseTechnicianDistanceEntity>.from(
+                                opt.technicians ?? const [])
+                          }
                         };
 
                         localBloc.add(OnCartItemEditEvent(
@@ -213,14 +209,21 @@ class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDe
                           cartEntity: entity,
                           entity: tempItem,
                           bloc: localBloc,
-                        )..initialize(context: context)).show();
+                        )..initialize(context: context))
+                            .show();
 
                         if (ok == true) {
-                          final picked = localBloc.state.techOfOptions?[opt.id]?[0] ??
+                          final picked = localBloc
+                              .state
+                              .techOfOptions?[opt.id]?[0] ??
                               const <ExpertiseTechnicianDistanceEntity>[];
                           final newOpt = opt.clone()
                             ..technicians = picked
-                            ..numOfOption = 1;
+                            ..numOfOption = 1
+                            ..date = opt.date
+                            ..time = opt.time
+                            ..timeSurcharge = opt.timeSurcharge
+                            ..distanceSurcharge = 0;
                           bloc.add(UpdateCartItemOptionAtIndexEvent(
                             cartId: entity.id,
                             itemId: cartItem.id,
@@ -231,7 +234,8 @@ class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDe
                       },
                     );
                   },
-                  separatorBuilder: (_, __) => SizedBox(height: UISizes.square.r12),
+                  separatorBuilder: (_, __) =>
+                      SizedBox(height: UISizes.square.r12),
                   itemCount: entity.items.length,
                 ),
                 SizedBox(height: UISizes.square.r12),
@@ -258,14 +262,14 @@ class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDe
                 if (voucherMap[entity.id] != null)
                   PaymentUsedVoucher(
                     entity: voucherMap[entity.id]!,
-                    onRemove: () => bloc.add(RemoveVoucherEvent(entityId: entity.id)),
+                    onRemove: () =>
+                        bloc.add(RemoveVoucherEvent(entityId: entity.id)),
                   ),
               ],
             ),
           );
         }
 
-        // combo giữ nguyên
         return Container(
           color: UIColors.white,
           padding: EdgeInsets.all(UISizes.square.r16),
@@ -279,7 +283,10 @@ class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDe
                 titleColor: UIColors.text,
               ),
               SizedBox(height: UISizes.square.r12),
-              UiCartComboServiceItem(entity: entity, cartItem: entity.items.firstOrNull),
+              UiCartComboServiceItem(
+                entity: entity,
+                cartItem: entity.items.firstOrNull,
+              ),
               SizedBox(height: UISizes.square.r12),
               if (voucherMap[entity.id] == null)
                 UIOutlinedButton(
@@ -304,7 +311,8 @@ class PaymentPackageItemList extends StatelessWidget with PaymentVoucherDialogDe
               if (voucherMap[entity.id] != null)
                 PaymentUsedVoucher(
                   entity: voucherMap[entity.id]!,
-                  onRemove: () => bloc.add(RemoveVoucherEvent(entityId: entity.id)),
+                  onRemove: () =>
+                      bloc.add(RemoveVoucherEvent(entityId: entity.id)),
                 ),
             ],
           ),

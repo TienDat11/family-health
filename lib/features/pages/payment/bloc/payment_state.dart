@@ -23,6 +23,7 @@ class PaymentState extends BaseBlocState {
   final String? spinError;
   final double currentLat;
   final double currentLon;
+  final bool isTechDistanceValid;
   PaymentState({
     super.isInitialLoading,
     super.isLoading,
@@ -48,6 +49,7 @@ class PaymentState extends BaseBlocState {
     this.spinError,
     this.currentLat = 0,
     this.currentLon = 0,
+    this.isTechDistanceValid = true,
   });
 
   factory PaymentState.initialize() {
@@ -79,6 +81,7 @@ class PaymentState extends BaseBlocState {
     String? spinError,
     double? currentLat,
     double? currentLon,
+    bool? isTechDistanceValid,
   }) {
     return PaymentState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -106,6 +109,7 @@ class PaymentState extends BaseBlocState {
       spinError: spinError ?? this.spinError,
       currentLon: currentLon ?? this.currentLon,
       currentLat: currentLat ?? this.currentLat,
+      isTechDistanceValid: isTechDistanceValid ?? this.isTechDistanceValid,
     );
   }
 
