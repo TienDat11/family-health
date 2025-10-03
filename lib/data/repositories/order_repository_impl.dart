@@ -96,6 +96,7 @@ class OrderRepositoryImpl extends OrderRepository {
       ApiEndpoints.technicianOrders,
       queryParameters: queryParameters,
     );
+
     final responseResult = ApiListResponse.fromJson(
       response.data,
       (json) => TechnicianOrderModel.fromJson(json as Map<String, dynamic>),

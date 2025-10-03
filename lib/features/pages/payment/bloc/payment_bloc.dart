@@ -462,6 +462,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         }
       }
 
+      await _onConfirmPayment(ConfirmPaymentEvent(orderId: result.id), emit);
       emit(state.unloading());
       event.onSuccess?.call(result);
     } catch (e) {

@@ -52,35 +52,39 @@ class TechnicianHomeBloc
     InitialTechnicianHomeEvent event,
     Emitter<TechnicianHomeState> emit,
   ) async {
-    LogUtils.methodIn();
+    try {
+      LogUtils.methodIn();
 
-    final localOn = !storage.getIsTechnicianOff();
-    emit(state.copyWith(isReceiveTourOn: localOn));
+      final localOn = !storage.getIsTechnicianOff();
+      emit(state.copyWith(isReceiveTourOn: localOn));
 
-    final profile = await fetchProfile.exec();
-    AccumulateEntity? accumulate;
-    if (profile.wallet?.model?.toEntity() != null) {
-      _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
+      final profile = await fetchProfile.exec();
+      AccumulateEntity? accumulate;
+      if (profile.wallet?.model?.toEntity() != null) {
+        _eventBus.emitFhWalletUpdate(profile.wallet!.model!.toEntity());
+      }
+
+      if (profile.id.isNotEmpty) {
+        fetchOrders.setId(profile.id);
+        fetchReferralCode.setParams(profile.id);
+        accumulate = await fetchReferralCode.exec();
+      }
+      fetchOrders.setParams(OrderStatus.all);
+      final orders = await fetchOrders.exec();
+      final serverOn = !(profile.isTechnicianOff);
+
+      emit(state.copyWith(
+        profile: profile,
+        orders: orders,
+        accumulate: accumulate,
+        isReceiveTourOn: serverOn,
+        isInitialLoading: false,
+      ));
+
+      LogUtils.methodOut();
+    } catch (e) {
+      LogUtils.e(e.toString());
     }
-
-    if (profile.id.isNotEmpty) {
-      fetchOrders.setId(profile.id);
-      fetchReferralCode.setParams(profile.id);
-      accumulate = await fetchReferralCode.exec();
-    }
-    fetchOrders.setParams(OrderStatus.all);
-    final orders = await fetchOrders.exec();
-    final serverOn = !(profile.isTechnicianOff);
-
-    emit(state.copyWith(
-      profile: profile,
-      orders: orders,
-      accumulate: accumulate,
-      isReceiveTourOn: serverOn,
-      isInitialLoading: false,
-    ));
-
-    LogUtils.methodOut();
   }
 
   FutureOr<void> _onToggleReceiveTour(

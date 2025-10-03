@@ -141,7 +141,12 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
             children: [
               Flexible(
                 child: UIOutlinedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.router.replaceAll([
+                      const MainRoute(),
+                      const FamilyWalletRoute(),
+                    ]);
+                  },
                   style: AppButtonStyle.primaryOutlineButtonStyle,
                   isFullWidth: true,
                   child: UIText(
@@ -155,7 +160,12 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
               SizedBox(width: UISizes.width.w16),
               Flexible(
                 child: UIFullFillButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.router.replaceAll([
+                      const MainRoute(),
+                      OrderDetailRoute(id: widget.entity.id),
+                    ]);
+                  },
                   isFullWidth: true,
                   backgroundColor: UIColors.primary,
                   child: UIText(

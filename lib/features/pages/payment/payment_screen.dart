@@ -95,12 +95,23 @@ class _PaymentScreenState extends State<PaymentScreen>
   void onClosePressed() {
     _bloc.add(CheckoutPaymentEvent(
       onSuccess: (entity) {
+        /// Skip deposits
+        // context.router.replaceAll([
+        //   PayForOrderRoute(
+        //     entity: entity,
+        //     method: _bloc.state.paymentMethod ?? PaymentMethod.cash,
+        //   )
+        // ]);
         context.router.replaceAll([
-          PayForOrderRoute(
+          PaymentSuccessRoute(
             entity: entity,
-            method: _bloc.state.paymentMethod ?? PaymentMethod.cash,
           )
         ]);
+        ToastUtils.showSuccess(
+          context,
+          message:
+              "Bạn đã thanh toán thành công, hệ thống sẽ kiểm tra và xác nhận đơn hàng.",
+        );
       },
       onFailure: () {
         ToastUtils.show(
