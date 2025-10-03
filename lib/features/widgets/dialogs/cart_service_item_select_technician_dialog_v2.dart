@@ -8,7 +8,7 @@ class _TechSlot {
       {required this.option, required this.idx, required this.limited});
 }
 
-class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
+  class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
   final CartEntity cartEntity;
   final CartItemEntity entity;
   final CartServiceItemEditBloc bloc;
@@ -37,18 +37,18 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
     final techOfOptions = bloc.state.techOfOptions ?? {};
     final list = (techOfOptions[slot.option.id] ?? {})[slot.idx] ??
         const <ExpertiseTechnicianDistanceEntity>[];
-    final mapped = list.map((e) {
-      return TechnicianEntity(
-        id: e.technician.id,
-        name: e.technician.name,
-        thumbnail: e.technician.thumbnail,
-        expertiseId: e.id,
-        description: e.technician.description,
-        isFavorite: e.technician.isFavorite,
-        images: e.technician.images,
-        averageStar: e.technician.averageStar,
-      );
-    }).toList();
+    final mapped = list
+        .map((e) => TechnicianEntity(
+              id: e.technician.id,
+              name: e.technician.name,
+              thumbnail: e.technician.thumbnail,
+              expertiseId: e.id,
+              description: e.technician.description,
+              isFavorite: e.technician.isFavorite,
+              images: e.technician.images,
+              averageStar: e.technician.averageStar,
+            ))
+        .toList();
     c.addList(mapped);
     _controllers[pageIdx] = c;
     return c;
@@ -162,7 +162,9 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
   }
 
   List<ExpertiseTechnicianDistanceEntity> _mapSelectedToDistanceEntities(
-      List<TechnicianEntity> selected, List<dynamic> pool) {
+    List<TechnicianEntity> selected,
+    List<dynamic> pool,
+  ) {
     final res = <ExpertiseTechnicianDistanceEntity>[];
     for (final t in selected) {
       final key1 = (t.expertiseId ?? '').trim();
@@ -185,25 +187,16 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
     final need = (slot.limited <= 0) ? 1 : slot.limited;
 
     final pool = bloc.state.technicians;
-    final selected = _mapSelectedToDistanceEntities(selectedUi, pool);
 
-    for (final e in selected) {
-      final raw = e.distanceString.trim();
-      final norm =
-          raw.toLowerCase().replaceAll('km', '').trim().replaceAll(',', '.');
-      final km = double.tryParse(norm);
-      if (km == null) {
-        ToastUtils.show(context,
-            message:
-                'Vui lòng chọn Kỹ thuật viên khác (khoảng cách không xác định).');
-        return false;
-      }
-      if (km > 10.0) {
-        ToastUtils.show(context,
-            message: 'Vui lòng chọn Kỹ thuật viên khác (khoảng cách > 10km).');
+    for (final tech in selectedUi) {
+      final r = TechnicianDistanceGuard.checkForTech(tech, pool, maxKm: 10.0);
+      if (r != DistanceCheckResult.ok) {
+        TechnicianDistanceGuard.showErrorToast(context, r);
         return false;
       }
     }
+
+    final selected = _mapSelectedToDistanceEntities(selectedUi, pool);
 
     if (selected.length != need) {
       ToastUtils.show(

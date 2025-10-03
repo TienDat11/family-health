@@ -696,6 +696,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("正しい紹介コードを入力してください"),
         "pleaseEnterReferralCode":
             MessageLookupByLibrary.simpleMessage("紹介コードを入力してください"),
+        "pleaseEnterTheTechnician":
+            MessageLookupByLibrary.simpleMessage("Vui lòng nhập Kỹ Thuật Viên"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("入力してください"),
         "pleaseFillAllRequiredFields":
             MessageLookupByLibrary.simpleMessage("すべての必須項目を入力してください！"),
@@ -916,6 +918,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("技術者紹介の詳細"),
         "technicianReferralList":
             MessageLookupByLibrary.simpleMessage("技術者紹介リスト"),
+        "technicianTooFarMessage": MessageLookupByLibrary.simpleMessage(
+            "KTV bạn chọn hiện đang ở xa vị trí của bạn. Vui lòng chọn lại KTV."),
         "techniciansNearYou": MessageLookupByLibrary.simpleMessage("近くの技術者"),
         "thursday": MessageLookupByLibrary.simpleMessage("木曜日"),
         "time": MessageLookupByLibrary.simpleMessage("時間"),

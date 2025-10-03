@@ -8,7 +8,7 @@ class ExpertiseTechnicianDistanceEntity {
   final String distanceString;
   final int totalComment;
   final double distance;
-
+  final String unit;
   ExpertiseTechnicianDistanceEntity({
     required this.id,
     required this.technician,
@@ -17,5 +17,6 @@ class ExpertiseTechnicianDistanceEntity {
     required this.distanceString,
     this.totalComment = 0,
     this.distance = 0.0,
+    this.unit = "Không xác định"
   });
 }

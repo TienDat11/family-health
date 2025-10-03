@@ -4,6 +4,7 @@ import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
@@ -12,14 +13,15 @@ import 'package:glasses/shared/utils/string_utils.dart';
 class UIPaymentPackageItem extends StatelessWidget {
   final CartItemEntity entity;
   final bool isValid;
-  final void Function(int optionIndex, CartItemOptionEntity option)?
-      onEditOption;
+  final void Function(int optionIndex, CartItemOptionEntity option)? onEditOption;
+  final void Function(int optionIndex, CartItemOptionEntity option)? onEditTechnician;
 
   const UIPaymentPackageItem({
     super.key,
     required this.entity,
     this.isValid = true,
     this.onEditOption,
+    this.onEditTechnician,
   });
 
   @override
@@ -35,18 +37,12 @@ class UIPaymentPackageItem extends StatelessWidget {
           index: idx,
         );
       },
-      separatorBuilder: (_, __) {
-        return SizedBox(height: UISizes.height.h16);
-      },
+      separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h16),
       itemCount: entity.selectedOptions.length,
     );
   }
 
-  Widget _buildOptionWidget(
-    BuildContext context, {
-    required int index,
-    required CartItemOptionEntity option,
-  }) {
+  Widget _buildOptionWidget(BuildContext context, {required int index, required CartItemOptionEntity option}) {
     return Row(
       children: [
         BorderImage.network(
@@ -61,7 +57,6 @@ class UIPaymentPackageItem extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: UISizes.square.r4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,7 +72,6 @@ class UIPaymentPackageItem extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: UISizes.width.w8),
-
                     ConstrainedBox(
                       constraints: BoxConstraints(minWidth: UISizes.width.w72),
                       child: Align(
@@ -87,10 +81,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                           alignment: Alignment.topRight,
                           child: UIText(
                             title: context.vnd(
-                              MoneyUtils.getServiceMoney(
-                                price: option.price,
-                                discount: option.discount,
-                              ),
+                              MoneyUtils.getServiceMoney(price: option.price, discount: option.discount),
                             ),
                             titleColor: UIColors.green500,
                             titleSize: UISizes.font.sp14,
@@ -110,9 +101,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                       physics: const NeverScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,
                       itemBuilder: (_, idx) {
-                        if (idx >= (option.technicians?.length ?? 0)) {
-                          return const SizedBox.shrink();
-                        }
+                        if (idx >= (option.technicians?.length ?? 0)) return const SizedBox.shrink();
                         final technician = option.technicians!.elementAt(idx);
                         return Row(
                           children: [
@@ -132,9 +121,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                           ],
                         );
                       },
-                      separatorBuilder: (_, __) {
-                        return SizedBox(height: UISizes.height.h2);
-                      },
+                      separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h2),
                       itemCount: option.technicians?.length ?? 1,
                     ),
                     SizedBox(height: UISizes.height.h8),
@@ -152,7 +139,27 @@ class UIPaymentPackageItem extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                     SizedBox(height: UISizes.square.r8),
-                    if (onEditOption != null)
+
+                    if (!isValid && onEditTechnician != null)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: SizedBox(
+                          width: UISizes.width.w108,
+                          height: UISizes.height.h28,
+                          child: UIFullFillButton(
+                            onPressed: () => onEditTechnician!(index, option),
+                            isFullWidth: true,
+                            backgroundColor: UIColors.primary,
+                            child: UIText(
+                              title: context.selectTechnicianAgain,
+                              titleColor: UIColors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+
+                    if (isValid && onEditOption != null)
                       GestureDetector(
                         onTap: () => onEditOption!(index, option),
                         child: UIText(
@@ -164,12 +171,12 @@ class UIPaymentPackageItem extends StatelessWidget {
                           decoration: TextDecoration.underline,
                         ),
                       ),
+
                     if (!isValid)
                       Padding(
                         padding: EdgeInsets.only(top: UISizes.height.h8),
                         child: UIText(
-                          title:
-                              "Kỹ Thuật viên này cách bạn hơn 10km. Xin vui lòng chọn lại KTV !!!",
+                          title: context.technicianTooFarMessage,
                           titleSize: UISizes.font.sp12,
                           titleColor: UIColors.red500,
                           fontWeight: FontWeight.w500,

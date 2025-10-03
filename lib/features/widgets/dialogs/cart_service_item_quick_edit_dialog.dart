@@ -1,0 +1,419 @@
+part of 'dialogs.dart';
+
+typedef CartApplyFn = void Function(
+    CartItemEntity entity, List<CartItemOptionEntity> options);
+
+class CartServiceItemQuickEditDialog extends BaseDialog {
+  final CartEntity cartEntity;
+  final CartItemEntity entity;
+  final double? initialLat;
+  final double? initialLon;
+  final CartApplyFn? onApply;
+
+  late final CartServiceItemEditBloc _bloc;
+  late final PaymentBloc _paymentBloc;
+
+  CartServiceItemQuickEditDialog({
+    required this.cartEntity,
+    required this.entity,
+    this.initialLat,
+    this.initialLon,
+    this.onApply,
+  }) {
+    _bloc = featureLocator.get<CartServiceItemEditBloc>();
+    _paymentBloc = featureLocator.get<PaymentBloc>();
+
+    final Map<String, int> numOfOptions = {};
+    final Map<String, bool> multiTimesOfOptions = {};
+    final List<CartItemOptionEntity> options = [];
+
+    for (final opt in entity.selectedOptions) {
+      final cloned = opt.clone();
+      numOfOptions[cloned.id] =
+          cloned.numOfOption == 0 ? 1 : cloned.numOfOption;
+      final i = options.indexWhere((e) => e.id == cloned.id);
+      if (i != -1) {
+        options[i].numOfOption += 1;
+        multiTimesOfOptions[cloned.id] = false;
+      } else {
+        options.add(cloned);
+        multiTimesOfOptions[cloned.id] = false;
+      }
+    }
+
+    final hourOfOptions = <String, Map<int, int>>{};
+    final minuteOfOptions = <String, Map<int, int>>{};
+    final dateOfOptions = <String, Map<int, DateTime>>{};
+    final techOfOptions =
+        <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
+
+    for (final opt in entity.selectedOptions) {
+      final id = opt.id;
+
+      final h = <int, int>{};
+      final m = <int, int>{};
+      if (opt.time != null) {
+        final parts = opt.time!.split(':');
+        h[0] = int.tryParse(parts[0]) ?? 0;
+        m[0] = int.tryParse(parts[1]) ?? 0;
+      }
+      hourOfOptions[id] = h;
+      minuteOfOptions[id] = m;
+
+      final d = <int, DateTime>{};
+      if (opt.date != null) d[0] = opt.date!;
+      dateOfOptions[id] = d;
+
+      final t = <int, List<ExpertiseTechnicianDistanceEntity>>{};
+      if ((opt.technicians ?? []).isNotEmpty)
+        t[0] = List.from(opt.technicians!);
+      techOfOptions[id] = t;
+    }
+
+    _bloc.add(CartServiceItemClearEvent());
+    _bloc.add(OnCartItemEditEvent(
+      selectedOptions: options,
+      numOfOptions: numOfOptions,
+      minuteOfOptions: minuteOfOptions,
+      hourOfOptions: hourOfOptions,
+      dateOfOptions: dateOfOptions,
+      multiTimesOfOptions: multiTimesOfOptions,
+      techOfOptions: techOfOptions,
+    ));
+
+    _bloc.add(OnInitializeEvent(
+      packageServiceId: entity.id,
+      currentLat: initialLat ?? _paymentBloc.state.currentLat,
+      currentLon: initialLon ?? _paymentBloc.state.currentLon,
+    ));
+
+    _bloc.add(ResolveLocationEvent(
+      currentLat: initialLat ?? _paymentBloc.state.currentLat,
+      currentLon: initialLon ?? _paymentBloc.state.currentLon,
+    ));
+  }
+
+  late final List<_TechSlot> _slots = _buildSlots();
+  final Map<int, TechnicianSelectController> _controllers = {};
+  int _current = 0;
+  bool _didFinalize = false;
+
+  List<_TechSlot> _buildSlots() {
+    final selectedOptions =
+        _bloc.state.selectedOptions ?? const <CartItemOptionEntity>[];
+    return selectedOptions
+        .map((o) => _TechSlot(option: o, idx: 0, limited: o.numOfOption))
+        .toList();
+  }
+
+  TechnicianSelectController _controllerFor(int pageIdx) {
+    if (_controllers[pageIdx] != null) return _controllers[pageIdx]!;
+    final slot = _slots[pageIdx];
+    final c = TechnicianSelectController();
+    final techOfOptions = _bloc.state.techOfOptions ?? {};
+    final list = (techOfOptions[slot.option.id] ?? {})[slot.idx] ??
+        const <ExpertiseTechnicianDistanceEntity>[];
+    final mapped = list
+        .map((e) => TechnicianEntity(
+              id: e.technician.id,
+              name: e.technician.name,
+              thumbnail: e.technician.thumbnail,
+              expertiseId: e.id,
+              description: e.technician.description,
+              isFavorite: e.technician.isFavorite,
+              images: e.technician.images,
+              averageStar: e.technician.averageStar,
+            ))
+        .toList();
+    c.addList(mapped);
+    _controllers[pageIdx] = c;
+    return c;
+  }
+
+  @override
+  Widget headerBuilder(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            BorderImage.network(
+              url: entity.thumbnail,
+              heightImage: UISizes.square.r24,
+              widthImage: UISizes.square.r24,
+              borderRadius: UISizes.square.r2,
+            ),
+            SizedBox(width: UISizes.square.r12),
+            Expanded(
+              child: UIText(
+                title: entity.title.toUpperCase(),
+                titleSize: UISizes.font.sp16,
+                fontWeight: FontWeight.w600,
+                titleColor: UIColors.primaryColor,
+                maxLines: 2,
+              ),
+            ),
+            GestureDetector(
+              onTap: () => context.router.popForced(false),
+              child: SvgPicture.asset(UISvgs.closeSvg),
+            ),
+          ],
+        ),
+        SizedBox(height: UISizes.height.h16),
+        Divider(color: UIColors.enableBorder, height: UISizes.height.h1),
+      ],
+    );
+  }
+
+  @override
+  Widget contentBuilder(BuildContext context) {
+    return AppBlocBuilder(
+      bloc: _bloc,
+      builder: (_, __) {
+        final slot = _slots.isEmpty ? null : _slots[_current];
+        final controller = (_slots.isEmpty)
+            ? TechnicianSelectController()
+            : _controllerFor(_current);
+        return FlexibleScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: UISizes.height.h16),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                child: UIText(
+                  title: context.selectSpecificServiceTime,
+                  titleColor: UIColors.text,
+                  fontWeight: FontWeight.w700,
+                  titleSize: UISizes.font.sp16,
+                ),
+              ),
+              SizedBox(height: UISizes.height.h16),
+              UIServiceSelectTimeContentListV2(
+                  cartEntity: cartEntity, bloc: _bloc),
+              SizedBox(height: UISizes.height.h16),
+              if (slot != null)
+                UICartServiceTechniciansWidget(
+                  bloc: _bloc,
+                  entity: slot.option,
+                  idx: slot.idx,
+                  limited: slot.limited,
+                  controller: controller,
+                ),
+              SizedBox(height: UISizes.height.h16),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: UIFullFillButton(
+                        onPressed: () async {
+                          if (_slots.isEmpty) return;
+                          final applied = await _applyCurrent(context);
+                          if (!applied) return;
+                          final isLast = (_current == _slots.length - 1);
+                          if (isLast) {
+                            final ok =
+                                await _checkAllSelectedAvailability(context);
+                            if (!ok) return;
+                            _finalizeAndClose(context);
+                          } else {
+                            _current += 1;
+                            (context as Element).markNeedsBuild();
+                          }
+                        },
+                        isFullWidth: true,
+                        backgroundColor: UIColors.primary,
+                        child: UIText(
+                          title: (_current == _slots.length - 1)
+                              ? context.confirm
+                              : context.continuation,
+                          titleColor: UIColors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<bool> _applyCurrent(BuildContext context) async {
+    final slot = _slots[_current];
+    final selectedUi = _controllerFor(_current).entities;
+    final need = (slot.limited <= 0) ? 1 : slot.limited;
+
+    final s = _bloc.state;
+    final dm = s.dateOfOptions?[slot.option.id] ?? const {};
+    final hm = s.hourOfOptions?[slot.option.id] ?? const {};
+    final mm = s.minuteOfOptions?[slot.option.id] ?? const {};
+    if (!(dm.containsKey(0) && hm.containsKey(0) && mm.containsKey(0))) {
+      ToastUtils.show(context, message: context.pleaseFillAllRequiredFields);
+      return false;
+    }
+
+    final pool = s.technicians;
+    for (final tech in selectedUi) {
+      final r = TechnicianDistanceGuard.checkForTech(tech, pool, maxKm: 10.0);
+      if (r != DistanceCheckResult.ok) {
+        TechnicianDistanceGuard.showErrorToast(context, r);
+        return false;
+      }
+    }
+
+    final mapped = _mapSelectedToDistanceEntities(selectedUi, pool);
+    if (mapped.length != need) {
+      ToastUtils.show(context,
+          message: need == 1
+              ? 'Vui lòng chọn 1 Kỹ thuật viên.'
+              : 'Vui lòng chọn đủ $need Kỹ thuật viên.');
+      return false;
+    }
+
+    final beforeMap = _bloc.state.techOfOptions?[slot.option.id] ??
+        const <int, List<ExpertiseTechnicianDistanceEntity>>{};
+    final beforeLen =
+        (beforeMap[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[])
+            .length;
+
+    _bloc.add(SelectTechnicianEvent(
+        option: slot.option, idx: slot.idx, entities: mapped));
+
+    try {
+      await _bloc.stream.firstWhere((st) {
+        final m = st.techOfOptions?[slot.option.id] ??
+            const <int, List<ExpertiseTechnicianDistanceEntity>>{};
+        final cur =
+            (m[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[]).length;
+        return cur == mapped.length && cur != beforeLen;
+      }).timeout(const Duration(milliseconds: 500));
+      return true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  List<ExpertiseTechnicianDistanceEntity> _mapSelectedToDistanceEntities(
+      List<TechnicianEntity> selected, List<dynamic> pool) {
+    final out = <ExpertiseTechnicianDistanceEntity>[];
+    for (final t in selected) {
+      final key1 = (t.expertiseId ?? '').trim();
+      final key2 = t.id.trim();
+      for (final it in pool) {
+        if (it is ExpertiseTechnicianDistanceEntity) {
+          if (it.id == key1 || it.technician.id == key2) {
+            out.add(it);
+            break;
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  Future<bool> _checkAllSelectedAvailability(BuildContext context) async {
+    final s = _bloc.state;
+    final selectedOptions = s.selectedOptions ?? [];
+    final dateOfOptions = s.dateOfOptions ?? {};
+    final hourOfOptions = s.hourOfOptions ?? {};
+    final minuteOfOptions = s.minuteOfOptions ?? {};
+    final techOfOptions = s.techOfOptions ?? {};
+
+    for (final selected in selectedOptions) {
+      final id = selected.id;
+      final dm = dateOfOptions[id] ?? const {};
+      if (!dm.containsKey(0)) {
+        ToastUtils.show(context, message: context.pleaseFillAllRequiredFields);
+        return false;
+      }
+      final d = dm[0]!;
+      final h = (hourOfOptions[id]?[0] ?? 0);
+      final m = (minuteOfOptions[id]?[0] ?? 0);
+      final serveTime =
+          "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+      final schedule = DateTime(d.year, d.month, d.day, h, m);
+
+      final techs =
+          techOfOptions[id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
+      if (techs.isEmpty) {
+        ToastUtils.show(context, message: 'Vui lòng chọn Kỹ thuật viên.');
+        return false;
+      }
+
+      for (final e in techs) {
+        final c = Completer<(bool, String)>();
+        _bloc.add(CheckAvailabilityEvent(
+          technicianId: e.technician.id,
+          schedule: schedule,
+          serveTime: serveTime,
+          onDone: (ok, msg) => c.complete((ok, msg)),
+        ));
+        final res = await c.future;
+        if (!res.$1) {
+          ToastUtils.show(context, message: 'KTV bận: ${res.$2}');
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  void _finalizeAndClose(BuildContext context) {
+    _didFinalize = true;
+    final s = _bloc.state;
+
+    final out = <CartItemOptionEntity>[];
+    final selectedOptions = s.selectedOptions ?? [];
+    final dateOfOptions = s.dateOfOptions ?? {};
+    final hourOfOptions = s.hourOfOptions ?? {};
+    final minuteOfOptions = s.minuteOfOptions ?? {};
+    final surchargeOfOptions = s.surchargeOfOptions ?? {};
+    final techOfOptions = s.techOfOptions ?? {};
+
+    for (final selected in selectedOptions) {
+      final id = selected.id;
+      final dm = dateOfOptions[id] ?? const {};
+      if (dm.isEmpty) return;
+      final k = (dm.keys.toList()..sort()).first;
+      final d = dm[k]!;
+      final h = (hourOfOptions[id]?[k] ?? 0);
+      final m = (minuteOfOptions[id]?[k] ?? 0);
+      final sc = (surchargeOfOptions[id]?[k] ?? 0);
+      final techs =
+          techOfOptions[id]?[k] ?? const <ExpertiseTechnicianDistanceEntity>[];
+
+      final copies = selected.numOfOption <= 0 ? 1 : selected.numOfOption;
+      for (int i = 0; i < copies; i++) {
+        final opt = selected.clone();
+        opt.uuid = const Uuid().v4();
+        opt.date = d;
+        opt.time =
+            "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+        opt.numOfOption = 1;
+        opt.timeSurcharge = sc;
+        opt.distanceSurcharge = 0;
+        opt.technicians = (i < techs.length)
+            ? [
+                ExpertiseTechnicianDistanceEntity(
+                  id: techs[i].id,
+                  technician: techs[i].technician,
+                  distanceString: techs[i].distanceString,
+                  totalComment: techs[i].totalComment,
+                  updatedAt: techs[i].updatedAt,
+                  createdAt: techs[i].createdAt,
+                ),
+              ]
+            : [];
+        out.add(opt);
+      }
+    }
+
+    if (onApply != null) onApply!(entity, out);
+    context.router.popForced(true);
+  }
+}

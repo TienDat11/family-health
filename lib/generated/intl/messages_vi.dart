@@ -774,6 +774,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Vui lòng nhập đúng mã giới thiệu"),
         "pleaseEnterReferralCode":
             MessageLookupByLibrary.simpleMessage("Vui lòng nhập mã giới thiệu"),
+        "pleaseEnterTheTechnician":
+            MessageLookupByLibrary.simpleMessage("Vui lòng nhập Kỹ Thuật Viên"),
         "pleaseEntering": MessageLookupByLibrary.simpleMessage("Vui lòng nhập"),
         "pleaseFillAllRequiredFields": MessageLookupByLibrary.simpleMessage(
             "Vui lòng chọn đủ thông tin các trường!"),
@@ -910,6 +912,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Chọn thời gian cụ thể sử dụng dịch vụ"),
         "selectTechnician":
             MessageLookupByLibrary.simpleMessage("Chọn kỹ thuật viên"),
+        "selectTechnicianAgain":
+            MessageLookupByLibrary.simpleMessage("Chọn lại KTV"),
         "selectTime": MessageLookupByLibrary.simpleMessage("Chọn giờ"),
         "selected": MessageLookupByLibrary.simpleMessage("Đã chọn"),
         "selectedCount": m28,
@@ -1027,6 +1031,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Chi tiết giới thiệu Kỹ thuật viên"),
         "technicianReferralList":
             MessageLookupByLibrary.simpleMessage("Danh sách giới thiệu KTV"),
+        "technicianTooFarMessage": MessageLookupByLibrary.simpleMessage(
+            "KTV bạn chọn hiện đang ở xa vị trí của bạn. Vui lòng chọn lại KTV."),
         "techniciansNearYou":
             MessageLookupByLibrary.simpleMessage("Kỹ thuật viên gần bạn"),
         "thursday": MessageLookupByLibrary.simpleMessage("Thứ 5"),

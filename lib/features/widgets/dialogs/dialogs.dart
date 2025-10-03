@@ -114,6 +114,7 @@ part 'upgrade_account_failure_dialog.dart';
 part 'technician_location_permission_dialog.dart';
 part 'cart_service_item_select_time_dialog_v2.dart';
 part 'cart_service_item_select_technician_dialog_v2.dart';
+part 'cart_service_item_quick_edit_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;

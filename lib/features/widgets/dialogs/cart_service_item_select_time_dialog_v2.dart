@@ -10,11 +10,15 @@ mixin CartServiceItemTimeDialogV2Delegate {
 class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
   late CartServiceItemEditBloc _bloc;
   late PaymentBloc _paymentBloc;
+  final double? initialLat;
+  final double? initialLon;
   CartServiceItemTimeDialogV2Delegate? delegate;
 
   CartServiceItemSelectTimeDialogV2({
     required this.cartEntity,
     required this.entity,
+    this.initialLat,
+    this.initialLon,
   }) {
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
     _paymentBloc = featureLocator.get<PaymentBloc>();
@@ -85,10 +89,82 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       currentLat: _paymentBloc.state.currentLat,
       currentLon: _paymentBloc.state.currentLon,
     ));
+
   }
 
   final CartEntity cartEntity;
   final CartItemEntity entity;
+
+  bool _didFinalize = false;
+
+  List<CartItemOptionEntity> _buildDraftOptions() {
+    final s = _bloc.state;
+    final selected = s.selectedOptions ?? [];
+    final dateOf = s.dateOfOptions ?? {};
+    final hourOf = s.hourOfOptions ?? {};
+    final minuteOf = s.minuteOfOptions ?? {};
+    final surchargeOf = s.surchargeOfOptions ?? {};
+    final techOf = s.techOfOptions ?? {};
+
+    final out = <CartItemOptionEntity>[];
+    for (final base in selected) {
+      final id = base.id;
+      final dMap = dateOf[id] ?? const {};
+      final hMap = hourOf[id] ?? const {};
+      final mMap = minuteOf[id] ?? const {};
+      if (!(dMap.containsKey(0) &&
+          hMap.containsKey(0) &&
+          mMap.containsKey(0))) {
+        continue;
+      }
+
+      final d = dMap[0]!;
+      final h = hMap[0]!;
+      final m = mMap[0]!;
+      final sc = (surchargeOf[id]?[0] ?? 0);
+      final distList =
+          techOf[id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
+
+      final copies = base.numOfOption <= 0 ? 1 : base.numOfOption;
+      for (int i = 0; i < copies; i++) {
+        final opt = base.clone();
+        opt.uuid = const Uuid().v4();
+        opt.date = d;
+        opt.time =
+            "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+        opt.numOfOption = 1;
+        opt.timeSurcharge = sc;
+        opt.distanceSurcharge = 0;
+        opt.isSelected = true;
+
+        if (i < distList.length) {
+          final e = distList[i];
+          opt.technicians = [
+            ExpertiseTechnicianDistanceEntity(
+              id: e.id,
+              technician: e.technician,
+              distanceString: e.distanceString,
+              totalComment: e.totalComment,
+              updatedAt: e.updatedAt,
+              createdAt: e.createdAt,
+            ),
+          ];
+        } else {
+          opt.technicians = [];
+        }
+        out.add(opt);
+      }
+    }
+    return out;
+  }
+
+  void _persistDraftToCartIfAny() {
+    if (_didFinalize) return;
+    final draft = _buildDraftOptions();
+    if (draft.isNotEmpty) {
+      delegate?.onTimeDialogV2Confirm(entity: entity, options: draft);
+    }
+  }
 
   @override
   Widget headerBuilder(BuildContext context) {
@@ -115,7 +191,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
             ),
             GestureDetector(
               onTap: () {
-                _bloc.add(CartServiceItemClearEvent());
+                _persistDraftToCartIfAny();
                 context.router.popForced(false);
               },
               child: SvgPicture.asset(UISvgs.closeSvg),
@@ -130,46 +206,52 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
 
   @override
   Widget contentBuilder(BuildContext context) {
-    return AppBlocBuilder(
-      bloc: _bloc,
-      builder: (context, isLoading) {
-        return FlexibleScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: UISizes.height.h16),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
-                child: UIText(
-                  title: context.selectSpecificServiceTime,
-                  titleColor: UIColors.text,
-                  fontWeight: FontWeight.w700,
-                  titleSize: UISizes.font.sp16,
-                ),
-              ),
-              SizedBox(height: UISizes.height.h16),
-              UIServiceSelectTimeContentListV2(
-                cartEntity: cartEntity,
-                bloc: _bloc,
-              ),
-              SizedBox(height: UISizes.height.h28),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-                child: UIFullFillButton(
-                  onPressed: () => _onContinueSelectTime(context),
-                  isFullWidth: true,
-                  backgroundColor: UIColors.primary,
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (didPop) {
+        if (didPop) _persistDraftToCartIfAny();
+      },
+      child: AppBlocBuilder(
+        bloc: _bloc,
+        builder: (context, isLoading) {
+          return FlexibleScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: UISizes.height.h16),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
                   child: UIText(
-                    title: context.continuation,
-                    titleColor: UIColors.white,
-                    fontWeight: FontWeight.w500,
+                    title: context.selectSpecificServiceTime,
+                    titleColor: UIColors.text,
+                    fontWeight: FontWeight.w700,
+                    titleSize: UISizes.font.sp16,
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-      },
+                SizedBox(height: UISizes.height.h16),
+                UIServiceSelectTimeContentListV2(
+                  cartEntity: cartEntity,
+                  bloc: _bloc,
+                ),
+                SizedBox(height: UISizes.height.h28),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+                  child: UIFullFillButton(
+                    onPressed: () => _onContinueSelectTime(context),
+                    isFullWidth: true,
+                    backgroundColor: UIColors.primary,
+                    child: UIText(
+                      title: context.continuation,
+                      titleColor: UIColors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -278,6 +360,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
   }
 
   void _finalizeAndClose(BuildContext context) {
+    _didFinalize = true;
     final s = _bloc.state;
     final List<CartItemOptionEntity> out = [];
     final selectedOptions = s.selectedOptions ?? [];
