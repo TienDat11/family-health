@@ -11,6 +11,7 @@ import 'package:glasses/data/requests/change_avatar_params.dart';
 import 'package:glasses/data/requests/change_profile_params.dart';
 import 'package:glasses/domain/entities/user_entity.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
+import 'package:glasses/domain/usecases/auth_usecases.dart';
 import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -29,6 +30,7 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
   final ChangeUserAvatarUseCase updateProfileAvatar;
   final StorageRepository storageRepository;
   final DeleteUserUseCase deleteProfile;
+  final ClearDeviceIdUseCase clearDeviceId;
 
   ProfileBloc({
     required this.fetchProfile,
@@ -38,6 +40,7 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     required this.updateProfileAvatar,
     required this.deleteProfile,
     required this.storageRepository,
+    required this.clearDeviceId,
   }) : super(ProfileState.initialize()) {
     on<ProfileEventInitialize>(_onInitialize);
     on<ProfileEventLogout>(_onLogout);
@@ -109,8 +112,9 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
     LogUtils.methodIn();
     try {
       emit(state.loading());
+      await clearDeviceId.exec();
       storageRepository.clear();
-      await Future.delayed(const Duration(seconds: 3));
+      // await Future.delayed(const Duration(seconds: 3));
       emit(state.unloading());
       event.onLogoutSuccess?.call();
     } on Exception catch (e) {

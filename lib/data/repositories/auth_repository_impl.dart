@@ -120,4 +120,9 @@ class AuthRepositoryImpl extends AuthRepository {
     );
     return UserQrModel.fromJson(response.data as Map<String, dynamic>);
   }
+
+  @override
+  Future<void> clearDeviceId() async {
+    await client.post(ApiEndpoints.clearDeviceId);
+  }
 }

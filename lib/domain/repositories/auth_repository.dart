@@ -30,4 +30,5 @@ abstract class AuthRepository {
   Future<ApiTokenResponse> refresh(RefreshTokenCredentials credentials);
   Future<dynamic> sendOtp(SendOtpParams params);
   Future<UserQrModel> fetchUserByQR({required String pId});
+  Future<void> clearDeviceId();
 }

@@ -738,4 +738,7 @@ void setupDomainLocator() {
   domainLocator.registerLazySingleton<CheckTechnicianAvailabilityUseCase>(
     () => CheckTechnicianAvailabilityUseCase(repo: dataLocator()),
   );
+  domainLocator.registerLazySingleton<ClearDeviceIdUseCase>(
+      () => ClearDeviceIdUseCase(repository: dataLocator()),
+  );
 }
