@@ -248,3 +248,15 @@ class GetUserProfileByQRCodeUseCase
     this.params = params;
   }
 }
+
+class ClearDeviceIdUseCase extends UseCase<void> {
+  final AuthRepository repository;
+
+  ClearDeviceIdUseCase({
+    required this.repository,
+  });
+  @override
+  Future<void> exec() async {
+    await repository.clearDeviceId();
+  }
+}

@@ -263,6 +263,7 @@ void setupFeatureLocator() {
       updateProfileAvatar: domainLocator(),
       deleteProfile: domainLocator(),
       fettchChangeProfile: domainLocator(),
+      clearDeviceId: domainLocator(),
     ),
   );
 
