@@ -13,8 +13,10 @@ import 'package:glasses/shared/utils/string_utils.dart';
 class UIPaymentPackageItem extends StatelessWidget {
   final CartItemEntity entity;
   final bool isValid;
-  final void Function(int optionIndex, CartItemOptionEntity option)? onEditOption;
-  final void Function(int optionIndex, CartItemOptionEntity option)? onEditTechnician;
+  final void Function(int optionIndex, CartItemOptionEntity option)?
+      onEditOption;
+  final void Function(int optionIndex, CartItemOptionEntity option)?
+      onEditTechnician;
 
   const UIPaymentPackageItem({
     super.key,
@@ -42,7 +44,8 @@ class UIPaymentPackageItem extends StatelessWidget {
     );
   }
 
-  Widget _buildOptionWidget(BuildContext context, {required int index, required CartItemOptionEntity option}) {
+  Widget _buildOptionWidget(BuildContext context,
+      {required int index, required CartItemOptionEntity option}) {
     return Row(
       children: [
         BorderImage.network(
@@ -81,7 +84,9 @@ class UIPaymentPackageItem extends StatelessWidget {
                           alignment: Alignment.topRight,
                           child: UIText(
                             title: context.vnd(
-                              MoneyUtils.getServiceMoney(price: option.price, discount: option.discount),
+                              MoneyUtils.getServiceMoney(
+                                  price: option.price,
+                                  discount: option.discount),
                             ),
                             titleColor: UIColors.green500,
                             titleSize: UISizes.font.sp14,
@@ -101,7 +106,8 @@ class UIPaymentPackageItem extends StatelessWidget {
                       physics: const NeverScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,
                       itemBuilder: (_, idx) {
-                        if (idx >= (option.technicians?.length ?? 0)) return const SizedBox.shrink();
+                        if (idx >= (option.technicians?.length ?? 0))
+                          return const SizedBox.shrink();
                         final technician = option.technicians!.elementAt(idx);
                         return Row(
                           children: [
@@ -121,9 +127,20 @@ class UIPaymentPackageItem extends StatelessWidget {
                           ],
                         );
                       },
-                      separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h2),
+                      separatorBuilder: (_, __) =>
+                          SizedBox(height: UISizes.height.h2),
                       itemCount: option.technicians?.length ?? 1,
                     ),
+                    if (!isValid)
+                      Padding(
+                        padding: EdgeInsets.only(top: UISizes.height.h8),
+                        child: UIText(
+                          title: context.technicianTooFarMessage,
+                          titleSize: UISizes.font.sp12,
+                          titleColor: UIColors.red500,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     SizedBox(height: UISizes.height.h8),
                     UIText(
                       title: context.serveTimeFormatted(
@@ -138,27 +155,25 @@ class UIPaymentPackageItem extends StatelessWidget {
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,
                     ),
-                    SizedBox(height: UISizes.square.r8),
-
+                    SizedBox(height: UISizes.height.h8),
                     if (!isValid && onEditTechnician != null)
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: SizedBox(
-                          width: UISizes.width.w108,
-                          height: UISizes.height.h28,
-                          child: UIFullFillButton(
-                            onPressed: () => onEditTechnician!(index, option),
-                            isFullWidth: true,
-                            backgroundColor: UIColors.primary,
-                            child: UIText(
-                              title: context.selectTechnicianAgain,
-                              titleColor: UIColors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        child: UIFullFillButton(
+                          onPressed: () => onEditTechnician!(index, option),
+                          isFullWidth: false,
+                          backgroundColor: UIColors.primary,
+                          autoFitText: true,
+                          child: UIText(
+                            title: context.selectTechnicianAgain,
+                            titleColor: UIColors.white,
+                            fontWeight: FontWeight.w500,
+                            titleSize: UISizes.font.sp13,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ),
-
                     if (isValid && onEditOption != null)
                       GestureDetector(
                         onTap: () => onEditOption!(index, option),
@@ -169,17 +184,6 @@ class UIPaymentPackageItem extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                           fontStyle: FontStyle.italic,
                           decoration: TextDecoration.underline,
-                        ),
-                      ),
-
-                    if (!isValid)
-                      Padding(
-                        padding: EdgeInsets.only(top: UISizes.height.h8),
-                        child: UIText(
-                          title: context.technicianTooFarMessage,
-                          titleSize: UISizes.font.sp12,
-                          titleColor: UIColors.red500,
-                          fontWeight: FontWeight.w500,
                         ),
                       ),
                   ],

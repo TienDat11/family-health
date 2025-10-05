@@ -100,3 +100,19 @@ class RefreshAddressAndLocationEvent extends PaymentEvent {
   final String? addressId;
   RefreshAddressAndLocationEvent({this.addressId});
 }
+
+class SetTechnicianDistanceValidityEvent extends PaymentEvent {
+  final bool isValid;
+  SetTechnicianDistanceValidityEvent({required this.isValid});
+}
+
+class UpdateCartItemFullOptionsEvent extends PaymentEvent {
+  final String cartId;
+  final String itemId;
+  final List<CartItemOptionEntity> options;
+  UpdateCartItemFullOptionsEvent({
+    required this.cartId,
+    required this.itemId,
+    required this.options,
+  });
+}

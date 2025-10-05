@@ -27,25 +27,27 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     final Map<String, bool> multiTimesOfOptions = {};
     final List<CartItemOptionEntity> options = [];
 
+    final prevMulti = _bloc.state.multiTimesOfOptions ?? const <String, bool>{};
+
     for (final opt in entity.selectedOptions) {
       final cloned = opt.clone();
       numOfOptions[cloned.id] =
-          cloned.numOfOption == 0 ? 1 : cloned.numOfOption;
+          (numOfOptions[cloned.id] ?? 0) + (cloned.numOfOption == 0 ? 1 : cloned.numOfOption);
       final i = options.indexWhere((e) => e.id == cloned.id);
       if (i != -1) {
         options[i].numOfOption += 1;
-        multiTimesOfOptions[cloned.id] = false;
       } else {
         options.add(cloned);
-        multiTimesOfOptions[cloned.id] = false;
       }
+      multiTimesOfOptions[cloned.id] =
+      prevMulti.containsKey(cloned.id) ? prevMulti[cloned.id]! : (opt.date == null || opt.time == null);
     }
 
     final hourOfOptions = <String, Map<int, int>>{};
     final minuteOfOptions = <String, Map<int, int>>{};
     final dateOfOptions = <String, Map<int, DateTime>>{};
     final techOfOptions =
-        <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
+    <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
 
     for (final opt in entity.selectedOptions) {
       final id = opt.id;
@@ -65,8 +67,7 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       dateOfOptions[id] = d;
 
       final t = <int, List<ExpertiseTechnicianDistanceEntity>>{};
-      if ((opt.technicians ?? []).isNotEmpty)
-        t[0] = List.from(opt.technicians!);
+      if ((opt.technicians ?? []).isNotEmpty) t[0] = List.from(opt.technicians!);
       techOfOptions[id] = t;
     }
 
@@ -93,18 +94,16 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     ));
   }
 
-  late final List<_TechSlot> _slots = _buildSlots();
-  final Map<int, TechnicianSelectController> _controllers = {};
-  int _current = 0;
-  bool _didFinalize = false;
-
-  List<_TechSlot> _buildSlots() {
-    final selectedOptions =
-        _bloc.state.selectedOptions ?? const <CartItemOptionEntity>[];
-    return selectedOptions
+  List<_TechSlot> get _slots {
+    final selected = _bloc.state.selectedOptions ?? const <CartItemOptionEntity>[];
+    return selected
         .map((o) => _TechSlot(option: o, idx: 0, limited: o.numOfOption))
         .toList();
   }
+
+  final Map<int, TechnicianSelectController> _controllers = {};
+  int _current = 0;
+  bool _didFinalize = false;
 
   TechnicianSelectController _controllerFor(int pageIdx) {
     if (_controllers[pageIdx] != null) return _controllers[pageIdx]!;
@@ -115,15 +114,15 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
         const <ExpertiseTechnicianDistanceEntity>[];
     final mapped = list
         .map((e) => TechnicianEntity(
-              id: e.technician.id,
-              name: e.technician.name,
-              thumbnail: e.technician.thumbnail,
-              expertiseId: e.id,
-              description: e.technician.description,
-              isFavorite: e.technician.isFavorite,
-              images: e.technician.images,
-              averageStar: e.technician.averageStar,
-            ))
+      id: e.technician.id,
+      name: e.technician.name,
+      thumbnail: e.technician.thumbnail,
+      expertiseId: e.id,
+      description: e.technician.description,
+      isFavorite: e.technician.isFavorite,
+      images: e.technician.images,
+      averageStar: e.technician.averageStar,
+    ))
         .toList();
     c.addList(mapped);
     _controllers[pageIdx] = c;
@@ -170,10 +169,15 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     return AppBlocBuilder(
       bloc: _bloc,
       builder: (_, __) {
+        if (_current >= _slots.length) _current = _slots.isEmpty ? 0 : _slots.length - 1;
         final slot = _slots.isEmpty ? null : _slots[_current];
         final controller = (_slots.isEmpty)
             ? TechnicianSelectController()
             : _controllerFor(_current);
+
+        final hasTech = _bloc.state.technicians.isNotEmpty;
+        final isTechLoading = (_bloc.state.isInitialLoading == true || _bloc.state.isLoading == true) && !hasTech;
+
         return FlexibleScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,16 +194,32 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
               ),
               SizedBox(height: UISizes.height.h16),
               UIServiceSelectTimeContentListV2(
-                  cartEntity: cartEntity, bloc: _bloc),
+                cartEntity: cartEntity,
+                bloc: _bloc,
+              ),
               SizedBox(height: UISizes.height.h16),
-              if (slot != null)
-                UICartServiceTechniciansWidget(
-                  bloc: _bloc,
-                  entity: slot.option,
-                  idx: slot.idx,
-                  limited: slot.limited,
-                  controller: controller,
-                ),
+              if (slot != null) ...[
+                if (isTechLoading)
+                  const _TechniciansSkeletonGrid()
+                else if (!hasTech)
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                    child: UIText(
+                      title: 'Không tìm thấy KTV gần bạn.',
+                      titleColor: UIColors.hint,
+                      titleSize: UISizes.font.sp13,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  )
+                else
+                  UICartServiceTechniciansWidget(
+                    bloc: _bloc,
+                    entity: slot.option,
+                    idx: slot.idx,
+                    limited: slot.limited,
+                    controller: controller,
+                  ),
+              ],
               SizedBox(height: UISizes.height.h16),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
@@ -213,8 +233,7 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
                           if (!applied) return;
                           final isLast = (_current == _slots.length - 1);
                           if (isLast) {
-                            final ok =
-                                await _checkAllSelectedAvailability(context);
+                            final ok = await _checkAllSelectedAvailability(context);
                             if (!ok) return;
                             _finalizeAndClose(context);
                           } else {
@@ -268,28 +287,25 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
 
     final mapped = _mapSelectedToDistanceEntities(selectedUi, pool);
     if (mapped.length != need) {
-      ToastUtils.show(context,
-          message: need == 1
-              ? 'Vui lòng chọn 1 Kỹ thuật viên.'
-              : 'Vui lòng chọn đủ $need Kỹ thuật viên.');
+      ToastUtils.show(
+        context,
+        message: need == 1 ? 'Vui lòng chọn 1 Kỹ thuật viên.' : 'Vui lòng chọn đủ $need Kỹ thuật viên.',
+      );
       return false;
     }
 
     final beforeMap = _bloc.state.techOfOptions?[slot.option.id] ??
         const <int, List<ExpertiseTechnicianDistanceEntity>>{};
     final beforeLen =
-        (beforeMap[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[])
-            .length;
+        (beforeMap[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[]).length;
 
-    _bloc.add(SelectTechnicianEvent(
-        option: slot.option, idx: slot.idx, entities: mapped));
+    _bloc.add(SelectTechnicianEvent(option: slot.option, idx: slot.idx, entities: mapped));
 
     try {
       await _bloc.stream.firstWhere((st) {
         final m = st.techOfOptions?[slot.option.id] ??
             const <int, List<ExpertiseTechnicianDistanceEntity>>{};
-        final cur =
-            (m[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[]).length;
+        final cur = (m[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[]).length;
         return cur == mapped.length && cur != beforeLen;
       }).timeout(const Duration(milliseconds: 500));
       return true;
@@ -334,12 +350,10 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       final d = dm[0]!;
       final h = (hourOfOptions[id]?[0] ?? 0);
       final m = (minuteOfOptions[id]?[0] ?? 0);
-      final serveTime =
-          "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+      final serveTime = "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
       final schedule = DateTime(d.year, d.month, d.day, h, m);
 
-      final techs =
-          techOfOptions[id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
+      final techs = techOfOptions[id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
       if (techs.isEmpty) {
         ToastUtils.show(context, message: 'Vui lòng chọn Kỹ thuật viên.');
         return false;
@@ -384,30 +398,28 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       final h = (hourOfOptions[id]?[k] ?? 0);
       final m = (minuteOfOptions[id]?[k] ?? 0);
       final sc = (surchargeOfOptions[id]?[k] ?? 0);
-      final techs =
-          techOfOptions[id]?[k] ?? const <ExpertiseTechnicianDistanceEntity>[];
+      final techs = techOfOptions[id]?[k] ?? const <ExpertiseTechnicianDistanceEntity>[];
 
       final copies = selected.numOfOption <= 0 ? 1 : selected.numOfOption;
       for (int i = 0; i < copies; i++) {
         final opt = selected.clone();
         opt.uuid = const Uuid().v4();
         opt.date = d;
-        opt.time =
-            "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+        opt.time = "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
         opt.numOfOption = 1;
         opt.timeSurcharge = sc;
         opt.distanceSurcharge = 0;
         opt.technicians = (i < techs.length)
             ? [
-                ExpertiseTechnicianDistanceEntity(
-                  id: techs[i].id,
-                  technician: techs[i].technician,
-                  distanceString: techs[i].distanceString,
-                  totalComment: techs[i].totalComment,
-                  updatedAt: techs[i].updatedAt,
-                  createdAt: techs[i].createdAt,
-                ),
-              ]
+          ExpertiseTechnicianDistanceEntity(
+            id: techs[i].id,
+            technician: techs[i].technician,
+            distanceString: techs[i].distanceString,
+            totalComment: techs[i].totalComment,
+            updatedAt: techs[i].updatedAt,
+            createdAt: techs[i].createdAt,
+          ),
+        ]
             : [];
         out.add(opt);
       }
@@ -417,3 +429,87 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     context.router.popForced(true);
   }
 }
+
+class _TechniciansSkeletonGrid extends StatelessWidget {
+  const _TechniciansSkeletonGrid({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final horizontal = UISizes.width.w16;
+    final spacing = UISizes.width.w12;
+    final cardRadius = UISizes.square.r12;
+    final imgRadius = UISizes.square.r10;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: horizontal),
+      child: LayoutBuilder(
+        builder: (ctx, cons) {
+          final totalW = cons.maxWidth;
+          final itemW = (totalW - spacing) / 2;
+          final imgH = UISizes.height.h92;
+          final lineH = UISizes.height.h10;
+          final gap = UISizes.height.h8;
+          final cardH = imgH + gap + lineH + gap + lineH + UISizes.height.h18;
+
+          return GridView.builder(
+            itemCount: 4,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: spacing,
+              mainAxisSpacing: spacing,
+              mainAxisExtent: cardH,
+            ),
+            itemBuilder: (_, __) {
+              return Container(
+                padding: EdgeInsets.all(UISizes.square.r8),
+                decoration: BoxDecoration(
+                  color: UIColors.white,
+                  borderRadius: BorderRadius.circular(cardRadius),
+                  border: Border.all(color: UIColors.enableBorder),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // ảnh
+                    LoadingSkeleton(
+                      height: imgH,
+                      width: itemW - UISizes.square.r16,
+                      borderRadius: imgRadius,
+                    ),
+                    SizedBox(height: gap),
+                    // tên
+                    LoadingSkeleton(
+                      height: lineH,
+                      width: itemW * 0.6,
+                      borderRadius: UISizes.square.r6,
+                    ),
+                    SizedBox(height: gap / 2),
+                    // hàng distance + rating
+                    Row(
+                      children: [
+                        LoadingSkeleton(
+                          height: lineH,
+                          width: UISizes.width.w40,
+                          borderRadius: UISizes.square.r6,
+                        ),
+                        const Spacer(),
+                        LoadingSkeleton(
+                          height: lineH,
+                          width: UISizes.width.w36,
+                          borderRadius: UISizes.square.r6,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+

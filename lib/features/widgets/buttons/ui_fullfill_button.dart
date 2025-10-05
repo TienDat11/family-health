@@ -2,22 +2,14 @@ part of 'buttons.dart';
 
 class UIFullFillButton extends StatelessWidget {
   final VoidCallback? onPressed;
-
-  /// Typically the button's label.
-  ///
-  /// {@macro flutter.widgets.ProxyWidget.child}
   final Widget? child;
 
-  /// Customizes button's width.
   final bool isFullWidth;
-
-  /// Customizes this button's appearance.
-  /// Null by default.
   final Color? backgroundColor;
-
   final bool isEnabled;
-
   final ButtonStyle? style;
+  final EdgeInsetsGeometry? contentPadding;
+  final bool autoFitText;
 
   const UIFullFillButton({
     super.key,
@@ -27,19 +19,38 @@ class UIFullFillButton extends StatelessWidget {
     this.isFullWidth = false,
     this.isEnabled = true,
     this.style,
+    this.contentPadding,
+    this.autoFitText = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    ButtonStyle style = this.style ??
-        ElevatedButton.styleFrom(backgroundColor: backgroundColor);
+    final ButtonStyle base = ElevatedButton.styleFrom(
+      backgroundColor: backgroundColor,
+      padding: contentPadding ??
+          EdgeInsets.symmetric(horizontal: UISizes.height.h16),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+    );
+
+    ButtonStyle merged = base;
+    if (style != null) merged = merged.merge(style);
+    merged = merged.merge(AppButtonStyle.fullFillButtonStyle);
+
+    Widget effectiveChild = child ?? const SizedBox.shrink();
+    if (autoFitText) {
+      effectiveChild = FittedBox(fit: BoxFit.scaleDown, child: effectiveChild);
+    }
+
+    final btn = ElevatedButton(
+      onPressed: isEnabled ? onPressed : null,
+      style: merged,
+      child: effectiveChild,
+    );
+
     return FullWidthWrapper(
       isFullWidth: isFullWidth,
-      child: ElevatedButton(
-        onPressed: isEnabled ? onPressed : null,
-        style: style.merge(AppButtonStyle.fullFillButtonStyle),
-        child: child,
-      ),
+      child: btn,
     );
   }
 }
