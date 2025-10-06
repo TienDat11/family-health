@@ -5,7 +5,6 @@ class AddressCreatedState extends BaseBlocState {
   final String? district;
   final String? ward;
   final bool isDefault;
-
   final String? streetMessage;
   final String? fullNameMessage;
   final String? phoneMessage;

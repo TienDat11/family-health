@@ -129,6 +129,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "accumulatedPoints":
             MessageLookupByLibrary.simpleMessage("Điểm tích luỹ"),
         "active": MessageLookupByLibrary.simpleMessage("Đang hoạt động"),
+        "addAddress": MessageLookupByLibrary.simpleMessage("Thêm địa chỉ"),
         "addAddressFailed": MessageLookupByLibrary.simpleMessage(
             "Thêm địa chỉ không thành công!"),
         "addAddressSuccessful":
@@ -437,6 +438,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "emailNotFound":
             MessageLookupByLibrary.simpleMessage("Không tìm thấy Email"),
+        "enterAddressInstruction": MessageLookupByLibrary.simpleMessage(
+            "Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay."),
         "enterDiscountCodeVoucher":
             MessageLookupByLibrary.simpleMessage("Nhập mã giảm giá (voucher)"),
         "enterMessage": MessageLookupByLibrary.simpleMessage("Nhập tin nhắn"),

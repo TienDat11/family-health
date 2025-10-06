@@ -670,5 +670,7 @@
   "technicianImplemented": "Kỹ thuật viên thực hiện",
   "pleaseEnterTheTechnician": "Vui lòng nhập Kỹ Thuật Viên",
   "technicianTooFarMessage": "KTV bạn chọn hiện đang ở xa vị trí của bạn. Vui lòng chọn lại KTV.",
-  "selectTechnicianAgain": "Chọn lại KTV"
+  "selectTechnicianAgain": "Chọn lại KTV",
+  "addAddress": "Thêm địa chỉ",
+  "enterAddressInstruction": "Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay."
 }

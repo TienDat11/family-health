@@ -7,11 +7,13 @@ import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/data/requests/service_combo_detail_rating_count_request.dart';
+import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/prize_entity.dart';
 import 'package:glasses/domain/entities/service_combo_detail_rating_count_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/promotion_entity.dart';
 import 'package:glasses/domain/enums/favorite_type.dart';
+import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/cart_usecases.dart';
 import 'package:glasses/domain/usecases/service_combo_detail_rating_count_usecase.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
@@ -32,6 +34,7 @@ class ServiceDetailBloc
   final CheckFavouritePackageUseCase checkFavouritePackage;
   final GetPromotionsUseCase getPromotions;
   final FavouriteUpdateUseCase favouriteUpdateUseCase;
+  final FetchPaymentAddressUseCase fetchPaymentAddresses;
 
   ServiceDetailBloc({
     required this.fetchPackage,
@@ -40,6 +43,7 @@ class ServiceDetailBloc
     required this.checkFavouritePackage,
     required this.getPromotions,
     required this.favouriteUpdateUseCase,
+    required this.fetchPaymentAddresses,
   }) : super(ServiceDetailState.initialize()) {
     on<FetchServiceDetailEvent>(_fetchServiceDetail);
     on<SelectedPackageEvent>(_onSelectedPackage);
@@ -85,15 +89,20 @@ class ServiceDetailBloc
         promotions = await getPromotions.exec();
       } catch (e) {}
 
+      List<AddressEntity> addresses = const [];
+      try {
+        addresses = await fetchPaymentAddresses.exec();
+      } catch (_) {}
+
       emit(state.copyWith(
-        entity: entity,
-        ratingCounts: ratingResult.data,
-        isInitialLoading: false,
-        isFavorite: isFavorite,
-        isFavoritedInBackend: isFavoritedInBackend,
-        promotions: promotions,
-        favouriteId: favouriteId,
-      ));
+          entity: entity,
+          ratingCounts: ratingResult.data,
+          isInitialLoading: false,
+          isFavorite: isFavorite,
+          isFavoritedInBackend: isFavoritedInBackend,
+          promotions: promotions,
+          favouriteId: favouriteId,
+          addresses: addresses));
     } catch (e) {}
   }
 

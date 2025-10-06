@@ -6199,6 +6199,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Thêm địa chỉ`
+  String get addAddress {
+    return Intl.message(
+      'Thêm địa chỉ',
+      name: 'addAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay.`
+  String get enterAddressInstruction {
+    return Intl.message(
+      'Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay.',
+      name: 'enterAddressInstruction',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

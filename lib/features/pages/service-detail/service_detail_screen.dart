@@ -220,6 +220,17 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       ToastUtils.show(context, message: context.pleaseSelectService);
       return;
     }
+
+    if (_bloc.state.addresses.isEmpty) {
+      showFirstTimeAddressDialog(
+        context,
+        onReload: () {
+          _bloc.add(FetchServiceDetailEvent(id: widget.id));
+        },
+      );
+      return;
+    }
+
     _cartBloc.add(AddToCartEvent(
       entity: entity,
       items: _bloc.state.selectedPackages,
