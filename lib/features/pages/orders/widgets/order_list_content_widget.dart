@@ -59,7 +59,8 @@ class OrderListContentWidget extends StatelessWidget {
     );
 
     if (isComplainTab) {
-      final complainEntities = context.select<OrderBloc, List<TechnicianComplainEntity>>(
+      final complainEntities =
+          context.select<OrderBloc, List<TechnicianComplainEntity>>(
         (b) => b.state.complainEntities,
       );
 
@@ -68,7 +69,7 @@ class OrderListContentWidget extends StatelessWidget {
           onRefresh: _onRefresh,
           child: ListView.separated(
             padding: EdgeInsets.all(UISizes.square.r16),
-            itemBuilder: (_, idx) {
+            itemBuilder: (ctx, idx) {
               final entity = complainEntities.elementAt(idx);
               return OrderComplainsItem(
                 complain: entity,
@@ -106,16 +107,24 @@ class OrderListContentWidget extends StatelessWidget {
       final entities = context.select<OrderBloc, List<OrderEntity>>(
         (b) => b.state.entities,
       );
+      final cancellingIds = context
+          .select<OrderBloc, Set<String>>((b) => b.state.cancellingOrderIds);
+      final cancelledIds = context
+          .select<OrderBloc, Set<String>>((b) => b.state.cancelledOrderIds);
 
       if (entities.isNotEmpty) {
         return RefreshIndicator(
           onRefresh: _onRefresh,
           child: ListView.separated(
             padding: EdgeInsets.all(UISizes.square.r16),
-            itemBuilder: (_, idx) {
+            itemBuilder: (ctx, idx) {
               final entity = entities.elementAt(idx);
+              final isCancelling = cancellingIds.contains(entity.id);
+              final isCancelled = cancelledIds.contains(entity.id);
               return OrderItem(
                 entity: entity,
+                isCancelling: isCancelling,
+                isCancelled: isCancelled,
                 onItemPressed: () {
                   context.router.push(OrderDetailRoute(id: entity.id));
                 },
@@ -151,6 +160,4 @@ class OrderListContentWidget extends StatelessWidget {
       );
     }
   }
-
-
 }

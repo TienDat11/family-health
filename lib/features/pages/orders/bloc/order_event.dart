@@ -2,13 +2,22 @@ part of 'order_bloc.dart';
 
 sealed class OrderEvent extends BaseEvent {}
 
-class InitializeOrderEvent extends OrderEvent {}
+class InitializeOrderEvent extends OrderEvent {
+  final OrderStatus? tab;
+  final String? search;
+  final bool onlyCurrent;
+
+  InitializeOrderEvent({
+    this.tab,
+    this.search,
+    this.onlyCurrent = false,
+  });
+}
 
 class RefreshOrderListEvent extends OrderEvent {}
 
 class ChangedOrderStatusEvent extends OrderEvent {
   final OrderStatus status;
-
   ChangedOrderStatusEvent({required this.status});
 }
 
@@ -31,6 +40,5 @@ class CancelOrderStatusEvent extends OrderEvent {
 
 class SearchOrderEvent extends OrderEvent {
   final String search;
-
   SearchOrderEvent({required this.search});
 }

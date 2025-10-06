@@ -1,24 +1,31 @@
 part of 'dialogs.dart';
 
 mixin OrderCancelFormDialogDelegate {
-  void onCancelOrderRequest(OrderEntity entity, String reason);
+  void onCancelOrderRequest(
+      OrderEntity entity, String reason, String description);
 }
-//dialog huỷ đơn hàng
-class OrderCancelController extends ValueNotifier<String?> {
-  OrderCancelController() : super(null);
+
+class OrderCancelReasonController extends ValueNotifier<String?> {
+  OrderCancelReasonController() : super(null);
+}
+
+class OrderCancelDescriptionController extends ValueNotifier<String> {
+  OrderCancelDescriptionController() : super('');
 }
 
 class OrderCancelFormDialog extends BaseDialog {
   OrderCancelFormDialogDelegate? delegate;
 
-  late OrderCancelController _controller;
-  late TextEditingController _otherReasonController;
+  late OrderCancelReasonController _reason;
+  late OrderCancelDescriptionController _desc;
+  late TextEditingController _descTextController;
   late OrderEntity _entity;
 
   OrderCancelFormDialog({required OrderEntity entity}) {
     _entity = entity;
-    _controller = OrderCancelController();
-    _otherReasonController = TextEditingController();
+    _reason = OrderCancelReasonController();
+    _desc = OrderCancelDescriptionController();
+    _descTextController = TextEditingController();
   }
 
   @override
@@ -77,13 +84,13 @@ class OrderCancelFormDialog extends BaseDialog {
                     Row(
                       children: [
                         ValueListenableBuilder<String?>(
-                          valueListenable: _controller,
+                          valueListenable: _reason,
                           builder: (context, value, child) {
                             return UICheckboxButton(
-                              isSelected: (_controller.value == context.urgent),
+                              isSelected: (_reason.value == context.urgent),
                               onChanged: (isSelected) {
                                 if (isSelected) {
-                                  _controller.value = context.urgent;
+                                  _reason.value = context.urgent;
                                 }
                               },
                             );
@@ -105,15 +112,14 @@ class OrderCancelFormDialog extends BaseDialog {
                     Row(
                       children: [
                         ValueListenableBuilder<String?>(
-                          valueListenable: _controller,
+                          valueListenable: _reason,
                           builder: (context, value, child) {
                             return UICheckboxButton(
-                              isSelected: (_controller.value ==
+                              isSelected: (_reason.value ==
                                   context.dontWannaUseService),
                               onChanged: (isSelected) {
                                 if (isSelected) {
-                                  _controller.value =
-                                      context.dontWannaUseService;
+                                  _reason.value = context.dontWannaUseService;
                                 }
                               },
                             );
@@ -135,14 +141,14 @@ class OrderCancelFormDialog extends BaseDialog {
                     Row(
                       children: [
                         ValueListenableBuilder<String?>(
-                          valueListenable: _controller,
+                          valueListenable: _reason,
                           builder: (context, value, child) {
                             return UICheckboxButton(
                               isSelected:
-                                  (_controller.value == context.changeCoupon),
+                                  (_reason.value == context.changeCoupon),
                               onChanged: (isSelected) {
                                 if (isSelected) {
-                                  _controller.value = context.changeCoupon;
+                                  _reason.value = context.changeCoupon;
                                 }
                               },
                             );
@@ -164,17 +170,13 @@ class OrderCancelFormDialog extends BaseDialog {
                     Row(
                       children: [
                         ValueListenableBuilder<String?>(
-                          valueListenable: _controller,
+                          valueListenable: _reason,
                           builder: (context, value, child) {
                             return UICheckboxButton(
-                              isSelected:
-                                  (_controller.value != context.changeCoupon &&
-                                      _controller.value != context.urgent &&
-                                      _controller.value !=
-                                          context.dontWannaUseService),
+                              isSelected: (_reason.value == context.other),
                               onChanged: (isSelected) {
                                 if (isSelected) {
-                                  _controller.value = null;
+                                  _reason.value = context.other;
                                 }
                               },
                             );
@@ -209,21 +211,20 @@ class OrderCancelFormDialog extends BaseDialog {
                       fontWeight: FontWeight.w400,
                     ),
                     SizedBox(height: UISizes.height.h8),
-                    ValueListenableBuilder<String?>(
-                      valueListenable: _controller,
+                    ValueListenableBuilder<String>(
+                      valueListenable: _desc,
                       builder: (context, value, child) {
-                        LogUtils.d('value: $value');
-                        if (!(_controller.value != context.changeCoupon &&
-                            _controller.value != context.urgent &&
-                            _controller.value != context.dontWannaUseService)) {
-                          _otherReasonController = TextEditingController();
+                        if (_descTextController.text != value) {
+                          _descTextController.value = TextEditingValue(
+                            text: value,
+                            selection:
+                                TextSelection.collapsed(offset: value.length),
+                          );
                         }
-                        LogUtils.d(
-                            '_otherReasonController: ${_otherReasonController.text}');
                         return UITextArea(
-                          controller: _otherReasonController,
+                          controller: _descTextController,
                           onChanged: (s) {
-                            _controller.value = s;
+                            _desc.value = s;
                           },
                         );
                       },
@@ -232,17 +233,18 @@ class OrderCancelFormDialog extends BaseDialog {
                 ),
                 SizedBox(height: UISizes.height.h28),
                 ValueListenableBuilder<String?>(
-                  valueListenable: _controller,
+                  valueListenable: _reason,
                   builder: (context, value, child) {
                     return UIFullFillButton(
                       onPressed: () {
                         context.router.popForced();
                         delegate?.onCancelOrderRequest(
                           _entity,
-                          _controller.value!,
+                          _reason.value!,
+                          _desc.value.trim(),
                         );
                       },
-                      isEnabled: !_controller.value.isNullOrEmpty,
+                      isEnabled: _reason.value?.isNotEmpty == true,
                       isFullWidth: true,
                       backgroundColor: UIColors.red500,
                       child: UIText(

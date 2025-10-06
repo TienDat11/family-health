@@ -33,40 +33,70 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onInitializeOrder(
-    InitializeOrderEvent event,
-    Emitter<OrderState> emit,
-  ) async {
+      InitializeOrderEvent event,
+      Emitter<OrderState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
-      fetchOrders.setSearch(null);
-      List<List<OrderEntity>> orders = await Future.wait([
-        ...OrderStatus.values.where((e) => e != OrderStatus.complain).map((e) {
-          fetchOrders.setParams(e);
-          return fetchOrders.exec();
-        }),
-      ]);
+      final currentTab = event.tab ?? state.tabSelected;
+      final currentSearch = event.search ?? state.searchKeyword;
 
-      Map<OrderStatus, List<OrderEntity>> mapEntities = {};
-
-      for (var i = 0;
-          i < OrderStatus.values.where((e) => e != OrderStatus.complain).length;
-          i++) {
-        mapEntities[OrderStatus.values
-            .where((e) => e != OrderStatus.complain)
-            .elementAt(i)] = List.unmodifiable(orders[i]);
+      if (currentSearch != null) {
+        fetchOrders.setSearch(currentSearch.isEmpty ? null : currentSearch);
+      } else {
+        fetchOrders.setSearch(null);
       }
 
-      List<TechnicianComplainEntity> complains = await getOrderComplains.exec();
-      Map<OrderStatus, List<TechnicianComplainEntity>> mapComplainEntities = {
-        OrderStatus.complain: List.unmodifiable(complains),
+      if (event.onlyCurrent) {
+        if (currentTab == OrderStatus.complain) {
+          final complains = await getOrderComplains.exec();
+          emit(state.copyWith(
+            tabSelected: currentTab,
+            complainEntities: complains,
+            isInitialLoading: false,
+            searchKeyword: currentSearch,
+          ));
+        } else {
+          fetchOrders.setParams(currentTab);
+          final orders = await fetchOrders.exec();
+          emit(state.copyWith(
+            tabSelected: currentTab,
+            entities: orders,
+            isInitialLoading: false,
+            searchKeyword: currentSearch,
+          ));
+        }
+        LogUtils.methodOut();
+        return;
+      }
+
+      final statuses = OrderStatus.values.where((e) => e != OrderStatus.complain);
+      final orders = await Future.wait(statuses.map((e) {
+        fetchOrders.setParams(e);
+        return fetchOrders.exec();
+      }));
+
+      final mapEntities = <OrderStatus, List<OrderEntity>>{};
+      var i = 0;
+      for (final s in statuses) {
+        mapEntities[s] = List<OrderEntity>.unmodifiable(orders[i]);
+        i++;
+      }
+
+      final complains = await getOrderComplains.exec();
+      final Map<OrderStatus, List<TechnicianComplainEntity>> mapComplainEntities = {
+        OrderStatus.complain: List<TechnicianComplainEntity>.unmodifiable(complains),
       };
 
-      LogUtils.d("orders_length: ${orders.length}");
       emit(state.mapWithMapEntities(
         mapEntities: mapEntities,
         mapComplainEntities: mapComplainEntities,
       ));
-      emit(state.copyWith(isInitialLoading: false));
+      emit(state.copyWith(
+        isInitialLoading: false,
+        searchKeyword: currentSearch,
+        tabSelected: currentTab,
+      ));
     } catch (e) {
       emit(state.copyWith(entities: [], isInitialLoading: false));
       LogUtils.e(e.toString());
@@ -75,18 +105,18 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onRefreshOrderList(
-    RefreshOrderListEvent event,
-    Emitter<OrderState> emit,
-  ) async {
+      RefreshOrderListEvent event,
+      Emitter<OrderState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
       if (state.isComplainTab) {
-        List<TechnicianComplainEntity> complains =
-            await getOrderComplains.exec();
+        final complains = await getOrderComplains.exec();
         emit(state.copyWith(complainEntities: complains));
       } else {
         fetchOrders.setParams(state.tabSelected);
-        List<OrderEntity> orders = await fetchOrders.exec();
+        fetchOrders.setSearch(state.searchKeyword?.isEmpty == true ? null : state.searchKeyword);
+        final orders = await fetchOrders.exec();
         emit(state.copyWith(entities: orders));
       }
     } catch (e) {
@@ -96,19 +126,17 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onChangedOrderStatus(
-    ChangedOrderStatusEvent event,
-    Emitter<OrderState> emit,
-  ) async {
+      ChangedOrderStatusEvent event,
+      Emitter<OrderState> emit,
+      ) async {
     LogUtils.methodIn();
     fetchOrders.setSearch(null);
     if (event.status == OrderStatus.complain) {
       if (state.mapComplainEntities[event.status] == null ||
           state.mapComplainEntities[event.status]!.isEmpty) {
         try {
-          List<TechnicianComplainEntity> complains =
-              await getOrderComplains.exec();
-          emit(state.copyWith(
-              complainEntities: complains, tabSelected: event.status));
+          final complains = await getOrderComplains.exec();
+          emit(state.copyWith(complainEntities: complains, tabSelected: event.status));
         } catch (e) {
           LogUtils.e(e.toString());
           emit(state.copyWith(tabSelected: event.status));
@@ -121,7 +149,7 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
           state.mapEntities[event.status]!.isEmpty) {
         try {
           fetchOrders.setParams(event.status);
-          List<OrderEntity> orders = await fetchOrders.exec();
+          final orders = await fetchOrders.exec();
           emit(state.copyWith(entities: orders, tabSelected: event.status));
         } catch (e) {
           LogUtils.e(e.toString());
@@ -135,11 +163,12 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onCancelOrder(
-    CancelOrderStatusEvent event,
-    Emitter<OrderState> emit,
-  ) async {
+      CancelOrderStatusEvent event,
+      Emitter<OrderState> emit,
+      ) async {
     try {
-      emit(state.copyWith(isInitialLoading: true));
+      final s = Set<String>.from(state.cancellingOrderIds)..add(event.orderId);
+      emit(state.copyWith(cancellingOrderIds: s));
 
       cancelOrder.setParams(
         orderId: event.orderId,
@@ -148,61 +177,38 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
       );
       await cancelOrder.exec();
 
-      List<List<OrderEntity>> orders = await Future.wait([
-        ...OrderStatus.values.where((e) => e != OrderStatus.complain).map((e) {
-          fetchOrders.setParams(e);
-          return fetchOrders.exec();
-        }),
-      ]);
+      final afterCancelling = Set<String>.from(s)..remove(event.orderId);
+      final cancelled = Set<String>.from(state.cancelledOrderIds)..add(event.orderId);
 
-      Map<OrderStatus, List<OrderEntity>> mapEntities = {};
-
-      for (var i = 0;
-          i < OrderStatus.values.where((e) => e != OrderStatus.complain).length;
-          i++) {
-        mapEntities[OrderStatus.values
-            .where((e) => e != OrderStatus.complain)
-            .elementAt(i)] = List.unmodifiable(orders[i]);
-      }
-
-      // Refresh complains
-      List<TechnicianComplainEntity> complains = await getOrderComplains.exec();
-      Map<OrderStatus, List<TechnicianComplainEntity>> mapComplainEntities = {
-        OrderStatus.complain: List.unmodifiable(complains),
-      };
-
-      emit(state.mapWithMapEntities(
-        mapEntities: mapEntities,
-        mapComplainEntities: mapComplainEntities,
+      emit(state.copyWith(
+        cancellingOrderIds: afterCancelling,
+        cancelledOrderIds: cancelled,
       ));
-      emit(state.copyWith(isInitialLoading: false));
       event.onSuccess?.call();
     } catch (e) {
+      final s3 = Set<String>.from(state.cancellingOrderIds)..remove(event.orderId);
       LogUtils.e(e.toString());
       event.onFailure?.call();
-      emit(state.copyWith(isInitialLoading: false));
+      emit(state.copyWith(cancellingOrderIds: s3));
     }
   }
 
   FutureOr<void> _onSearchOrder(
-    SearchOrderEvent event,
-    Emitter<OrderState> emit,
-  ) async {
+      SearchOrderEvent event,
+      Emitter<OrderState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
-      emit(state.copyWith(isLoading: true));
-
+      emit(state.copyWith(isLoading: true, searchKeyword: event.search));
       if (state.isComplainTab) {
         getOrderComplains.setSearch(event.search);
         final complains = await getOrderComplains.exec();
         emit(state.copyWith(complainEntities: complains));
         return;
       }
-
       fetchOrders.setParams(state.tabSelected);
-      fetchOrders.setSearch(event.search);
-      List<OrderEntity> orders = await fetchOrders.exec();
-
+      fetchOrders.setSearch(event.search.isEmpty ? null : event.search);
+      final orders = await fetchOrders.exec();
       emit(state.copyWith(entities: orders));
     } catch (e) {
       LogUtils.e(e.toString());

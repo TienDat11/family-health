@@ -11,6 +11,7 @@ import 'package:glasses/features/pages/order-detail/widgets/order_detail_informa
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_package_list.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_payment_detail.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_payment_widget.dart';
+import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
@@ -43,7 +44,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
         OrderCancelFormDialogDelegate,
         OrderCancelCompletedDialogDelegate {
   late OrderDetailBloc _bloc;
-
+  late OrderBloc _orderBloc;
   @override
   void initState() {
     _bloc = featureLocator.get<OrderDetailBloc>();
@@ -51,6 +52,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialOrderDetailEvent(id: widget.id));
     });
+    _orderBloc = featureLocator.get<OrderBloc>();
   }
 
   @override
@@ -96,7 +98,6 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
   void onViewOrderJourney() {
     OrderJourneyDialog()
       ..initialize(context: context)
-      // ..delegate = this
       ..show();
   }
 
@@ -121,16 +122,30 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
   void onClosePressed() {}
 
   @override
-  void onCancelOrderRequest(OrderEntity entity, String reason) {
-    OrderCancelCompletedDialog()
-      ..initialize(context: context)
-      ..delegate = this
-      ..show();
+  void onCancelOrderRequest(
+      OrderEntity entity, String reason, String description) {
+    _orderBloc.add(CancelOrderStatusEvent(
+      orderId: entity.id,
+      reason: reason,
+      description: description,
+      onFailure: () {},
+      onSuccess: () {
+        OrderCancelCompletedDialog(orderId: widget.id)
+          ..initialize(context: context)
+          ..delegate = this
+          ..show();
+        _bloc.add(InitialOrderDetailEvent(id: widget.id));
+      },
+    ));
   }
 
   @override
-  void backToHome() {}
+  void backToHome(BuildContext context) {
+    context.router.push(HomeRoute());
+  }
 
   @override
-  void openOrder() {}
+  void openOrder(BuildContext context, String orderId) {
+    context.router.push(OrderDetailRoute(id: orderId));
+  }
 }
