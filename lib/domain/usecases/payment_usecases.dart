@@ -51,10 +51,12 @@ class CheckTechnicianAvailabilityParams {
   final String technicianId;
   final DateTime schedule; // date only
   final String serveTime; // HH:mm
+  final String busyMinutes;
   CheckTechnicianAvailabilityParams({
     required this.technicianId,
     required this.schedule,
     required this.serveTime,
+    required this.busyMinutes
   });
 }
 
@@ -76,6 +78,7 @@ class CheckTechnicianAvailabilityUseCase extends UseCaseParams<
       technicianId: _p.technicianId,
       schedule: _p.schedule,
       serveTime: _p.serveTime,
+      busyMinutes: _p.busyMinutes
     );
   }
 }

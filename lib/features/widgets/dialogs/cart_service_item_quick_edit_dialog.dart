@@ -351,7 +351,8 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       final h = (hourOfOptions[id]?[0] ?? 0);
       final m = (minuteOfOptions[id]?[0] ?? 0);
       final serveTime = "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
-      final schedule = DateTime(d.year, d.month, d.day, h, m);
+      final schedule = DateTime(d.year, d.month, d.day);
+      final busyMinutes = selected.title;
 
       final techs = techOfOptions[id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
       if (techs.isEmpty) {
@@ -365,6 +366,7 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
           technicianId: e.technician.id,
           schedule: schedule,
           serveTime: serveTime,
+          busyMinutes: busyMinutes,
           onDone: (ok, msg) => c.complete((ok, msg)),
         ));
         final res = await c.future;

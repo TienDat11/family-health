@@ -66,7 +66,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "${entity.title} - ${option.title}",
+                        title: "${entity.title} - ${option.title.withMinutesSuffix()}",
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         fontWeight: FontWeight.w600,

@@ -9,6 +9,7 @@ class CheckJobTimeRequestDto with _$CheckJobTimeRequestDto {
     required String technicianId,
     required String schedule,
     required String serveTime,
+    required String busyMinutes,
   }) = _CheckJobTimeRequestDto;
 
   factory CheckJobTimeRequestDto.fromJson(Map<String, dynamic> json) =>

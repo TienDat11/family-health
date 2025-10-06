@@ -89,7 +89,6 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       currentLat: _paymentBloc.state.currentLat,
       currentLon: _paymentBloc.state.currentLon,
     ));
-
   }
 
   final CartEntity cartEntity;
@@ -321,8 +320,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       final optionId = selected.id;
 
       final dateMap = dateOfOptions[optionId] ?? const {};
-      final has0 = dateMap.containsKey(0);
-      if (!has0) {
+      if (!dateMap.containsKey(0)) {
         ToastUtils.show(context, message: context.pleaseFillAllRequiredFields);
         return false;
       }
@@ -332,7 +330,8 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       final m = (minuteOfOptions[optionId]?[0] ?? 0);
       final serveTime =
           "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
-      final schedule = DateTime(d.year, d.month, d.day, h, m);
+      final schedule = DateTime(d.year, d.month, d.day);
+      final busyMinutes = selected.title;
 
       final techList = techOfOptions[optionId]?[0] ??
           const <ExpertiseTechnicianDistanceEntity>[];
@@ -347,6 +346,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
           technicianId: e.technician.id,
           schedule: schedule,
           serveTime: serveTime,
+          busyMinutes: busyMinutes,
           onDone: (ok, msg) => c.complete((ok, msg)),
         ));
         final res = await c.future;
@@ -356,6 +356,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
         }
       }
     }
+
     return true;
   }
 

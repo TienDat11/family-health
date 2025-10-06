@@ -21,22 +21,28 @@ mixin OrderItemInterface {
   Future<void> onCancelOrder();
 }
 
-class OrderItem extends StatelessWidget
-    with OrderItemInterface, OrderStatusMixin {
+class OrderItem extends StatelessWidget with OrderItemInterface, OrderStatusMixin {
   final OrderEntity entity;
   final VoidCallback? onItemPressed;
   final VoidCallback? onItemCanceled;
   final VoidCallback? onTakeReviewed;
+  final bool isCancelling;
+  final bool isCancelled;
+
   const OrderItem({
     super.key,
     required this.entity,
     this.onItemPressed,
     this.onItemCanceled,
     this.onTakeReviewed,
+    this.isCancelling = false,
+    this.isCancelled = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final effectiveStatus = isCancelled ? OrderStatus.cancelled : entity.status;
+
     if (entity.type == CartType.package) {
       return GestureDetector(
         onTap: onItemPressed,
@@ -68,7 +74,7 @@ class OrderItem extends StatelessWidget
                       titleSize: UISizes.font.sp16,
                     ),
                     const Spacer(),
-                    if (entity.status == OrderStatus.completed) ...[
+                    if (effectiveStatus == OrderStatus.completed) ...[
                       GestureDetector(
                         onTap: onTakeReview,
                         child: Row(
@@ -124,9 +130,9 @@ class OrderItem extends StatelessWidget
                       titleSize: UISizes.font.sp13,
                     ),
                     SizedBox(width: UISizes.square.r4),
-                    getOrderStatus(context, entity.status),
+                    getOrderStatus(context, effectiveStatus),
                     const Spacer(),
-                    _buildActionButton(context), //huỷ đơn hoàng
+                    _buildActionButton(context, effectiveStatus),
                   ],
                 ),
               ),
@@ -169,7 +175,7 @@ class OrderItem extends StatelessWidget
                     ),
                   ),
                   const Spacer(),
-                  if (entity.status == OrderStatus.completed) ...[
+                  if (effectiveStatus == OrderStatus.completed) ...[
                     GestureDetector(
                       onTap: onTakeReview,
                       child: Row(
@@ -214,9 +220,9 @@ class OrderItem extends StatelessWidget
                     titleSize: UISizes.font.sp12,
                   ),
                   SizedBox(width: UISizes.square.r4),
-                  getOrderStatus(context, entity.status),
+                  getOrderStatus(context, effectiveStatus),
                   const Spacer(),
-                  _buildActionButton(context),
+                  _buildActionButton(context, effectiveStatus),
                 ],
               ),
             ),
@@ -226,16 +232,39 @@ class OrderItem extends StatelessWidget
     );
   }
 
-  Widget _buildActionButton(BuildContext context) {
-    return _buildCancelActionButton(context);
+  Widget _buildActionButton(BuildContext context, OrderStatus effectiveStatus) {
+    return _buildCancelActionButton(context, effectiveStatus);
   }
 
-  Widget _buildCancelActionButton(BuildContext context) {
-    //nếu đã huỷ thì hiện này
-    if (entity.status != OrderStatus.ordered) {
+  Widget _buildCancelActionButton(BuildContext context, OrderStatus effectiveStatus) {
+    if (effectiveStatus != OrderStatus.ordered) {
       return SizedBox(height: UISizes.height.h48);
     }
-    // nếu chưa huỷ
+    if (isCancelling) {
+      return UIOutlinedButton(
+        onPressed: null,
+        style: OutlinedButton.styleFrom(
+          fixedSize: Size(double.infinity, UISizes.height.h32),
+        ).merge(AppButtonStyle.cancelOutlineButtonStyle),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: UISizes.square.r16,
+              height: UISizes.square.r16,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            SizedBox(width: UISizes.square.r8),
+            UIText(
+              title: context.processing,
+              titleColor: UIColors.red500,
+              titleSize: UISizes.font.sp12,
+              fontWeight: FontWeight.w500,
+            ),
+          ],
+        ),
+      );
+    }
     return UIOutlinedButton(
       onPressed: onItemCanceled,
       style: OutlinedButton.styleFrom(
@@ -244,34 +273,6 @@ class OrderItem extends StatelessWidget
       child: UIText(
         title: context.cancelOrder,
         titleColor: UIColors.red500,
-        titleSize: UISizes.font.sp12,
-        fontWeight: FontWeight.w500,
-      ),
-    );
-  }
-
-  Widget _buildReOrderActionButton(BuildContext context) {
-    return UIOutlinedButton(
-      onPressed: onReOrder,
-      style: OutlinedButton.styleFrom(
-        padding: EdgeInsets.symmetric(
-          horizontal: UISizes.width.w16,
-          vertical: UISizes.height.h8,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(UISizes.square.r8),
-        ),
-        elevation: 0,
-        shadowColor: Colors.transparent,
-        side: BorderSide(
-          width: 1.0,
-          color: UIColors.primaryColor,
-        ),
-        fixedSize: Size(double.infinity, UISizes.height.h32),
-      ),
-      child: UIText(
-        title: context.reOrder,
-        titleColor: UIColors.primaryColor,
         titleSize: UISizes.font.sp12,
         fontWeight: FontWeight.w500,
       ),

@@ -561,7 +561,7 @@ class _UICartServiceTechniciansWidgetState extends State<UICartServiceTechnician
               _controller.add(tapped);
             }
           }
-
+          final busyMinutes = widget.entity.title;
           context.read<CartServiceItemEditBloc>().add(
             CheckAvailabilityEvent(
               technicianId: tapped.id,
@@ -574,6 +574,7 @@ class _UICartServiceTechniciansWidgetState extends State<UICartServiceTechnician
                 }
                 _tryAddAfterCheck();
               },
+              busyMinutes: busyMinutes
             ),
           );
         },

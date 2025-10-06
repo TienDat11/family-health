@@ -20,12 +20,14 @@ class TechnicianScheduleRepositoryImpl implements TechnicianScheduleRepository {
     required String technicianId,
     required DateTime schedule,
     required String serveTime,
+    required String busyMinutes,
   }) async {
     final dateStr = DateFormat('yyyy-MM-dd').format(schedule);
     final req = CheckJobTimeRequestDto(
       technicianId: technicianId,
       schedule: dateStr,
       serveTime: serveTime,
+      busyMinutes: busyMinutes
     );
 
     LogUtils.d(

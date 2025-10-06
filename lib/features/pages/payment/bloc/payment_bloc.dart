@@ -261,24 +261,6 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     LogUtils.methodOut();
   }
 
-  String? _distStr(dynamic t) {
-    if (t is ExpertiseTechnicianDistanceEntity) return t.distanceString;
-    try {
-      if (t.distanceString is String) return t.distanceString as String;
-      final tech = t.technician;
-      if (tech != null && tech.distanceString is String) {
-        return tech.distanceString as String;
-      }
-    } catch (_) {}
-    return null;
-  }
-
-  double _distKm(dynamic t) {
-    final s = _distStr(t);
-    final d = parseDistanceKm(s);
-    return d ?? 0.0;
-  }
-
   String _techId(dynamic t) {
     if (t is ExpertiseTechnicianDistanceEntity) return t.technician.id;
     if (t is TechnicianEntity) return t.id;
@@ -658,18 +640,18 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onSetTechDistanceValidity(
-      SetTechnicianDistanceValidityEvent event,
-      Emitter<PaymentState> emit,
-      ) {
+    SetTechnicianDistanceValidityEvent event,
+    Emitter<PaymentState> emit,
+  ) {
     if (state.isTechDistanceValid != event.isValid) {
       emit(state.copyWith(isTechDistanceValid: event.isValid));
     }
   }
 
   FutureOr<void> _onUpdateCartItemFullOptions(
-      UpdateCartItemFullOptionsEvent event,
-      Emitter<PaymentState> emit,
-      ) {
+    UpdateCartItemFullOptionsEvent event,
+    Emitter<PaymentState> emit,
+  ) {
     final updatedCarts = state.cartEntities.map((c) {
       if (c.id != event.cartId) return c;
 
@@ -705,5 +687,4 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       emit: emit,
     );
   }
-
 }

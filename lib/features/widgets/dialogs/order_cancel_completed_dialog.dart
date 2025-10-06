@@ -1,23 +1,29 @@
 part of 'dialogs.dart';
 
 mixin OrderCancelCompletedDialogDelegate {
-  void openOrder();
-  void backToHome();
+  void openOrder(BuildContext context, String orderId);
+  void backToHome(BuildContext context);
 }
 
-enum OrderCancelCompletedDialogType {
-  detail,
-  list,
-}
+enum OrderCancelCompletedDialogType { detail, list }
 
 class OrderCancelCompletedDialog extends BaseDialog {
   OrderCancelCompletedDialogDelegate? delegate;
-
   late OrderCancelCompletedDialogType type;
+  final String orderId;
 
   OrderCancelCompletedDialog({
     this.type = OrderCancelCompletedDialogType.detail,
+    required this.orderId,
   });
+
+  void _popThen(BuildContext context, VoidCallback next) {
+    final root = context.router.root;
+    root.popForced();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      next();
+    });
+  }
 
   @override
   Dialog build(BuildContext context) {
@@ -60,8 +66,12 @@ class OrderCancelCompletedDialog extends BaseDialog {
                   Flexible(
                     child: UIOutlinedButton(
                       onPressed: () {
-                        delegate?.backToHome();
-                        context.router.popForced();
+                        _popThen(context, () {
+                          final rootCtx =
+                              context.router.root.navigatorKey.currentContext ??
+                                  context;
+                          delegate?.backToHome(rootCtx);
+                        });
                       },
                       style: AppButtonStyle.primaryOutlineButtonStyle,
                       isFullWidth: true,
@@ -77,8 +87,10 @@ class OrderCancelCompletedDialog extends BaseDialog {
                   Flexible(
                     child: UIFullFillButton(
                       onPressed: () {
-                        delegate?.openOrder();
-                        context.router.popForced();
+                        _popThen(context, () {
+                          context.router.root
+                              .push(OrderDetailRoute(id: orderId));
+                        });
                       },
                       isFullWidth: true,
                       backgroundColor: UIColors.primary,
@@ -95,8 +107,9 @@ class OrderCancelCompletedDialog extends BaseDialog {
             if (type == OrderCancelCompletedDialogType.list) ...[
               UIFullFillButton(
                 onPressed: () {
-                  delegate?.openOrder();
-                  context.router.popForced();
+                  _popThen(context, () {
+                    context.router.root.push(OrderDetailRoute(id: orderId));
+                  });
                 },
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,
