@@ -213,13 +213,13 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<ServiceDetailBloc>(
     () => ServiceDetailBloc(
-      fetchPackage: domainLocator(),
-      getRatingCountByStar: domainLocator(),
-      orderFavouriteSave: domainLocator(),
-      checkFavouritePackage: domainLocator(),
-      getPromotions: domainLocator(),
-      favouriteUpdateUseCase: domainLocator(),
-    ),
+        fetchPackage: domainLocator(),
+        getRatingCountByStar: domainLocator(),
+        orderFavouriteSave: domainLocator(),
+        checkFavouritePackage: domainLocator(),
+        getPromotions: domainLocator(),
+        favouriteUpdateUseCase: domainLocator(),
+        fetchPaymentAddresses: domainLocator()),
   );
 
   featureLocator.registerFactory<ComboDetailBloc>(
@@ -293,7 +293,10 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<AddressCreatedBloc>(
-    () => AddressCreatedBloc(createAddress: domainLocator()),
+    () => AddressCreatedBloc(
+        createAddress: domainLocator(),
+        getDefaultAddress: domainLocator(),
+        updateAddress: domainLocator()),
   );
 
   featureLocator.registerFactory<AddressBloc>(

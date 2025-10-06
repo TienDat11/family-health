@@ -13,6 +13,7 @@ import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/data/models/technician_service_type_model.dart';
+import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
@@ -21,7 +22,6 @@ import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/favourites_data_usecases.dart';
 import 'package:glasses/domain/usecases/order_favourite_save_usecase.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
-import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'technician_detail_event.dart';
@@ -32,9 +32,8 @@ class TechnicianDetailBloc extends BaseBloc<TechnicianDetailEvent, TechnicianDet
   final TechnicianFavouriteSaveUsecase technicianFavouriteSave;
   final CheckFavouriteTechnicianUseCase checkFavouriteTechnician;
   final FavouriteUpdateUseCase favouriteUpdateUseCase;
-
-  final GetTechnicianListWithDistanceUseCase fetchTechniciansWithDistance;
   final FetchPaymentAddressUseCase fetchPaymentAddresses;
+  final GetTechnicianListWithDistanceUseCase fetchTechniciansWithDistance;
   final ForwardGeocodeAddressUseCase forwardGeocodeAddress;
 
   TechnicianDetailBloc({
@@ -105,9 +104,9 @@ class TechnicianDetailBloc extends BaseBloc<TechnicianDetailEvent, TechnicianDet
       List<ExpertiseTechnicianDistanceEntity> techniciansDistance = [];
       double? curLat;
       double? curLon;
-
+      List<AddressEntity> addresses = const [];
       try {
-        final addresses = await fetchPaymentAddresses.exec();
+        addresses = await fetchPaymentAddresses.exec();
         if (addresses.isNotEmpty) {
           final a = addresses.last;
           final text = (a.address?.trim().isNotEmpty == true)
@@ -145,6 +144,7 @@ class TechnicianDetailBloc extends BaseBloc<TechnicianDetailEvent, TechnicianDet
         techniciansDistance: techniciansDistance,
         currentLat: curLat,
         currentLon: curLon,
+        addresses: addresses
       ));
     } catch (e) {
       emit(state.copyWith(isInitialLoading: false));

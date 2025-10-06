@@ -115,6 +115,8 @@ part 'technician_location_permission_dialog.dart';
 part 'cart_service_item_select_time_dialog_v2.dart';
 part 'cart_service_item_select_technician_dialog_v2.dart';
 part 'cart_service_item_quick_edit_dialog.dart';
+part 'payment_address_first_time_dialog.dart';
+part 'address_dialog_reload_delegate.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;

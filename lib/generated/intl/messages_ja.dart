@@ -126,6 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("このプロモーションを使用しないたびに累積されます。"),
         "accumulatedPoints": MessageLookupByLibrary.simpleMessage("累積ポイント"),
         "active": MessageLookupByLibrary.simpleMessage("アクティブ"),
+        "addAddress": MessageLookupByLibrary.simpleMessage("Thêm địa chỉ"),
         "addAddressFailed":
             MessageLookupByLibrary.simpleMessage("住所の追加に失敗しました！"),
         "addAddressSuccessful":
@@ -390,6 +391,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
         "email": MessageLookupByLibrary.simpleMessage("メール"),
         "emailNotFound": MessageLookupByLibrary.simpleMessage("メールが見つかりません"),
+        "enterAddressInstruction": MessageLookupByLibrary.simpleMessage(
+            "Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay."),
         "enterDiscountCodeVoucher":
             MessageLookupByLibrary.simpleMessage("割引コード（バウチャー）を入力"),
         "enterMessage": MessageLookupByLibrary.simpleMessage("メッセージを入力"),

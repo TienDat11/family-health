@@ -150,6 +150,16 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
       ToastUtils.show(context, message: context.pleaseSelectService);
       return;
     }
+
+    if (_bloc.state.addresses.isEmpty) {
+      PaymentAddressFirstTimeDialog()
+        ..initialize(context: context)
+        ..delegate = AddressDialogReloadDelegate(() {
+          _bloc.add(InitialStaffDetailEvent(id: widget.expertiseId));
+        })
+        ..show();
+      return;
+    }
     double? distanceKm;
     ExpertiseTechnicianDistanceEntity? picked;
     final expertiseId = _bloc.state.expertiseId;

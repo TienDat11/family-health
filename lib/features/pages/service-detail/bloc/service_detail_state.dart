@@ -10,6 +10,7 @@ class ServiceDetailState extends BaseBlocState {
   final bool isFavoritedInBackend;
   final List<PromotionEntity> promotions;
   final String? favouriteId;
+  final List<AddressEntity> addresses;
 
   ServiceDetailState({
     super.isInitialLoading,
@@ -24,6 +25,7 @@ class ServiceDetailState extends BaseBlocState {
     this.isFavoritedInBackend = false,
     this.promotions = const [],
     this.favouriteId,
+    this.addresses = const [],
   });
 
   factory ServiceDetailState.initialize() {
@@ -43,6 +45,7 @@ class ServiceDetailState extends BaseBlocState {
     bool? isFavoritedInBackend,
     List<PromotionEntity>? promotions,
     String? favouriteId,
+    List<AddressEntity>? addresses,
   }) {
     return ServiceDetailState(
       isLoading: isLoading ?? this.isLoading,
@@ -57,6 +60,7 @@ class ServiceDetailState extends BaseBlocState {
       isFavoritedInBackend: isFavoritedInBackend ?? this.isFavoritedInBackend,
       promotions: promotions ?? this.promotions,
       favouriteId: favouriteId ?? this.favouriteId,
+      addresses: addresses ?? this.addresses,
     );
   }
 }

@@ -125,6 +125,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("이 프로모션을 사용하지 않을 때마다 적립됩니다."),
         "accumulatedPoints": MessageLookupByLibrary.simpleMessage("누적 포인트"),
         "active": MessageLookupByLibrary.simpleMessage("활성"),
+        "addAddress": MessageLookupByLibrary.simpleMessage("Thêm địa chỉ"),
         "addAddressFailed": MessageLookupByLibrary.simpleMessage("주소 추가 실패!"),
         "addAddressSuccessful":
             MessageLookupByLibrary.simpleMessage("주소가 성공적으로 추가되었습니다!"),
@@ -382,6 +383,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
         "email": MessageLookupByLibrary.simpleMessage("이메일"),
         "emailNotFound": MessageLookupByLibrary.simpleMessage("이메일을 찾을 수 없습니다"),
+        "enterAddressInstruction": MessageLookupByLibrary.simpleMessage(
+            "Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay."),
         "enterDiscountCodeVoucher":
             MessageLookupByLibrary.simpleMessage("할인 코드 (바우처) 입력"),
         "enterMessage": MessageLookupByLibrary.simpleMessage("메시지 입력"),

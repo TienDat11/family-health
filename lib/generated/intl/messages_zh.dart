@@ -123,6 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("每次未使用此优惠都会累积。"),
         "accumulatedPoints": MessageLookupByLibrary.simpleMessage("累计积分"),
         "active": MessageLookupByLibrary.simpleMessage("活跃"),
+        "addAddress": MessageLookupByLibrary.simpleMessage("Thêm địa chỉ"),
         "addAddressFailed": MessageLookupByLibrary.simpleMessage("添加地址失败！"),
         "addAddressSuccessful": MessageLookupByLibrary.simpleMessage("地址添加成功！"),
         "addBank": MessageLookupByLibrary.simpleMessage("添加银行"),
@@ -370,6 +371,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
         "email": MessageLookupByLibrary.simpleMessage("电子邮件"),
         "emailNotFound": MessageLookupByLibrary.simpleMessage("未找到电子邮件"),
+        "enterAddressInstruction": MessageLookupByLibrary.simpleMessage(
+            "Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay."),
         "enterDiscountCodeVoucher":
             MessageLookupByLibrary.simpleMessage("输入折扣码（代金券）"),
         "enterMessage": MessageLookupByLibrary.simpleMessage("输入消息"),

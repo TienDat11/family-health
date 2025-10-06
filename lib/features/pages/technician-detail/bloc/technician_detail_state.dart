@@ -11,10 +11,10 @@ class TechnicianDetailState extends BaseBlocState {
   final bool isFavoritedInBackend;
   final String? favouriteId;
   final String? expertiseId;
-
   final List<ExpertiseTechnicianDistanceEntity> techniciansDistance;
   final double? currentLat;
   final double? currentLon;
+  final List<AddressEntity> addresses;
 
   TechnicianDetailState({
     super.isInitialLoading,
@@ -33,6 +33,7 @@ class TechnicianDetailState extends BaseBlocState {
     this.techniciansDistance = const [],
     this.currentLat,
     this.currentLon,
+    this.addresses = const [],
   });
 
   factory TechnicianDetailState.initial() {
@@ -56,6 +57,7 @@ class TechnicianDetailState extends BaseBlocState {
     List<ExpertiseTechnicianDistanceEntity>? techniciansDistance,
     double? currentLat,
     double? currentLon,
+    List<AddressEntity>? addresses,
   }) {
     return TechnicianDetailState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -74,6 +76,7 @@ class TechnicianDetailState extends BaseBlocState {
       techniciansDistance: techniciansDistance ?? this.techniciansDistance,
       currentLat: currentLat ?? this.currentLat,
       currentLon: currentLon ?? this.currentLon,
+      addresses: addresses ?? this.addresses,
     );
   }
 }
