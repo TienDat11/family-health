@@ -106,3 +106,25 @@ String? extractDistanceString(dynamic e) {
   } catch (_) {}
   return null;
 }
+
+extension MinutesLabelX on String {
+  String withMinutesSuffix([String suffix = 'phút']) {
+    final s = trim();
+    if (s.isEmpty) return s;
+
+    final lower = s.toLowerCase();
+    if (lower.contains('phút') || lower.endsWith('p') || lower.contains('min')) {
+      return this;
+    }
+
+    final n = int.tryParse(s);
+    if (n != null) return '$n $suffix';
+
+    final m = RegExp(r'\b(\d{1,3})\b').firstMatch(s);
+    if (m != null) {
+      return s.replaceFirst(m.group(0)!, '${m.group(1)} $suffix');
+    }
+    return this;
+  }
+}
+

@@ -123,12 +123,14 @@ class CheckAvailabilityEvent extends CartServiceItemEditEvent {
   final String technicianId;
   final DateTime schedule;
   final String serveTime;
+  final String busyMinutes;
   final void Function(bool ok, String msg)? onDone;
 
   CheckAvailabilityEvent({
     required this.technicianId,
     required this.schedule,
     required this.serveTime,
+    required this.busyMinutes,
     this.onDone,
   });
 }
@@ -527,6 +529,7 @@ class CartServiceItemEditBloc
           technicianId: e.technicianId,
           schedule: e.schedule,
           serveTime: e.serveTime,
+          busyMinutes: e.busyMinutes,
         ),
       );
       final res = await checkTechAvailability.exec();

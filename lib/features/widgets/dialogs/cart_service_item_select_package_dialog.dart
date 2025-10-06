@@ -385,7 +385,7 @@ class UsedTimeServiceItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UIText(
-                  title: entity.title,
+                  title: entity.title.withMinutesSuffix(),
                   titleSize: UISizes.font.sp14,
                   fontWeight: FontWeight.w500,
                   titleColor: UIColors.title,

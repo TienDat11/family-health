@@ -5,5 +5,6 @@ abstract class TechnicianScheduleRepository {
     required String technicianId,
     required DateTime schedule,
     required String serveTime,
+    required String busyMinutes,
   });
 }
