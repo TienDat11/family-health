@@ -1,9 +1,11 @@
+// features/pages/orders/order_screen.dart
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/pages/orders/widgets/order_list_content_widget.dart';
@@ -26,7 +28,10 @@ class OrderScreen extends StatefulWidget {
 }
 
 class _OrderScreenState extends State<OrderScreen>
-    with OrderListFilterDelegate, OrderCancelFormDialogDelegate {
+    with
+        OrderListFilterDelegate,
+        OrderCancelFormDialogDelegate,
+        OrderCancelCompletedDialogDelegate {
   late OrderBloc _bloc;
 
   @override
@@ -95,11 +100,15 @@ class _OrderScreenState extends State<OrderScreen>
   }
 
   @override
-  void onCancelOrderRequest(OrderEntity entity, String reason) {
+  void onCancelOrderRequest(
+    OrderEntity entity,
+    String reason,
+    String description,
+  ) {
     _bloc.add(CancelOrderStatusEvent(
       orderId: entity.id,
       reason: reason,
-      description: "",
+      description: description,
       onFailure: () {
         ToastUtils.show(
           context,
@@ -107,10 +116,20 @@ class _OrderScreenState extends State<OrderScreen>
         );
       },
       onSuccess: () {
-        OrderCancelCompletedDialog(type: OrderCancelCompletedDialogType.list)
+        OrderCancelCompletedDialog(type: OrderCancelCompletedDialogType.list, orderId: entity.id)
           ..initialize(context: context)
           ..show();
       },
     ));
+  }
+
+  @override
+  void backToHome(BuildContext context) {
+    context.router.push(HomeRoute());
+  }
+
+  @override
+  void openOrder(BuildContext context, String orderId) {
+    context.router.push(OrderDetailRoute(id: orderId));
   }
 }

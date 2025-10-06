@@ -5,15 +5,13 @@ class OrderState extends BaseBlocState {
   final Map<OrderStatus, List<OrderEntity>> mapEntities;
   final Map<OrderStatus, List<TechnicianComplainEntity>> mapComplainEntities;
   final Map<OrderStatus, bool> hasReachedEndMap;
+  final String searchKeyword;
+  final Set<String> cancellingOrderIds;
+  final Set<String> cancelledOrderIds;
 
-  List<OrderEntity> get entities {
-    return mapEntities[tabSelected] ?? [];
-  }
-
-  List<TechnicianComplainEntity> get complainEntities {
-    return mapComplainEntities[tabSelected] ?? [];
-  }
-
+  List<OrderEntity> get entities => mapEntities[tabSelected] ?? [];
+  List<TechnicianComplainEntity> get complainEntities =>
+      mapComplainEntities[tabSelected] ?? [];
   bool get isComplainTab => tabSelected == OrderStatus.complain;
 
   OrderState({
@@ -24,10 +22,23 @@ class OrderState extends BaseBlocState {
     this.mapEntities = const {},
     this.mapComplainEntities = const {},
     this.hasReachedEndMap = const {},
-  });
+    this.searchKeyword = '',
+    Set<String>? cancellingOrderIds,
+    Set<String>? cancelledOrderIds,
+  })  : cancellingOrderIds = cancellingOrderIds ?? const <String>{},
+        cancelledOrderIds = cancelledOrderIds ?? const <String>{};
 
   factory OrderState.initialize() {
-    return OrderState(isInitialLoading: true);
+    return OrderState(
+      isInitialLoading: true,
+      tabSelected: OrderStatus.all,
+      mapEntities: const {},
+      mapComplainEntities: const {},
+      hasReachedEndMap: const {},
+      searchKeyword: '',
+      cancellingOrderIds: const <String>{},
+      cancelledOrderIds: const <String>{},
+    );
   }
 
   OrderState mapWithMapEntities({
@@ -42,6 +53,9 @@ class OrderState extends BaseBlocState {
       mapEntities: mapEntities ?? this.mapEntities,
       mapComplainEntities: mapComplainEntities ?? this.mapComplainEntities,
       hasReachedEndMap: hasReachedEndMap,
+      searchKeyword: searchKeyword,
+      cancellingOrderIds: cancellingOrderIds,
+      cancelledOrderIds: cancelledOrderIds,
     );
   }
 
@@ -53,31 +67,39 @@ class OrderState extends BaseBlocState {
     List<OrderEntity>? entities,
     List<TechnicianComplainEntity>? complainEntities,
     bool? hasReachedEnd,
+    String? searchKeyword,
+    Set<String>? cancellingOrderIds,
+    Set<String>? cancelledOrderIds,
   }) {
-    Map<OrderStatus, bool> newReachEndMap = Map.of(hasReachedEndMap);
-    Map<OrderStatus, List<OrderEntity>> newEntities = Map.of(mapEntities);
-    Map<OrderStatus, List<TechnicianComplainEntity>> newComplainEntities = Map.of(mapComplainEntities);
-    
+    final effectiveTab = tabSelected ?? this.tabSelected;
+
+    final Map<OrderStatus, bool> newReachEndMap = Map.of(hasReachedEndMap);
     if (hasReachedEnd != null) {
-      newReachEndMap[tabSelected ?? this.tabSelected] = hasReachedEnd;
+      newReachEndMap[effectiveTab] = hasReachedEnd;
     }
 
+    final Map<OrderStatus, List<OrderEntity>> newEntities = Map.of(mapEntities);
     if (entities != null) {
-      newEntities[tabSelected ?? this.tabSelected] = entities;
+      newEntities[effectiveTab] = entities;
     }
 
+    final Map<OrderStatus, List<TechnicianComplainEntity>> newComplainEntities =
+        Map.of(mapComplainEntities);
     if (complainEntities != null) {
-      newComplainEntities[tabSelected ?? this.tabSelected] = complainEntities;
+      newComplainEntities[effectiveTab] = complainEntities;
     }
 
     return OrderState(
       isLoading: isLoading ?? this.isLoading,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
-      tabSelected: tabSelected ?? this.tabSelected,
+      tabSelected: effectiveTab,
       mapEntities: newEntities,
       mapComplainEntities: newComplainEntities,
       hasReachedEndMap: newReachEndMap,
+      searchKeyword: searchKeyword ?? this.searchKeyword,
+      cancellingOrderIds: cancellingOrderIds ?? this.cancellingOrderIds,
+      cancelledOrderIds: cancelledOrderIds ?? this.cancelledOrderIds,
     );
   }
 }
