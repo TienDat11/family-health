@@ -54,7 +54,7 @@ class TechnicianServicesBloc
       emit(state.copyWith(
         isInitialLoading: false,
         entities: results.items.map((e) => e.toEntity()).toList(),
-        beforeIds: model.technicianServices ?? [],
+        beforeIds: Set.from(model.technicianServices ?? []),
       ));
 
       for (TechnicianServiceTypeModel technicianService
@@ -80,7 +80,7 @@ class TechnicianServicesBloc
   ) async {
     LogUtils.methodIn();
     try {
-      List<String> ids = List.of(state.selectedIds);
+      Set<String> ids = Set.of(state.selectedIds);
       if (event.packageServiceId != null) {
         ids.add(event.packageServiceId!);
         final idx = state.entities.indexWhere((e) => e.id == event.serviceId);
@@ -113,7 +113,7 @@ class TechnicianServicesBloc
   ) async {
     LogUtils.methodIn();
     try {
-      List<String> ids = List.of(state.selectedIds);
+      Set<String> ids = Set.of(state.selectedIds);
       if (event.packageServiceId != null) {
         ids.remove(event.packageServiceId!);
         final idx = state.entities.indexWhere((e) => e.id == event.serviceId);

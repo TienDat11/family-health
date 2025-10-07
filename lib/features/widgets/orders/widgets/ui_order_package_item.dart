@@ -144,8 +144,10 @@ class UIOrderPackageItem extends StatelessWidget {
                           Row(
                             children: [
                               UIText(
-                                title: serviceType.serviceOption?.title.withMinutesSuffix() ??
-                                    Constants.kEmpty,
+                                title: context.numOfMinutes(int.tryParse(
+                                        serviceType.serviceOption?.title ??
+                                            '0') ??
+                                    0),
                                 titleColor: UIColors.title,
                                 titleSize: UISizes.font.sp12,
                                 fontWeight: FontWeight.w500,

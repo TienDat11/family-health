@@ -69,7 +69,7 @@ class _TechnicianServicesScreenState extends State<TechnicianServicesScreen>
               top: UISizes.height.h16,
             ),
             child: BlocSelector<TechnicianServicesBloc, TechnicianServicesState,
-                List<String>>(
+                Set<String>>(
               selector: (state) => state.selectedIds,
               builder: (_, selectedIds) {
                 return UIFullFillButton(

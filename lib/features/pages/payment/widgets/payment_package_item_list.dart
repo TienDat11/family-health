@@ -64,7 +64,7 @@ class PaymentPackageItemList extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final isInitialLoading =
-    context.select<PaymentBloc, bool>((b) => b.state.isInitialLoading);
+        context.select<PaymentBloc, bool>((b) => b.state.isInitialLoading);
     if (isInitialLoading) {
       return ListView.builder(
         shrinkWrap: true,
@@ -83,16 +83,17 @@ class PaymentPackageItemList extends StatelessWidget
       );
     }
 
-    final entities =
-    context.select<PaymentBloc, List<CartEntity>>((b) => b.state.cartEntities);
-    final voucherMap = context
-        .select<PaymentBloc, Map<String, VoucherEntity>>((b) => b.state.cartVouchers);
-    final packageVoucherMap = context.select<PaymentBloc,
-        Map<String, List<VoucherEntity>>>((b) => b.state.voucherMap);
+    final entities = context
+        .select<PaymentBloc, List<CartEntity>>((b) => b.state.cartEntities);
+    final voucherMap = context.select<PaymentBloc, Map<String, VoucherEntity>>(
+        (b) => b.state.cartVouchers);
+    final packageVoucherMap =
+        context.select<PaymentBloc, Map<String, List<VoucherEntity>>>(
+            (b) => b.state.voucherMap);
     final currentLat =
-    context.select<PaymentBloc, double?>((b) => b.state.currentLat);
+        context.select<PaymentBloc, double?>((b) => b.state.currentLat);
     final currentLon =
-    context.select<PaymentBloc, double?>((b) => b.state.currentLon);
+        context.select<PaymentBloc, double?>((b) => b.state.currentLon);
 
     return ListView.separated(
       shrinkWrap: true,
@@ -171,7 +172,8 @@ class PaymentPackageItemList extends StatelessWidget
                           isSelected: cartItem.isSelected,
                         );
 
-                        final localBloc = featureLocator.get<CartServiceItemEditBloc>();
+                        final localBloc =
+                            featureLocator.get<CartServiceItemEditBloc>();
                         localBloc.add(CartServiceItemClearEvent());
 
                         final selectedOptions = [opt.clone()..numOfOption = 1];
@@ -205,17 +207,17 @@ class PaymentPackageItemList extends StatelessWidget
                           currentLon: currentLon,
                         ));
 
-                        final ok = await (CartServiceItemSelectTechnicianDialogV2(
+                        final ok =
+                            await (CartServiceItemSelectTechnicianDialogV2(
                           cartEntity: entity,
                           entity: tempItem,
                           bloc: localBloc,
                         )..initialize(context: context))
-                            .show();
+                                .show();
 
                         if (ok == true) {
-                          final picked = localBloc
-                              .state
-                              .techOfOptions?[opt.id]?[0] ??
+                          final picked = localBloc.state.techOfOptions?[opt.id]
+                                  ?[0] ??
                               const <ExpertiseTechnicianDistanceEntity>[];
                           final newOpt = opt.clone()
                             ..technicians = picked

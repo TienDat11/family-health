@@ -23,9 +23,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
-import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 import 'package:uuid/uuid.dart';
@@ -276,7 +274,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
         thumbnail: cartEntity.thumbnail,
         type: CartType.package,
         items: [entity],
-        surcharges: cartEntity.surcharges ?? [],
+        surcharges: cartEntity.surcharges,
         usageTime: cartEntity.usageTime,
       );
 
