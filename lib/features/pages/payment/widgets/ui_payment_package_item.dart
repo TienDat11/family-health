@@ -10,20 +10,25 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
+// ui_payment_package_item.dart
 class UIPaymentPackageItem extends StatelessWidget {
   final CartItemEntity entity;
-  final bool isValid;
+  final bool isTechnicianValid;
+  final bool isTimeValid;
   final void Function(int optionIndex, CartItemOptionEntity option)?
       onEditOption;
   final void Function(int optionIndex, CartItemOptionEntity option)?
       onEditTechnician;
+  final void Function(int optionIndex, CartItemOptionEntity option)? onEditTime;
 
   const UIPaymentPackageItem({
     super.key,
     required this.entity,
-    this.isValid = true,
+    this.isTechnicianValid = true,
+    this.isTimeValid = true,
     this.onEditOption,
     this.onEditTechnician,
+    this.onEditTime,
   });
 
   @override
@@ -66,8 +71,9 @@ class UIPaymentPackageItem extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title: "${entity.title} - ${option.title.withMinutesSuffix()}",
-                        maxLines: 2,
+                        title:
+                            "${entity.title} - ${option.title.withMinutesSuffix()}",
+                        maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         fontWeight: FontWeight.w600,
                         titleSize: UISizes.font.sp14,
@@ -85,8 +91,9 @@ class UIPaymentPackageItem extends StatelessWidget {
                           child: UIText(
                             title: context.vnd(
                               MoneyUtils.getServiceMoney(
-                                  price: option.price,
-                                  discount: option.discount),
+                                price: option.price,
+                                discount: option.discount,
+                              ),
                             ),
                             titleColor: UIColors.green500,
                             titleSize: UISizes.font.sp14,
@@ -131,7 +138,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                           SizedBox(height: UISizes.height.h2),
                       itemCount: option.technicians?.length ?? 1,
                     ),
-                    if (!isValid)
+                    if (!isTechnicianValid)
                       Padding(
                         padding: EdgeInsets.only(top: UISizes.height.h8),
                         child: UIText(
@@ -141,22 +148,28 @@ class UIPaymentPackageItem extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
+                    if (!isTimeValid)
+                      Padding(
+                        padding: EdgeInsets.only(top: UISizes.height.h8),
+                        child: UIText(
+                          title: context.timeTooFarMessage,
+                          titleSize: UISizes.font.sp12,
+                          titleColor: UIColors.red500,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     SizedBox(height: UISizes.height.h8),
                     UIText(
                       title: context.serveTimeFormatted(
-                        DatetimeUtils.serveTime(
-                          schedule: option.date!,
-                          serveTime: option.time!,
-                          durationMinutes: option.title.extractNumber(),
-                        ),
                         DatetimeUtils.toDate(option.date!),
+                        option.time ?? '00h00',
                       ),
                       titleColor: UIColors.title,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w500,
                     ),
                     SizedBox(height: UISizes.height.h8),
-                    if (!isValid && onEditTechnician != null)
+                    if (!isTechnicianValid && onEditTechnician != null)
                       Align(
                         alignment: Alignment.centerLeft,
                         child: UIFullFillButton(
@@ -174,7 +187,27 @@ class UIPaymentPackageItem extends StatelessWidget {
                           ),
                         ),
                       ),
-                    if (isValid && onEditOption != null)
+                    if (!isTimeValid && onEditTime != null)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: UIFullFillButton(
+                          onPressed: () => onEditTime!(index, option),
+                          isFullWidth: false,
+                          backgroundColor: UIColors.primary,
+                          autoFitText: true,
+                          child: UIText(
+                            title: context.selectTimeAgain,
+                            titleColor: UIColors.white,
+                            fontWeight: FontWeight.w500,
+                            titleSize: UISizes.font.sp13,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    if (isTechnicianValid &&
+                        isTimeValid &&
+                        onEditOption != null)
                       GestureDetector(
                         onTap: () => onEditOption!(index, option),
                         child: UIText(

@@ -7,6 +7,7 @@ import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/address_params.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
+import 'package:glasses/domain/entities/geo_point_entity.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -17,10 +18,12 @@ part 'address_edit_state.dart';
 class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
   final UpdateAddressUseCase updateAddress;
   final FetchAddressByIdUseCase fetchAddressById;
+  final ForwardGeocodeAddressUseCase forwardGeocode;
 
   AddressEditBloc({
     required this.updateAddress,
     required this.fetchAddressById,
+    required this.forwardGeocode,
   }) : super(AddressEditState.initialize()) {
     on<InitialAddressEditEvent>(_onInitialAddressEdit);
     on<SelectProvinceEvent>(_onSelectProvince);
@@ -32,16 +35,16 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
   }
 
   FutureOr<void> _onSelectDefaultAddress(
-    SelectDefaultAddressEvent event,
-    Emitter<AddressEditState> emit,
-  ) {
+      SelectDefaultAddressEvent event,
+      Emitter<AddressEditState> emit,
+      ) {
     emit(state.copyWith(isDefault: event.isDefault));
   }
 
   FutureOr<void> _onSelectProvince(
-    SelectProvinceEvent event,
-    Emitter<AddressEditState> emit,
-  ) {
+      SelectProvinceEvent event,
+      Emitter<AddressEditState> emit,
+      ) {
     emit(state.copyWith(
       province: event.value,
       district: '',
@@ -50,9 +53,9 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
   }
 
   FutureOr<void> _onSelectDistrict(
-    SelectDistrictEvent event,
-    Emitter<AddressEditState> emit,
-  ) {
+      SelectDistrictEvent event,
+      Emitter<AddressEditState> emit,
+      ) {
     emit(state.copyWith(
       district: event.value,
       ward: '',
@@ -60,37 +63,64 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
   }
 
   FutureOr<void> _onSelectWard(
-    SelectWardEvent event,
-    Emitter<AddressEditState> emit,
-  ) {
+      SelectWardEvent event,
+      Emitter<AddressEditState> emit,
+      ) {
     emit(state.copyWith(ward: event.value));
   }
 
   FutureOr<void> _onValidateChanged(
-    ValidateChanged event,
-    Emitter<AddressEditState> emit,
-  ) {
+      ValidateChanged event,
+      Emitter<AddressEditState> emit,
+      ) {
     emit(state.copyWith(
       phoneMessage: event.phoneMessage,
       fullNameMessage: event.fullNameMessage,
     ));
   }
 
+  String _composeAddress({
+    required String province,
+    required String district,
+    required String ward,
+    required String street,
+  }) {
+    return [province, district, ward, street].where((e) => e.trim().isNotEmpty).join(', ');
+  }
+
   FutureOr<void> _onAddressUpdate(
-    EditAddressEvent event,
-    Emitter<AddressEditState> emit,
-  ) async {
+      EditAddressEvent event,
+      Emitter<AddressEditState> emit,
+      ) async {
     LogUtils.methodIn();
-    String fullName = event.fullName;
-    String phoneNumber = event.phoneNumber;
-    String province = event.province;
-    String district = event.district;
-    String ward = event.ward;
-    String street = event.street;
-    bool isDefault = event.isDefault;
+
+    final String fullName = event.fullName;
+    final String phoneNumber = event.phoneNumber;
+    final String province = event.province;
+    final String district = event.district;
+    final String ward = event.ward;
+    final String street = event.street;
+    final bool isDefault = event.isDefault;
+
     if (phoneNumber.isValidPhoneNumber) {
       try {
         emit(state.copyWith(isLoading: true));
+
+        final fullAddress = _composeAddress(
+          province: province,
+          district: district,
+          ward: ward,
+          street: street,
+        );
+        GeoPointEntity? geo;
+        try {
+          geo = await forwardGeocode.exec(fullAddress);
+        } catch (e) {
+          LogUtils.e('[AddressEditBloc] geocode failed: $e');
+        }
+        final double lat = geo?.latitude ?? 0;
+        final double lon = geo?.longitude ?? 0;
+
         updateAddress.setParams(UpdateAddressParams(
           id: state.entity!.id,
           fullName: fullName,
@@ -100,6 +130,8 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
           ward: ward,
           address: street,
           isDefaultAddress: isDefault,
+          latitude: lat,
+          longitude: lon,
         ));
         await updateAddress.exec();
         event.onCreateSuccess?.call();
@@ -113,9 +145,9 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
   }
 
   FutureOr<void> _onInitialAddressEdit(
-    InitialAddressEditEvent event,
-    Emitter<AddressEditState> emit,
-  ) async {
+      InitialAddressEditEvent event,
+      Emitter<AddressEditState> emit,
+      ) async {
     try {
       emit(state.copyWith(isInitialLoading: true));
       fetchAddressById.setParams(event.id);

@@ -687,5 +687,7 @@
   "newOrdersError": "Không thể tải đơn mới. Vui lòng thử lại.",
   "retry": "Thử lại",
   "seeLater": "Để sau",
-  "viewOrders": "Xem đơn hàng"
+  "viewOrders": "Xem đơn hàng",
+  "timeTooFarMessage": "Thời gian bạn chọn hiện đang ở quá khứ. Vui lòng chọn thời gian từ tương lai.",
+  "selectTimeAgain": "Chọn lại thời gian"
 }

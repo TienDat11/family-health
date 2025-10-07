@@ -19,21 +19,8 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/vouchers/vouchers.dart';
 
-class _PaymentEditTimeDelegate implements CartServiceItemTimeDialogDelegate {
-  final void Function(List<CartItemOptionEntity> options) onConfirmed;
-  _PaymentEditTimeDelegate({required this.onConfirmed});
-
-  @override
-  void onTimeDialogConfirm({
-    required CartItemEntity entity,
-    required List<CartItemOptionEntity> options,
-  }) {
-    onConfirmed(options);
-  }
-}
-
 class PaymentPackageItemList extends StatelessWidget
-    with PaymentVoucherDialogDelegate {
+    with PaymentVoucherDialogDelegate, CartServiceItemTimeDialogV2Delegate {
   final PaymentBloc bloc;
   const PaymentPackageItemList({super.key, required this.bloc});
 
@@ -47,9 +34,7 @@ class PaymentPackageItemList extends StatelessWidget
     return double.tryParse(match.group(1)!.replaceAll(',', '.'));
   }
 
-  bool _isTooFarItem({
-    required CartItemEntity cartItem,
-  }) {
+  bool _isTooFarItem({required CartItemEntity cartItem}) {
     for (final opt in cartItem.selectedOptions) {
       final techs =
           opt.technicians ?? const <ExpertiseTechnicianDistanceEntity>[];
@@ -60,6 +45,46 @@ class PaymentPackageItemList extends StatelessWidget
     }
     return false;
   }
+
+  bool _isBookingNow(CartItemOptionEntity opt) {
+    try {
+      if (opt.date == null || opt.time == null) return false;
+      final parts = opt.time!.split(':');
+      final h = int.tryParse(parts.elementAt(0)) ?? 0;
+      final m = int.tryParse(parts.elementAt(1)) ?? 0;
+      final scheduled =
+          DateTime(opt.date!.year, opt.date!.month, opt.date!.day, h, m);
+      final now = DateTime.now();
+      final sameDay = scheduled.year == now.year &&
+          scheduled.month == now.month &&
+          scheduled.day == now.day;
+      if (!sameDay) return false;
+      final diff = scheduled.difference(now).inMinutes.abs();
+      return diff <= 10;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  bool _hasInvalidTime({required CartItemEntity cartItem}) {
+    for (final opt in cartItem.selectedOptions) {
+      if (opt.date == null || opt.time == null) return true;
+      if (_isBookingNow(opt)) continue;
+      final parts = opt.time!.split(':');
+      final h = int.tryParse(parts.elementAt(0)) ?? 0;
+      final m = int.tryParse(parts.elementAt(1)) ?? 0;
+      final scheduled =
+          DateTime(opt.date!.year, opt.date!.month, opt.date!.day, h, m);
+      if (scheduled.isBefore(DateTime.now())) return true;
+    }
+    return false;
+  }
+
+  @override
+  void onTimeDialogV2Confirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> options,
+  }) {}
 
   @override
   Widget build(BuildContext context) {
@@ -122,11 +147,14 @@ class PaymentPackageItemList extends StatelessWidget
                   shrinkWrap: true,
                   itemBuilder: (_, jdx) {
                     final cartItem = entity.items.elementAt(jdx);
-                    final isValid = !_isTooFarItem(cartItem: cartItem);
+                    final isTechnicianValid =
+                        !_isTooFarItem(cartItem: cartItem);
+                    final isTimeValid = !_hasInvalidTime(cartItem: cartItem);
 
                     return UIPaymentPackageItem(
                       entity: cartItem,
-                      isValid: isValid,
+                      isTechnicianValid: isTechnicianValid,
+                      isTimeValid: isTimeValid,
                       onEditOption: (optIdx, opt) {
                         final tempItem = CartItemEntity(
                           id: cartItem.id,
@@ -140,14 +168,14 @@ class PaymentPackageItemList extends StatelessWidget
                           isSelected: cartItem.isSelected,
                         );
 
-                        CartServiceItemQuickEditDialog(
+                        (CartServiceItemQuickEditDialog(
                           cartEntity: entity,
                           entity: tempItem,
                           initialLat: currentLat,
                           initialLon: currentLon,
-                          onApply: (cart, opts) {
-                            if (opts.isEmpty) return;
-                            final newOpt = opts.first;
+                          onApply: (item, updatedOptions) {
+                            if (updatedOptions.isEmpty) return;
+                            final newOpt = updatedOptions.first;
                             bloc.add(UpdateCartItemOptionAtIndexEvent(
                               cartId: entity.id,
                               itemId: cartItem.id,
@@ -155,9 +183,8 @@ class PaymentPackageItemList extends StatelessWidget
                               option: newOpt,
                             ));
                           },
-                        )
-                          ..initialize(context: context)
-                          ..show();
+                        )..initialize(context: context))
+                            .show();
                       },
                       onEditTechnician: (optIdx, opt) async {
                         final tempItem = CartItemEntity(
@@ -328,5 +355,18 @@ class PaymentPackageItemList extends StatelessWidget
   @override
   void onChoose(CartEntity entity, VoucherEntity voucher) {
     bloc.add(SelectVoucherEvent(entityId: entity.id, voucher: voucher));
+  }
+}
+
+class _EditSingleTimeDelegate implements CartServiceItemTimeDialogV2Delegate {
+  final void Function(List<CartItemOptionEntity>) onDone;
+  _EditSingleTimeDelegate({required this.onDone});
+
+  @override
+  void onTimeDialogV2Confirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> options,
+  }) {
+    onDone(options);
   }
 }

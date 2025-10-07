@@ -926,7 +926,8 @@ extension AppTexts on BuildContext {
   String get turnOnReceiveTour => S.of(this).turnOnReceiveTour;
   String get turningOff => S.of(this).turningOff;
   String get turnOffReceiveTour => S.of(this).turnOffReceiveTour;
-  String get referralBonusTechnicianByLevel => S.of(this).referralBonusTechnicianByLevel;
+  String get referralBonusTechnicianByLevel =>
+      S.of(this).referralBonusTechnicianByLevel;
   String get now => S.of(this).now;
   String get edit => S.of(this).edit;
   String get technicianImplemented => S.of(this).technicianImplemented;
@@ -939,9 +940,12 @@ extension AppTexts on BuildContext {
       S.of(this).technicianPendingOrdersBanner(count);
   String get viewNow => S.of(this).viewNow;
   String get newOrdersTitle => S.of(this).newOrdersTitle;
-  String newOrdersCountBanner(int count) => S.of(this).newOrdersCountBanner(count);
+  String newOrdersCountBanner(int count) =>
+      S.of(this).newOrdersCountBanner(count);
   String get newOrdersError => S.of(this).newOrdersError;
   String get retry => S.of(this).retry;
   String get seeLater => S.of(this).seeLater;
   String get viewOrders => S.of(this).viewOrders;
+  String get timeTooFarMessage => S.of(this).timeTooFarMessage;
+  String get selectTimeAgain => S.of(this).selectTimeAgain;
 }

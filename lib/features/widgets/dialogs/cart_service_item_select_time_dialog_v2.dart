@@ -8,17 +8,21 @@ mixin CartServiceItemTimeDialogV2Delegate {
 }
 
 class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
-  late CartServiceItemEditBloc _bloc;
-  late PaymentBloc _paymentBloc;
+  late final CartServiceItemEditBloc _bloc;
+  late final PaymentBloc _paymentBloc;
   final double? initialLat;
   final double? initialLon;
+  final bool editTimeOnly;
   CartServiceItemTimeDialogV2Delegate? delegate;
+  final CartEntity cartEntity;
+  final CartItemEntity entity;
 
   CartServiceItemSelectTimeDialogV2({
     required this.cartEntity,
     required this.entity,
     this.initialLat,
     this.initialLon,
+    this.editTimeOnly = false,
   }) {
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
     _paymentBloc = featureLocator.get<PaymentBloc>();
@@ -27,18 +31,37 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     final Map<String, bool> multiTimesOfOptions = {};
     final List<CartItemOptionEntity> options = [];
 
-    for (var opt in entity.selectedOptions) {
+    bool _isBookingNow(CartItemOptionEntity opt) {
+      try {
+        if (opt.date == null || opt.time == null) return false;
+        final parts = opt.time!.split(':');
+        final h = int.tryParse(parts.elementAt(0)) ?? 0;
+        final m = int.tryParse(parts.elementAt(1)) ?? 0;
+        final scheduled =
+            DateTime(opt.date!.year, opt.date!.month, opt.date!.day, h, m);
+        final now = DateTime.now();
+        final sameDay = scheduled.year == now.year &&
+            scheduled.month == now.month &&
+            scheduled.day == now.day;
+        if (!sameDay) return false;
+        final diff = scheduled.difference(now).inMinutes.abs();
+        return diff <= 10;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    for (final opt in entity.selectedOptions) {
       final cloned = opt.clone();
       numOfOptions[cloned.id] =
           cloned.numOfOption == 0 ? 1 : cloned.numOfOption;
       final idx = options.indexWhere((e) => e.id == cloned.id);
       if (idx != -1) {
         options[idx].numOfOption += 1;
-        multiTimesOfOptions[cloned.id] = false;
       } else {
         options.add(cloned);
-        multiTimesOfOptions[cloned.id] = false;
       }
+      multiTimesOfOptions[cloned.id] = _isBookingNow(cloned);
     }
 
     final Map<String, Map<int, int>> hourOfOptions = {};
@@ -47,7 +70,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     final Map<String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>
         techOfOptions = {};
 
-    for (var opt in entity.selectedOptions) {
+    for (final opt in entity.selectedOptions) {
       final id = opt.id;
 
       final hourMap = <int, int>{};
@@ -74,25 +97,27 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       techOfOptions[id] = techMap;
     }
 
-    _bloc.add(CartServiceItemClearEvent());
-    _bloc.add(OnCartItemEditEvent(
-      selectedOptions: options,
-      numOfOptions: numOfOptions,
-      minuteOfOptions: minuteOfOptions,
-      hourOfOptions: hourOfOptions,
-      dateOfOptions: dateOfOptions,
-      multiTimesOfOptions: multiTimesOfOptions,
-      techOfOptions: techOfOptions,
-    ));
-    _bloc.add(OnInitializeEvent(
-      packageServiceId: entity.id,
-      currentLat: _paymentBloc.state.currentLat,
-      currentLon: _paymentBloc.state.currentLon,
-    ));
+    _bloc
+      ..add(CartServiceItemClearEvent())
+      ..add(
+        OnCartItemEditEvent(
+          selectedOptions: options,
+          numOfOptions: numOfOptions,
+          minuteOfOptions: minuteOfOptions,
+          hourOfOptions: hourOfOptions,
+          dateOfOptions: dateOfOptions,
+          multiTimesOfOptions: multiTimesOfOptions,
+          techOfOptions: techOfOptions,
+        ),
+      )
+      ..add(
+        OnInitializeEvent(
+          packageServiceId: entity.id,
+          currentLat: initialLat ?? _paymentBloc.state.currentLat,
+          currentLon: initialLon ?? _paymentBloc.state.currentLon,
+        ),
+      );
   }
-
-  final CartEntity cartEntity;
-  final CartItemEntity entity;
 
   bool _didFinalize = false;
 
@@ -104,7 +129,6 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     final minuteOf = s.minuteOfOptions ?? {};
     final surchargeOf = s.surchargeOfOptions ?? {};
     final techOf = s.techOfOptions ?? {};
-
     final out = <CartItemOptionEntity>[];
     for (final base in selected) {
       final id = base.id;
@@ -116,14 +140,12 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
           mMap.containsKey(0))) {
         continue;
       }
-
       final d = dMap[0]!;
-      final h = hMap[0]!;
-      final m = mMap[0]!;
+      final h = hMap[0] ?? 0;
+      final m = mMap[0] ?? 0;
       final sc = (surchargeOf[id]?[0] ?? 0);
       final distList =
           techOf[id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
-
       final copies = base.numOfOption <= 0 ? 1 : base.numOfOption;
       for (int i = 0; i < copies; i++) {
         final opt = base.clone();
@@ -135,7 +157,6 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
         opt.timeSurcharge = sc;
         opt.distanceSurcharge = 0;
         opt.isSelected = true;
-
         if (i < distList.length) {
           final e = distList[i];
           opt.technicians = [
@@ -212,7 +233,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       },
       child: AppBlocBuilder(
         bloc: _bloc,
-        builder: (context, isLoading) {
+        builder: (context, _) {
           return FlexibleScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -254,6 +275,28 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     );
   }
 
+  bool _isUseNowFor(String optionId) {
+    final s = _bloc.state;
+    final flag = s.multiTimesOfOptions?[optionId] ?? false;
+
+    final dm = s.dateOfOptions?[optionId] ?? const {};
+    final hm = s.hourOfOptions?[optionId] ?? const {};
+    final mm = s.minuteOfOptions?[optionId] ?? const {};
+    if (!(dm.containsKey(0) && hm.containsKey(0) && mm.containsKey(0))) {
+      return flag;
+    }
+    final d = dm[0]!;
+    final h = hm[0] ?? 0;
+    final m = mm[0] ?? 0;
+    final scheduled = DateTime(d.year, d.month, d.day, h, m);
+    final now = DateTime.now();
+    final sameDay = scheduled.year == now.year &&
+        scheduled.month == now.month &&
+        scheduled.day == now.day;
+    final diff = scheduled.difference(now).inMinutes.abs();
+    return flag || (sameDay && diff <= 10);
+  }
+
   Future<void> _onContinueSelectTime(BuildContext context) async {
     final dateOfOptions = _bloc.state.dateOfOptions;
     final hourOfOptions = _bloc.state.hourOfOptions;
@@ -261,20 +304,31 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     final multiTimesOfOptions = _bloc.state.multiTimesOfOptions;
     final selectedOptions = _bloc.state.selectedOptions;
 
-    for (final s in (selectedOptions ?? [])) {
-      final useNow = multiTimesOfOptions?[s.id] ?? false;
-      final dm = dateOfOptions?[s.id] ?? const {};
-      final hm = hourOfOptions?[s.id] ?? const {};
-      final mm = minuteOfOptions?[s.id] ?? const {};
+    for (final sOpt in (selectedOptions ?? [])) {
+      final useNow = _isUseNowFor(sOpt.id);
+      final dm = dateOfOptions?[sOpt.id] ?? const {};
+      final hm = hourOfOptions?[sOpt.id] ?? const {};
+      final mm = minuteOfOptions?[sOpt.id] ?? const {};
       final ok0 = dm.containsKey(0) && hm.containsKey(0) && mm.containsKey(0);
       if (!ok0) {
         ToastUtils.show(context, message: context.pleaseFillAllRequiredFields);
         return;
       }
-      if (useNow && !ok0) {
-        ToastUtils.show(context, message: context.pleaseFillAllRequiredFields);
+      final d = dm[0]!;
+      final h = hm[0] ?? 0;
+      final m = mm[0] ?? 0;
+      final scheduled = DateTime(d.year, d.month, d.day, h, m);
+      if (!useNow && scheduled.isBefore(DateTime.now())) {
+        ToastUtils.show(context,
+            message:
+                'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
         return;
       }
+    }
+
+    if (editTimeOnly) {
+      _finalizeAndClose(context);
+      return;
     }
 
     final techSeeded = () {
@@ -325,14 +379,29 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
         return false;
       }
 
+      final useNow = _isUseNowFor(optionId);
       final d = dateMap[0]!;
-      final h = (hourOfOptions[optionId]?[0] ?? 0);
-      final m = (minuteOfOptions[optionId]?[0] ?? 0);
-      final serveTime =
-          "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
-      final schedule = DateTime(d.year, d.month, d.day);
-      final busyMinutes = selected.title;
+      final h0 = (hourOfOptions[optionId]?[0] ?? 0);
+      final m0 = (minuteOfOptions[optionId]?[0] ?? 0);
+      final scheduled = DateTime(d.year, d.month, d.day, h0, m0);
+      final now = DateTime.now();
 
+      if (!useNow && scheduled.isBefore(now)) {
+        ToastUtils.show(context,
+            message:
+                'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
+        return false;
+      }
+
+      final int sendH = useNow ? now.hour : h0;
+      final int sendM = useNow ? now.minute : m0;
+      final String serveTime =
+          "${sendH.toString().padLeft(2, '0')}:${sendM.toString().padLeft(2, '0')}";
+      final DateTime schedule = useNow
+          ? DateTime(now.year, now.month, now.day)
+          : DateTime(d.year, d.month, d.day);
+
+      final busyMinutes = selected.title;
       final techList = techOfOptions[optionId]?[0] ??
           const <ExpertiseTechnicianDistanceEntity>[];
       if (techList.isEmpty) {
@@ -356,7 +425,6 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
         }
       }
     }
-
     return true;
   }
 
@@ -370,22 +438,30 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     final minuteOfOptions = s.minuteOfOptions ?? {};
     final surchargeOfOptions = s.surchargeOfOptions ?? {};
     final techOfOptions = s.techOfOptions ?? {};
-
     for (final selected in selectedOptions) {
       final optionId = selected.id;
+      final useNow = _isUseNowFor(optionId);
 
       final dateMap = dateOfOptions[optionId] ?? const {};
       if (dateMap.isEmpty) return;
 
       final key = (dateMap.keys.toList()..sort()).first;
-      final d = dateMap[key]!;
-      final h = (hourOfOptions[optionId]?[key] ?? 0);
-      final m = (minuteOfOptions[optionId]?[key] ?? 0);
+      DateTime d = dateMap[key]!;
+      int h = (hourOfOptions[optionId]?[key] ?? 0);
+      int m = (minuteOfOptions[optionId]?[key] ?? 0);
+
+      if (useNow) {
+        final now = DateTime.now();
+        d = DateTime(now.year, now.month, now.day);
+        h = now.hour;
+        m = now.minute;
+      }
+
       final sc = (surchargeOfOptions[optionId]?[key] ?? 0);
       final distList = techOfOptions[optionId]?[key] ??
           const <ExpertiseTechnicianDistanceEntity>[];
-
       final copies = selected.numOfOption <= 0 ? 1 : selected.numOfOption;
+
       for (int i = 0; i < copies; i++) {
         final opt = selected.clone();
         opt.uuid = const Uuid().v4();
@@ -395,21 +471,18 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
         opt.numOfOption = 1;
         opt.timeSurcharge = sc;
         opt.distanceSurcharge = 0;
-        if (i < distList.length) {
-          final e = distList[i];
-          opt.technicians = [
-            ExpertiseTechnicianDistanceEntity(
-              id: e.id,
-              technician: e.technician,
-              distanceString: e.distanceString,
-              totalComment: e.totalComment,
-              updatedAt: e.updatedAt,
-              createdAt: e.createdAt,
-            ),
-          ];
-        } else {
-          opt.technicians = [];
-        }
+        opt.technicians = (i < distList.length)
+            ? [
+                ExpertiseTechnicianDistanceEntity(
+                  id: distList[i].id,
+                  technician: distList[i].technician,
+                  distanceString: distList[i].distanceString,
+                  totalComment: distList[i].totalComment,
+                  updatedAt: distList[i].updatedAt,
+                  createdAt: distList[i].createdAt,
+                )
+              ]
+            : [];
         out.add(opt);
       }
     }

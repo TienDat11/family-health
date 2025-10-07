@@ -8,6 +8,8 @@ class AddressEntity {
   final String? district;
   final String? ward;
   final String? street;
+  final double? longitude;
+  final double? latitude;
   AddressEntity({
     required this.id,
     required this.name,
@@ -18,5 +20,7 @@ class AddressEntity {
     this.district,
     this.ward,
     this.province,
+    this.longitude,
+    this.latitude
   });
 }

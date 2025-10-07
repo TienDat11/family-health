@@ -7,7 +7,6 @@ class PaymentState extends BaseBlocState {
   final Map<String, VoucherEntity> cartVouchers;
   final Map<String, List<VoucherEntity>> voucherMap;
   final PaymentDetailsConfirmEntity? paymentDetails;
-  // prices
   final int totalBeforePrice;
   final int promotionPrice;
   final int surchargePrice;
@@ -24,6 +23,8 @@ class PaymentState extends BaseBlocState {
   final double currentLat;
   final double currentLon;
   final bool isTechDistanceValid;
+  final Set<String> invalidTimeOptionUuids;
+
   PaymentState({
     super.isInitialLoading,
     super.isLoading,
@@ -50,6 +51,7 @@ class PaymentState extends BaseBlocState {
     this.currentLat = 0,
     this.currentLon = 0,
     this.isTechDistanceValid = true,
+    this.invalidTimeOptionUuids = const {},
   });
 
   factory PaymentState.initialize() {
@@ -82,6 +84,7 @@ class PaymentState extends BaseBlocState {
     double? currentLat,
     double? currentLon,
     bool? isTechDistanceValid,
+    Set<String>? invalidTimeOptionUuids,
   }) {
     return PaymentState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -110,6 +113,8 @@ class PaymentState extends BaseBlocState {
       currentLon: currentLon ?? this.currentLon,
       currentLat: currentLat ?? this.currentLat,
       isTechDistanceValid: isTechDistanceValid ?? this.isTechDistanceValid,
+      invalidTimeOptionUuids:
+          invalidTimeOptionUuids ?? this.invalidTimeOptionUuids,
     );
   }
 

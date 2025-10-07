@@ -928,6 +928,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectTechnicianAgain":
             MessageLookupByLibrary.simpleMessage("Chọn lại KTV"),
         "selectTime": MessageLookupByLibrary.simpleMessage("Select time"),
+        "selectTimeAgain":
+            MessageLookupByLibrary.simpleMessage("Chọn lại thời gian"),
         "selected": MessageLookupByLibrary.simpleMessage("Selected"),
         "selectedCount": m29,
         "selectedText": m30,
@@ -1052,6 +1054,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "time": MessageLookupByLibrary.simpleMessage("Time"),
         "timeNotSelected":
             MessageLookupByLibrary.simpleMessage("Time not selected"),
+        "timeTooFarMessage": MessageLookupByLibrary.simpleMessage(
+            "Thời gian bạn chọn hiện đang ở quá khứ. Vui lòng chọn thời gian từ tương lai."),
         "topUpNow": MessageLookupByLibrary.simpleMessage("Top up now!"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("Total Amount"),
         "totalNetReceived":

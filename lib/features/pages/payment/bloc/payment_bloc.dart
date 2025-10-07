@@ -33,7 +33,7 @@ part 'payment_state.dart';
 part 'payment_event.dart';
 
 class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
-  final FetchPaymentAddressUseCase fetchPaymentAddresses;
+  final GetDefaultAddressUseCase getDefaultAddress;
   final FetchPaymentEntitiesUseCase fetchCart;
   final PostCheckoutUseCase postCheckout;
   final StorageRepository localStorage;
@@ -47,7 +47,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   final ForwardGeocodeAddressUseCase forwardGeocodeAddress;
 
   PaymentBloc({
-    required this.fetchPaymentAddresses,
+    required this.getDefaultAddress,
     required this.fetchCart,
     required this.postCheckout,
     required this.localStorage,
@@ -76,23 +76,14 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     on<UpdateCartItemFullOptionsEvent>(_onUpdateCartItemFullOptions);
   }
 
-  AddressEntity? _pickLast(List<AddressEntity>? list) {
-    if (list == null || list.isEmpty) return null;
-    return list.last;
+  bool _isValidCoord(double? lat, double? lon) {
+    if (lat == null || lon == null) return false;
+    if (lat == 0 || lon == 0) return false;
+    return lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
   }
 
-  AddressEntity? _findAddressById(List<AddressEntity> list, String id) {
-    for (final a in list) {
-      if (a.id == id) return a;
-    }
-    return null;
-  }
-
-  Future<(double?, double?)> _geocodeLatLonFromAddress(
-      String? fullAddressText) async {
-    if (fullAddressText == null || fullAddressText.trim().isEmpty) {
-      return (null, null);
-    }
+  Future<(double?, double?)> _geocodeLatLonFromAddress(String? fullAddressText) async {
+    if (fullAddressText == null || fullAddressText.trim().isEmpty) return (null, null);
     try {
       final geo = await forwardGeocodeAddress.exec(fullAddressText.trim());
       return (geo?.latitude, geo?.longitude);
@@ -102,19 +93,29 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     }
   }
 
+  AddressEntity? _findAddressById(List<AddressEntity> list, String id) {
+    for (final a in list) {
+      if (a.id == id) return a;
+    }
+    return null;
+  }
+
   FutureOr<void> _onInitialPayment(
-    InitialPaymentEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      InitialPaymentEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
-      final List<CartEntity> cartEntities =
-          event.cartEntities ?? await fetchCart.exec();
-      final List<AddressEntity> addrList = await fetchPaymentAddresses.exec();
-      final AddressEntity? address = _pickLast(addrList);
-      final String? fullAddressText = address?.address;
-      final (double? currentLat, double? currentLon) =
-          await _geocodeLatLonFromAddress(fullAddressText);
+      final List<CartEntity> cartEntities = event.cartEntities ?? await fetchCart.exec();
+      AddressEntity? address = await getDefaultAddress.exec();
+      String? fullAddressText = address?.address;
+      double? currentLat = address?.latitude;
+      double? currentLon = address?.longitude;
+      if (!_isValidCoord(currentLat, currentLon) && (fullAddressText?.isNotEmpty ?? false)) {
+        final res = await _geocodeLatLonFromAddress(fullAddressText);
+        currentLat = res.$1;
+        currentLon = res.$2;
+      }
       final List<ServiceEntity> services = await Future.wait([
         ...cartEntities.where((e) => e.type == CartType.package).map((e) {
           fetchPackageItem.setParams(e.id);
@@ -122,8 +123,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         }),
       ]);
       final Map<String, List<VoucherEntity>> voucherMap = Map.fromEntries(
-        services
-            .map((service) => MapEntry(service.id, service.listVouchers ?? [])),
+        services.map((service) => MapEntry(service.id, service.listVouchers ?? [])),
       );
       emit(state.copyWith(
         address: address,
@@ -136,6 +136,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       for (var cart in cartEntities) {
         LogUtils.d("ID của cart: ${cart.id}");
       }
+      final invalidSet = _computeInvalidTimeUuids(cartEntities);
+      emit(state.copyWith(invalidTimeOptionUuids: invalidSet));
     } catch (e) {
       LogUtils.e(e.toString());
       emit(state.copyWith(isInitialLoading: false));
@@ -157,14 +159,12 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
     for (var e in cartEntities) {
       if (e.type == CartType.package) {
-        final List<CartItemOptionEntity> options =
-            e.items.expand((e) => e.selectedOptions).toList();
+        final List<CartItemOptionEntity> options = e.items.expand((e) => e.selectedOptions).toList();
         int promotionEntityPrice = 0;
         int totalEntityBeforePrice = 0;
         for (var option in options) {
           totalEntityBeforePrice += option.price * option.numOfOption;
-          promotionEntityPrice +=
-              option.price * option.numOfOption * (option.discount) ~/ 100;
+          promotionEntityPrice += option.price * option.numOfOption * (option.discount) ~/ 100;
           if (option.timeSurcharge != -1) {
             surchargePrice += option.timeSurcharge;
           }
@@ -174,9 +174,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         }
         promotionPrice += promotionEntityPrice;
         if (cartVouchers[e.id] != null) {
-          promotionPrice += (totalEntityBeforePrice - promotionPrice) *
-              (cartVouchers[e.id]!).percent ~/
-              100;
+          promotionPrice += (totalEntityBeforePrice - promotionPrice) * (cartVouchers[e.id]!).percent ~/ 100;
         }
         totalBeforePrice += totalEntityBeforePrice;
       } else if (e.type == CartType.combo) {
@@ -188,16 +186,13 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         }
         promotionPrice += promotionEntityPrice;
         if (cartVouchers[e.id] != null) {
-          promotionPrice += (totalEntityBeforePrice - promotionPrice) *
-              (cartVouchers[e.id]!).percent ~/
-              100;
+          promotionPrice += (totalEntityBeforePrice - promotionPrice) * (cartVouchers[e.id]!).percent ~/ 100;
         }
         totalBeforePrice += totalEntityBeforePrice;
       }
     }
 
-    totalPrice =
-        totalBeforePrice - promotionPrice + surchargePrice - depositPrice;
+    totalPrice = totalBeforePrice - promotionPrice + surchargePrice - depositPrice;
 
     emit(state.copyWith(
       cartEntities: cartEntities,
@@ -210,15 +205,19 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onSelectPaymentAddress(
-    SelectPaymentAddressEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      SelectPaymentAddressEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
-      final addrList = await fetchPaymentAddresses.exec();
-      final chosen =
-          _findAddressById(addrList, event.entity.id) ?? event.entity;
-      final (lat, lon) = await _geocodeLatLonFromAddress(chosen.address);
+      final chosen = event.entity;
+      double? lat = chosen.latitude;
+      double? lon = chosen.longitude;
+      if (!_isValidCoord(lat, lon)) {
+        final res = await _geocodeLatLonFromAddress(chosen.address);
+        lat = res.$1;
+        lon = res.$2;
+      }
       emit(state.copyWith(address: chosen, currentLat: lat, currentLon: lon));
     } catch (_) {
       emit(state.copyWith(address: event.entity));
@@ -227,37 +226,35 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onSelectPaymentMethod(
-    SelectPaymentMethodEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      SelectPaymentMethodEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     LogUtils.methodIn();
     emit(state.copyWith(paymentMethod: event.method));
     LogUtils.methodOut();
   }
 
   FutureOr<void> _onSelectVoucher(
-    SelectVoucherEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      SelectVoucherEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     LogUtils.methodIn();
     final Map<String, VoucherEntity> vouchers = Map.from(state.cartVouchers);
     vouchers[event.entityId] = event.voucher;
     emit(state.copyWith(cartVouchers: vouchers));
-    _calculatePrice(
-        cartEntities: state.cartEntities, cartVouchers: vouchers, emit: emit);
+    _calculatePrice(cartEntities: state.cartEntities, cartVouchers: vouchers, emit: emit);
     LogUtils.methodOut();
   }
 
   FutureOr<void> _onRemoveVoucher(
-    RemoveVoucherEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      RemoveVoucherEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     LogUtils.methodIn();
     final Map<String, VoucherEntity> vouchers = Map.from(state.cartVouchers);
     vouchers.remove(event.entityId);
     emit(state.copyWith(cartVouchers: vouchers));
-    _calculatePrice(
-        cartEntities: state.cartEntities, cartVouchers: vouchers, emit: emit);
+    _calculatePrice(cartEntities: state.cartEntities, cartVouchers: vouchers, emit: emit);
     LogUtils.methodOut();
   }
 
@@ -280,9 +277,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       final m = int.tryParse(parts.elementAt(1)) ?? 0;
       final scheduled = DateTime(d.year, d.month, d.day, h, m);
       final now = DateTime.now();
-      final sameDay = scheduled.year == now.year &&
-          scheduled.month == now.month &&
-          scheduled.day == now.day;
+      final sameDay = scheduled.year == now.year && scheduled.month == now.month && scheduled.day == now.day;
       if (!sameDay) return false;
       final diff = scheduled.difference(now).inMinutes.abs();
       return diff <= 10;
@@ -309,9 +304,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onCheckoutPayment(
-    CheckoutPaymentEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      CheckoutPaymentEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
       final String? profileId = localStorage.getProfileId();
@@ -326,18 +321,20 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       final PaymentMethod? method = state.paymentMethod;
       const String note = Constants.kEmpty;
 
-      final List<AddressEntity> addrList = await fetchPaymentAddresses.exec();
-      final AddressEntity? chosenAddress =
-          _findAddressById(addrList, addressId!);
-      final String? fullAddressText = chosenAddress?.address;
-      final (double? currentLat, double? currentLon) =
-          await _geocodeLatLonFromAddress(fullAddressText);
+      AddressEntity? chosenAddress = state.address ?? await getDefaultAddress.exec();
+      String? fullAddressText = chosenAddress?.address;
+      double? currentLat = chosenAddress?.latitude;
+      double? currentLon = chosenAddress?.longitude;
+      if (!_isValidCoord(currentLat, currentLon) && (fullAddressText?.isNotEmpty ?? false)) {
+        final res = await _geocodeLatLonFromAddress(fullAddressText);
+        currentLat = res.$1;
+        currentLon = res.$2;
+      }
       emit(state.copyWith(currentLat: currentLat, currentLon: currentLon));
 
       final List<OrderPackageParams> orderPackages = [];
       final List<OrderMonthComboParams> orderMonthCombos = [];
-      final Map<String, VoucherEntity> cartVouchers =
-          Map.from(state.cartVouchers);
+      final Map<String, VoucherEntity> cartVouchers = Map.from(state.cartVouchers);
 
       for (final cartEntity in state.cartEntities) {
         final List<OrderServiceParams> orderServices = [];
@@ -347,10 +344,8 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
             final List<OrderServiceTypeParams> orderServiceTypes = [];
 
             for (final option in item.selectedOptions) {
-              final List<OrderServiceTechnicianParams> listOrderTechnicians =
-                  [];
-              final List<dynamic> selectedTechs =
-                  (option.technicians ?? <dynamic>[]) as List<dynamic>;
+              final List<OrderServiceTechnicianParams> listOrderTechnicians = [];
+              final List<dynamic> selectedTechs = (option.technicians ?? <dynamic>[]);
 
               for (final tech in selectedTechs) {
                 final techId = _techId(tech);
@@ -387,8 +382,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
             );
           }
 
-          final isNumberLucky =
-              (cartVouchers[cartEntity.id]?.type == 'voucherSoMayMan');
+          final isNumberLucky = (cartVouchers[cartEntity.id]?.type == 'voucherSoMayMan');
           orderPackages.add(
             OrderPackageParams(
               packageId: cartEntity.id,
@@ -418,7 +412,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
       final OrderParams params = OrderParams(
         clientId: profileId!,
-        addressId: addressId,
+        addressId: addressId!,
         userBankId: null,
         isCashPayment: (method == PaymentMethod.cash),
         note: note,
@@ -432,8 +426,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       for (final cartEntity in state.cartEntities) {
         if (cartEntity.type == CartType.package) {
           for (final item in cartEntity.items) {
-            for (final option
-                in item.selectedOptions.where((e) => e.isSelected)) {
+            for (final option in item.selectedOptions.where((e) => e.isSelected)) {
               deleteItemFromCart.setParams(cartEntity);
               deleteItemFromCart.setItemParams(item);
               deleteItemFromCart.setItemOptionParams(option);
@@ -451,6 +444,14 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       event.onSuccess?.call(result);
     } catch (e) {
       LogUtils.e("msg: ${e.toString()}");
+
+      final refreshedCarts = _refreshBookingNowTimes(state.cartEntities);
+      final invalidSet = _computeInvalidTimeUuids(refreshedCarts);
+      emit(state.copyWith(
+        cartEntities: refreshedCarts,
+        invalidTimeOptionUuids: invalidSet,
+      ));
+
       emit(state.unloading());
       event.onFailure?.call();
     }
@@ -458,9 +459,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onConfirmPayment(
-    ConfirmPaymentEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      ConfirmPaymentEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     try {
       confirmPayment.setParams(event.orderId);
       await confirmPayment.exec();
@@ -472,13 +473,12 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onFetchPaymentDetails(
-    FetchPaymentDetailsEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      FetchPaymentDetailsEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     try {
       fetchPaymentDetails.setParams(event.orderId);
-      final PaymentDetailsConfirmEntity details =
-          await fetchPaymentDetails.exec();
+      final PaymentDetailsConfirmEntity details = await fetchPaymentDetails.exec();
       emit(state.copyWith(paymentDetails: details));
     } catch (e) {
       LogUtils.e(e.toString());
@@ -487,9 +487,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _fetchLuckyWheelItems(
-    FetchLuckyWheelItemsEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      FetchLuckyWheelItemsEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     try {
       emit(state.copyWith(isLuckyWheelLoading: true));
       getLuckyWheelItems.setParams(event.packageId);
@@ -510,12 +510,10 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onSpinLuckyWheel(
-    SpinLuckyWheelEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
-    if (state.isSpinning ||
-        state.luckyNumberIds.isEmpty ||
-        state.spinsLeft <= 0) {
+      SpinLuckyWheelEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
+    if (state.isSpinning || state.luckyNumberIds.isEmpty || state.spinsLeft <= 0) {
       return;
     }
     emit(state.copyWith(isSpinning: true, spinError: null, currentPrize: null));
@@ -539,7 +537,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       getLuckyWheelItems.setParams(packageId);
       final List<PrizeEntity> prizes = await getLuckyWheelItems.exec();
       final PrizeEntity? prize = prizes.firstWhereOrNull(
-        (item) => item.codeSetting == luckyNumberCode,
+            (item) => item.codeSetting == luckyNumberCode,
       );
       final duration = DateTime.now().difference(start);
       final minDuration = Duration(seconds: 3);
@@ -562,9 +560,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onUpdateCartItemOptionAtIndex(
-    UpdateCartItemOptionAtIndexEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      UpdateCartItemOptionAtIndexEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     final updatedCarts = state.cartEntities.map((c) {
       if (c.id != event.cartId) return c;
 
@@ -605,26 +603,31 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       cartVouchers: state.cartVouchers,
       emit: emit,
     );
+    final invalidSet = _computeInvalidTimeUuids(updatedCarts);
+    emit(state.copyWith(invalidTimeOptionUuids: invalidSet));
   }
 
   FutureOr<void> _onRefreshAddressAndLocation(
-    RefreshAddressAndLocationEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
-    emit(state.copyWith(
-      isLoading: true,
-    ));
-    LogUtils.d(
-        "[Payment] RefreshAddressAndLocation started; id=${event.addressId}");
+      RefreshAddressAndLocationEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
+    emit(state.copyWith(isLoading: true));
+    LogUtils.d("[Payment] RefreshAddressAndLocation started; id=${event.addressId}");
     try {
-      final List<AddressEntity> addrList = await fetchPaymentAddresses.exec();
-      AddressEntity? address = (event.addressId != null)
-          ? _findAddressById(addrList, event.addressId!)
-          : null;
-      address ??= _pickLast(addrList);
+      AddressEntity? address = state.address;
+      if (event.addressId != null && (address == null || address.id != event.addressId)) {
+        address = await getDefaultAddress.exec();
+      } else {
+        address ??= await getDefaultAddress.exec();
+      }
       final String? fullAddress = address?.address;
-      final (double? currentLat, double? currentLon) =
-          await _geocodeLatLonFromAddress(fullAddress);
+      double? currentLat = address?.latitude;
+      double? currentLon = address?.longitude;
+      if (!_isValidCoord(currentLat, currentLon) && (fullAddress?.isNotEmpty ?? false)) {
+        final res = await _geocodeLatLonFromAddress(fullAddress);
+        currentLat = res.$1;
+        currentLon = res.$2;
+      }
 
       emit(state.copyWith(
         isLoading: false,
@@ -632,26 +635,26 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         currentLat: currentLat,
         currentLon: currentLon,
       ));
-      LogUtils.d(
-          "[Payment] Refresh done: addrId=${address?.id}, lat=$currentLat, lon=$currentLon");
+      LogUtils.d("[Payment] Refresh done: addrId=${address?.id}, lat=$currentLat, lon=$currentLon");
     } catch (e) {
       LogUtils.e("[Payment] RefreshAddressAndLocation error: $e");
+      emit(state.copyWith(isLoading: false));
     }
   }
 
   FutureOr<void> _onSetTechDistanceValidity(
-    SetTechnicianDistanceValidityEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      SetTechnicianDistanceValidityEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     if (state.isTechDistanceValid != event.isValid) {
       emit(state.copyWith(isTechDistanceValid: event.isValid));
     }
   }
 
   FutureOr<void> _onUpdateCartItemFullOptions(
-    UpdateCartItemFullOptionsEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      UpdateCartItemFullOptionsEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     final updatedCarts = state.cartEntities.map((c) {
       if (c.id != event.cartId) return c;
 
@@ -686,5 +689,79 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       cartVouchers: state.cartVouchers,
       emit: emit,
     );
+    final invalidSet = _computeInvalidTimeUuids(updatedCarts);
+    emit(state.copyWith(invalidTimeOptionUuids: invalidSet));
+  }
+}
+
+extension on PaymentBloc {
+  DateTime? _scheduledOf(CartItemOptionEntity o) {
+    if (o.date == null || o.time == null || o.time!.isEmpty) return null;
+    final parts = o.time!.split(':');
+    final h = int.tryParse(parts.elementAt(0)) ?? 0;
+    final m = int.tryParse(parts.elementAt(1)) ?? 0;
+    final d = o.date!;
+    return DateTime(d.year, d.month, d.day, h, m);
+  }
+
+  Set<String> _computeInvalidTimeUuids(List<CartEntity> carts) {
+    final now = DateTime.now();
+    final out = <String>{};
+    for (final c in carts) {
+      if (c.type != CartType.package) continue;
+      for (final it in c.items) {
+        for (final opt in it.selectedOptions) {
+          if (opt.uuid == null) continue;
+          final isNow = _optionIsBookingNow(opt);
+          if (isNow) continue;
+          final scheduled = _scheduledOf(opt);
+          if (scheduled == null || scheduled.isBefore(now)) {
+            out.add(opt.uuid!);
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  List<CartEntity> _refreshBookingNowTimes(List<CartEntity> carts) {
+    final now = DateTime.now();
+    final dn = DateTime(now.year, now.month, now.day);
+    final hh = now.hour;
+    final mm = now.minute;
+    return carts.map((c) {
+      if (c.type != CartType.package) return c;
+      final newItems = c.items.map((it) {
+        final newOpts = it.selectedOptions.map((opt) {
+          if (_optionIsBookingNow(opt)) {
+            final cloned = opt.clone();
+            cloned.date = dn;
+            cloned.time = "${hh.toString().padLeft(2, '0')}:${mm.toString().padLeft(2, '0')}";
+            return cloned;
+          }
+          return opt;
+        }).toList();
+        return CartItemEntity(
+          id: it.id,
+          thumbnail: it.thumbnail,
+          title: it.title,
+          selectedOptions: newOpts,
+          price: it.price,
+          discount: it.discount,
+          numberUse: it.numberUse,
+          giveMore: it.giveMore,
+          isSelected: it.isSelected,
+        );
+      }).toList();
+      return CartEntity(
+        id: c.id,
+        title: c.title,
+        thumbnail: c.thumbnail,
+        type: c.type,
+        usageTime: c.usageTime,
+        surcharges: c.surcharges,
+        items: newItems,
+      );
+    }).toList();
   }
 }

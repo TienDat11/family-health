@@ -819,6 +819,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectTechnicianAgain":
             MessageLookupByLibrary.simpleMessage("Chọn lại KTV"),
         "selectTime": MessageLookupByLibrary.simpleMessage("시간 선택"),
+        "selectTimeAgain":
+            MessageLookupByLibrary.simpleMessage("Chọn lại thời gian"),
         "selected": MessageLookupByLibrary.simpleMessage("선택됨"),
         "selectedCount": m29,
         "selectedText": m30,
@@ -932,6 +934,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "time": MessageLookupByLibrary.simpleMessage("시간"),
         "timeNotSelected":
             MessageLookupByLibrary.simpleMessage("시간이 선택되지 않았습니다"),
+        "timeTooFarMessage": MessageLookupByLibrary.simpleMessage(
+            "Thời gian bạn chọn hiện đang ở quá khứ. Vui lòng chọn thời gian từ tương lai."),
         "topUpNow": MessageLookupByLibrary.simpleMessage("충전하기!"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("총 금액"),
         "totalNetReceived": MessageLookupByLibrary.simpleMessage("총 순수익"),

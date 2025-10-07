@@ -31,23 +31,24 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
 
     for (final opt in entity.selectedOptions) {
       final cloned = opt.clone();
-      numOfOptions[cloned.id] =
-          (numOfOptions[cloned.id] ?? 0) + (cloned.numOfOption == 0 ? 1 : cloned.numOfOption);
+      numOfOptions[cloned.id] = (numOfOptions[cloned.id] ?? 0) +
+          (cloned.numOfOption == 0 ? 1 : cloned.numOfOption);
       final i = options.indexWhere((e) => e.id == cloned.id);
       if (i != -1) {
         options[i].numOfOption += 1;
       } else {
         options.add(cloned);
       }
-      multiTimesOfOptions[cloned.id] =
-      prevMulti.containsKey(cloned.id) ? prevMulti[cloned.id]! : (opt.date == null || opt.time == null);
+      multiTimesOfOptions[cloned.id] = prevMulti.containsKey(cloned.id)
+          ? prevMulti[cloned.id]!
+          : (opt.date == null || opt.time == null);
     }
 
     final hourOfOptions = <String, Map<int, int>>{};
     final minuteOfOptions = <String, Map<int, int>>{};
     final dateOfOptions = <String, Map<int, DateTime>>{};
     final techOfOptions =
-    <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
+        <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
 
     for (final opt in entity.selectedOptions) {
       final id = opt.id;
@@ -67,7 +68,8 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       dateOfOptions[id] = d;
 
       final t = <int, List<ExpertiseTechnicianDistanceEntity>>{};
-      if ((opt.technicians ?? []).isNotEmpty) t[0] = List.from(opt.technicians!);
+      if ((opt.technicians ?? []).isNotEmpty)
+        t[0] = List.from(opt.technicians!);
       techOfOptions[id] = t;
     }
 
@@ -95,7 +97,8 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
   }
 
   List<_TechSlot> get _slots {
-    final selected = _bloc.state.selectedOptions ?? const <CartItemOptionEntity>[];
+    final selected =
+        _bloc.state.selectedOptions ?? const <CartItemOptionEntity>[];
     return selected
         .map((o) => _TechSlot(option: o, idx: 0, limited: o.numOfOption))
         .toList();
@@ -114,19 +117,39 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
         const <ExpertiseTechnicianDistanceEntity>[];
     final mapped = list
         .map((e) => TechnicianEntity(
-      id: e.technician.id,
-      name: e.technician.name,
-      thumbnail: e.technician.thumbnail,
-      expertiseId: e.id,
-      description: e.technician.description,
-      isFavorite: e.technician.isFavorite,
-      images: e.technician.images,
-      averageStar: e.technician.averageStar,
-    ))
+              id: e.technician.id,
+              name: e.technician.name,
+              thumbnail: e.technician.thumbnail,
+              expertiseId: e.id,
+              description: e.technician.description,
+              isFavorite: e.technician.isFavorite,
+              images: e.technician.images,
+              averageStar: e.technician.averageStar,
+            ))
         .toList();
     c.addList(mapped);
     _controllers[pageIdx] = c;
     return c;
+  }
+
+  bool _isUseNowFor(String optionId) {
+    final s = _bloc.state;
+    final flag = s.multiTimesOfOptions?[optionId] ?? false;
+    final dm = s.dateOfOptions?[optionId] ?? const {};
+    final hm = s.hourOfOptions?[optionId] ?? const {};
+    final mm = s.minuteOfOptions?[optionId] ?? const {};
+    if (!(dm.containsKey(0) && hm.containsKey(0) && mm.containsKey(0)))
+      return flag;
+    final d = dm[0]!;
+    final h = hm[0] ?? 0;
+    final m = mm[0] ?? 0;
+    final scheduled = DateTime(d.year, d.month, d.day, h, m);
+    final now = DateTime.now();
+    final sameDay = scheduled.year == now.year &&
+        scheduled.month == now.month &&
+        scheduled.day == now.day;
+    final diff = scheduled.difference(now).inMinutes.abs();
+    return flag || (sameDay && diff <= 10);
   }
 
   @override
@@ -169,14 +192,17 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     return AppBlocBuilder(
       bloc: _bloc,
       builder: (_, __) {
-        if (_current >= _slots.length) _current = _slots.isEmpty ? 0 : _slots.length - 1;
+        if (_current >= _slots.length)
+          _current = _slots.isEmpty ? 0 : _slots.length - 1;
         final slot = _slots.isEmpty ? null : _slots[_current];
         final controller = (_slots.isEmpty)
             ? TechnicianSelectController()
             : _controllerFor(_current);
 
         final hasTech = _bloc.state.technicians.isNotEmpty;
-        final isTechLoading = (_bloc.state.isInitialLoading == true || _bloc.state.isLoading == true) && !hasTech;
+        final isTechLoading = (_bloc.state.isInitialLoading == true ||
+                _bloc.state.isLoading == true) &&
+            !hasTech;
 
         return FlexibleScrollView(
           child: Column(
@@ -203,7 +229,8 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
                   const _TechniciansSkeletonGrid()
                 else if (!hasTech)
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: UISizes.width.w16),
                     child: UIText(
                       title: 'Không tìm thấy KTV gần bạn.',
                       titleColor: UIColors.hint,
@@ -233,7 +260,8 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
                           if (!applied) return;
                           final isLast = (_current == _slots.length - 1);
                           if (isLast) {
-                            final ok = await _checkAllSelectedAvailability(context);
+                            final ok =
+                                await _checkAllSelectedAvailability(context);
                             if (!ok) return;
                             _finalizeAndClose(context);
                           } else {
@@ -276,6 +304,17 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       return false;
     }
 
+    final d = dm[0]!;
+    final h = hm[0] ?? 0;
+    final m = mm[0] ?? 0;
+    final scheduled = DateTime(d.year, d.month, d.day, h, m);
+    if (scheduled.isBefore(DateTime.now())) {
+      ToastUtils.show(context,
+          message:
+              'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
+      return false;
+    }
+
     final pool = s.technicians;
     for (final tech in selectedUi) {
       final r = TechnicianDistanceGuard.checkForTech(tech, pool, maxKm: 10.0);
@@ -289,7 +328,9 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     if (mapped.length != need) {
       ToastUtils.show(
         context,
-        message: need == 1 ? 'Vui lòng chọn 1 Kỹ thuật viên.' : 'Vui lòng chọn đủ $need Kỹ thuật viên.',
+        message: need == 1
+            ? 'Vui lòng chọn 1 Kỹ thuật viên.'
+            : 'Vui lòng chọn đủ $need Kỹ thuật viên.',
       );
       return false;
     }
@@ -297,15 +338,18 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     final beforeMap = _bloc.state.techOfOptions?[slot.option.id] ??
         const <int, List<ExpertiseTechnicianDistanceEntity>>{};
     final beforeLen =
-        (beforeMap[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[]).length;
+        (beforeMap[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[])
+            .length;
 
-    _bloc.add(SelectTechnicianEvent(option: slot.option, idx: slot.idx, entities: mapped));
+    _bloc.add(SelectTechnicianEvent(
+        option: slot.option, idx: slot.idx, entities: mapped));
 
     try {
       await _bloc.stream.firstWhere((st) {
         final m = st.techOfOptions?[slot.option.id] ??
             const <int, List<ExpertiseTechnicianDistanceEntity>>{};
-        final cur = (m[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[]).length;
+        final cur =
+            (m[slot.idx] ?? const <ExpertiseTechnicianDistanceEntity>[]).length;
         return cur == mapped.length && cur != beforeLen;
       }).timeout(const Duration(milliseconds: 500));
       return true;
@@ -347,14 +391,31 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
         ToastUtils.show(context, message: context.pleaseFillAllRequiredFields);
         return false;
       }
+
       final d = dm[0]!;
       final h = (hourOfOptions[id]?[0] ?? 0);
       final m = (minuteOfOptions[id]?[0] ?? 0);
-      final serveTime = "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
-      final schedule = DateTime(d.year, d.month, d.day);
+      final useNow = _isUseNowFor(id);
+      final scheduled = DateTime(d.year, d.month, d.day, h, m);
+      final now = DateTime.now();
+      if (!useNow && scheduled.isBefore(now)) {
+        ToastUtils.show(context,
+            message:
+                'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
+        return false;
+      }
+      final sendH = useNow ? now.hour : h;
+      final sendM = useNow ? now.minute : m;
+      final serveTime =
+          "${sendH.toString().padLeft(2, '0')}:${sendM.toString().padLeft(2, '0')}";
+      final schedule = useNow
+          ? DateTime(now.year, now.month, now.day)
+          : DateTime(d.year, d.month, d.day);
+
       final busyMinutes = selected.title;
 
-      final techs = techOfOptions[id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
+      final techs =
+          techOfOptions[id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
       if (techs.isEmpty) {
         ToastUtils.show(context, message: 'Vui lòng chọn Kỹ thuật viên.');
         return false;
@@ -392,36 +453,49 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     final techOfOptions = s.techOfOptions ?? {};
 
     for (final selected in selectedOptions) {
-      final id = selected.id;
-      final dm = dateOfOptions[id] ?? const {};
-      if (dm.isEmpty) return;
-      final k = (dm.keys.toList()..sort()).first;
-      final d = dm[k]!;
-      final h = (hourOfOptions[id]?[k] ?? 0);
-      final m = (minuteOfOptions[id]?[k] ?? 0);
-      final sc = (surchargeOfOptions[id]?[k] ?? 0);
-      final techs = techOfOptions[id]?[k] ?? const <ExpertiseTechnicianDistanceEntity>[];
+      final optionId = selected.id;
+      final useNow = _isUseNowFor(optionId);
 
+      final dateMap = dateOfOptions[optionId] ?? const {};
+      if (dateMap.isEmpty) return;
+
+      final key = (dateMap.keys.toList()..sort()).first;
+      DateTime d = dateMap[key]!;
+      int h = (hourOfOptions[optionId]?[key] ?? 0);
+      int m = (minuteOfOptions[optionId]?[key] ?? 0);
+
+      if (useNow) {
+        final now = DateTime.now();
+        d = DateTime(now.year, now.month, now.day);
+        h = now.hour;
+        m = now.minute;
+      }
+
+      final sc = (surchargeOfOptions[optionId]?[key] ?? 0);
+      final distList = techOfOptions[optionId]?[key] ??
+          const <ExpertiseTechnicianDistanceEntity>[];
       final copies = selected.numOfOption <= 0 ? 1 : selected.numOfOption;
+
       for (int i = 0; i < copies; i++) {
         final opt = selected.clone();
         opt.uuid = const Uuid().v4();
         opt.date = d;
-        opt.time = "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+        opt.time =
+            "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
         opt.numOfOption = 1;
         opt.timeSurcharge = sc;
         opt.distanceSurcharge = 0;
-        opt.technicians = (i < techs.length)
+        opt.technicians = (i < distList.length)
             ? [
-          ExpertiseTechnicianDistanceEntity(
-            id: techs[i].id,
-            technician: techs[i].technician,
-            distanceString: techs[i].distanceString,
-            totalComment: techs[i].totalComment,
-            updatedAt: techs[i].updatedAt,
-            createdAt: techs[i].createdAt,
-          ),
-        ]
+                ExpertiseTechnicianDistanceEntity(
+                  id: distList[i].id,
+                  technician: distList[i].technician,
+                  distanceString: distList[i].distanceString,
+                  totalComment: distList[i].totalComment,
+                  updatedAt: distList[i].updatedAt,
+                  createdAt: distList[i].createdAt,
+                )
+              ]
             : [];
         out.add(opt);
       }
@@ -514,4 +588,3 @@ class _TechniciansSkeletonGrid extends StatelessWidget {
     );
   }
 }
-
