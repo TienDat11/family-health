@@ -43,7 +43,7 @@ class _NewOrdersCubit extends Cubit<_NewOrdersState> {
     emit(state.copyWith(isLoading: true, errorKey: null, orders: const []));
     try {
       final result =
-      await Future.wait(ids.map(loadOrderById), eagerError: false);
+          await Future.wait(ids.map(loadOrderById), eagerError: false);
 
       final map = <String, OrderEntity>{};
       for (final o in result) {
@@ -70,10 +70,10 @@ class TechnicianNewOrdersDialog extends StatelessWidget {
   });
 
   static Future<T?> show<T>(
-      BuildContext context, {
-        required RealtimeBloc realtimeBloc,
-        bool useRootNavigator = false,
-      }) {
+    BuildContext context, {
+    required RealtimeBloc realtimeBloc,
+    bool useRootNavigator = false,
+  }) {
     return showDialog<T>(
       context: context,
       barrierDismissible: false,
@@ -133,6 +133,7 @@ class _DialogBodyState extends State<_DialogBody> {
 
   @override
   Widget build(BuildContext context) {
+    final h = UISizes.height.h44;
     return BlocListener<RealtimeBloc, RealtimeState>(
       listenWhen: (p, c) => p.orderIds != c.orderIds,
       listener: (_, s) => _cubit.load(s.orderIds),
@@ -169,7 +170,7 @@ class _DialogBodyState extends State<_DialogBody> {
                         SizedBox(height: UISizes.height.h12),
                         ConstrainedBox(
                           constraints:
-                          BoxConstraints(maxHeight: widget.maxListHeight),
+                              BoxConstraints(maxHeight: widget.maxListHeight),
                           child: LoadingSkeleton(
                             height: widget.maxListHeight,
                             width: constraints.maxWidth,
@@ -252,7 +253,7 @@ class _DialogBodyState extends State<_DialogBody> {
                               onItemPressed: () {},
                               onCancel: () async {
                                 final bloc =
-                                featureLocator.get<TechnicianOrderBloc>();
+                                    featureLocator.get<TechnicianOrderBloc>();
                                 bloc.add(
                                   OnCancelOrderRequestEvent(entity: techOrder),
                                 );
@@ -260,7 +261,7 @@ class _DialogBodyState extends State<_DialogBody> {
                               },
                               onConfirm: () async {
                                 final bloc =
-                                featureLocator.get<TechnicianOrderBloc>();
+                                    featureLocator.get<TechnicianOrderBloc>();
                                 bloc.add(
                                   OnConfirmOrderRequestEvent(entity: techOrder),
                                 );
@@ -276,49 +277,58 @@ class _DialogBodyState extends State<_DialogBody> {
                   Row(
                     children: [
                       Expanded(
-                        child: UIOutlinedButton(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          },
-                          isFullWidth: true,
-                          style: AppButtonStyle.cancelOutlineButtonStyle,
-                          child: UIText(
-                            title: context.seeLater,
-                            titleColor: UIColors.red500,
-                            titleSize: UISizes.font.sp12,
-                            fontWeight: FontWeight.w500,
+                        child: SizedBox(
+                          height: h,
+                          child: UIOutlinedButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            isFullWidth: false, // Expanded đã lo full width
+                            style: AppButtonStyle.cancelOutlineButtonStyle,
+                            child: UIText(
+                              title: context.seeLater,
+                              titleColor: UIColors.red500,
+                              titleSize: UISizes.font.sp12,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                       ),
                       SizedBox(width: UISizes.width.w12),
                       Expanded(
-                        child: UIFullFillButton(
-                          isEnabled: state.orders.isNotEmpty,
-                          onPressed: () async {
-                            final router = context.router;
-                            try {
-                              await RealtimeNotificationService()
-                                  .acknowledgeNotifications(
-                                  widget.realtimeBloc.state.orderIds);
-                            } catch (_) {}
-                            widget.realtimeBloc.add(
-                              RealtimeAcknowledgeEvent(
-                                acknowledgedIds:
-                                widget.realtimeBloc.state.orderIds,
-                              ),
-                            );
-                            if (context.mounted) {
-                              Navigator.of(context).pop();
-                              router.navigate(const TechnicianOrderRoute());
-                            }
-                          },
-                          isFullWidth: true,
-                          style: AppButtonStyle.fulfillPrimaryButtonStyle,
-                          child: UIText(
-                            title: context.viewOrders,
-                            titleColor: UIColors.white,
-                            titleSize: UISizes.font.sp14,
-                            fontWeight: FontWeight.w600,
+                        child: SizedBox(
+                          height: h,
+                          child: UIFullFillButton(
+                            isEnabled: state.orders.isNotEmpty,
+                            autoFitText: true,
+                            isFullWidth: false,
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: UISizes.width.w16,
+                              vertical: UISizes.height.h12,
+                            ),
+                            style: AppButtonStyle.fulfillPrimaryButtonStyle,
+                            onPressed: () async {
+                              final router = context.router;
+                              try {
+                                await RealtimeNotificationService()
+                                    .acknowledgeNotifications(
+                                        widget.realtimeBloc.state.orderIds);
+                              } catch (_) {}
+                              widget.realtimeBloc.add(
+                                RealtimeAcknowledgeEvent(
+                                  acknowledgedIds:
+                                      widget.realtimeBloc.state.orderIds,
+                                ),
+                              );
+                              if (context.mounted) {
+                                Navigator.of(context).pop();
+                                router.navigate(const TechnicianOrderRoute());
+                              }
+                            },
+                            child: UIText(
+                              title: context.viewOrders,
+                              titleColor: UIColors.white,
+                              titleSize: UISizes.font.sp12,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                       ),
@@ -339,8 +349,7 @@ class _DialogBodyState extends State<_DialogBody> {
     } catch (_) {}
     final remain = List<String>.from(widget.realtimeBloc.state.orderIds)
       ..removeWhere((id) => id == ackId);
-    widget.realtimeBloc
-        .add(RealtimeAcknowledgeEvent(acknowledgedIds: [ackId]));
+    widget.realtimeBloc.add(RealtimeAcknowledgeEvent(acknowledgedIds: [ackId]));
     await _cubit.load(remain);
     if (remain.isEmpty && context.mounted) {
       Navigator.of(context).pop();

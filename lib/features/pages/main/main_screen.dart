@@ -95,118 +95,105 @@ class _MainScreenState extends State<MainScreen>
     if (_userType == UserType.technician) {
       return BlocProvider<RealtimeBloc>.value(
         value: _realtimeBloc,
-        child: BlocListener<RealtimeBloc, RealtimeState>(
-          listenWhen: (prev, curr) => prev.orderIds != curr.orderIds,
-          listener: (context, state) {
-            if (state.orderIds.isNotEmpty && !_isShowingNewOrdersDialog) {
-              _isShowingNewOrdersDialog = true;
-              TechnicianNewOrdersDialog.show(
-                context,
-                realtimeBloc: _realtimeBloc,
-                useRootNavigator: false,
-              ).whenComplete(() => _isShowingNewOrdersDialog = false);
-            }
-          },
-          child: AutoTabsScaffold(
-            routes: technicianRoutes,
-            floatingActionButtonBuilder: (_, __) {
-              return BlocBuilder<RealtimeBloc, RealtimeState>(
-                builder: (_, state) {
-                  if (state.orderIds.isEmpty) return const SizedBox.shrink();
-                  return Container(
-                    padding: EdgeInsets.all(UISizes.square.r16),
-                    decoration: BoxDecoration(
-                      color: UIColors.white,
-                      borderRadius: BorderRadius.circular(UISizes.square.r8),
-                      boxShadow: [
-                        BoxShadow(
-                          color: UIColors.black.withOpacity(0.20),
-                          blurRadius: UISizes.square.r12,
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        UIRichText(
-                          title: context.technicianPendingOrdersBanner(
-                              state.orderIds.length),
-                          titleSize: UISizes.font.sp14,
-                          titleColor: UIColors.text,
+        child: AutoTabsScaffold(
+          routes: technicianRoutes,
+          floatingActionButtonBuilder: (_, __) {
+            return BlocBuilder<RealtimeBloc, RealtimeState>(
+              builder: (_, state) {
+                if (state.orderIds.isEmpty) return const SizedBox.shrink();
+                return Container(
+                  padding: EdgeInsets.all(UISizes.square.r16),
+                  decoration: BoxDecoration(
+                    color: UIColors.white,
+                    borderRadius: BorderRadius.circular(UISizes.square.r8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: UIColors.black.withOpacity(0.20),
+                        blurRadius: UISizes.square.r12,
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      UIRichText(
+                        title: context.technicianPendingOrdersBanner(
+                            state.orderIds.length),
+                        titleSize: UISizes.font.sp14,
+                        titleColor: UIColors.text,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(height: UISizes.height.h8),
+                      UIFullFillButton(
+                        isEnabled: true,
+                        onPressed: () {
+                          if (_isShowingNewOrdersDialog) return;
+                          _isShowingNewOrdersDialog = true;
+                          TechnicianNewOrdersDialog.show(
+                            context,
+                            realtimeBloc: _realtimeBloc,
+                            useRootNavigator: false,
+                          ).whenComplete(
+                              () => _isShowingNewOrdersDialog = false);
+                        },
+                        isFullWidth: false,
+                        style: AppButtonStyle.fulfillPrimaryButtonStyle,
+                        child: UIText(
+                          title: context.viewNow,
+                          titleColor: UIColors.white,
+                          titleSize: UISizes.font.sp12,
                           fontWeight: FontWeight.w500,
                         ),
-                        SizedBox(height: UISizes.height.h8),
-                        UIFullFillButton(
-                          isEnabled: true,
-                          onPressed: () {
-                            if (_isShowingNewOrdersDialog) return;
-                            _isShowingNewOrdersDialog = true;
-                            TechnicianNewOrdersDialog.show(
-                              context,
-                              realtimeBloc: _realtimeBloc,
-                              useRootNavigator: false,
-                            ).whenComplete(
-                                () => _isShowingNewOrdersDialog = false);
-                          },
-                          isFullWidth: false,
-                          style: AppButtonStyle.fulfillPrimaryButtonStyle,
-                          child: UIText(
-                            title: context.viewNow,
-                            titleColor: UIColors.white,
-                            titleSize: UISizes.font.sp12,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        )
-                      ],
-                    ),
-                  );
-                },
-              );
-            },
-            bottomNavigationBuilder: (context, tabRouter) {
-              return BottomNavigationBar(
-                backgroundColor: UIColors.white,
-                fixedColor: UIColors.white,
-                enableFeedback: false,
-                type: BottomNavigationBarType.fixed,
-                useLegacyColorScheme: false,
-                selectedLabelStyle: TextStyle(
-                  fontSize: UISizes.font.sp10,
-                  fontWeight: FontWeight.w500,
-                  color: UIColors.primaryColor,
+                      )
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+          bottomNavigationBuilder: (context, tabRouter) {
+            return BottomNavigationBar(
+              backgroundColor: UIColors.white,
+              fixedColor: UIColors.white,
+              enableFeedback: false,
+              type: BottomNavigationBarType.fixed,
+              useLegacyColorScheme: false,
+              selectedLabelStyle: TextStyle(
+                fontSize: UISizes.font.sp10,
+                fontWeight: FontWeight.w500,
+                color: UIColors.primaryColor,
+              ),
+              unselectedLabelStyle: TextStyle(
+                fontSize: UISizes.font.sp10,
+                fontWeight: FontWeight.w400,
+                color: UIColors.title,
+              ),
+              onTap: tabRouter.setActiveIndex,
+              currentIndex: tabRouter.activeIndex,
+              items: <BottomNavigationBarItem>[
+                BottomNavigationBarItem(
+                  activeIcon: SvgPicture.asset(UISvgs.homeOnSvg),
+                  icon: SvgPicture.asset(UISvgs.homeOffSvg),
+                  label: context.home,
                 ),
-                unselectedLabelStyle: TextStyle(
-                  fontSize: UISizes.font.sp10,
-                  fontWeight: FontWeight.w400,
-                  color: UIColors.title,
+                BottomNavigationBarItem(
+                  activeIcon: SvgPicture.asset(UISvgs.bagOnSvg),
+                  icon: SvgPicture.asset(UISvgs.bagOffSvg),
+                  label: context.orders,
                 ),
-                onTap: tabRouter.setActiveIndex,
-                currentIndex: tabRouter.activeIndex,
-                items: <BottomNavigationBarItem>[
-                  BottomNavigationBarItem(
-                    activeIcon: SvgPicture.asset(UISvgs.homeOnSvg),
-                    icon: SvgPicture.asset(UISvgs.homeOffSvg),
-                    label: context.home,
-                  ),
-                  BottomNavigationBarItem(
-                    activeIcon: SvgPicture.asset(UISvgs.bagOnSvg),
-                    icon: SvgPicture.asset(UISvgs.bagOffSvg),
-                    label: context.orders,
-                  ),
-                  // BottomNavigationBarItem(
-                  //   activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
-                  //   icon: SvgPicture.asset(UISvgs.chatOffSvg),
-                  //   label: context.chat,
-                  // ),
-                  BottomNavigationBarItem(
-                    activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
-                    icon: SvgPicture.asset(UISvgs.profileOffSvg),
-                    label: context.profile,
-                  ),
-                ],
-              );
-            },
-          ),
+                // BottomNavigationBarItem(
+                //   activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
+                //   icon: SvgPicture.asset(UISvgs.chatOffSvg),
+                //   label: context.chat,
+                // ),
+                BottomNavigationBarItem(
+                  activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
+                  icon: SvgPicture.asset(UISvgs.profileOffSvg),
+                  label: context.profile,
+                ),
+              ],
+            );
+          },
         ),
       );
     }
