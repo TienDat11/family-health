@@ -3,7 +3,6 @@ part of 'technician_order_bloc.dart';
 class TechnicianOrderState extends BaseBlocState {
   final OrderStatus tabSelected;
   final Map<OrderStatus, List<TechnicianOrderEntity>> mapEntities;
-
   final Map<OrderStatus, bool> hasReachedEndMap;
   final String? search;
 
@@ -18,7 +17,7 @@ class TechnicianOrderState extends BaseBlocState {
     this.tabSelected = OrderStatus.all,
     this.mapEntities = const {},
     this.hasReachedEndMap = const {},
-    this.search
+    this.search,
   });
 
   factory TechnicianOrderState.initialize() {
@@ -35,6 +34,7 @@ class TechnicianOrderState extends BaseBlocState {
       tabSelected: tabSelected,
       mapEntities: mapEntities ?? this.mapEntities,
       hasReachedEndMap: hasReachedEndMap,
+      search: search,
     );
   }
 
@@ -53,11 +53,9 @@ class TechnicianOrderState extends BaseBlocState {
     if (hasReachedEnd != null) {
       newReachEndMap[tabSelected ?? this.tabSelected] = hasReachedEnd;
     }
-
     if (entities != null) {
       newEntities[tabSelected ?? this.tabSelected] = entities;
     }
-
     return TechnicianOrderState(
       isLoading: isLoading ?? this.isLoading,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,

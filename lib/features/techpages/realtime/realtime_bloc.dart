@@ -11,6 +11,7 @@ part 'realtime_state.dart';
 class RealtimeBloc extends BaseBloc<RealtimeEvent, RealtimeState> {
   RealtimeBloc() : super(RealtimeState.initialize()) {
     on<RealtimeOrderEvent>(_onRealtimeOrderEvent);
+    on<RealtimeAcknowledgeEvent>(_onAckEvent);
   }
 
   FutureOr<void> _onRealtimeOrderEvent(
@@ -18,5 +19,15 @@ class RealtimeBloc extends BaseBloc<RealtimeEvent, RealtimeState> {
     Emitter<RealtimeState> emit,
   ) {
     emit(state.copyWith(orderIds: event.orderIds));
+  }
+
+  FutureOr<void> _onAckEvent(
+    RealtimeAcknowledgeEvent event,
+    Emitter<RealtimeState> emit,
+  ) {
+    final remaining = state.orderIds
+        .where((id) => !event.acknowledgedIds.contains(id))
+        .toList();
+    emit(state.copyWith(orderIds: remaining));
   }
 }

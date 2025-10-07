@@ -671,5 +671,22 @@
   "technicianTooFarMessage": "KTV bạn chọn hiện đang ở xa vị trí của bạn. Vui lòng chọn lại KTV.",
   "selectTechnicianAgain": "Chọn lại KTV",
   "addAddress": "Thêm địa chỉ",
-  "enterAddressInstruction": "Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay."
+  "enterAddressInstruction": "Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay.",
+  "technicianPendingOrdersBanner": "Bạn đang có *{count} đơn hàng* đang chờ!",
+  "@technicianPendingOrdersBanner": {
+    "description": "Banner nổi báo KTV có bao nhiêu đơn đang chờ (UIRichText có markdown *)",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "viewNow": "Xem ngay!",
+  "newOrdersTitle": "Có đơn mới!",
+  "newOrdersCountBanner": "Bạn có *{count} đơn hàng mới*!",
+  "@newOrdersCountBanner": {
+    "description": "Dòng rich text hiển thị số đơn mới",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "newOrdersError": "Không thể tải đơn mới. Vui lòng thử lại.",
+  "retry": "Thử lại",
+  "seeLater": "Để sau",
+  "viewOrders": "Xem đơn hàng"
 }

@@ -6219,6 +6219,87 @@ class S {
       args: [],
     );
   }
+
+  /// `Bạn đang có *{count} đơn hàng* đang chờ!`
+  String technicianPendingOrdersBanner(int count) {
+    return Intl.message(
+      'Bạn đang có *$count đơn hàng* đang chờ!',
+      name: 'technicianPendingOrdersBanner',
+      desc:
+          'Banner nổi báo KTV có bao nhiêu đơn đang chờ (UIRichText có markdown *)',
+      args: [count],
+    );
+  }
+
+  /// `Xem ngay!`
+  String get viewNow {
+    return Intl.message(
+      'Xem ngay!',
+      name: 'viewNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Có đơn mới!`
+  String get newOrdersTitle {
+    return Intl.message(
+      'Có đơn mới!',
+      name: 'newOrdersTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bạn có *{count} đơn hàng mới*!`
+  String newOrdersCountBanner(int count) {
+    return Intl.message(
+      'Bạn có *$count đơn hàng mới*!',
+      name: 'newOrdersCountBanner',
+      desc: 'Dòng rich text hiển thị số đơn mới',
+      args: [count],
+    );
+  }
+
+  /// `Không thể tải đơn mới. Vui lòng thử lại.`
+  String get newOrdersError {
+    return Intl.message(
+      'Không thể tải đơn mới. Vui lòng thử lại.',
+      name: 'newOrdersError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thử lại`
+  String get retry {
+    return Intl.message(
+      'Thử lại',
+      name: 'retry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Để sau`
+  String get seeLater {
+    return Intl.message(
+      'Để sau',
+      name: 'seeLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Xem đơn hàng`
+  String get viewOrders {
+    return Intl.message(
+      'Xem đơn hàng',
+      name: 'viewOrders',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

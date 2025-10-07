@@ -15,6 +15,7 @@ import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/models/district_model.dart';
 import 'package:glasses/data/models/province_model.dart';
 import 'package:glasses/data/models/ward_model.dart';
+import 'package:glasses/domain/domain_locator.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
@@ -30,6 +31,7 @@ import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/province_repository.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
+import 'package:glasses/domain/usecases/order_usecases.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/home/bloc/home_bloc.dart' as home;
@@ -43,10 +45,12 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/techpages/realtime/realtime_bloc.dart';
+import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
+import 'package:glasses/features/techpages/techorder/widgets/technician_order_item.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/buttons/ui_radio_button.dart';
-
 import 'package:glasses/features/widgets/common/flexible_scroll_view.dart';
 import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/payment_voucher_dialog_bloc.dart';
@@ -59,6 +63,7 @@ import 'package:glasses/features/widgets/textfields/textfields.dart';
 import 'package:glasses/features/widgets/textfields/ui_search_text_field.dart';
 import 'package:glasses/features/widgets/vouchers/vouchers.dart';
 import 'package:glasses/services/location_services.dart';
+import 'package:glasses/services/realtime_notification_service.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -117,6 +122,7 @@ part 'cart_service_item_select_technician_dialog_v2.dart';
 part 'cart_service_item_quick_edit_dialog.dart';
 part 'payment_address_first_time_dialog.dart';
 part 'address_dialog_reload_delegate.dart';
+part 'technician_new_orders_dialog.dart';
 
 abstract class BaseDialog {
   late BuildContext contextParent;
@@ -156,10 +162,11 @@ abstract class BaseDialog {
   Widget headerBuilder(BuildContext context) => const SizedBox.shrink();
   Widget contentBuilder(BuildContext context) => const SizedBox.shrink();
 
-  Future<dynamic> show() {
+  Future<dynamic> show({bool useRootNavigator = false}) {
     return showDialog(
       barrierDismissible: false,
       context: contextParent,
+      useRootNavigator: useRootNavigator,
       builder: (context) {
         if (!_onShownCalled) {
           _onShownCalled = true;
