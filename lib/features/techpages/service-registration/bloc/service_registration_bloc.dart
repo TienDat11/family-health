@@ -56,7 +56,7 @@ class ServiceRegistrationBloc
   ) async {
     LogUtils.methodIn();
     try {
-      List<String> ids = List.of(state.selectedIds);
+      Set<String> ids = Set.of(state.selectedIds);
       if (event.packageServiceId != null) {
         ids.add(event.packageServiceId!);
         final idx = state.entities.indexWhere((e) => e.id == event.serviceId);
@@ -89,7 +89,7 @@ class ServiceRegistrationBloc
   ) async {
     LogUtils.methodIn();
     try {
-      List<String> ids = List.of(state.selectedIds);
+      Set<String> ids = Set.of(state.selectedIds);
       if (event.packageServiceId != null) {
         ids.remove(event.packageServiceId!);
         final idx = state.entities.indexWhere((e) => e.id == event.serviceId);

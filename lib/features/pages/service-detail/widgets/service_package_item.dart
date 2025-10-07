@@ -9,7 +9,6 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/shared/utils/string_utils.dart';
 
 class ServicePackageItem extends StatelessWidget {
   final PackageServiceEntity entity;
@@ -97,7 +96,9 @@ class ServicePackageItem extends StatelessWidget {
                         children: [
                           Expanded(
                             child: UIText(
-                              title: option.title.withMinutesSuffix(),
+                              title: context.numOfMinutes(
+                                int.tryParse(option.title) ?? 0,
+                              ),
                               titleColor: UIColors.text,
                               fontWeight: FontWeight.w400,
                               titleSize: UISizes.font.sp14,

@@ -2,14 +2,14 @@ part of 'service_registration_bloc.dart';
 
 class ServiceRegistrationState extends BaseBlocState {
   final List<PackageServiceEntity> entities;
-  final List<String> selectedIds;
+  final Set<String> selectedIds;
 
   ServiceRegistrationState({
     super.isInitialLoading,
     super.isLoading,
     super.errorMessage,
     this.entities = const [],
-    this.selectedIds = const [],
+    this.selectedIds = const {},
   });
 
   factory ServiceRegistrationState.initialize() {
@@ -21,7 +21,7 @@ class ServiceRegistrationState extends BaseBlocState {
     bool? isInitialLoading,
     String? errorMessage,
     List<PackageServiceEntity>? entities,
-    List<String>? selectedIds,
+    Set<String>? selectedIds,
   }) {
     return ServiceRegistrationState(
       isLoading: isLoading ?? this.isLoading,

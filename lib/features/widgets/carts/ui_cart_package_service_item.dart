@@ -178,7 +178,7 @@ class UiCartPackageServiceItem extends StatelessWidget {
       return Row(
         children: [
           UIText(
-            title: option.title,
+            title: context.numOfMinutes(int.tryParse(option.title) ?? 0),
             titleColor: UIColors.title,
             titleSize: UISizes.font.sp12,
             fontWeight: FontWeight.w500,
@@ -294,7 +294,8 @@ class UiCartPackageServiceItem extends StatelessWidget {
       padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (_, idx) {
-        final ExpertiseTechnicianDistanceEntity technician = option.technicians!.elementAt(idx);
+        final ExpertiseTechnicianDistanceEntity technician =
+            option.technicians!.elementAt(idx);
         return Row(
           children: [
             BorderImage.network(

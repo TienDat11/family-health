@@ -11,6 +11,7 @@ import 'package:glasses/features/techpages/service-registration/bloc/service_reg
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
+import 'package:glasses/shared/utils/string_utils.dart';
 
 class ServiceRegistrationContent extends StatelessWidget {
   final ServiceRegistrationBloc bloc;
@@ -81,7 +82,7 @@ class ServiceRegistrationContent extends StatelessWidget {
       (b) => b.state.entities,
     );
 
-    final ids = context.select<ServiceRegistrationBloc, List<String>>(
+    final ids = context.select<ServiceRegistrationBloc, Set<String>>(
       (b) => b.state.selectedIds,
     );
 
@@ -192,7 +193,9 @@ class ServiceRegistrationContent extends StatelessWidget {
                                   ),
                                   SizedBox(width: UISizes.width.w8),
                                   UIText(
-                                    title: e.title.toUpperCase(),
+                                    title: e.title
+                                        .withMinutesSuffix()
+                                        .toUpperCase(),
                                     fontWeight: FontWeight.w600,
                                     titleSize: UISizes.font.sp14,
                                     titleColor: UIColors.text,

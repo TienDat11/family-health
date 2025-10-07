@@ -67,7 +67,7 @@ class _ServiceRegistrationScreenState extends State<ServiceRegistrationScreen>
               top: UISizes.height.h16,
             ),
             child: BlocSelector<ServiceRegistrationBloc,
-                ServiceRegistrationState, List<String>>(
+                ServiceRegistrationState, Set<String>>(
               selector: (state) => state.selectedIds,
               builder: (_, selectedIds) {
                 return UIFullFillButton(
