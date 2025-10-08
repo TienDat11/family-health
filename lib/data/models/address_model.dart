@@ -17,6 +17,8 @@ class AddressModel with _$AddressModel {
     required String? ward,
     required String? address,
     required bool isDefaultAddress,
+    required double? latitude,
+    required double? longitude,
     required DateTime? createdAt,
     required DateTime? updatedAt,
   }) = _AddressModel;
@@ -44,6 +46,8 @@ extension AddressModelExtension on AddressModel {
       ward: ward,
       district: district,
       province: province,
+      latitude: latitude,
+      longitude: longitude
     );
   }
 }

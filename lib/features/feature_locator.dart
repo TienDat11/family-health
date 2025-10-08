@@ -296,7 +296,8 @@ void setupFeatureLocator() {
     () => AddressCreatedBloc(
         createAddress: domainLocator(),
         getDefaultAddress: domainLocator(),
-        updateAddress: domainLocator()),
+        updateAddress: domainLocator(),
+        forwardGeocode: domainLocator()),
   );
 
   featureLocator.registerFactory<AddressBloc>(
@@ -360,7 +361,7 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<PaymentBloc>(() {
     return PaymentBloc(
-      fetchPaymentAddresses: domainLocator(),
+      getDefaultAddress: domainLocator(),
       fetchCart: domainLocator(),
       postCheckout: domainLocator(),
       localStorage: dataLocator(),
@@ -492,6 +493,7 @@ void setupFeatureLocator() {
     () => AddressEditBloc(
       updateAddress: domainLocator(),
       fetchAddressById: domainLocator(),
+      forwardGeocode: domainLocator(),
     ),
   );
   featureLocator.registerFactory<TechnicianStatisticsBloc>(

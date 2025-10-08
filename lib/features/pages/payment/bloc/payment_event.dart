@@ -4,13 +4,11 @@ sealed class PaymentEvent extends BaseEvent {}
 
 class InitialPaymentEvent extends PaymentEvent {
   final List<CartEntity>? cartEntities;
-
   InitialPaymentEvent({this.cartEntities});
 }
 
 class SelectPaymentAddressEvent extends PaymentEvent {
   final AddressEntity entity;
-
   SelectPaymentAddressEvent({required this.entity});
 }
 
@@ -30,9 +28,7 @@ class SelectVoucherEvent extends PaymentEvent {
 
 class RemoveVoucherEvent extends PaymentEvent {
   final String entityId;
-  RemoveVoucherEvent({
-    required this.entityId,
-  });
+  RemoveVoucherEvent({required this.entityId});
 }
 
 typedef OrderCreatedSuccessCallback = void Function(OrderCreatedEntity);
@@ -40,18 +36,13 @@ typedef OrderCreatedSuccessCallback = void Function(OrderCreatedEntity);
 class CheckoutPaymentEvent extends PaymentEvent {
   OrderCreatedSuccessCallback? onSuccess;
   VoidCallback? onFailure;
-
-  CheckoutPaymentEvent({
-    this.onSuccess,
-    this.onFailure,
-  });
+  CheckoutPaymentEvent({this.onSuccess, this.onFailure});
 }
 
 class ConfirmPaymentEvent extends PaymentEvent {
   final String orderId;
   final VoidCallback? onSuccess;
   final VoidCallback? onFailure;
-
   ConfirmPaymentEvent({
     required this.orderId,
     this.onSuccess,

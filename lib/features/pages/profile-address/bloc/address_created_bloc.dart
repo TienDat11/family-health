@@ -7,6 +7,7 @@ import 'package:glasses/core/base_event.dart';
 import 'package:glasses/core/base_state.dart';
 import 'package:glasses/data/requests/address_params.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
+import 'package:glasses/domain/entities/geo_point_entity.dart';
 import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -19,11 +20,13 @@ class AddressCreatedBloc
   final CreateAddressUseCase createAddress;
   final GetDefaultAddressUseCase getDefaultAddress;
   final UpdateAddressUseCase updateAddress;
+  final ForwardGeocodeAddressUseCase forwardGeocode;
 
   AddressCreatedBloc({
     required this.createAddress,
     required this.getDefaultAddress,
     required this.updateAddress,
+    required this.forwardGeocode, // NEW
   }) : super(AddressCreatedState.initialize()) {
     on<SelectProvinceEvent>(_onSelectProvince);
     on<SelectDistrictEvent>(_onSelectDistrict);
@@ -72,13 +75,43 @@ class AddressCreatedBloc
     ));
   }
 
+  // Helper to compose full address: province, district, ward, address
+  String _composeAddress({
+    required String province,
+    required String district,
+    required String ward,
+    required String street,
+  }) {
+    return [province, district, ward, street]
+        .where((e) => e.trim().isNotEmpty)
+        .join(', ');
+  }
+
   FutureOr<void> _onAddressRegister(
     RegisterAddressEvent event,
     Emitter<AddressCreatedState> emit,
   ) async {
     if (!event.phoneNumber.isValidPhoneNumber) return;
+
     try {
       emit(state.copyWith(isLoading: true));
+
+      // Compose full address and geocode
+      final fullAddress = _composeAddress(
+        province: event.province,
+        district: event.district,
+        ward: event.ward,
+        street: event.street,
+      );
+      GeoPointEntity? geo;
+      try {
+        geo = await forwardGeocode.exec(fullAddress);
+      } catch (e) {
+        LogUtils.e('[AddressCreatedBloc] geocode failed: $e');
+      }
+      final double lat = geo?.latitude ?? 0;
+      final double lon = geo?.longitude ?? 0;
+
       if (event.isDefault) {
         final AddressEntity? currentDefault = await getDefaultAddress.exec();
         if (currentDefault != null) {
@@ -91,6 +124,8 @@ class AddressCreatedBloc
             ward: event.ward,
             address: event.street,
             isDefaultAddress: true,
+            latitude: lat, // NEW
+            longitude: lon,
           ));
           await updateAddress.exec();
           event.onCreateSuccess?.call();
@@ -103,6 +138,8 @@ class AddressCreatedBloc
             ward: event.ward,
             address: event.street,
             isDefaultAddress: true,
+            latitude: lat,
+            longitude: lon,
           ));
           await createAddress.exec();
           event.onCreateSuccess?.call();
@@ -116,6 +153,8 @@ class AddressCreatedBloc
           ward: event.ward,
           address: event.street,
           isDefaultAddress: false,
+          latitude: lat, // NEW
+          longitude: lon, // NEW
         ));
         await createAddress.exec();
         event.onCreateSuccess?.call();

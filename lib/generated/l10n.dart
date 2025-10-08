@@ -6300,6 +6300,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Thời gian bạn chọn hiện đang ở quá khứ. Vui lòng chọn thời gian từ tương lai.`
+  String get timeTooFarMessage {
+    return Intl.message(
+      'Thời gian bạn chọn hiện đang ở quá khứ. Vui lòng chọn thời gian từ tương lai.',
+      name: 'timeTooFarMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chọn lại thời gian`
+  String get selectTimeAgain {
+    return Intl.message(
+      'Chọn lại thời gian',
+      name: 'selectTimeAgain',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

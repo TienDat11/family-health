@@ -30,14 +30,16 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
 
     for (var opt in entity.selectedOptions) {
       final cloned = opt.clone();
-      numOfOptions[cloned.id] = (numOfOptions[cloned.id] ?? 0) + cloned.numOfOption;
+      numOfOptions[cloned.id] =
+          (numOfOptions[cloned.id] ?? 0) + cloned.numOfOption;
       final i = options.indexWhere((e) => e.id == cloned.id);
       if (i == -1) {
         options.add(cloned..numOfOption = cloned.numOfOption);
         if (prevMulti.containsKey(cloned.id)) {
           multiTimesOfOptions[cloned.id] = prevMulti[cloned.id]!;
         } else {
-          multiTimesOfOptions[cloned.id] = (opt.date == null || opt.time == null);
+          multiTimesOfOptions[cloned.id] =
+              (opt.date == null || opt.time == null);
         }
       }
     }
@@ -45,7 +47,8 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
     final Map<String, Map<int, int>> hourOfOptions = {};
     final Map<String, Map<int, int>> minuteOfOptions = {};
     final Map<String, Map<int, DateTime>> dateOfOptions = {};
-    final Map<String, Map<int, List<ExpertiseTechnicianDistanceEntity>>> techOfOptions = {};
+    final Map<String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>
+        techOfOptions = {};
 
     for (var opt in entity.selectedOptions) {
       final oId = opt.id;
@@ -67,7 +70,8 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
       dateOfOptions[oId] = dMap;
 
       final pool = _bloc.state.technicians;
-      final tMap = techOfOptions[oId] ?? <int, List<ExpertiseTechnicianDistanceEntity>>{};
+      final tMap = techOfOptions[oId] ??
+          <int, List<ExpertiseTechnicianDistanceEntity>>{};
       if (opt.technicians != null && opt.technicians!.isNotEmpty) {
         final mapped = <ExpertiseTechnicianDistanceEntity>[];
         for (final t in opt.technicians!) {
@@ -205,6 +209,13 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
         ToastUtils.show(context, message: context.pleaseFillAllRequiredFields);
         return;
       }
+      final scheduled = DateTime(d.year, d.month, d.day, h, m);
+      if (scheduled.isBefore(DateTime.now())) {
+        ToastUtils.show(context,
+            message:
+                'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
+        return;
+      }
     }
 
     final List<CartItemOptionEntity> out = [];
@@ -214,12 +225,14 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
       final m = minuteOfOptions[selected.id]![0]!;
       final surcharge = surchargeOfOptions[selected.id]?[0] ?? 0;
 
-      final picked = techOfOptions[selected.id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
+      final picked = techOfOptions[selected.id]?[0] ??
+          const <ExpertiseTechnicianDistanceEntity>[];
       for (int i = 0; i < selected.numOfOption; i++) {
         final opt = selected.clone();
         opt.uuid = const Uuid().v4();
         opt.date = d;
-        opt.time = "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+        opt.time =
+            "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
         opt.numOfOption = 1;
         opt.timeSurcharge = surcharge;
         opt.distanceSurcharge = 0;
@@ -262,8 +275,8 @@ class UIServiceSelectTimeContentList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selectedOptions =
-    context.select<CartServiceItemEditBloc, List<CartItemOptionEntity>?>(
-          (b) => b.state.selectedOptions,
+        context.select<CartServiceItemEditBloc, List<CartItemOptionEntity>?>(
+      (b) => b.state.selectedOptions,
     );
 
     return ListView.separated(
@@ -313,34 +326,33 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final multiTimeOfOptions =
-    context.select<CartServiceItemEditBloc, Map<String, bool>?>(
-          (b) => b.state.multiTimesOfOptions,
+        context.select<CartServiceItemEditBloc, Map<String, bool>?>(
+      (b) => b.state.multiTimesOfOptions,
     );
 
-    final dateOfOptions =
-    context.select<CartServiceItemEditBloc, Map<String, Map<int, DateTime>>?>(
-          (b) => b.state.dateOfOptions,
+    final dateOfOptions = context
+        .select<CartServiceItemEditBloc, Map<String, Map<int, DateTime>>?>(
+      (b) => b.state.dateOfOptions,
     );
 
     final hourOfOptions =
-    context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
-          (b) => b.state.hourOfOptions,
+        context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
+      (b) => b.state.hourOfOptions,
     );
 
     final minuteOfOptions =
-    context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
-          (b) => b.state.minuteOfOptions,
+        context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
+      (b) => b.state.minuteOfOptions,
     );
 
     final surchargeOfOptions =
-    context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
-          (b) => b.state.surchargeOfOptions,
+        context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
+      (b) => b.state.surchargeOfOptions,
     );
 
-    final techOfOptions = context.select<
-        CartServiceItemEditBloc,
+    final techOfOptions = context.select<CartServiceItemEditBloc,
         Map<String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>?>(
-          (b) => b.state.techOfOptions,
+      (b) => b.state.techOfOptions,
     );
 
     final datesOfOption = dateOfOptions?[entity.id] ?? {};
@@ -349,18 +361,19 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
     final surchargeOfOption = surchargeOfOptions?[entity.id] ?? {};
     final techOfOption = techOfOptions?[entity.id] ?? {};
 
-    List<TechnicianEntity> _toTechList(List<ExpertiseTechnicianDistanceEntity> l) {
+    List<TechnicianEntity> _toTechList(
+        List<ExpertiseTechnicianDistanceEntity> l) {
       return l
           .map((e) => TechnicianEntity(
-        id: e.technician.id,
-        name: e.technician.name,
-        thumbnail: e.technician.thumbnail,
-        expertiseId: e.id,
-        description: e.technician.description,
-        isFavorite: e.technician.isFavorite,
-        images: e.technician.images,
-        averageStar: e.technician.averageStar,
-      ))
+                id: e.technician.id,
+                name: e.technician.name,
+                thumbnail: e.technician.thumbnail,
+                expertiseId: e.id,
+                description: e.technician.description,
+                isFavorite: e.technician.isFavorite,
+                images: e.technician.images,
+                averageStar: e.technician.averageStar,
+              ))
           .toList();
     }
 
@@ -452,7 +465,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
               SizedBox(height: UISizes.height.h12),
               UIRichText(
                 title:
-                "Bạn đang chọn thời gian ngoài giờ phục vụ. Phí phụ thu thêm: *${MoneyUtils.getServiceMoney(price: surchargeOfOption[0]!, discount: 0)} đ*",
+                    "Bạn đang chọn thời gian ngoài giờ phục vụ. Phí phụ thu thêm: *${MoneyUtils.getServiceMoney(price: surchargeOfOption[0]!, discount: 0)} đ*",
                 titleSize: UISizes.font.sp12,
                 fontWeight: FontWeight.w400,
                 titleColor: UIColors.red500,

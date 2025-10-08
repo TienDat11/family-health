@@ -825,6 +825,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("特定のサービス時間を選択"),
         "selectTechnician": MessageLookupByLibrary.simpleMessage("技術者を選択"),
         "selectTime": MessageLookupByLibrary.simpleMessage("時間を選択"),
+        "selectTimeAgain":
+            MessageLookupByLibrary.simpleMessage("Chọn lại thời gian"),
         "selected": MessageLookupByLibrary.simpleMessage("選択済み"),
         "selectedCount": m29,
         "selectedText": m30,
@@ -938,6 +940,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "thursday": MessageLookupByLibrary.simpleMessage("木曜日"),
         "time": MessageLookupByLibrary.simpleMessage("時間"),
         "timeNotSelected": MessageLookupByLibrary.simpleMessage("時間が選択されていません"),
+        "timeTooFarMessage": MessageLookupByLibrary.simpleMessage(
+            "Thời gian bạn chọn hiện đang ở quá khứ. Vui lòng chọn thời gian từ tương lai."),
         "topUpNow": MessageLookupByLibrary.simpleMessage("今すぐチャージ！"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("合計金額"),
         "totalNetReceived": MessageLookupByLibrary.simpleMessage("受取総額"),

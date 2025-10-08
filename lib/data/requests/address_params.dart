@@ -7,17 +7,20 @@ class UpdateAddressParams {
   final String ward;
   final String address;
   final bool isDefaultAddress;
+  final double latitude;
+  final double longitude;
 
-  UpdateAddressParams({
-    required this.id,
-    required this.fullName,
-    required this.phone,
-    required this.province,
-    required this.district,
-    required this.ward,
-    required this.address,
-    required this.isDefaultAddress,
-  });
+  UpdateAddressParams(
+      {required this.id,
+      required this.fullName,
+      required this.phone,
+      required this.province,
+      required this.district,
+      required this.ward,
+      required this.address,
+      required this.isDefaultAddress,
+      required this.latitude,
+      required this.longitude});
 
   // To map the object to JSON
   Map<String, dynamic> toJson() {
@@ -29,6 +32,8 @@ class UpdateAddressParams {
       'ward': ward,
       'address': address,
       'isDefaultAddress': isDefaultAddress,
+      'latitude': latitude,
+      'longitude': longitude,
     };
   }
 }
@@ -41,16 +46,19 @@ class AddressParams {
   final String ward;
   final String address;
   final bool isDefaultAddress;
+  final double latitude;
+  final double longitude;
 
-  AddressParams({
-    required this.fullName,
-    required this.phone,
-    required this.province,
-    required this.district,
-    required this.ward,
-    required this.address,
-    required this.isDefaultAddress,
-  });
+  AddressParams(
+      {required this.fullName,
+      required this.phone,
+      required this.province,
+      required this.district,
+      required this.ward,
+      required this.address,
+      required this.isDefaultAddress,
+      required this.latitude,
+      required this.longitude});
 
   // To map the object to JSON
   Map<String, dynamic> toJson() {
@@ -68,13 +76,14 @@ class AddressParams {
   // To create an AddressParams object from JSON
   factory AddressParams.fromJson(Map<String, dynamic> json) {
     return AddressParams(
-      fullName: json['fullName'],
-      phone: json['phone'],
-      province: json['province'],
-      district: json['district'],
-      ward: json['ward'],
-      address: json['address'],
-      isDefaultAddress: json['isDefaultAddress'],
-    );
+        fullName: json['fullName'],
+        phone: json['phone'],
+        province: json['province'],
+        district: json['district'],
+        ward: json['ward'],
+        address: json['address'],
+        isDefaultAddress: json['isDefaultAddress'],
+        longitude: json['longitude'],
+        latitude: json['latitude']);
   }
 }
