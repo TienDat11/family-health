@@ -151,6 +151,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "addNewPaymentMethod":
             MessageLookupByLibrary.simpleMessage("Add Payment Method"),
         "addToCart": MessageLookupByLibrary.simpleMessage("Add to cart"),
+        "addToCartItem":
+            MessageLookupByLibrary.simpleMessage("Thêm vào giỏ hàng"),
         "addToCartMessage": m0,
         "addToCartSuccessful":
             MessageLookupByLibrary.simpleMessage("Added to cart successfully!"),

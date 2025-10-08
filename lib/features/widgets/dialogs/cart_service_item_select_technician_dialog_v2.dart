@@ -8,14 +8,16 @@ class _TechSlot {
       {required this.option, required this.idx, required this.limited});
 }
 
-  class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
+class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
   final CartEntity cartEntity;
   final CartItemEntity entity;
   final CartServiceItemEditBloc bloc;
+  final BookingFlowMode flowMode;
   CartServiceItemSelectTechnicianDialogV2({
     required this.cartEntity,
     required this.entity,
     required this.bloc,
+    required this.flowMode,
   });
 
   late final List<_TechSlot> _slots = _buildSlots();
@@ -125,27 +127,84 @@ class _TechSlot {
               child: Row(
                 children: [
                   Expanded(
-                    child: UIFullFillButton(
-                      onPressed: () async {
-                        final isLast = (_current == _slots.length - 1);
-                        final applied = await _applyCurrent(context);
-                        if (!applied) return;
-                        if (isLast) {
-                          await _finish(context);
-                        } else {
-                          _goto(context, _current + 1);
-                        }
-                      },
-                      isFullWidth: true,
-                      backgroundColor: UIColors.primary,
-                      child: UIText(
-                        title: (_current == _slots.length - 1)
-                            ? context.confirm
-                            : context.continuation,
-                        titleColor: UIColors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                    child: ((_current == _slots.length - 1) &&
+                            flowMode == BookingFlowMode.addToCart)
+                        ? UIFullFillButton(
+                            onPressed: () async {
+                              final applied = await _applyCurrent(context);
+                              if (!applied) return;
+                              bool enough(CartServiceItemEditState s) {
+                                final selectedOptions = s.selectedOptions ??
+                                    const <CartItemOptionEntity>[];
+                                final techOfOptions = s.techOfOptions ??
+                                    const <String,
+                                        Map<
+                                            int,
+                                            List<
+                                                ExpertiseTechnicianDistanceEntity>>>{};
+                                for (final opt in selectedOptions) {
+                                  final m = techOfOptions[opt.id] ??
+                                      const <int,
+                                          List<
+                                              ExpertiseTechnicianDistanceEntity>>{};
+                                  final total = m.values.fold<int>(0,
+                                      (sum, list) => sum + (list?.length ?? 0));
+                                  if (total != opt.numOfOption) return false;
+                                }
+                                return true;
+                              }
+
+                              if (!enough(bloc.state)) {
+                                ToastUtils.show(context,
+                                    message:
+                                        'Vui lòng chọn đủ số KTV cho từng dịch vụ.');
+                                return;
+                              }
+                              context.router.popForced('add_to_cart');
+                            },
+                            isFullWidth: true,
+                            backgroundColor: UIColors.primary,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SizedBox(
+                                  width: UISizes.square.r18,
+                                  height: UISizes.square.r18,
+                                  child: SvgPicture.asset(UISvgs.cartSvg, color: UIColors.white,),
+                                ),
+                                SizedBox(width: UISizes.width.w8),
+                                UIText(
+                                  title: context.addToCartItem,
+                                  titleColor: UIColors.white,
+                                  fontWeight: FontWeight.w500,
+                                  titleSize: UISizes.font.sp14,
+                                ),
+                              ],
+                            ),
+                          )
+                        : UIFullFillButton(
+                            onPressed: () async {
+                              final isLast = (_current == _slots.length - 1);
+                              final applied = await _applyCurrent(context);
+                              if (!applied) return;
+                              if (isLast) {
+                                await _finish(context);
+                              } else {
+                                _goto(context, _current + 1);
+                              }
+                            },
+                            isFullWidth: true,
+                            backgroundColor: UIColors.primary,
+                            child: UIText(
+                              title: (_current == _slots.length - 1)
+                                  ? context.confirm
+                                  : context.continuation,
+                              titleColor: UIColors.white,
+                              titleSize: UISizes.font.sp14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                   ),
                 ],
               ),

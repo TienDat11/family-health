@@ -18,6 +18,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
   final UpdateCartUseCase updateCart;
   final DeleteFromCartUseCase deleteFromCart;
   final DeleteItemFromCartUseCase deleteItemFromCart;
+  final ClearCartBeforeDateUseCase clearCartBeforeDate;
 
   CartBloc({
     required this.addToCart,
@@ -25,6 +26,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
     required this.cartUseCase,
     required this.deleteFromCart,
     required this.deleteItemFromCart,
+    required this.clearCartBeforeDate,
   }) : super(CartState.initialize()) {
     on<InitializeCartEvent>(_onCartInitialize);
     on<AddToCartEvent>(_onAddToCart);
@@ -39,6 +41,12 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
     Emitter<CartState> emit,
   ) async {
     LogUtils.methodIn();
+    try {
+      clearCartBeforeDate.setParams(DateTime(2025, 10, 4));
+      await clearCartBeforeDate.exec();
+    } catch (e) {
+      LogUtils.e(e.toString());
+    }
     final List<CartEntity> entities = await cartUseCase.exec();
     LogUtils.e("msg: ${entities.length}");
     for (var entity in entities) {

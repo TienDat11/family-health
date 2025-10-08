@@ -278,6 +278,7 @@ void setupFeatureLocator() {
       updateCart: domainLocator(),
       deleteFromCart: domainLocator(),
       deleteItemFromCart: domainLocator(),
+      clearCartBeforeDate: domainLocator(),
     ),
   );
 

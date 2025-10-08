@@ -72,6 +72,8 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import 'package:uuid/uuid.dart';
 import 'package:geocoding/geocoding.dart' as geocoding;
 
+
+
 part 'skip_dialog.dart';
 part 'wrong_otp_dialog.dart';
 part 'succeed_reset_password_dialog.dart';
@@ -124,6 +126,7 @@ part 'payment_address_first_time_dialog.dart';
 part 'address_dialog_reload_delegate.dart';
 part 'technician_new_orders_dialog.dart';
 
+enum BookingFlowMode { addToCart, purchase }
 abstract class BaseDialog {
   late BuildContext contextParent;
   bool _onShownCalled = false;

@@ -6320,6 +6320,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Thêm vào giỏ hàng`
+  String get addToCartItem {
+    return Intl.message(
+      'Thêm vào giỏ hàng',
+      name: 'addToCartItem',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -120,7 +120,10 @@ Future<void> setupDataLocator() async {
   });
 
   dataLocator.registerLazySingleton<CartRepository>(() {
-    return CartRepositoryImpl(db: dataLocator());
+    return CartRepositoryImpl(
+      db: dataLocator(),
+      storage: dataLocator(),
+    );
   });
 
   dataLocator.registerLazySingleton<ExpertiseTechnicianRepository>(() {

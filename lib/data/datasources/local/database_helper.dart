@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
@@ -10,21 +12,34 @@ class DatabaseHelper {
   factory DatabaseHelper() => _instance;
   DatabaseHelper._internal();
 
-  static Database? _database;
+  final Map<String, Database> _databases = {};
 
   Future<Database> get database async {
-    if (_database != null) return _database!;
-    _database = await _initDatabase();
-    return _database!;
+    return _getDatabaseForUser(_sanitizeUserId(null));
   }
 
-  Future<Database> _initDatabase() async {
+  Future<Database> databaseForUser(String? userId) async {
+    return _getDatabaseForUser(_sanitizeUserId(userId));
+  }
+
+  String _sanitizeUserId(String? userId) {
+    final raw = (userId == null || userId.trim().isEmpty) ? 'anonymous' : userId.trim();
+    return raw.replaceAll(RegExp(r'[^A-Za-z0-9_\-]'), '_');
+  }
+
+  Future<Database> _getDatabaseForUser(String userKey) async {
+    if (_databases.containsKey(userKey)) return _databases[userKey]!;
     final dbPath = await getDatabasesPath();
-    return openDatabase(
-      join(dbPath, 'cart.db'),
+    final db = await openDatabase(
+      join(dbPath, 'cart_$userKey.db'),
+      onConfigure: (db) async {
+        await db.execute('PRAGMA foreign_keys = ON');
+      },
       onCreate: _createDB,
       version: 3,
     );
+    _databases[userKey] = db;
+    return db;
   }
 
   Future _createDB(Database db, int version) async {
@@ -94,13 +109,123 @@ class DatabaseHelper {
     ''');
   }
 
-  Future close() async {
-    final db = await database;
-    db.close();
+  Future<void> legacyClaimFromOldDefaultDb({required String userId}) async {
+    final dbPath = await getDatabasesPath();
+    final oldPath = join(dbPath, 'cart.db');
+    final userKey = _sanitizeUserId(userId);
+    final targetPath = join(dbPath, 'cart_${userKey}.db');
+
+    final oldExists = await databaseFactory.databaseExists(oldPath);
+    if (!oldExists) return;
+
+    final targetExists = await databaseFactory.databaseExists(targetPath);
+
+    if (!targetExists) {
+      try {
+        await File(oldPath).rename(targetPath);
+        return;
+      } catch (e) {
+        await _copyRowsAndDeleteOld(oldPath, userId);
+        return;
+      }
+    }
+
+    await _copyRowsAndDeleteOld(oldPath, userId);
   }
 
-  Future<void> insertCart(CartEntity cart) async {
-    final db = await database;
+  Future<void> _copyRowsAndDeleteOld(String oldPath, String userId) async {
+    final oldDb = await openDatabase(
+      oldPath,
+      version: 3,
+      onCreate: _createDB,
+      onConfigure: (db) async {
+        await db.execute('PRAGMA foreign_keys = ON');
+      },
+    );
+    final newDb = await databaseForUser(userId);
+
+    try {
+      final carts = await oldDb.query('Cart');
+      await newDb.transaction((txn) async {
+        for (final cartMap in carts) {
+          final cartId = cartMap['id'] as String;
+          final exists = await txn.query('Cart', where: 'id = ?', whereArgs: [cartId]);
+          if (exists.isNotEmpty) {
+            continue;
+          }
+          await txn.insert('Cart', cartMap, conflictAlgorithm: ConflictAlgorithm.ignore);
+
+          final items = await oldDb.query('CartItem', where: 'cartId = ?', whereArgs: [cartId]);
+          for (final itemMap in items) {
+            await txn.insert('CartItem', itemMap, conflictAlgorithm: ConflictAlgorithm.ignore);
+
+            final options = await oldDb.query('CartItemOption', where: 'itemId = ?', whereArgs: [itemMap['id']]);
+            for (final optionMap in options) {
+              await txn.insert('CartItemOption', optionMap, conflictAlgorithm: ConflictAlgorithm.ignore);
+
+              final techs = await oldDb.query('Technician', where: 'optionUuid = ?', whereArgs: [optionMap['uuid']]);
+              for (final techMap in techs) {
+                await txn.insert('Technician', techMap, conflictAlgorithm: ConflictAlgorithm.ignore);
+              }
+            }
+          }
+
+          final surcharges = await oldDb.query('Surcharge', where: 'cartId = ?', whereArgs: [cartId]);
+          for (final sMap in surcharges) {
+            await txn.insert('Surcharge', sMap, conflictAlgorithm: ConflictAlgorithm.ignore);
+          }
+        }
+      });
+    } finally {
+      await oldDb.close();
+      try {
+        await databaseFactory.deleteDatabase(oldPath);
+      } catch (_) {}
+    }
+  }
+
+  Future<void> clearCartBeforeDate(DateTime cutoff, {required String userId}) async {
+    final db = await databaseForUser(userId);
+    final cutoffIso = cutoff.toIso8601String();
+    await db.transaction((txn) async {
+      await txn.delete(
+        'Technician',
+        where:
+            'optionUuid IN (SELECT uuid FROM CartItemOption WHERE date IS NOT NULL AND date <= ?)',
+        whereArgs: [cutoffIso],
+      );
+
+      await txn.delete(
+        'CartItemOption',
+        where: 'date IS NOT NULL AND date <= ?',
+        whereArgs: [cutoffIso],
+      );
+
+      await txn.delete(
+        'CartItem',
+        where:
+            'NOT EXISTS (SELECT 1 FROM CartItemOption o WHERE o.itemId = CartItem.id)',
+      );
+
+      final emptyCarts = await txn.rawQuery(
+          'SELECT id FROM Cart WHERE NOT EXISTS (SELECT 1 FROM CartItem i WHERE i.cartId = Cart.id)');
+      for (final row in emptyCarts) {
+        final cartId = row['id'] as String;
+        await txn.delete('Surcharge', where: 'cartId = ?', whereArgs: [cartId]);
+        await txn.delete('Cart', where: 'id = ?', whereArgs: [cartId]);
+      }
+    });
+  }
+
+  Future close() async {
+    for (final db in _databases.values) {
+      await db.close();
+    }
+    _databases.clear();
+  }
+
+  Future<void> insertCart(CartEntity cart, {required String userId}) async {
+    final db = await databaseForUser(userId);
     LogUtils.methodIn();
     await db.insert(
       'Cart',
@@ -184,8 +309,8 @@ class DatabaseHelper {
     }
   }
 
-  Future<void> deleteCart(String cartId) async {
-    final db = await database;
+  Future<void> deleteCart(String cartId, {required String userId}) async {
+    final db = await databaseForUser(userId);
     await db.transaction((txn) async {
       await txn.delete(
         'CartItemOption',
@@ -217,11 +342,12 @@ class DatabaseHelper {
   }
 
   Future<void> deleteCartItem(
-      String cartId,
-      String cartItemId,
-      String optionUuid,
-      ) async {
-    final db = await database;
+    String cartId,
+    String cartItemId,
+    String optionUuid,
+    {required String userId}
+  ) async {
+    final db = await databaseForUser(userId);
     await db.transaction((txn) async {
       await txn.delete(
         'CartItemOption',
@@ -265,8 +391,8 @@ class DatabaseHelper {
     });
   }
 
-  Future<List<CartEntity>> getEntities() async {
-    final db = await database;
+  Future<List<CartEntity>> getEntities({required String userId}) async {
+    final db = await databaseForUser(userId);
     final cartMaps = await db.query('Cart');
     List<CartEntity> entities = [];
 
@@ -376,3 +502,4 @@ class DatabaseHelper {
     return entities..sort((a, b) => a.id.compareTo(b.id));
   }
 }
+

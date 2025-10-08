@@ -5,6 +5,7 @@ abstract class CartRepository {
   Future<void> addToCart(CartEntity entity);
   Future<void> updateCart(CartEntity entity);
   Future<void> deleteFromCart(CartEntity entity);
+  Future<void> clearBeforeDate(DateTime cutoff);
   Future<void> deleteItemFromCart(
     CartEntity entity,
     CartItemEntity cartItemEntity,

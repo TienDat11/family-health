@@ -229,37 +229,21 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       return;
     }
 
-    _cartBloc.add(AddToCartEvent(
-      entity: entity,
-      items: _bloc.state.selectedPackages,
-      onSuccess: () {
-        ToastUtils.show(
-          context,
-          title: context.addToCartSuccessful,
-          message: context.addToCartMessage(entity.title.toUpperCase()),
-          bgColor: UIColors.green300,
-          prColor: UIColors.green500,
-        );
-      },
-      onFailure: () {
-        ToastUtils.show(
-          context,
-          title: context.addToCartSuccessful,
-          message: context.updateCartMessage(entity.title.toUpperCase()),
-          bgColor: UIColors.orange300,
-          prColor: UIColors.orange500,
-        );
-      },
-    ));
-
-    onEditPackages(entity, _bloc.state.selectedPackages);
+    onEditPackages(
+      entity,
+      _bloc.state.selectedPackages,
+      flowMode: BookingFlowMode.purchase,
+    );
   }
 
   void onEditPackages(
     ServiceEntity cartEntity,
-    List<PackageServiceEntity> entities,
-  ) async {
-    for (CartItemEntity entity in entities) {
+    List<PackageServiceEntity> entities, {
+    required BookingFlowMode flowMode,
+  }) async {
+    for (int idx = 0; idx < entities.length; idx++) {
+      final CartItemEntity entity = entities[idx];
+      final bool isLastItem = idx == entities.length - 1;
       if (!mounted) return;
       final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
         ..initialize(context: context)
@@ -281,6 +265,46 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       final cartTimesV2 = CartServiceItemSelectTimeDialogV2(
         cartEntity: tempCart,
         entity: entity,
+        flowMode: flowMode,
+        onAddToCart: flowMode == BookingFlowMode.addToCart && isLastItem
+            ? () async {
+                if (!mounted) return;
+                _cartBloc.add(AddToCartEvent(
+                  entity: cartEntity,
+                  items: _bloc.state.selectedPackages,
+                  onSuccess: () {
+                    ToastUtils.show(
+                      context,
+                      title: context.addToCartSuccessful,
+                      message: context
+                          .addToCartMessage(cartEntity.title.toUpperCase()),
+                      bgColor: UIColors.green300,
+                      prColor: UIColors.green500,
+                    );
+                  },
+                  onFailure: () {
+                    ToastUtils.show(
+                      context,
+                      title: context.addToCartSuccessful,
+                      message: context
+                          .updateCartMessage(cartEntity.title.toUpperCase()),
+                      bgColor: UIColors.orange300,
+                      prColor: UIColors.orange500,
+                    );
+                  },
+                ));
+              }
+            : null,
+        onPurchaseNavigate: (flowMode == BookingFlowMode.purchase && isLastItem)
+            ? () {
+                if (!mounted) return;
+                _cartBloc.add(AddToCartEvent(
+                  entity: cartEntity,
+                  items: _bloc.state.selectedPackages,
+                ));
+                context.router.push(PaymentRoute(entities: [cartEntity]));
+              }
+            : null,
       )
         ..initialize(context: context)
         ..delegate = this;
@@ -289,9 +313,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       if (!resultTime) return;
     }
 
-    if (mounted) {
-      context.router.push(PaymentRoute(entities: [cartEntity]));
-    }
+
   }
 
   void addComboToCart(ServiceEntity entity) {
@@ -303,28 +325,11 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       ToastUtils.show(context, message: context.pleaseSelectService);
       return;
     }
-    _cartBloc.add(AddToCartEvent(
-      entity: entity,
-      items: _bloc.state.selectedPackages,
-      onSuccess: () {
-        ToastUtils.show(
-          context,
-          title: context.addToCartSuccessful,
-          message: context.addToCartMessage(entity.title.toUpperCase()),
-          bgColor: UIColors.green300,
-          prColor: UIColors.green500,
-        );
-      },
-      onFailure: () {
-        ToastUtils.show(
-          context,
-          title: context.addToCartSuccessful,
-          message: context.updateCartMessage(entity.title.toUpperCase()),
-          bgColor: UIColors.orange300,
-          prColor: UIColors.orange500,
-        );
-      },
-    ));
+    onEditPackages(
+      entity,
+      _bloc.state.selectedPackages,
+      flowMode: BookingFlowMode.addToCart,
+    );
   }
 
   @override
@@ -353,7 +358,6 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       option.numOfOption = numOfOptions[option.id] ?? 0;
     }
     entity.selectedOptions = selectedOptions;
-    _cartBloc.add(UpdateCartItemEvent(entity: entity));
   }
 
   @override
@@ -365,7 +369,6 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       o.isSelected = true;
     }
     entity.selectedOptions = options;
-    _cartBloc.add(UpdateCartItemEvent(entity: entity));
   }
 
   @override

@@ -16,13 +16,19 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
   CartServiceItemTimeDialogV2Delegate? delegate;
   final CartEntity cartEntity;
   final CartItemEntity entity;
+  final BookingFlowMode flowMode;
+  final Future<void> Function()? onAddToCart;
+  final VoidCallback? onPurchaseNavigate;
 
   CartServiceItemSelectTimeDialogV2({
     required this.cartEntity,
     required this.entity,
+    required this.flowMode,
     this.initialLat,
     this.initialLon,
     this.editTimeOnly = false,
+    this.onAddToCart,
+    this.onPurchaseNavigate,
   }) {
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
     _paymentBloc = featureLocator.get<PaymentBloc>();
@@ -352,6 +358,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       cartEntity: cartEntity,
       entity: entity,
       bloc: _bloc,
+      flowMode: flowMode,
     )..initialize(context: context))
         .show();
 
@@ -359,6 +366,16 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       final ok = await _checkAllSelectedAvailability(context);
       if (!ok) return;
       _finalizeAndClose(context);
+      if (flowMode == BookingFlowMode.purchase && onPurchaseNavigate != null) {
+        onPurchaseNavigate!.call();
+      }
+    } else if (okDialog == 'add_to_cart') {
+      final ok = await _checkAllSelectedAvailability(context);
+      if (!ok) return;
+      _finalizeAndClose(context);
+      if (onAddToCart != null) {
+        await onAddToCart!();
+      }
     }
   }
 
