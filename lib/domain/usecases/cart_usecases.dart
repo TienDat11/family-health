@@ -159,3 +159,21 @@ class DeleteComboFromCartUseCase
     entity = params;
   }
 }
+
+class ClearCartBeforeDateUseCase extends UseCaseParams<List<CartEntity>, DateTime> {
+  final CartRepository repository;
+  late DateTime cutoff;
+
+  ClearCartBeforeDateUseCase({required this.repository});
+
+  @override
+  Future<List<CartEntity>> exec() async {
+    await repository.clearBeforeDate(cutoff);
+    return Future.value(repository.entities);
+  }
+
+  @override
+  void setParams(DateTime params) {
+    cutoff = params;
+  }
+}

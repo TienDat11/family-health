@@ -241,6 +241,7 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
           usageTime: cartEntity.usageTime,
         ),
         entity: entity,
+        flowMode: BookingFlowMode.purchase,
       )
         ..initialize(context: context)
         ..delegate = this;

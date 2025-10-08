@@ -239,6 +239,7 @@ class PaymentPackageItemList extends StatelessWidget
                           cartEntity: entity,
                           entity: tempItem,
                           bloc: localBloc,
+                          flowMode: BookingFlowMode.purchase,
                         )..initialize(context: context))
                                 .show();
 

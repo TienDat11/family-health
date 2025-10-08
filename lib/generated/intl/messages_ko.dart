@@ -141,6 +141,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "addNewConfirm": MessageLookupByLibrary.simpleMessage("추가 확인"),
         "addNewPaymentMethod": MessageLookupByLibrary.simpleMessage("결제 방법 추가"),
         "addToCart": MessageLookupByLibrary.simpleMessage("장바구니에 추가"),
+        "addToCartItem":
+            MessageLookupByLibrary.simpleMessage("Thêm vào giỏ hàng"),
         "addToCartMessage": m0,
         "addToCartSuccessful":
             MessageLookupByLibrary.simpleMessage("장바구니에 성공적으로 추가되었습니다!"),

@@ -281,6 +281,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<ClearCartBeforeDateUseCase>(() {
+    return ClearCartBeforeDateUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   // technicians
   domainLocator.registerLazySingleton<GetTechnicianListUseCase>(() {
     return GetTechnicianListUseCase(

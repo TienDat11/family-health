@@ -691,5 +691,6 @@
   "seeLater": "Để sau",
   "viewOrders": "Xem đơn hàng",
   "timeTooFarMessage": "Thời gian bạn chọn hiện đang ở quá khứ. Vui lòng chọn thời gian từ tương lai.",
-  "selectTimeAgain": "Chọn lại thời gian"
+  "selectTimeAgain": "Chọn lại thời gian",
+  "addToCartItem": "Thêm vào giỏ hàng"
 }
