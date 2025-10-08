@@ -109,31 +109,36 @@ class _PaymentScreenState extends State<PaymentScreen>
 
   @override
   void onClosePressed() {
+    PaymentMethod paymentType = _bloc.state.paymentMethod ?? PaymentMethod.cash;
+
     _bloc.add(CheckoutPaymentEvent(
       onSuccess: (entity) {
-        /// Skip deposits
-        // context.router.replaceAll([
-        //   PayForOrderRoute(
-        //     entity: entity,
-        //     method: _bloc.state.paymentMethod ?? PaymentMethod.cash,
-        //   )
-        // ]);
-        context.router.replaceAll([
-          PaymentSuccessRoute(
-            entity: entity,
-          )
-        ]);
+        if (paymentType == PaymentMethod.credit) {
+          context.router.replaceAll([
+            PayForOrderRoute(
+              entity: entity,
+              method: _bloc.state.paymentMethod ?? PaymentMethod.cash,
+            )
+          ]);
+        } else if (paymentType == PaymentMethod.cash) {
+          context.router.replaceAll([
+            PaymentSuccessRoute(
+              entity: entity,
+            )
+          ]);
+        }
+
         ToastUtils.showSuccess(
           context,
           message:
-          "Bạn đã thanh toán thành công, hệ thống sẽ kiểm tra và xác nhận đơn hàng.",
+              "Bạn đã thanh toán thành công, hệ thống sẽ kiểm tra và xác nhận đơn hàng.",
         );
       },
       onFailure: () {
         ToastUtils.show(
           context,
           message:
-          "Đã có lỗi xảy ra trong quá trình tạo đơn hàng. Vui lòng thử lại!",
+              "Đã có lỗi xảy ra trong quá trình tạo đơn hàng. Vui lòng thử lại!",
         );
       },
     ));

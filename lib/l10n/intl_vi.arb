@@ -285,7 +285,7 @@
   "techniciansNearYou": "Kỹ thuật viên gần bạn",
   "setServiceSuccessful": "Đặt dịch vụ thành công",
   "raffleNumber": "Mã số dự thưởng:",
-  "serviceBookingSuccessfulNotification": "Bạn đã đặt dịch vụ thành công!\nChúng tôi sẽ gửi thông báo đến bạn khi Kỹ thuật viên sẵn sàng.",
+  "serviceBookingSuccessfulNotification": "Bạn đã đặt dịch vụ thành công!\nĐơn hàng của bạn đang chờ hệ thống xác nhận!",
   "serviceBookingTime": "Thời gian đặt dịch vụ",
   "serviceFee": "Tiền dịch vụ",
   "commissionReceived75LNR": "Tiền hoa hồng được nhận (75% LNR )",

@@ -947,7 +947,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "service": MessageLookupByLibrary.simpleMessage("Dịch vụ"),
         "serviceBookingSuccessfulNotification":
             MessageLookupByLibrary.simpleMessage(
-                "Bạn đã đặt dịch vụ thành công!\nChúng tôi sẽ gửi thông báo đến bạn khi Kỹ thuật viên sẵn sàng."),
+                "Bạn đã đặt dịch vụ thành công!\nĐơn hàng của bạn đang chờ hệ thống xác nhận!"),
         "serviceBookingTime":
             MessageLookupByLibrary.simpleMessage("Thời gian đặt dịch vụ"),
         "serviceFee": MessageLookupByLibrary.simpleMessage("Tiền dịch vụ"),

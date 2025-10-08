@@ -64,6 +64,8 @@ class ComboServicePackageWidget extends StatelessWidget {
 
           // row item
           return Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Flexible(
                 child: LoadingSkeleton(
@@ -131,6 +133,7 @@ class ComboServicePackageWidget extends StatelessWidget {
           final secondEntity = entity.packages.elementAt(idx * 2 + 1);
           // row item
           return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Flexible(
                 child: ComboPackageItem(
@@ -200,8 +203,8 @@ class ComboPackageItem extends StatelessWidget {
                 : UIColors.white,
           ),
         ),
-        height: UISizes.height.h204,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             BorderImage.network(
               url: package.thumbnail,
@@ -218,7 +221,6 @@ class ComboPackageItem extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               maxLines: 2,
             ),
-            SizedBox(width: UISizes.width.w12),
           ],
         ),
       ),

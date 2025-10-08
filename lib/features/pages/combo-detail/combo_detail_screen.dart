@@ -166,7 +166,7 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
                           SizedBox(height: UISizes.height.h24),
                           const ComboServicePackageWidget(),
                           SizedBox(height: UISizes.height.h24),
-                          ComboPromotionWidget(),
+                          const ComboPromotionWidget(),
                           SizedBox(height: UISizes.height.h24),
                           ComboReviewWidget(bloc: _bloc),
                           SizedBox(height: UISizes.height.h24),

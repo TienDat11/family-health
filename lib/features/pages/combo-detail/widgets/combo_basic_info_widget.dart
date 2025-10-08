@@ -219,7 +219,7 @@ class ComboBasicInfoWidget extends StatelessWidget {
               itemBuilder: (_, idx) {
                 PackageComboEntity package = entity.packages.elementAt(idx);
                 return Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
                       height: UISizes.square.r16,
@@ -227,19 +227,14 @@ class ComboBasicInfoWidget extends StatelessWidget {
                       child: SvgPicture.asset(UISvgs.directRight),
                     ),
                     SizedBox(width: UISizes.width.w8),
-                    UIText(
-                      title: context.packageTitle(package.title),
-                      titleColor: UIColors.text,
-                      fontWeight: FontWeight.w600,
-                      titleSize: UISizes.font.sp14,
-                    ),
-                    SizedBox(width: UISizes.width.w8),
-                    UIText(
-                      title:
-                          "${package.numberUse} + ${package.giveMore} lần sử dụng (tặng ${package.giveMore})",
-                      titleColor: UIColors.text,
-                      fontWeight: FontWeight.w300,
-                      titleSize: UISizes.font.sp14,
+                    Expanded(
+                      child: UIRichText(
+                        title:
+                            "*${context.packageTitle(package.title)}* ${package.numberUse} + ${package.giveMore} lần sử dụng (tặng ${package.giveMore})",
+                        titleColor: UIColors.text,
+                        fontWeight: FontWeight.w400,
+                        titleSize: UISizes.font.sp14,
+                      ),
                     ),
                   ],
                 );
