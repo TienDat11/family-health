@@ -1,5 +1,8 @@
-import 'package:glasses/domain/entities/technician_entity.dart';
+import 'dart:convert';
+
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
+import 'package:glasses/domain/entities/technician_entity.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 enum CartType {
   combo("combo"),
@@ -163,6 +166,82 @@ class CartItemOptionEntity {
       "numOfOption": numOfOption,
       "date": date,
       "time": time,
+    };
+  }
+}
+
+extension CartEntityLogExt on CartEntity {
+  Map<String, dynamic> toLogMap() {
+    return {
+      "id": id,
+      "title": title,
+      "thumbnail": thumbnail,
+      "type": type.value,
+      "usageTime": usageTime,
+      "surcharges": surcharges.map((e) => e.toLogMap()).toList(),
+      "items": items.map((e) => e.toLogMap()).toList(),
+    };
+  }
+
+  String toLogString() {
+    return jsonEncode(toLogMap());
+  }
+
+  void log({String prefix = "CartEntity"}) {
+    LogUtils.d("$prefix: ${toLogString()}");
+  }
+}
+
+extension SurchargeEntityLogExt on SurchargeEntity {
+  Map<String, dynamic> toLogMap() {
+    return {
+      "id": id,
+      "type": type?.value,
+      "from": from,
+      "to": to,
+      "price": price,
+    };
+  }
+}
+
+extension CartItemEntityLogExt on CartItemEntity {
+  Map<String, dynamic> toLogMap() {
+    return {
+      "id": id,
+      "title": title,
+      "thumbnail": thumbnail,
+      "price": price,
+      "discount": discount,
+      "numberUse": numberUse,
+      "giveMore": giveMore,
+      "isSelected": isSelected,
+      "selectedOptions": selectedOptions.map((e) => e.toLogMap()).toList(),
+    };
+  }
+}
+
+extension CartItemOptionEntityLogExt on CartItemOptionEntity {
+  Map<String, dynamic> toLogMap() {
+    return {
+      "uuid": uuid,
+      "id": id,
+      "title": title,
+      "price": price,
+      "discount": discount,
+      "numOfOption": numOfOption,
+      "isSelected": isSelected,
+      "date": date?.toIso8601String(),
+      "time": time,
+      "timeSurcharge": timeSurcharge,
+      "distanceSurcharge": distanceSurcharge,
+      "technicians": technicians?.map((e) {
+        return {
+          "id": e.technician.id,
+          "name": e.technician.name,
+          "distance": e.distance,
+          "distanceString": e.distanceString,
+        };
+      }).toList(),
     };
   }
 }

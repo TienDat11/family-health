@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
@@ -110,7 +111,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     try {
       final List<CartEntity> cartEntities =
           event.cartEntities ?? await fetchCart.exec();
-      AddressEntity? address = await getDefaultAddress.exec();
+      AddressEntity? address = event.address ?? await getDefaultAddress.exec();
       String? fullAddressText = address?.address;
       double? currentLat = address?.latitude;
       double? currentLon = address?.longitude;
@@ -450,6 +451,12 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         orderPackages: orderPackages,
         orderMonthCombos: orderMonthCombos,
       );
+
+      for (final cart in state.cartEntities) {
+        cart.log(prefix: "[Payment] Cart");
+      }
+      final checkoutPayload = params.toJson();
+      LogUtils.d("[Payment] Checkout OrderParams: ${jsonEncode(checkoutPayload)}");
 
       postCheckout.setParams(params);
       final OrderCreatedEntity result = await postCheckout.exec();

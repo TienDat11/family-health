@@ -13,6 +13,7 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
   final CartItemEntity entity;
   final CartServiceItemEditBloc bloc;
   final BookingFlowMode flowMode;
+  static const Duration _kUseNowGrace = Duration(minutes: 5);
   CartServiceItemSelectTechnicianDialogV2({
     required this.cartEntity,
     required this.entity,
@@ -337,6 +338,84 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
       }
     }
 
+    final availabilityOk = await _checkSelectedAvailability(context);
+    if (!availabilityOk) {
+      return;
+    }
+
     context.router.popForced(true);
+  }
+
+  bool _isUseNowFor(String optionId) {
+    final multi = bloc.state.multiTimesOfOptions ?? const <String, bool>{};
+    return multi[optionId] == true;
+  }
+
+  Future<bool> _checkSelectedAvailability(BuildContext context) async {
+    final s = bloc.state;
+    final selectedOptions = s.selectedOptions ?? const <CartItemOptionEntity>[];
+    final dateOfOptions = s.dateOfOptions ?? const <String, Map<int, DateTime>>{};
+    final hourOfOptions = s.hourOfOptions ?? const <String, Map<int, int>>{};
+    final minuteOfOptions = s.minuteOfOptions ?? const <String, Map<int, int>>{};
+    final techOfOptions = s.techOfOptions ??
+        const <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
+    final checkedCombos = <String>{};
+
+    for (final selected in selectedOptions) {
+      final optionId = selected.id;
+      final dateMap = dateOfOptions[optionId] ?? const <int, DateTime>{};
+      if (!dateMap.containsKey(0)) {
+        ToastUtils.show(context, message: context.timeNotSelected);
+        return false;
+      }
+      final useNow = _isUseNowFor(optionId);
+      final d = dateMap[0]!;
+      final h0 = (hourOfOptions[optionId]?[0] ?? 0);
+      final m0 = (minuteOfOptions[optionId]?[0] ?? 0);
+
+      final now = DateTime.now();
+      final threshold = useNow ? now.subtract(_kUseNowGrace) : now;
+      final scheduledCandidate =
+          DateTime(d.year, d.month, d.day, h0, m0);
+      if (scheduledCandidate.isBefore(threshold)) {
+        ToastUtils.show(context, message: context.timeTooFarMessage);
+        return false;
+      }
+
+      final bufferedNow = useNow ? now.add(_kUseNowGrace) : now;
+      final int sendH = useNow ? bufferedNow.hour : h0;
+      final int sendM = useNow ? bufferedNow.minute : m0;
+      final String serveTime =
+          '${sendH.toString().padLeft(2, '0')}:${sendM.toString().padLeft(2, '0')}';
+      final DateTime schedule = useNow
+          ? DateTime(bufferedNow.year, bufferedNow.month, bufferedNow.day)
+          : DateTime(d.year, d.month, d.day);
+      final busyMinutes = selected.title;
+
+      final techMap =
+          techOfOptions[optionId] ?? const <int, List<ExpertiseTechnicianDistanceEntity>>{};
+      for (final entry in techMap.entries) {
+        final techList = entry.value ?? const <ExpertiseTechnicianDistanceEntity>[];
+        for (final tech in techList) {
+          final comboKey =
+              '${tech.technician.id}|${schedule.millisecondsSinceEpoch}|$serveTime';
+          if (!checkedCombos.add(comboKey)) continue;
+          final completer = Completer<(bool ok, String msg)>();
+          bloc.add(CheckAvailabilityEvent(
+            technicianId: tech.technician.id,
+            schedule: schedule,
+            serveTime: serveTime,
+            busyMinutes: busyMinutes,
+            onDone: (ok, msg) => completer.complete((ok, msg)),
+          ));
+          final res = await completer.future;
+          if (!res.$1) {
+            ToastUtils.show(context, message: 'KTV bận: ${res.$2}');
+            return false;
+          }
+        }
+      }
+    }
+    return true;
   }
 }

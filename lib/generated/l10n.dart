@@ -6190,6 +6190,16 @@ class S {
     );
   }
 
+  /// `KTV bạn chọn hiện đang bận. Vui lòng chọn lại KTV.`
+  String get technicianBusyMessage {
+    return Intl.message(
+      'KTV bạn chọn hiện đang bận. Vui lòng chọn lại KTV.',
+      name: 'technicianBusyMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Chọn lại KTV`
   String get selectTechnicianAgain {
     return Intl.message(

@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
+import 'package:glasses/domain/domain_locator.dart';
+import 'package:glasses/domain/enums/availability_status.dart';
+import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/pages/payment/widgets/payment_used_voucher.dart';
@@ -19,12 +24,115 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/features/widgets/vouchers/vouchers.dart';
 
-class PaymentPackageItemList extends StatelessWidget
-    with PaymentVoucherDialogDelegate, CartServiceItemTimeDialogV2Delegate {
+class PaymentPackageItemList extends StatefulWidget {
   final PaymentBloc bloc;
   const PaymentPackageItemList({super.key, required this.bloc});
 
+  @override
+  State<PaymentPackageItemList> createState() => _PaymentPackageItemListState();
+}
+
+class _PaymentPackageItemListState extends State<PaymentPackageItemList>
+    with PaymentVoucherDialogDelegate, CartServiceItemTimeDialogV2Delegate {
   static const double _kMaxKm = 10.0;
+
+  PaymentBloc get bloc => widget.bloc;
+
+  final Map<String, bool> _availabilityByItemId = {};
+  int _availabilityRun = 0;
+  StreamSubscription<PaymentState>? _stateSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _stateSub = bloc.stream.listen((state) {
+      _computeAvailability(state.cartEntities);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _computeAvailability(bloc.state.cartEntities);
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant PaymentPackageItemList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.bloc != widget.bloc) {
+      _stateSub?.cancel();
+      _availabilityByItemId.clear();
+      _availabilityRun = 0;
+      _stateSub = widget.bloc.stream.listen((state) {
+        _computeAvailability(state.cartEntities);
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _computeAvailability(widget.bloc.state.cartEntities);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _stateSub?.cancel();
+    super.dispose();
+  }
+
+  String _availabilityKey(String cartId, String itemId) => '$cartId|$itemId';
+
+  Future<void> _computeAvailability(List<CartEntity> entities) async {
+    final run = ++_availabilityRun;
+    final results = <String, bool>{};
+    for (final entity in entities) {
+      if (entity.type != CartType.package) continue;
+      for (final item in entity.items) {
+        final key = _availabilityKey(entity.id, item.id);
+        results[key] = await _checkItemAvailability(item);
+      }
+    }
+    if (!mounted || run != _availabilityRun) return;
+    setState(() {
+      _availabilityByItemId
+        ..clear()
+        ..addAll(results);
+    });
+  }
+
+  Future<bool> _checkItemAvailability(CartItemEntity cartItem) async {
+    final usecase = domainLocator<CheckTechnicianAvailabilityUseCase>();
+    for (final opt in cartItem.selectedOptions) {
+      final date = opt.date;
+      final time = opt.time;
+      final technicians =
+          opt.technicians ?? const <ExpertiseTechnicianDistanceEntity>[];
+      if (date == null || time == null || technicians.isEmpty) continue;
+
+      final parts = time.split(':');
+      final hour = int.tryParse(parts.elementAt(0)) ?? 0;
+      final minute = int.tryParse(parts.elementAt(1)) ?? 0;
+      final serveTime =
+          '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+      final schedule = DateTime(date.year, date.month, date.day);
+      final busyMinutes = opt.title;
+
+      for (final tech in technicians) {
+        try {
+          usecase.setParams(
+            CheckTechnicianAvailabilityParams(
+              technicianId: tech.technician.id,
+              schedule: schedule,
+              serveTime: serveTime,
+              busyMinutes: busyMinutes,
+            ),
+          );
+          final res = await usecase.exec();
+          if (res.status != AvailabilityStatus.available) {
+            return false;
+          }
+        } catch (_) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
 
   double? _parseDistanceKm(String? s) {
     if (s == null) return null;
@@ -40,7 +148,7 @@ class PaymentPackageItemList extends StatelessWidget
           opt.technicians ?? const <ExpertiseTechnicianDistanceEntity>[];
       for (final e in techs) {
         final km = _parseDistanceKm(e.distanceString);
-        if (km != null && km > _kMaxKm) return true;
+        if (km != null && km > _kMaxKm && km != 0.0) return true;
       }
     }
     return false;
@@ -78,6 +186,13 @@ class PaymentPackageItemList extends StatelessWidget
       if (scheduled.isBefore(DateTime.now())) return true;
     }
     return false;
+  }
+
+  bool _hasTimeSelected({required CartItemEntity cartItem}) {
+    for (final opt in cartItem.selectedOptions) {
+      if (opt.date == null || opt.time == null) return false;
+    }
+    return true;
   }
 
   @override
@@ -119,6 +234,8 @@ class PaymentPackageItemList extends StatelessWidget
         context.select<PaymentBloc, double?>((b) => b.state.currentLat);
     final currentLon =
         context.select<PaymentBloc, double?>((b) => b.state.currentLon);
+    final invalidTimeUuids = context.select<PaymentBloc, Set<String>>(
+        (b) => b.state.invalidTimeOptionUuids);
 
     return ListView.separated(
       shrinkWrap: true,
@@ -147,13 +264,30 @@ class PaymentPackageItemList extends StatelessWidget
                   shrinkWrap: true,
                   itemBuilder: (_, jdx) {
                     final cartItem = entity.items.elementAt(jdx);
+                    final hasInvalidUuid = cartItem.selectedOptions.any((opt) {
+                      final uuid = opt.uuid;
+                      return uuid != null && invalidTimeUuids.contains(uuid);
+                    });
+                    final hasTimeSelected =
+                        _hasTimeSelected(cartItem: cartItem);
+                    final timeValidNoUuid =
+                        !(_hasInvalidTime(cartItem: cartItem));
+                    final isTimeValid =
+                        hasTimeSelected && !hasInvalidUuid && timeValidNoUuid;
                     final isTechnicianValid =
-                        !_isTooFarItem(cartItem: cartItem);
-                    final isTimeValid = !_hasInvalidTime(cartItem: cartItem);
+                        isTimeValid ? !_isTooFarItem(cartItem: cartItem) : true;
+                    final availabilityKey =
+                        _availabilityKey(entity.id, cartItem.id);
+                    final isTechnicianAvailabilityValid = isTimeValid
+                        ? (_availabilityByItemId[availabilityKey] ?? true)
+                        : true;
 
                     return UIPaymentPackageItem(
                       entity: cartItem,
                       isTechnicianValid: isTechnicianValid,
+                      hasTimeSelected: hasTimeSelected,
+                      isTechnicianAvailabilityValid:
+                          isTechnicianAvailabilityValid,
                       isTimeValid: isTimeValid,
                       onEditOption: (optIdx, opt) {
                         final tempItem = CartItemEntity(
@@ -203,7 +337,8 @@ class PaymentPackageItemList extends StatelessWidget
                             featureLocator.get<CartServiceItemEditBloc>();
                         localBloc.add(CartServiceItemClearEvent());
 
-                        final selectedOptions = [opt.clone()..numOfOption = 1];
+                        final clonedOption = opt.clone()..numOfOption = 1;
+                        final selectedOptions = [clonedOption];
                         final numOfOptions = <String, int>{opt.id: 1};
                         final techOfOptions = <String,
                             Map<int, List<ExpertiseTechnicianDistanceEntity>>>{
@@ -213,13 +348,30 @@ class PaymentPackageItemList extends StatelessWidget
                           }
                         };
 
+                        final hourOfOptions = <String, Map<int, int>>{};
+                        final minuteOfOptions = <String, Map<int, int>>{};
+                        final dateOfOptions = <String, Map<int, DateTime>>{};
+                        final multiTimesOfOptions = <String, bool>{};
+
+                        if (opt.time != null) {
+                          final parts = opt.time!.split(':');
+                          final h = int.tryParse(parts.elementAt(0)) ?? 0;
+                          final m = int.tryParse(parts.elementAt(1)) ?? 0;
+                          hourOfOptions[opt.id] = {0: h};
+                          minuteOfOptions[opt.id] = {0: m};
+                        }
+                        if (opt.date != null) {
+                          dateOfOptions[opt.id] = {0: opt.date!};
+                        }
+                        multiTimesOfOptions[opt.id] = _isBookingNow(opt);
+
                         localBloc.add(OnCartItemEditEvent(
                           selectedOptions: selectedOptions,
                           numOfOptions: numOfOptions,
-                          hourOfOptions: const {},
-                          minuteOfOptions: const {},
-                          dateOfOptions: const {},
-                          multiTimesOfOptions: const {},
+                          hourOfOptions: hourOfOptions,
+                          minuteOfOptions: minuteOfOptions,
+                          dateOfOptions: dateOfOptions,
+                          multiTimesOfOptions: multiTimesOfOptions,
                           techOfOptions: techOfOptions,
                         ));
 

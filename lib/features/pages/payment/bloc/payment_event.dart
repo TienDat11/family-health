@@ -4,7 +4,8 @@ sealed class PaymentEvent extends BaseEvent {}
 
 class InitialPaymentEvent extends PaymentEvent {
   final List<CartEntity>? cartEntities;
-  InitialPaymentEvent({this.cartEntities});
+  final AddressEntity? address;
+  InitialPaymentEvent({this.cartEntities, this.address});
 }
 
 class SelectPaymentAddressEvent extends PaymentEvent {
