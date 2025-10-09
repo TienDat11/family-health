@@ -17,14 +17,21 @@ class AddressModel with _$AddressModel {
     required String? ward,
     required String? address,
     required bool isDefaultAddress,
-    required double? latitude,
-    required double? longitude,
+    @JsonKey(fromJson: _toNullableDouble) required double? latitude,
+    @JsonKey(fromJson: _toNullableDouble) required double? longitude,
     required DateTime? createdAt,
     required DateTime? updatedAt,
   }) = _AddressModel;
 
   factory AddressModel.fromJson(Map<String, dynamic> json) =>
       _$AddressModelFromJson(json);
+}
+
+double? _toNullableDouble(dynamic value) {
+  if (value == null) return null;
+  if (value is num) return value.toDouble();
+  if (value is String) return double.tryParse(value);
+  return null;
 }
 
 extension AddressModelExtension on AddressModel {

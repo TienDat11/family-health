@@ -12,4 +12,6 @@ class Constants {
   static const double originalCircularPartHeight = 409.0;
   static const double offsetYOriginal = 0.0;
   static const String kDefaultEstimateTime = '4 phút 55 giây';
+  static const Duration kUseNowGrace = Duration(minutes: 5);
+  static const int kQuantity = 1000;
 }

@@ -216,12 +216,15 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
       final cartPackages = CartServiceItemSelectPackageDialog(
         entity: entity,
         limitToOne: true,
+        allowQuantityAdjust: false,
       )
         ..initialize(context: context)
         ..delegate = this;
 
       final result = await cartPackages.show();
-      if (!result) continue;
+      if (!result) {
+        return;
+      }
 
       if (picked != null) {
         for (final opt in entity.selectedOptions) {
@@ -263,8 +266,10 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
   }) {
     if (selectedOptions.isEmpty) return;
     final one = selectedOptions.first;
+    final qty = numOfOptions[one.id] ?? 0;
+    if (qty <= 0) return;
     one.uuid = const Uuid().v4();
-    one.numOfOption = 1;
+    one.numOfOption = qty;
     entity.selectedOptions = [one];
     _cartBloc.add(UpdateCartItemEvent(entity: entity));
   }
@@ -275,10 +280,10 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
     required List<CartItemOptionEntity> options,
   }) {
     if (options.isEmpty) return;
-    final one = options.first;
-    one.isSelected = true;
-    one.numOfOption = 1;
-    entity.selectedOptions = [one];
+    for (final o in options) {
+      o.isSelected = true;
+    }
+    entity.selectedOptions = options;
     _cartBloc.add(UpdateCartItemEvent(entity: entity));
   }
 }

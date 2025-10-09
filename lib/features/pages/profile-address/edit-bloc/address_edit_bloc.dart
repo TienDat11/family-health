@@ -88,6 +88,12 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
     return [province, district, ward, street].where((e) => e.trim().isNotEmpty).join(', ');
   }
 
+  bool _isValidCoord(double? lat, double? lon) {
+    if (lat == null || lon == null) return false;
+    if (lat == 0 || lon == 0) return false;
+    return lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
+  }
+
   FutureOr<void> _onAddressUpdate(
       EditAddressEvent event,
       Emitter<AddressEditState> emit,
@@ -112,14 +118,36 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
           ward: ward,
           street: street,
         );
-        GeoPointEntity? geo;
-        try {
-          geo = await forwardGeocode.exec(fullAddress);
-        } catch (e) {
-          LogUtils.e('[AddressEditBloc] geocode failed: $e');
+        final AddressEntity? entity = state.entity;
+        double? lat = entity?.latitude;
+        double? lon = entity?.longitude;
+        final bool hasValidCoordinates = _isValidCoord(lat, lon);
+        final bool locationChanged = entity == null ||
+            (entity.street ?? entity.address ?? '').trim() != street.trim() ||
+            (entity.ward ?? '').trim() != ward.trim() ||
+            (entity.district ?? '').trim() != district.trim() ||
+            (entity.province ?? '').trim() != province.trim();
+
+        if (!hasValidCoordinates || locationChanged) {
+          GeoPointEntity? geo;
+          try {
+            if (fullAddress.trim().isNotEmpty) {
+              geo = await forwardGeocode.exec(fullAddress);
+            }
+          } catch (e) {
+            LogUtils.e('[AddressEditBloc] geocode failed: $e');
+          }
+          if (_isValidCoord(geo?.latitude, geo?.longitude)) {
+            lat = geo!.latitude;
+            lon = geo.longitude;
+          } else if (locationChanged) {
+            lat = null;
+            lon = null;
+          }
         }
-        final double lat = geo?.latitude ?? 0;
-        final double lon = geo?.longitude ?? 0;
+
+        final double latValue = lat ?? 0;
+        final double lonValue = lon ?? 0;
 
         updateAddress.setParams(UpdateAddressParams(
           id: state.entity!.id,
@@ -130,8 +158,8 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
           ward: ward,
           address: street,
           isDefaultAddress: isDefault,
-          latitude: lat,
-          longitude: lon,
+          latitude: latValue,
+          longitude: lonValue,
         ));
         await updateAddress.exec();
         event.onCreateSuccess?.call();
