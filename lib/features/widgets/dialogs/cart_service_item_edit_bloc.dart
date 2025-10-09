@@ -14,7 +14,6 @@ import 'package:glasses/domain/usecases/address_usecases.dart';
 import 'package:glasses/domain/usecases/expertise_technician_usecases.dart';
 import 'package:glasses/domain/usecases/payment_usecases.dart';
 import 'package:glasses/domain/usecases/service_usecases.dart';
-import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
@@ -289,11 +288,15 @@ class CartServiceItemEditBloc
     ));
   }
 
+  bool _isValidCoord(double? lat, double? lon) {
+    if (lat == null || lon == null) return false;
+    if (lat == 0 || lon == 0) return false;
+    return lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
+  }
+
   Future<(double?, double?)> _resolveLatLon(
       double? evtLat, double? evtLon) async {
-    final hasEvt =
-        (evtLat != null && evtLat != 0) && (evtLon != null && evtLon != 0);
-    if (hasEvt) {
+    if (_isValidCoord(evtLat, evtLon)) {
       LogUtils.d(
           '[CartServiceItemEditBloc._resolveLatLon] use event lat/lon: ($evtLat, $evtLon)');
       return (evtLat, evtLon);
@@ -303,6 +306,14 @@ class CartServiceItemEditBloc
       final List<AddressEntity> list = await fetchPaymentAddresses.exec();
       if (list.isNotEmpty) {
         final a = list.last;
+        final addrLat = a.latitude;
+        final addrLon = a.longitude;
+        if (_isValidCoord(addrLat, addrLon)) {
+          LogUtils.d(
+              '[CartServiceItemEditBloc._resolveLatLon] use stored lat/lon: ($addrLat, $addrLon)');
+          return (addrLat, addrLon);
+        }
+
         final full = (a.address?.trim().isNotEmpty == true)
             ? a.address!.trim()
             : [
@@ -317,7 +328,7 @@ class CartServiceItemEditBloc
           final lat = geo?.latitude;
           final lon = geo?.longitude;
 
-          if (lat != null && lon != null) {
+          if (_isValidCoord(lat, lon)) {
             LogUtils.d(
                 '[CartServiceItemEditBloc._resolveLatLon] use geocoded lat/lon from "$full": ($lat, $lon)');
             return (lat, lon);
@@ -338,14 +349,14 @@ class CartServiceItemEditBloc
     }
 
     LogUtils.d(
-        '[CartServiceItemEditBloc._resolveLatLon] no lat/lon resolved → (null, null)');
+        '[CartServiceItemEditBloc._resolveLatLon] no lat/lon resolved -> (null, null)');
     return (null, null);
   }
 
   FutureOr<void> _onInitialize(
-      OnInitializeEvent event,
-      Emitter<CartServiceItemEditState> emit,
-      ) async {
+    OnInitializeEvent event,
+    Emitter<CartServiceItemEditState> emit,
+  ) async {
     try {
       emit(state.copyWith(isInitialLoading: true));
 
@@ -354,8 +365,10 @@ class CartServiceItemEditBloc
 
       List<dynamic> technicians = const [];
       if (event.currentLat != null && event.currentLon != null) {
-        final (lat, lon) = await _resolveLatLon(event.currentLat, event.currentLon);
-        technicians = await fetchTechnicians.exec(currentLat: lat, currentLon: lon);
+        final (lat, lon) =
+            await _resolveLatLon(event.currentLat, event.currentLon);
+        technicians =
+            await fetchTechnicians.exec(currentLat: lat, currentLon: lon);
       }
 
       final packageService = await packageFuture;
@@ -372,22 +385,21 @@ class CartServiceItemEditBloc
   }
 
   Future<void> _onResolveLocation(
-      ResolveLocationEvent event,
-      Emitter<CartServiceItemEditState> emit,
-      ) async {
+    ResolveLocationEvent event,
+    Emitter<CartServiceItemEditState> emit,
+  ) async {
     try {
       emit(state.copyWith(isLoading: true));
-      final (lat, lon) = await _resolveLatLon(event.currentLat, event.currentLon);
+      final (lat, lon) =
+          await _resolveLatLon(event.currentLat, event.currentLon);
       final technicians =
-      await fetchTechnicians.exec(currentLat: lat, currentLon: lon);
+          await fetchTechnicians.exec(currentLat: lat, currentLon: lon);
       emit(state.copyWith(technicians: technicians, isLoading: false));
     } catch (e) {
       LogUtils.e('[ResolveLocation] $e');
       emit(state.copyWith(isLoading: false));
     }
   }
-
-
 
   FutureOr<void> _onUnselectPackageOption(
       UnselectPackageOption event, Emitter<CartServiceItemEditState> emit) {
@@ -516,10 +528,11 @@ class CartServiceItemEditBloc
       surchargeOfOptions: surchargeOfOptions,
     ));
   }
+
   Future<void> _onCheckAvailability(
-      CheckAvailabilityEvent e,
-      Emitter<CartServiceItemEditState> emit,
-      ) async {
+    CheckAvailabilityEvent e,
+    Emitter<CartServiceItemEditState> emit,
+  ) async {
     final s1 = Set<String>.from(state.checkingTechs)..add(e.technicianId);
     emit(state.copyWith(checkingTechs: s1));
 
@@ -542,7 +555,6 @@ class CartServiceItemEditBloc
       emit(state.copyWith(checkingTechs: s2));
     }
   }
-
 }
 
 Map<int, T> _keepIndex0<T>(Map<int, T>? src) {

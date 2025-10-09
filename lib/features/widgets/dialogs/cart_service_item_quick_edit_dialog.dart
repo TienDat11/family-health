@@ -307,8 +307,11 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     final d = dm[0]!;
     final h = hm[0] ?? 0;
     final m = mm[0] ?? 0;
+    final useNow = _isUseNowFor(slot.option.id);
+    final now = DateTime.now();
     final scheduled = DateTime(d.year, d.month, d.day, h, m);
-    if (scheduled.isBefore(DateTime.now())) {
+    final threshold = useNow ? now.subtract(Constants.kUseNowGrace) : now;
+    if (scheduled.isBefore(threshold)) {
       ToastUtils.show(context,
           message:
               'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
@@ -398,18 +401,20 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       final useNow = _isUseNowFor(id);
       final scheduled = DateTime(d.year, d.month, d.day, h, m);
       final now = DateTime.now();
-      if (!useNow && scheduled.isBefore(now)) {
+      final threshold = useNow ? now.subtract(Constants.kUseNowGrace) : now;
+      if (scheduled.isBefore(threshold)) {
         ToastUtils.show(context,
             message:
                 'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
         return false;
       }
-      final sendH = useNow ? now.hour : h;
-      final sendM = useNow ? now.minute : m;
+      final bufferedNow = useNow ? now.add(Constants.kUseNowGrace) : now;
+      final sendH = useNow ? bufferedNow.hour : h;
+      final sendM = useNow ? bufferedNow.minute : m;
       final serveTime =
           "${sendH.toString().padLeft(2, '0')}:${sendM.toString().padLeft(2, '0')}";
       final schedule = useNow
-          ? DateTime(now.year, now.month, now.day)
+          ? DateTime(bufferedNow.year, bufferedNow.month, bufferedNow.day)
           : DateTime(d.year, d.month, d.day);
 
       final busyMinutes = selected.title;
@@ -465,7 +470,7 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       int m = (minuteOfOptions[optionId]?[key] ?? 0);
 
       if (useNow) {
-        final now = DateTime.now();
+        final now = DateTime.now().add(Constants.kUseNowGrace);
         d = DateTime(now.year, now.month, now.day);
         h = now.hour;
         m = now.minute;

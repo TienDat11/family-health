@@ -87,6 +87,12 @@ class TechnicianDetailBloc extends BaseBloc<TechnicianDetailEvent, TechnicianDet
     return (services: byServiceId.values.toList(), map: map);
   }
 
+  bool _isValidCoord(double? lat, double? lon) {
+    if (lat == null || lon == null) return false;
+    if (lat == 0 || lon == 0) return false;
+    return lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
+  }
+
   Future<void> _onInitialStaffDetail(InitialStaffDetailEvent event, Emitter<TechnicianDetailState> emit) async {
     try {
       fetchTechnician.setParams(event.id);
@@ -109,18 +115,22 @@ class TechnicianDetailBloc extends BaseBloc<TechnicianDetailEvent, TechnicianDet
         addresses = await fetchPaymentAddresses.exec();
         if (addresses.isNotEmpty) {
           final a = addresses.last;
-          final text = (a.address?.trim().isNotEmpty == true)
-              ? a.address!.trim()
-              : [
-            if ((a.street ?? '').trim().isNotEmpty) a.street!.trim(),
-            if ((a.ward ?? '').trim().isNotEmpty) a.ward!.trim(),
-            if ((a.district ?? '').trim().isNotEmpty) a.district!.trim(),
-            if ((a.province ?? '').trim().isNotEmpty) a.province!.trim(),
-          ].where((e) => e.isNotEmpty).join(', ');
-          if (text.isNotEmpty) {
-            final geo = await forwardGeocodeAddress.exec(text);
-            curLat = geo?.latitude;
-            curLon = geo?.longitude;
+          curLat = a.latitude;
+          curLon = a.longitude;
+          if (!_isValidCoord(curLat, curLon)) {
+            final text = (a.address?.trim().isNotEmpty == true)
+                ? a.address!.trim()
+                : [
+                    if ((a.street ?? '').trim().isNotEmpty) a.street!.trim(),
+                    if ((a.ward ?? '').trim().isNotEmpty) a.ward!.trim(),
+                    if ((a.district ?? '').trim().isNotEmpty) a.district!.trim(),
+                    if ((a.province ?? '').trim().isNotEmpty) a.province!.trim(),
+                  ].where((e) => e.isNotEmpty).join(', ');
+            if (text.isNotEmpty) {
+              final geo = await forwardGeocodeAddress.exec(text);
+              curLat = geo?.latitude ?? curLat;
+              curLon = geo?.longitude ?? curLon;
+            }
           }
         }
         techniciansDistance = await fetchTechniciansWithDistance.exec(

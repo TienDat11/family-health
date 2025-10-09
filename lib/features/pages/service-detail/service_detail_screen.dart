@@ -245,12 +245,19 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       final CartItemEntity entity = entities[idx];
       final bool isLastItem = idx == entities.length - 1;
       if (!mounted) return;
-      final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
+      final cartPackages = CartServiceItemSelectPackageDialog(
+        entity: entity,
+        limitToOne: true,
+        allowQuantityAdjust: true,
+      )
         ..initialize(context: context)
         ..delegate = this;
 
       final result = await cartPackages.show();
-      if (!result) continue;
+      if (!result) {
+        if (flowMode == BookingFlowMode.purchase) return;
+        continue;
+      }
 
       final CartEntity tempCart = CartEntity(
         id: cartEntity.id,
@@ -312,8 +319,6 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
       final resultTime = await cartTimesV2.show();
       if (!resultTime) return;
     }
-
-
   }
 
   void addComboToCart(ServiceEntity entity) {

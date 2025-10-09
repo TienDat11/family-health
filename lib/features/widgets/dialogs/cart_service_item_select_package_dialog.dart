@@ -20,6 +20,7 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
   CartServiceItemSelectPackageDialog({
     required this.entity,
     this.limitToOne = false,
+    this.allowQuantityAdjust = true,
   }) {
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
     _bloc.add(CartServiceItemClearEvent());
@@ -27,6 +28,7 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
   }
 
   final bool limitToOne;
+  final bool allowQuantityAdjust;
   late CartItemEntity entity;
 
   @override
@@ -100,8 +102,16 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
                         option: first, numOfOption: limitToOne ? 1 : 1));
                   }
 
+                  final maxQuantity = allowQuantityAdjust
+                      ? (entity.numberUse > 0
+                          ? entity.numberUse
+                          : Constants.kSinglePackageLimit)
+                      : 1;
+
                   return UsingServiceOptionsWidget(
                     limitToOne: limitToOne,
+                    allowQuantityAdjust: allowQuantityAdjust,
+                    maxQuantity: maxQuantity,
                     selectedOptions: selectedOptions ?? [],
                     numOfOptions: numOfOptions ?? {},
                     packageServiceEntity: packageServiceEntity,
@@ -140,25 +150,20 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
                     },
                     onIncrease: (option, newValue) {
                       if (limitToOne) {
-                        final v = newValue > 1 ? 1 : newValue;
-                        _bloc.add(PackageOptionAmountChanged(
-                            option: option, numOfOption: v));
-                        if (v == 1) {
-                          final opts = _bloc.state.entity?.options ??
-                              const <PackageServiceOptionEntity>[];
-                          final current = _bloc.state.selectedOptions ??
-                              const <CartItemOptionEntity>[];
-                          for (final s in current) {
-                            if (s.id != option.id) {
-                              final found = opts.firstWhere((o) => o.id == s.id,
-                                  orElse: () => option);
-                              _bloc.add(UnselectPackageOption(option: found));
-                              _bloc.add(PackageOptionAmountChanged(
-                                  option: found, numOfOption: 0));
-                            }
-                          }
-                          _bloc.add(SelectPackageOption(option: option));
+                        if (!allowQuantityAdjust) {
+                          _bloc.add(PackageOptionAmountChanged(
+                              option: option, numOfOption: 1));
+                          return;
                         }
+                        final currentQty =
+                            (_bloc.state.numOfOptions ?? const {})[option.id] ??
+                                0;
+                        final capped = maxQuantity > 0 && newValue > maxQuantity
+                            ? maxQuantity
+                            : newValue;
+                        if (capped <= 0 || capped == currentQty) return;
+                        _bloc.add(PackageOptionAmountChanged(
+                            option: option, numOfOption: capped));
                       } else {
                         _bloc.add(PackageOptionAmountChanged(
                             option: option, numOfOption: newValue));
@@ -166,12 +171,22 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
                     },
                     onDecrease: (option, newValue) {
                       if (limitToOne) {
-                        final v = newValue < 0 ? 0 : newValue;
-                        _bloc.add(PackageOptionAmountChanged(
-                            option: option, numOfOption: v));
-                        if (v == 0) {
-                          _bloc.add(UnselectPackageOption(option: option));
+                        if (!allowQuantityAdjust) {
+                          final v = newValue < 0 ? 0 : newValue;
+                          _bloc.add(PackageOptionAmountChanged(
+                              option: option, numOfOption: v));
+                          if (v == 0) {
+                            _bloc.add(UnselectPackageOption(option: option));
+                          }
+                          return;
                         }
+                        final currentQty =
+                            (_bloc.state.numOfOptions ?? const {})[option.id] ??
+                                0;
+                        final next = newValue < 1 ? 1 : newValue;
+                        if (next == currentQty) return;
+                        _bloc.add(PackageOptionAmountChanged(
+                            option: option, numOfOption: next));
                       } else {
                         final v = newValue < 0 ? 0 : newValue;
                         _bloc.add(PackageOptionAmountChanged(
@@ -190,39 +205,54 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
               padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
               child: UIFullFillButton(
                 onPressed: () {
-                  final no = _bloc.state.numOfOptions;
-                  final so = _bloc.state.selectedOptions;
-                  if (so != null && no != null && so.isNotEmpty) {
-                    if (limitToOne) {
-                      final only = so.first;
-                      final opts = _bloc.state.entity?.options ??
-                          const <PackageServiceOptionEntity>[];
-                      for (final o in opts) {
-                        if (o.id != only.id) {
-                          _bloc.add(UnselectPackageOption(option: o));
-                          _bloc.add(PackageOptionAmountChanged(
-                              option: o, numOfOption: 0));
-                        } else {
-                          _bloc.add(PackageOptionAmountChanged(
-                              option: o, numOfOption: 1));
-                        }
-                      }
-                      context.router.popForced(true);
-                      delegate?.onConfirm(
-                          entity: entity,
-                          selectedOptions: [only],
-                          numOfOptions: {only.id: 1});
-                    } else {
-                      context.router.popForced(true);
-                      delegate?.onConfirm(
-                          entity: entity,
-                          selectedOptions: so,
-                          numOfOptions: no);
+                  final selected = List<CartItemOptionEntity>.from(
+                      _bloc.state.selectedOptions ?? const []);
+                  final counts = Map<String, int>.from(
+                      _bloc.state.numOfOptions ?? const {});
+
+                  final List<CartItemOptionEntity> valid = [];
+                  final Map<String, int> validCounts = {};
+                  for (final opt in selected) {
+                    final qty = counts[opt.id] ?? 0;
+                    if (qty > 0) {
+                      valid.add(opt);
+                      validCounts[opt.id] = qty;
                     }
-                  } else {
-                    ToastUtils.show(context,
-                        message: context.pleaseSelectAllFields);
                   }
+
+                  if (valid.isEmpty) {
+                    ToastUtils.show(context,
+                        message: context.packageNotSelected);
+                    return;
+                  }
+
+                  if (limitToOne) {
+                    final CartItemOptionEntity primary = valid.first;
+                    final int qty = validCounts[primary.id] ?? 0;
+                    if (qty <= 0) {
+                      ToastUtils.show(context,
+                          message: context.packageNotSelected);
+                      return;
+                    }
+                    primary.numOfOption = qty;
+                    context.router.popForced(true);
+                    delegate?.onConfirm(
+                      entity: entity,
+                      selectedOptions: [primary],
+                      numOfOptions: {primary.id: qty},
+                    );
+                    return;
+                  }
+
+                  context.router.popForced(true);
+                  for (final opt in valid) {
+                    opt.numOfOption = validCounts[opt.id] ?? opt.numOfOption;
+                  }
+                  delegate?.onConfirm(
+                    entity: entity,
+                    selectedOptions: valid,
+                    numOfOptions: validCounts,
+                  );
                 },
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,
@@ -250,6 +280,8 @@ class UsingServiceOptionsWidget extends StatelessWidget {
   final IncreaseOptionCallback? onIncrease;
   final DecreaseOptionCallback? onDecrease;
   final bool limitToOne;
+  final bool allowQuantityAdjust;
+  final int maxQuantity;
 
   const UsingServiceOptionsWidget({
     super.key,
@@ -262,6 +294,8 @@ class UsingServiceOptionsWidget extends StatelessWidget {
     this.onDecrease,
     this.onIncrease,
     this.limitToOne = false,
+    this.allowQuantityAdjust = true,
+    required this.maxQuantity,
   });
 
   @override
@@ -301,9 +335,10 @@ class UsingServiceOptionsWidget extends StatelessWidget {
             itemBuilder: (_, idx) {
               final option = packageServiceEntity!.options.elementAt(idx);
               final raw = numOfOptions?[option.id] ?? 0;
-              final v = limitToOne ? (raw > 1 ? 1 : raw) : raw;
+              final v = raw;
               return UsedTimeServiceItem(
                 limitToOne: limitToOne,
+                allowQuantityAdjust: allowQuantityAdjust,
                 isSelected: selectedOptions.any((e) => e.id == option.id),
                 entity: option,
                 onSelected: onSelected,
@@ -311,6 +346,7 @@ class UsingServiceOptionsWidget extends StatelessWidget {
                 numOfOption: v,
                 onDecrease: onDecrease,
                 onIncrease: onIncrease,
+                maxQuantity: Constants.kQuantity,
               );
             },
             separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h16),
@@ -333,6 +369,8 @@ class UsedTimeServiceItem extends StatelessWidget {
   final IncreaseOptionCallback? onIncrease;
   final DecreaseOptionCallback? onDecrease;
   final bool limitToOne;
+  final bool allowQuantityAdjust;
+  final int maxQuantity;
 
   const UsedTimeServiceItem({
     super.key,
@@ -344,18 +382,27 @@ class UsedTimeServiceItem extends StatelessWidget {
     this.onDecrease,
     this.onIncrease,
     this.limitToOne = false,
+    this.allowQuantityAdjust = true,
+    required this.maxQuantity,
   });
 
   @override
   Widget build(BuildContext context) {
+    final bool reachedMax =
+        allowQuantityAdjust && maxQuantity > 0 && numOfOption >= maxQuantity;
     final Color minusIconColor = limitToOne
-        ? UIColors.gray500
+        ? ((allowQuantityAdjust && isSelected && numOfOption > 1) ||
+                (!allowQuantityAdjust && isSelected && numOfOption > 0)
+            ? UIColors.primary
+            : UIColors.gray500)
         : ((isSelected && numOfOption > 0)
             ? UIColors.primary
             : UIColors.gray500);
 
     final Color plusIconColor = limitToOne
-        ? UIColors.gray500
+        ? (allowQuantityAdjust
+            ? (isSelected && !reachedMax ? UIColors.primary : UIColors.gray500)
+            : UIColors.gray400)
         : (isSelected ? UIColors.primary : UIColors.gray500);
 
     return GestureDetector(
@@ -427,12 +474,13 @@ class UsedTimeServiceItem extends StatelessWidget {
                 onPressed: () {
                   if (!isSelected) return;
                   if (limitToOne) {
-                    if (numOfOption == 1) {
+                    if (!allowQuantityAdjust) {
                       onDecrease?.call(entity, 0);
                       onUnselected?.call(entity);
                       return;
                     }
-                    onDecrease?.call(entity, 0);
+                    if (numOfOption <= 1) return;
+                    onDecrease?.call(entity, numOfOption - 1);
                     return;
                   }
                   if (numOfOption <= 0) return;
@@ -449,10 +497,7 @@ class UsedTimeServiceItem extends StatelessWidget {
                 width: UISizes.width.w20,
                 alignment: Alignment.center,
                 child: UIText(
-                  title: (limitToOne
-                          ? (numOfOption > 1 ? 1 : numOfOption)
-                          : numOfOption)
-                      .toString(),
+                  title: numOfOption.toString(),
                   titleSize: UISizes.font.sp16,
                   fontWeight: FontWeight.w400,
                   titleColor: UIColors.title,
@@ -462,8 +507,12 @@ class UsedTimeServiceItem extends StatelessWidget {
                 onPressed: () {
                   if (!isSelected) return;
                   if (limitToOne) {
-                    if (numOfOption >= 1) return;
-                    onIncrease?.call(entity, 1);
+                    if (!allowQuantityAdjust && numOfOption >= 1) return;
+                    if (allowQuantityAdjust &&
+                        maxQuantity > 0 &&
+                        numOfOption >= maxQuantity) return;
+                    final next = allowQuantityAdjust ? numOfOption + 1 : 1;
+                    onIncrease?.call(entity, next);
                     return;
                   }
                   onIncrease?.call(entity, numOfOption + 1);

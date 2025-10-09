@@ -93,7 +93,10 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
               ),
             ),
             GestureDetector(
-              onTap: () => context.router.popForced(false),
+              onTap: () {
+                bloc.add(CartServiceItemClearEvent());
+                context.router.popForced(false);
+              },
               child: SvgPicture.asset(UISvgs.closeSvg),
             ),
           ],
@@ -171,7 +174,10 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
                                 SizedBox(
                                   width: UISizes.square.r18,
                                   height: UISizes.square.r18,
-                                  child: SvgPicture.asset(UISvgs.cartSvg, color: UIColors.white,),
+                                  child: SvgPicture.asset(
+                                    UISvgs.cartSvg,
+                                    color: UIColors.white,
+                                  ),
                                 ),
                                 SizedBox(width: UISizes.width.w8),
                                 UIText(

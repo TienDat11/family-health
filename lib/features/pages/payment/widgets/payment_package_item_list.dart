@@ -262,6 +262,49 @@ class PaymentPackageItemList extends StatelessWidget
                           ));
                         }
                       },
+                      onEditTime: (optIdx, opt) async {
+                        final tempOption = opt.clone();
+                        final tempItem = CartItemEntity(
+                          id: cartItem.id,
+                          thumbnail: cartItem.thumbnail,
+                          title: cartItem.title,
+                          selectedOptions: [tempOption],
+                          price: cartItem.price,
+                          discount: cartItem.discount,
+                          numberUse: cartItem.numberUse,
+                          giveMore: cartItem.giveMore,
+                          isSelected: cartItem.isSelected,
+                        );
+                        final tempCart = CartEntity(
+                          id: entity.id,
+                          title: entity.title,
+                          thumbnail: entity.thumbnail,
+                          type: entity.type,
+                          items: [tempItem],
+                          surcharges: entity.surcharges,
+                          usageTime: entity.usageTime,
+                        );
+
+                        final dialog = CartServiceItemSelectTimeDialogV2(
+                          cartEntity: tempCart,
+                          entity: tempItem,
+                          flowMode: BookingFlowMode.purchase,
+                          editTimeOnly: true,
+                        )
+                          ..initialize(context: context)
+                          ..delegate =
+                              _EditSingleTimeDelegate(onDone: (updatedOptions) {
+                            if (updatedOptions.isEmpty) return;
+                            final updated = updatedOptions.first;
+                            bloc.add(UpdateCartItemOptionAtIndexEvent(
+                              cartId: entity.id,
+                              itemId: cartItem.id,
+                              optionIndex: optIdx,
+                              option: updated,
+                            ));
+                          });
+                        await dialog.show();
+                      },
                     );
                   },
                   separatorBuilder: (_, __) =>

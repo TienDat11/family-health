@@ -29,79 +29,49 @@ class LocationServices {
   final Map<String, GeoPointEntity> _forwardCache = {};
 
   Future<GeoPointEntity?> forwardGeocode(String input) async {
-    final q = input.trim();
-    LogUtils.d('[FG] input="$q"');
-    if (q.isEmpty) {
+    final original = input.trim();
+    LogUtils.d('[FG] input="$original"');
+    if (original.isEmpty) {
       final fb = GeoPointEntity(latitude: _defaultLat, longitude: _defaultLon);
-      LogUtils.d(
-          '[FG] empty input -> fallback lat=${fb.latitude} lon=${fb.longitude}');
+      LogUtils.d('[FG] empty -> fallback ${fb.latitude},${fb.longitude}');
       return fb;
     }
-
-    final key = q.toLowerCase();
+    final canon = _canonicalizeVietnamAddress(original);
+    final key = canon.toLowerCase();
     if (_forwardCache.containsKey(key)) {
-      final cached = _forwardCache[key]!;
-      LogUtils.d(
-          '[FG] cache-hit "$key" -> lat=${cached.latitude} lon=${cached.longitude}');
-      return cached;
+      final c = _forwardCache[key]!;
+      LogUtils.d('[FG] cache-hit "$key" -> ${c.latitude},${c.longitude}');
+      return c;
     }
-
-    final parsed = _tryParseLatLon(q);
+    final parsed = _tryParseLatLon(original);
     if (parsed != null) {
-      final rounded = GeoPointEntity(
-        latitude: (parsed.latitude),
-        longitude: (parsed.longitude),
-      );
-      _forwardCache[key] = rounded;
-      LogUtils.d(
-          '[FG] parsed-latlon success lat=${rounded.latitude} lon=${rounded.longitude}');
-      return rounded;
-    } else {
-      LogUtils.d('[FG] parsed-latlon failed for "$q"');
+      _forwardCache[key] = parsed;
+      LogUtils.d('[FG] parsed-latlon ${parsed.latitude},${parsed.longitude}');
+      return parsed;
     }
-
-    final candidates = <String>{
-      q,
-      if (!_hasVietnam(q)) '$q, Việt Nam',
-      if (!_hasVietnam(q)) '$q, VN',
-    }.toList();
-
-    for (var i = 0; i < candidates.length; i++) {
-      final cand = candidates[i];
-      LogUtils.d('[FG] try candidate #${i + 1}: "$cand"');
-      try {
-        final results = await locationFromAddress(cand);
-        LogUtils.d('[FG] candidate #${i + 1} results=${results.length}');
-        if (results.isNotEmpty) {
-          final loc = results.first;
-          final entity = GeoPointEntity(
-            latitude: (loc.latitude),
-            longitude: (loc.longitude),
-          );
-          _forwardCache[key] = entity;
-          LogUtils.d(
-              '[FG] success lat=${entity.latitude} lon=${entity.longitude} from "$cand"');
-          return entity;
-        }
-      } catch (e) {
-        LogUtils.d('[FG] candidate #${i + 1} error: $e');
+    LogUtils.d('[FG] single-shot: "$canon"');
+    try {
+      final res = await locationFromAddress(
+        canon,
+      ).timeout(const Duration(seconds: 4));
+      if (res.isNotEmpty) {
+        final loc = res.first;
+        final entity = GeoPointEntity(latitude: loc.latitude, longitude: loc.longitude);
+        _forwardCache[key] = entity;
+        LogUtils.d('[FG] success ${entity.latitude},${entity.longitude}');
+        return entity;
       }
+    } on TimeoutException {
+      LogUtils.d('[FG] timeout');
+    } catch (e) {
+      LogUtils.d('[FG] error: $e');
     }
-
     final fb = GeoPointEntity(latitude: _defaultLat, longitude: _defaultLon);
     _forwardCache[key] = fb;
-    LogUtils.d(
-        '[FG] no result for "$q" -> fallback lat=${fb.latitude} lon=${fb.longitude}');
+    LogUtils.d('[FG] fallback ${fb.latitude},${fb.longitude}');
     return fb;
   }
 
-  bool _hasVietnam(String q) {
-    final lower = q.toLowerCase();
-    return lower.contains('việt nam') ||
-        lower.contains('viet nam') ||
-        lower.contains('vietnam') ||
-        RegExp(r'(^|[\s,])vn($|[\s,])').hasMatch(lower);
-  }
 
   GeoPointEntity? _tryParseLatLon(String s) {
     final cleaned = s.replaceAll(';', ' ').replaceAll(',', ' ');
@@ -185,4 +155,137 @@ class LocationServices {
     } catch (_) {}
     return null;
   }
+}
+
+String _stripDiacritics(String input) {
+  const from =
+      'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ'
+      'ÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ';
+  const to =
+      'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuyyyyyd'
+      'AAAAAAAAAAAAAAAAAEEEEEEEEEEEIIIIIOOOOOOOOOOOOOOOUUUUUUUUUUYYYYYD';
+  final fr = from.runes.toList(), tr = to.runes.toList();
+  final n = fr.length < tr.length ? fr.length : tr.length;
+  final map = <String, String>{
+    for (var i = 0; i < n; i++)
+      String.fromCharCode(fr[i]): String.fromCharCode(tr[i])
+  };
+  final sb = StringBuffer();
+  for (final r in input.runes) {
+    final ch = String.fromCharCode(r);
+    sb.write(map[ch] ?? ch);
+  }
+  return sb.toString();
+}
+
+String _normalizeSpacesCommas(String raw) => raw
+    .trim()
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .replaceAll(RegExp(r'\s*,\s*'), ', ');
+
+String _expandAdminAbbr(String token) {
+  var t = token.trim();
+  t = t.replaceFirst(
+      RegExp(r'^(tp|t\.p)\.?\s*', caseSensitive: false), 'Thành phố ');
+  t = t.replaceFirst(RegExp(r'^(q)\.?\s*', caseSensitive: false), 'Quận ');
+  t = t.replaceFirst(RegExp(r'^(h)\.?\s*', caseSensitive: false), 'Huyện ');
+  t = t.replaceFirst(RegExp(r'^(p)\.?\s*', caseSensitive: false), 'Phường ');
+  t = t.replaceFirst(RegExp(r'^(x)\.?\s*', caseSensitive: false), 'Xã ');
+  t = t.replaceFirst(RegExp(r'^(tx)\.?\s*', caseSensitive: false), 'Thị xã ');
+  t = t.replaceFirst(RegExp(r'^(tt)\.?\s*', caseSensitive: false), 'Thị trấn ');
+  return t;
+}
+
+bool _containsAny(String s, List<String> keys) =>
+    keys.any((k) => s.contains(k));
+
+bool _isWardLike(String base) => _containsAny(
+    base, ['phuong', 'xa', 'thi tran', 'ward', 'commune', 'township']);
+bool _isDistrictLike(String base) => _containsAny(base, [
+      'quan',
+      'huyen',
+      'thi xa',
+      'district',
+      'town',
+      'city of thu duc',
+      'thu duc'
+    ]);
+bool _isProvinceLike(String base) => _containsAny(
+    base, ['thanh pho', 'tinh', 'city', 'province', 'municipality']);
+
+bool _isStreetLike(String original, String base) {
+  final hasHouseNum = RegExp(r'^\d+').hasMatch(original.trim());
+  final hasKeywords = _containsAny(base, [
+    'duong',
+    'pho',
+    'ngo',
+    'hem',
+    'ngach',
+    'ap',
+    'thon',
+    'street',
+    'st ',
+    'road',
+    'rd',
+    'avenue',
+    'ave',
+    'alley',
+    'lane'
+  ]);
+  return hasHouseNum || hasKeywords;
+}
+
+String _canonicalizeVietnamAddress(String raw) {
+  if (raw.trim().isEmpty) return raw;
+  final norm = _normalizeSpacesCommas(raw);
+  final partsOriginal = norm
+      .split(',')
+      .map((e) => _expandAdminAbbr(e))
+      .map((e) => e.trim())
+      .where((e) => e.isNotEmpty)
+      .toList();
+  final partsBase =
+      partsOriginal.map((e) => _stripDiacritics(e).toLowerCase()).toList();
+  String? street, ward, district, province;
+  for (var i = 0; i < partsOriginal.length; i++) {
+    final o = partsOriginal[i];
+    final b = partsBase[i];
+    if (street == null && _isStreetLike(o, b)) {
+      street = o;
+      continue;
+    }
+    if (ward == null && _isWardLike(b)) {
+      ward = o;
+      continue;
+    }
+    if (district == null && _isDistrictLike(b)) {
+      district = o;
+      continue;
+    }
+    if (province == null && _isProvinceLike(b)) {
+      province = o;
+      continue;
+    }
+  }
+  street ??= partsOriginal.firstWhere(
+    (o) => RegExp(r'^\d+').hasMatch(o),
+    orElse: () => partsOriginal.firstWhere(
+      (o) => o != ward && o != district && o != province,
+      orElse: () => partsOriginal.isNotEmpty ? partsOriginal.first : '',
+    ),
+  );
+  province ??= partsOriginal.isNotEmpty ? partsOriginal.last : null;
+  final items = <String>[
+    if (street != null && street!.isNotEmpty) street!,
+    if (ward != null && ward!.isNotEmpty) ward!,
+    if (district != null && district!.isNotEmpty) district!,
+    if (province != null && province!.isNotEmpty) province!,
+  ];
+  var base = items.join(', ');
+  final baseLow = _stripDiacritics(base).toLowerCase();
+  final hasVN = baseLow.endsWith(' viet nam') ||
+      baseLow.endsWith(' vietnam') ||
+      baseLow.endsWith(' vn');
+  if (!hasVN) base = '$base, Việt Nam';
+  return base;
 }

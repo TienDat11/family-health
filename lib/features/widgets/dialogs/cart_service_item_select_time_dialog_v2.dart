@@ -19,6 +19,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
   final BookingFlowMode flowMode;
   final Future<void> Function()? onAddToCart;
   final VoidCallback? onPurchaseNavigate;
+  static const Duration _kUseNowGrace = Duration(minutes: 5);
 
   CartServiceItemSelectTimeDialogV2({
     required this.cartEntity,
@@ -127,69 +128,9 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
 
   bool _didFinalize = false;
 
-  List<CartItemOptionEntity> _buildDraftOptions() {
-    final s = _bloc.state;
-    final selected = s.selectedOptions ?? [];
-    final dateOf = s.dateOfOptions ?? {};
-    final hourOf = s.hourOfOptions ?? {};
-    final minuteOf = s.minuteOfOptions ?? {};
-    final surchargeOf = s.surchargeOfOptions ?? {};
-    final techOf = s.techOfOptions ?? {};
-    final out = <CartItemOptionEntity>[];
-    for (final base in selected) {
-      final id = base.id;
-      final dMap = dateOf[id] ?? const {};
-      final hMap = hourOf[id] ?? const {};
-      final mMap = minuteOf[id] ?? const {};
-      if (!(dMap.containsKey(0) &&
-          hMap.containsKey(0) &&
-          mMap.containsKey(0))) {
-        continue;
-      }
-      final d = dMap[0]!;
-      final h = hMap[0] ?? 0;
-      final m = mMap[0] ?? 0;
-      final sc = (surchargeOf[id]?[0] ?? 0);
-      final distList =
-          techOf[id]?[0] ?? const <ExpertiseTechnicianDistanceEntity>[];
-      final copies = base.numOfOption <= 0 ? 1 : base.numOfOption;
-      for (int i = 0; i < copies; i++) {
-        final opt = base.clone();
-        opt.uuid = const Uuid().v4();
-        opt.date = d;
-        opt.time =
-            "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
-        opt.numOfOption = 1;
-        opt.timeSurcharge = sc;
-        opt.distanceSurcharge = 0;
-        opt.isSelected = true;
-        if (i < distList.length) {
-          final e = distList[i];
-          opt.technicians = [
-            ExpertiseTechnicianDistanceEntity(
-              id: e.id,
-              technician: e.technician,
-              distanceString: e.distanceString,
-              totalComment: e.totalComment,
-              updatedAt: e.updatedAt,
-              createdAt: e.createdAt,
-            ),
-          ];
-        } else {
-          opt.technicians = [];
-        }
-        out.add(opt);
-      }
-    }
-    return out;
-  }
-
-  void _persistDraftToCartIfAny() {
+  void _handleDismiss() {
     if (_didFinalize) return;
-    final draft = _buildDraftOptions();
-    if (draft.isNotEmpty) {
-      delegate?.onTimeDialogV2Confirm(entity: entity, options: draft);
-    }
+    _bloc.add(CartServiceItemClearEvent());
   }
 
   @override
@@ -217,7 +158,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
             ),
             GestureDetector(
               onTap: () {
-                _persistDraftToCartIfAny();
+                _handleDismiss();
                 context.router.popForced(false);
               },
               child: SvgPicture.asset(UISvgs.closeSvg),
@@ -235,7 +176,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     return PopScope(
       canPop: true,
       onPopInvoked: (didPop) {
-        if (didPop) _persistDraftToCartIfAny();
+        if (didPop) _handleDismiss();
       },
       child: AppBlocBuilder(
         bloc: _bloc,
@@ -324,7 +265,9 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       final h = hm[0] ?? 0;
       final m = mm[0] ?? 0;
       final scheduled = DateTime(d.year, d.month, d.day, h, m);
-      if (!useNow && scheduled.isBefore(DateTime.now())) {
+      final threshold =
+          useNow ? DateTime.now().subtract(_kUseNowGrace) : DateTime.now();
+      if (scheduled.isBefore(threshold)) {
         ToastUtils.show(context,
             message:
                 'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
@@ -403,19 +346,21 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       final scheduled = DateTime(d.year, d.month, d.day, h0, m0);
       final now = DateTime.now();
 
-      if (!useNow && scheduled.isBefore(now)) {
+      final threshold = useNow ? now.subtract(_kUseNowGrace) : now;
+      if (scheduled.isBefore(threshold)) {
         ToastUtils.show(context,
             message:
                 'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
         return false;
       }
 
-      final int sendH = useNow ? now.hour : h0;
-      final int sendM = useNow ? now.minute : m0;
+      final DateTime bufferedNow = useNow ? now.add(_kUseNowGrace) : now;
+      final int sendH = useNow ? bufferedNow.hour : h0;
+      final int sendM = useNow ? bufferedNow.minute : m0;
       final String serveTime =
           "${sendH.toString().padLeft(2, '0')}:${sendM.toString().padLeft(2, '0')}";
       final DateTime schedule = useNow
-          ? DateTime(now.year, now.month, now.day)
+          ? DateTime(bufferedNow.year, bufferedNow.month, bufferedNow.day)
           : DateTime(d.year, d.month, d.day);
 
       final busyMinutes = selected.title;
@@ -468,7 +413,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       int m = (minuteOfOptions[optionId]?[key] ?? 0);
 
       if (useNow) {
-        final now = DateTime.now();
+        final now = DateTime.now().add(_kUseNowGrace);
         d = DateTime(now.year, now.month, now.day);
         h = now.hour;
         m = now.minute;
@@ -598,7 +543,7 @@ class UIServiceUpdateTimeWidgetV2 extends StatelessWidget {
                 onChanged: (val) {
                   bloc.add(ToggleMultipleOption(option: entity));
                   if (val) {
-                    final now = DateTime.now();
+                    final now = DateTime.now().add(Constants.kUseNowGrace);
                     final normalized = DateTime(now.year, now.month, now.day);
                     bloc.add(ChangeBookingDateEvent(
                       datetime: normalized,
