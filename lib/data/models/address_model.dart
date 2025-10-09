@@ -35,26 +35,25 @@ double? _toNullableDouble(dynamic value) {
 }
 
 extension AddressModelExtension on AddressModel {
-  String parse(String? s) {
-    if (s == null || s.isNullOrEmpty) {
-      return Constants.kEmpty;
-    }
-    return "$s, ";
-  }
+  String parse(String? s) => (s == null || s.isNullOrEmpty) ? Constants.kEmpty : "$s, ";
+  String _joinNonNull(List<String?> parts) =>
+      parts.where((e) => (e ?? '').trim().isNotEmpty).join(', ');
 
   AddressEntity toEntity() {
     return AddressEntity(
       id: id,
       name: fullName,
       phone: phone ?? Constants.kEmpty,
-      address: "${parse(address)}$ward, $district, $province",
+      address: _joinNonNull([address, ward, district, province]),
       isDefault: isDefaultAddress,
       street: address,
       ward: ward,
       district: district,
       province: province,
       latitude: latitude,
-      longitude: longitude
+      longitude: longitude,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
     );
   }
 }

@@ -10,6 +10,9 @@ class AddressEntity {
   final String? street;
   final double? longitude;
   final double? latitude;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+
   AddressEntity({
     required this.id,
     required this.name,
@@ -21,6 +24,8 @@ class AddressEntity {
     this.ward,
     this.province,
     this.longitude,
-    this.latitude
+    this.latitude,
+    this.createdAt,
+    this.updatedAt,
   });
 }

@@ -19,11 +19,15 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
   final UpdateAddressUseCase updateAddress;
   final FetchAddressByIdUseCase fetchAddressById;
   final ForwardGeocodeAddressUseCase forwardGeocode;
+  final GetDefaultAddressUseCase getDefaultAddress;
+  final FetchPaymentAddressUseCase fetchPaymentAddresses;
 
   AddressEditBloc({
     required this.updateAddress,
     required this.fetchAddressById,
     required this.forwardGeocode,
+    required this.getDefaultAddress,
+    required this.fetchPaymentAddresses,
   }) : super(AddressEditState.initialize()) {
     on<InitialAddressEditEvent>(_onInitialAddressEdit);
     on<SelectProvinceEvent>(_onSelectProvince);
@@ -94,83 +98,6 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
     return lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
   }
 
-  FutureOr<void> _onAddressUpdate(
-      EditAddressEvent event,
-      Emitter<AddressEditState> emit,
-      ) async {
-    LogUtils.methodIn();
-
-    final String fullName = event.fullName;
-    final String phoneNumber = event.phoneNumber;
-    final String province = event.province;
-    final String district = event.district;
-    final String ward = event.ward;
-    final String street = event.street;
-    final bool isDefault = event.isDefault;
-
-    if (phoneNumber.isValidPhoneNumber) {
-      try {
-        emit(state.copyWith(isLoading: true));
-
-        final fullAddress = _composeAddress(
-          province: province,
-          district: district,
-          ward: ward,
-          street: street,
-        );
-        final AddressEntity? entity = state.entity;
-        double? lat = entity?.latitude;
-        double? lon = entity?.longitude;
-        final bool hasValidCoordinates = _isValidCoord(lat, lon);
-        final bool locationChanged = entity == null ||
-            (entity.street ?? entity.address ?? '').trim() != street.trim() ||
-            (entity.ward ?? '').trim() != ward.trim() ||
-            (entity.district ?? '').trim() != district.trim() ||
-            (entity.province ?? '').trim() != province.trim();
-
-        if (!hasValidCoordinates || locationChanged) {
-          GeoPointEntity? geo;
-          try {
-            if (fullAddress.trim().isNotEmpty) {
-              geo = await forwardGeocode.exec(fullAddress);
-            }
-          } catch (e) {
-            LogUtils.e('[AddressEditBloc] geocode failed: $e');
-          }
-          if (_isValidCoord(geo?.latitude, geo?.longitude)) {
-            lat = geo!.latitude;
-            lon = geo.longitude;
-          } else if (locationChanged) {
-            lat = null;
-            lon = null;
-          }
-        }
-
-        final double latValue = lat ?? 0;
-        final double lonValue = lon ?? 0;
-
-        updateAddress.setParams(UpdateAddressParams(
-          id: state.entity!.id,
-          fullName: fullName,
-          phone: phoneNumber,
-          province: province,
-          district: district,
-          ward: ward,
-          address: street,
-          isDefaultAddress: isDefault,
-          latitude: latValue,
-          longitude: lonValue,
-        ));
-        await updateAddress.exec();
-        event.onCreateSuccess?.call();
-      } on Exception catch (e) {
-        LogUtils.e(e.toString());
-        event.onCreateFailure?.call();
-      } finally {
-        emit(state.copyWith(isLoading: false));
-      }
-    }
-  }
 
   FutureOr<void> _onInitialAddressEdit(
       InitialAddressEditEvent event,
@@ -194,4 +121,112 @@ class AddressEditBloc extends BaseBloc<AddressEditEvent, AddressEditState> {
       emit(state.copyWith(isInitialLoading: false));
     }
   }
+  FutureOr<void> _onAddressUpdate(
+      EditAddressEvent event,
+      Emitter<AddressEditState> emit,
+      ) async {
+    LogUtils.methodIn();
+
+    final String fullName = event.fullName;
+    final String phoneNumber = event.phoneNumber;
+    final String province = event.province;
+    final String district = event.district;
+    final String ward = event.ward;
+    final String street = event.street;
+    final bool willBeDefault = event.isDefault;
+
+    if (!phoneNumber.isValidPhoneNumber) return;
+
+    try {
+      emit(state.copyWith(isLoading: true));
+      final String fullAddress = _composeAddress(
+        province: province, district: district, ward: ward, street: street,
+      );
+
+      final AddressEntity? current = state.entity;
+      double? lat = current?.latitude;
+      double? lon = current?.longitude;
+
+      final bool hasValidCoordinates = _isValidCoord(lat, lon);
+      final bool locationChanged = current == null ||
+          (current.street ?? current.address).trim() != street.trim() ||
+          (current.ward ?? '').trim() != ward.trim() ||
+          (current.district ?? '').trim() != district.trim() ||
+          (current.province ?? '').trim() != province.trim();
+
+      if (!hasValidCoordinates || locationChanged) {
+        GeoPointEntity? geo;
+        try {
+          if (fullAddress.trim().isNotEmpty) {
+            geo = await forwardGeocode.exec(fullAddress);
+          }
+        } catch (e) {
+          LogUtils.e('[AddressEditBloc] geocode failed: $e');
+        }
+        if (_isValidCoord(geo?.latitude, geo?.longitude)) {
+          lat = geo!.latitude;
+          lon = geo.longitude;
+        } else if (locationChanged) {
+          lat = null;
+          lon = null;
+        }
+      }
+
+      final double latValue = lat ?? 0;
+      final double lonValue = lon ?? 0;
+
+      if (willBeDefault) {
+        final AddressEntity? currentDefault = await getDefaultAddress.exec();
+        if (currentDefault != null && currentDefault.id != current!.id) {
+          updateAddress.setParams(UpdateAddressParams(
+            id: currentDefault.id,
+            isDefaultAddress: false,
+          ));
+          await updateAddress.exec();
+        }
+      }
+      updateAddress.setParams(UpdateAddressParams(
+        id: state.entity!.id,
+        fullName: fullName,
+        phone: phoneNumber,
+        province: province,
+        district: district,
+        ward: ward,
+        address: street,
+        isDefaultAddress: willBeDefault,
+        latitude: latValue,
+        longitude: lonValue,
+      ));
+      await updateAddress.exec();
+      AddressEntity? afterDefault = await getDefaultAddress.exec();
+      if (afterDefault == null) {
+        final List<AddressEntity> all = await fetchPaymentAddresses.exec();
+        if (all.isNotEmpty) {
+          all.sort((a, b) {
+            final aT = a.createdAt;
+            final bT = b.createdAt;
+            if (aT == null && bT == null) return 0;
+            if (aT == null) return 1;
+            if (bT == null) return -1;
+            return aT.compareTo(bT);
+          });
+          final AddressEntity pick = all.first;
+
+          updateAddress.setParams(UpdateAddressParams(
+            id: pick.id,
+            isDefaultAddress: true,
+          ));
+          await updateAddress.exec();
+        }
+      }
+
+      event.onCreateSuccess?.call();
+    } on Exception catch (e) {
+      LogUtils.e(e.toString());
+      event.onCreateFailure?.call();
+    } finally {
+      emit(state.copyWith(isLoading: false));
+    }
+  }
+
 }
