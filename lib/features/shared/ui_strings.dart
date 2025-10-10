@@ -949,4 +949,6 @@ extension AppTexts on BuildContext {
   String get timeTooFarMessage => S.of(this).timeTooFarMessage;
   String get selectTimeAgain => S.of(this).selectTimeAgain;
   String get addToCartItem => S.of(this).addToCartItem;
+  String get notificationEmptyTitle => S.of(this).notificationEmptyTitle;
+  String get notificationEmptySubtitle => S.of(this).notificationEmptySubtitle;
 }

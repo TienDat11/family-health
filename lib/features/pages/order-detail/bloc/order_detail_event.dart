@@ -9,3 +9,11 @@ class InitialOrderDetailEvent extends OrderDetailEvent {
     required this.id,
   });
 }
+
+class RefreshOrderDetailEvent extends OrderDetailEvent {
+  final String id;
+
+  RefreshOrderDetailEvent({
+    required this.id,
+  });
+}

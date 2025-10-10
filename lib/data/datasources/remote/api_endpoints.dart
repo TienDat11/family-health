@@ -91,6 +91,7 @@ class ApiEndpoints {
   static const String faq = "/faq";
   static const String notificationUser = "/notifications/user";
   static const String notification = "/notifications";
+  static const String notificationsReadAll = "/notifications/read-all";
   static const String faqCategory = "/faq-category";
   static const String favourites = "/favourites";
   static const String favouritesUsers = "/favourites/user";
@@ -101,9 +102,11 @@ class ApiEndpoints {
   static const String promotions = "/promotions";
   static const String upgradeAccount = "/account-upgrade";
   static const String upgradeAccountPayment = "$upgradeAccount/payment";
-  static String technicianToggleReceiveTour(String userId) => '/users/on-off/$userId';
+  static String technicianToggleReceiveTour(String userId) =>
+      '/users/on-off/$userId';
   static const String commissions = "/commissions";
-  static const String updateTechnicianLocation = "/expertise-technicians/update-location";
+  static const String updateTechnicianLocation =
+      "/expertise-technicians/update-location";
   static const String ordersCheckTimeKTV = "/orders/check-job-time";
   static const String clearDeviceId = "/users/clear-device-id";
 }

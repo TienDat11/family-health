@@ -6330,6 +6330,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Chưa có thông báo nào!`
+  String get notificationEmptyTitle {
+    return Intl.message(
+      'Chưa có thông báo nào!',
+      name: 'notificationEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hiện tại chưa có thông báo nào!`
+  String get notificationEmptySubtitle {
+    return Intl.message(
+      'Hiện tại chưa có thông báo nào!',
+      name: 'notificationEmptySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

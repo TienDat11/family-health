@@ -8,3 +8,9 @@ class MarkAsReadNotificationEvent extends NotificationEvent {
   final String notificationId;
   MarkAsReadNotificationEvent(this.notificationId);
 }
+
+class MarkAllNotificationsReadEvent extends NotificationEvent {}
+
+class RefreshNotificationEvent extends NotificationEvent {}
+
+class LoadMoreNotificationEvent extends NotificationEvent {}

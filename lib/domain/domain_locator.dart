@@ -595,6 +595,12 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerCachedFactory<MarkAllNotificationsReadUseCase>(() {
+    return MarkAllNotificationsReadUseCase(
+      repository: dataLocator(),
+    );
+  });
+
   domainLocator.registerFactory<FaqCategoryUsecases>(() {
     return FaqCategoryUsecases(
       repository: dataLocator(),
@@ -745,6 +751,6 @@ void setupDomainLocator() {
     () => CheckTechnicianAvailabilityUseCase(repo: dataLocator()),
   );
   domainLocator.registerLazySingleton<ClearDeviceIdUseCase>(
-      () => ClearDeviceIdUseCase(repository: dataLocator()),
+    () => ClearDeviceIdUseCase(repository: dataLocator()),
   );
 }

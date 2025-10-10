@@ -18,6 +18,11 @@ class LabelModel with _$LabelModel {
 class NotificationModel with _$NotificationModel {
   const factory NotificationModel({
     @JsonKey(name: '_id') required String id,
+    @JsonKey(
+      readValue: _createdAtReadValue,
+      fromJson: _dateTimeFromJson,
+      toJson: _dateTimeToJson,
+    )
     required DateTime date,
     required bool isReaded,
     required String content,
@@ -45,3 +50,15 @@ class NotificationsResponse with _$NotificationsResponse {
   factory NotificationsResponse.fromJson(Map<String, dynamic> json) =>
       _$NotificationsResponseFromJson(json);
 }
+
+Object? _createdAtReadValue(Map<dynamic, dynamic> json, String _) =>
+    json['createdAt'];
+
+DateTime _dateTimeFromJson(Object? value) {
+  if (value is String) {
+    return DateTime.parse(value);
+  }
+  throw ArgumentError('Invalid date value: $value');
+}
+
+String _dateTimeToJson(DateTime value) => value.toIso8601String();

@@ -587,6 +587,10 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*주의:* 추천 고객이 바우처 없이 서비스를 성공적으로 이용해야 추천이 완료됩니다!"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "노출이 심한 사진을 업로드하지 마세요. 사진은 선명하고 밝으며 전문적이어야 합니다."),
+        "notificationEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+            "Hiện tại chưa có thông báo nào!"),
+        "notificationEmptyTitle":
+            MessageLookupByLibrary.simpleMessage("Chưa có thông báo nào!"),
         "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
         "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
         "numOfItems": m12,

@@ -586,12 +586,14 @@ void setupFeatureLocator() {
     () => NotificationBloc(
       fetchNotificationUsecases: domainLocator(),
       unReadNotificationUseCase: domainLocator(),
+      markAllNotificationsReadUseCase: domainLocator(),
     ),
   );
 
   featureLocator.registerFactory<TechnicianNotificationBloc>(
     () => TechnicianNotificationBloc(
       fetchTechnicianNotificationUsecases: domainLocator(),
+      markAllNotificationsReadUseCase: domainLocator(),
     ),
   );
 
