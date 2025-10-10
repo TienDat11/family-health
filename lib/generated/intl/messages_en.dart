@@ -661,6 +661,10 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*Note:* Only referred customers who successfully use the service without using any voucher will be considered a successful referral!"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Do not upload revealing images. The images should be clear, well-lit, and professional."),
+        "notificationEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+            "Hiện tại chưa có thông báo nào!"),
+        "notificationEmptyTitle":
+            MessageLookupByLibrary.simpleMessage("Chưa có thông báo nào!"),
         "notificationTitle":
             MessageLookupByLibrary.simpleMessage("Notification"),
         "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
