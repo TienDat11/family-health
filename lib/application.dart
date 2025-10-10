@@ -29,6 +29,10 @@ class AppNavigationService implements INavigationService {
   @override
   void navigateToRoute(String route) {
     switch (route) {
+      case '/':
+      case '/splash':
+        _appRouter.replaceAll([const SplashRoute()]);
+        break;
       case '/notification':
         _appRouter.push(const NotificationRoute());
         break;

@@ -13,7 +13,7 @@ class ApiClient {
     _dio = Dio();
     _settingDefaultHeaders();
     // add the interceptor here:
-    _dio.interceptors.add(ApiInterceptor());
+    _dio.interceptors.add(ApiInterceptor(storage: storage, dio: _dio));
   }
 
   void _settingDefaultHeaders() {
