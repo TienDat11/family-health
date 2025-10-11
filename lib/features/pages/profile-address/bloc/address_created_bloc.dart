@@ -15,18 +15,19 @@ import 'package:glasses/shared/utils/string_utils.dart';
 part 'address_created_event.dart';
 part 'address_created_state.dart';
 
-class AddressCreatedBloc
-    extends BaseBloc<AddressCreatedEvent, AddressCreatedState> {
+class AddressCreatedBloc extends BaseBloc<AddressCreatedEvent, AddressCreatedState> {
   final CreateAddressUseCase createAddress;
   final GetDefaultAddressUseCase getDefaultAddress;
   final UpdateAddressUseCase updateAddress;
   final ForwardGeocodeAddressUseCase forwardGeocode;
+  final FetchPaymentAddressUseCase fetchPaymentAddresses;
 
   AddressCreatedBloc({
     required this.createAddress,
     required this.getDefaultAddress,
     required this.updateAddress,
-    required this.forwardGeocode, // NEW
+    required this.forwardGeocode,
+    required this.fetchPaymentAddresses,
   }) : super(AddressCreatedState.initialize()) {
     on<SelectProvinceEvent>(_onSelectProvince);
     on<SelectDistrictEvent>(_onSelectDistrict);
@@ -37,37 +38,37 @@ class AddressCreatedBloc
   }
 
   FutureOr<void> _onSelectDefaultAddress(
-    SelectDefaultAddressEvent event,
-    Emitter<AddressCreatedState> emit,
-  ) {
+      SelectDefaultAddressEvent event,
+      Emitter<AddressCreatedState> emit,
+      ) {
     emit(state.copyWith(isDefault: event.isDefault));
   }
 
   FutureOr<void> _onSelectProvince(
-    SelectProvinceEvent event,
-    Emitter<AddressCreatedState> emit,
-  ) {
+      SelectProvinceEvent event,
+      Emitter<AddressCreatedState> emit,
+      ) {
     emit(state.copyWith(province: event.value));
   }
 
   FutureOr<void> _onSelectDistrict(
-    SelectDistrictEvent event,
-    Emitter<AddressCreatedState> emit,
-  ) {
+      SelectDistrictEvent event,
+      Emitter<AddressCreatedState> emit,
+      ) {
     emit(state.copyWith(district: event.value));
   }
 
   FutureOr<void> _onSelectWard(
-    SelectWardEvent event,
-    Emitter<AddressCreatedState> emit,
-  ) {
+      SelectWardEvent event,
+      Emitter<AddressCreatedState> emit,
+      ) {
     emit(state.copyWith(ward: event.value));
   }
 
   FutureOr<void> _onValidateChanged(
-    ValidateChanged event,
-    Emitter<AddressCreatedState> emit,
-  ) {
+      ValidateChanged event,
+      Emitter<AddressCreatedState> emit,
+      ) {
     emit(state.copyWith(
       phoneMessage: event.phoneMessage,
       fullNameMessage: event.fullNameMessage,
@@ -75,7 +76,6 @@ class AddressCreatedBloc
     ));
   }
 
-  // Helper to compose full address: province, district, ward, address
   String _composeAddress({
     required String province,
     required String district,
@@ -88,21 +88,21 @@ class AddressCreatedBloc
   }
 
   FutureOr<void> _onAddressRegister(
-    RegisterAddressEvent event,
-    Emitter<AddressCreatedState> emit,
-  ) async {
+      RegisterAddressEvent event,
+      Emitter<AddressCreatedState> emit,
+      ) async {
     if (!event.phoneNumber.isValidPhoneNumber) return;
 
     try {
       emit(state.copyWith(isLoading: true));
 
-      // Compose full address and geocode
       final fullAddress = _composeAddress(
         province: event.province,
         district: event.district,
         ward: event.ward,
         street: event.street,
       );
+
       GeoPointEntity? geo;
       try {
         geo = await forwardGeocode.exec(fullAddress);
@@ -111,54 +111,33 @@ class AddressCreatedBloc
       }
       final double lat = geo?.latitude ?? 0;
       final double lon = geo?.longitude ?? 0;
-
-      if (event.isDefault) {
+      final List<AddressEntity> all = await fetchPaymentAddresses.exec();
+      final bool isFirstAddress = all.isEmpty;
+      final bool willBeDefault = isFirstAddress || event.isDefault;
+      if (willBeDefault && !isFirstAddress) {
         final AddressEntity? currentDefault = await getDefaultAddress.exec();
         if (currentDefault != null) {
           updateAddress.setParams(UpdateAddressParams(
             id: currentDefault.id,
-            fullName: event.fullName,
-            phone: event.phoneNumber,
-            province: event.province,
-            district: event.district,
-            ward: event.ward,
-            address: event.street,
-            isDefaultAddress: true,
-            latitude: lat, // NEW
-            longitude: lon,
+            isDefaultAddress: false,
           ));
           await updateAddress.exec();
-          event.onCreateSuccess?.call();
-        } else {
-          createAddress.setParams(AddressParams(
-            fullName: event.fullName,
-            phone: event.phoneNumber,
-            province: event.province,
-            district: event.district,
-            ward: event.ward,
-            address: event.street,
-            isDefaultAddress: true,
-            latitude: lat,
-            longitude: lon,
-          ));
-          await createAddress.exec();
-          event.onCreateSuccess?.call();
         }
-      } else {
-        createAddress.setParams(AddressParams(
-          fullName: event.fullName,
-          phone: event.phoneNumber,
-          province: event.province,
-          district: event.district,
-          ward: event.ward,
-          address: event.street,
-          isDefaultAddress: false,
-          latitude: lat, // NEW
-          longitude: lon, // NEW
-        ));
-        await createAddress.exec();
-        event.onCreateSuccess?.call();
       }
+      createAddress.setParams(AddressParams(
+        fullName: event.fullName,
+        phone: event.phoneNumber,
+        province: event.province,
+        district: event.district,
+        ward: event.ward,
+        address: event.street,
+        isDefaultAddress: willBeDefault,
+        latitude: lat,
+        longitude: lon,
+      ));
+      await createAddress.exec();
+
+      event.onCreateSuccess?.call();
     } on Exception catch (e) {
       LogUtils.e(e.toString());
       event.onCreateFailure?.call();

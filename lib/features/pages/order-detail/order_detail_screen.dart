@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -63,41 +65,50 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     return BaseView.bloc(
       bloc: _bloc,
       header: BackTitleHeader(title: context.orderDetail),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: UISizes.height.h16),
-            OrderDetailInformationWidget(
-              onViewOrderJourney: onViewOrderJourney,
-            ),
-            SizedBox(height: UISizes.height.h16),
-            const OrderDetailAddressWidget(),
-            SizedBox(height: UISizes.height.h16),
-            const OrderDetailPackageList(),
-            SizedBox(height: UISizes.height.h16),
-            const OrderDetailPaymentWidget(),
-            SizedBox(height: UISizes.height.h16),
-            const OrderDetailPaymentDetail(),
-            SizedBox(height: UISizes.height.h16),
-            BlocBuilder<OrderDetailBloc, OrderDetailState>(
-              builder: (_, state) {
-                if (state.entity?.type == CartType.combo) {
-                  return const ComboDetailActionsWidget();
-                }
-                return OrderDetailActionsWidget(
-                  onComplainPressed: onComplainPressed,
-                  openCancelOrderDialog: openCancelOrderDialog,
-                  onTakeReviewPressed: () {
-                    context.router.push(ReviewRoute(orderId: widget.id));
-                  },
-                );
-              },
-            ),
-            SizedBox(height: UISizes.height.h16),
-          ],
+      body: RefreshIndicator(
+        onRefresh: _onRefresh,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            children: [
+              SizedBox(height: UISizes.height.h16),
+              OrderDetailInformationWidget(
+                onViewOrderJourney: onViewOrderJourney,
+              ),
+              SizedBox(height: UISizes.height.h16),
+              const OrderDetailAddressWidget(),
+              SizedBox(height: UISizes.height.h16),
+              const OrderDetailPackageList(),
+              SizedBox(height: UISizes.height.h16),
+              const OrderDetailPaymentWidget(),
+              SizedBox(height: UISizes.height.h16),
+              const OrderDetailPaymentDetail(),
+              SizedBox(height: UISizes.height.h16),
+              BlocBuilder<OrderDetailBloc, OrderDetailState>(
+                builder: (_, state) {
+                  if (state.entity?.type == CartType.combo) {
+                    return const ComboDetailActionsWidget();
+                  }
+                  return OrderDetailActionsWidget(
+                    onComplainPressed: onComplainPressed,
+                    openCancelOrderDialog: openCancelOrderDialog,
+                    onTakeReviewPressed: () {
+                      context.router.push(ReviewRoute(orderId: widget.id));
+                    },
+                  );
+                },
+              ),
+              SizedBox(height: UISizes.height.h16),
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  Future<void> _onRefresh() async {
+    _bloc.add(RefreshOrderDetailEvent(id: widget.id));
+    await _bloc.stream.skip(1).firstWhere((state) => !state.isLoading);
   }
 
   void onComplainPressed() {

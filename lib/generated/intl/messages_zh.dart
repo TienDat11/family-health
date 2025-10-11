@@ -563,6 +563,10 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*注意：* 仅成功使用服务且未使用任何优惠券的推荐客户才被视为有效推荐！"),
         "noteTwo":
             MessageLookupByLibrary.simpleMessage("请勿上传暴露的照片。图片应清晰、光线充足且专业。"),
+        "notificationEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+            "Hiện tại chưa có thông báo nào!"),
+        "notificationEmptyTitle":
+            MessageLookupByLibrary.simpleMessage("Chưa có thông báo nào!"),
         "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
         "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
         "numOfItems": m12,

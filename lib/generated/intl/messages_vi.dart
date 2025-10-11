@@ -659,6 +659,10 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*Lưu ý:* Chỉ khách hàng được giới thiệu sử dụng dịch vụ thành công và không dùng bất cứ voucher nào mới tính là giới thiệu thành công!"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "Không đăng ảnh hở hang. Ảnh cần rõ mặt, rõ nét, nghiêm túc."),
+        "notificationEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+            "Hiện tại chưa có thông báo nào!"),
+        "notificationEmptyTitle":
+            MessageLookupByLibrary.simpleMessage("Chưa có thông báo nào!"),
         "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
         "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
         "numOfItems": m12,

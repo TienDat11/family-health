@@ -595,6 +595,10 @@ class MessageLookup extends MessageLookupByLibrary {
                 "*注意:* バウチャーを使用せずにサービスを正常に利用した紹介顧客のみが成功とみなされます！"),
         "noteTwo": MessageLookupByLibrary.simpleMessage(
             "露出度の高い画像をアップロードしないでください。顔がはっきりと分かり、明るく、真面目な画像にしてください。"),
+        "notificationEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+            "Hiện tại chưa có thông báo nào!"),
+        "notificationEmptyTitle":
+            MessageLookupByLibrary.simpleMessage("Chưa có thông báo nào!"),
         "notificationTitle": MessageLookupByLibrary.simpleMessage("Thông báo"),
         "now": MessageLookupByLibrary.simpleMessage("Sử dụng ngay"),
         "numOfItems": m12,

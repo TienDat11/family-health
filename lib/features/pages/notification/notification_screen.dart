@@ -9,8 +9,11 @@ import 'package:glasses/features/shared/services/notification_service.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
+import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/shared/constants/constants.dart';
 
 @RoutePage()
 class NotificationScreen extends StatefulWidget {
@@ -23,12 +26,14 @@ class NotificationScreen extends StatefulWidget {
 class _NotificationScreenState extends State<NotificationScreen> {
   late final NotificationBloc _notificationBloc;
   late final NotificationService _notificationService;
+  late final ScrollController _scrollController;
 
   @override
   void initState() {
     super.initState();
     _notificationBloc = featureLocator();
     _notificationService = featureLocator();
+    _scrollController = ScrollController()..addListener(_onScroll);
     _notificationBloc.add(InitialNotificationEvent());
     _initializeNotificationService();
   }
@@ -37,8 +42,28 @@ class _NotificationScreenState extends State<NotificationScreen> {
     await _notificationService.initialize();
   }
 
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (position.pixels >=
+        position.maxScrollExtent - Constants.notificationScrollThreshold) {
+      _notificationBloc.add(LoadMoreNotificationEvent());
+    }
+  }
+
+  Future<void> _onRefresh() {
+    _notificationBloc.add(RefreshNotificationEvent());
+    return _notificationBloc.stream
+        .firstWhere(
+          (state) => !state.isRefreshing && !state.isInitialLoading,
+        )
+        .then((_) {});
+  }
+
   @override
   void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
     _notificationBloc.close();
     super.dispose();
   }
@@ -54,16 +79,17 @@ class _NotificationScreenState extends State<NotificationScreen> {
           children: [
             BackTitleHeader(title: context.notificationTitle),
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(UISizes.width.w16),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   BlocBuilder<NotificationBloc, NotificationState>(
                     builder: (context, state) {
-                      if (state.notifications == null)
+                      if (state.isInitialLoading) {
                         return const SizedBox.shrink();
+                      }
 
-                      final unreadCount = state.notifications!.data
+                      final unreadCount = state.notifications
                           .where((notification) => !notification.isReaded)
                           .length;
                       return UIText(
@@ -73,15 +99,23 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       );
                     },
                   ),
-                  Row(
-                    children: [
-                      UIText(
-                        title: context.markIsRead,
-                        titleColor: UIColors.primaryColor,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      SvgPicture.asset(UISvgs.checkSvg)
-                    ],
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      if (_notificationBloc.state.notifications.isEmpty) return;
+                      _notificationBloc.add(MarkAllNotificationsReadEvent());
+                    },
+                    child: Row(
+                      children: [
+                        UIText(
+                          title: context.markIsRead,
+                          titleColor: UIColors.primaryColor,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        SizedBox(width: UISizes.width.w8),
+                        SvgPicture.asset(UISvgs.checkSvg),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -102,19 +136,81 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     );
                   }
 
-                  if (state.notifications == null) {
-                    return const SizedBox.shrink();
+                  if (state.notifications.isEmpty) {
+                    return RefreshIndicator(
+                      onRefresh: _onRefresh,
+                      child: SingleChildScrollView(
+                        controller: _scrollController,
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: UISizes.width.w16,
+                            vertical: UISizes.height.h48,
+                          ),
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                SizedBox(height: UISizes.height.h120),
+                                Image.asset(
+                                  UIImages.ring,
+                                  width: UISizes.square.r128,
+                                  height: UISizes.square.r128,
+                                ),
+                                SizedBox(height: UISizes.height.h24),
+                                UIText(
+                                  title: context.notificationEmptyTitle,
+                                  titleColor: UIColors.primaryColor,
+                                  fontWeight: FontWeight.w700,
+                                  titleSize: UISizes.font.sp16,
+                                  textAlign: TextAlign.center,
+                                ),
+                                SizedBox(height: UISizes.height.h8),
+                                UIText(
+                                  title: context.notificationEmptySubtitle,
+                                  titleColor: UIColors.gray500,
+                                  fontWeight: FontWeight.w400,
+                                  titleSize: UISizes.font.sp14,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
                   }
 
-                  return ListView.separated(
-                    padding: EdgeInsets.zero,
-                    itemCount: state.notifications!.data.length,
-                    separatorBuilder: (context, index) =>
-                        const SizedBox(height: 0),
-                    itemBuilder: (context, index) {
-                      final notification = state.notifications!.data[index];
-                      return NotificationItemWidget(notification: notification);
-                    },
+                  final itemCount =
+                      state.notifications.length + (state.isLoading ? 1 : 0);
+
+                  return RefreshIndicator(
+                    onRefresh: _onRefresh,
+                    child: ListView.separated(
+                      controller: _scrollController,
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: EdgeInsets.zero,
+                      itemCount: itemCount,
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 0),
+                      itemBuilder: (context, index) {
+                        if (index >= state.notifications.length) {
+                          return Padding(
+                            padding: EdgeInsets.symmetric(
+                              vertical: UISizes.height.h16,
+                            ),
+                            child: const Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                          );
+                        }
+                        final notification = state.notifications[index];
+                        return NotificationItemWidget(
+                          notification: notification,
+                        );
+                      },
+                    ),
                   );
                 },
               ),

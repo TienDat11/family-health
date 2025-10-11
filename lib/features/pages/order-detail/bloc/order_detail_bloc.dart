@@ -19,6 +19,7 @@ class OrderDetailBloc extends BaseBloc<OrderDetailEvent, OrderDetailState> {
     required this.fetchOrderDetail,
   }) : super(OrderDetailState.initialize()) {
     on<InitialOrderDetailEvent>(_onInitialOrderDetail);
+    on<RefreshOrderDetailEvent>(_onRefreshOrderDetail);
   }
 
   FutureOr<void> _onInitialOrderDetail(
@@ -37,6 +38,27 @@ class OrderDetailBloc extends BaseBloc<OrderDetailEvent, OrderDetailState> {
     } catch (e) {
       LogUtils.e(e.toString());
       emit(state.copyWith(isInitialLoading: false));
+    }
+    LogUtils.methodOut();
+  }
+
+  FutureOr<void> _onRefreshOrderDetail(
+    RefreshOrderDetailEvent event,
+    Emitter<OrderDetailState> emit,
+  ) async {
+    LogUtils.methodIn();
+    emit(state.copyWith(isLoading: true));
+    try {
+      fetchOrderDetail.setParams(event.id);
+      final result = await fetchOrderDetail.exec();
+      emit(state.copyWith(
+        isLoading: false,
+        entity: result,
+        address: result.address,
+      ));
+    } catch (e) {
+      LogUtils.e(e.toString());
+      emit(state.copyWith(isLoading: false));
     }
     LogUtils.methodOut();
   }

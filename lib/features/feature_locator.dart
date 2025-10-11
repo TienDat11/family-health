@@ -295,10 +295,12 @@ void setupFeatureLocator() {
 
   featureLocator.registerFactory<AddressCreatedBloc>(
     () => AddressCreatedBloc(
-        createAddress: domainLocator(),
-        getDefaultAddress: domainLocator(),
-        updateAddress: domainLocator(),
-        forwardGeocode: domainLocator()),
+      createAddress: domainLocator(),
+      getDefaultAddress: domainLocator(),
+      updateAddress: domainLocator(),
+      forwardGeocode: domainLocator(),
+      fetchPaymentAddresses: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<AddressBloc>(
@@ -495,6 +497,8 @@ void setupFeatureLocator() {
       updateAddress: domainLocator(),
       fetchAddressById: domainLocator(),
       forwardGeocode: domainLocator(),
+      fetchPaymentAddresses: domainLocator(),
+      getDefaultAddress: domainLocator()
     ),
   );
   featureLocator.registerFactory<TechnicianStatisticsBloc>(
@@ -582,12 +586,14 @@ void setupFeatureLocator() {
     () => NotificationBloc(
       fetchNotificationUsecases: domainLocator(),
       unReadNotificationUseCase: domainLocator(),
+      markAllNotificationsReadUseCase: domainLocator(),
     ),
   );
 
   featureLocator.registerFactory<TechnicianNotificationBloc>(
     () => TechnicianNotificationBloc(
       fetchTechnicianNotificationUsecases: domainLocator(),
+      markAllNotificationsReadUseCase: domainLocator(),
     ),
   );
 
