@@ -33,19 +33,15 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onInitializeOrder(
-      InitializeOrderEvent event,
-      Emitter<OrderState> emit,
-      ) async {
+    InitializeOrderEvent event,
+    Emitter<OrderState> emit,
+  ) async {
     LogUtils.methodIn();
     try {
       final currentTab = event.tab ?? state.tabSelected;
       final currentSearch = event.search ?? state.searchKeyword;
 
-      if (currentSearch != null) {
-        fetchOrders.setSearch(currentSearch.isEmpty ? null : currentSearch);
-      } else {
-        fetchOrders.setSearch(null);
-      }
+      fetchOrders.setSearch(currentSearch.isEmpty ? null : currentSearch);
 
       if (event.onlyCurrent) {
         if (currentTab == OrderStatus.complain) {
@@ -70,7 +66,8 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
         return;
       }
 
-      final statuses = OrderStatus.values.where((e) => e != OrderStatus.complain);
+      final statuses =
+          OrderStatus.values.where((e) => e != OrderStatus.complain);
       final orders = await Future.wait(statuses.map((e) {
         fetchOrders.setParams(e);
         return fetchOrders.exec();
@@ -84,8 +81,10 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
       }
 
       final complains = await getOrderComplains.exec();
-      final Map<OrderStatus, List<TechnicianComplainEntity>> mapComplainEntities = {
-        OrderStatus.complain: List<TechnicianComplainEntity>.unmodifiable(complains),
+      final Map<OrderStatus, List<TechnicianComplainEntity>>
+          mapComplainEntities = {
+        OrderStatus.complain:
+            List<TechnicianComplainEntity>.unmodifiable(complains),
       };
 
       emit(state.mapWithMapEntities(
@@ -105,9 +104,9 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onRefreshOrderList(
-      RefreshOrderListEvent event,
-      Emitter<OrderState> emit,
-      ) async {
+    RefreshOrderListEvent event,
+    Emitter<OrderState> emit,
+  ) async {
     LogUtils.methodIn();
     try {
       if (state.isComplainTab) {
@@ -115,7 +114,8 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
         emit(state.copyWith(complainEntities: complains));
       } else {
         fetchOrders.setParams(state.tabSelected);
-        fetchOrders.setSearch(state.searchKeyword?.isEmpty == true ? null : state.searchKeyword);
+        fetchOrders.setSearch(
+            state.searchKeyword?.isEmpty == true ? null : state.searchKeyword);
         final orders = await fetchOrders.exec();
         emit(state.copyWith(entities: orders));
       }
@@ -126,9 +126,9 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onChangedOrderStatus(
-      ChangedOrderStatusEvent event,
-      Emitter<OrderState> emit,
-      ) async {
+    ChangedOrderStatusEvent event,
+    Emitter<OrderState> emit,
+  ) async {
     LogUtils.methodIn();
     fetchOrders.setSearch(null);
     if (event.status == OrderStatus.complain) {
@@ -136,7 +136,8 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
           state.mapComplainEntities[event.status]!.isEmpty) {
         try {
           final complains = await getOrderComplains.exec();
-          emit(state.copyWith(complainEntities: complains, tabSelected: event.status));
+          emit(state.copyWith(
+              complainEntities: complains, tabSelected: event.status));
         } catch (e) {
           LogUtils.e(e.toString());
           emit(state.copyWith(tabSelected: event.status));
@@ -163,9 +164,9 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onCancelOrder(
-      CancelOrderStatusEvent event,
-      Emitter<OrderState> emit,
-      ) async {
+    CancelOrderStatusEvent event,
+    Emitter<OrderState> emit,
+  ) async {
     try {
       final s = Set<String>.from(state.cancellingOrderIds)..add(event.orderId);
       emit(state.copyWith(cancellingOrderIds: s));
@@ -178,7 +179,8 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
       await cancelOrder.exec();
 
       final afterCancelling = Set<String>.from(s)..remove(event.orderId);
-      final cancelled = Set<String>.from(state.cancelledOrderIds)..add(event.orderId);
+      final cancelled = Set<String>.from(state.cancelledOrderIds)
+        ..add(event.orderId);
 
       emit(state.copyWith(
         cancellingOrderIds: afterCancelling,
@@ -186,7 +188,8 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
       ));
       event.onSuccess?.call();
     } catch (e) {
-      final s3 = Set<String>.from(state.cancellingOrderIds)..remove(event.orderId);
+      final s3 = Set<String>.from(state.cancellingOrderIds)
+        ..remove(event.orderId);
       LogUtils.e(e.toString());
       event.onFailure?.call();
       emit(state.copyWith(cancellingOrderIds: s3));
@@ -194,9 +197,9 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onSearchOrder(
-      SearchOrderEvent event,
-      Emitter<OrderState> emit,
-      ) async {
+    SearchOrderEvent event,
+    Emitter<OrderState> emit,
+  ) async {
     LogUtils.methodIn();
     try {
       emit(state.copyWith(isLoading: true, searchKeyword: event.search));

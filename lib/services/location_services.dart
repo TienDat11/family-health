@@ -32,7 +32,7 @@ class LocationServices {
     final original = input.trim();
     LogUtils.d('[FG] input="$original"');
     if (original.isEmpty) {
-      final fb = GeoPointEntity(latitude: _defaultLat, longitude: _defaultLon);
+      const fb = GeoPointEntity(latitude: _defaultLat, longitude: _defaultLon);
       LogUtils.d('[FG] empty -> fallback ${fb.latitude},${fb.longitude}');
       return fb;
     }
@@ -56,7 +56,8 @@ class LocationServices {
       ).timeout(const Duration(seconds: 4));
       if (res.isNotEmpty) {
         final loc = res.first;
-        final entity = GeoPointEntity(latitude: loc.latitude, longitude: loc.longitude);
+        final entity =
+            GeoPointEntity(latitude: loc.latitude, longitude: loc.longitude);
         _forwardCache[key] = entity;
         LogUtils.d('[FG] success ${entity.latitude},${entity.longitude}');
         return entity;
@@ -71,7 +72,6 @@ class LocationServices {
     LogUtils.d('[FG] fallback ${fb.latitude},${fb.longitude}');
     return fb;
   }
-
 
   GeoPointEntity? _tryParseLatLon(String s) {
     final cleaned = s.replaceAll(';', ' ').replaceAll(',', ' ');

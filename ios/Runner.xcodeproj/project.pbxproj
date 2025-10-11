@@ -727,6 +727,7 @@
 				MARKETING_VERSION = "$(";
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_IDENTIFIER)";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.hifiveplus.familyhealth;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = Develop_FamilyHealth;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

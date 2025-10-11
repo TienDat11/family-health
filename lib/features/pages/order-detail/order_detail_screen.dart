@@ -1,10 +1,13 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
+import 'package:glasses/features/pages/order-detail/widgets/combo_detail_actions_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_actions_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_address_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_information_widget.dart';
@@ -76,11 +79,18 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
             SizedBox(height: UISizes.height.h16),
             const OrderDetailPaymentDetail(),
             SizedBox(height: UISizes.height.h16),
-            OrderDetailActionsWidget(
-              onComplainPressed: onComplainPressed,
-              openCancelOrderDialog: openCancelOrderDialog,
-              onTakeReviewPressed: () {
-                context.router.push(ReviewRoute(orderId: widget.id));
+            BlocBuilder<OrderDetailBloc, OrderDetailState>(
+              builder: (_, state) {
+                if (state.entity?.type == CartType.combo) {
+                  return const ComboDetailActionsWidget();
+                }
+                return OrderDetailActionsWidget(
+                  onComplainPressed: onComplainPressed,
+                  openCancelOrderDialog: openCancelOrderDialog,
+                  onTakeReviewPressed: () {
+                    context.router.push(ReviewRoute(orderId: widget.id));
+                  },
+                );
               },
             ),
             SizedBox(height: UISizes.height.h16),
