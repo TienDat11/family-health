@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/core/base_bloc.dart';
 import 'package:glasses/core/base_event.dart';
@@ -40,19 +41,23 @@ class TechnicianOrderBloc
     on<TechnicianRealtimeSyncEvent>(_onRealtimeSync);
   }
 
-  FutureOr<void> _onInitializeOrder(
-    InitializeOrderEvent event,
-    Emitter<TechnicianOrderState> emit,
-  ) async {
-    fetchOrders.setSearch(null);
+  Future<void> refreshing({
+    required Emitter<TechnicianOrderState> emit,
+    bool isSearching = false,
+  }) async {
+    if (!isSearching) {
+      fetchOrders.setSearch(null);
+    }
     try {
+      final String? profileId = storage.getProfileId();
+      if (profileId.isNullOrEmpty) {
+        throw Exception("Profile ID not found");
+      }
+      fetchOrders.setId(profileId!);
+
       List<List<TechnicianOrderEntity>> orders = await Future.wait([
         ...OrderStatus.values.map((e) {
           fetchOrders.setParams(e);
-          final String? profileId = storage.getProfileId();
-          if (!profileId.isNullOrEmpty) {
-            fetchOrders.setId(profileId!);
-          }
           return fetchOrders.exec();
         }),
       ]);
@@ -60,33 +65,40 @@ class TechnicianOrderBloc
       for (var i = 0; i < OrderStatus.values.length; i++) {
         mapEntities[OrderStatus.values[i]] = List.unmodifiable(orders[i]);
       }
-      emit(state.mapWithMapEntities(mapEntities: mapEntities));
-      emit(state.copyWith(isInitialLoading: false));
+
+      final newState = state.mapWithMapEntities(mapEntities: mapEntities);
+      emit(newState.copyWith(
+        entities: mapEntities[state.tabSelected] ?? [],
+        isInitialLoading: false,
+      ));
     } catch (e) {
       emit(state.copyWith(entities: [], isInitialLoading: false));
       LogUtils.e(e.toString());
     }
   }
 
+  FutureOr<void> _onInitializeOrder(
+      InitializeOrderEvent event,
+      Emitter<TechnicianOrderState> emit,
+      ) async {
+    await refreshing(emit: emit);
+  }
+
   FutureOr<void> _onRefreshAllOrderList(
-    RefreshAllOrderListEvent event,
-    Emitter<TechnicianOrderState> emit,
-  ) async {
-    try {
-      emit(state.copyWith(isLoading: true));
-      await refreshing(emit: emit);
-    } catch (e) {
-      LogUtils.e(e.toString());
-    }
+      RefreshAllOrderListEvent event,
+      Emitter<TechnicianOrderState> emit,
+      ) async {
+    emit(state.copyWith(isLoading: true));
+    await refreshing(emit: emit);
     emit(state.copyWith(isLoading: false));
   }
 
   FutureOr<void> _onRefreshOrderList(
-    RefreshOrderListEvent event,
-    Emitter<TechnicianOrderState> emit,
-  ) async {
+      RefreshOrderListEvent event,
+      Emitter<TechnicianOrderState> emit,
+      ) async {
     try {
-      fetchOrders.setSearch(null);
+      fetchOrders.setSearch(state.search);
       fetchOrders.setParams(state.tabSelected);
       final String? profileId = storage.getProfileId();
       if (!profileId.isNullOrEmpty) {
@@ -99,38 +111,10 @@ class TechnicianOrderBloc
     }
   }
 
-  Future<void> refreshing({
-    required Emitter<TechnicianOrderState> emit,
-  }) async {
-    fetchOrders.setSearch(null);
-    try {
-      List<List<TechnicianOrderEntity>> orders = await Future.wait([
-        ...OrderStatus.values.map((e) {
-          fetchOrders.setParams(e);
-          final String? profileId = storage.getProfileId();
-          if (!profileId.isNullOrEmpty) {
-            fetchOrders.setId(profileId!);
-          }
-          return fetchOrders.exec();
-        }),
-      ]);
-      Map<OrderStatus, List<TechnicianOrderEntity>> mapEntities = {};
-      for (var i = 0; i < OrderStatus.values.length; i++) {
-        mapEntities[OrderStatus.values[i]] = List.unmodifiable(orders[i]);
-      }
-      emit(state.mapWithMapEntities(mapEntities: mapEntities));
-      emit(state.copyWith(isInitialLoading: false));
-    } catch (e) {
-      emit(state.copyWith(entities: [], isInitialLoading: false));
-      LogUtils.e(e.toString());
-    }
-  }
-
   FutureOr<void> _onConfirmOrderRequest(
-    OnConfirmOrderRequestEvent event,
-    Emitter<TechnicianOrderState> emit,
-  ) async {
-    fetchOrders.setSearch(null);
+      OnConfirmOrderRequestEvent event,
+      Emitter<TechnicianOrderState> emit,
+      ) async {
     try {
       emit(state.copyWith(isLoading: true));
       confirmOrder.setParams(event.entity);
@@ -151,12 +135,11 @@ class TechnicianOrderBloc
   }
 
   FutureOr<void> _onUpdateOrderRequest(
-    OnUpdateOrderRequestEvent event,
-    Emitter<TechnicianOrderState> emit,
-  ) async {
+      OnUpdateOrderRequestEvent event,
+      Emitter<TechnicianOrderState> emit,
+      ) async {
     try {
       emit(state.copyWith(isLoading: true));
-      fetchOrders.setSearch(null);
       updateOrder.setTechnicianOrderStatus(event.status);
       await updateOrder.exec();
       await refreshing(emit: emit);
@@ -167,54 +150,54 @@ class TechnicianOrderBloc
   }
 
   FutureOr<void> _onCancelOrderRequest(
-    OnCancelOrderRequestEvent event,
-    Emitter<TechnicianOrderState> emit,
-  ) async {
-    fetchOrders.setSearch(null);
+      OnCancelOrderRequestEvent event,
+      Emitter<TechnicianOrderState> emit,
+      ) async {
     try {
       emit(state.copyWith(isLoading: true));
+      cancelOrder.setParams(
+        technicianOrderId: event.technicianOrderId,
+        orderId: event.orderId,
+        reason: event.reason,
+        description: event.note,
+        penaltyMoney: event.penaltyMoney,
+      );
       await cancelOrder.exec();
+
       final tid = storage.getProfileId() ?? '';
       if (tid.isNotEmpty) {
         add(TechnicianRealtimeSyncEvent(
           technicianId: tid,
-          orderId: event.entity.orderId,
+          orderId: event.orderId,
           status: 'REJECTED',
         ));
       }
       await refreshing(emit: emit);
+      event.onSuccess?.call();
     } catch (e) {
+      event.onFailure?.call();
       LogUtils.e(e.toString());
     }
     emit(state.copyWith(isLoading: false));
   }
 
   FutureOr<void> _onChangedOrderStatus(
-    ChangedOrderStatusEvent event,
-    Emitter<TechnicianOrderState> emit,
-  ) async {
-    fetchOrders.setSearch(null);
+      ChangedOrderStatusEvent event,
+      Emitter<TechnicianOrderState> emit,
+      ) async {
     emit(state.copyWith(tabSelected: event.status));
-    if (state.mapEntities[event.status] == null ||
-        state.mapEntities[event.status]!.isEmpty) {
-      try {
-        fetchOrders.setParams(event.status);
-        final String? profileId = storage.getProfileId();
-        if (!profileId.isNullOrEmpty) {
-          fetchOrders.setId(profileId!);
-        }
-        List<TechnicianOrderEntity> orders = await fetchOrders.exec();
-        emit(state.copyWith(entities: orders));
-      } catch (e) {
-        LogUtils.e(e.toString());
-      }
+    final currentEntities = state.mapEntities[event.status];
+    if (currentEntities != null) {
+      emit(state.copyWith(entities: currentEntities));
+    } else {
+      await _onRefreshOrderList(RefreshOrderListEvent(), emit);
     }
   }
 
   Future<void> _onTechnicianOrderSearch(
-    TechnicianOrderSearchEvent event,
-    Emitter<TechnicianOrderState> emit,
-  ) async {
+      TechnicianOrderSearchEvent event,
+      Emitter<TechnicianOrderState> emit,
+      ) async {
     final keyword = (event.search)?.trim();
     if (keyword == (state.search ?? '').trim()) {
       return;
@@ -223,26 +206,14 @@ class TechnicianOrderBloc
       isLoading: true,
       search: keyword!.isEmpty ? null : keyword,
     ));
-    try {
-      fetchOrders.setParams(state.tabSelected);
-      fetchOrders.setSearch(keyword.isEmpty ? null : keyword);
-      final results = await fetchOrders.exec();
-      emit(state.copyWith(
-        entities: results,
-        isLoading: false,
-      ));
-    } catch (e) {
-      emit(state.copyWith(
-        errorMessage: e.toString(),
-        isLoading: false,
-      ));
-    }
+    await refreshing(emit: emit, isSearching: true);
+    emit(state.copyWith(isLoading: false));
   }
 
   FutureOr<void> _onRealtimeSync(
-    TechnicianRealtimeSyncEvent event,
-    Emitter<TechnicianOrderState> emit,
-  ) async {
+      TechnicianRealtimeSyncEvent event,
+      Emitter<TechnicianOrderState> emit,
+      ) async {
     try {
       final rns = RealtimeNotificationService();
       if (event.status == 'ACCEPTED') {

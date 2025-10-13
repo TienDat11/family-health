@@ -8,7 +8,6 @@ import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
-import 'package:glasses/features/techpages/techorder_detail/bloc/technician_order_detail_bloc.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
@@ -36,12 +35,10 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
         TechnicianCancelOngoingOrderDialogDelegate,
         TechnicianCancelOrderFormDialogDelegate {
   late TechnicianOrderBloc _bloc;
-  late TechnicianOrderDetailBloc _detailBloc;
 
   @override
   void initState() {
     _bloc = featureLocator.get<TechnicianOrderBloc>();
-    _detailBloc = featureLocator.get<TechnicianOrderDetailBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitializeOrderEvent());
@@ -80,7 +77,7 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
           Expanded(
             child: TechnicianOrderListContentWidget(
               onRefresh: () async {
-                _bloc.add(RefreshOrderListEvent());
+                _bloc.add(RefreshAllOrderListEvent());
               },
               onCancel: onCancel,
               onConfirm: onConfirm,
@@ -116,7 +113,7 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
 
   @override
   void onRequestCancel(TechnicianOrderEntity entity) {
-    _bloc.add(OnCancelOrderRequestEvent(entity: entity));
+    // This is deprecated, the flow now goes through onRequestCancelOngoingOrder
   }
 
   @override
@@ -146,23 +143,13 @@ class _TechnicianOrderScreenState extends State<TechnicianOrderScreen>
     required int penalty,
     String? note,
   }) {
-    _detailBloc.add(OnCancelOrderDetailRequestEvent(
-      techOrderId: technicianOrderId,
+    _bloc.add(OnCancelOrderRequestEvent(
+      technicianOrderId: technicianOrderId,
       orderId: orderId,
       reason: reason,
       note: note,
       penaltyMoney: penalty,
       onSuccess: () {
-        _bloc.add(RefreshAllOrderListEvent());
-        final storage = dataLocator.get<StorageRepository>();
-        final tid = storage.getProfileId() ?? '';
-        if (tid.isNotEmpty) {
-          _bloc.add(TechnicianRealtimeSyncEvent(
-            technicianId: tid,
-            orderId: orderId,
-            status: 'REJECTED',
-          ));
-        }
         ToastUtils.show(
           context,
           title: "Cập nhật trạng thái đơn hàng thành công!",

@@ -105,6 +105,9 @@ class _TechnicianOrderDetailScreenState
       orderId: widget.orderId,
       status: OrderStatus.completed,
       onSuccess: () {
+        featureLocator
+            .get<TechnicianOrderBloc>()
+            .add(RefreshAllOrderListEvent());
         TechnicianSucceedOngoingOrderDialog(entity: _bloc.state.entity!)
           ..initialize(context: context)
           ..delegate = this
@@ -153,7 +156,9 @@ class _TechnicianOrderDetailScreenState
       orderId: widget.orderId,
       status: OrderStatus.progress,
       onSuccess: () {
-        featureLocator.get<TechnicianOrderBloc>().add(RefreshOrderListEvent());
+        featureLocator
+            .get<TechnicianOrderBloc>()
+            .add(RefreshAllOrderListEvent());
       },
       onFailure: () {
         ToastUtils.show(
@@ -186,7 +191,9 @@ class _TechnicianOrderDetailScreenState
       orderId: widget.orderId,
       status: OrderStatus.received,
       onSuccess: () {
-        featureLocator.get<TechnicianOrderBloc>().add(RefreshOrderListEvent());
+        featureLocator
+            .get<TechnicianOrderBloc>()
+            .add(RefreshAllOrderListEvent());
       },
       onFailure: () {
         ToastUtils.show(

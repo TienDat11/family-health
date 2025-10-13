@@ -251,21 +251,35 @@ class _DialogBodyState extends State<_DialogBody> {
                             child: TechnicianOrderItem(
                               entity: techOrder,
                               onItemPressed: () {},
-                              onCancel: () async {
+                              onCancel: () {
                                 final bloc =
                                     featureLocator.get<TechnicianOrderBloc>();
                                 bloc.add(
-                                  OnCancelOrderRequestEvent(entity: techOrder),
+                                  OnCancelOrderRequestEvent(
+                                    technicianOrderId: techOrder.id,
+                                    orderId: techOrder.orderId,
+                                    reason: "KTV từ chối đơn hàng mới",
+                                    penaltyMoney: 0,
+                                    onSuccess: () {
+                                      _ackOneAndRefresh(context, ackId);
+                                    },
+                                    onFailure: () {
+                                      if (context.mounted) {
+                                        ToastUtils.show(context,
+                                            message:
+                                                "Từ chối đơn hàng thất bại.");
+                                      }
+                                    },
+                                  ),
                                 );
-                                await _ackOneAndRefresh(context, ackId);
                               },
-                              onConfirm: () async {
+                              onConfirm: () {
                                 final bloc =
                                     featureLocator.get<TechnicianOrderBloc>();
                                 bloc.add(
                                   OnConfirmOrderRequestEvent(entity: techOrder),
                                 );
-                                await _ackOneAndRefresh(context, ackId);
+                                _ackOneAndRefresh(context, ackId);
                               },
                             ),
                           );

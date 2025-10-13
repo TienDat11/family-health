@@ -66,11 +66,13 @@ class TechnicianOrderListContentWidget extends StatelessWidget {
             final entity = entities.elementAt(idx);
             return TechnicianOrderItem(
               entity: entity,
-              onItemPressed: () {
-                context.router.push(TechnicianOrderDetailRoute(
+              onItemPressed: () async {
+                await context.router.push(TechnicianOrderDetailRoute(
                   orderId: entity.orderId,
                   technicianOrderId: entity.id,
                 ));
+                // After coming back from detail, refresh the list
+                _onRefresh();
               },
               onCancel: () {
                 onCancel?.call(entity);
