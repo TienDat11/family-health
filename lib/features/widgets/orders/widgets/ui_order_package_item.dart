@@ -24,6 +24,41 @@ class UIOrderPackageItem extends StatelessWidget {
     this.isApprovalPayment,
   });
 
+  int _extraMinutesFromEstimate(String? text) {
+    if (text == null) return 0;
+    final s = text.trim();
+    if (s.isEmpty) return 0;
+
+    final mMatch = RegExp(r'(\d+)\s*phút', caseSensitive: false).firstMatch(s);
+    final gMatch = RegExp(r'(\d+)\s*giây', caseSensitive: false).firstMatch(s);
+
+    final m = int.tryParse(mMatch?.group(1) ?? '0') ?? 0;
+    final sec = int.tryParse(gMatch?.group(1) ?? '0') ?? 0;
+
+    return m + (sec > 0 ? 1 : 0);
+  }
+
+  String _timeRangeWithEstimate({
+    required DateTime schedule,
+    required String serveTime,
+    required int baseDuration,
+    String? estimateTimeDirect,
+    String? estimateTimeFromTech,
+  }) {
+    final est =
+        (estimateTimeDirect != null && estimateTimeDirect.trim().isNotEmpty)
+            ? estimateTimeDirect
+            : (estimateTimeFromTech ?? '');
+    final extra = _extraMinutesFromEstimate(est);
+    final total = baseDuration + extra;
+
+    return DatetimeUtils.serveTime(
+      schedule: schedule,
+      serveTime: serveTime,
+      durationMinutes: total,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
@@ -79,9 +114,8 @@ class UIOrderPackageItem extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: UIColors.green50,
-                                borderRadius: BorderRadius.circular(
-                                  UISizes.square.r8,
-                                ),
+                                borderRadius:
+                                    BorderRadius.circular(UISizes.square.r8),
                               ),
                               child: UIText(
                                 title: "Đã thanh toán",
@@ -100,9 +134,8 @@ class UIOrderPackageItem extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: UIColors.blue50,
-                                borderRadius: BorderRadius.circular(
-                                  UISizes.square.r8,
-                                ),
+                                borderRadius:
+                                    BorderRadius.circular(UISizes.square.r8),
                               ),
                               child: UIText(
                                 title: "Chờ thanh toán",
@@ -122,9 +155,8 @@ class UIOrderPackageItem extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: UIColors.orange50,
-                                borderRadius: BorderRadius.circular(
-                                  UISizes.square.r8,
-                                ),
+                                borderRadius:
+                                    BorderRadius.circular(UISizes.square.r8),
                               ),
                               child: UIText(
                                 title: "Chờ duyệt",
@@ -144,10 +176,12 @@ class UIOrderPackageItem extends StatelessWidget {
                           Row(
                             children: [
                               UIText(
-                                title: context.numOfMinutes(int.tryParse(
-                                        serviceType.serviceOption?.title ??
-                                            '0') ??
-                                    0),
+                                title: context.numOfMinutes(
+                                  int.tryParse(
+                                          serviceType.serviceOption?.title ??
+                                              '0') ??
+                                      0,
+                                ),
                                 titleColor: UIColors.title,
                                 titleSize: UISizes.font.sp12,
                                 fontWeight: FontWeight.w500,
@@ -162,11 +196,15 @@ class UIOrderPackageItem extends StatelessWidget {
                               ),
                               SizedBox(width: UISizes.square.r8),
                               UIText(
-                                title: context.vnd(MoneyUtils.getServiceMoney(
-                                  price: serviceType.serviceOption?.price ?? 0,
-                                  discount:
-                                      serviceType.serviceOption?.discount ?? 0,
-                                )),
+                                title: context.vnd(
+                                  MoneyUtils.getServiceMoney(
+                                    price:
+                                        serviceType.serviceOption?.price ?? 0,
+                                    discount:
+                                        serviceType.serviceOption?.discount ??
+                                            0,
+                                  ),
+                                ),
                                 titleColor: UIColors.primaryColor,
                                 titleSize: UISizes.font.sp12,
                                 fontWeight: FontWeight.w600,
@@ -178,13 +216,18 @@ class UIOrderPackageItem extends StatelessWidget {
                             SizedBox(height: UISizes.square.r8),
                             UIText(
                               title: context.serveTimeFormatted(
-                                DatetimeUtils.serveTime(
+                                _timeRangeWithEstimate(
                                   schedule: serviceType.schedule!,
                                   serveTime: serviceType.serveTime!,
-                                  durationMinutes: serviceType
-                                          .serviceOption?.title
+                                  baseDuration: serviceType.serviceOption?.title
                                           .extractNumber() ??
                                       0,
+                                  estimateTimeDirect: serviceType.estimateTime,
+                                  estimateTimeFromTech:
+                                      serviceType.orderTechnicians.isNotEmpty
+                                          ? serviceType.orderTechnicians.first
+                                              .estimateTime
+                                          : null,
                                 ),
                                 DatetimeUtils.toDate(serviceType.schedule!),
                               ),

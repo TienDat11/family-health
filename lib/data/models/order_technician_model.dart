@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/technician_model.dart';
 import 'package:glasses/domain/entities/order_technician_entity.dart';
+import 'package:glasses/plugins/countries/strings/es.dart';
 
 part 'order_technician_model.freezed.dart';
 part 'order_technician_model.g.dart';
@@ -12,6 +13,7 @@ class OrderTechnicianModel with _$OrderTechnicianModel {
     @JsonKey(name: "technicianStatus") required String? technicianStatus,
     @JsonKey(name: "schedule") required DateTime? schedule,
     @JsonKey(name: "serveTime") required String? serveTime,
+    @JsonKey(name: "estimateTime") required String? estimateTime,
     @JsonKey(name: "technicianId") required TechnicianModel? technician,
   }) = _OrderTechnicianModel;
 
@@ -23,6 +25,7 @@ extension OrderTechnicianModelExtension on OrderTechnicianModel {
   OrderTechnicianEntity toEntity() {
     return OrderTechnicianEntity(
       id: id,
+      estimateTime: estimateTime,
       technician: technician?.toListEntity(),
     );
   }

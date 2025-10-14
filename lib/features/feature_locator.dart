@@ -600,6 +600,7 @@ void setupFeatureLocator() {
     () => TechnicianNotificationBloc(
       fetchTechnicianNotificationUsecases: domainLocator(),
       markAllNotificationsReadUseCase: domainLocator(),
+      unReadNotificationUseCase: domainLocator(),
     ),
   );
 

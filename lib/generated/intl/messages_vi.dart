@@ -879,6 +879,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "registrationSuccessfulPleaseProceedToAccountVerification":
             MessageLookupByLibrary.simpleMessage(
                 "Đăng kí thành công, tiếp tục tiến hành xác thực tài khoản."),
+        "remainingTime":
+            MessageLookupByLibrary.simpleMessage("Thời gian còn lại"),
         "remainingUses07":
             MessageLookupByLibrary.simpleMessage("Còn lại: 07 lần sử dụng"),
         "resendCodeNow":

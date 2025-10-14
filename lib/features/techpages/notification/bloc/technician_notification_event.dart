@@ -6,7 +6,14 @@ class InitialTechnicianNotificationEvent extends TechnicianNotificationEvent {}
 
 class RefreshTechnicianNotificationEvent extends TechnicianNotificationEvent {}
 
-class LoadMoreTechnicianNotificationEvent extends TechnicianNotificationEvent {}
+class LoadMoreTechnicianNotificationEvent
+    extends TechnicianNotificationEvent {}
 
 class MarkAllTechnicianNotificationsReadEvent
     extends TechnicianNotificationEvent {}
+
+class MarkAsReadTechnicianNotificationEvent
+    extends TechnicianNotificationEvent {
+  final String notificationId;
+  MarkAsReadTechnicianNotificationEvent(this.notificationId);
+}

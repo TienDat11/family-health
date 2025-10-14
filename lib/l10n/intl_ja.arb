@@ -693,5 +693,6 @@
   "selectTimeAgain": "Chọn lại thời gian",
   "addToCartItem": "Thêm vào giỏ hàng",
   "notificationEmptyTitle": "Chưa có thông báo nào!",
-  "notificationEmptySubtitle": "Hiện tại chưa có thông báo nào!"
+  "notificationEmptySubtitle": "Hiện tại chưa có thông báo nào!",
+  "remainingTime": "Thời gian còn lại"
 }

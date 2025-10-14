@@ -124,7 +124,6 @@ part 'cart_service_item_select_technician_dialog_v2.dart';
 part 'cart_service_item_quick_edit_dialog.dart';
 part 'payment_address_first_time_dialog.dart';
 part 'address_dialog_reload_delegate.dart';
-part 'technician_new_orders_dialog.dart';
 
 enum BookingFlowMode { addToCart, purchase }
 abstract class BaseDialog {

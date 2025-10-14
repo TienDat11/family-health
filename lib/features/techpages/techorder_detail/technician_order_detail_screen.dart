@@ -68,9 +68,10 @@ class _TechnicianOrderDetailScreenState
             TechnicianOrderDetailInformationWidget(
               onUpdateOrderJourney: updateOrderJourney,
             ),
+            // Code widget đó ở đây
             SizedBox(height: UISizes.height.h16),
             TechnicianOrderClientInformationWidget(
-              onChatWithCustomer: onChatWithCustomer,
+              // onChatWithCustomer: onChatWithCustomer,
             ),
             SizedBox(height: UISizes.height.h16),
             const TechnicianOrderDetailPackageList(),
