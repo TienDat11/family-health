@@ -780,6 +780,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "registration": MessageLookupByLibrary.simpleMessage("회원가입"),
         "registrationSuccessfulPleaseProceedToAccountVerification":
             MessageLookupByLibrary.simpleMessage("등록이 완료되었습니다. 계정 인증을 진행해주세요."),
+        "remainingTime":
+            MessageLookupByLibrary.simpleMessage("Thời gian còn lại"),
         "remainingUses07":
             MessageLookupByLibrary.simpleMessage("남은 사용 횟수: 07회"),
         "resendCodeNow": MessageLookupByLibrary.simpleMessage("코드 다시 보내기!"),

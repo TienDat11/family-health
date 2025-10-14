@@ -20,7 +20,7 @@ class OrderServiceTypeEntity {
   final DateTime? schedule;
   final String? serveTime;
   final List<OrderTechnicianEntity> orderTechnicians;
-
+  final String? estimateTime;
   OrderServiceTypeEntity({
     required this.id,
     required this.serviceOption,
@@ -28,5 +28,6 @@ class OrderServiceTypeEntity {
     this.schedule,
     this.serveTime,
     this.orderTechnicians = const [],
+    this.estimateTime,
   });
 }

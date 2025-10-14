@@ -1,3 +1,4 @@
+import 'package:glasses/domain/entities/user_entity.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/validation_utils.dart';
@@ -128,3 +129,15 @@ extension MinutesLabelX on String {
   }
 }
 
+String buildClientLabelFromCode(UserEntity? client) {
+  if (client == null) return 'Khách';
+  final g = (client.gender ?? '').trim().toLowerCase();
+  final gender = g == 'male'
+      ? 'Khách nam'
+      : g == 'female'
+      ? 'Khách nữ'
+      : 'Khách';
+  final code = (client.countryCode ?? '').trim();
+  if (code.isEmpty) return gender;
+  return '$gender, $code';
+}

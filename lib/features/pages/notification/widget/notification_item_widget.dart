@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/data/models/notification_model.dart';
 import 'package:glasses/features/pages/notification/bloc/notification_bloc.dart';
+import 'package:glasses/features/techpages/notification/bloc/technician_notification_bloc.dart';
 import '../notification_extensions.dart';
 import 'package:glasses/features/techpages/notification/technician_notification_extensions.dart'
     as tech_ext;
@@ -91,9 +92,15 @@ class NotificationItemWidget extends StatelessWidget {
         }
 
         if (navigated && !notification.isReaded) {
-          context.read<NotificationBloc>().add(
-            MarkAsReadNotificationEvent(notification.id),
-          );
+          if (role == UserType.technician) {
+            context.read<TechnicianNotificationBloc>().add(
+              MarkAsReadTechnicianNotificationEvent(notification.id),
+            );
+          } else {
+            context.read<NotificationBloc>().add(
+              MarkAsReadNotificationEvent(notification.id),
+            );
+          }
         }
       },
       child: Container(

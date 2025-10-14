@@ -4,14 +4,18 @@ import 'package:flutter/foundation.dart';
 
 class RealtimeNotificationService {
   final FirebaseDatabase database = FirebaseDatabase.instance;
-  StreamSubscription<DatabaseEvent>? _notifySubscription;
+  StreamSubscription<DatabaseEvent>? _notifyAddedSub;
+  StreamSubscription<DatabaseEvent>? _notifyChangedSub;
   Timer? _cleanupTimer;
   late String userId;
+
+  static const Duration kNewOrderTimeout = Duration(minutes: 5);
 
   DatabaseReference get _notifyRef => database.ref('notifications/$userId');
 
   RealtimeNotificationService._();
-  static final RealtimeNotificationService _instance = RealtimeNotificationService._();
+  static final RealtimeNotificationService _instance =
+  RealtimeNotificationService._();
   factory RealtimeNotificationService() => _instance;
 
   void setUserId(String userId) {
@@ -19,17 +23,48 @@ class RealtimeNotificationService {
   }
 
   void startListening(VoidCallback onNotification) {
-    _notifySubscription?.cancel();
-    _notifySubscription = _notifyRef.onChildAdded.listen((event) async {
+    _notifyAddedSub?.cancel();
+    _notifyChangedSub?.cancel();
+
+    _notifyAddedSub = _notifyRef.onChildAdded.listen((event) async {
       final data = event.snapshot.value as Map?;
       final status = data?['status'] as String?;
-      final est = (data?['estimateTime'] as num?)?.toInt() ?? 0;
+      final est0 = (data?['estimateTime'] as num?)?.toInt() ?? 0;
+      final ts = (data?['timestamp'] as num?)?.toInt();
       final now = DateTime.now().millisecondsSinceEpoch;
+
+      int est = est0;
+      if (est <= 0 && ts != null) {
+        est = ts + kNewOrderTimeout.inMilliseconds;
+      }
 
       if (status == 'CREATED' && est > 0 && est <= now) {
         await event.snapshot.ref.remove();
         return;
       }
+
+      if (status == 'CREATED' && est > 0) {
+        onNotification.call();
+      }
+    });
+
+    _notifyChangedSub = _notifyRef.onChildChanged.listen((event) async {
+      final data = event.snapshot.value as Map?;
+      final status = data?['status'] as String?;
+      final est0 = (data?['estimateTime'] as num?)?.toInt() ?? 0;
+      final ts = (data?['timestamp'] as num?)?.toInt();
+      final now = DateTime.now().millisecondsSinceEpoch;
+
+      int est = est0;
+      if (est <= 0 && ts != null) {
+        est = ts + kNewOrderTimeout.inMilliseconds;
+      }
+
+      if (status == 'CREATED' && est > 0 && est <= now) {
+        await event.snapshot.ref.remove();
+        return;
+      }
+
       onNotification.call();
     });
 
@@ -38,35 +73,51 @@ class RealtimeNotificationService {
   }
 
   void stopListening() {
-    _notifySubscription?.cancel();
-    _notifySubscription = null;
+    _notifyAddedSub?.cancel();
+    _notifyChangedSub?.cancel();
+    _notifyAddedSub = null;
+    _notifyChangedSub = null;
     _stopAutoCleanup();
   }
 
-  Future<List<String>> getCreatedNotifications() async {
+  Future<Map<String, DateTime>> getCreatedNotifications() async {
     final ref = database.ref('notifications/$userId');
     final snapshot = await ref.orderByChild('status').equalTo('CREATED').get();
-    if (!snapshot.exists) return [];
+    if (!snapshot.exists) return {};
 
     final now = DateTime.now().millisecondsSinceEpoch;
     final expiredDeletes = <Future>[];
-    final ids = <String>[];
+    final ordersMap = <String, DateTime>{};
 
     for (final child in snapshot.children) {
       final data = child.value as Map?;
-      final est = (data?['estimateTime'] as num?)?.toInt() ?? 0;
-      if (est > 0 && est <= now) {
+      final id = data?['orderId'] as String? ?? '';
+      if (id.isEmpty) continue;
+
+      final est0 = (data?['estimateTime'] as num?)?.toInt() ?? 0;
+      final ts = (data?['timestamp'] as num?)?.toInt();
+
+      int est = est0;
+      if (est <= 0 && ts != null) {
+        est = ts + kNewOrderTimeout.inMilliseconds;
+      }
+
+      if (est <= 0) {
+        continue;
+      }
+
+      if (est <= now) {
         expiredDeletes.add(child.ref.remove());
         continue;
       }
-      final id = data?['orderId'] as String? ?? '';
-      if (id.isNotEmpty) ids.add(id);
+
+      ordersMap[id] = DateTime.fromMillisecondsSinceEpoch(est);
     }
 
     if (expiredDeletes.isNotEmpty) {
       await Future.wait(expiredDeletes);
     }
-    return ids;
+    return ordersMap;
   }
 
   Future<void> acknowledgeNotifications(List<String> orderIds) async {
@@ -106,7 +157,7 @@ class RealtimeNotificationService {
     required String orderId,
   }) async {
     final notifyRef = database.ref('notifications/$targetUserId').push();
-    final ttlMs = const Duration(minutes: 5).inMilliseconds;
+    final ttlMs = kNewOrderTimeout.inMilliseconds;
 
     await notifyRef.set({
       'status': status,
@@ -116,14 +167,17 @@ class RealtimeNotificationService {
     });
 
     final tsSnap = await notifyRef.child('timestamp').get();
-    final serverTs = (tsSnap.value as num?)?.toInt() ?? DateTime.now().millisecondsSinceEpoch;
+    final serverTs = (tsSnap.value as num?)?.toInt() ??
+        DateTime.now().millisecondsSinceEpoch;
+
+    final estimateTime = serverTs + ttlMs;
 
     await notifyRef.update({
-      'estimateTime': serverTs + ttlMs,
+      'estimateTime': estimateTime,
       'ttlMs': ttlMs,
     });
 
-    unawaited(_creatorSideExpiryFallback(notifyRef, serverTs + ttlMs));
+    unawaited(_creatorSideExpiryFallback(notifyRef, estimateTime));
   }
 
   Future<void> createOrder({
@@ -170,6 +224,7 @@ class RealtimeNotificationService {
     }
     if (!updated) {
       final n = ref.push();
+      final ttlMs = kNewOrderTimeout.inMilliseconds;
       await n.set({
         'status': status,
         'type': 'ORDER',
@@ -177,12 +232,14 @@ class RealtimeNotificationService {
         'timestamp': ServerValue.timestamp,
       });
       final tsSnap = await n.child('timestamp').get();
-      final serverTs = (tsSnap.value as num?)?.toInt() ?? DateTime.now().millisecondsSinceEpoch;
+      final serverTs = (tsSnap.value as num?)?.toInt() ??
+          DateTime.now().millisecondsSinceEpoch;
+      final estimateTime = serverTs + ttlMs;
       await n.update({
-        'estimateTime': serverTs + const Duration(minutes: 5).inMilliseconds,
-        'ttlMs': const Duration(minutes: 5).inMilliseconds,
+        'estimateTime': estimateTime,
+        'ttlMs': ttlMs,
       });
-      unawaited(_creatorSideExpiryFallback(n, serverTs + const Duration(minutes: 5).inMilliseconds));
+      unawaited(_creatorSideExpiryFallback(n, estimateTime));
     }
   }
 
@@ -211,16 +268,28 @@ class RealtimeNotificationService {
   Future<void> cleanupExpiredCreated() async {
     final ref = database.ref('notifications/$userId');
     final now = DateTime.now().millisecondsSinceEpoch;
-    final snap = await ref.orderByChild('estimateTime').endAt(now).get();
+    final snap = await ref.get();
     if (!snap.exists) return;
 
     final tasks = <Future>[];
     for (final c in snap.children) {
       final data = c.value as Map?;
-      if (data?['status'] == 'CREATED') {
+      final status = data?['status'] as String?;
+      if (status != 'CREATED') continue;
+
+      final est0 = (data?['estimateTime'] as num?)?.toInt() ?? 0;
+      final ts = (data?['timestamp'] as num?)?.toInt();
+
+      int est = est0;
+      if (est <= 0 && ts != null) {
+        est = ts + kNewOrderTimeout.inMilliseconds;
+      }
+
+      if (est > 0 && est <= now) {
         tasks.add(c.ref.remove());
       }
     }
+
     if (tasks.isNotEmpty) {
       await Future.wait(tasks);
     }
@@ -238,7 +307,8 @@ class RealtimeNotificationService {
     _cleanupTimer = null;
   }
 
-  Future<void> _creatorSideExpiryFallback(DatabaseReference ref, int est) async {
+  Future<void> _creatorSideExpiryFallback(
+      DatabaseReference ref, int est) async {
     final delayMs = est - DateTime.now().millisecondsSinceEpoch;
     if (delayMs <= 0) {
       final s = await ref.get();
@@ -253,7 +323,8 @@ class RealtimeNotificationService {
       final m = s.value as Map?;
       final status = m?['status'] as String?;
       final estNow = (m?['estimateTime'] as num?)?.toInt() ?? 0;
-      if (status == 'CREATED' && estNow <= DateTime.now().millisecondsSinceEpoch) {
+      if (status == 'CREATED' &&
+          estNow <= DateTime.now().millisecondsSinceEpoch) {
         await ref.remove();
       }
     });

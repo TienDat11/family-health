@@ -6360,6 +6360,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Thời gian còn lại`
+  String get remainingTime {
+    return Intl.message(
+      'Thời gian còn lại',
+      name: 'remainingTime',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

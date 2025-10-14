@@ -27,6 +27,13 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
       (b) => b.state.isInitialLoading,
     );
 
+    String _genderVi(String? gender) {
+      final g = (gender ?? '').toLowerCase();
+      if (g == 'male') return 'Nam';
+      if (g == 'female') return 'Nữ';
+      return 'Khác';
+    }
+
     if (isInitialLoading) {
       return Container(
         color: UIColors.white,
@@ -102,7 +109,8 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
           ),
           SizedBox(height: UISizes.square.r8),
           UIText(
-            title: client.gender ?? '',
+            title:
+                'Khách ${_genderVi(client.gender)}, ${client.nationality ?? ''}',
             titleColor: UIColors.text,
             fontWeight: FontWeight.w400,
             titleSize: UISizes.font.sp14,

@@ -952,4 +952,5 @@ extension AppTexts on BuildContext {
   String get addToCartItem => S.of(this).addToCartItem;
   String get notificationEmptyTitle => S.of(this).notificationEmptyTitle;
   String get notificationEmptySubtitle => S.of(this).notificationEmptySubtitle;
+  String get remainingTime => S.of(this).remainingTime;
 }

@@ -1,13 +1,15 @@
+// lib/features/techpages/realtime/realtime_state.dart
+
 part of 'realtime_bloc.dart';
 
 class RealtimeState extends BaseBlocState {
-  final List<String> orderIds;
+  final Map<String, DateTime> newOrders;
 
   RealtimeState({
     super.isInitialLoading,
     super.errorMessage,
     super.isLoading,
-    this.orderIds = const [],
+    this.newOrders = const {},
   });
 
   factory RealtimeState.initialize() {
@@ -18,13 +20,13 @@ class RealtimeState extends BaseBlocState {
     bool? isLoading,
     bool? isInitialLoading,
     String? errorMessage,
-    List<String>? orderIds,
+    Map<String, DateTime>? newOrders,
   }) {
     return RealtimeState(
       isLoading: isLoading ?? this.isLoading,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
       errorMessage: errorMessage ?? this.errorMessage,
-      orderIds: orderIds ?? this.orderIds,
+      newOrders: newOrders ?? this.newOrders,
     );
   }
 }

@@ -15,12 +15,14 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/techpages/realtime/realtime_bloc.dart';
 import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
+import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
 import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
-import 'package:glasses/features/widgets/dialogs/dialogs.dart';
+import 'package:glasses/features/widgets/dialogs/technician_new_orders_dialog.dart';
 import 'package:glasses/features/widgets/labels/ui_rich_text.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
+import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/services/realtime_notification_service.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
@@ -40,41 +42,14 @@ class _MainScreenState extends State<MainScreen>
     with DialogLoginMixin, WidgetsBindingObserver {
   late CartBloc _cartBloc;
   late RealtimeBloc _realtimeBloc;
+  late TechnicianOrderBloc _techOrderBloc;
   late StorageRepository _storage;
   late UserType _userType;
   late final StorageRepository localStorage;
 
   bool _isShowingNewOrdersDialog = false;
-
-  @override
-  void initState() {
-    localStorage = featureLocator.get<StorageRepository>();
-    _cartBloc = featureLocator.get<CartBloc>();
-    _realtimeBloc = featureLocator.get<RealtimeBloc>();
-    _storage = dataLocator.get<StorageRepository>();
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _userType = _storage.getProfileRole();
-    if (_userType == UserType.client) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _cartBloc.add(InitializeCartEvent());
-      });
-    }
-    final String? profileId = _storage.getProfileId();
-    if (profileId != null) {
-      final rns = RealtimeNotificationService()..setUserId(profileId);
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        final ids = await rns.getCreatedNotifications();
-        _realtimeBloc.add(RealtimeOrderEvent(orderIds: ids));
-      });
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        rns.startListening(() async {
-          final ids = await rns.getCreatedNotifications();
-          _realtimeBloc.add(RealtimeOrderEvent(orderIds: ids));
-        });
-      });
-    }
-  }
+  bool _badgeDismissed = false;
+  String _lastBadgeSignature = '';
 
   final List<PageRouteInfo<dynamic>> authRoutes = [
     const HomeRoute(),
@@ -90,63 +65,144 @@ class _MainScreenState extends State<MainScreen>
   ];
 
   @override
+  void initState() {
+    localStorage = featureLocator.get<StorageRepository>();
+    _cartBloc = featureLocator.get<CartBloc>();
+    _realtimeBloc = featureLocator.get<RealtimeBloc>();
+    _techOrderBloc = featureLocator.get<TechnicianOrderBloc>();
+    _storage = dataLocator.get<StorageRepository>();
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _userType = _storage.getProfileRole();
+    if (_userType == UserType.client) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _cartBloc.add(InitializeCartEvent());
+      });
+    }
+    final String? profileId = _storage.getProfileId();
+    if (profileId != null && _userType == UserType.technician) {
+      final rns = RealtimeNotificationService()..setUserId(profileId);
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        final ordersMap = await rns.getCreatedNotifications();
+        if (mounted) {
+          _realtimeBloc.add(RealtimeOrderEvent(newOrders: ordersMap));
+        }
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        rns.startListening(() async {
+          final ordersMap = await rns.getCreatedNotifications();
+          if (mounted) {
+            _realtimeBloc.add(RealtimeOrderEvent(newOrders: ordersMap));
+          }
+        });
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     LogUtils.d("_userType: $_userType");
     if (_userType == UserType.technician) {
-      return BlocProvider<RealtimeBloc>.value(
-        value: _realtimeBloc,
+      return MultiBlocProvider(
+        providers: [
+          BlocProvider<RealtimeBloc>.value(value: _realtimeBloc),
+          BlocProvider<TechnicianOrderBloc>.value(value: _techOrderBloc),
+        ],
         child: AutoTabsScaffold(
           routes: technicianRoutes,
           floatingActionButtonBuilder: (_, __) {
+            final closeHit = UISizes.height.h28;
             return BlocBuilder<RealtimeBloc, RealtimeState>(
               builder: (_, state) {
-                if (state.orderIds.isEmpty) return const SizedBox.shrink();
-                return Container(
-                  padding: EdgeInsets.all(UISizes.square.r16),
-                  decoration: BoxDecoration(
-                    color: UIColors.white,
-                    borderRadius: BorderRadius.circular(UISizes.square.r8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: UIColors.black.withOpacity(0.20),
-                        blurRadius: UISizes.square.r12,
+                final keys = state.newOrders.keys.toList()..sort();
+                final signature = keys.join('|');
+                if (_lastBadgeSignature != signature) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted) return;
+                    setState(() {
+                      _lastBadgeSignature = signature;
+                      _badgeDismissed = false;
+                    });
+                  });
+                }
+                if (state.newOrders.isEmpty || _badgeDismissed) {
+                  return const SizedBox.shrink();
+                }
+                return Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.fromLTRB(
+                        UISizes.square.r16,
+                        UISizes.height.h25,
+                        UISizes.width.w35,
+                        UISizes.square.r16,
                       ),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      UIRichText(
-                        title: context.technicianPendingOrdersBanner(
-                            state.orderIds.length),
-                        titleSize: UISizes.font.sp14,
-                        titleColor: UIColors.text,
-                        fontWeight: FontWeight.w500,
+                      decoration: BoxDecoration(
+                        color: UIColors.white,
+                        borderRadius: BorderRadius.circular(UISizes.square.r12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: UIColors.black.withOpacity(0.20),
+                            blurRadius: UISizes.square.r12,
+                          ),
+                        ],
                       ),
-                      SizedBox(height: UISizes.height.h8),
-                      UIFullFillButton(
-                        isEnabled: true,
-                        onPressed: () {
-                          if (_isShowingNewOrdersDialog) return;
-                          _isShowingNewOrdersDialog = true;
-                          TechnicianNewOrdersDialog.show(
-                            context,
-                            realtimeBloc: _realtimeBloc,
-                            useRootNavigator: false,
-                          ).whenComplete(
-                              () => _isShowingNewOrdersDialog = false);
-                        },
-                        isFullWidth: false,
-                        style: AppButtonStyle.fulfillPrimaryButtonStyle,
-                        child: UIText(
-                          title: context.viewNow,
-                          titleColor: UIColors.white,
-                          titleSize: UISizes.font.sp12,
-                          fontWeight: FontWeight.w500,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          UIRichText(
+                            title: context.technicianPendingOrdersBanner(
+                                state.newOrders.length),
+                            titleSize: UISizes.font.sp14,
+                            titleColor: UIColors.text,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          SizedBox(height: UISizes.height.h10),
+                          UIFullFillButton(
+                            isEnabled: true,
+                            onPressed: () {
+                              if (_isShowingNewOrdersDialog) return;
+                              _isShowingNewOrdersDialog = true;
+                              TechnicianNewOrdersDialog.show(
+                                context,
+                                realtimeBloc: _realtimeBloc,
+                                orderBloc: _techOrderBloc,
+                                useRootNavigator: false,
+                              ).whenComplete(
+                                  () => _isShowingNewOrdersDialog = false);
+                            },
+                            isFullWidth: false,
+                            style: AppButtonStyle.fulfillPrimaryButtonStyle,
+                            child: UIText(
+                              title: context.viewNow,
+                              titleColor: UIColors.white,
+                              titleSize: UISizes.font.sp12,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      right: UISizes.width.w4,
+                      top: UISizes.height.h4,
+                      child: InkWell(
+                        onTap: () => setState(() => _badgeDismissed = true),
+                        customBorder: const CircleBorder(),
+                        child: Container(
+                          width: closeHit,
+                          height: closeHit,
+                          alignment: Alignment.center,
+                          child: SvgPicture.asset(
+                            UISvgs.closeSvg,
+                            width: UISizes.square.r16,
+                            height: UISizes.square.r16,
+                          ),
                         ),
-                      )
-                    ],
-                  ),
+                      ),
+                    ),
+                  ],
                 );
               },
             );
@@ -181,11 +237,6 @@ class _MainScreenState extends State<MainScreen>
                   icon: SvgPicture.asset(UISvgs.bagOffSvg),
                   label: context.orders,
                 ),
-                // BottomNavigationBarItem(
-                //   activeIcon: SvgPicture.asset(UISvgs.chatOnSvg),
-                //   icon: SvgPicture.asset(UISvgs.chatOffSvg),
-                //   label: context.chat,
-                // ),
                 BottomNavigationBarItem(
                   activeIcon: SvgPicture.asset(UISvgs.profileOnSvg),
                   icon: SvgPicture.asset(UISvgs.profileOffSvg),
@@ -270,8 +321,6 @@ class _MainScreenState extends State<MainScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      // App has come to foreground
-      debugPrint("MICA:::: App in Foreground");
       featureLocator.get<ProfileBloc>().add(
         ProfileEventInitialize(onProfileSuccess: (isOff) {
           if (isOff) return;
@@ -280,13 +329,6 @@ class _MainScreenState extends State<MainScreen>
               .add(TechnicianUpdateLocationEvent());
         }),
       );
-    } else if (state == AppLifecycleState.paused) {
-      // App in background (Android)
-      debugPrint("MICA:::: App in Background");
-    } else if (state == AppLifecycleState.inactive) {
-      // Transition state (e.g., phone call)
-    } else if (state == AppLifecycleState.detached) {
-      // App still hosted but detached
     }
   }
 

@@ -3,12 +3,12 @@ part of 'realtime_bloc.dart';
 class RealtimeEvent extends BaseEvent {}
 
 class RealtimeOrderEvent extends RealtimeEvent {
-  final List<String> orderIds;
+  final Map<String, DateTime> newOrders;
 
-  RealtimeOrderEvent({required this.orderIds});
+  RealtimeOrderEvent({required this.newOrders});
 }
 
 class RealtimeAcknowledgeEvent extends RealtimeEvent {
-  final List<String> acknowledgedIds;
+  final Set<String> acknowledgedIds;
   RealtimeAcknowledgeEvent({required this.acknowledgedIds});
 }

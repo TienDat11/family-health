@@ -751,6 +751,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "registration": MessageLookupByLibrary.simpleMessage("注册"),
         "registrationSuccessfulPleaseProceedToAccountVerification":
             MessageLookupByLibrary.simpleMessage("注册成功，请进行账户验证。"),
+        "remainingTime":
+            MessageLookupByLibrary.simpleMessage("Thời gian còn lại"),
         "remainingUses07": MessageLookupByLibrary.simpleMessage("剩余次数：07"),
         "resendCodeNow": MessageLookupByLibrary.simpleMessage("立即重新发送！"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("重置密码"),

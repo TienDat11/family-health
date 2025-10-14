@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
@@ -18,12 +19,13 @@ mixin TechnicianOrderItemInterface {
   Future<void> onReOrder();
 }
 
-class TechnicianOrderItem extends StatelessWidget
-    with TechnicianOrderItemInterface, OrderStatusMixin {
+class TechnicianOrderItem extends StatefulWidget {
   final TechnicianOrderEntity entity;
   final VoidCallback? onItemPressed;
   final VoidCallback? onCancel;
   final VoidCallback? onConfirm;
+  final DateTime? expirationTime;
+  final VoidCallback? onExpired;
 
   const TechnicianOrderItem({
     super.key,
@@ -31,13 +33,83 @@ class TechnicianOrderItem extends StatelessWidget
     this.onItemPressed,
     this.onCancel,
     this.onConfirm,
+    this.expirationTime,
+    this.onExpired,
   });
 
   @override
+  State<TechnicianOrderItem> createState() => _TechnicianOrderItemState();
+}
+
+class _TechnicianOrderItemState extends State<TechnicianOrderItem>
+    with TechnicianOrderItemInterface, OrderStatusMixin {
+  Timer? _timer;
+  Duration? _remainingTime;
+  bool _isExpired = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.expirationTime != null) {
+      _remainingTime = widget.expirationTime!.difference(DateTime.now());
+      if (_remainingTime!.isNegative || _remainingTime == Duration.zero) {
+        _remainingTime = Duration.zero;
+        _isExpired = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            widget.onExpired?.call();
+          }
+        });
+      } else {
+        _startTimer();
+      }
+    }
+  }
+
+  void _startTimer() {
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      final now = DateTime.now();
+      final newRemaining = widget.expirationTime!.difference(now);
+
+      if (newRemaining.isNegative || newRemaining.inSeconds <= 0) {
+        if (mounted) {
+          setState(() {
+            _remainingTime = Duration.zero;
+            _isExpired = true;
+            _timer?.cancel();
+          });
+          widget.onExpired?.call();
+        } else {
+          _timer?.cancel();
+        }
+      } else {
+        if (mounted) {
+          setState(() {
+            _remainingTime = newRemaining;
+          });
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  String _formatDuration(Duration duration) {
+    String twoDigits(int n) => n.toString().padLeft(2, '0');
+    final minutes = twoDigits(duration.inMinutes.remainder(60));
+    final seconds = twoDigits(duration.inSeconds.remainder(60));
+    return "$minutes:$seconds";
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (entity.type == CartType.package) {
+    if (widget.entity.type == CartType.package) {
       return GestureDetector(
-        onTap: onItemPressed,
+        onTap: widget.onItemPressed,
         child: Container(
           decoration: BoxDecoration(
             color: UIColors.white,
@@ -52,254 +124,130 @@ class TechnicianOrderItem extends StatelessWidget
           clipBehavior: Clip.hardEdge,
           child: Column(
             children: [
-              Container(
-                padding: EdgeInsets.all(UISizes.square.r12),
-                decoration: BoxDecoration(
-                  color: UIColors.primary,
-                ),
-                child: Row(
-                  children: [
-                    UIText(
-                      title: entity.title.toUpperCase(),
-                      titleColor: UIColors.white,
-                      fontWeight: FontWeight.w600,
-                      titleSize: UISizes.font.sp16,
-                    ),
-                    const Spacer(),
-                    GestureDetector(
-                      onTap: onTakeReview,
-                      child: Row(
-                        children: [
-                          UIText(
-                            title: context.takeReview,
+              Column(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(UISizes.square.r12),
+                    decoration: BoxDecoration(color: UIColors.primary),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: UIText(
+                            title: widget.entity.title.toUpperCase(),
                             titleColor: UIColors.white,
-                            fontWeight: FontWeight.w500,
-                            titleSize: UISizes.font.sp14,
+                            fontWeight: FontWeight.w600,
+                            titleSize: UISizes.font.sp16,
                           ),
-                          SizedBox(width: UISizes.square.r8),
-                          SvgPicture.asset(UISvgs.editSvg),
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              ListView.separated(
-                padding: EdgeInsets.zero,
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemBuilder: (_, idx) {
-                  final service = entity.services!.elementAt(idx);
-                  return ListView.separated(
+                        ),
+                        if (widget.expirationTime == null)
+                          GestureDetector(
+                            onTap: onTakeReview,
+                            child: Row(
+                              children: [
+                                UIText(
+                                  title: context.takeReview,
+                                  titleColor: UIColors.white,
+                                  fontWeight: FontWeight.w500,
+                                  titleSize: UISizes.font.sp14,
+                                ),
+                                SizedBox(width: UISizes.square.r8),
+                                SvgPicture.asset(UISvgs.editSvg),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  ListView.separated(
                     padding: EdgeInsets.zero,
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemBuilder: (_, jdx) {
-                      return Padding(
-                        padding: EdgeInsets.all(UISizes.square.r12),
-                        child: UITechnicianOrderPackageItem(
-                          order: entity,
-                          package: service,
-                          option: service.serviceTypes.elementAt(jdx),
-                          address: entity.address,
+                    itemBuilder: (_, idx) {
+                      final service = widget.entity.services!.elementAt(idx);
+                      return ListView.separated(
+                        padding: EdgeInsets.zero,
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemBuilder: (_, jdx) {
+                          return Padding(
+                            padding: EdgeInsets.all(UISizes.square.r12),
+                            child: UITechnicianOrderPackageItem(
+                              order: widget.entity,
+                              package: service,
+                              option: service.serviceTypes.elementAt(jdx),
+                              address: widget.entity.address,
+                            ),
+                          );
+                        },
+                        separatorBuilder: (_, __) => Divider(
+                          color: UIColors.enableBorder,
+                          height: UISizes.height.h1,
                         ),
+                        itemCount: service.serviceTypes.length,
                       );
                     },
-                    separatorBuilder: (_, __) {
-                      return Divider(
-                        color: UIColors.enableBorder,
-                        height: UISizes.height.h1,
-                      );
-                    },
-                    itemCount: service.serviceTypes.length,
-                  );
-                },
-                separatorBuilder: (_, __) {
-                  return Divider(
-                    color: UIColors.enableBorder,
-                    height: UISizes.height.h1,
-                  );
-                },
-                itemCount: entity.services?.length ?? 0,
-              ),
-              if (entity.status == OrderStatus.ordered) ...[
-                Divider(
-                  color: UIColors.enableBorder,
-                  height: UISizes.height.h1,
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: UISizes.square.r10,
-                    vertical: UISizes.square.r6,
+                    separatorBuilder: (_, __) => Divider(
+                      color: UIColors.enableBorder,
+                      height: UISizes.height.h1,
+                    ),
+                    itemCount: widget.entity.services?.length ?? 0,
                   ),
-                  child: Row(
-                    children: [
-                      const Spacer(),
-                      _buildActionButton(context),
-                    ],
-                  ),
-                ),
-              ]
+                  if (widget.entity.status == OrderStatus.ordered) ...[
+                    Divider(
+                      color: UIColors.enableBorder,
+                      height: UISizes.height.h1,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(UISizes.square.r12),
+                      child: Column(
+                        children: [
+                          if (_remainingTime != null &&
+                              _remainingTime!.inSeconds > 0) ...[
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                UIText(
+                                  title: '${context.remainingTime}: ',
+                                  titleColor: UIColors.text,
+                                  titleSize: UISizes.font.sp12,
+                                ),
+                                UIText(
+                                  title: _formatDuration(_remainingTime!),
+                                  titleColor: UIColors.text,
+                                  titleSize: UISizes.font.sp12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: UISizes.height.h12),
+                          ],
+                          Row(
+                            children: [
+                              Expanded(child: _buildCancelActionButton(context)),
+                              SizedBox(width: UISizes.width.w16),
+                              Expanded(child: _buildConfirmActionButton(context)),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ]
+                ],
+              )
             ],
           ),
         ),
       );
     }
 
-    return Container(
-      height: UISizes.height.h100,
-      color: UIColors.cyan50,
-      width: UISizes.width.w100,
-    );
-
-    // return GestureDetector(
-    //   onTap: onItemPressed,
-    //   child: Container(
-    //     decoration: BoxDecoration(
-    //       color: UIColors.white,
-    //       boxShadow: [
-    //         BoxShadow(
-    //           color: UIColors.black.withOpacity(0.04),
-    //           blurRadius: UISizes.square.r12,
-    //         ),
-    //       ],
-    //       borderRadius: BorderRadius.circular(UISizes.square.r12),
-    //     ),
-    //     clipBehavior: Clip.hardEdge,
-    //     child: Column(
-    //       children: [
-    //         Container(
-    //           padding: EdgeInsets.all(UISizes.square.r12),
-    //           decoration: BoxDecoration(
-    //             color: UIColors.green500,
-    //           ),
-    //           child: Row(
-    //             children: [
-    //               UIText(
-    //                 title: entity.title.toUpperCase(),
-    //                 titleColor: UIColors.white,
-    //                 fontWeight: FontWeight.w600,
-    //                 titleSize: UISizes.font.sp16,
-    //               ),
-    //               const Spacer(),
-    //               GestureDetector(
-    //                 onTap: onTakeReview,
-    //                 child: Row(
-    //                   children: [
-    //                     UIText(
-    //                       title: context.takeReview,
-    //                       titleColor: UIColors.white,
-    //                       fontWeight: FontWeight.w500,
-    //                       titleSize: UISizes.font.sp14,
-    //                     ),
-    //                     SizedBox(width: UISizes.square.r8),
-    //                     SvgPicture.asset(UISvgs.editSvg),
-    //                   ],
-    //                 ),
-    //               )
-    //             ],
-    //           ),
-    //         ),
-    //         Padding(
-    //           padding: EdgeInsets.all(UISizes.square.r12),
-    //           child: UIOrderComboServiceItem(
-    //             entity: entity.combo!,
-    //             orderItem: entity.comboPackage!,
-    //           ),
-    //         ),
-    //         Divider(
-    //           color: UIColors.enableBorder,
-    //           height: UISizes.height.h1,
-    //         ),
-    //         Padding(
-    //           padding: EdgeInsets.symmetric(
-    //             horizontal: UISizes.square.r10,
-    //             vertical: UISizes.square.r6,
-    //           ),
-    //           child: Row(
-    //             children: [
-    //               UIText(
-    //                 title: context.statusText(context.status),
-    //                 titleColor: UIColors.title,
-    //                 fontWeight: FontWeight.w500,
-    //                 titleSize: UISizes.font.sp12,
-    //               ),
-    //               SizedBox(width: UISizes.square.r4),
-    //               getOrderStatus(context, entity.status),
-    //               const Spacer(),
-    //               _buildActionButton(context),
-    //             ],
-    //           ),
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
-  }
-  //
-  // Widget _buildActionButton(BuildContext context) {
-  //   return _buildCancelActionButton(context);
-  // }
-
-  // Widget _buildCancelActionButton(BuildContext context) {
-  //   return UIOutlinedButton(
-  //     onPressed: onCancelOrder,
-  //     style: OutlinedButton.styleFrom(
-  //       fixedSize: Size(double.infinity, UISizes.height.h32),
-  //     ).merge(AppButtonStyle.cancelOutlineButtonStyle),
-  //     child: UIText(
-  //       title: context.cancelOrder,
-  //       titleColor: UIColors.red500,
-  //       titleSize: UISizes.font.sp12,
-  //       fontWeight: FontWeight.w500,
-  //     ),
-  //   );
-  // }
-  //
-  // Widget _buildReOrderActionButton(BuildContext context) {
-  //   return UIOutlinedButton(
-  //     onPressed: onReOrder,
-  //     style: OutlinedButton.styleFrom(
-  //       padding: EdgeInsets.symmetric(
-  //         horizontal: UISizes.width.w16,
-  //         vertical: UISizes.height.h8,
-  //       ),
-  //       shape: RoundedRectangleBorder(
-  //         borderRadius: BorderRadius.circular(UISizes.square.r8),
-  //       ),
-  //       elevation: 0,
-  //       shadowColor: Colors.transparent,
-  //       side: BorderSide(
-  //         width: 1.0,
-  //         color: UIColors.primaryColor,
-  //       ),
-  //       fixedSize: Size(double.infinity, UISizes.height.h32),
-  //     ),
-  //     child: UIText(
-  //       title: context.reOrder,
-  //       titleColor: UIColors.primaryColor,
-  //       titleSize: UISizes.font.sp12,
-  //       fontWeight: FontWeight.w500,
-  //     ),
-  //   );
-  // }
-
-  Widget _buildActionButton(BuildContext context) {
-    return Wrap(
-      spacing: UISizes.width.w16,
-      children: [
-        _buildCancelActionButton(context),
-        _buildConfirmActionButton(context),
-      ],
-    );
+    return Container();
   }
 
   Widget _buildCancelActionButton(BuildContext context) {
     return UIOutlinedButton(
-      onPressed: onCancelOrder,
-      style: OutlinedButton.styleFrom(
-        fixedSize: Size(double.infinity, UISizes.height.h32),
-      ).merge(AppButtonStyle.cancelOutlineButtonStyle),
+      onPressed: _isExpired ? null : onCancelOrder,
+      style: AppButtonStyle.cancelOutlineButtonStyle,
+      isFullWidth: true,
       child: UIText(
         title: context.cancelOrder,
         titleColor: UIColors.red500,
@@ -311,10 +259,9 @@ class TechnicianOrderItem extends StatelessWidget
 
   Widget _buildConfirmActionButton(BuildContext context) {
     return UIOutlinedButton(
-      onPressed: onConfirmOrder,
-      style: OutlinedButton.styleFrom(
-        fixedSize: Size(double.infinity, UISizes.height.h32),
-      ).merge(AppButtonStyle.primaryOutlineButtonStyle),
+      onPressed: _isExpired ? null : onConfirmOrder,
+      style: AppButtonStyle.primaryOutlineButtonStyle,
+      isFullWidth: true,
       child: UIText(
         title: context.confirm,
         titleColor: UIColors.primary,
@@ -328,11 +275,11 @@ class TechnicianOrderItem extends StatelessWidget
   void onTakeReview() {}
 
   void onCancelOrder() {
-    onCancel?.call();
+    widget.onCancel?.call();
   }
 
   void onConfirmOrder() {
-    onConfirm?.call();
+    widget.onConfirm?.call();
   }
 
   @override

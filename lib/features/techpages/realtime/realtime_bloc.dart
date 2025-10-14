@@ -18,16 +18,17 @@ class RealtimeBloc extends BaseBloc<RealtimeEvent, RealtimeState> {
     RealtimeOrderEvent event,
     Emitter<RealtimeState> emit,
   ) {
-    emit(state.copyWith(orderIds: event.orderIds));
+    emit(state.copyWith(newOrders: event.newOrders));
   }
 
   FutureOr<void> _onAckEvent(
     RealtimeAcknowledgeEvent event,
     Emitter<RealtimeState> emit,
   ) {
-    final remaining = state.orderIds
-        .where((id) => !event.acknowledgedIds.contains(id))
-        .toList();
-    emit(state.copyWith(orderIds: remaining));
+    final remaining = Map<String, DateTime>.from(state.newOrders);
+    for (final id in event.acknowledgedIds) {
+      remaining.remove(id);
+    }
+    emit(state.copyWith(newOrders: remaining));
   }
 }

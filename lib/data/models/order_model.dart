@@ -12,9 +12,11 @@ import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/voucher_model.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/lucky_number_entity.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
+import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/shared/constants/constants.dart';
 
@@ -84,6 +86,7 @@ extension OrderModelExtension on OrderModel {
         cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
+        client: client?.model,
       );
     }
 
@@ -127,16 +130,21 @@ extension OrderModelExtension on OrderModel {
                 orderTechnicians: (e.orderTechnicians ?? [])
                     .map((t) => t.toEntity())
                     .toList(),
+                estimateTime: (e.orderTechnicians ?? []).isNotEmpty
+                    ? e.orderTechnicians!.first.estimateTime
+                    : null,
               );
             }).toList(),
           );
         }).toList(),
+        client: client?.model,
       );
     }
 
     return OrderEntity.package(
       id: id,
       orderCode: Constants.kEmpty,
+      client: client?.model,
       title: Constants.kEmpty,
       total: 0,
       technicianAmount: 0,

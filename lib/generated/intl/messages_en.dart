@@ -880,6 +880,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "registrationSuccessfulPleaseProceedToAccountVerification":
             MessageLookupByLibrary.simpleMessage(
                 "Registration successful, please proceed with account verification."),
+        "remainingTime":
+            MessageLookupByLibrary.simpleMessage("Thời gian còn lại"),
         "remainingUses07":
             MessageLookupByLibrary.simpleMessage("Remaining: 07 uses"),
         "resendCodeNow":

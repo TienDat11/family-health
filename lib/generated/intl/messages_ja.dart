@@ -789,6 +789,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "registration": MessageLookupByLibrary.simpleMessage("登録"),
         "registrationSuccessfulPleaseProceedToAccountVerification":
             MessageLookupByLibrary.simpleMessage("登録成功、アカウント認証を行ってください。"),
+        "remainingTime":
+            MessageLookupByLibrary.simpleMessage("Thời gian còn lại"),
         "remainingUses07": MessageLookupByLibrary.simpleMessage("残り: 07 回"),
         "resendCodeNow": MessageLookupByLibrary.simpleMessage("今すぐコードを再送信！"),
         "resetPassword": MessageLookupByLibrary.simpleMessage("パスワードをリセット"),
