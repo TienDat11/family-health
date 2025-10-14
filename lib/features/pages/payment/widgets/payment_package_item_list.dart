@@ -26,7 +26,10 @@ import 'package:glasses/features/widgets/vouchers/vouchers.dart';
 
 class PaymentPackageItemList extends StatefulWidget {
   final PaymentBloc bloc;
-  const PaymentPackageItemList({super.key, required this.bloc});
+  final CartServiceItemEditBloc cartServiceItemEditBloc;
+
+  const PaymentPackageItemList(
+      {super.key, required this.bloc, required this.cartServiceItemEditBloc});
 
   @override
   State<PaymentPackageItemList> createState() => _PaymentPackageItemListState();
@@ -37,6 +40,7 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
   static const double _kMaxKm = 10.0;
 
   PaymentBloc get bloc => widget.bloc;
+  CartServiceItemEditBloc get cartServiceItemEditBloc => widget.cartServiceItemEditBloc;
 
   final Map<String, bool> _availabilityByItemId = {};
   int _availabilityRun = 0;
@@ -333,19 +337,21 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                           isSelected: cartItem.isSelected,
                         );
 
-                        final localBloc =
-                            featureLocator.get<CartServiceItemEditBloc>();
-                        localBloc.add(CartServiceItemClearEvent());
+                        cartServiceItemEditBloc
+                            .add(CartServiceItemClearEvent());
 
                         final clonedOption = opt.clone()..numOfOption = 1;
                         final selectedOptions = [clonedOption];
+
                         final numOfOptions = <String, int>{opt.id: 1};
+
                         final techOfOptions = <String,
                             Map<int, List<ExpertiseTechnicianDistanceEntity>>>{
                           opt.id: {
                             0: List<ExpertiseTechnicianDistanceEntity>.from(
-                                opt.technicians ?? const [])
-                          }
+                              opt.technicians ?? const [],
+                            ),
+                          },
                         };
 
                         final hourOfOptions = <String, Map<int, int>>{};
@@ -365,7 +371,7 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                         }
                         multiTimesOfOptions[opt.id] = _isBookingNow(opt);
 
-                        localBloc.add(OnCartItemEditEvent(
+                        cartServiceItemEditBloc.add(OnCartItemEditEvent(
                           selectedOptions: selectedOptions,
                           numOfOptions: numOfOptions,
                           hourOfOptions: hourOfOptions,
@@ -375,13 +381,13 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                           techOfOptions: techOfOptions,
                         ));
 
-                        localBloc.add(OnInitializeEvent(
+                        cartServiceItemEditBloc.add(OnInitializeEvent(
                           packageServiceId: tempItem.id,
                           currentLat: currentLat,
                           currentLon: currentLon,
                         ));
 
-                        localBloc.add(ResolveLocationEvent(
+                        cartServiceItemEditBloc.add(ResolveLocationEvent(
                           currentLat: currentLat,
                           currentLon: currentLon,
                         ));
@@ -390,29 +396,33 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                             await (CartServiceItemSelectTechnicianDialogV2(
                           cartEntity: entity,
                           entity: tempItem,
-                          bloc: localBloc,
+                          bloc: cartServiceItemEditBloc,
                           flowMode: BookingFlowMode.purchase,
                         )..initialize(context: context))
                                 .show();
 
-                        if (ok == true) {
-                          final picked = localBloc.state.techOfOptions?[opt.id]
-                                  ?[0] ??
-                              const <ExpertiseTechnicianDistanceEntity>[];
-                          final newOpt = opt.clone()
-                            ..technicians = picked
-                            ..numOfOption = 1
-                            ..date = opt.date
-                            ..time = opt.time
-                            ..timeSurcharge = opt.timeSurcharge
-                            ..distanceSurcharge = 0;
+                        if (!mounted || ok != true) return;
+
+                        final picked = cartServiceItemEditBloc
+                                .state.techOfOptions?[opt.id]?[0] ??
+                            const <ExpertiseTechnicianDistanceEntity>[];
+
+                        final newOpt = opt.clone()
+                          ..technicians = picked
+                          ..numOfOption = 1
+                          ..date = opt.date
+                          ..time = opt.time
+                          ..timeSurcharge = opt.timeSurcharge
+                          ..distanceSurcharge = 0;
+
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
                           bloc.add(UpdateCartItemOptionAtIndexEvent(
                             cartId: entity.id,
                             itemId: cartItem.id,
                             optionIndex: optIdx,
                             option: newOpt,
                           ));
-                        }
+                        });
                       },
                       onEditTime: (optIdx, opt) async {
                         final tempOption = opt.clone();
@@ -440,6 +450,7 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                         final dialog = CartServiceItemSelectTimeDialogV2(
                           cartEntity: tempCart,
                           entity: tempItem,
+                          bloc: cartServiceItemEditBloc,
                           flowMode: BookingFlowMode.purchase,
                           editTimeOnly: true,
                         )

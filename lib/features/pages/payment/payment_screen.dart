@@ -15,6 +15,7 @@ import 'package:glasses/features/pages/payment/widgets/payment_package_item_list
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
@@ -42,11 +43,12 @@ class _PaymentScreenState extends State<PaymentScreen>
         PaymentDepositDialogDelegate {
   late PaymentBloc _bloc;
   late CartBloc _cartBloc;
-
+  late CartServiceItemEditBloc _cartServiceItemEditBloc;
   @override
   void initState() {
     _bloc = featureLocator.get<PaymentBloc>();
     _cartBloc = featureLocator.get<CartBloc>();
+    _cartServiceItemEditBloc = featureLocator.get<CartServiceItemEditBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialPaymentEvent(
@@ -71,7 +73,7 @@ class _PaymentScreenState extends State<PaymentScreen>
                 runSpacing: UISizes.square.r16,
                 children: [
                   PaymentAddressWidget(bloc: _bloc),
-                  PaymentPackageItemList(bloc: _bloc),
+                  PaymentPackageItemList(bloc: _bloc, cartServiceItemEditBloc: _cartServiceItemEditBloc,),
                   PaymentDetailMethodWidget(bloc: _bloc),
                   const PaymentDetailPriceWidget(),
                   const PaymentNoteWidget(),

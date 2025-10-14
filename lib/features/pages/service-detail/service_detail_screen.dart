@@ -23,6 +23,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
@@ -55,12 +56,14 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
   late ServiceDetailBloc _bloc;
   late CartBloc _cartBloc;
   late StorageRepository _storage;
+  late CartServiceItemEditBloc _cartServiceItemEditBloc;
 
   @override
   void initState() {
     _bloc = featureLocator.get<ServiceDetailBloc>();
     _cartBloc = featureLocator.get<CartBloc>();
     _storage = dataLocator.get<StorageRepository>();
+    _cartServiceItemEditBloc = featureLocator.get<CartServiceItemEditBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(FetchServiceDetailEvent(id: widget.id));
@@ -241,6 +244,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
     List<PackageServiceEntity> entities, {
     required BookingFlowMode flowMode,
   }) async {
+    _cartServiceItemEditBloc.add(CartServiceItemClearEvent());
     for (int idx = 0; idx < entities.length; idx++) {
       final CartItemEntity entity = entities[idx];
       final bool isLastItem = idx == entities.length - 1;
@@ -249,6 +253,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
         entity: entity,
         limitToOne: true,
         allowQuantityAdjust: true,
+        bloc: _cartServiceItemEditBloc,
       )
         ..initialize(context: context)
         ..delegate = this;
@@ -273,6 +278,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
         cartEntity: tempCart,
         entity: entity,
         flowMode: flowMode,
+        bloc: _cartServiceItemEditBloc,
         onAddToCart: flowMode == BookingFlowMode.addToCart && isLastItem
             ? () async {
                 if (!mounted) return;

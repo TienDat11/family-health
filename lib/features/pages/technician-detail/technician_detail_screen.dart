@@ -18,6 +18,7 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
@@ -41,12 +42,14 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
   late TechnicianDetailBloc _bloc;
   late CartBloc _cartBloc;
   late StorageRepository _storage;
+  late CartServiceItemEditBloc _cartServiceItemEditBloc;
 
   @override
   void initState() {
     _bloc = featureLocator.get<TechnicianDetailBloc>();
     _cartBloc = featureLocator.get<CartBloc>();
     _storage = dataLocator.get<StorageRepository>();
+    _cartServiceItemEditBloc = featureLocator.get<CartServiceItemEditBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialStaffDetailEvent(id: widget.expertiseId));
@@ -206,10 +209,11 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
   }
 
   Future<void> onEditPackages(
-    ServiceEntity cartEntity,
-    List<PackageServiceEntity> entities,
-    ExpertiseTechnicianDistanceEntity? picked,
-  ) async {
+      ServiceEntity cartEntity,
+      List<PackageServiceEntity> entities,
+      ExpertiseTechnicianDistanceEntity? picked,
+      ) async {
+    _cartServiceItemEditBloc.add(CartServiceItemClearEvent());
     for (CartItemEntity entity in entities) {
       if (!mounted) return;
 
@@ -217,6 +221,7 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
         entity: entity,
         limitToOne: true,
         allowQuantityAdjust: false,
+        bloc: _cartServiceItemEditBloc,
       )
         ..initialize(context: context)
         ..delegate = this;
@@ -244,6 +249,7 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
           usageTime: cartEntity.usageTime,
         ),
         entity: entity,
+        bloc: _cartServiceItemEditBloc,
         flowMode: BookingFlowMode.purchase,
       )
         ..initialize(context: context)
@@ -266,8 +272,7 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
   }) {
     if (selectedOptions.isEmpty) return;
     final one = selectedOptions.first;
-    final qty = numOfOptions[one.id] ?? 0;
-    if (qty <= 0) return;
+    const qty = 1;
     one.uuid = const Uuid().v4();
     one.numOfOption = qty;
     entity.selectedOptions = [one];

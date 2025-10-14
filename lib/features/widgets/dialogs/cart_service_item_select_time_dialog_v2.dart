@@ -8,7 +8,7 @@ mixin CartServiceItemTimeDialogV2Delegate {
 }
 
 class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
-  late final CartServiceItemEditBloc _bloc;
+  final CartServiceItemEditBloc _bloc;
   late final PaymentBloc _paymentBloc;
   final double? initialLat;
   final double? initialLon;
@@ -25,13 +25,13 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     required this.cartEntity,
     required this.entity,
     required this.flowMode,
+    required CartServiceItemEditBloc bloc,
     this.initialLat,
     this.initialLon,
     this.editTimeOnly = false,
     this.onAddToCart,
     this.onPurchaseNavigate,
-  }) {
-    _bloc = featureLocator.get<CartServiceItemEditBloc>();
+  }) : _bloc = bloc {
     _paymentBloc = featureLocator.get<PaymentBloc>();
 
     final Map<String, int> numOfOptions = {};
@@ -45,7 +45,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
         final h = int.tryParse(parts.elementAt(0)) ?? 0;
         final m = int.tryParse(parts.elementAt(1)) ?? 0;
         final scheduled =
-            DateTime(opt.date!.year, opt.date!.month, opt.date!.day, h, m);
+        DateTime(opt.date!.year, opt.date!.month, opt.date!.day, h, m);
         final now = DateTime.now();
         final sameDay = scheduled.year == now.year &&
             scheduled.month == now.month &&
@@ -61,7 +61,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     for (final opt in entity.selectedOptions) {
       final cloned = opt.clone();
       numOfOptions[cloned.id] =
-          cloned.numOfOption == 0 ? 1 : cloned.numOfOption;
+      cloned.numOfOption == 0 ? 1 : cloned.numOfOption;
       final idx = options.indexWhere((e) => e.id == cloned.id);
       if (idx != -1) {
         options[idx].numOfOption += 1;
@@ -75,7 +75,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
     final Map<String, Map<int, int>> minuteOfOptions = {};
     final Map<String, Map<int, DateTime>> dateOfOptions = {};
     final Map<String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>
-        techOfOptions = {};
+    techOfOptions = {};
 
     for (final opt in entity.selectedOptions) {
       final id = opt.id;
@@ -99,13 +99,12 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       final techMap = <int, List<ExpertiseTechnicianDistanceEntity>>{};
       if ((opt.technicians ?? []).isNotEmpty) {
         techMap[0] =
-            List<ExpertiseTechnicianDistanceEntity>.from(opt.technicians!);
+        List<ExpertiseTechnicianDistanceEntity>.from(opt.technicians!);
       }
       techOfOptions[id] = techMap;
     }
 
     _bloc
-      ..add(CartServiceItemClearEvent())
       ..add(
         OnCartItemEditEvent(
           selectedOptions: options,
@@ -130,9 +129,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
 
   void _handleDismiss() {
     if (_didFinalize) return;
-    _bloc.add(CartServiceItemClearEvent());
   }
-
   @override
   Widget headerBuilder(BuildContext context) {
     return Column(

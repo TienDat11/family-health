@@ -71,7 +71,6 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
           ),
           GestureDetector(
             onTap: () {
-              bloc.add(CartServiceItemClearEvent());
               context.router.popForced(false);
             },
             child: SvgPicture.asset(UISvgs.closeSvg),
@@ -95,7 +94,6 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
             ),
             GestureDetector(
               onTap: () {
-                bloc.add(CartServiceItemClearEvent());
                 context.router.popForced(false);
               },
               child: SvgPicture.asset(UISvgs.closeSvg),

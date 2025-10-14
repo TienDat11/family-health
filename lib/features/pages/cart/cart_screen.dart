@@ -11,6 +11,7 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/carts/carts.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
@@ -29,12 +30,15 @@ class _CartScreenState extends State<CartScreen>
         CartBottomBarInterface,
         UICartPackageItemInterface,
         CartServiceItemSelectPackageDialogDelegate,
-        CartServiceItemTimeDialogDelegate {
+        CartServiceItemTimeDialogV2Delegate {
   late CartBloc _bloc;
+  late CartServiceItemEditBloc _cartServiceItemEditBloc;
+
   @override
   void initState() {
     super.initState();
     _bloc = featureLocator.get<CartBloc>();
+    _cartServiceItemEditBloc = featureLocator.get<CartServiceItemEditBloc>();
   }
 
   @override
@@ -172,6 +176,9 @@ class _CartScreenState extends State<CartScreen>
 
   @override
   void onOptionEditPressed(CartEntity cartEntity, CartItemEntity entity) async {
+    // NOTE: CartServiceItemQuickEditDialog was not provided.
+    // Assuming it also needs the CartServiceItemEditBloc.
+    // Please pass `bloc: _cartServiceItemEditBloc` to it.
     final dlg = CartServiceItemQuickEditDialog(
       cartEntity: cartEntity,
       entity: entity,
@@ -185,19 +192,24 @@ class _CartScreenState extends State<CartScreen>
 
   @override
   void onEditPressed(CartEntity cartEntity, CartItemEntity entity) async {
-    final cartPackages = CartServiceItemSelectPackageDialog(entity: entity)
-      ..initialize(context: context)
-      ..delegate = this;
-
-    final cartTimes = CartServiceItemSelectTimeDialog(
-      cartEntity: cartEntity,
+    _cartServiceItemEditBloc.add(CartServiceItemClearEvent());
+    final cartPackages = CartServiceItemSelectPackageDialog(
       entity: entity,
+      bloc: _cartServiceItemEditBloc,
     )
       ..initialize(context: context)
       ..delegate = this;
 
     final result = await cartPackages.show();
     if (result) {
+      final cartTimes = CartServiceItemSelectTimeDialogV2(
+        cartEntity: cartEntity,
+        entity: entity,
+        bloc: _cartServiceItemEditBloc,
+        flowMode: BookingFlowMode.purchase, // Or another appropriate mode
+      )
+        ..initialize(context: context)
+        ..delegate = this;
       await cartTimes.show();
     }
   }
@@ -217,7 +229,7 @@ class _CartScreenState extends State<CartScreen>
   }
 
   @override
-  void onTimeDialogConfirm({
+  void onTimeDialogV2Confirm({
     required CartItemEntity entity,
     required List<CartItemOptionEntity> options,
   }) {

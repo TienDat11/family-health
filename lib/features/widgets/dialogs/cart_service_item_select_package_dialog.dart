@@ -14,16 +14,15 @@ mixin CartServiceItemSelectPackageDialogDelegate {
 }
 
 class CartServiceItemSelectPackageDialog extends BaseDialog {
-  late CartServiceItemEditBloc _bloc;
+  final CartServiceItemEditBloc _bloc;
   late CartServiceItemSelectPackageDialogDelegate? delegate;
 
   CartServiceItemSelectPackageDialog({
     required this.entity,
+    required CartServiceItemEditBloc bloc,
     this.limitToOne = false,
     this.allowQuantityAdjust = true,
-  }) {
-    _bloc = featureLocator.get<CartServiceItemEditBloc>();
-    _bloc.add(CartServiceItemClearEvent());
+  }) : _bloc = bloc {
     _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
   }
 
@@ -57,7 +56,6 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
             ),
             GestureDetector(
               onTap: () {
-                _bloc.add(CartServiceItemClearEvent());
                 context.router.popForced(false);
               },
               child: SvgPicture.asset(UISvgs.closeSvg),
@@ -84,6 +82,7 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
               padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
               child: BlocSelector<CartServiceItemEditBloc,
                   CartServiceItemEditState, List<CartItemOptionEntity>?>(
+                bloc: _bloc,
                 selector: (state) => state.selectedOptions,
                 builder: (ctx, selectedOptions) {
                   final packageServiceEntity = ctx.select<
@@ -109,6 +108,7 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
                       : 1;
 
                   return UsingServiceOptionsWidget(
+                    bloc: _bloc,
                     limitToOne: limitToOne,
                     allowQuantityAdjust: allowQuantityAdjust,
                     maxQuantity: maxQuantity,
@@ -271,6 +271,7 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
 }
 
 class UsingServiceOptionsWidget extends StatelessWidget {
+  final CartServiceItemEditBloc bloc;
   final PackageServiceEntity? packageServiceEntity;
   final CartItemEntity entity;
   final List<CartItemOptionEntity> selectedOptions;
@@ -285,6 +286,7 @@ class UsingServiceOptionsWidget extends StatelessWidget {
 
   const UsingServiceOptionsWidget({
     super.key,
+    required this.bloc,
     this.packageServiceEntity,
     required this.entity,
     this.selectedOptions = const [],
@@ -300,62 +302,68 @@ class UsingServiceOptionsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isInitialLoading = context
-        .select<CartServiceItemEditBloc, bool>((b) => b.state.isInitialLoading);
-    final numOfOptions =
-        context.select<CartServiceItemEditBloc, Map<String, int>?>(
-            (b) => b.state.numOfOptions);
-
-    return Wrap(
-      runSpacing: UISizes.square.r12,
-      children: [
-        UIText(
-          title: context.serviceUsedTime,
-          titleSize: UISizes.font.sp14,
-          fontWeight: FontWeight.w600,
-          titleColor: UIColors.text,
-        ),
-        Visibility(
-          visible: !isInitialLoading,
-          replacement: ListView.separated(
-            shrinkWrap: true,
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (_, idx) => LoadingSkeleton(
-                height: UISizes.height.h80,
-                width: double.maxFinite,
-                borderRadius: UISizes.square.r8),
-            separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h16),
-            itemCount: 3,
-          ),
-          child: ListView.separated(
-            shrinkWrap: true,
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (_, idx) {
-              final option = packageServiceEntity!.options.elementAt(idx);
-              final raw = numOfOptions?[option.id] ?? 0;
-              final v = raw;
-              return UsedTimeServiceItem(
-                limitToOne: limitToOne,
-                allowQuantityAdjust: allowQuantityAdjust,
-                isSelected: selectedOptions.any((e) => e.id == option.id),
-                entity: option,
-                onSelected: onSelected,
-                onUnselected: onUnselected,
-                numOfOption: v,
-                onDecrease: onDecrease,
-                onIncrease: onIncrease,
-                maxQuantity: Constants.kQuantity,
-              );
-            },
-            separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h16),
-            itemCount: packageServiceEntity?.options.length ?? 0,
-          ),
-        ),
-        SizedBox(height: UISizes.height.h16),
-        Divider(color: UIColors.enableBorder, height: UISizes.height.h1),
-      ],
+    return BlocProvider.value(
+      value: bloc,
+      child: Builder(builder: (context) {
+        final isInitialLoading = context.select<CartServiceItemEditBloc, bool>(
+            (b) => b.state.isInitialLoading);
+        final numOfOptions =
+            context.select<CartServiceItemEditBloc, Map<String, int>?>(
+                (b) => b.state.numOfOptions);
+        return Wrap(
+          runSpacing: UISizes.square.r12,
+          children: [
+            UIText(
+              title: context.serviceUsedTime,
+              titleSize: UISizes.font.sp14,
+              fontWeight: FontWeight.w600,
+              titleColor: UIColors.text,
+            ),
+            Visibility(
+              visible: !isInitialLoading,
+              replacement: ListView.separated(
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (_, idx) => LoadingSkeleton(
+                    height: UISizes.height.h80,
+                    width: double.maxFinite,
+                    borderRadius: UISizes.square.r8),
+                separatorBuilder: (_, __) =>
+                    SizedBox(height: UISizes.height.h16),
+                itemCount: 3,
+              ),
+              child: ListView.separated(
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (_, idx) {
+                  final option = packageServiceEntity!.options.elementAt(idx);
+                  final raw = numOfOptions?[option.id] ?? 0;
+                  final v = raw;
+                  return UsedTimeServiceItem(
+                    limitToOne: limitToOne,
+                    allowQuantityAdjust: allowQuantityAdjust,
+                    isSelected: selectedOptions.any((e) => e.id == option.id),
+                    entity: option,
+                    onSelected: onSelected,
+                    onUnselected: onUnselected,
+                    numOfOption: v,
+                    onDecrease: onDecrease,
+                    onIncrease: onIncrease,
+                    maxQuantity: Constants.kQuantity,
+                  );
+                },
+                separatorBuilder: (_, __) =>
+                    SizedBox(height: UISizes.height.h16),
+                itemCount: packageServiceEntity?.options.length ?? 0,
+              ),
+            ),
+            SizedBox(height: UISizes.height.h16),
+            Divider(color: UIColors.enableBorder, height: UISizes.height.h1),
+          ],
+        );
+      }),
     );
   }
 }
