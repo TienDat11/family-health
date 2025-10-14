@@ -925,6 +925,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "technicalProblem":
             MessageLookupByLibrary.simpleMessage("Vấn đề kỹ thuật"),
         "technician": MessageLookupByLibrary.simpleMessage("技術者"),
+        "technicianBusyMessage": MessageLookupByLibrary.simpleMessage(
+            "KTV bạn chọn hiện đang bận. Vui lòng chọn lại KTV."),
         "technicianDetails": MessageLookupByLibrary.simpleMessage("技術者の詳細"),
         "technicianImplemented":
             MessageLookupByLibrary.simpleMessage("Kỹ thuật viên thực hiện"),

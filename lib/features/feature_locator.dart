@@ -336,7 +336,13 @@ void setupFeatureLocator() {
   );
 
   featureLocator.registerFactory<OrderDetailBloc>(
-    () => OrderDetailBloc(fetchOrderDetail: domainLocator()),
+    () => OrderDetailBloc(
+      fetchOrderDetail: domainLocator(),
+      fetchTechniciansWithDistance: domainLocator(),
+      fetchPackageDetail: domainLocator(),
+      updateAddress: domainLocator(),
+      forwardGeocodeAddress: domainLocator(),
+    ),
   );
 
   featureLocator.registerFactory<VoucherListBloc>(

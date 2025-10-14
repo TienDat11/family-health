@@ -23,6 +23,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/dialogs/order_journey_dialog.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/shared/utils/toast_utils.dart';
 
 mixin OrderDetailScreenInterface {
   void onViewOrderJourney();
@@ -95,6 +96,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
                     onTakeReviewPressed: () {
                       context.router.push(ReviewRoute(orderId: widget.id));
                     },
+                                  onReOrderPressed: _onReorderPressed,
                   );
                 },
               ),
@@ -113,6 +115,62 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
 
   void onComplainPressed() {
     context.router.push(ComplainRoute(orderId: widget.id));
+  }
+
+  void _onReorderPressed() {
+    if (_bloc.state.isReorderLoading) return;
+    _bloc.add(
+      ReorderOrderDetailEvent(
+        onSuccess: (carts) {
+          if (!mounted) return;
+          if (carts.isEmpty) {
+            ToastUtils.show(context, message: context.newOrdersError);
+            return;
+          }
+          final santized = _sanitizeCartsForReorder(carts);
+          context.router.push(PaymentRoute(entities: santized, address: _bloc.state.address));
+        },
+        onFailure: (_) {
+          if (!mounted) return;
+          ToastUtils.show(context, message: context.newOrdersError);
+        },
+      ),
+    );
+  }
+
+  List<CartEntity> _sanitizeCartsForReorder(List<CartEntity> carts) {
+    return carts.map((cart) {
+      final newItems = cart.items.map((item) {
+        final newOptions = item.selectedOptions.map((opt) {
+          final clone = opt.clone()
+            ..date = null
+            ..time = null
+            ..timeSurcharge = 0;
+          return clone;
+        }).toList();
+        return CartItemEntity(
+          id: item.id,
+          thumbnail: item.thumbnail,
+          title: item.title,
+          selectedOptions: newOptions,
+          price: item.price,
+          discount: item.discount,
+          numberUse: item.numberUse,
+          giveMore: item.giveMore,
+          isSelected: item.isSelected,
+        );
+      }).toList();
+
+      return CartEntity(
+        id: cart.id,
+        title: cart.title,
+        thumbnail: cart.thumbnail,
+        type: cart.type,
+        items: newItems,
+        surcharges: cart.surcharges,
+        usageTime: cart.usageTime,
+      );
+    }).toList();
   }
 
   @override

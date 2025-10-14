@@ -17,3 +17,10 @@ class RefreshOrderDetailEvent extends OrderDetailEvent {
     required this.id,
   });
 }
+
+class ReorderOrderDetailEvent extends OrderDetailEvent {
+  final void Function(List<CartEntity> entities)? onSuccess;
+  final void Function(Object error)? onFailure;
+
+  ReorderOrderDetailEvent({this.onSuccess, this.onFailure});
+}

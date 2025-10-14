@@ -70,8 +70,8 @@ class AddressParams {
       'ward': ward,
       'address': address,
       'isDefaultAddress': isDefaultAddress,
-      'latitude': latitude,      // FIX: add
-      'longitude': longitude,    // FIX: add
+      'latitude': latitude, // FIX: add
+      'longitude': longitude, // FIX: add
     };
   }
 

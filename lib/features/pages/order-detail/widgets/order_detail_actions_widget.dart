@@ -30,6 +30,27 @@ class OrderDetailActionsWidget extends StatelessWidget {
     final isInitialLoading = context.select<OrderDetailBloc, bool>(
       (b) => b.state.isInitialLoading,
     );
+    final isReorderLoading = context.select<OrderDetailBloc, bool>(
+      (b) => b.state.isReorderLoading,
+    );
+
+    Widget buildReorderChild() {
+      if (isReorderLoading) {
+        return SizedBox(
+          height: UISizes.height.h18,
+          width: UISizes.width.w18,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            valueColor: AlwaysStoppedAnimation<Color>(UIColors.white),
+          ),
+        );
+      }
+      return UIText(
+        title: context.reOrder,
+        titleColor: UIColors.white,
+        fontWeight: FontWeight.w500,
+      );
+    }
 
     if (isInitialLoading) {
       return const SizedBox.shrink();
@@ -88,14 +109,11 @@ class OrderDetailActionsWidget extends StatelessWidget {
               ),
               padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
               child: UIFullFillButton(
-                onPressed: () {},
+                onPressed: onReOrderPressed,
+                isEnabled: onReOrderPressed != null && !isReorderLoading,
                 isFullWidth: true,
                 backgroundColor: UIColors.primary,
-                child: UIText(
-                  title: "Đặt lại",
-                  titleColor: UIColors.white,
-                  fontWeight: FontWeight.w500,
-                ),
+                child: buildReorderChild(),
               ),
             )
           ],
@@ -135,13 +153,10 @@ class OrderDetailActionsWidget extends StatelessWidget {
                 Flexible(
                   child: UIFullFillButton(
                     onPressed: onReOrderPressed,
+                    isEnabled: onReOrderPressed != null && !isReorderLoading,
                     isFullWidth: true,
                     backgroundColor: UIColors.primary,
-                    child: UIText(
-                      title: "Đặt lại",
-                      titleColor: UIColors.white,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    child: buildReorderChild(),
                   ),
                 ),
               ],

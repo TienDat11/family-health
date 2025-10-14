@@ -669,6 +669,7 @@
   "technicianImplemented": "Kỹ thuật viên thực hiện",
   "pleaseEnterTheTechnician": "Vui lòng nhập Kỹ Thuật Viên",
   "technicianTooFarMessage": "KTV bạn chọn hiện đang ở xa vị trí của bạn. Vui lòng chọn lại KTV.",
+  "technicianBusyMessage": "KTV bạn chọn hiện đang bận. Vui lòng chọn lại KTV.",
   "addAddress": "Thêm địa chỉ",
   "enterAddressInstruction": "Nhập địa chỉ nơi bạn muốn KTV đến chăm sóc.\nSau khi lưu, bạn có thể tiếp tục đặt ngay.",
   "technicianPendingOrdersBanner": "Bạn đang có *{count} đơn hàng* đang chờ!",

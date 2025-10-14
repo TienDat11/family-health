@@ -933,6 +933,7 @@ extension AppTexts on BuildContext {
   String get technicianImplemented => S.of(this).technicianImplemented;
   String get pleaseEnterTheTechnician => S.of(this).pleaseEnterTheTechnician;
   String get technicianTooFarMessage => S.of(this).technicianTooFarMessage;
+  String get technicianBusyMessage => S.of(this).technicianBusyMessage;
   String get selectTechnicianAgain => S.of(this).selectTechnicianAgain;
   String get addAddress => S.of(this).addAddress;
   String get enterAddressInstruction => S.of(this).enterAddressInstruction;

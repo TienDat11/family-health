@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/features/app_router.gr.dart';
@@ -22,10 +23,12 @@ import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 @RoutePage()
 class PaymentScreen extends StatefulWidget {
   final List<CartEntity>? entities;
+  final AddressEntity? address;
 
   const PaymentScreen({
     super.key,
     this.entities,
+    this.address,
   });
 
   @override
@@ -46,7 +49,8 @@ class _PaymentScreenState extends State<PaymentScreen>
     _cartBloc = featureLocator.get<CartBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(InitialPaymentEvent(cartEntities: widget.entities));
+      _bloc.add(InitialPaymentEvent(
+          cartEntities: widget.entities, address: widget.address));
     });
   }
 

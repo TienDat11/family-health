@@ -7,6 +7,8 @@ class OrderDetailState extends BaseBlocState {
   final int promotionPrice;
   final int surchargePrice;
   final int depositPrice;
+  final bool isReorderLoading;
+  final List<CartEntity> reorderCartEntities;
 
   OrderDetailState({
     super.isInitialLoading,
@@ -18,6 +20,8 @@ class OrderDetailState extends BaseBlocState {
     this.promotionPrice = 0,
     this.surchargePrice = 0,
     this.depositPrice = 0,
+    this.isReorderLoading = false,
+    this.reorderCartEntities = const [],
   });
 
   factory OrderDetailState.initialize() {
@@ -34,6 +38,8 @@ class OrderDetailState extends BaseBlocState {
     int? promotionPrice,
     int? surchargePrice,
     int? depositPrice,
+    bool? isReorderLoading,
+    List<CartEntity>? reorderCartEntities,
   }) {
     return OrderDetailState(
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
@@ -45,6 +51,8 @@ class OrderDetailState extends BaseBlocState {
       promotionPrice: promotionPrice ?? this.promotionPrice,
       surchargePrice: surchargePrice ?? this.surchargePrice,
       depositPrice: depositPrice ?? this.depositPrice,
+      isReorderLoading: isReorderLoading ?? this.isReorderLoading,
+      reorderCartEntities: reorderCartEntities ?? this.reorderCartEntities,
     );
   }
 }
