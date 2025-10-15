@@ -106,7 +106,7 @@ class _OrderScreenState extends State<OrderScreen>
     String description,
   ) {
     _bloc.add(CancelOrderStatusEvent(
-      orderId: entity.id,
+      order: entity,
       reason: reason,
       description: description,
       onFailure: () {

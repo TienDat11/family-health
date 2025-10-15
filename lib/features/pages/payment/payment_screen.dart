@@ -18,6 +18,7 @@ import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 import 'package:glasses/shared/utils/toast_utils.dart';
 import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
 
@@ -44,6 +45,7 @@ class _PaymentScreenState extends State<PaymentScreen>
   late PaymentBloc _bloc;
   late CartBloc _cartBloc;
   late CartServiceItemEditBloc _cartServiceItemEditBloc;
+
   @override
   void initState() {
     _bloc = featureLocator.get<PaymentBloc>();
@@ -73,7 +75,10 @@ class _PaymentScreenState extends State<PaymentScreen>
                 runSpacing: UISizes.square.r16,
                 children: [
                   PaymentAddressWidget(bloc: _bloc),
-                  PaymentPackageItemList(bloc: _bloc, cartServiceItemEditBloc: _cartServiceItemEditBloc,),
+                  PaymentPackageItemList(
+                    bloc: _bloc,
+                    cartServiceItemEditBloc: _cartServiceItemEditBloc,
+                  ),
                   PaymentDetailMethodWidget(bloc: _bloc),
                   const PaymentDetailPriceWidget(),
                   const PaymentNoteWidget(),
@@ -115,25 +120,24 @@ class _PaymentScreenState extends State<PaymentScreen>
 
   @override
   void onClosePressed() {
-    PaymentMethod paymentType = _bloc.state.paymentMethod ?? PaymentMethod.cash;
-
+    final paymentType = _bloc.state.paymentMethod ?? PaymentMethod.cash;
+    final total = _bloc.state.totalPrice;
+    LogUtils.d('[UI] Checkout clicked: method=$paymentType total=$total');
     _bloc.add(CheckoutPaymentEvent(
       onSuccess: (entity) {
+        LogUtils.d('[UI] Checkout success: orderId=${entity.id}');
         if (paymentType == PaymentMethod.credit) {
-          context.router.replaceAll([
+          context.router.root.replaceAll([
             PayForOrderRoute(
               entity: entity,
               method: _bloc.state.paymentMethod ?? PaymentMethod.cash,
             )
           ]);
-        } else if (paymentType == PaymentMethod.cash) {
-          context.router.replaceAll([
-            PaymentSuccessRoute(
-              entity: entity,
-            )
+        } else {
+          context.router.root.replaceAll([
+            PaymentSuccessRoute(entity: entity),
           ]);
         }
-
         ToastUtils.showSuccess(
           context,
           message:
@@ -141,6 +145,7 @@ class _PaymentScreenState extends State<PaymentScreen>
         );
       },
       onFailure: () {
+        LogUtils.e('[UI] Checkout failed');
         ToastUtils.show(
           context,
           message:

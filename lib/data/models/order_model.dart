@@ -34,6 +34,7 @@ class OrderModel with _$OrderModel {
     required int? numberTurnPrize,
     @JsonKey(name: 'clientId') required UserModelOrId? client,
     @JsonKey(name: 'addressId') AddressModelOrId? address,
+    @JsonKey(name: 'technicianIds') List<String>? technicians,
     required bool isCashPayment,
     required bool isPayment,
     required bool? isApprovalPayment,
@@ -59,7 +60,41 @@ class OrderModel with _$OrderModel {
 }
 
 extension OrderModelExtension on OrderModel {
+  List<String> _collectTechIdsFallback() {
+    final set = <String>{};
+    for (final p in orderPackages ?? const []) {
+      for (final s in p.orderServices ?? const []) {
+        for (final t in s.listOrderServiceType) {
+          for (final ot in t.orderTechnicians ?? const []) {
+            final tid = ot.technician?.id ?? ot.technicianId ?? '';
+            if (tid.isNotEmpty) set.add(tid);
+          }
+        }
+      }
+    }
+
+    for (final mc in orderMonthCombos ?? const []) {
+      for (final cp in mc.orderComboPackages) {
+        for (final s in cp.orderServices ?? const []) {
+          for (final t in s.listOrderServiceType) {
+            for (final ot in t.orderTechnicians ?? const []) {
+              final tid = ot.technician?.id ?? ot.technicianId ?? '';
+              if (tid.isNotEmpty) set.add(tid);
+            }
+          }
+        }
+      }
+    }
+
+    return set.toList();
+  }
+
+  List<String> get _techIds => (technicians != null && technicians!.isNotEmpty)
+      ? technicians!
+      : _collectTechIdsFallback();
+
   OrderEntity toListEntity() {
+    // COMBO
     if (orderMonthCombos != null && orderMonthCombos!.isNotEmpty) {
       final OrderMonthComboModel comboModel = orderMonthCombos!.first;
       final OrderComboPackageModel? comboPackageModel =
@@ -87,9 +122,11 @@ extension OrderModelExtension on OrderModel {
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
         client: client?.model,
+        technicianIds: _techIds,
       );
     }
 
+    // PACKAGE
     if (orderPackages != null && orderPackages!.isNotEmpty) {
       final OrderPackageModel orderPackageModel = orderPackages!.first;
       return OrderEntity.package(
@@ -138,9 +175,11 @@ extension OrderModelExtension on OrderModel {
           );
         }).toList(),
         client: client?.model,
+        technicianIds: _techIds,
       );
     }
 
+    // FALLBACK
     return OrderEntity.package(
       id: id,
       orderCode: Constants.kEmpty,
@@ -152,8 +191,9 @@ extension OrderModelExtension on OrderModel {
       isCashPayment: false,
       isPayment: false,
       status: OrderStatus.cancelled,
-      services: [],
+      services: const [],
       cancelReason: "",
+      technicianIds: _techIds, // NEW
     );
   }
 }

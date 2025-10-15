@@ -164,23 +164,24 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
   }
 
   FutureOr<void> _onCancelOrder(
-    CancelOrderStatusEvent event,
-    Emitter<OrderState> emit,
-  ) async {
+      CancelOrderStatusEvent event,
+      Emitter<OrderState> emit,
+      ) async {
     try {
-      final s = Set<String>.from(state.cancellingOrderIds)..add(event.orderId);
+      final oid = event.order.id;
+
+      final s = Set<String>.from(state.cancellingOrderIds)..add(oid);
       emit(state.copyWith(cancellingOrderIds: s));
 
-      cancelOrder.setParams(
-        orderId: event.orderId,
+      cancelOrder.setFromOrder(
+        order: event.order,
         reason: event.reason,
         description: event.description,
       );
       await cancelOrder.exec();
 
-      final afterCancelling = Set<String>.from(s)..remove(event.orderId);
-      final cancelled = Set<String>.from(state.cancelledOrderIds)
-        ..add(event.orderId);
+      final afterCancelling = Set<String>.from(s)..remove(oid);
+      final cancelled = Set<String>.from(state.cancelledOrderIds)..add(oid);
 
       emit(state.copyWith(
         cancellingOrderIds: afterCancelling,
@@ -189,7 +190,7 @@ class OrderBloc extends BaseBloc<OrderEvent, OrderState> {
       event.onSuccess?.call();
     } catch (e) {
       final s3 = Set<String>.from(state.cancellingOrderIds)
-        ..remove(event.orderId);
+        ..remove(event.order.id);
       LogUtils.e(e.toString());
       event.onFailure?.call();
       emit(state.copyWith(cancellingOrderIds: s3));

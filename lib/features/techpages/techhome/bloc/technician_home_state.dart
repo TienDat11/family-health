@@ -3,7 +3,7 @@ part of 'technician_home_bloc.dart';
 class TechnicianHomeState extends BaseBlocState {
   final UserModel? profile;
   final AccumulateEntity? accumulate;
-  final List<TechnicianOrderEntity> orders;
+  final List<TechnicianOrderEntity?> orders;
   final bool isReceiveTourOn;
   final bool isReceiveTourUpdating;
   final String? toast;
@@ -34,7 +34,7 @@ class TechnicianHomeState extends BaseBlocState {
     bool? isLoading,
     UserModel? profile,
     AccumulateEntity? accumulate,
-    List<TechnicianOrderEntity>? orders,
+    List<TechnicianOrderEntity?>? orders,
     bool? isReceiveTourOn,
     bool? isReceiveTourUpdating,
     String? toast,

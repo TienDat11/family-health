@@ -119,7 +119,7 @@ void setupFeatureLocator() {
 
   featureLocator.registerCachedFactory<TechnicianHomeBloc>(
     () => TechnicianHomeBloc(
-      fetchOrders: domainLocator(),
+      fetchOrdersPaged: domainLocator(),
       fetchProfile: domainLocator(),
       fetchReferralCode: domainLocator(),
       toggleReceiveTour: domainLocator(),
@@ -319,7 +319,7 @@ void setupFeatureLocator() {
     () => TechnicianOrderBloc(
       storage: dataLocator(),
       updateOrder: domainLocator(),
-      fetchOrders: domainLocator(),
+      fetchOrdersPaged: domainLocator(),
       cancelOrder: domainLocator(),
       confirmOrder: domainLocator(),
     ),

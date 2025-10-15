@@ -96,7 +96,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
                     onTakeReviewPressed: () {
                       context.router.push(ReviewRoute(orderId: widget.id));
                     },
-                                  onReOrderPressed: _onReorderPressed,
+                    onReOrderPressed: _onReorderPressed,
                   );
                 },
               ),
@@ -128,7 +128,8 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
             return;
           }
           final santized = _sanitizeCartsForReorder(carts);
-          context.router.push(PaymentRoute(entities: santized, address: _bloc.state.address));
+          context.router.push(
+              PaymentRoute(entities: santized, address: _bloc.state.address));
         },
         onFailure: (_) {
           if (!mounted) return;
@@ -204,7 +205,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
   void onCancelOrderRequest(
       OrderEntity entity, String reason, String description) {
     _orderBloc.add(CancelOrderStatusEvent(
-      orderId: entity.id,
+      order: entity,
       reason: reason,
       description: description,
       onFailure: () {},
