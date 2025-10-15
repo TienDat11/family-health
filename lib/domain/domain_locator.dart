@@ -753,4 +753,11 @@ void setupDomainLocator() {
   domainLocator.registerLazySingleton<ClearDeviceIdUseCase>(
     () => ClearDeviceIdUseCase(repository: dataLocator()),
   );
+
+  domainLocator.registerLazySingleton<FetchTechnicianOrdersPagedUseCase>(
+    () => FetchTechnicianOrdersPagedUseCase(repository: dataLocator()),
+  );
+  domainLocator.registerLazySingleton<FindTechnicianOrderByOrderIdUseCase>(
+    () => FindTechnicianOrderByOrderIdUseCase(repository: dataLocator()),
+  );
 }

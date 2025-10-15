@@ -329,4 +329,56 @@ class RealtimeNotificationService {
       }
     });
   }
+
+  Future<void> attachTechOrderIdToNotification({
+    required String technicianId,
+    required String orderId,
+    required String technicianOrderId,
+  }) async {
+    final ref = database.ref('notifications/$technicianId');
+    final snap = await ref.orderByChild('orderId').equalTo(orderId).get();
+    if (!snap.exists) return;
+    final tasks = <Future>[];
+    for (final c in snap.children) {
+      tasks.add(c.ref.update({'technicianOrderId': technicianOrderId}));
+    }
+    if (tasks.isNotEmpty) {
+      await Future.wait(tasks);
+    }
+  }
+
+  Future<void> cancelByClientForTech({
+    required String technicianId,
+    required String orderId,
+  }) async {
+    final ref = database.ref('notifications/$technicianId');
+    final snap = await ref.get();
+    if (!snap.exists) return;
+
+    final tasks = <Future>[];
+    for (final c in snap.children) {
+      final data = c.value as Map?;
+      final id = data?['orderId'] as String? ?? '';
+      if (id != orderId) continue;
+
+      final status = data?['status'] as String?;
+      if (status == 'CREATED') {
+        tasks.add(c.ref.remove());
+      } else {
+        tasks.add(c.ref.update({'status': 'CANCELLED'}));
+      }
+    }
+    if (tasks.isNotEmpty) {
+      await Future.wait(tasks);
+    }
+  }
+
+  Future<void> cancelByClientForMany({
+    required List<String> technicianIds,
+    required String orderId,
+  }) async {
+    if (technicianIds.isEmpty) return;
+    await Future.wait(technicianIds.map((t) =>
+        cancelByClientForTech(technicianId: t, orderId: orderId)));
+  }
 }

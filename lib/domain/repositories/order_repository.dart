@@ -18,10 +18,12 @@ abstract class OrderRepository {
   Future<OrderCreatedModel> createOrder(OrderParams params);
 
   // technicians
-  Future<ApiListResponse<TechnicianOrderModel>> getStatusTechnicianOrders({
+  Future<ApiListResponse<TechnicianOrderModel?>> getStatusTechnicianOrders({
     required String id,
     required OrderStatus status,
-    String? search
+    String? search,
+    required int offset,
+    required int limit,
   });
 
   Future<TechnicianOrderModel> getTechnicianOrderBy({required String id});

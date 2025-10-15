@@ -11,6 +11,7 @@ import 'package:glasses/data/responses/api_list_response.dart';
 import 'package:glasses/domain/entities/payment_details_confirm_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 class OrderRepositoryImpl extends OrderRepository {
@@ -77,32 +78,37 @@ class OrderRepositoryImpl extends OrderRepository {
   }
 
   @override
-  Future<ApiListResponse<TechnicianOrderModel>> getStatusTechnicianOrders({
+  Future<ApiListResponse<TechnicianOrderModel?>> getStatusTechnicianOrders({
     required String id,
     required OrderStatus status,
     String? search,
+    int offset = 0,
+    int limit = Constants.kSinglePackageLimit,
   }) async {
-    Map<String, dynamic> queryParameters = {};
-    queryParameters['technicianId'] = id;
-    if (status != OrderStatus.all) {
-      queryParameters['technicianStatus'] = status.value;
-    }
-    if (search != null && search.isNotEmpty) {
-      queryParameters['search'] = search;
-    }
+    final queryParameters = <String, dynamic>{
+      'technicianId': id,
+      if (status != OrderStatus.all) 'technicianStatus': status.value,
+      if (search != null && search.isNotEmpty) 'search': search,
+      'offset': offset,
+      'limit': limit,
+    };
 
-    LogUtils.d("msg: $queryParameters");
-    Response response = await client.get(
+    final response = await client.get(
       ApiEndpoints.technicianOrders,
       queryParameters: queryParameters,
     );
 
-    final responseResult = ApiListResponse.fromJson(
-      response.data,
-      (json) => TechnicianOrderModel.fromJson(json as Map<String, dynamic>),
+    final sanitized = sanitizeTechnicianOrdersPayload(response.data);
+
+    final temp = ApiListResponse.fromJson(
+      sanitized,
+          (json) => tryParseTechnicianOrderModel(json),
     );
-    _totalElements = responseResult.totalElements;
-    return responseResult;
+
+    final nonNullItems = temp.items.whereType<TechnicianOrderModel>().toList();
+    final fixed = temp.copyWith(items: nonNullItems);
+    _totalElements = fixed.totalElements;
+    return fixed;
   }
 
   @override

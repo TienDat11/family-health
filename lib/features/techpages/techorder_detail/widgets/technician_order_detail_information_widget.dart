@@ -166,16 +166,15 @@ class TechnicianOrderDetailInformationWidget extends StatelessWidget
           Visibility(
             visible: (entity.status != OrderStatus.cancelled &&
                 entity.status != OrderStatus.ordered),
-            child: Center(
-              child: UIFullFillButton(
-                onPressed: onUpdateOrderJourney,
-                backgroundColor: UIColors.primary,
-                child: UIText(
-                  title: context.updateOrderJourney,
-                  titleColor: UIColors.white,
-                  fontWeight: FontWeight.w500,
-                  titleSize: UISizes.font.sp13,
-                ),
+            child: GestureDetector(
+              onTap: onUpdateOrderJourney,
+              child: UIText(
+                title: context.viewOrderJourney,
+                titleColor: UIColors.yellow700,
+                fontWeight: FontWeight.w600,
+                titleSize: UISizes.font.sp14,
+                fontStyle: FontStyle.italic,
+                decoration: TextDecoration.underline,
               ),
             ),
           ),

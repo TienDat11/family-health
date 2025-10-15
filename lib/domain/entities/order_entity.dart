@@ -17,6 +17,10 @@ class OrderEntity {
   final UserModel? client;
   final CartType type;
   final DateTime orderDate;
+
+  // ĐỔI: từ String -> List<String>
+  final List<String> technicianIds;
+
   final bool isCashPayment;
   final bool isPayment;
   final int total;
@@ -41,6 +45,7 @@ class OrderEntity {
     required this.total,
     this.deposit,
     this.technicianAmount,
+    List<String>? technicianIds,
     this.address,
     this.client,
     this.voucher,
@@ -49,7 +54,8 @@ class OrderEntity {
     required this.combo,
     required this.comboPackage,
   })  : type = CartType.combo,
-        services = null;
+        services = null,
+        technicianIds = technicianIds ?? const [];
 
   OrderEntity.package({
     required this.id,
@@ -62,6 +68,7 @@ class OrderEntity {
     required this.total,
     this.deposit,
     this.technicianAmount,
+    List<String>? technicianIds,
     this.address,
     this.client,
     this.voucher,
@@ -70,7 +77,8 @@ class OrderEntity {
     required this.services,
   })  : type = CartType.package,
         combo = null,
-        comboPackage = null;
+        comboPackage = null,
+        technicianIds = technicianIds ?? const [];
 }
 
 String _pad2(int n) => n.toString().padLeft(2, '0');
@@ -185,17 +193,12 @@ dynamic _extractRawServeTime(OrderEntity e) {
   return null;
 }
 
-String _deriveServeTime(OrderEntity e) {
-  final raw = _extractRawServeTime(e);
-  final hhmm = _ensureHHmm(raw);
-  return hhmm;
-}
-
 extension OrderToTechnician on OrderEntity {
   TechnicianOrderEntity toTechnicianOrder() {
-    final String oid = id;
-    final String opcode = orderCode;
-    final String serveTimeRaw = _deriveServeTime(this);
+    final oid = id;
+    final opcode = orderCode;
+    final schedule = orderDate;
+    final serveTimeRaw = _deriveServeTime(this, schedule);
 
     if (type == CartType.combo) {
       return TechnicianOrderEntity.combo(
@@ -207,7 +210,7 @@ extension OrderToTechnician on OrderEntity {
         title: title,
         status: status,
         orderDate: orderDate,
-        schedule: orderDate,
+        schedule: schedule,
         serveTime: serveTimeRaw,
         isApprovalPayment: false,
         isPayment: isPayment,
@@ -230,7 +233,7 @@ extension OrderToTechnician on OrderEntity {
       title: title,
       status: status,
       orderDate: orderDate,
-      schedule: orderDate,
+      schedule: schedule,
       serveTime: serveTimeRaw,
       isCashPayment: isCashPayment,
       isApprovalPayment: false,
@@ -242,4 +245,14 @@ extension OrderToTechnician on OrderEntity {
       services: services,
     );
   }
+}
+
+String _two(int n) => n.toString().padLeft(2, '0');
+
+String _deriveServeTime(OrderEntity e, DateTime? schedule) {
+  if (schedule != null) {
+    return '${_two(schedule.hour)}:${_two(schedule.minute)}';
+  }
+  final raw = _extractRawServeTime(e);
+  return _ensureHHmm(raw);
 }

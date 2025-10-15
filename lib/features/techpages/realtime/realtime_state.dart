@@ -1,5 +1,3 @@
-// lib/features/techpages/realtime/realtime_state.dart
-
 part of 'realtime_bloc.dart';
 
 class RealtimeState extends BaseBlocState {

@@ -143,3 +143,57 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
     );
   }
 }
+
+typedef JsonMap = Map<String, dynamic>;
+
+List<dynamic> _extractItemsList(JsonMap root) {
+  for (final key in const ['content', 'items', 'data', 'results']) {
+    final v = root[key];
+    if (v is List) return v;
+  }
+  if (root['list'] is List) return root['list'] as List;
+  return const [];
+}
+
+dynamic sanitizeTechnicianOrdersPayload(dynamic payload) {
+  if (payload is List) {
+    final cleaned = payload.where((e) {
+      if (e is! JsonMap) return false;
+      final order = e['orderId'];
+      return order is JsonMap;
+    }).toList();
+    return cleaned;
+  }
+
+  if (payload is JsonMap) {
+    final items = _extractItemsList(payload);
+    if (items.isEmpty) return payload;
+
+    final cleaned = items.where((e) {
+      if (e is! JsonMap) return false;
+      final order = e['orderId'];
+      return order is JsonMap;
+    }).toList();
+
+    for (final key in const ['content', 'items', 'data', 'results', 'list']) {
+      if (payload[key] is List) {
+        payload = Map<String, dynamic>.from(payload)..[key] = cleaned;
+        break;
+      }
+    }
+    return payload;
+  }
+
+  return payload;
+}
+
+TechnicianOrderModel? tryParseTechnicianOrderModel(dynamic json) {
+  if (json is! JsonMap) return null;
+  final order = json['orderId'];
+  if (order is! JsonMap) return null;
+  try {
+    return TechnicianOrderModel.fromJson(json);
+  } catch (_) {
+    return null;
+  }
+}

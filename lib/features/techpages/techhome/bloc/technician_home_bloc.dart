@@ -7,8 +7,10 @@ import 'package:glasses/core/base_state.dart';
 import 'package:glasses/core/event_bus.dart';
 import 'package:glasses/data/models/fh_wallet_model.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/data/requests/technician_order_list_params.dart';
 import 'package:glasses/data/requests/technician_toggle_receive_tour_request.dart';
 import 'package:glasses/data/requests/update_location_technician_params.dart';
+import 'package:glasses/data/responses/technician_order_list_result.dart';
 import 'package:glasses/domain/entities/accumulate_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
@@ -19,6 +21,7 @@ import 'package:glasses/domain/usecases/profile_usecases.dart';
 import 'package:glasses/domain/usecases/technician_toggle_receive_tour_usecase.dart';
 import 'package:glasses/domain/usecases/update_location_technician_usecase.dart';
 import 'package:glasses/services/location_services.dart';
+import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 part 'technician_home_event.dart';
@@ -28,7 +31,7 @@ class TechnicianHomeBloc
     extends BaseBloc<TechnicianHomeEvent, TechnicianHomeState> {
   final EventBus _eventBus = EventBus();
   final ProfileGetUseCase fetchProfile;
-  final FetchTechnicianOrderListUseCase fetchOrders;
+  final FetchTechnicianOrdersPagedUseCase fetchOrdersPaged;
   final GetReferralCodeUseCase fetchReferralCode;
   final TechnicianToggleReceiveTourUseCase toggleReceiveTour;
   final UpdateLocationTechnicianUseCase updateLocation;
@@ -36,7 +39,7 @@ class TechnicianHomeBloc
 
   TechnicianHomeBloc({
     required this.fetchProfile,
-    required this.fetchOrders,
+    required this.fetchOrdersPaged,
     required this.fetchReferralCode,
     required this.toggleReceiveTour,
     required this.updateLocation,
@@ -65,12 +68,28 @@ class TechnicianHomeBloc
       }
 
       if (profile.id.isNotEmpty) {
-        fetchOrders.setId(profile.id);
         fetchReferralCode.setParams(profile.id);
         accumulate = await fetchReferralCode.exec();
       }
-      fetchOrders.setParams(OrderStatus.all);
-      final orders = await fetchOrders.exec();
+
+      List<TechnicianOrderEntity> orders = const [];
+      if (profile.id.isNotEmpty) {
+        final params = TechnicianOrderListParams(
+          technicianId: profile.id,
+          status: OrderStatus.ordered,
+          offset: 0,
+          limit: Constants.kSinglePackageLimit,
+          search: null,
+          anchor: null,
+          seenIds: const <String>{},
+          fillTarget: Constants.kSinglePackageLimit,
+          maxExtraLoops: 1,
+        );
+        fetchOrdersPaged.setParams(params);
+        final TechnicianOrderListResult res = await fetchOrdersPaged.exec();
+        orders = res.items;
+      }
+
       final serverOn = !(profile.isTechnicianOff);
 
       emit(state.copyWith(
@@ -101,9 +120,7 @@ class TechnicianHomeBloc
       final gate = await LocationServices().ensureReady();
       if (gate != LocationGateResult.granted) {
         await LocationServices().openLocationSettings();
-        emit(state.copyWith(
-          isReceiveTourUpdating: false,
-        ));
+        emit(state.copyWith(isReceiveTourUpdating: false));
         add(_ClearToastEvent());
         return;
       }
@@ -113,9 +130,7 @@ class TechnicianHomeBloc
         pos = LocationServices().lastPosition;
         if (pos == null) {
           await LocationServices().openLocationSettings();
-          emit(state.copyWith(
-            isReceiveTourUpdating: false,
-          ));
+          emit(state.copyWith(isReceiveTourUpdating: false));
           add(_ClearToastEvent());
           return;
         }
@@ -177,9 +192,7 @@ class TechnicianHomeBloc
       final gate = await LocationServices().ensureReady();
       if (gate != LocationGateResult.granted) {
         await LocationServices().openLocationSettings();
-        emit(state.copyWith(
-          isReceiveTourUpdating: false,
-        ));
+        emit(state.copyWith(isReceiveTourUpdating: false));
         add(_ClearToastEvent());
         return;
       }
@@ -190,9 +203,7 @@ class TechnicianHomeBloc
         pos = LocationServices().lastPosition;
         if (pos == null) {
           await LocationServices().openLocationSettings();
-          emit(state.copyWith(
-            isReceiveTourUpdating: false,
-          ));
+          emit(state.copyWith(isReceiveTourUpdating: false));
           add(_ClearToastEvent());
           return;
         }

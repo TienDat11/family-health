@@ -2,17 +2,13 @@ part of 'technician_order_bloc.dart';
 
 sealed class TechnicianOrderEvent extends BaseEvent {}
 
-class InitializeOrderEvent extends TechnicianOrderEvent {
-  InitializeOrderEvent();
-}
+class InitializeOrderEvent extends TechnicianOrderEvent {}
 
-class RefreshOrderListEvent extends TechnicianOrderEvent {
-  RefreshOrderListEvent();
-}
+class RefreshAllOrderListEvent extends TechnicianOrderEvent {}
 
-class RefreshAllOrderListEvent extends TechnicianOrderEvent {
-  RefreshAllOrderListEvent();
-}
+class RefreshOrderListEvent extends TechnicianOrderEvent {}
+
+class LoadMoreOrdersEvent extends TechnicianOrderEvent {}
 
 class ChangedOrderStatusEvent extends TechnicianOrderEvent {
   final OrderStatus status;

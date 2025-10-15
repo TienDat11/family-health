@@ -22,22 +22,21 @@ class ChangedOrderStatusEvent extends OrderEvent {
 }
 
 class CancelOrderStatusEvent extends OrderEvent {
-  final String orderId;
+  final OrderEntity order;
   final String reason;
-  String? description;
+  final String? description;
 
   final VoidCallback? onFailure;
   final VoidCallback? onSuccess;
 
   CancelOrderStatusEvent({
-    required this.orderId,
+    required this.order,
     required this.reason,
     this.description,
     this.onFailure,
     this.onSuccess,
   });
 }
-
 class SearchOrderEvent extends OrderEvent {
   final String search;
   SearchOrderEvent({required this.search});

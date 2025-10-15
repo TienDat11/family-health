@@ -4,7 +4,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:glasses/data/requests/find_tech_order_by_order_id_params.dart';
 import 'package:glasses/domain/domain_locator.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -32,7 +34,7 @@ import 'package:glasses/domain/usecases/order_usecases.dart';
 class _NewOrdersState {
   final bool isLoading;
   final String? errorKey;
-  final List<OrderEntity> orders;
+  final List<TechnicianOrderEntity> orders;
 
   const _NewOrdersState({
     this.isLoading = false,
@@ -43,7 +45,7 @@ class _NewOrdersState {
   _NewOrdersState copyWith({
     bool? isLoading,
     String? errorKey,
-    List<OrderEntity>? orders,
+    List<TechnicianOrderEntity>? orders,
   }) =>
       _NewOrdersState(
         isLoading: isLoading ?? this.isLoading,
@@ -53,23 +55,26 @@ class _NewOrdersState {
 }
 
 class _NewOrdersCubit extends Cubit<_NewOrdersState> {
-  final Future<OrderEntity> Function(String id) loadOrderById;
+  final StorageRepository storage;
+  final FindTechnicianOrderByOrderIdUseCase finder;
   bool _loading = false;
 
-  _NewOrdersCubit({required this.loadOrderById})
-      : super(const _NewOrdersState());
+  _NewOrdersCubit({
+    required this.storage,
+    required this.finder,
+  }) : super(const _NewOrdersState());
 
   void removeOrder(String orderId) {
-    final newList = List<OrderEntity>.from(state.orders)
-      ..removeWhere((order) => order.id == orderId);
+    final newList = List<TechnicianOrderEntity>.from(state.orders)
+      ..removeWhere((order) => order.orderId == orderId);
     emit(state.copyWith(orders: newList));
   }
 
-  Future<void> load(List<String> ids) async {
+  Future<void> load(List<String> orderIds) async {
     if (_loading) return;
     _loading = true;
 
-    if (ids.isEmpty) {
+    if (orderIds.isEmpty) {
       emit(state.copyWith(isLoading: false, orders: const [], errorKey: null));
       _loading = false;
       return;
@@ -77,14 +82,29 @@ class _NewOrdersCubit extends Cubit<_NewOrdersState> {
 
     emit(state.copyWith(isLoading: true, errorKey: null, orders: const []));
     try {
-      final result =
-          await Future.wait(ids.map(loadOrderById), eagerError: false);
-
-      final map = <String, OrderEntity>{};
-      for (final o in result) {
-        map[o.id] = o;
+      final techId = storage.getProfileId() ?? '';
+      if (techId.isEmpty) {
+        emit(state.copyWith(isLoading: false, errorKey: 'newOrdersError'));
+        _loading = false;
+        return;
       }
-      final list = map.values.toList()
+
+      final futures = orderIds.map((id) async {
+        finder.setParams(FindTechOrderByOrderIdParams(
+          technicianId: techId,
+          orderId: id,
+          status: OrderStatus.ordered,
+          limit: 5,
+          offsetStart: 0,
+          anchor: null,
+          maxExtraLoops: 6,
+          attachToFirebase: true,
+        ));
+        return await finder.exec();
+      });
+
+      final results = await Future.wait(futures, eagerError: false);
+      final list = results.whereType<TechnicianOrderEntity>().toList()
         ..sort((a, b) => b.orderDate.compareTo(a.orderDate));
 
       emit(state.copyWith(isLoading: false, orders: list, errorKey: null));
@@ -166,10 +186,8 @@ class _DialogBodyState extends State<_DialogBody>
         TechnicianCancelOngoingOrderDialogDelegate,
         TechnicianCancelOrderFormDialogDelegate {
   late final _NewOrdersCubit _cubit = _NewOrdersCubit(
-    loadOrderById: (id) async {
-      final uc = domainLocator<FetchOrderDetailUseCase>()..setParams(id);
-      return await uc.exec();
-    },
+    storage: domainLocator<StorageRepository>(),
+    finder: domainLocator<FindTechnicianOrderByOrderIdUseCase>(),
   );
 
   @override
@@ -282,13 +300,9 @@ class _DialogBodyState extends State<_DialogBody>
                   maxHeight: widget.maxListHeight,
                   child: Column(
                     children: List.generate(state.orders.length, (idx) {
-                      final order = state.orders[idx];
-                      final techOrder = order.toTechnicianOrder();
-                      final ackId = order.id;
-
+                      final techOrder = state.orders[idx];
                       final expirationTime =
-                          widget.realtimeBloc.state.newOrders[ackId];
-
+                          widget.realtimeBloc.state.newOrders[techOrder.id];
                       return Padding(
                         padding: EdgeInsets.only(
                             bottom: idx == state.orders.length - 1
@@ -298,15 +312,17 @@ class _DialogBodyState extends State<_DialogBody>
                           entity: techOrder,
                           expirationTime: expirationTime,
                           onItemPressed: () {
-                            Navigator.of(context).pop();
-                            context.router.push(TechnicianOrderDetailRoute(
+                            final root = context.router.root;
+                            Navigator.of(context, rootNavigator: false).pop();
+                            Future.microtask(() {
+                              root.push(TechnicianOrderDetailRoute(
                                 orderId: techOrder.orderId,
-                                technicianOrderId: techOrder.id));
+                                technicianOrderId: techOrder.id,
+                              ));
+                            });
                           },
-                          onExpired: () {
-                            _handleOrderAction(context, ackId,
-                                isApiCall: false);
-                          },
+                          onExpired: () => _handleOrderAction(context, techOrder.id,
+                              isApiCall: false),
                           onCancel: () {
                             TechnicianCancelOngoingOrderDialog(
                               technicalOrderId: techOrder.id,
@@ -320,7 +336,7 @@ class _DialogBodyState extends State<_DialogBody>
                             widget.orderBloc.add(
                               OnConfirmOrderRequestEvent(entity: techOrder),
                             );
-                            _handleOrderAction(context, ackId);
+                            _handleOrderAction(context, techOrder.id);
                           },
                         ),
                       );

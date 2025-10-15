@@ -85,8 +85,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
   Future<(double?, double?)> _geocodeLatLonFromAddress(
       String? fullAddressText) async {
-    if (fullAddressText == null || fullAddressText.trim().isEmpty)
+    if (fullAddressText == null || fullAddressText.trim().isEmpty) {
       return (null, null);
+    }
     try {
       final geo = await forwardGeocodeAddress.exec(fullAddressText.trim());
       return (geo?.latitude, geo?.longitude);
@@ -104,9 +105,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onInitialPayment(
-    InitialPaymentEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      InitialPaymentEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
       final List<CartEntity> cartEntities =
@@ -134,7 +135,6 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       PaymentMethod paymentMethod = PaymentMethod.cash;
       CartType type = CartType.package;
       if (cartEntities.every((e) => e.type == CartType.combo)) {
-        /// Current: Combo must be payment, package must be cash
         paymentMethod = PaymentMethod.credit;
         type = CartType.combo;
       }
@@ -175,7 +175,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     for (var e in cartEntities) {
       if (e.type == CartType.package) {
         final List<CartItemOptionEntity> options =
-            e.items.expand((e) => e.selectedOptions).toList();
+        e.items.expand((e) => e.selectedOptions).toList();
         int promotionEntityPrice = 0;
         int totalEntityBeforePrice = 0;
         for (var option in options) {
@@ -227,9 +227,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onSelectPaymentAddress(
-    SelectPaymentAddressEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      SelectPaymentAddressEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
       final chosen = event.entity;
@@ -248,18 +248,18 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onSelectPaymentMethod(
-    SelectPaymentMethodEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      SelectPaymentMethodEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     LogUtils.methodIn();
     emit(state.copyWith(paymentMethod: event.method));
     LogUtils.methodOut();
   }
 
   FutureOr<void> _onSelectVoucher(
-    SelectVoucherEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      SelectVoucherEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     LogUtils.methodIn();
     final Map<String, VoucherEntity> vouchers = Map.from(state.cartVouchers);
     vouchers[event.entityId] = event.voucher;
@@ -270,9 +270,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onRemoveVoucher(
-    RemoveVoucherEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      RemoveVoucherEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     LogUtils.methodIn();
     final Map<String, VoucherEntity> vouchers = Map.from(state.cartVouchers);
     vouchers.remove(event.entityId);
@@ -330,9 +330,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onCheckoutPayment(
-    CheckoutPaymentEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      CheckoutPaymentEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     LogUtils.methodIn();
     try {
       final String? profileId = localStorage.getProfileId();
@@ -363,7 +363,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       final List<OrderPackageParams> orderPackages = [];
       final List<OrderMonthComboParams> orderMonthCombos = [];
       final Map<String, VoucherEntity> cartVouchers =
-          Map.from(state.cartVouchers);
+      Map.from(state.cartVouchers);
 
       for (final cartEntity in state.cartEntities) {
         final List<OrderServiceParams> orderServices = [];
@@ -374,9 +374,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
             for (final option in item.selectedOptions) {
               final List<OrderServiceTechnicianParams> listOrderTechnicians =
-                  [];
+              [];
               final List<dynamic> selectedTechs =
-                  (option.technicians ?? <dynamic>[]);
+              (option.technicians ?? <dynamic>[]);
 
               for (final tech in selectedTechs) {
                 final techId = _techId(tech);
@@ -414,7 +414,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
           }
 
           final isNumberLucky =
-              (cartVouchers[cartEntity.id]?.type == 'voucherSoMayMan');
+          (cartVouchers[cartEntity.id]?.type == 'voucherSoMayMan');
           orderPackages.add(
             OrderPackageParams(
               packageId: cartEntity.id,
@@ -461,25 +461,10 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       postCheckout.setParams(params);
       final OrderCreatedEntity result = await postCheckout.exec();
 
-      for (final cartEntity in state.cartEntities) {
-        if (cartEntity.type == CartType.package) {
-          for (final item in cartEntity.items) {
-            for (final option
-                in item.selectedOptions.where((e) => e.isSelected)) {
-              deleteItemFromCart.setParams(cartEntity);
-              deleteItemFromCart.setItemParams(item);
-              deleteItemFromCart.setItemOptionParams(option);
-              await deleteItemFromCart.exec();
-            }
-          }
-        } else if (cartEntity.type == CartType.combo) {
-          deleteComboFromCart.setParams(cartEntity);
-          await deleteComboFromCart.exec();
-        }
-      }
-
       emit(state.unloading());
       event.onSuccess?.call(result);
+
+      unawaited(_cleanupCartSilently());
     } catch (e) {
       LogUtils.e("msg: ${e.toString()}");
 
@@ -496,10 +481,45 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     LogUtils.methodOut();
   }
 
+  Future<void> _cleanupCartSilently() async {
+    LogUtils.d("[Payment] Cleanup cart started");
+    try {
+      for (final cartEntity in state.cartEntities) {
+        if (cartEntity.type == CartType.package) {
+          for (final item in cartEntity.items) {
+            for (final option
+            in item.selectedOptions.where((e) => e.isSelected)) {
+              try {
+                deleteItemFromCart.setParams(cartEntity);
+                deleteItemFromCart.setItemParams(item);
+                deleteItemFromCart.setItemOptionParams(option);
+                await deleteItemFromCart.exec();
+                LogUtils.d("[Payment] Deleted item option uuid=${option.uuid} from cart=${cartEntity.id}");
+              } catch (e) {
+                LogUtils.e("[Payment] Delete item failed cart=${cartEntity.id} item=${item.id} uuid=${option.uuid} err=$e");
+              }
+            }
+          }
+        } else if (cartEntity.type == CartType.combo) {
+          try {
+            deleteComboFromCart.setParams(cartEntity);
+            await deleteComboFromCart.exec();
+            LogUtils.d("[Payment] Deleted combo cart=${cartEntity.id}");
+          } catch (e) {
+            LogUtils.e("[Payment] Delete combo failed cart=${cartEntity.id} err=$e");
+          }
+        }
+      }
+    } catch (e) {
+      LogUtils.e("[Payment] Cleanup unexpected error=$e");
+    }
+    LogUtils.d("[Payment] Cleanup cart done");
+  }
+
   FutureOr<void> _onConfirmPayment(
-    ConfirmPaymentEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      ConfirmPaymentEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     try {
       confirmPayment.setParams(event.orderId);
       await confirmPayment.exec();
@@ -511,13 +531,13 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onFetchPaymentDetails(
-    FetchPaymentDetailsEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      FetchPaymentDetailsEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     try {
       fetchPaymentDetails.setParams(event.orderId);
       final PaymentDetailsConfirmEntity details =
-          await fetchPaymentDetails.exec();
+      await fetchPaymentDetails.exec();
       emit(state.copyWith(paymentDetails: details));
     } catch (e) {
       LogUtils.e(e.toString());
@@ -526,9 +546,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _fetchLuckyWheelItems(
-    FetchLuckyWheelItemsEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      FetchLuckyWheelItemsEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     try {
       emit(state.copyWith(isLuckyWheelLoading: true));
       getLuckyWheelItems.setParams(event.packageId);
@@ -549,9 +569,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onSpinLuckyWheel(
-    SpinLuckyWheelEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      SpinLuckyWheelEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     if (state.isSpinning ||
         state.luckyNumberIds.isEmpty ||
         state.spinsLeft <= 0) {
@@ -578,7 +598,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       getLuckyWheelItems.setParams(packageId);
       final List<PrizeEntity> prizes = await getLuckyWheelItems.exec();
       final PrizeEntity? prize = prizes.firstWhereOrNull(
-        (item) => item.codeSetting == luckyNumberCode,
+            (item) => item.codeSetting == luckyNumberCode,
       );
       final duration = DateTime.now().difference(start);
       final minDuration = Duration(seconds: 3);
@@ -601,9 +621,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onUpdateCartItemOptionAtIndex(
-    UpdateCartItemOptionAtIndexEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      UpdateCartItemOptionAtIndexEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     final updatedCarts = state.cartEntities.map((c) {
       if (c.id != event.cartId) return c;
 
@@ -649,9 +669,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onRefreshAddressAndLocation(
-    RefreshAddressAndLocationEvent event,
-    Emitter<PaymentState> emit,
-  ) async {
+      RefreshAddressAndLocationEvent event,
+      Emitter<PaymentState> emit,
+      ) async {
     emit(state.copyWith(isLoading: true));
     LogUtils.d(
         "[Payment] RefreshAddressAndLocation started; id=${event.addressId}");
@@ -688,18 +708,18 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
   }
 
   FutureOr<void> _onSetTechDistanceValidity(
-    SetTechnicianDistanceValidityEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      SetTechnicianDistanceValidityEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     if (state.isTechDistanceValid != event.isValid) {
       emit(state.copyWith(isTechDistanceValid: event.isValid));
     }
   }
 
   FutureOr<void> _onUpdateCartItemFullOptions(
-    UpdateCartItemFullOptionsEvent event,
-    Emitter<PaymentState> emit,
-  ) {
+      UpdateCartItemFullOptionsEvent event,
+      Emitter<PaymentState> emit,
+      ) {
     final updatedCarts = state.cartEntities.map((c) {
       if (c.id != event.cartId) return c;
 
@@ -782,7 +802,7 @@ extension on PaymentBloc {
             final cloned = opt.clone();
             cloned.date = dn;
             cloned.time =
-                "${hh.toString().padLeft(2, '0')}:${mm.toString().padLeft(2, '0')}";
+            "${hh.toString().padLeft(2, '0')}:${mm.toString().padLeft(2, '0')}";
             return cloned;
           }
           return opt;
