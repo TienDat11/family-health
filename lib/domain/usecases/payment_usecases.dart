@@ -1,3 +1,5 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/models/order_created_model.dart';
 import 'package:glasses/data/requests/order_params.dart';
@@ -21,20 +23,52 @@ class PostCheckoutUseCase
   @override
   Future<OrderCreatedEntity> exec() async {
     LogUtils.methodIn(message: """
-${params.toJson()}   
-    """);
-    final OrderCreatedModel result = await repository.createOrder(params);
-    final technicianIds = params.orderPackages
-        .expand((package) => package.orderServices)
-        .expand((service) => service.orderServiceTypes)
-        .expand((type) => type.listOrderTechnician ?? [])
-        .map((technician) => technician.technicianId ?? [])
-        .toList();
+[PostCheckoutUseCase] params = ${params.toJson()}
+""");
 
+    late final OrderCreatedModel result;
+    try {
+      result = await repository.createOrder(params);
+      LogUtils.d(
+          '[PostCheckoutUseCase] createOrder OK -> orderId=${result.id}');
+    } catch (e, st) {
+      LogUtils.e('[PostCheckoutUseCase] createOrder FAILED: $e\n$st');
+      rethrow;
+    }
+
+    final technicianIds = params.orderPackages
+        .expand((p) => p.orderServices)
+        .expand((s) => s.orderServiceTypes)
+        .expand((t) => t.listOrderTechnician ?? const [])
+        .map((t) => t.technicianId)
+        .whereType<String>()
+        .where((id) => id.isNotEmpty)
+        .toSet();
+
+    LogUtils.d(
+        '[PostCheckoutUseCase] technicians=${technicianIds.length} -> $technicianIds');
+
+    final failures = <String>[];
     for (final technicianId in technicianIds) {
-      await notification.createOrder(
-        technicianId: technicianId,
-        orderId: result.id,
+      try {
+        LogUtils.d(
+            '[PostCheckoutUseCase] notify -> tech=$technicianId order=${result.id}');
+        await notification.createOrder(
+          technicianId: technicianId,
+          orderId: result.id,
+        );
+        LogUtils.d('[PostCheckoutUseCase] notify OK -> tech=$technicianId');
+      } on FirebaseException catch (e, st) {
+        LogUtils.e(
+            '[PostCheckoutUseCase] notify FAILED (tech=$technicianId, order=${result.id}) '
+            'code=${e.code} msg=${e.message}\n$st');
+        failures.add('tech=$technicianId code=${e.code} msg=${e.message}');
+      }
+    }
+
+    if (failures.isNotEmpty) {
+      throw Exception(
+        'PostCheckoutUseCase: ${failures.length}/${technicianIds.length} notifications FAILED -> ${failures.join(' | ')}',
       );
     }
 
@@ -52,12 +86,11 @@ class CheckTechnicianAvailabilityParams {
   final DateTime schedule; // date only
   final String serveTime; // HH:mm
   final String busyMinutes;
-  CheckTechnicianAvailabilityParams({
-    required this.technicianId,
-    required this.schedule,
-    required this.serveTime,
-    required this.busyMinutes
-  });
+  CheckTechnicianAvailabilityParams(
+      {required this.technicianId,
+      required this.schedule,
+      required this.serveTime,
+      required this.busyMinutes});
 }
 
 class CheckTechnicianAvailabilityUseCase extends UseCaseParams<
@@ -75,10 +108,9 @@ class CheckTechnicianAvailabilityUseCase extends UseCaseParams<
   @override
   Future<TechnicianAvailabilityEntity> exec() {
     return repo.checkAvailability(
-      technicianId: _p.technicianId,
-      schedule: _p.schedule,
-      serveTime: _p.serveTime,
-      busyMinutes: _p.busyMinutes
-    );
+        technicianId: _p.technicianId,
+        schedule: _p.schedule,
+        serveTime: _p.serveTime,
+        busyMinutes: _p.busyMinutes);
   }
 }
