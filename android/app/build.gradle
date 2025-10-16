@@ -45,7 +45,7 @@ android {
 
     defaultConfig {
         applicationId = "com.hifiveplus.familyhealth"
-        minSdk = 21
+        minSdk = 23
         targetSdk = 35
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName

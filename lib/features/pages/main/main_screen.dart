@@ -49,7 +49,6 @@ class _MainScreenState extends State<MainScreen>
 
   bool _isShowingNewOrdersDialog = false;
   bool _badgeDismissed = false;
-  String _lastBadgeSignature = '';
 
   final List<PageRouteInfo<dynamic>> authRoutes = [
     const HomeRoute(),
@@ -112,99 +111,99 @@ class _MainScreenState extends State<MainScreen>
           routes: technicianRoutes,
           floatingActionButtonBuilder: (_, __) {
             final closeHit = UISizes.height.h28;
-            return BlocBuilder<RealtimeBloc, RealtimeState>(
-              builder: (_, state) {
-                final keys = state.newOrders.keys.toList()..sort();
-                final signature = keys.join('|');
-                if (_lastBadgeSignature != signature) {
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
+            return MultiBlocListener(
+              listeners: [
+                BlocListener<RealtimeBloc, RealtimeState>(
+                  listenWhen: (p, c) => c.newOrders.length > p.newOrders.length,
+                  listener: (_, __) {
                     if (!mounted) return;
-                    setState(() {
-                      _lastBadgeSignature = signature;
-                      _badgeDismissed = false;
-                    });
-                  });
-                }
-                if (state.newOrders.isEmpty || _badgeDismissed) {
-                  return const SizedBox.shrink();
-                }
-                return Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.fromLTRB(
-                        UISizes.square.r16,
-                        UISizes.height.h25,
-                        UISizes.width.w35,
-                        UISizes.square.r16,
-                      ),
-                      decoration: BoxDecoration(
-                        color: UIColors.white,
-                        borderRadius: BorderRadius.circular(UISizes.square.r12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: UIColors.black.withOpacity(0.20),
-                            blurRadius: UISizes.square.r12,
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          UIRichText(
-                            title: context.technicianPendingOrdersBanner(
-                                state.newOrders.length),
-                            titleSize: UISizes.font.sp14,
-                            titleColor: UIColors.text,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          SizedBox(height: UISizes.height.h10),
-                          UIFullFillButton(
-                            isEnabled: true,
-                            onPressed: () {
-                              if (_isShowingNewOrdersDialog) return;
-                              _isShowingNewOrdersDialog = true;
-                              TechnicianNewOrdersDialog.show(
-                                context,
-                                realtimeBloc: _realtimeBloc,
-                                orderBloc: _techOrderBloc,
-                                useRootNavigator: false,
-                              ).whenComplete(
-                                  () => _isShowingNewOrdersDialog = false);
-                            },
-                            isFullWidth: false,
-                            style: AppButtonStyle.fulfillPrimaryButtonStyle,
-                            child: UIText(
-                              title: context.viewNow,
-                              titleColor: UIColors.white,
-                              titleSize: UISizes.font.sp12,
+                    setState(() => _badgeDismissed = false);
+                  },
+                ),
+              ],
+              child: BlocBuilder<RealtimeBloc, RealtimeState>(
+                builder: (_, state) {
+                  final count = state.newOrders.length;
+                  if (count == 0 || _badgeDismissed) {
+                    return const SizedBox.shrink();
+                  }
+                  return Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.fromLTRB(
+                          UISizes.square.r16,
+                          UISizes.height.h25,
+                          UISizes.width.w35,
+                          UISizes.square.r16,
+                        ),
+                        decoration: BoxDecoration(
+                          color: UIColors.white,
+                          borderRadius: BorderRadius.circular(UISizes.square.r12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: UIColors.black.withOpacity(0.20),
+                              blurRadius: UISizes.square.r12,
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            UIRichText(
+                              title: context.technicianPendingOrdersBanner(count),
+                              titleSize: UISizes.font.sp14,
+                              titleColor: UIColors.text,
                               fontWeight: FontWeight.w500,
                             ),
-                          ),
-                        ],
+                            SizedBox(height: UISizes.height.h10),
+                            UIFullFillButton(
+                              isEnabled: true,
+                              onPressed: () {
+                                if (_isShowingNewOrdersDialog) return;
+                                _isShowingNewOrdersDialog = true;
+                                TechnicianNewOrdersDialog.show(
+                                  context,
+                                  realtimeBloc: _realtimeBloc,
+                                  orderBloc: _techOrderBloc,
+                                  useRootNavigator: false,
+                                ).whenComplete(
+                                        () => _isShowingNewOrdersDialog = false);
+                              },
+                              isFullWidth: false,
+                              style: AppButtonStyle.fulfillPrimaryButtonStyle,
+                              child: UIText(
+                                title: context.viewNow,
+                                titleColor: UIColors.white,
+                                titleSize: UISizes.font.sp12,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    Positioned(
-                      right: UISizes.width.w4,
-                      top: UISizes.height.h4,
-                      child: InkWell(
-                        onTap: () => setState(() => _badgeDismissed = true),
-                        customBorder: const CircleBorder(),
-                        child: Container(
-                          width: closeHit,
-                          height: closeHit,
-                          alignment: Alignment.center,
-                          child: SvgPicture.asset(
-                            UISvgs.closeSvg,
-                            width: UISizes.square.r16,
-                            height: UISizes.square.r16,
+                      Positioned(
+                        right: UISizes.width.w4,
+                        top: UISizes.height.h4,
+                        child: InkWell(
+                          onTap: () => setState(() => _badgeDismissed = true),
+                          customBorder: const CircleBorder(),
+                          child: Container(
+                            width: closeHit,
+                            height: closeHit,
+                            alignment: Alignment.center,
+                            child: SvgPicture.asset(
+                              UISvgs.closeSvg,
+                              width: UISizes.square.r16,
+                              height: UISizes.square.r16,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                );
-              },
+                    ],
+                  );
+                },
+              ),
             );
           },
           bottomNavigationBuilder: (context, tabRouter) {
