@@ -6,14 +6,18 @@ class InitialTechnicianNotificationEvent extends TechnicianNotificationEvent {}
 
 class RefreshTechnicianNotificationEvent extends TechnicianNotificationEvent {}
 
-class LoadMoreTechnicianNotificationEvent
-    extends TechnicianNotificationEvent {}
+class LoadMoreTechnicianNotificationEvent extends TechnicianNotificationEvent {}
 
-class MarkAllTechnicianNotificationsReadEvent
-    extends TechnicianNotificationEvent {}
+class MarkAllTechnicianNotificationsReadEvent extends TechnicianNotificationEvent {}
 
-class MarkAsReadTechnicianNotificationEvent
-    extends TechnicianNotificationEvent {
+class MarkAsReadTechnicianNotificationEvent extends TechnicianNotificationEvent {
   final String notificationId;
   MarkAsReadTechnicianNotificationEvent(this.notificationId);
+}
+
+class MarkAsReadTechnicianByContextEvent extends TechnicianNotificationEvent {
+  final String? orderId;
+  final String? techOrderId;
+  final String? type;
+  MarkAsReadTechnicianByContextEvent({this.orderId, this.techOrderId, this.type});
 }

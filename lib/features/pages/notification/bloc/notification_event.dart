@@ -14,3 +14,10 @@ class MarkAllNotificationsReadEvent extends NotificationEvent {}
 class RefreshNotificationEvent extends NotificationEvent {}
 
 class LoadMoreNotificationEvent extends NotificationEvent {}
+
+class MarkAsReadByContextEvent extends NotificationEvent {
+  final String? orderId;
+  final String? techOrderId;
+  final String? type;
+  MarkAsReadByContextEvent({this.orderId, this.techOrderId, this.type});
+}

@@ -5,11 +5,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:glasses/features/app_router.dart';
 import 'package:glasses/features/common/languages/language_bloc.dart';
+import 'package:glasses/features/feature_locator.dart';
+import 'package:glasses/features/shared/services/notification_service.dart';
+import 'package:glasses/features/app_router.gr.dart';
 import 'package:glasses/generated/l10n.dart';
 import 'package:glasses/services/location_services.dart';
 import 'package:glasses/shared/utils/global_key_utils.dart';
-import 'package:glasses/features/shared/services/notification_service.dart';
-import 'package:glasses/features/app_router.gr.dart';
 
 abstract class INavigationService {
   void navigateToRoute(String route);
@@ -17,9 +18,7 @@ abstract class INavigationService {
 
 class AppNavigationService implements INavigationService {
   AppNavigationService._();
-
   static final AppNavigationService instance = AppNavigationService._();
-
   late AppRouter _appRouter;
 
   void init(AppRouter router) {
@@ -44,6 +43,17 @@ class AppNavigationService implements INavigationService {
         break;
     }
   }
+
+  void navigateToTechOrderDetail(String orderId, String technicianOrderId) {
+    _appRouter.push(TechnicianOrderDetailRoute(
+      orderId: orderId,
+      technicianOrderId: technicianOrderId,
+    ));
+  }
+
+  void navigateToOrderDetail(String id) {
+    _appRouter.push(OrderDetailRoute(id: id));
+  }
 }
 
 class GlassesApplication extends StatefulWidget {
@@ -55,7 +65,6 @@ class GlassesApplication extends StatefulWidget {
 
 class _GlassesApplicationState extends State<GlassesApplication> {
   final _appRouter = AppRouter();
-  late final AppNavigationService _navigationService;
 
   @override
   void initState() {
@@ -66,6 +75,7 @@ class _GlassesApplicationState extends State<GlassesApplication> {
   Future<void> _initializeServices() async {
     await _initializeLocationServices();
     _setupNotificationNavigation();
+    await featureLocator<NotificationService>().initialize();
   }
 
   Future<void> _initializeLocationServices() async {
@@ -77,6 +87,10 @@ class _GlassesApplicationState extends State<GlassesApplication> {
     AppNavigationService.instance.init(_appRouter);
     NotificationService.setNavigationCallback(
         AppNavigationService.instance.navigateToRoute);
+    NotificationService.setTechOrderDetailCallback(
+        AppNavigationService.instance.navigateToTechOrderDetail);
+    NotificationService.setOrderDetailCallback(
+        AppNavigationService.instance.navigateToOrderDetail);
   }
 
   @override
@@ -103,9 +117,7 @@ class _GlassesApplicationState extends State<GlassesApplication> {
             routeInformationParser: _appRouter.defaultRouteParser(),
             routeInformationProvider: _appRouter.routeInfoProvider(),
             theme: ThemeData(
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: Colors.deepPurple,
-              ),
+              colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
               useMaterial3: true,
             ),
           ),
