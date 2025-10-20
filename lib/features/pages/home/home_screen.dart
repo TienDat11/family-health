@@ -20,7 +20,8 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/headers/common_header.dart';
-
+import 'package:glasses/domain/enums/user_type.dart';
+import 'package:glasses/domain/repositories/storage_repository.dart';
 
 mixin HomeScreenInterface {
   void openCartScreen();
@@ -41,21 +42,40 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
   late HomeBloc _bloc;
   late AddressCreatedBloc _addressCreatedBloc;
+  late final StorageRepository _localStorage;
 
   @override
   void initState() {
     super.initState();
     _bloc = featureLocator.get<HomeBloc>();
     _addressCreatedBloc = featureLocator.get<AddressCreatedBloc>();
+    _localStorage = featureLocator.get<StorageRepository>();
 
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _bloc.add(OnInitialize());
-      _bloc.add(FetchDefaultAddressEvent());
+      final token = _localStorage.getAccessToken();
+      if (token != null && token.isNotEmpty) {
+        _bloc.add(FetchDefaultAddressEvent());
+      }
     });
+  }
+
+  bool _shouldShowNotification() {
+    final token = _localStorage.getAccessToken();
+    final role = _localStorage.getProfileRole();
+    if (token == null || token.isEmpty) return false;
+    if (role == null) return false;
+    return role == UserType.client || role == UserType.technician || role == UserType.collaborator;
   }
 
   @override
   Widget build(BuildContext context) {
+
+    bool _isLoggedIn() {
+      final t = _localStorage.getAccessToken();
+      return t != null && t.isNotEmpty;
+    }
+
     return BlocProvider<AddressCreatedBloc>.value(
       value: _addressCreatedBloc,
       child: BaseView.bloc(
@@ -64,10 +84,11 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
           listener: (context, state) => state.isInitialLoading,
           builder: (_, state) {
             return CommonHeader<HomeBloc>(
-              profile: state.profile,
-              accumulate: state.accumulate,
+              profile: _isLoggedIn() ? state.profile : null,
+              accumulate: _isLoggedIn() ? state.accumulate : null,
               onOpenCart: openCartScreen,
               onOpenNotification: openNotificationScreen,
+              showNotification: _shouldShowNotification(),
             );
           },
         ),
@@ -176,6 +197,7 @@ class _HomeScreenState extends State<HomeScreen> with HomeScreenInterface {
 
   @override
   void openNotificationScreen() {
+    if (!_shouldShowNotification()) return;
     context.router.push(const NotificationRoute());
   }
 
