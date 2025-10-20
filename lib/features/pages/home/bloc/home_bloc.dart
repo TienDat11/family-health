@@ -71,7 +71,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
     on<FetchDefaultAddressEvent>(_onFetchDefaultAddress);
     on<RefreshFavoritesStatus>(_onRefreshFavoritesStatus);
     on<UpdateCurrentAddressEvent>(_onUpdateCurrentAddress);
-
+    on<HomeHardResetEvent>((event, emit) {
+      emit(InitialState());
+    });
     _favSub = FavoriteEventBus.I.stream.listen((e) {
       add(RefreshFavoritesStatus(type: e.type));
     });

@@ -25,6 +25,14 @@ import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
 import 'package:glasses/shared/constants/constants.dart';
 
+import 'package:glasses/features/pages/home/bloc/home_bloc.dart';
+import 'package:glasses/features/pages/profile-address/bloc/address_created_bloc.dart';
+import 'package:glasses/features/pages/notification/bloc/notification_bloc.dart';
+import 'package:glasses/features/pages/cart/bloc/cart_bloc.dart';
+import 'package:glasses/features/techpages/techhome/bloc/technician_home_bloc.dart';
+import 'package:glasses/features/techpages/techorder/bloc/technician_order_bloc.dart';
+import 'package:glasses/features/techpages/realtime/realtime_bloc.dart';
+
 mixin ProfileLogoutMixin {
   void logout();
   void withdraw();
@@ -77,7 +85,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: UISizes.square.r100,
-                        // vertical: UISizes.square.r14,
                       ),
                       child: UIFullFillButton(
                         onPressed: onLoginPressed,
@@ -120,7 +127,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                       titleSize: UISizes.font.sp14,
                       titleColor: UIColors.black,
                       fontWeight: FontWeight.w400,
-                      // decoration: TextDecoration.underline,
                     )
                   else
                     BlocSelector<ProfileBloc, ProfileState, UserModel?>(
@@ -130,7 +136,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                             context.select<ProfileBloc, bool>((b) {
                           return b.state.isInitialLoading;
                         });
-
                         if (isLoading) {
                           return LoadingSkeleton(
                             height: UISizes.height.h22,
@@ -178,7 +183,6 @@ class _ProfileScreenState extends State<ProfileScreen>
             ),
           );
         }
-
         if ((profile?.technicianImages ?? []).isNotEmpty &&
             profile?.role == UserType.technician.value) {
           return Container(
@@ -198,7 +202,6 @@ class _ProfileScreenState extends State<ProfileScreen>
             ),
           );
         }
-
         return Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
@@ -241,13 +244,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                   context.router.push(const FortuneWheelRoute());
                 },
               ),
-              // UINavigationLabel.navigate(
-              //   icon: UISvgs.paymentManagementSvg,
-              //   title: context.paymentManagement,
-              //   onNavigate: () {
-              //     context.router.push(const ProfilePaymentMethodRoute());
-              //   },
-              // ),
               UINavigationLabel.navigate(
                 icon: UISvgs.familyHealthWalletSvg,
                 title: context.familyHealthWallet,
@@ -297,16 +293,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                     context.router.push(const VoucherListRoute());
                   },
                 ),
-              // if (localStorage.getAccessToken() != null &&
-              //     localStorage.getAccessToken()!.isNotEmpty)
-              //   UINavigationLabel.navigate(
-              //     icon: UISvgs.luckyManagementSvg,
-              //     title: context.luckyNumberManagement,
-              //     onNavigate: () {},
-              //   ),
-              // if (localStorage.getAccessToken() != null &&
-              //     localStorage.getAccessToken()!.isNotEmpty)
-
               UINavigationLabel.navigate(
                 icon: UISvgs.commissionPolicySvg,
                 title: context.helpCenter,
@@ -384,7 +370,6 @@ class _ProfileScreenState extends State<ProfileScreen>
         );
       }
     }
-
     return const SizedBox.shrink();
   }
 
@@ -397,11 +382,48 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   void onWithdrawFailure() {}
 
+  void _resetAfterLogout() {
+    if (featureLocator.isRegistered<HomeBloc>()) {
+      featureLocator.resetLazySingleton<HomeBloc>(
+          disposingFunction: (b) => b.close());
+      final freshHome = featureLocator.get<HomeBloc>();
+      freshHome.add(HomeHardResetEvent());
+      freshHome.add(OnInitialize());
+    }
+
+    if (featureLocator.isRegistered<AddressCreatedBloc>()) {
+      featureLocator.resetLazySingleton<AddressCreatedBloc>(
+          disposingFunction: (b) => b.close());
+    }
+    if (featureLocator.isRegistered<CartBloc>()) {
+      featureLocator.resetLazySingleton<CartBloc>(
+          disposingFunction: (b) => b.close());
+    }
+    if (featureLocator.isRegistered<NotificationBloc>()) {
+      featureLocator.resetLazySingleton<NotificationBloc>(
+          disposingFunction: (b) => b.close());
+    }
+    if (featureLocator.isRegistered<TechnicianHomeBloc>()) {
+      featureLocator.resetLazySingleton<TechnicianHomeBloc>(
+          disposingFunction: (b) => b.close());
+    }
+    if (featureLocator.isRegistered<TechnicianOrderBloc>()) {
+      featureLocator.resetLazySingleton<TechnicianOrderBloc>(
+          disposingFunction: (b) => b.close());
+    }
+    if (featureLocator.isRegistered<RealtimeBloc>()) {
+      featureLocator.resetLazySingleton<RealtimeBloc>(
+          disposingFunction: (b) => b.close());
+    }
+    if (featureLocator.isRegistered<FhWalletBloc>()) {
+      featureLocator.resetLazySingleton<FhWalletBloc>(
+          disposingFunction: (b) => b.close());
+    }
+  }
+
   @override
   void onLogoutSuccess() async {
-    if (featureLocator.isRegistered<FhWalletBloc>()) {
-      featureLocator.resetLazySingleton<FhWalletBloc>();
-    }
+    _resetAfterLogout();
     context.router.replaceAll([const SplashRoute()]);
   }
 

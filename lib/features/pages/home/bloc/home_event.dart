@@ -44,3 +44,5 @@ class UpdateCurrentAddressEvent extends HomeEvent {
     this.lon,
   });
 }
+
+class HomeHardResetEvent extends HomeEvent {}

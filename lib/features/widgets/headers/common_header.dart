@@ -31,6 +31,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
   final AccumulateEntity? accumulate;
   final VoidCallback? onOpenCart;
   final VoidCallback? onOpenNotification;
+  final bool showNotification;
 
   const CommonHeader({
     super.key,
@@ -38,6 +39,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
     this.accumulate,
     this.onOpenCart,
     this.onOpenNotification,
+    this.showNotification = true,
   });
 
   @override
@@ -69,7 +71,6 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                           width: UISizes.width.w174,
                         );
                       }
-
                       if (profile == null) {
                         return GestureDetector(
                           onTap: () {
@@ -84,7 +85,6 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                           ),
                         );
                       }
-
                       return UIText(
                         title: context.greeting(profile!.fullName ?? ''),
                         titleColor: UIColors.text,
@@ -102,7 +102,6 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                           width: UISizes.width.w48,
                         );
                       }
-
                       if (profile == null) {
                         return UIText(
                           title: context.loginToUseService,
@@ -112,7 +111,6 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                           fontStyle: FontStyle.italic,
                         );
                       }
-
                       return Row(
                         children: [
                           UIText(
@@ -134,7 +132,6 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                                   accumulate!.referralCode.isNullOrEmpty) {
                                 return;
                               }
-
                               Clipboard.setData(ClipboardData(
                                 text: accumulate!.referralCode,
                               )).then((_) {
@@ -142,7 +139,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                                   context,
                                   title: context.copySuccessful,
                                   message:
-                                      "Mã giới thiệu (${accumulate!.referralCode}) đã được sao chép!",
+                                  "Mã giới thiệu (${accumulate!.referralCode}) đã được sao chép!",
                                   bgColor: UIColors.green300,
                                   prColor: UIColors.green500,
                                 );
@@ -178,7 +175,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                   },
                 ),
               ]),
-            if (onOpenNotification != null)
+            if (onOpenNotification != null && showNotification)
               Row(
                 children: [
                   SizedBox(width: UISizes.width.w12),
@@ -215,7 +212,6 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
         ),
       );
     }
-
     if ((profile?.technicianImages ?? []).isNotEmpty &&
         profile?.role == UserType.technician.value) {
       return Container(
@@ -228,11 +224,10 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
         clipBehavior: Clip.hardEdge,
         child: BorderImage.network(
           url:
-              "${RemoteConfig().kBaseURL}/${profile?.technicianImages!.first.url}",
+          "${RemoteConfig().kBaseURL}/${profile?.technicianImages!.first.url}",
         ),
       );
     }
-
     return Container(
       height: UISizes.square.r44,
       width: UISizes.square.r44,
