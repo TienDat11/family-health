@@ -16,10 +16,8 @@ class UIPaymentPackageItem extends StatelessWidget {
   final bool isTechnicianAvailabilityValid;
   final bool isTimeValid;
   final bool hasTimeSelected;
-  final void Function(int optionIndex, CartItemOptionEntity option)?
-      onEditOption;
-  final void Function(int optionIndex, CartItemOptionEntity option)?
-      onEditTechnician;
+  final void Function(int optionIndex, CartItemOptionEntity option)? onEditOption;
+  final void Function(int optionIndex, CartItemOptionEntity option)? onEditTechnician;
   final void Function(int optionIndex, CartItemOptionEntity option)? onEditTime;
 
   const UIPaymentPackageItem({
@@ -33,6 +31,124 @@ class UIPaymentPackageItem extends StatelessWidget {
     this.onEditTechnician,
     this.onEditTime,
   });
+
+  T? _getField<T>(dynamic o, String k) {
+    try {
+      final m = o?.toJson();
+      if (m is Map<String, dynamic>) {
+        final v = m[k];
+        if (v is T) return v;
+      }
+    } catch (_) {}
+    try {
+      if (k == 'estimateTimeIso') {
+        final v = (o as dynamic).estimateTimeIso;
+        if (v is T) return v;
+      }
+    } catch (_) {}
+    try {
+      if (k == 'estimateTimeString') {
+        final v = (o as dynamic).estimateTimeString;
+        if (v is T) return v;
+      }
+    } catch (_) {}
+    try {
+      if (k == 'distanceString') {
+        final v = (o as dynamic).distanceString;
+        if (v is T) return v;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  Duration? _parseIso8601Duration(String iso) {
+    final re = RegExp(r'^P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$');
+    final m = re.firstMatch(iso);
+    if (m == null) return null;
+    final d = int.tryParse(m.group(1) ?? '0') ?? 0;
+    final h = int.tryParse(m.group(2) ?? '0') ?? 0;
+    final mi = int.tryParse(m.group(3) ?? '0') ?? 0;
+    final s = int.tryParse(m.group(4) ?? '0') ?? 0;
+    return Duration(days: d, hours: h, minutes: mi, seconds: s);
+  }
+
+  Duration? _parseViDuration(String s) {
+    final re = RegExp(r'^\s*(\d+)\s*phút(?:\s+(\d+)\s*giây)?\s*$');
+    final m = re.firstMatch(s.toLowerCase());
+    if (m == null) return null;
+    final mi = int.tryParse(m.group(1) ?? '0') ?? 0;
+    final se = int.tryParse(m.group(2) ?? '0') ?? 0;
+    return Duration(minutes: mi, seconds: se);
+  }
+
+  double? _parseDistanceKm(String? s) {
+    if (s == null) return null;
+    final raw = s.toLowerCase().replaceAll('km', '').trim();
+    final match = RegExp(r'([\d]+([.,]\d+)?)').firstMatch(raw);
+    if (match == null) return null;
+    return double.tryParse(match.group(1)!.replaceAll(',', '.'));
+  }
+
+  Duration _durationFromKm(double km, {double kmPerHour = 40}) {
+    final minutes = (km / kmPerHour) * 60.0;
+    int m = minutes.floor();
+    int s = ((minutes - m) * 60).round();
+    if (s == 60) {
+      m += 1;
+      s = 0;
+    }
+    return Duration(minutes: m, seconds: s);
+  }
+
+  Duration _minDuration(Duration? a, Duration b) {
+    if (a == null) return b;
+    return a < b ? a : b;
+  }
+
+  Duration? _etaDuration(CartItemOptionEntity option) {
+    final techs = option.technicians ?? const [];
+    Duration? best;
+    for (final t in techs) {
+      final iso = _getField<String>(t, 'estimateTimeIso');
+      if (iso != null && iso.isNotEmpty) {
+        final d = _parseIso8601Duration(iso);
+        if (d != null) {
+          best = _minDuration(best, d);
+          continue;
+        }
+      }
+      final str = _getField<String>(t, 'estimateTimeString');
+      if (str != null && str.isNotEmpty) {
+        final d = _parseViDuration(str);
+        if (d != null) {
+          best = _minDuration(best, d);
+          continue;
+        }
+      }
+      final distStr = _getField<String>(t, 'distanceString');
+      final km = _parseDistanceKm(distStr);
+      if (km != null && km > 0) {
+        final d = _durationFromKm(km);
+        best = _minDuration(best, d);
+      }
+    }
+    return best;
+  }
+
+  DateTime? _scheduledDateTime(CartItemOptionEntity o) {
+    if (o.date == null || o.time == null || o.time!.isEmpty) return null;
+    final parts = o.time!.split(':');
+    final h = int.tryParse(parts.elementAt(0)) ?? 0;
+    final m = int.tryParse(parts.elementAt(1)) ?? 0;
+    final d = o.date!;
+    return DateTime(d.year, d.month, d.day, h, m);
+  }
+
+  String _formatHHhmm(DateTime dt) {
+    final h = dt.hour.toString().padLeft(2, '0');
+    final m = dt.minute.toString().padLeft(2, '0');
+    return '$h' 'h' '$m';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +168,20 @@ class UIPaymentPackageItem extends StatelessWidget {
     );
   }
 
-  Widget _buildOptionWidget(BuildContext context,
-      {required int index, required CartItemOptionEntity option}) {
+  Widget _buildOptionWidget(BuildContext context, {required int index, required CartItemOptionEntity option}) {
+    String? serveLabel;
+    if (option.date != null && option.time != null) {
+      final base = _scheduledDateTime(option);
+      final eta = _etaDuration(option);
+      final shown = eta == null ? base : base?.add(eta);
+      if (shown != null) {
+        serveLabel = context.serveTimeFormatted(
+          DatetimeUtils.toDate(shown),
+          _formatHHhmm(shown),
+        );
+      }
+    }
+
     return Row(
       children: [
         BorderImage.network(
@@ -74,8 +202,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                   children: [
                     Expanded(
                       child: UIText(
-                        title:
-                            "${entity.title} - ${option.title.withMinutesSuffix()}",
+                        title: "${entity.title} - ${option.title.withMinutesSuffix()}",
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         fontWeight: FontWeight.w600,
@@ -116,8 +243,9 @@ class UIPaymentPackageItem extends StatelessWidget {
                       physics: const NeverScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,
                       itemBuilder: (_, idx) {
-                        if (idx >= (option.technicians?.length ?? 0))
+                        if (idx >= (option.technicians?.length ?? 0)) {
                           return const SizedBox.shrink();
+                        }
                         final technician = option.technicians!.elementAt(idx);
                         return Row(
                           children: [
@@ -137,8 +265,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                           ],
                         );
                       },
-                      separatorBuilder: (_, __) =>
-                          SizedBox(height: UISizes.height.h2),
+                      separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h2),
                       itemCount: option.technicians?.length ?? 0,
                     ),
                     if (!hasTimeSelected)
@@ -162,32 +289,29 @@ class UIPaymentPackageItem extends StatelessWidget {
                         ),
                       )
                     else if (!isTechnicianAvailabilityValid)
-                      Padding(
-                        padding: EdgeInsets.only(top: UISizes.height.h8),
-                        child: UIText(
-                          title: context.technicianBusyMessage,
-                          titleSize: UISizes.font.sp12,
-                          titleColor: UIColors.red500,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      )
-                    else if (!isTechnicianValid)
-                      Padding(
-                        padding: EdgeInsets.only(top: UISizes.height.h8),
-                        child: UIText(
-                          title: context.technicianTooFarMessage,
-                          titleSize: UISizes.font.sp12,
-                          titleColor: UIColors.red500,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                        Padding(
+                          padding: EdgeInsets.only(top: UISizes.height.h8),
+                          child: UIText(
+                            title: context.technicianBusyMessage,
+                            titleSize: UISizes.font.sp12,
+                            titleColor: UIColors.red500,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        )
+                      else if (!isTechnicianValid)
+                          Padding(
+                            padding: EdgeInsets.only(top: UISizes.height.h8),
+                            child: UIText(
+                              title: context.technicianTooFarMessage,
+                              titleSize: UISizes.font.sp12,
+                              titleColor: UIColors.red500,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                     SizedBox(height: UISizes.height.h8),
-                    if (option.date != null && option.time != null)
+                    if (serveLabel != null)
                       UIText(
-                        title: context.serveTimeFormatted(
-                          DatetimeUtils.toDate(option.date!),
-                          option.time ?? '00h00',
-                        ),
+                        title: serveLabel,
                         titleColor: UIColors.title,
                         titleSize: UISizes.font.sp12,
                         fontWeight: FontWeight.w500,
@@ -229,9 +353,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                         ),
                       ),
                     SizedBox(height: UISizes.height.h8),
-                    if ((!isTechnicianAvailabilityValid ||
-                            !isTechnicianValid) &&
-                        onEditTechnician != null)
+                    if ((!isTechnicianAvailabilityValid || !isTechnicianValid) && onEditTechnician != null)
                       Align(
                         alignment: Alignment.centerLeft,
                         child: UIFullFillButton(
@@ -249,10 +371,7 @@ class UIPaymentPackageItem extends StatelessWidget {
                           ),
                         ),
                       ),
-                    if (isTechnicianValid &&
-                        isTechnicianAvailabilityValid &&
-                        isTimeValid &&
-                        onEditOption != null)
+                    if (isTechnicianValid && isTechnicianAvailabilityValid && isTimeValid && onEditOption != null)
                       GestureDetector(
                         onTap: () => onEditOption!(index, option),
                         child: UIText(
