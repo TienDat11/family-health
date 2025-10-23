@@ -17,10 +17,7 @@ class OrderEntity {
   final UserModel? client;
   final CartType type;
   final DateTime orderDate;
-
-  // ĐỔI: từ String -> List<String>
   final List<String> technicianIds;
-
   final bool isCashPayment;
   final bool isPayment;
   final int total;

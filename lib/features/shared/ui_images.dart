@@ -16,6 +16,7 @@ class UIImages {
   static const String vib = "assets/images/vib.png";
   static const String techcombank = "assets/images/techcombank.png";
   static const String timeline = "assets/images/timeline.png";
+  static const String timelineDisable = "assets/images/timeline_disable.png";
   static const String discount = "assets/images/discount.png";
   static const String seven = "assets/images/seven.png";
   static const String tenPercent = "assets/images/ten_percent.png";
