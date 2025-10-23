@@ -107,8 +107,7 @@ class PaymentState extends BaseBlocState {
       totalPrice: totalPrice ?? this.totalPrice,
       luckyWheelItems: luckyWheelItems ?? this.luckyWheelItems,
       isLuckyWheelLoading: isLuckyWheelLoading ?? this.isLuckyWheelLoading,
-      luckyWheelErrorMessage:
-          luckyWheelErrorMessage ?? this.luckyWheelErrorMessage,
+      luckyWheelErrorMessage: luckyWheelErrorMessage ?? this.luckyWheelErrorMessage,
       luckyNumberIds: luckyNumberIds ?? this.luckyNumberIds,
       spinsLeft: spinsLeft ?? this.spinsLeft,
       currentPrize: currentPrize ?? this.currentPrize,
@@ -117,8 +116,7 @@ class PaymentState extends BaseBlocState {
       currentLon: currentLon ?? this.currentLon,
       currentLat: currentLat ?? this.currentLat,
       isTechDistanceValid: isTechDistanceValid ?? this.isTechDistanceValid,
-      invalidTimeOptionUuids:
-          invalidTimeOptionUuids ?? this.invalidTimeOptionUuids,
+      invalidTimeOptionUuids: invalidTimeOptionUuids ?? this.invalidTimeOptionUuids,
     );
   }
 

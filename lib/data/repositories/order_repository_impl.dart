@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:glasses/data/datasources/remote/api_client.dart';
 import 'package:glasses/data/datasources/remote/api_endpoints.dart';
@@ -5,9 +7,11 @@ import 'package:glasses/data/models/order_created_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/payment_details_confirm_model.dart';
 import 'package:glasses/data/models/technician_order_model.dart';
+import 'package:glasses/data/requests/month_combo_order_params.dart';
 import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/data/requests/wait_payment_order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
+import 'package:glasses/data/responses/month_combo_order_response.dart';
 import 'package:glasses/domain/entities/payment_details_confirm_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
@@ -102,7 +106,7 @@ class OrderRepositoryImpl extends OrderRepository {
 
     final temp = ApiListResponse.fromJson(
       sanitized,
-          (json) => tryParseTechnicianOrderModel(json),
+      (json) => tryParseTechnicianOrderModel(json),
     );
 
     final nonNullItems = temp.items.whereType<TechnicianOrderModel>().toList();
@@ -218,13 +222,23 @@ class OrderRepositoryImpl extends OrderRepository {
   }
 
   @override
-  Future<void> submitConfirmUser(String orderId) async {
-    LogUtils.methodIn(message: """
-{
-  "orderId": $orderId,
-}
-""");
-    await client.patch('${ApiEndpoints.ordersUsersConfirm}/$orderId');
+  Future<void> submitConfirmUser({
+    required String clientId,
+    required String paymentContent,
+  }) async {
+    final body = {"clientId": clientId, "paymentContent": paymentContent};
+    LogUtils.methodIn(message: jsonEncode(body));
+    await client.post(ApiEndpoints.paymentOrderCombo, data: body);
+  }
+
+  @override
+  Future<MonthComboOrderResponse> createMonthComboOrder(
+      MonthComboOrderParams params) async {
+    final Response res = await client.post(
+      ApiEndpoints.orderMonthCombo,
+      data: params.toJson(),
+    );
+    return MonthComboOrderResponse.fromJson(res.data as Map<String, dynamic>);
   }
 
   @override

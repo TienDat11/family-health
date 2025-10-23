@@ -993,7 +993,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "starCount": MessageLookupByLibrary.simpleMessage("Số sao"),
         "starEvaluation": MessageLookupByLibrary.simpleMessage("Sao đánh giá"),
         "statistics": MessageLookupByLibrary.simpleMessage("Thống kê"),
-        "status": MessageLookupByLibrary.simpleMessage("Trạng thái:"),
+        "status": MessageLookupByLibrary.simpleMessage("Trạng thái"),
         "statusL": MessageLookupByLibrary.simpleMessage("Trạng thái:"),
         "statusText": m36,
         "statusValue": m37,

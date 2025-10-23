@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/data/data_locator.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/app_router.gr.dart';
@@ -247,35 +248,11 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
       return;
     }
     final PackageComboEntity? selected = _bloc.state.selectedPackage;
-    List<PackageComboEntity> items = [];
-    if (selected != null) {
-      selected.isSelected = true;
-      items.add(selected);
+    if (selected == null) {
+      return;
     }
-    _cartBloc.add(AddToCartEvent(
-      entity: entity,
-      items: items,
-      onSuccess: () {
-        ToastUtils.show(
-          context,
-          title: context.addToCartSuccessful,
-          message: context.addToCartMessage(entity.title.toUpperCase()),
-          bgColor: UIColors.green300,
-          prColor: UIColors.green500,
-        );
-      },
-      onFailure: () {
-        ToastUtils.show(
-          context,
-          title: context.addToCartSuccessful,
-          message: context.updateCartMessage(entity.title.toUpperCase()),
-          bgColor: UIColors.orange300,
-          prColor: UIColors.orange500,
-        );
-      },
-    ));
-
-    context.router.push(PaymentRoute(entities: [entity]));
+    final cart = cartFromCombo(entity, selected);
+    context.router.push(PaymentRoute(entities: [cart]));
   }
 
   @override

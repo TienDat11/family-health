@@ -123,25 +123,32 @@ class _PaymentScreenState extends State<PaymentScreen>
     final paymentType = _bloc.state.paymentMethod ?? PaymentMethod.cash;
     final total = _bloc.state.totalPrice;
     LogUtils.d('[UI] Checkout clicked: method=$paymentType total=$total');
+
     _bloc.add(CheckoutPaymentEvent(
-      onSuccess: (entity) {
-        LogUtils.d('[UI] Checkout success: orderId=${entity.id}');
-        if (paymentType == PaymentMethod.credit) {
-          context.router.root.replaceAll([
-            PayForOrderRoute(
-              entity: entity,
-              method: _bloc.state.paymentMethod ?? PaymentMethod.cash,
-            )
-          ]);
-        } else {
-          context.router.root.replaceAll([
-            PaymentSuccessRoute(entity: entity),
-          ]);
-        }
+      onPackageSuccess: (order) {
+        LogUtils.d('[UI] Package checkout success: orderId=${order.id}');
+        context.router.root.replaceAll([
+          PaymentSuccessRoute(entity: order),
+        ]);
         ToastUtils.showSuccess(
           context,
           message:
               "Bạn đã thanh toán thành công, hệ thống sẽ kiểm tra và xác nhận đơn hàng.",
+        );
+      },
+      onComboSuccess: (resp) {
+        LogUtils.d(
+            '[UI] Combo checkout success: total=${resp.totalMoneyAllOrder}');
+        context.router.root.replaceAll([
+          PayForOrderRoute(
+            entity: resp,
+            method: _bloc.state.paymentMethod ?? PaymentMethod.credit,
+          )
+        ]);
+        ToastUtils.showSuccess(
+          context,
+          message:
+              "Tạo đơn combo thành công, vui lòng chuyển khoản theo hướng dẫn.",
         );
       },
       onFailure: () {

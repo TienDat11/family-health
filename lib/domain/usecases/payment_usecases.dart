@@ -2,7 +2,9 @@ import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/data/models/order_created_model.dart';
+import 'package:glasses/data/requests/month_combo_order_params.dart';
 import 'package:glasses/data/requests/order_params.dart';
+import 'package:glasses/data/responses/month_combo_order_response.dart';
 import 'package:glasses/domain/entities/order_created_entity.dart';
 import 'package:glasses/domain/entities/technician_availability_entity.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
@@ -77,6 +79,24 @@ class PostCheckoutUseCase
 
   @override
   void setParams(OrderParams params) {
+    this.params = params;
+  }
+}
+
+class PostCheckoutMonthComboUseCase
+    extends UseCaseParams<MonthComboOrderResponse, MonthComboOrderParams> {
+  final OrderRepository repository;
+  late MonthComboOrderParams params;
+
+  PostCheckoutMonthComboUseCase({required this.repository});
+
+  @override
+  Future<MonthComboOrderResponse> exec() {
+    return repository.createMonthComboOrder(params);
+  }
+
+  @override
+  void setParams(MonthComboOrderParams params) {
     this.params = params;
   }
 }

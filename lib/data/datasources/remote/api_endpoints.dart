@@ -109,4 +109,6 @@ class ApiEndpoints {
       "/expertise-technicians/update-location";
   static const String ordersCheckTimeKTV = "/orders/check-job-time";
   static const String clearDeviceId = "/users/clear-device-id";
+  static const String orderMonthCombo = '/orders/month-combo';
+  static const String paymentOrderCombo = "/orders/payment-order-combo";
 }

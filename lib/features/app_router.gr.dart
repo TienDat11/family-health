@@ -10,20 +10,22 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i100;
 import 'package:flutter/material.dart' as _i101;
+import 'package:glasses/data/responses/month_combo_order_response.dart'
+    as _i106;
 import 'package:glasses/domain/entities/accumulate_entity.dart' as _i103;
 import 'package:glasses/domain/entities/address_entity.dart' as _i109;
 import 'package:glasses/domain/entities/cart_entity.dart' as _i108;
 import 'package:glasses/domain/entities/chat_list_item_entity.dart' as _i102;
 import 'package:glasses/domain/entities/manipulate_upgrade_account_entity.dart'
-    as _i112;
-import 'package:glasses/domain/entities/order_created_entity.dart' as _i106;
-import 'package:glasses/domain/entities/technician_order_entity.dart' as _i114;
+    as _i113;
+import 'package:glasses/domain/entities/order_created_entity.dart' as _i110;
+import 'package:glasses/domain/entities/technician_order_entity.dart' as _i115;
 import 'package:glasses/domain/entities/transaction_manipulate_entity.dart'
     as _i105;
-import 'package:glasses/domain/entities/upgrade_account_entity.dart' as _i111;
-import 'package:glasses/domain/entities/voucher_user_entity.dart' as _i113;
+import 'package:glasses/domain/entities/upgrade_account_entity.dart' as _i112;
+import 'package:glasses/domain/entities/voucher_user_entity.dart' as _i114;
 import 'package:glasses/domain/enums/payment_method.dart' as _i107;
-import 'package:glasses/domain/enums/user_type.dart' as _i110;
+import 'package:glasses/domain/enums/user_type.dart' as _i111;
 import 'package:glasses/features/enums/enums.dart' as _i104;
 import 'package:glasses/features/pages/500/oops_screen.dart' as _i36;
 import 'package:glasses/features/pages/accumulated_point/accumulated_point_screen.dart'
@@ -1214,7 +1216,7 @@ class OrderRoute extends _i100.PageRouteInfo<void> {
 class PayForOrderRoute extends _i100.PageRouteInfo<PayForOrderRouteArgs> {
   PayForOrderRoute({
     _i101.Key? key,
-    required _i106.OrderCreatedEntity entity,
+    required _i106.MonthComboOrderResponse entity,
     required _i107.PaymentMethod method,
     List<_i100.PageRouteInfo>? children,
   }) : super(
@@ -1251,7 +1253,7 @@ class PayForOrderRouteArgs {
 
   final _i101.Key? key;
 
-  final _i106.OrderCreatedEntity entity;
+  final _i106.MonthComboOrderResponse entity;
 
   final _i107.PaymentMethod method;
 
@@ -1431,7 +1433,7 @@ class PaymentRouteArgs {
 class PaymentSuccessRoute extends _i100.PageRouteInfo<PaymentSuccessRouteArgs> {
   PaymentSuccessRoute({
     _i101.Key? key,
-    required _i106.OrderCreatedEntity entity,
+    required _i110.OrderCreatedEntity entity,
     List<_i100.PageRouteInfo>? children,
   }) : super(
           PaymentSuccessRoute.name,
@@ -1464,7 +1466,7 @@ class PaymentSuccessRouteArgs {
 
   final _i101.Key? key;
 
-  final _i106.OrderCreatedEntity entity;
+  final _i110.OrderCreatedEntity entity;
 
   @override
   String toString() {
@@ -1972,7 +1974,7 @@ class SignInRoute extends _i100.PageRouteInfo<void> {
 class SignUpRoute extends _i100.PageRouteInfo<SignUpRouteArgs> {
   SignUpRoute({
     _i101.Key? key,
-    required _i110.UserType userType,
+    required _i111.UserType userType,
     List<_i100.PageRouteInfo>? children,
   }) : super(
           SignUpRoute.name,
@@ -2005,7 +2007,7 @@ class SignUpRouteArgs {
 
   final _i101.Key? key;
 
-  final _i110.UserType userType;
+  final _i111.UserType userType;
 
   @override
   String toString() {
@@ -2631,8 +2633,8 @@ class UpgradeAccountSuccessRoute
     extends _i100.PageRouteInfo<UpgradeAccountSuccessRouteArgs> {
   UpgradeAccountSuccessRoute({
     _i101.Key? key,
-    required _i111.UpgradeAccountEntity entity,
-    required _i112.ManipulateUpgradeAccountEntity manipulate,
+    required _i112.UpgradeAccountEntity entity,
+    required _i113.ManipulateUpgradeAccountEntity manipulate,
     List<_i100.PageRouteInfo>? children,
   }) : super(
           UpgradeAccountSuccessRoute.name,
@@ -2668,9 +2670,9 @@ class UpgradeAccountSuccessRouteArgs {
 
   final _i101.Key? key;
 
-  final _i111.UpgradeAccountEntity entity;
+  final _i112.UpgradeAccountEntity entity;
 
-  final _i112.ManipulateUpgradeAccountEntity manipulate;
+  final _i113.ManipulateUpgradeAccountEntity manipulate;
 
   @override
   String toString() {
@@ -2760,7 +2762,7 @@ class VouchersDetailsRoute
     extends _i100.PageRouteInfo<VouchersDetailsRouteArgs> {
   VouchersDetailsRoute({
     _i101.Key? key,
-    required _i113.UserVoucherEntity entity,
+    required _i114.UserVoucherEntity entity,
     List<_i100.PageRouteInfo>? children,
   }) : super(
           VouchersDetailsRoute.name,
@@ -2793,7 +2795,7 @@ class VouchersDetailsRouteArgs {
 
   final _i101.Key? key;
 
-  final _i113.UserVoucherEntity entity;
+  final _i114.UserVoucherEntity entity;
 
   @override
   String toString() {
@@ -2873,7 +2875,7 @@ class WaitPaymentOrderPaymentRoute
     extends _i100.PageRouteInfo<WaitPaymentOrderPaymentRouteArgs> {
   WaitPaymentOrderPaymentRoute({
     _i101.Key? key,
-    required _i114.TechnicianOrderEntity entity,
+    required _i115.TechnicianOrderEntity entity,
     List<_i100.PageRouteInfo>? children,
   }) : super(
           WaitPaymentOrderPaymentRoute.name,
@@ -2906,7 +2908,7 @@ class WaitPaymentOrderPaymentRouteArgs {
 
   final _i101.Key? key;
 
-  final _i114.TechnicianOrderEntity entity;
+  final _i115.TechnicianOrderEntity entity;
 
   @override
   String toString() {

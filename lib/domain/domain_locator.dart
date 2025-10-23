@@ -760,4 +760,7 @@ void setupDomainLocator() {
   domainLocator.registerLazySingleton<FindTechnicianOrderByOrderIdUseCase>(
     () => FindTechnicianOrderByOrderIdUseCase(repository: dataLocator()),
   );
+  domainLocator.registerLazySingleton<PostCheckoutMonthComboUseCase>(
+    () => PostCheckoutMonthComboUseCase(repository: dataLocator()),
+  );
 }

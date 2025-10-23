@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
@@ -244,4 +245,28 @@ extension CartItemOptionEntityLogExt on CartItemOptionEntity {
       }).toList(),
     };
   }
+}
+
+// v2 thanh toán combo đã chỉnh sửa
+CartEntity cartFromCombo(ComboEntity combo, PackageComboEntity selected) {
+  return CartEntity(
+    id: combo.id,
+    title: combo.title,
+    thumbnail: combo.thumbnail,
+    type: CartType.combo,
+    usageTime: combo.usageTime,
+    items: [
+      CartItemEntity(
+        id: selected.id,
+        thumbnail: selected.thumbnail,
+        title: selected.title,
+        selectedOptions: const [],
+        price: selected.price,
+        discount: selected.discount,
+        numberUse: selected.numberUse,
+        giveMore: selected.giveMore,
+        isSelected: true,
+      ),
+    ],
+  );
 }
