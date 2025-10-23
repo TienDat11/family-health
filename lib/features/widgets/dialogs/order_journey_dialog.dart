@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -13,9 +14,113 @@ mixin OrderJourneyDialogDelegate {}
 
 class OrderJourneyDialog extends BaseDialog {
   OrderJourneyDialogDelegate? delegate;
+  OrderEntity? order;
+
+  String _two(int n) => n.toString().padLeft(2, '0');
+  String _formatDateTime(DateTime? dt) {
+    if (dt == null) return '—';
+    final l = dt.toLocal();
+    return '${_two(l.hour)}h${_two(l.minute)} ${_two(l.day)}/${_two(l.month)}/${l.year}';
+  }
+
+  Map<String, DateTime?> _collectJourneyDates(OrderEntity e) {
+    final map = <String, DateTime?>{
+      'daXacNhan': null,
+      'dangThucHien': null,
+      'hoanThanh': null,
+    };
+    final svcs = e.services ?? const [];
+    for (final s in svcs) {
+      for (final st in s.serviceTypes) {
+        for (final ot in st.orderTechnicians) {
+          for (final j in ot.journeyOrders) {
+            final k = j.status;
+            if (!map.containsKey(k)) continue;
+            final d = j.date;
+            if (d == null) continue;
+            final cur = map[k];
+            if (cur == null || d.isBefore(cur)) map[k] = d;
+          }
+        }
+      }
+    }
+    return map;
+  }
+
+  Widget _stepRow(BuildContext context, String title, DateTime? dt) {
+    final isDone = dt != null;
+    final iconAsset = isDone ? UIImages.timeline : UIImages.timelineDisable;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ColoredBox(
+          color: UIColors.white,
+          child: Image.asset(
+            iconAsset,
+            width: UISizes.square.r40,
+            height: UISizes.square.r40,
+          ),
+        ),
+        SizedBox(width: UISizes.width.w24),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            UIText(
+              title: title,
+              titleColor: UIColors.text,
+              titleSize: UISizes.font.sp14,
+              fontWeight: FontWeight.w600,
+            ),
+            SizedBox(height: UISizes.height.h4),
+            UIText(
+              title: _formatDateTime(dt),
+              titleColor:
+              isDone ? UIColors.title : UIColors.title.withOpacity(0.5),
+              titleSize: UISizes.font.sp14,
+              fontWeight: FontWeight.w400,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _stepWithConnector(
+      BuildContext context, {
+        required String title,
+        required DateTime? dt,
+        required Color connectorColor,
+      }) {
+    return Column(
+      children: [
+        _stepRow(context, title, dt),
+        Row(
+          children: [
+            SizedBox(width: UISizes.square.r19),
+            Container(
+              width: UISizes.square.r1,
+              height: UISizes.height.h24,
+              color: connectorColor,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 
   @override
   Dialog build(BuildContext context) {
+    final e = order;
+    final confirmDate = e?.orderDate;
+    final map = (e != null) ? _collectJourneyDates(e) : const <String, DateTime?>{};
+    final receivedDate = map['daXacNhan'];
+    final inProgressDate = map['dangThucHien'];
+    final doneDate = map['hoanThanh'];
+
+    final c12 = (receivedDate != null) ? UIColors.splashGradientTop : UIColors.enableBorder;
+    final c23 = (inProgressDate != null) ? UIColors.splashGradientTop : UIColors.enableBorder;
+    final c34 = (doneDate != null) ? UIColors.splashGradientTop : UIColors.enableBorder;
+
     return Dialog(
       backgroundColor: UIColors.white,
       insetAnimationDuration: const Duration(milliseconds: 180),
@@ -30,7 +135,6 @@ class OrderJourneyDialog extends BaseDialog {
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Expanded(
                   child: UIText(
@@ -41,163 +145,37 @@ class OrderJourneyDialog extends BaseDialog {
                   ),
                 ),
                 GestureDetector(
-                  onTap: () {
-                    context.router.popForced();
-                  },
+                  onTap: () => context.router.popForced(),
                   child: SvgPicture.asset(UISvgs.closeSvg),
                 ),
               ],
             ),
             SizedBox(height: UISizes.height.h16),
-            Divider(
-              color: UIColors.enableBorder,
-              height: UISizes.height.h1,
-            ),
+            Divider(color: UIColors.enableBorder, height: UISizes.height.h1),
             SizedBox(height: UISizes.height.h16),
-            Stack(
+            Column(
               children: [
-                Positioned(
-                  left: UISizes.square.r19,
-                  top: UISizes.square.r20,
-                  bottom: UISizes.square.r20,
-                  width: UISizes.square.r1,
-                  child: Container(
-                    color: UIColors.splashGradientTop,
-                  ),
+                _stepWithConnector(
+                  context,
+                  title: context.orderConfirm,
+                  dt: confirmDate,
+                  connectorColor: c12,
                 ),
-                Column(
-                  children: [
-                    Row(
-                      children: [
-                        ColoredBox(
-                          color: UIColors.white,
-                          child: Image.asset(
-                            UIImages.timeline,
-                            width: UISizes.square.r40,
-                            height: UISizes.square.r40,
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w24),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            UIText(
-                              title: context.orderConfirm,
-                              titleColor: UIColors.text,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            SizedBox(height: UISizes.height.h4),
-                            UIText(
-                              title: "08h00 25/07/2024",
-                              titleColor: UIColors.title,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: UISizes.height.h24),
-                    Row(
-                      children: [
-                        ColoredBox(
-                          color: UIColors.white,
-                          child: Image.asset(
-                            UIImages.timeline,
-                            width: UISizes.square.r40,
-                            height: UISizes.square.r40,
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w24),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            UIText(
-                              title: context.technicianReceived,
-                              titleColor: UIColors.text,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            SizedBox(height: UISizes.height.h4),
-                            UIText(
-                              title: "08h00 25/07/2024",
-                              titleColor: UIColors.title,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: UISizes.height.h24),
-                    Row(
-                      children: [
-                        ColoredBox(
-                          color: UIColors.white,
-                          child: Image.asset(
-                            UIImages.timeline,
-                            width: UISizes.square.r40,
-                            height: UISizes.square.r40,
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w24),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            UIText(
-                              title: context.technicianInProgressed,
-                              titleColor: UIColors.text,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            SizedBox(height: UISizes.height.h4),
-                            UIText(
-                              title: "08h00 25/07/2024",
-                              titleColor: UIColors.title,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: UISizes.height.h24),
-                    Row(
-                      children: [
-                        ColoredBox(
-                          color: UIColors.white,
-                          child: Image.asset(
-                            UIImages.timeline,
-                            width: UISizes.square.r40,
-                            height: UISizes.square.r40,
-                          ),
-                        ),
-                        SizedBox(width: UISizes.width.w24),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            UIText(
-                              title: context.completedOrder,
-                              titleColor: UIColors.text,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            SizedBox(height: UISizes.height.h4),
-                            UIText(
-                              title: "08h00 25/07/2024",
-                              titleColor: UIColors.title,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
+                _stepWithConnector(
+                  context,
+                  title: context.technicianReceived,
+                  dt: receivedDate,
+                  connectorColor: c23,
                 ),
+                _stepWithConnector(
+                  context,
+                  title: context.technicianInProgressed,
+                  dt: inProgressDate,
+                  connectorColor: c34,
+                ),
+                _stepRow(context, context.completedOrder, doneDate),
               ],
-            )
+            ),
           ],
         ),
       ),

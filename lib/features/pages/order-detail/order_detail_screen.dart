@@ -176,8 +176,11 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
 
   @override
   void onViewOrderJourney() {
+    final entity = _bloc.state.entity;
+    if (entity == null) return;
     OrderJourneyDialog()
       ..initialize(context: context)
+      ..order = entity
       ..show();
   }
 
