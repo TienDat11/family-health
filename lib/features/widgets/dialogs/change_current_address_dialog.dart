@@ -25,6 +25,8 @@ class ChangeCurrentAddressDialog extends BaseDialog
     _getLocationAddress = featureLocator.get<GetLocationAddressUseCase>();
   }
 
+  bool _neq(String? a, String? b) => (a ?? '').trim() != (b ?? '').trim();
+
   @override
   void onShow() {
     final s = _bloc.state;
@@ -79,20 +81,28 @@ class ChangeCurrentAddressDialog extends BaseDialog
           builder: (context, state) {
             final d = state.defaultAddress;
 
-            final provinceName = _provinceSelected?.name ??
-                _provinceNameStr ??
-                state.currentProvince ??
-                d?.province;
+            final baseProvince = state.currentProvince ?? d?.province;
+            final baseDistrict = state.currentDistrict ?? d?.district;
+            final baseWard = state.currentWard ?? d?.ward;
 
-            final districtName = _districtSelected?.name ??
-                _districtNameStr ??
-                state.currentDistrict ??
-                d?.district;
+            final provinceName =
+                _provinceSelected?.name ?? _provinceNameStr ?? baseProvince;
+            final provinceChanged = _provinceSelected != null ||
+                (_provinceNameStr != null &&
+                    _neq(_provinceNameStr, baseProvince));
 
-            final wardName = _wardSelected?.name ??
-                _wardNameStr ??
-                state.currentWard ??
-                d?.ward;
+            final districtName = provinceChanged
+                ? (_districtSelected?.name ?? _districtNameStr)
+                : (_districtSelected?.name ?? _districtNameStr ?? baseDistrict);
+
+            final districtChanged = provinceChanged ||
+                _districtSelected != null ||
+                (_districtNameStr != null &&
+                    _neq(_districtNameStr, baseDistrict));
+
+            final wardName = districtChanged
+                ? (_wardSelected?.name ?? _wardNameStr)
+                : (_wardSelected?.name ?? _wardNameStr ?? baseWard);
 
             final streetFromState = state.currentStreet ?? d?.street ?? '';
             if (_streetController.text.isEmpty) {
@@ -256,11 +266,13 @@ class ChangeCurrentAddressDialog extends BaseDialog
 
   void _onDistrictSelectFieldPressed(BuildContext context,
       {String? selectedName, String? fullAddressText}) {
-    final state = _bloc.state;
-    final provinceName = _provinceSelected?.name ??
-        _provinceNameStr ??
-        state.currentProvince ??
-        state.defaultAddress?.province;
+    final s = _bloc.state;
+    final baseProvince = s.currentProvince ?? s.defaultAddress?.province;
+    final effectiveProvinceChanged = _provinceSelected != null ||
+        (_provinceNameStr != null && _neq(_provinceNameStr, baseProvince));
+    final provinceName = effectiveProvinceChanged
+        ? (_provinceSelected?.name ?? _provinceNameStr)
+        : baseProvince;
     if (provinceName == null || provinceName.isEmpty) {
       ToastUtils.show(context, message: context.pleaseSelectProvinceOrCity);
       return;
@@ -268,7 +280,7 @@ class ChangeCurrentAddressDialog extends BaseDialog
     AddressDialog(
       type: AddressType.district,
       provinceName: provinceName,
-      selectedDistrictName: selectedName,
+      selectedDistrictName: effectiveProvinceChanged ? null : selectedName,
       fullAddressText: fullAddressText,
     )
       ..initialize(context: context)
@@ -278,19 +290,24 @@ class ChangeCurrentAddressDialog extends BaseDialog
 
   void _onWardSelectFieldPressed(BuildContext context,
       {String? selectedName, String? fullAddressText}) {
-    final state = _bloc.state;
-    final provinceName = _provinceSelected?.name ??
-        _provinceNameStr ??
-        state.currentProvince ??
-        state.defaultAddress?.province;
+    final s = _bloc.state;
+    final baseProvince = s.currentProvince ?? s.defaultAddress?.province;
+    final baseDistrict = s.currentDistrict ?? s.defaultAddress?.district;
+    final effectiveProvinceChanged = _provinceSelected != null ||
+        (_provinceNameStr != null && _neq(_provinceNameStr, baseProvince));
+    final provinceName = effectiveProvinceChanged
+        ? (_provinceSelected?.name ?? _provinceNameStr)
+        : baseProvince;
     if (provinceName == null || provinceName.isEmpty) {
       ToastUtils.show(context, message: context.pleaseSelectProvinceOrCity);
       return;
     }
-    final districtName = _districtSelected?.name ??
-        _districtNameStr ??
-        state.currentDistrict ??
-        state.defaultAddress?.district;
+    final effectiveDistrictChanged = effectiveProvinceChanged ||
+        _districtSelected != null ||
+        (_districtNameStr != null && _neq(_districtNameStr, baseDistrict));
+    final districtName = effectiveDistrictChanged
+        ? (_districtSelected?.name ?? _districtNameStr)
+        : baseDistrict;
     if (districtName == null || districtName.isEmpty) {
       ToastUtils.show(context, message: context.pleaseSelectDistrictOrCounty);
       return;
@@ -299,7 +316,7 @@ class ChangeCurrentAddressDialog extends BaseDialog
       type: AddressType.ward,
       provinceName: provinceName,
       districtName: districtName,
-      selectedWardName: selectedName,
+      selectedWardName: effectiveDistrictChanged ? null : selectedName,
     )
       ..initialize(context: context)
       ..delegate = this
@@ -399,21 +416,30 @@ class ChangeCurrentAddressDialog extends BaseDialog
     _refresh.value++;
   }
 
-  String _effective(String? selectedName, String? nameStr, String? current,
-      String? fromDefault) {
-    return (selectedName ?? nameStr ?? current ?? fromDefault ?? '').trim();
-  }
-
   void _onConfirm(BuildContext context) {
     final s = _bloc.state;
     final d = s.defaultAddress;
 
-    final province = _effective(_provinceSelected?.name, _provinceNameStr,
-        s.currentProvince, d?.province);
-    final district = _effective(_districtSelected?.name, _districtNameStr,
-        s.currentDistrict, d?.district);
-    final ward =
-        _effective(_wardSelected?.name, _wardNameStr, s.currentWard, d?.ward);
+    final baseProvince = s.currentProvince ?? d?.province;
+    final baseDistrict = s.currentDistrict ?? d?.district;
+    final baseWard = s.currentWard ?? d?.ward;
+
+    final provinceChanged = _provinceSelected != null ||
+        (_provinceNameStr != null && _neq(_provinceNameStr, baseProvince));
+    final province =
+        (_provinceSelected?.name ?? _provinceNameStr ?? baseProvince) ?? '';
+
+    final district = provinceChanged
+        ? (_districtSelected?.name ?? _districtNameStr ?? '')
+        : (_districtSelected?.name ?? _districtNameStr ?? baseDistrict ?? '');
+
+    final districtChanged = provinceChanged ||
+        _districtSelected != null ||
+        (_districtNameStr != null && _neq(_districtNameStr, baseDistrict));
+
+    final ward = districtChanged
+        ? (_wardSelected?.name ?? _wardNameStr ?? '')
+        : (_wardSelected?.name ?? _wardNameStr ?? baseWard ?? '');
 
     final streetText = _streetController.text.trim();
     final street = streetText.isNotEmpty
