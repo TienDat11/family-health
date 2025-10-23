@@ -382,6 +382,7 @@ void setupFeatureLocator() {
       getLuckyNumberUseCase: domainLocator(),
       fetchPackageItem: domainLocator(),
       forwardGeocodeAddress: domainLocator(),
+      postCheckoutMonthCombo: domainLocator(),
     );
   });
 

@@ -1,18 +1,29 @@
 import 'package:glasses/core/usecase.dart';
 import 'package:glasses/domain/repositories/order_repository.dart';
 
-class ConfirmPaymentUsersUsecases extends UseCaseParams<void, String> {
+class ConfirmComboPaymentParams {
+  final String clientId;
+  final String paymentContent;
+  ConfirmComboPaymentParams(
+      {required this.clientId, required this.paymentContent});
+}
+
+class ConfirmPaymentUsersUsecases
+    extends UseCaseParams<void, ConfirmComboPaymentParams> {
   final OrderRepository repository;
-  late String orderId;
+  late ConfirmComboPaymentParams _params;
   ConfirmPaymentUsersUsecases({required this.repository});
 
   @override
-  void setParams(String orderId) {
-    this.orderId = orderId;
+  void setParams(ConfirmComboPaymentParams params) {
+    _params = params;
   }
 
   @override
   Future<void> exec() async {
-    await repository.submitConfirmUser(this.orderId);
+    await repository.submitConfirmUser(
+      clientId: _params.clientId,
+      paymentContent: _params.paymentContent,
+    );
   }
 }

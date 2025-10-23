@@ -1,9 +1,11 @@
 import 'package:glasses/data/models/order_created_model.dart';
 import 'package:glasses/data/models/order_model.dart';
 import 'package:glasses/data/models/technician_order_model.dart';
+import 'package:glasses/data/requests/month_combo_order_params.dart';
 import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/data/requests/wait_payment_order_params.dart';
 import 'package:glasses/data/responses/api_list_response.dart';
+import 'package:glasses/data/responses/month_combo_order_response.dart';
 import 'package:glasses/domain/entities/payment_details_confirm_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 
@@ -54,7 +56,13 @@ abstract class OrderRepository {
     WaitPaymentOrderParams? params,
   });
 
-  Future<void> submitConfirmUser(String orderId);
+  // Future<void> submitConfirmUser(String orderId);
+  // v1
+  Future<void> submitConfirmUser({
+    required String clientId,
+    required String paymentContent,
+  });
 
   Future<PaymentDetailsConfirmEntity> getDetailsOrder(String orderId);
+  Future<MonthComboOrderResponse> createMonthComboOrder(MonthComboOrderParams params);
 }

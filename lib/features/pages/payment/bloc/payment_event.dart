@@ -2,6 +2,9 @@ part of 'payment_bloc.dart';
 
 sealed class PaymentEvent extends BaseEvent {}
 
+typedef PackageCheckoutSuccess = void Function(OrderCreatedEntity);
+typedef ComboCheckoutSuccess = void Function(MonthComboOrderResponse);
+
 class InitialPaymentEvent extends PaymentEvent {
   final List<CartEntity>? cartEntities;
   final AddressEntity? address;
@@ -32,20 +35,22 @@ class RemoveVoucherEvent extends PaymentEvent {
   RemoveVoucherEvent({required this.entityId});
 }
 
-typedef OrderCreatedSuccessCallback = void Function(OrderCreatedEntity);
-
 class CheckoutPaymentEvent extends PaymentEvent {
-  OrderCreatedSuccessCallback? onSuccess;
-  VoidCallback? onFailure;
-  CheckoutPaymentEvent({this.onSuccess, this.onFailure});
+  final PackageCheckoutSuccess? onPackageSuccess;
+  final ComboCheckoutSuccess? onComboSuccess;
+  final VoidCallback? onFailure;
+  CheckoutPaymentEvent(
+      {this.onPackageSuccess, this.onComboSuccess, this.onFailure});
 }
 
 class ConfirmPaymentEvent extends PaymentEvent {
-  final String orderId;
+  final String clientId;
+  final String paymentContent;
   final VoidCallback? onSuccess;
   final VoidCallback? onFailure;
   ConfirmPaymentEvent({
-    required this.orderId,
+    required this.clientId,
+    required this.paymentContent,
     this.onSuccess,
     this.onFailure,
   });
@@ -107,4 +112,12 @@ class UpdateCartItemFullOptionsEvent extends PaymentEvent {
     required this.itemId,
     required this.options,
   });
+}
+
+typedef MonthComboCheckoutSuccess = void Function(MonthComboOrderResponse);
+
+class CheckoutMonthComboPaymentEvent extends PaymentEvent {
+  final MonthComboCheckoutSuccess? onSuccess;
+  final VoidCallback? onFailure;
+  CheckoutMonthComboPaymentEvent({this.onSuccess, this.onFailure});
 }
