@@ -60,8 +60,7 @@ class OrderParams {
       'userBankId': userBankId,
       'isCashPayment': isCashPayment,
       'note': note,
-      'listOrderMonthCombo':
-      orderMonthCombos.map((e) => e.toJson()).toList(),
+      'listOrderMonthCombo': orderMonthCombos.map((e) => e.toJson()).toList(),
       'listOrderPackage': orderPackages.map((e) => e.toJson()).toList(),
     });
 
@@ -74,12 +73,14 @@ class OrderPackageParams {
   final String packageId;
   final bool isNumberLucky;
   final String? voucherId;
+  final String? orderMonthComboId;
   final List<OrderServiceParams> orderServices;
 
   OrderPackageParams({
     required this.packageId,
     this.isNumberLucky = false,
     this.voucherId,
+    this.orderMonthComboId,
     this.orderServices = const [],
   });
 
@@ -88,6 +89,7 @@ class OrderPackageParams {
       'packageId': packageId,
       'isNumberLucky': isNumberLucky,
       'voucherId': voucherId,
+      'orderMonthComboId': orderMonthComboId,
       'listOrderService': orderServices.map((e) => e.toJson()).toList(),
     });
   }
@@ -105,8 +107,7 @@ class OrderServiceParams {
   Map<String, dynamic> toJson() {
     return _cleanMap({
       'serviceId': serviceId,
-      'listOrderServiceType':
-      orderServiceTypes.map((e) => e.toJson()).toList(),
+      'listOrderServiceType': orderServiceTypes.map((e) => e.toJson()).toList(),
     });
   }
 }
@@ -133,7 +134,7 @@ class OrderServiceTypeParams {
       'quantity': quantity,
       'isAddSurcharge': isAddSurcharge,
       'listOrderTechnician':
-      listOrderTechnician?.map((e) => e.toJson()).toList(),
+          listOrderTechnician?.map((e) => e.toJson()).toList(),
     });
   }
 }
@@ -181,7 +182,7 @@ class OrderMonthComboParams {
     return _cleanMap({
       'monthComboId': monthComboId,
       'listOrderComboPackage':
-      orderComboPackages.map((e) => e.toJson()).toList(),
+          orderComboPackages.map((e) => e.toJson()).toList(),
     });
   }
 }

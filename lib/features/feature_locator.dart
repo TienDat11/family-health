@@ -312,6 +312,7 @@ void setupFeatureLocator() {
       fetchOrders: domainLocator(),
       cancelOrder: domainLocator(),
       getOrderComplains: domainLocator(),
+      validateCombo: domainLocator(),
     ),
   );
 

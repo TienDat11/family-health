@@ -23,10 +23,12 @@ class OnInitializeEvent extends CartServiceItemEditEvent {
   final String packageServiceId;
   final double? currentLat;
   final double? currentLon;
+  final PackageServiceEntity? prebuilt;
   OnInitializeEvent({
     required this.packageServiceId,
     this.currentLat,
     this.currentLon,
+    this.prebuilt,
   });
 }
 
@@ -359,19 +361,21 @@ class CartServiceItemEditBloc
   ) async {
     try {
       emit(state.copyWith(isInitialLoading: true));
+      PackageServiceEntity? packageService;
+      if (event.prebuilt != null) {
+        packageService = event.prebuilt;
+      } else {
+        fetchPackageService.setParams(event.packageServiceId);
+        packageService = await fetchPackageService.exec();
+      }
 
-      fetchPackageService.setParams(event.packageServiceId);
-      final packageFuture = fetchPackageService.exec();
-
+      final (lat, lon) =
+          await _resolveLatLon(event.currentLat, event.currentLon);
       List<dynamic> technicians = const [];
-      if (event.currentLat != null && event.currentLon != null) {
-        final (lat, lon) =
-            await _resolveLatLon(event.currentLat, event.currentLon);
+      if (_isValidCoord(lat, lon)) {
         technicians =
             await fetchTechnicians.exec(currentLat: lat, currentLon: lon);
       }
-
-      final packageService = await packageFuture;
 
       emit(state.copyWith(
         technicians: technicians,

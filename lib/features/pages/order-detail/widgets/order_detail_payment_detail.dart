@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/entities/cart_entity.dart'; // <-- thêm dòng này
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -101,6 +102,7 @@ class OrderDetailPaymentDetail extends StatelessWidget {
                 ),
               ],
             ),
+            // skeleton cho pill trạng thái
             Container(
               decoration: BoxDecoration(
                 color: UIColors.green100,
@@ -114,7 +116,7 @@ class OrderDetailPaymentDetail extends StatelessWidget {
                 height: UISizes.height.h22,
                 width: UISizes.width.w100,
               ),
-            )
+            ),
           ],
         ),
       );
@@ -123,6 +125,12 @@ class OrderDetailPaymentDetail extends StatelessWidget {
     final entity = context.select<OrderDetailBloc, OrderEntity?>(
       (b) => b.state.entity,
     );
+
+    final isCombo = entity?.type == CartType.combo;
+    final isPaid = entity?.isPayment == true;
+    final isActivatedCombo =
+        (entity?.comboStatusRaw?.toLowerCase() == 'dakichhoat');
+    final showPaidPill = isCombo && (isPaid || isActivatedCombo);
 
     return Container(
       color: UIColors.white,
@@ -199,6 +207,11 @@ class OrderDetailPaymentDetail extends StatelessWidget {
               ),
             ],
           ),
+          if (isCombo) ...[
+            showPaidPill
+                ? const PaymentDoneWidget()
+                : const PaymentNotYetWidget(),
+          ],
         ],
       ),
     );

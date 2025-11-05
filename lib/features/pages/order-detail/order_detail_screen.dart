@@ -17,9 +17,11 @@ import 'package:glasses/features/pages/order-detail/widgets/order_detail_package
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_payment_detail.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_payment_widget.dart';
 import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
+import 'package:glasses/features/pages/orders/use_combo_mapper.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
+import 'package:glasses/features/widgets/dialogs/cart_service_item_edit_bloc.dart';
 import 'package:glasses/features/widgets/dialogs/dialogs.dart';
 import 'package:glasses/features/widgets/dialogs/order_journey_dialog.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
@@ -48,12 +50,17 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
         OrderDetailScreenInterface,
         OrderCancelRequestDialogDelegate,
         OrderCancelFormDialogDelegate,
-        OrderCancelCompletedDialogDelegate {
+        OrderCancelCompletedDialogDelegate
+    implements
+        CartServiceItemSelectPackageDialogDelegate,
+        CartServiceItemTimeDialogV2Delegate {
   late OrderDetailBloc _bloc;
   late OrderBloc _orderBloc;
+
   @override
   void initState() {
     _bloc = featureLocator.get<OrderDetailBloc>();
+    _orderBloc = featureLocator.get<OrderBloc>();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialOrderDetailEvent(id: widget.id));
@@ -63,45 +70,69 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BaseView.bloc(
-      bloc: _bloc,
-      header: BackTitleHeader(title: context.orderDetail),
-      body: RefreshIndicator(
-        onRefresh: _onRefresh,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(
-            children: [
-              SizedBox(height: UISizes.height.h16),
-              OrderDetailInformationWidget(
-                onViewOrderJourney: onViewOrderJourney,
-              ),
-              SizedBox(height: UISizes.height.h16),
-              const OrderDetailAddressWidget(),
-              SizedBox(height: UISizes.height.h16),
-              const OrderDetailPackageList(),
-              SizedBox(height: UISizes.height.h16),
-              const OrderDetailPaymentWidget(),
-              SizedBox(height: UISizes.height.h16),
-              const OrderDetailPaymentDetail(),
-              SizedBox(height: UISizes.height.h16),
-              BlocBuilder<OrderDetailBloc, OrderDetailState>(
-                builder: (_, state) {
-                  if (state.entity?.type == CartType.combo) {
-                    return const ComboDetailActionsWidget();
-                  }
-                  return OrderDetailActionsWidget(
-                    onComplainPressed: onComplainPressed,
-                    openCancelOrderDialog: openCancelOrderDialog,
-                    onTakeReviewPressed: () {
-                      context.router.push(ReviewRoute(orderId: widget.id));
+    return BlocProvider.value(
+      value: _orderBloc,
+      child: BlocListener<OrderBloc, OrderState>(
+        listenWhen: (p, n) => p.navTick != n.navTick,
+        listener: (ctx, s) async {
+          if (s.errorMessage != null) {
+            ToastUtils.show(
+              ctx,
+              title: context.failed,
+              message: s.errorMessage!,
+            );
+            ctx.read<OrderBloc>().add(ClearOrderMessage());
+            return;
+          }
+          if (s.useComboOrderId == widget.id) {
+            final order = _bloc.state.entity;
+            if (order != null) {
+              await _startUseComboFlow(ctx, order);
+            }
+            ctx.read<OrderBloc>().add(ConsumeUseComboNav());
+          }
+        },
+        child: BaseView.bloc(
+          bloc: _bloc,
+          header: BackTitleHeader(title: context.orderDetail),
+          body: RefreshIndicator(
+            onRefresh: _onRefresh,
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              child: Column(
+                children: [
+                  SizedBox(height: UISizes.height.h16),
+                  OrderDetailInformationWidget(
+                    onViewOrderJourney: onViewOrderJourney,
+                  ),
+                  SizedBox(height: UISizes.height.h16),
+                  const OrderDetailAddressWidget(),
+                  SizedBox(height: UISizes.height.h16),
+                  const OrderDetailPackageList(),
+                  SizedBox(height: UISizes.height.h16),
+                  const OrderDetailPaymentWidget(),
+                  SizedBox(height: UISizes.height.h16),
+                  const OrderDetailPaymentDetail(),
+                  SizedBox(height: UISizes.height.h16),
+                  BlocBuilder<OrderDetailBloc, OrderDetailState>(
+                    builder: (_, state) {
+                      if (state.entity?.type == CartType.combo) {
+                        return const ComboDetailActionsWidget();
+                      }
+                      return OrderDetailActionsWidget(
+                        onComplainPressed: onComplainPressed,
+                        openCancelOrderDialog: openCancelOrderDialog,
+                        onTakeReviewPressed: () {
+                          context.router.push(ReviewRoute(orderId: widget.id));
+                        },
+                        onReOrderPressed: _onReorderPressed,
+                      );
                     },
-                    onReOrderPressed: _onReorderPressed,
-                  );
-                },
+                  ),
+                  SizedBox(height: UISizes.height.h16),
+                ],
               ),
-              SizedBox(height: UISizes.height.h16),
-            ],
+            ),
           ),
         ),
       ),
@@ -230,5 +261,120 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
   @override
   void openOrder(BuildContext context, String orderId) {
     context.router.push(OrderDetailRoute(id: orderId));
+  }
+
+  Future<void> _startUseComboFlow(
+      BuildContext context, OrderEntity order) async {
+    final mapped = UseComboMapper.fromOrder(order);
+    final baseCart = mapped.cart;
+    final items = mapped.items;
+    if (items.isEmpty) return;
+
+    final editBloc = featureLocator.get<CartServiceItemEditBloc>();
+    editBloc.add(CartServiceItemClearEvent());
+
+    for (int idx = 0; idx < items.length; idx++) {
+      final item = items[idx];
+      final isLast = idx == items.length - 1;
+
+      final prebuilt = UseComboMapper.prebuiltForService(order, item.id);
+      if (prebuilt == null) return;
+
+      final int remaining = order.numberUsageRemaining ?? 0;
+      final Map<String, int> maxByOptionId = {
+        for (final o in prebuilt.options) o.id: remaining,
+      };
+
+      final pkgDlg = CartServiceItemSelectPackageDialog(
+        entity: item,
+        bloc: editBloc,
+        limitToOne: true,
+        allowQuantityAdjust: true,
+        prebuiltPackageService: prebuilt,
+        maxByOptionId: maxByOptionId,
+      )
+        ..initialize(context: context)
+        ..delegate = this;
+
+      final ok = await pkgDlg.show();
+      if (ok != true) return;
+
+      final selected = List<CartItemOptionEntity>.from(
+        editBloc.state.selectedOptions ?? const [],
+      );
+      final counts = Map<String, int>.from(
+        editBloc.state.numOfOptions ?? const {},
+      );
+      for (final o in selected) {
+        o.numOfOption = counts[o.id] ?? 0;
+        o.isSelected = true;
+      }
+      item.selectedOptions = selected;
+
+      final tempCart = CartEntity(
+        id: baseCart.id,
+        title: baseCart.title,
+        thumbnail: baseCart.thumbnail,
+        type: CartType.package,
+        items: [item],
+        surcharges: baseCart.surcharges,
+        usageTime: baseCart.usageTime,
+        orderMonthComboId: baseCart.orderMonthComboId,
+        comboOptionMaxById: maxByOptionId,
+      );
+
+      final timeDlg = CartServiceItemSelectTimeDialogV2(
+        cartEntity: tempCart,
+        entity: item,
+        flowMode: BookingFlowMode.purchase,
+        bloc: editBloc,
+        onPurchaseNavigate: isLast
+            ? () {
+                if (!context.mounted) return;
+                final finalCart = CartEntity(
+                  id: baseCart.id,
+                  title: baseCart.title,
+                  thumbnail: baseCart.thumbnail,
+                  type: CartType.package,
+                  items: [item],
+                  surcharges: baseCart.surcharges,
+                  usageTime: baseCart.usageTime,
+                  orderMonthComboId: baseCart.orderMonthComboId,
+                  comboOptionMaxById: maxByOptionId,
+                );
+                context.router.push(PaymentRoute(entities: [finalCart]));
+              }
+            : null,
+      )
+        ..initialize(context: context)
+        ..delegate = this;
+
+      final okTime = await timeDlg.show();
+      if (okTime != true) return;
+    }
+  }
+
+  @override
+  void onConfirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> selectedOptions,
+    required Map<String, int> numOfOptions,
+  }) {
+    for (final o in selectedOptions) {
+      o.numOfOption = numOfOptions[o.id] ?? o.numOfOption;
+      o.isSelected = true;
+    }
+    entity.selectedOptions = selectedOptions;
+  }
+
+  @override
+  void onTimeDialogV2Confirm({
+    required CartItemEntity entity,
+    required List<CartItemOptionEntity> options,
+  }) {
+    for (final o in options) {
+      o.isSelected = true;
+    }
+    entity.selectedOptions = options;
   }
 }

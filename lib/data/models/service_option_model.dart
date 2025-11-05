@@ -24,6 +24,7 @@ extension ServiceOptionModelExtension on ServiceOptionModel {
   PackageServiceOptionEntity toEntity() {
     return PackageServiceOptionEntity(
       id: id,
+      serviceId: serviceId,
       title: name,
       discount: discount,
       price: price,

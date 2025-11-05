@@ -28,6 +28,7 @@ class _TechnicianOrderTabbarWidgetState
     extends State<TechnicianOrderTabbarWidget> {
   final ScrollController _scrollController = ScrollController();
   final List<GlobalKey> _itemKeys = [];
+
   @override
   void initState() {
     super.initState();
@@ -38,49 +39,44 @@ class _TechnicianOrderTabbarWidgetState
   @override
   void didUpdateWidget(TechnicianOrderTabbarWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.selected != widget.selected) {
+    if (oldWidget.selected != widget.selected ||
+        oldWidget.statuses.length != widget.statuses.length) {
+      _itemKeys
+        ..clear()
+        ..addAll(widget.statuses.map((_) => GlobalKey()));
       _scrollToSelected();
     }
   }
 
   void _scrollToSelected() {
     final selectedIndex = widget.statuses.indexOf(widget.selected);
-    if (selectedIndex != -1) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        double offset = 0;
+    if (selectedIndex == -1) return;
 
-        // Calculate cumulative width of previous items.
-        for (int i = 0; i < selectedIndex; i++) {
-          final keyContext = _itemKeys[i].currentContext;
-          if (keyContext != null) {
-            final width = keyContext.size?.width ?? 0;
-            offset += width;
-          }
-        }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      double offset = 0;
 
-        // Calculate the width of the selected item.
-        final selectedItemContext = _itemKeys[selectedIndex].currentContext;
-        final selectedItemWidth = selectedItemContext?.size?.width ?? 0;
-        final screenWidth =
-            MediaQuery.of(context).size.width - UISizes.width.w32;
+      for (int i = 0; i < selectedIndex; i++) {
+        final keyContext = _itemKeys[i].currentContext;
+        offset += keyContext?.size?.width ?? 0;
+      }
 
-        // Calculate offset to center the selected item.
-        final targetOffset =
-            offset - (screenWidth / 2) + (selectedItemWidth / 2);
+      final selectedItemContext = _itemKeys[selectedIndex].currentContext;
+      final selectedItemWidth = selectedItemContext?.size?.width ?? 0;
+      final screenWidth = MediaQuery.of(context).size.width - UISizes.width.w32;
 
-        // Ensure offset stays within the scroll range.
-        final clampedOffset = targetOffset.clamp(
-          0.0,
-          _scrollController.position.maxScrollExtent,
-        );
+      final targetOffset =
+          offset - (screenWidth / 2) + (selectedItemWidth / 2);
 
-        _scrollController.animateTo(
-          clampedOffset,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeInOut,
-        );
-      });
-    }
+      if (!_scrollController.hasClients) return;
+      final max = _scrollController.position.maxScrollExtent;
+      final clampedOffset = targetOffset.clamp(0.0, max);
+
+      _scrollController.animateTo(
+        clampedOffset,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    });
   }
 
   @override
@@ -92,26 +88,26 @@ class _TechnicianOrderTabbarWidgetState
         controller: _scrollController,
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-        itemBuilder: (BuildContext context, int index) {
-          return OrderTabItem(
+        itemCount: widget.statuses.length,
+        itemBuilder: (context, index) {
+          return _TechOrderTabItem(
             key: _itemKeys[index],
             status: widget.statuses[index],
             isSelected: widget.statuses[index] == widget.selected,
             onChanged: widget.onChanged,
           );
         },
-        itemCount: widget.statuses.length,
       ),
     );
   }
 }
 
-class OrderTabItem extends StatelessWidget {
+class _TechOrderTabItem extends StatelessWidget {
   final OrderStatus status;
   final bool isSelected;
   final OnOrderTabbarChanged? onChanged;
 
-  const OrderTabItem({
+  const _TechOrderTabItem({
     super.key,
     required this.status,
     required this.isSelected,
@@ -121,9 +117,7 @@ class OrderTabItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        onChanged?.call(status);
-      },
+      onTap: () => onChanged?.call(status),
       child: Container(
         padding: EdgeInsets.only(
           bottom: UISizes.height.h6,
@@ -140,25 +134,21 @@ class OrderTabItem extends StatelessWidget {
         ),
         alignment: Alignment.bottomCenter,
         child: UIText(
-          title: _statusTitle(context),
+          title: switch (status) {
+            OrderStatus.all => context.all,
+            OrderStatus.ordered => context.pendingConfirmation,
+            OrderStatus.received => context.received,
+            OrderStatus.prepare => context.prepare,
+            OrderStatus.progress => context.inProgress,
+            OrderStatus.completed => context.completed,
+            OrderStatus.cancelled => context.cancelled,
+            OrderStatus.complain => context.complain,
+          },
           titleColor: isSelected ? UIColors.primaryColor : UIColors.title,
           fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
           titleSize: UISizes.font.sp14,
         ),
       ),
     );
-  }
-
-  String _statusTitle(BuildContext context) {
-    return switch (status) {
-      OrderStatus.all => context.all,
-      OrderStatus.ordered => context.pendingConfirmation,
-      OrderStatus.received => context.received,
-      OrderStatus.prepare => context.prepare,
-      OrderStatus.progress => context.inProgress,
-      OrderStatus.completed => context.completed,
-      OrderStatus.cancelled => context.cancelled,
-      OrderStatus.complain => context.complain,
-    };
   }
 }

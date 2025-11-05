@@ -404,6 +404,10 @@ void setupDomainLocator() {
     );
   });
 
+  domainLocator.registerFactory<ValidateOrderComboUseCase>(() {
+    return ValidateOrderComboUseCase(repository: dataLocator());
+  });
+
   // vouchers
   domainLocator.registerFactory<FetchVoucherListUseCase>(() {
     return FetchVoucherListUseCase(

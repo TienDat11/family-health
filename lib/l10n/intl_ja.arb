@@ -1,6 +1,17 @@
 {
   "@@locale": "ja",
-  "login": "ログイン",
+  "use": "Sử dụng",
+  "checking": "Đang kiểm tra",
+  "remainingLabel": "Còn lại",
+  "expiryLabel": "Thời hạn",
+  "remainingAndExpiry": "Còn lại: *{remaining}/{total}* lần   Thời hạn: *{date}*",
+  "@remainingAndExpiry": {
+    "placeholders": {
+      "remaining": {"example": "3", "type": "int"},
+      "total": {"example": "5", "type": "int"},
+      "date": {"example": "24/12/2025", "type": "String"}
+    }
+  },  "login": "ログイン",
   "register": "登録",
   "whoAreYou": "あなたは誰ですか？",
   "client": "クライアント",

@@ -53,6 +53,15 @@ class OrderModel with _$OrderModel {
     List<ModelOrId<LuckyNumberModel>>? luckyNumbers,
     @JsonKey(name: 'listOrderPackage') List<OrderPackageModel>? orderPackages,
     @JsonKey(name: 'clientCancelOrderId') OrderCancelModel? orderCancel,
+    // --- V2 Combo (flat) optional fields ---
+    @JsonKey(name: 'monthComboId') ComboModel? monthCombo,
+    @JsonKey(name: 'listOrderComboPackage')
+    List<OrderComboPackageModel>? orderComboPackages,
+    DateTime? expireDate,
+    int? numberUsage,
+    int? giveMore,
+    int? numberUsageRemaining,
+    int? usageTime,
   }) = _OrderModel;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) =>
@@ -94,13 +103,13 @@ extension OrderModelExtension on OrderModel {
       : _collectTechIdsFallback();
 
   OrderEntity toListEntity() {
-    // COMBO
+    // COMBO - V1 (legacy) via listOrderMonthCombo
     if (orderMonthCombos != null && orderMonthCombos!.isNotEmpty) {
       final OrderMonthComboModel comboModel = orderMonthCombos!.first;
-      final OrderComboPackageModel? comboPackageModel =
+      final OrderComboPackageModel? firstComboPackage =
           comboModel.orderComboPackages.firstOrNull;
 
-      return OrderEntity.combo(
+      return OrderEntity.comboV1(
         id: id,
         orderCode: code,
         title: comboModel.combo.name,
@@ -120,9 +129,61 @@ extension OrderModelExtension on OrderModel {
             .toList(),
         cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
         combo: comboModel.combo.toEntity(),
-        comboPackage: comboPackageModel?.comboPackage.toEntity(),
+        comboPackage: firstComboPackage?.comboPackage.toEntity(),
         client: client?.model,
         technicianIds: _techIds,
+        // V1 thường không có counters/expire ở root; để null/fallback
+        comboPackages: comboModel.orderComboPackages
+            .map((e) => e.comboPackage.toEntity())
+            .toList(),
+        usageTimeMinutes: comboModel.combo.usageTime,
+        comboStatusRaw: orderStatus,
+      );
+    }
+
+    // COMBO - V2 (flat) via monthComboId + counters
+    final bool hasV2Signals = monthCombo != null ||
+        expireDate != null ||
+        numberUsage != null ||
+        giveMore != null ||
+        numberUsageRemaining != null ||
+        usageTime != null ||
+        (orderComboPackages != null && orderComboPackages!.isNotEmpty);
+    if (hasV2Signals) {
+      return OrderEntity.comboV2(
+        id: id,
+        orderCode: code,
+        title: (monthCombo?.name ?? Constants.kEmpty),
+        isPayment: isPayment,
+        isCashPayment: isCashPayment,
+        status: orderStatus == null
+            ? OrderStatus.cancelled
+            : OrderStatus.fromValue(orderStatus!),
+        total: totalMoney,
+        deposit: depositMoney,
+        technicianAmount: technicianAmount,
+        orderDate: date ?? DateTime.now(),
+        address: address?.model?.toEntity(),
+        luckyNumbers: (luckyNumbers ?? [])
+            .map((e) => e.model?.toEntityOrNull())
+            .whereType<LuckyNumberEntity>()
+            .toList(),
+        cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
+        combo: monthCombo?.toEntity(),
+        comboPackage: (orderComboPackages?.isNotEmpty ?? false)
+            ? orderComboPackages!.first.comboPackage.toEntity()
+            : null,
+        comboPackages: (orderComboPackages ?? [])
+            .map((e) => e.comboPackage.toEntity())
+            .toList(),
+        client: client?.model,
+        technicianIds: _techIds,
+        expireDate: expireDate,
+        numberUsage: numberUsage,
+        giveMore: giveMore,
+        numberUsageRemaining: numberUsageRemaining,
+        usageTimeMinutes: usageTime,
+        comboStatusRaw: orderStatus,
       );
     }
 
@@ -179,7 +240,6 @@ extension OrderModelExtension on OrderModel {
       );
     }
 
-    // FALLBACK
     return OrderEntity.package(
       id: id,
       orderCode: Constants.kEmpty,
@@ -193,7 +253,7 @@ extension OrderModelExtension on OrderModel {
       status: OrderStatus.cancelled,
       services: const [],
       cancelReason: "",
-      technicianIds: _techIds, // NEW
+      technicianIds: _techIds,
     );
   }
 }

@@ -153,6 +153,8 @@ class _CartScreenState extends State<CartScreen>
             items: newItems,
             surcharges: e.surcharges,
             usageTime: e.usageTime,
+            orderMonthComboId: e.orderMonthComboId,
+            comboOptionMaxById: e.comboOptionMaxById,
           ));
         }
       } else {
@@ -166,6 +168,8 @@ class _CartScreenState extends State<CartScreen>
             items: picked,
             surcharges: e.surcharges,
             usageTime: e.usageTime,
+            orderMonthComboId: e.orderMonthComboId,
+            comboOptionMaxById: e.comboOptionMaxById,
           ));
         }
       }

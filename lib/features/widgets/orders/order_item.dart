@@ -11,9 +11,8 @@ import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/orders/order_status_mixin.dart';
-import 'package:glasses/features/widgets/orders/widgets/ui_order_combo_service_item.dart';
 import 'package:glasses/features/widgets/orders/widgets/ui_order_package_item.dart';
-import 'package:glasses/plugins/countries/strings/en.dart';
+import 'package:glasses/features/widgets/orders/widgets/ui_order_combo_item_new.dart';
 
 mixin OrderItemInterface {
   void onTakeReview();
@@ -26,8 +25,10 @@ class OrderItem extends StatelessWidget with OrderItemInterface, OrderStatusMixi
   final VoidCallback? onItemPressed;
   final VoidCallback? onItemCanceled;
   final VoidCallback? onTakeReviewed;
+  final void Function(OrderEntity)? onUseComboPressed;
   final bool isCancelling;
   final bool isCancelled;
+  final bool isUsingCombo;
 
   const OrderItem({
     super.key,
@@ -35,8 +36,10 @@ class OrderItem extends StatelessWidget with OrderItemInterface, OrderStatusMixi
     this.onItemPressed,
     this.onItemCanceled,
     this.onTakeReviewed,
+    this.onUseComboPressed,
     this.isCancelling = false,
     this.isCancelled = false,
+    this.isUsingCombo = false,
   });
 
   @override
@@ -141,94 +144,15 @@ class OrderItem extends StatelessWidget with OrderItemInterface, OrderStatusMixi
         ),
       );
     }
-    return GestureDetector(
-      onTap: onItemPressed,
-      child: Container(
-        decoration: BoxDecoration(
-          color: UIColors.white,
-          boxShadow: [
-            BoxShadow(
-              color: UIColors.black.withOpacity(0.04),
-              blurRadius: UISizes.square.r12,
-            ),
-          ],
-          borderRadius: BorderRadius.circular(UISizes.square.r12),
-        ),
-        clipBehavior: Clip.hardEdge,
-        child: Column(
-          children: [
-            Container(
-              padding: EdgeInsets.all(UISizes.square.r12),
-              decoration: BoxDecoration(
-                color: UIColors.green500,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: UIText(
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      title: entity.title.toUpperCase(),
-                      titleColor: UIColors.white,
-                      fontWeight: FontWeight.w600,
-                      titleSize: UISizes.font.sp16,
-                    ),
-                  ),
-                  const Spacer(),
-                  if (effectiveStatus == OrderStatus.completed) ...[
-                    GestureDetector(
-                      onTap: onTakeReview,
-                      child: Row(
-                        children: [
-                          UIText(
-                            title: context.takeReview,
-                            titleColor: UIColors.white,
-                            fontWeight: FontWeight.w500,
-                            titleSize: UISizes.font.sp14,
-                          ),
-                          SizedBox(width: UISizes.square.r8),
-                          SvgPicture.asset(UISvgs.editSvg),
-                        ],
-                      ),
-                    )
-                  ],
-                ],
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.all(UISizes.square.r12),
-              child: UIOrderComboServiceItem(
-                entity: entity.combo!,
-                orderItem: entity.comboPackage!,
-              ),
-            ),
-            Divider(
-              color: UIColors.enableBorder,
-              height: UISizes.height.h1,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: UISizes.square.r10,
-                vertical: UISizes.square.r6,
-              ),
-              child: Row(
-                children: [
-                  UIText(
-                    title: context.statusText(context.status),
-                    titleColor: UIColors.title,
-                    fontWeight: FontWeight.w500,
-                    titleSize: UISizes.font.sp12,
-                  ),
-                  SizedBox(width: UISizes.square.r4),
-                  getOrderStatus(context, effectiveStatus),
-                  const Spacer(),
-                  _buildActionButton(context, effectiveStatus),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+    return UIOrderComboItemNew(
+      entity: entity,
+      onPressedHeader: onItemPressed,
+      onPressedUse: isUsingCombo
+          ? null
+          : (onUseComboPressed != null
+              ? () => onUseComboPressed!(entity)
+              : null),
+      isUsing: isUsingCombo,
     );
   }
 

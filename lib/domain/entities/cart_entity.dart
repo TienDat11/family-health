@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
-import 'package:glasses/domain/entities/technician_entity.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
 enum CartType {
@@ -10,7 +9,6 @@ enum CartType {
   package("package");
 
   const CartType(this.value);
-
   final String value;
 }
 
@@ -22,6 +20,8 @@ class CartEntity {
   List<CartItemEntity> items;
   List<SurchargeEntity> surcharges;
   final int usageTime;
+  final String? orderMonthComboId;
+  final Map<String, int>? comboOptionMaxById;
 
   CartEntity({
     required this.id,
@@ -31,6 +31,8 @@ class CartEntity {
     this.items = const [],
     this.surcharges = const [],
     this.usageTime = 0,
+    this.orderMonthComboId,
+    this.comboOptionMaxById,
   });
 
   @override
@@ -47,13 +49,9 @@ enum SurchargeType {
   final String value;
 
   static SurchargeType? tryParse(String? s) {
-    if (s == SurchargeType.time.value) {
-      return SurchargeType.time;
-    } else if (s == SurchargeType.distance.value) {
-      return SurchargeType.distance;
-    } else {
-      return null;
-    }
+    if (s == SurchargeType.time.value) return SurchargeType.time;
+    if (s == SurchargeType.distance.value) return SurchargeType.distance;
+    return null;
   }
 }
 
@@ -97,9 +95,7 @@ class CartItemEntity {
   });
 
   @override
-  String toString() {
-    return "[id: $id]";
-  }
+  String toString() => "[id: $id]";
 }
 
 class CartItemOptionEntity {
@@ -108,6 +104,7 @@ class CartItemOptionEntity {
   final String title;
   final int price;
   final int discount;
+  final String? serviceId; // <- optional, used for payload
   int numOfOption;
   DateTime? date;
   String? time;
@@ -128,6 +125,7 @@ class CartItemOptionEntity {
     required this.title,
     required this.price,
     required this.discount,
+    this.serviceId,
     this.isSelected = false,
     this.numOfOption = 0,
     this.date,
@@ -143,8 +141,9 @@ class CartItemOptionEntity {
       id: id,
       title: title,
       price: price,
-      isSelected: isSelected,
       discount: discount,
+      serviceId: serviceId,
+      isSelected: isSelected,
       numOfOption: numOfOption,
       date: date,
       time: time,
@@ -167,6 +166,7 @@ class CartItemOptionEntity {
       "numOfOption": numOfOption,
       "date": date,
       "time": time,
+      "serviceId": serviceId,
     };
   }
 }
@@ -179,14 +179,14 @@ extension CartEntityLogExt on CartEntity {
       "thumbnail": thumbnail,
       "type": type.value,
       "usageTime": usageTime,
+      "orderMonthComboId": orderMonthComboId,
+      "comboOptionMaxById": comboOptionMaxById,
       "surcharges": surcharges.map((e) => e.toLogMap()).toList(),
       "items": items.map((e) => e.toLogMap()).toList(),
     };
   }
 
-  String toLogString() {
-    return jsonEncode(toLogMap());
-  }
+  String toLogString() => jsonEncode(toLogMap());
 
   void log({String prefix = "CartEntity"}) {
     LogUtils.d("$prefix: ${toLogString()}");
@@ -235,6 +235,7 @@ extension CartItemOptionEntityLogExt on CartItemOptionEntity {
       "time": time,
       "timeSurcharge": timeSurcharge,
       "distanceSurcharge": distanceSurcharge,
+      "serviceId": serviceId,
       "technicians": technicians?.map((e) {
         return {
           "id": e.technician.id,
@@ -247,7 +248,6 @@ extension CartItemOptionEntityLogExt on CartItemOptionEntity {
   }
 }
 
-// v2 thanh toán combo đã chỉnh sửa
 CartEntity cartFromCombo(ComboEntity combo, PackageComboEntity selected) {
   return CartEntity(
     id: combo.id,

@@ -16,18 +16,21 @@ mixin CartServiceItemSelectPackageDialogDelegate {
 class CartServiceItemSelectPackageDialog extends BaseDialog {
   final CartServiceItemEditBloc _bloc;
   late CartServiceItemSelectPackageDialogDelegate? delegate;
-
+  final PackageServiceEntity? prebuiltPackageService;
   CartServiceItemSelectPackageDialog({
     required this.entity,
     required CartServiceItemEditBloc bloc,
     this.limitToOne = false,
     this.allowQuantityAdjust = true,
+    this.maxByOptionId,
+    this.prebuiltPackageService,
   }) : _bloc = bloc {
-    _bloc.add(OnInitializeEvent(packageServiceId: entity.id));
+    _bloc.add(OnInitializeEvent(packageServiceId: entity.id, prebuilt: prebuiltPackageService));
   }
 
   final bool limitToOne;
   final bool allowQuantityAdjust;
+  final Map<String, int>? maxByOptionId;
   late CartItemEntity entity;
 
   @override
@@ -112,6 +115,7 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
                     limitToOne: limitToOne,
                     allowQuantityAdjust: allowQuantityAdjust,
                     maxQuantity: maxQuantity,
+                    maxByOptionId: maxByOptionId,
                     selectedOptions: selectedOptions ?? [],
                     numOfOptions: numOfOptions ?? {},
                     packageServiceEntity: packageServiceEntity,
@@ -283,6 +287,7 @@ class UsingServiceOptionsWidget extends StatelessWidget {
   final bool limitToOne;
   final bool allowQuantityAdjust;
   final int maxQuantity;
+  final Map<String, int>? maxByOptionId;
 
   const UsingServiceOptionsWidget({
     super.key,
@@ -298,6 +303,7 @@ class UsingServiceOptionsWidget extends StatelessWidget {
     this.limitToOne = false,
     this.allowQuantityAdjust = true,
     required this.maxQuantity,
+    this.maxByOptionId,
   });
 
   @override
@@ -351,7 +357,8 @@ class UsingServiceOptionsWidget extends StatelessWidget {
                     numOfOption: v,
                     onDecrease: onDecrease,
                     onIncrease: onIncrease,
-                    maxQuantity: Constants.kQuantity,
+                    // Use max cap from combo per option if provided; fallback to dialog-level cap
+                    maxQuantity: (maxByOptionId?[option.id] ?? maxQuantity),
                   );
                 },
                 separatorBuilder: (_, __) =>
@@ -411,7 +418,9 @@ class UsedTimeServiceItem extends StatelessWidget {
         ? (allowQuantityAdjust
             ? (isSelected && !reachedMax ? UIColors.primary : UIColors.gray500)
             : UIColors.gray400)
-        : (isSelected ? UIColors.primary : UIColors.gray500);
+        : (isSelected
+            ? (!reachedMax ? UIColors.primary : UIColors.gray500)
+            : UIColors.gray500);
 
     return GestureDetector(
       onTap: () {
@@ -521,6 +530,9 @@ class UsedTimeServiceItem extends StatelessWidget {
                         numOfOption >= maxQuantity) return;
                     final next = allowQuantityAdjust ? numOfOption + 1 : 1;
                     onIncrease?.call(entity, next);
+                    return;
+                  }
+                  if (allowQuantityAdjust && maxQuantity > 0 && numOfOption >= maxQuantity) {
                     return;
                   }
                   onIncrease?.call(entity, numOfOption + 1);

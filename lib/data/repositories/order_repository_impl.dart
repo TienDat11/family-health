@@ -254,4 +254,29 @@ class OrderRepositoryImpl extends OrderRepository {
         PaymentDetailsConfirmModel.fromJson(response.data).toEntity();
     return data;
   }
+
+  @override
+  Future<void> validateOrderCombo({
+    required String orderMonthComboId,
+    bool isValidate = true,
+  }) async {
+    try {
+      final body = {
+        "isValidate": isValidate,
+        "orderMonthComboId": orderMonthComboId,
+      };
+      LogUtils.methodIn(message: jsonEncode(body));
+      await client.post(ApiEndpoints.validateOrderCombo, data: body);
+    } on DioError catch (e) {
+      try {
+        final data = e.response?.data;
+        final msg = (data is Map && data['message'] is String)
+            ? data['message'] as String
+            : e.message;
+        throw Exception(msg);
+      } catch (_) {
+        rethrow;
+      }
+    }
+  }
 }

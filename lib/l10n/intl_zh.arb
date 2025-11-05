@@ -1,6 +1,17 @@
 {
   "@@locale": "zh",
-  "login": "登录",
+  "use": "Sử dụng",
+  "checking": "Đang kiểm tra",
+  "remainingLabel": "Còn lại",
+  "expiryLabel": "Thời hạn",
+  "remainingAndExpiry": "Còn lại: *{remaining}/{total}* lần   Thời hạn: *{date}*",
+  "@remainingAndExpiry": {
+    "placeholders": {
+      "remaining": {"example": "3", "type": "int"},
+      "total": {"example": "5", "type": "int"},
+      "date": {"example": "24/12/2025", "type": "String"}
+    }
+  },  "login": "登录",
   "register": "注册",
   "whoAreYou": "你是谁？",
   "client": "客户",
@@ -50,7 +61,7 @@
   "signUpNow": "立即注册！",
   "or": "或者使用以下方式登录",
   "confirmOTPCode": "确认 OTP 代码",
-  "enterTheCorrectOTPCode": "您已成功验证 OTP。\n请登录使用服务。",
+  "enterTheCorrectOTPCode": "您已成功验证 OTP。",
   "enterTheOTPCode": "请输入发送到您的手机号\n******{tel03} 的 OTP 代码以完成注册。",
   "@enterTheOTPCode": {
     "description": "请输入",

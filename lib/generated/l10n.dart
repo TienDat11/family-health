@@ -50,6 +50,56 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
+  /// `Sử dụng`
+  String get use {
+    return Intl.message(
+      'Sử dụng',
+      name: 'use',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đang kiểm tra`
+  String get checking {
+    return Intl.message(
+      'Đang kiểm tra',
+      name: 'checking',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Còn lại`
+  String get remainingLabel {
+    return Intl.message(
+      'Còn lại',
+      name: 'remainingLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thời hạn`
+  String get expiryLabel {
+    return Intl.message(
+      'Thời hạn',
+      name: 'expiryLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Còn lại: *{remaining}/{total}* lần   Thời hạn: *{date}*`
+  String remainingAndExpiry(int remaining, int total, String date) {
+    return Intl.message(
+      'Còn lại: *$remaining/$total* lần   Thời hạn: *$date*',
+      name: 'remainingAndExpiry',
+      desc: '',
+      args: [remaining, total, date],
+    );
+  }
+
   /// `Login`
   String get login {
     return Intl.message(

@@ -1,4 +1,3 @@
-// features/pages/orders/order_screen.dart
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -48,39 +47,49 @@ class _OrderScreenState extends State<OrderScreen>
     return BaseView.bloc(
       bloc: _bloc,
       header: TitleHeader(title: context.orderManagement),
-      body: Column(
-        children: [
-          SizedBox(height: UISizes.height.h8),
-          FilterSearchWidget(
-            onFilterPressed: onOrderFilterPressed,
-            onSearchPressed: (value) {
-              _bloc.add(SearchOrderEvent(search: value));
-            },
-            onReset: () {
-              _bloc.add(SearchOrderEvent(search: ""));
-            },
-          ),
-          BlocSelector<OrderBloc, OrderState, OrderStatus>(
-            selector: (state) => state.tabSelected,
-            builder: (_, tabSelected) {
-              return OrderTabbarWidget(
-                selected: tabSelected,
-                statuses: OrderStatus.values,
-                onChanged: (OrderStatus newValue) {
-                  _bloc.add(ChangedOrderStatusEvent(status: newValue));
-                },
-              );
-            },
-          ),
-          Expanded(
-            child: OrderListContentWidget(
-              onRefresh: () async {
-                _bloc.add(RefreshOrderListEvent());
+      body: BlocListener<OrderBloc, OrderState>(
+        listenWhen: (prev, next) =>
+            prev.errorMessage != next.errorMessage && prev.navTick == next.navTick,
+        listener: (context, state) {
+          final msg = state.errorMessage;
+          if (msg != null && msg.trim().isNotEmpty) {
+            ToastUtils.show(context, message: msg);
+          }
+        },
+        child: Column(
+          children: [
+            SizedBox(height: UISizes.height.h8),
+            FilterSearchWidget(
+              onFilterPressed: onOrderFilterPressed,
+              onSearchPressed: (value) {
+                _bloc.add(SearchOrderEvent(search: value));
               },
-              onCancelRequest: onCancelPressed,
+              onReset: () {
+                _bloc.add(SearchOrderEvent(search: ""));
+              },
             ),
-          ),
-        ],
+            BlocSelector<OrderBloc, OrderState, OrderStatus>(
+              selector: (state) => state.tabSelected,
+              builder: (_, tabSelected) {
+                return OrderTabbarWidget(
+                  selected: tabSelected,
+                  statuses: OrderStatus.values,
+                  onChanged: (OrderStatus newValue) {
+                    _bloc.add(ChangedOrderStatusEvent(status: newValue));
+                  },
+                );
+              },
+            ),
+            Expanded(
+              child: OrderListContentWidget(
+                onRefresh: () async {
+                  _bloc.add(RefreshOrderListEvent());
+                },
+                onCancelRequest: onCancelPressed,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

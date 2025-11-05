@@ -22,6 +22,7 @@ class ComboEntity extends CartEntity {
   final List<PackageComboEntity> packages;
   final ServiceEntity? service;
   final List<RatingEntity> listRatings;
+  final List<PackageServiceEntity> comboServices;
 
   ComboEntity({
     required super.id,
@@ -35,5 +36,6 @@ class ComboEntity extends CartEntity {
     this.service,
     super.surcharges = const [],
     this.listRatings = const [],
+    this.comboServices = const [],
   }) : super(type: CartType.combo);
 }

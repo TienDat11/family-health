@@ -1,11 +1,14 @@
+// combo_model.dart
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/combo_package_model.dart';
 import 'package:glasses/data/models/list_rating_model.dart';
 import 'package:glasses/data/models/package_model.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
+import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/combo_list_entity.dart';
+import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
@@ -30,6 +33,7 @@ class ComboModel with _$ComboModel {
     @JsonKey(name: 'listComboPackage')
     required List<ComboPackageModel>? listComboPackage,
     @JsonKey(name: 'listRating') List<ListRatingModel>? listRating,
+    @JsonKey(name: 'listService') List<ServiceModel>? listService,
   }) = _ComboModel;
 
   factory ComboModel.fromJson(Map<String, dynamic> json) =>
@@ -56,6 +60,14 @@ extension ComboModelExtension on ComboModel {
   }
 
   ComboEntity toEntity() {
+    final ServiceEntity? serviceEntity = package?.packageModel?.toEntity();
+    final rootServices = (listService ?? []).map((e) => e.toEntity()).toList()
+      ..sort((a, b) => a.title.compareTo(b.title));
+
+    final comboServices = (serviceEntity?.packages.isNotEmpty ?? false)
+        ? serviceEntity!.packages
+        : rootServices;
+
     return ComboEntity(
       id: id,
       thumbnail: _getImageUrl(image),
@@ -66,10 +78,9 @@ extension ComboModelExtension on ComboModel {
       rating: 0,
       packages: (listComboPackage ?? []).map((e) => e.toEntity()).toList()
         ..sort((a, b) => a.title.compareTo(b.title)),
-      service: package?.packageModel?.toEntity(),
-      listRatings: (listRating ?? [])
-          .map((rating) => rating.toEntity())
-          .toList(),
+      service: serviceEntity,
+      listRatings: (listRating ?? []).map((r) => r.toEntity()).toList(),
+      comboServices: comboServices,
     );
   }
 }
