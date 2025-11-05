@@ -31,6 +31,8 @@ class UIRichText extends StatelessWidget {
   final Color? boldColor;
 
   final GestureTapCallback? onTap;
+  final int? maxLines;
+  final TextOverflow? overflow;
 
   const UIRichText({
     super.key,
@@ -45,12 +47,16 @@ class UIRichText extends StatelessWidget {
     this.fontFamily,
     this.boldColor,
     this.onTap,
+    this.maxLines,
+    this.overflow,
   });
 
   @override
   Widget build(BuildContext context) {
     return EasyRichText(
       title,
+      maxLines: maxLines ?? 1,
+      overflow: overflow ?? TextOverflow.ellipsis,
       textAlign: textAlign ?? TextAlign.start,
       patternList: [
         ///bold font

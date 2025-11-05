@@ -9,6 +9,8 @@ import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
+enum OrderComboVariant { v1_legacy, v2_flat }
+
 class OrderEntity {
   final String id;
   final String orderCode;
@@ -26,10 +28,18 @@ class OrderEntity {
   final AddressEntity? address;
   final ComboEntity? combo;
   final PackageComboEntity? comboPackage;
+  final List<PackageComboEntity>? comboPackages;
   final List<OrderPackageServiceEntity>? services;
   final List<LuckyNumberEntity>? luckyNumbers;
   final VoucherEntity? voucher;
   final String? cancelReason;
+  final OrderComboVariant? comboVariant;
+  final String? comboStatusRaw;
+  final int? usageTimeMinutes;
+  final int? numberUsage;
+  final int? numberUsageRemaining;
+  final int? giveMore;
+  final DateTime? expireDate;
 
   OrderEntity.combo({
     required this.id,
@@ -50,9 +60,81 @@ class OrderEntity {
     this.luckyNumbers,
     required this.combo,
     required this.comboPackage,
+    this.comboPackages,
+    this.comboVariant,
+    this.comboStatusRaw,
+    this.usageTimeMinutes,
+    this.numberUsage,
+    this.numberUsageRemaining,
+    this.giveMore,
+    this.expireDate,
   })  : type = CartType.combo,
         services = null,
         technicianIds = technicianIds ?? const [];
+
+  // New: Combo V1 (legacy listOrderMonthCombo)
+  OrderEntity.comboV1({
+    required this.id,
+    required this.orderCode,
+    required this.title,
+    required this.status,
+    required this.orderDate,
+    required this.isPayment,
+    required this.isCashPayment,
+    required this.total,
+    this.deposit,
+    this.technicianAmount,
+    List<String>? technicianIds,
+    this.address,
+    this.client,
+    this.voucher,
+    this.cancelReason,
+    this.luckyNumbers,
+    required this.combo,
+    this.comboPackage,
+    this.comboPackages,
+    this.comboStatusRaw,
+    this.usageTimeMinutes,
+    this.numberUsage,
+    this.numberUsageRemaining,
+    this.giveMore,
+    this.expireDate,
+  })  : type = CartType.combo,
+        comboVariant = OrderComboVariant.v1_legacy,
+        technicianIds = technicianIds ?? const [],
+        services = null;
+
+  // New: Combo V2 (flat fields on Order)
+  OrderEntity.comboV2({
+    required this.id,
+    required this.orderCode,
+    required this.title,
+    required this.status,
+    required this.orderDate,
+    required this.isPayment,
+    required this.isCashPayment,
+    required this.total,
+    this.deposit,
+    this.technicianAmount,
+    List<String>? technicianIds,
+    this.address,
+    this.client,
+    this.voucher,
+    this.cancelReason,
+    this.luckyNumbers,
+    this.combo,
+    this.comboPackage,
+    this.comboPackages,
+    this.comboStatusRaw,
+    this.usageTimeMinutes,
+    this.numberUsage,
+    this.numberUsageRemaining,
+    this.giveMore,
+    this.expireDate,
+  })  : type = CartType.combo,
+        comboVariant = OrderComboVariant.v2_flat,
+        technicianIds = technicianIds ?? const [],
+        services = null;
 
   OrderEntity.package({
     required this.id,
@@ -75,6 +157,14 @@ class OrderEntity {
   })  : type = CartType.package,
         combo = null,
         comboPackage = null,
+        comboPackages = null,
+        comboVariant = null,
+        comboStatusRaw = null,
+        usageTimeMinutes = null,
+        numberUsage = null,
+        numberUsageRemaining = null,
+        giveMore = null,
+        expireDate = null,
         technicianIds = technicianIds ?? const [];
 }
 
@@ -178,7 +268,7 @@ dynamic _extractRawServeTime(OrderEntity e) {
     final rawMinutes = (t0.duration ?? t0.minutes ?? t0.minute);
     if (rawMinutes != null) return rawMinutes;
 
-    final ots = (t0.orderTechnicians as dynamic?);
+    final ots = (t0.orderTechnicians as dynamic);
     if (ots is List && ots.isNotEmpty) {
       final ot0 = ots.first;
       final rawOt = (ot0.serveTime ?? ot0.time ?? ot0.schedule);
@@ -241,6 +331,21 @@ extension OrderToTechnician on OrderEntity {
       serviceAmount: total,
       services: services,
     );
+  }
+}
+
+// Helpers for Combo rendering/logic
+extension OrderComboHelpers on OrderEntity {
+  int totalUses() {
+    final base = numberUsage ?? 0;
+    final bonus = giveMore ?? 0;
+    return base + bonus;
+  }
+
+  bool canUseCombo() {
+    final remain = numberUsageRemaining ?? 0;
+    final isActivatedRaw = comboStatusRaw == 'daKichHoat';
+    return isActivatedRaw && remain > 0;
   }
 }
 

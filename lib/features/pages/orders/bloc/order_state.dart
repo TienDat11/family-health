@@ -8,6 +8,10 @@ class OrderState extends BaseBlocState {
   final String searchKeyword;
   final Set<String> cancellingOrderIds;
   final Set<String> cancelledOrderIds;
+  final Set<String> usingComboIds;
+  final String? successMessage;
+  final String? useComboOrderId;
+  final int navTick;
 
   List<OrderEntity> get entities => mapEntities[tabSelected] ?? [];
   List<TechnicianComplainEntity> get complainEntities =>
@@ -25,8 +29,13 @@ class OrderState extends BaseBlocState {
     this.searchKeyword = '',
     Set<String>? cancellingOrderIds,
     Set<String>? cancelledOrderIds,
+    Set<String>? usingComboIds,
+    this.successMessage,
+    this.useComboOrderId,
+    this.navTick = 0,
   })  : cancellingOrderIds = cancellingOrderIds ?? const <String>{},
-        cancelledOrderIds = cancelledOrderIds ?? const <String>{};
+        cancelledOrderIds = cancelledOrderIds ?? const <String>{},
+        usingComboIds = usingComboIds ?? const <String>{};
 
   factory OrderState.initialize() {
     return OrderState(
@@ -38,6 +47,7 @@ class OrderState extends BaseBlocState {
       searchKeyword: '',
       cancellingOrderIds: const <String>{},
       cancelledOrderIds: const <String>{},
+      usingComboIds: const <String>{},
     );
   }
 
@@ -56,6 +66,9 @@ class OrderState extends BaseBlocState {
       searchKeyword: searchKeyword,
       cancellingOrderIds: cancellingOrderIds,
       cancelledOrderIds: cancelledOrderIds,
+      successMessage: successMessage,
+      useComboOrderId: useComboOrderId,
+      navTick: navTick,
     );
   }
 
@@ -70,6 +83,12 @@ class OrderState extends BaseBlocState {
     String? searchKeyword,
     Set<String>? cancellingOrderIds,
     Set<String>? cancelledOrderIds,
+    Set<String>? usingComboIds,
+    String? successMessage,
+    String? useComboOrderId,
+    int? navTick,
+    bool clearErrorMessage = false,
+    bool clearSuccessMessage = false,
   }) {
     final effectiveTab = tabSelected ?? this.tabSelected;
 
@@ -92,7 +111,8 @@ class OrderState extends BaseBlocState {
     return OrderState(
       isLoading: isLoading ?? this.isLoading,
       isInitialLoading: isInitialLoading ?? this.isInitialLoading,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage:
+          clearErrorMessage ? null : (errorMessage ?? this.errorMessage),
       tabSelected: effectiveTab,
       mapEntities: newEntities,
       mapComplainEntities: newComplainEntities,
@@ -100,6 +120,11 @@ class OrderState extends BaseBlocState {
       searchKeyword: searchKeyword ?? this.searchKeyword,
       cancellingOrderIds: cancellingOrderIds ?? this.cancellingOrderIds,
       cancelledOrderIds: cancelledOrderIds ?? this.cancelledOrderIds,
+      usingComboIds: usingComboIds ?? this.usingComboIds,
+      successMessage:
+          clearSuccessMessage ? null : (successMessage ?? this.successMessage),
+      useComboOrderId: useComboOrderId ?? this.useComboOrderId,
+      navTick: navTick ?? this.navTick,
     );
   }
 }

@@ -1,6 +1,17 @@
 {
   "@@locale": "ko",
-  "login": "로그인",
+  "use": "Sử dụng",
+  "checking": "Đang kiểm tra",
+  "remainingLabel": "Còn lại",
+  "expiryLabel": "Thời hạn",
+  "remainingAndExpiry": "Còn lại: *{remaining}/{total}* lần   Thời hạn: *{date}*",
+  "@remainingAndExpiry": {
+    "placeholders": {
+      "remaining": {"example": "3", "type": "int"},
+      "total": {"example": "5", "type": "int"},
+      "date": {"example": "24/12/2025", "type": "String"}
+    }
+  },  "login": "로그인",
   "register": "회원가입",
   "whoAreYou": "당신은 누구입니까?",
   "client": "고객",

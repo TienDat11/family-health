@@ -15,7 +15,9 @@ String? _clean(dynamic v) {
   if (v == null) return null;
   final s = v.toString().trim();
   if (s.isEmpty) return null;
-  final unq = (s.length >= 2 && ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))))
+  final unq = (s.length >= 2 &&
+          ((s.startsWith('"') && s.endsWith('"')) ||
+              (s.startsWith("'") && s.endsWith("'"))))
       ? s.substring(1, s.length - 1).trim()
       : s;
   final low = unq.toLowerCase();
@@ -91,7 +93,8 @@ class NotificationService implements INotificationNavigationService {
   final TechnicianNotificationBloc _technicianNotificationBloc;
 
   static Function(String route)? _navigationCallback;
-  static Function(String orderId, String technicianOrderId)? _techOrderDetailCallback;
+  static Function(String orderId, String technicianOrderId)?
+      _techOrderDetailCallback;
   static Function(String id)? _orderDetailCallback;
 
   NotificationService({
@@ -100,15 +103,19 @@ class NotificationService implements INotificationNavigationService {
     NotificationBloc? notificationBloc,
     TechnicianNotificationBloc? technicianNotificationBloc,
   })  : _firebaseMessaging = firebaseMessaging ?? FirebaseMessaging.instance,
-        _storageRepository = storageRepository ?? featureLocator<StorageRepository>(),
-        _notificationBloc = notificationBloc ?? featureLocator<NotificationBloc>(),
-        _technicianNotificationBloc = technicianNotificationBloc ?? featureLocator<TechnicianNotificationBloc>();
+        _storageRepository =
+            storageRepository ?? featureLocator<StorageRepository>(),
+        _notificationBloc =
+            notificationBloc ?? featureLocator<NotificationBloc>(),
+        _technicianNotificationBloc = technicianNotificationBloc ??
+            featureLocator<TechnicianNotificationBloc>();
 
   static void setNavigationCallback(Function(String route) callback) {
     _navigationCallback = callback;
   }
 
-  static void setTechOrderDetailCallback(Function(String orderId, String technicianOrderId) callback) {
+  static void setTechOrderDetailCallback(
+      Function(String orderId, String technicianOrderId) callback) {
     _techOrderDetailCallback = callback;
   }
 
@@ -122,7 +129,8 @@ class NotificationService implements INotificationNavigationService {
   }
 
   Future<void> _requestPermissions() async {
-    await _firebaseMessaging.requestPermission(alert: true, badge: true, sound: true);
+    await _firebaseMessaging.requestPermission(
+        alert: true, badge: true, sound: true);
   }
 
   Future<void> _setupMessageHandlers() async {
@@ -142,8 +150,6 @@ class NotificationService implements INotificationNavigationService {
     try {
       final userType = _storageRepository.getProfileRole();
       _refreshNotificationData(userType);
-      _markAsReadByPayload(message, userType);
-      _navigateByPayloadOrRole(message, userType);
     } catch (e) {
       debugPrint('Error handling foreground message: $e');
     }
@@ -171,10 +177,12 @@ class NotificationService implements INotificationNavigationService {
   _FcmPayload _parse(RemoteMessage m) {
     final top = Map<String, dynamic>.from(m.data);
     final info = _decodePossiblyEscapedJson(top['info']);
-    final filter = _decodePossiblyEscapedJson((info ?? const {})['filter']) ?? _decodePossiblyEscapedJson(top['filter']);
+    final filter = _decodePossiblyEscapedJson((info ?? const {})['filter']) ??
+        _decodePossiblyEscapedJson(top['filter']);
     final merged = _mergeShallow([top, info, filter]);
     final type = _pickFirst(merged, ['type', 'iconType', 'category', 'kind']);
-    final route = _pickFirst(merged, ['route', 'screen', 'path', 'deeplink', 'link']);
+    final route =
+        _pickFirst(merged, ['route', 'screen', 'path', 'deeplink', 'link']);
     final orderId = _pickFirst(merged, ['orderId', 'order_id', 'order-id']);
     final techOrderId = _pickFirst(merged, [
       'orderTechnicianId',
@@ -184,7 +192,14 @@ class NotificationService implements INotificationNavigationService {
       'order_technician_id',
       'order-technician-id'
     ]);
-    final notificationId = _pickFirst(merged, ['notificationId', 'notification_id', 'notifId', 'notiId', 'id', '_id']);
+    final notificationId = _pickFirst(merged, [
+      'notificationId',
+      'notification_id',
+      'notifId',
+      'notiId',
+      'id',
+      '_id'
+    ]);
     return _FcmPayload(
       type: type,
       route: route,
@@ -200,7 +215,8 @@ class NotificationService implements INotificationNavigationService {
     if (p.hasNotificationId) {
       final id = p.notificationId!;
       if (userType == UserType.technician) {
-        _technicianNotificationBloc.add(MarkAsReadTechnicianNotificationEvent(id));
+        _technicianNotificationBloc
+            .add(MarkAsReadTechnicianNotificationEvent(id));
       } else {
         _notificationBloc.add(MarkAsReadNotificationEvent(id));
       }
@@ -248,7 +264,9 @@ class NotificationService implements INotificationNavigationService {
 
   @override
   void navigateToNotificationScreen(UserType userType) {
-    final route = userType == UserType.technician ? '/technician-notification' : '/notification';
+    final route = userType == UserType.technician
+        ? '/technician-notification'
+        : '/notification';
     _navigationCallback?.call(route);
   }
 }
@@ -259,7 +277,8 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
     final storageRepository = featureLocator<StorageRepository>();
     final userType = storageRepository.getProfileRole();
     if (userType == UserType.technician) {
-      featureLocator<TechnicianNotificationBloc>().add(InitialTechnicianNotificationEvent());
+      featureLocator<TechnicianNotificationBloc>()
+          .add(InitialTechnicianNotificationEvent());
     } else {
       featureLocator<NotificationBloc>().add(InitialNotificationEvent());
     }

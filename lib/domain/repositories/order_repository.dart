@@ -51,6 +51,11 @@ abstract class OrderRepository {
     String? description,
   });
 
+  Future<void> validateOrderCombo({
+    required String orderMonthComboId,
+    bool isValidate = true,
+  });
+
   // technicians
   Future<ApiListResponse<TechnicianOrderModel>> getWaitPaymentOrders({
     WaitPaymentOrderParams? params,

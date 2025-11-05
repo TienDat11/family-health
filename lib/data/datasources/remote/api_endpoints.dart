@@ -111,4 +111,5 @@ class ApiEndpoints {
   static const String clearDeviceId = "/users/clear-device-id";
   static const String orderMonthCombo = '/orders/month-combo';
   static const String paymentOrderCombo = "/orders/payment-order-combo";
+  static const String validateOrderCombo = "/orders/validate-order-combo";
 }

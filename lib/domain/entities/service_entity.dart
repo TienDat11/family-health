@@ -4,13 +4,15 @@ import 'package:glasses/domain/entities/voucher_entity.dart';
 
 class PackageServiceOptionEntity extends CartItemOptionEntity {
   final int percent;
+
   PackageServiceOptionEntity({
     required super.id,
+    String? serviceId,
     required super.title,
     required super.price,
     required super.discount,
     this.percent = 0,
-  });
+  }) : super(serviceId: serviceId);
 }
 
 class PackageServiceEntity extends CartItemEntity {
@@ -46,9 +48,7 @@ class ServiceEntity extends CartEntity {
     super.surcharges = const [],
     this.listRatings = const [],
     this.listVouchers = const [],
-  }) : super(
-          type: CartType.package,
-        );
+  }) : super(type: CartType.package);
 
   @override
   String toString() {

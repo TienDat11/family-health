@@ -497,3 +497,24 @@ class GetWaitPaymentTechnicianOrderUseCase
     this.params = params;
   }
 }
+
+class ValidateOrderComboUseCase extends UseCaseParams<void, String> {
+  final OrderRepository repository;
+  String? _orderMonthComboId;
+
+  ValidateOrderComboUseCase({required this.repository});
+
+  @override
+  Future<void> exec() async {
+    final id = _orderMonthComboId;
+    if (id == null || id.isEmpty) {
+      throw Exception('orderMonthComboId is required');
+    }
+    await repository.validateOrderCombo(orderMonthComboId: id, isValidate: true);
+  }
+
+  @override
+  void setParams(String params) {
+    _orderMonthComboId = params;
+  }
+}

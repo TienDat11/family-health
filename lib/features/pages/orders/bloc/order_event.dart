@@ -41,3 +41,12 @@ class SearchOrderEvent extends OrderEvent {
   final String search;
   SearchOrderEvent({required this.search});
 }
+
+class UseComboPressed extends OrderEvent {
+  final String orderId;
+  UseComboPressed({required this.orderId});
+}
+
+class ClearOrderMessage extends OrderEvent {}
+
+class ConsumeUseComboNav extends OrderEvent {}

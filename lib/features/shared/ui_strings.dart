@@ -953,4 +953,10 @@ extension AppTexts on BuildContext {
   String get notificationEmptyTitle => S.of(this).notificationEmptyTitle;
   String get notificationEmptySubtitle => S.of(this).notificationEmptySubtitle;
   String get remainingTime => S.of(this).remainingTime;
+  String get use => S.of(this).use;
+  String get checking => S.of(this).checking;
+  String get remainingLabel => S.of(this).remainingLabel;
+  String get expiryLabel => S.of(this).expiryLabel;
+  String remainingAndExpiryLine(int remaining, int total, String date) =>
+      S.of(this).remainingAndExpiry(remaining, total, date);
 }
