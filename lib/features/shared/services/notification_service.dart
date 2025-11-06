@@ -1,13 +1,19 @@
 import 'dart:convert';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/domain/enums/user_type.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/features/pages/notification/bloc/notification_bloc.dart';
 import 'package:glasses/features/techpages/notification/bloc/technician_notification_bloc.dart';
+import 'package:glasses/setup_locator.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-abstract class INotificationNavigationService {
+abstract class IUnifiedNotificationService {
+  Future<void> initialize();
+  Future<void> subscribeToTopic(String t);
+  Future<void> unsubscribeFromTopic(String t);
   void navigateToNotificationScreen(UserType userType);
 }
 
@@ -73,6 +79,8 @@ class _FcmPayload {
   final String? orderId;
   final String? techOrderId;
   final String? notificationId;
+  final String? transactionId;
+  final String? complaintId;
   final Map<String, dynamic> raw;
   _FcmPayload({
     this.type,
@@ -80,14 +88,16 @@ class _FcmPayload {
     this.orderId,
     this.techOrderId,
     this.notificationId,
+    this.transactionId,
+    this.complaintId,
     required this.raw,
   });
-  bool get isDonHang => (type ?? '').toLowerCase() == 'donhang';
   bool get hasNotificationId => _clean(notificationId) != null;
 }
 
-class NotificationService implements INotificationNavigationService {
+class UnifiedNotificationService implements IUnifiedNotificationService {
   final FirebaseMessaging _firebaseMessaging;
+  final FlutterLocalNotificationsPlugin _localNotificationsPlugin;
   final StorageRepository _storageRepository;
   final NotificationBloc _notificationBloc;
   final TechnicianNotificationBloc _technicianNotificationBloc;
@@ -96,13 +106,19 @@ class NotificationService implements INotificationNavigationService {
   static Function(String orderId, String technicianOrderId)?
       _techOrderDetailCallback;
   static Function(String id)? _orderDetailCallback;
+  static Function(String complaintId)? _complaintDetailCallback;
+  static Function(String complaintId)? _techComplaintDetailCallback;
+  String? _lastHandledMessageId;
 
-  NotificationService({
+  UnifiedNotificationService({
     FirebaseMessaging? firebaseMessaging,
+    FlutterLocalNotificationsPlugin? localNotificationsPlugin,
     StorageRepository? storageRepository,
     NotificationBloc? notificationBloc,
     TechnicianNotificationBloc? technicianNotificationBloc,
   })  : _firebaseMessaging = firebaseMessaging ?? FirebaseMessaging.instance,
+        _localNotificationsPlugin =
+            localNotificationsPlugin ?? FlutterLocalNotificationsPlugin(),
         _storageRepository =
             storageRepository ?? featureLocator<StorageRepository>(),
         _notificationBloc =
@@ -123,26 +139,62 @@ class NotificationService implements INotificationNavigationService {
     _orderDetailCallback = callback;
   }
 
+  static void setComplaintDetailCallback(
+      Function(String complaintId) callback) {
+    _complaintDetailCallback = callback;
+  }
+
+  static void setTechComplaintDetailCallback(
+      Function(String complaintId) callback) {
+    _techComplaintDetailCallback = callback;
+  }
+
   Future<void> initialize() async {
     await _requestPermissions();
+    await _initializePlatformSettings();
+    await _createNotificationChannel();
     await _setupMessageHandlers();
   }
 
   Future<void> _requestPermissions() async {
     await _firebaseMessaging.requestPermission(
-        alert: true, badge: true, sound: true);
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+  }
+
+  Future<void> _initializePlatformSettings() async {
+    const androidSettings =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
+    const iosSettings = DarwinInitializationSettings();
+    const settings = InitializationSettings(
+      android: androidSettings,
+      iOS: iosSettings,
+    );
+    await _localNotificationsPlugin.initialize(
+      settings,
+      onDidReceiveNotificationResponse: (details) {
+        if (details.payload != null && details.payload!.isNotEmpty) {
+          try {
+            final Map<String, dynamic> data = jsonDecode(details.payload!);
+            final message = RemoteMessage(data: data);
+            _handleNotificationClick(message);
+          } catch (e) {
+            debugPrint('Error decoding local notification payload: $e');
+          }
+        }
+      },
+    );
   }
 
   Future<void> _setupMessageHandlers() async {
-    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingTopLevelHandler);
     FirebaseMessaging.onMessage.listen(_handleForegroundMessage);
     FirebaseMessaging.onMessageOpenedApp.listen(_handleNotificationClick);
     final initial = await _firebaseMessaging.getInitialMessage();
     if (initial != null) {
-      final userType = _storageRepository.getProfileRole();
-      _refreshNotificationData(userType);
-      _markAsReadByPayload(initial, userType);
-      _navigateByPayloadOrRole(initial, userType);
+      _handleNotificationClick(initial);
     }
   }
 
@@ -150,6 +202,9 @@ class NotificationService implements INotificationNavigationService {
     try {
       final userType = _storageRepository.getProfileRole();
       _refreshNotificationData(userType);
+      if (message.notification != null) {
+        _showLocalNotification(message);
+      }
     } catch (e) {
       debugPrint('Error handling foreground message: $e');
     }
@@ -157,10 +212,16 @@ class NotificationService implements INotificationNavigationService {
 
   Future<void> _handleNotificationClick(RemoteMessage message) async {
     try {
+      if (message.messageId != null &&
+          message.messageId == _lastHandledMessageId) {
+        return;
+      }
+      _lastHandledMessageId = message.messageId;
+
       final userType = _storageRepository.getProfileRole();
       _refreshNotificationData(userType);
       _markAsReadByPayload(message, userType);
-      _navigateByPayloadOrRole(message, userType);
+      _navigateByPayload(message, userType);
     } catch (e) {
       debugPrint('Error handling notification click: $e');
     }
@@ -200,12 +261,19 @@ class NotificationService implements INotificationNavigationService {
       'id',
       '_id'
     ]);
+    final transactionId = _pickFirst(
+        merged, ['transactionId', 'transaction_id', 'transaction-id']);
+    final complaintId = _pickFirst(
+        merged, ['complaintId', 'complaint_id', 'complaint-id', 'complainId']);
+
     return _FcmPayload(
       type: type,
       route: route,
       orderId: orderId,
       techOrderId: techOrderId,
       notificationId: notificationId,
+      transactionId: transactionId,
+      complaintId: complaintId,
       raw: merged,
     );
   }
@@ -237,29 +305,127 @@ class NotificationService implements INotificationNavigationService {
     }
   }
 
-  void _navigateByPayloadOrRole(RemoteMessage m, UserType userType) {
+  void _navigateByPayload(RemoteMessage m, UserType userType) {
     final p = _parse(m);
+    final type = (p.type ?? 'unknown').toLowerCase();
+
     if (userType == UserType.technician) {
-      if (p.isDonHang && p.orderId != null) {
-        final tid = p.techOrderId ?? '';
-        _techOrderDetailCallback?.call(p.orderId!, tid);
-        return;
+      switch (type) {
+        case 'donhang':
+        case 'xacnhandonhang':
+        case 'huydonhang':
+        case 'lich':
+        case 'muacombo':
+          if (p.orderId != null) {
+            _techOrderDetailCallback?.call(p.orderId!, p.techOrderId ?? '');
+            return;
+          }
+          break;
+        case 'giaodich':
+          if (p.transactionId != null) {
+            _navigationCallback?.call(
+                '/histories-transaction?transactionId=${p.transactionId!}');
+            return;
+          }
+          break;
+        case 'khieunai':
+          if (p.complaintId != null) {
+            _techComplaintDetailCallback?.call(p.complaintId!);
+            return;
+          }
+          break;
+        default:
+          break;
       }
       _navigationCallback?.call('/technician-notification');
       return;
     }
-    if (p.isDonHang) {
-      final id = p.orderId ?? p.techOrderId;
-      if (id != null) {
-        _orderDetailCallback?.call(id);
-        return;
-      }
+
+    switch (type) {
+      case 'donhang':
+      case 'xacnhandonhang':
+      case 'huydonhang':
+      case 'lich':
+      case 'muacombo':
+        final id = p.orderId ?? p.techOrderId;
+        if (id != null) {
+          _orderDetailCallback?.call(id);
+          return;
+        }
+        break;
+      case 'giaodich':
+        if (p.transactionId != null) {
+          _navigationCallback?.call(
+              '/histories-transaction?transactionId=${p.transactionId!}');
+          return;
+        }
+        break;
+      case 'khieunai':
+        if (p.complaintId != null) {
+          _complaintDetailCallback?.call(p.complaintId!);
+          return;
+        }
+        break;
+      default:
+        break;
     }
-    if (p.route != null && p.route!.isNotEmpty) {
-      _navigationCallback?.call(p.route!);
-      return;
-    }
+
     _navigationCallback?.call('/notification');
+  }
+
+  Future<void> _createNotificationChannel() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+
+    const channel = AndroidNotificationChannel(
+      'high_importance_channel',
+      'High Importance Notifications',
+      description: 'This channel is used for important notifications.',
+      importance: Importance.high,
+    );
+
+    await _localNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(channel);
+  }
+
+  Future<void> _showLocalNotification(RemoteMessage message) async {
+    final notification = message.notification;
+    final android = message.notification?.android;
+
+    if (notification != null) {
+      final String payload = jsonEncode(message.data);
+
+      await _localNotificationsPlugin.show(
+        notification.hashCode,
+        notification.title,
+        notification.body,
+        NotificationDetails(
+          android: AndroidNotificationDetails(
+            'high_importance_channel',
+            'High Importance Notifications',
+            channelDescription:
+                'This channel is used for important notifications.',
+            importance: Importance.max,
+            priority: Priority.high,
+            icon: android?.smallIcon ?? '@mipmap/ic_launcher',
+          ),
+          iOS: const DarwinNotificationDetails(
+              presentAlert: true, presentBadge: true, presentSound: true),
+        ),
+        payload: payload,
+      );
+    }
+  }
+
+  @override
+  Future<void> subscribeToTopic(String t) async {
+    await _firebaseMessaging.subscribeToTopic(t);
+  }
+
+  @override
+  Future<void> unsubscribeFromTopic(String t) async {
+    await _firebaseMessaging.unsubscribeFromTopic(t);
   }
 
   @override
@@ -272,10 +438,14 @@ class NotificationService implements INotificationNavigationService {
 }
 
 @pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+Future<void> _firebaseMessagingTopLevelHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  await setupLocator();
+
   try {
     final storageRepository = featureLocator<StorageRepository>();
     final userType = storageRepository.getProfileRole();
+
     if (userType == UserType.technician) {
       featureLocator<TechnicianNotificationBloc>()
           .add(InitialTechnicianNotificationEvent());
