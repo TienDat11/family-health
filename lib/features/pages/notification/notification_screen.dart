@@ -25,7 +25,7 @@ class NotificationScreen extends StatefulWidget {
 
 class _NotificationScreenState extends State<NotificationScreen> {
   late final NotificationBloc _notificationBloc;
-  late final NotificationService _notificationService;
+  late final UnifiedNotificationService _notificationService;
   late final ScrollController _scrollController;
 
   @override

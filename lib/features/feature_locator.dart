@@ -613,7 +613,7 @@ void setupFeatureLocator() {
   );
 
   // Register NotificationService
-  featureLocator.registerLazySingleton(() => NotificationService());
+  featureLocator.registerLazySingleton(() => UnifiedNotificationService());
 
   featureLocator.registerFactory<FavoriteBloc>(() {
     return FavoriteBloc(

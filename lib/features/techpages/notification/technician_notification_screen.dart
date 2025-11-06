@@ -27,7 +27,7 @@ class TechnicianNotificationScreen extends StatefulWidget {
 class _TechnicianNotificationScreenState
     extends State<TechnicianNotificationScreen> {
   late final TechnicianNotificationBloc _notificationBloc;
-  late final NotificationService _notificationService;
+  late final UnifiedNotificationService _notificationService;
   late final ScrollController _scrollController;
 
   @override

@@ -27,6 +27,11 @@ class AppNavigationService implements INavigationService {
 
   @override
   void navigateToRoute(String route) {
+    if (route.startsWith('/histories-transaction')) {
+      _appRouter.pushNamed(route);
+      return;
+    }
+
     switch (route) {
       case '/':
       case '/splash':
@@ -54,6 +59,14 @@ class AppNavigationService implements INavigationService {
   void navigateToOrderDetail(String id) {
     _appRouter.push(OrderDetailRoute(id: id));
   }
+
+  void navigateToComplaintDetail(String id) {
+    _appRouter.push(ComplainDetailRoute(id: id));
+  }
+
+  void navigateToTechComplaintDetail(String id) {
+    _appRouter.push(TechnicianComplainDetailRoute(complainId: id));
+  }
 }
 
 class GlassesApplication extends StatefulWidget {
@@ -75,7 +88,6 @@ class _GlassesApplicationState extends State<GlassesApplication> {
   Future<void> _initializeServices() async {
     await _initializeLocationServices();
     _setupNotificationNavigation();
-    await featureLocator<NotificationService>().initialize();
   }
 
   Future<void> _initializeLocationServices() async {
@@ -85,12 +97,21 @@ class _GlassesApplicationState extends State<GlassesApplication> {
 
   void _setupNotificationNavigation() {
     AppNavigationService.instance.init(_appRouter);
-    NotificationService.setNavigationCallback(
+
+    UnifiedNotificationService.setNavigationCallback(
         AppNavigationService.instance.navigateToRoute);
-    NotificationService.setTechOrderDetailCallback(
+
+    UnifiedNotificationService.setTechOrderDetailCallback(
         AppNavigationService.instance.navigateToTechOrderDetail);
-    NotificationService.setOrderDetailCallback(
+
+    UnifiedNotificationService.setOrderDetailCallback(
         AppNavigationService.instance.navigateToOrderDetail);
+
+    UnifiedNotificationService.setComplaintDetailCallback(
+        AppNavigationService.instance.navigateToComplaintDetail);
+
+    UnifiedNotificationService.setTechComplaintDetailCallback(
+        AppNavigationService.instance.navigateToTechComplaintDetail);
   }
 
   @override
