@@ -97,8 +97,7 @@ class TechnicianDetailBloc extends BaseBloc<TechnicianDetailEvent, TechnicianDet
     try {
       fetchTechnician.setParams(event.id);
       final model = await fetchTechnician.exec();
-
-      final technician = model.technician.model?.toListEntity();
+      final technician = model.technician?.model?.toListEntity() ?? TechnicianEntity.empty();
       final converted = _convertToServices(src: model.technicianServices ?? []);
       final services = converted.services;
       final packages = _convertToPackages(src: model.technicianServices ?? []);

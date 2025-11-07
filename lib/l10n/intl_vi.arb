@@ -707,5 +707,7 @@
   "addToCartItem": "Thêm vào giỏ hàng",
   "notificationEmptyTitle": "Chưa có thông báo nào!",
   "notificationEmptySubtitle": "Hiện tại chưa có thông báo nào!",
-  "remainingTime": "Thời gian còn lại"
+  "remainingTime": "Thời gian còn lại",
+    "pleaseChooseThePackageInTheCombo": "Vui lòng chọn gói trong combo trước",
+    "pendingPayment": "Chờ thanh toán"
 }

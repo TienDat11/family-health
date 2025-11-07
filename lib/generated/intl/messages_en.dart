@@ -764,6 +764,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pending": MessageLookupByLibrary.simpleMessage("Pending"),
         "pendingConfirmation":
             MessageLookupByLibrary.simpleMessage("Pending confirmation"),
+        "pendingPayment":
+            MessageLookupByLibrary.simpleMessage("Chờ thanh toán"),
         "pendingTransaction":
             MessageLookupByLibrary.simpleMessage("Đang xử lý"),
         "percent": m21,
@@ -792,6 +794,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please add an ID card image."),
         "pleaseAddSelfImage": MessageLookupByLibrary.simpleMessage(
             "Please add a personal image."),
+        "pleaseChooseThePackageInTheCombo":
+            MessageLookupByLibrary.simpleMessage(
+                "Vui lòng chọn gói trong combo trước"),
         "pleaseConfirmEmail":
             MessageLookupByLibrary.simpleMessage("Please confirm your email!"),
         "pleaseEnterCorrectReferralCode": MessageLookupByLibrary.simpleMessage(
