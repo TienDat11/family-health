@@ -8,7 +8,6 @@ import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
-import 'package:glasses/shared/utils/log_utils.dart';
 
 typedef OnPackageServiceItemClick = void Function(String id);
 
@@ -25,11 +24,11 @@ class ServicePackageWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isInitialLoading = context.select<ServiceDetailBloc, bool>(
-      (b) => b.state.isInitialLoading,
+          (b) => b.state.isInitialLoading,
     );
 
     final entity = context.select<ServiceDetailBloc, ServiceEntity?>(
-      (b) => b.state.entity,
+          (b) => b.state.entity,
     );
 
     return Column(
@@ -53,21 +52,20 @@ class ServicePackageWidget extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         padding: EdgeInsets.zero,
-        itemBuilder: (_, idx) {
-          return LoadingSkeleton(
-            height: UISizes.height.h140,
-            width: double.maxFinite,
-            borderRadius: UISizes.square.r12,
-          );
-        },
-        separatorBuilder: (_, __) {
-          return SizedBox(height: UISizes.height.h12);
-        },
+        itemBuilder: (_, __) => LoadingSkeleton(
+          height: UISizes.height.h140,
+          width: double.maxFinite,
+          borderRadius: UISizes.square.r12,
+        ),
+        separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
         itemCount: 3,
       );
     }
 
     if (entity != null && entity.packages.isNotEmpty) {
+      final String? selectedId =
+      selectedPackages.isNotEmpty ? selectedPackages.first.id : null;
+
       return ListView.separated(
         physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
@@ -75,16 +73,13 @@ class ServicePackageWidget extends StatelessWidget {
         itemBuilder: (_, idx) {
           final package = entity.packages.elementAt(idx);
           return ServicePackageItem(
+            key: ValueKey(package.id),
             entity: package,
-            isSelected: selectedPackages.map((e) {
-              return e.id;
-            }).contains(package.id),
+            isSelected: selectedId == package.id,
             onSelect: onItemSelect,
           );
         },
-        separatorBuilder: (_, __) {
-          return SizedBox(height: UISizes.height.h12);
-        },
+        separatorBuilder: (_, __) => SizedBox(height: UISizes.height.h12),
         itemCount: entity.packages.length,
       );
     }

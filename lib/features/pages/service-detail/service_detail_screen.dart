@@ -244,87 +244,84 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
     List<PackageServiceEntity> entities, {
     required BookingFlowMode flowMode,
   }) async {
+    if (entities.isEmpty) return;
+
     _cartServiceItemEditBloc.add(CartServiceItemClearEvent());
-    for (int idx = 0; idx < entities.length; idx++) {
-      final CartItemEntity entity = entities[idx];
-      final bool isLastItem = idx == entities.length - 1;
-      if (!mounted) return;
-      final cartPackages = CartServiceItemSelectPackageDialog(
-        entity: entity,
-        limitToOne: true,
-        allowQuantityAdjust: true,
-        bloc: _cartServiceItemEditBloc,
-      )
-        ..initialize(context: context)
-        ..delegate = this;
 
-      final result = await cartPackages.show();
-      if (!result) {
-        if (flowMode == BookingFlowMode.purchase) return;
-        continue;
-      }
+    final CartItemEntity entity = entities.first;
 
-      final CartEntity tempCart = CartEntity(
-        id: cartEntity.id,
-        title: cartEntity.title,
-        thumbnail: cartEntity.thumbnail,
-        type: CartType.package,
-        items: [entity],
-        surcharges: cartEntity.surcharges,
-        usageTime: cartEntity.usageTime,
-      );
+    final cartPackages = CartServiceItemSelectPackageDialog(
+      entity: entity,
+      limitToOne: true,
+      allowQuantityAdjust: true,
+      bloc: _cartServiceItemEditBloc,
+    )
+      ..initialize(context: context)
+      ..delegate = this;
 
-      final cartTimesV2 = CartServiceItemSelectTimeDialogV2(
-        cartEntity: tempCart,
-        entity: entity,
-        flowMode: flowMode,
-        bloc: _cartServiceItemEditBloc,
-        onAddToCart: flowMode == BookingFlowMode.addToCart && isLastItem
-            ? () async {
-                if (!mounted) return;
-                _cartBloc.add(AddToCartEvent(
-                  entity: cartEntity,
-                  items: _bloc.state.selectedPackages,
-                  onSuccess: () {
-                    ToastUtils.show(
-                      context,
-                      title: context.addToCartSuccessful,
-                      message: context
-                          .addToCartMessage(cartEntity.title.toUpperCase()),
-                      bgColor: UIColors.green300,
-                      prColor: UIColors.green500,
-                    );
-                  },
-                  onFailure: () {
-                    ToastUtils.show(
-                      context,
-                      title: context.addToCartSuccessful,
-                      message: context
-                          .updateCartMessage(cartEntity.title.toUpperCase()),
-                      bgColor: UIColors.orange300,
-                      prColor: UIColors.orange500,
-                    );
-                  },
-                ));
-              }
-            : null,
-        onPurchaseNavigate: (flowMode == BookingFlowMode.purchase && isLastItem)
-            ? () {
-                if (!mounted) return;
-                _cartBloc.add(AddToCartEvent(
-                  entity: cartEntity,
-                  items: _bloc.state.selectedPackages,
-                ));
-                context.router.push(PaymentRoute(entities: [cartEntity]));
-              }
-            : null,
-      )
-        ..initialize(context: context)
-        ..delegate = this;
+    final ok = await cartPackages.show();
+    if (!ok) return;
 
-      final resultTime = await cartTimesV2.show();
-      if (!resultTime) return;
-    }
+    final CartEntity tempCart = CartEntity(
+      id: cartEntity.id,
+      title: cartEntity.title,
+      thumbnail: cartEntity.thumbnail,
+      type: CartType.package,
+      items: [entity],
+      surcharges: cartEntity.surcharges,
+      usageTime: cartEntity.usageTime,
+    );
+
+    final cartTimesV2 = CartServiceItemSelectTimeDialogV2(
+      cartEntity: tempCart,
+      entity: entity,
+      flowMode: flowMode,
+      bloc: _cartServiceItemEditBloc,
+      onAddToCart: flowMode == BookingFlowMode.addToCart
+          ? () async {
+              if (!mounted) return;
+              _cartBloc.add(AddToCartEvent(
+                entity: cartEntity,
+                items: _bloc.state.selectedPackages,
+                onSuccess: () {
+                  ToastUtils.show(
+                    context,
+                    title: context.addToCartSuccessful,
+                    message: context
+                        .addToCartMessage(cartEntity.title.toUpperCase()),
+                    bgColor: UIColors.green300,
+                    prColor: UIColors.green500,
+                  );
+                },
+                onFailure: () {
+                  ToastUtils.show(
+                    context,
+                    title: context.addToCartSuccessful,
+                    message: context
+                        .updateCartMessage(cartEntity.title.toUpperCase()),
+                    bgColor: UIColors.orange300,
+                    prColor: UIColors.orange500,
+                  );
+                },
+              ));
+            }
+          : null,
+      onPurchaseNavigate: flowMode == BookingFlowMode.purchase
+          ? () {
+              if (!mounted) return;
+              _cartBloc.add(AddToCartEvent(
+                entity: cartEntity,
+                items: _bloc.state.selectedPackages,
+              ));
+              context.router.push(PaymentRoute(entities: [cartEntity]));
+            }
+          : null,
+    )
+      ..initialize(context: context)
+      ..delegate = this;
+
+    final okTime = await cartTimesV2.show();
+    if (!okTime) return;
   }
 
   void addComboToCart(ServiceEntity entity) {

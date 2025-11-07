@@ -62,12 +62,10 @@ class ServiceDetailBloc
   ) async {
     try {
       fetchPackage.setParams(event.id);
-      ServiceEntity entity = await fetchPackage.exec();
+      final ServiceEntity entity = await fetchPackage.exec();
 
       getRatingCountByStar.setParams(
-        ServiceComboDetailRatingCountRequest(
-          packageId: entity.id,
-        ),
+        ServiceComboDetailRatingCountRequest(packageId: entity.id),
       );
       final ratingResult = await getRatingCountByStar.exec();
 
@@ -81,13 +79,13 @@ class ServiceDetailBloc
         isFavoritedInBackend = favouriteCheck.isFavourite;
         isFavorite = favouriteCheck.favourites?.isFavourite ?? false;
         favouriteId = favouriteCheck.favourites?.id;
-      } catch (e) {}
+      } catch (_) {}
 
       List<PromotionEntity> promotions = [];
       try {
         getPromotions.setParams(GetPromotionsParams(packageId: event.id));
         promotions = await getPromotions.exec();
-      } catch (e) {}
+      } catch (_) {}
 
       List<AddressEntity> addresses = const [];
       try {
@@ -95,38 +93,51 @@ class ServiceDetailBloc
       } catch (_) {}
 
       emit(state.copyWith(
-          entity: entity,
-          ratingCounts: ratingResult.data,
-          isInitialLoading: false,
-          isFavorite: isFavorite,
-          isFavoritedInBackend: isFavoritedInBackend,
-          promotions: promotions,
-          favouriteId: favouriteId,
-          addresses: addresses));
-    } catch (e) {}
+        entity: entity,
+        ratingCounts: ratingResult.data,
+        isInitialLoading: false,
+        isFavorite: isFavorite,
+        isFavoritedInBackend: isFavoritedInBackend,
+        promotions: promotions,
+        favouriteId: favouriteId,
+        addresses: addresses,
+      ));
+    } catch (_) {}
   }
 
-  FutureOr<void> _onSelectedPackage(
+  void _onSelectedPackage(
     SelectedPackageEvent event,
     Emitter<ServiceDetailState> emit,
   ) {
-    List<PackageServiceEntity> selectedPackages =
-        List.from(state.selectedPackages);
-    List<PackageServiceEntity>? packages = state.entity?.packages;
-    if (selectedPackages.map((e) => e.id).contains(event.id)) {
-      selectedPackages.removeWhere((e) => e.id == event.id);
-    } else {
-      PackageServiceEntity? entity =
-          packages?.firstWhere((e) => e.id == event.id);
-      if (entity != null) {
-        selectedPackages.add(entity);
+    final String? currentId = state.selectedPackages.isNotEmpty
+        ? state.selectedPackages.first.id
+        : null;
+
+    if (currentId == event.id) {
+      emit(state.copyWith(selectedPackages: const []));
+      return;
+    }
+
+    final list = state.entity?.packages ?? const <PackageServiceEntity>[];
+    PackageServiceEntity? picked;
+    for (final p in list) {
+      if (p.id == event.id) {
+        picked = p;
+        break;
       }
     }
-    emit(state.copyWith(selectedPackages: selectedPackages));
+    emit(
+      state.copyWith(
+        selectedPackages:
+            picked != null ? <PackageServiceEntity>[picked] : const [],
+      ),
+    );
   }
 
   Future<void> _onToggleFavorite(
-      ToggleFavoriteEvent event, Emitter<ServiceDetailState> emit) async {
+    ToggleFavoriteEvent event,
+    Emitter<ServiceDetailState> emit,
+  ) async {
     try {
       if (state.isFavoritedInBackend && state.favouriteId != null) {
         final next = !state.isFavorite;
@@ -139,9 +150,10 @@ class ServiceDetailBloc
         await favouriteUpdateUseCase.exec();
         emit(state.copyWith(isFavorite: next));
         FavoriteEventBus.I.fire(
-            type: FavouriteType.singlePackage,
-            targetId: event.packageId,
-            isFavorite: next);
+          type: FavouriteType.singlePackage,
+          targetId: event.packageId,
+          isFavorite: next,
+        );
         return;
       }
 
@@ -157,9 +169,10 @@ class ServiceDetailBloc
         favouriteId: checked.favourites?.id,
       ));
       FavoriteEventBus.I.fire(
-          type: FavouriteType.singlePackage,
-          targetId: event.packageId,
-          isFavorite: true);
+        type: FavouriteType.singlePackage,
+        targetId: event.packageId,
+        isFavorite: true,
+      );
     } catch (e) {
       LogUtils.e("msg: ${e.toString()}");
     }
