@@ -16,7 +16,12 @@ class GetTechnicianListUseCase extends UseCase<List<TechnicianEntity>> {
   Future<List<TechnicianEntity>> exec() async {
     final response = await repository.fetchExpertiseTechnicians();
     return response.items
-        .map((e) => e.technician.model?.toListEntity(expertiseId: e.id))
+        .map((e) {
+          final model = e.technician?.model;
+          return model is TechnicianEntity
+              ? model
+              : model?.toListEntity(expertiseId: e.id);
+        })
         .whereType<TechnicianEntity>()
         .toList();
   }
@@ -31,7 +36,12 @@ class FetchTechnicianListUseCase extends UseCase<List<TechnicianEntity>> {
   Future<List<TechnicianEntity>> exec() async {
     final response = await repository.fetchExpertiseTechnicians();
     return response.items
-        .map((e) => e.technician.model?.toListEntity(expertiseId: e.id))
+        .map((e) {
+          final model = e.technician?.model;
+          return model is TechnicianEntity
+              ? model
+              : model?.toListEntity(expertiseId: e.id);
+        })
         .whereType<TechnicianEntity>()
         .toList();
   }

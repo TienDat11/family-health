@@ -30,7 +30,24 @@ class TechnicianEntity {
     this.latitude = 0.0,
     this.longitude = 0.0,
   });
-
+  factory TechnicianEntity.empty() {
+    return TechnicianEntity(
+      id: '',
+      name: '',
+      expertiseId: null,
+      thumbnail: null,
+      address: null,
+      ward: null,
+      district: null,
+      province: null,
+      description: null,
+      isFavorite: false,
+      images: const [],
+      averageStar: 0,
+      latitude: 0.0,
+      longitude: 0.0,
+    );
+  }
   Map<String, dynamic> toJson() {
     return {
       "expertiseId": expertiseId,

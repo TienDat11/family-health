@@ -58,9 +58,7 @@ mixin OrderStatusMixin {
   }
 
   Widget getTechnicianOrderStatus(BuildContext context, OrderStatus status) {
-    LogUtils.methodIn(
-      message:context.statusValue(status.value),
-    );
+    LogUtils.methodIn(message: context.statusValue(status.value));
     switch (status) {
       case OrderStatus.ordered:
         return UIText(
@@ -106,6 +104,35 @@ mixin OrderStatusMixin {
         );
       default:
         return const SizedBox.shrink();
+    }
+  }
+
+  Widget getOrderStatusRaw(BuildContext context, String raw) {
+    final v = raw.trim();
+    switch (v) {
+      case 'choThanhToan':
+      case 'choKichHoat':
+        return UIText(
+          title: 'Chờ kích hoạt',
+          titleColor: UIColors.yellow500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      case 'daThanhToan':
+      case 'daKichHoat':
+        return UIText(
+          title: 'Đã kích hoạt',
+          titleColor: UIColors.green500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
+      default:
+        return UIText(
+          title: context.statusValue(v),
+          titleColor: UIColors.title,
+          fontWeight: FontWeight.w500,
+          titleSize: UISizes.font.sp14,
+        );
     }
   }
 

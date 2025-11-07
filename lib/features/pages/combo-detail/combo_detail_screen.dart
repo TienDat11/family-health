@@ -180,8 +180,8 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
                   selector: (state) => state.entity,
                   builder: (_, entity) {
                     return ComboDetailFooterWidget(
-                      onPurchase: purchaseCombo,
-                      onAddToCart: addComboToCart,
+                      onPurchase: _openChoosePackageDialogForCheckout,
+                      onAddToCart: _openChoosePackageDialogForAdd,
                       entity: entity,
                     );
                   },
@@ -194,17 +194,32 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
     );
   }
 
-  void purchaseCombo(ComboEntity entity) {
+  void _showChoosePackageDialog(
+      ComboEntity entity, ChooseComboFooterAction action) {
     if (_storage.getAccessToken().isNullOrEmpty) {
       requestLogin();
       return;
     }
-    ChooseComboPackageDialog(bloc: _bloc)
+    ChooseComboPackageDialog(
+      bloc: _bloc,
+      footerAction: action,
+    )
       ..delegate = this
       ..initialize(context: context)
       ..setPackages(entity.packages)
       ..show();
   }
+
+  void _openChoosePackageDialogForCheckout(ComboEntity entity) {
+    _showChoosePackageDialog(entity, ChooseComboFooterAction.buyNow);
+  }
+
+  void _openChoosePackageDialogForAdd(ComboEntity entity) {
+    _showChoosePackageDialog(entity, ChooseComboFooterAction.addToCart);
+  }
+
+  void purchaseCombo(ComboEntity entity) =>
+      _openChoosePackageDialogForCheckout(entity);
 
   @override
   void addComboToCart(ComboEntity entity) {
@@ -212,33 +227,34 @@ class _ComboDetailScreenState extends State<ComboDetailScreen>
       requestLogin();
       return;
     }
-    final PackageComboEntity? selected = _bloc.state.selectedPackage;
-    List<PackageComboEntity> items = [];
-    if (selected != null) {
-      items.add(selected);
+    final PackageComboEntity? selectedPackage = _bloc.state.selectedPackage;
+    if (selectedPackage == null) {
+      ToastUtils.show(context,
+          message: context.pleaseChooseThePackageInTheCombo);
+      return;
     }
+    final cart = cartFromCombo(entity, selectedPackage);
     _cartBloc.add(AddToCartEvent(
-      entity: entity,
-      items: items,
-      onSuccess: () {
-        ToastUtils.show(
-          context,
-          title: context.addToCartSuccessful,
-          message: context.addToCartMessage(entity.title.toUpperCase()),
-          bgColor: UIColors.green300,
-          prColor: UIColors.green500,
-        );
-      },
-      onFailure: () {
-        ToastUtils.show(
-          context,
-          title: context.addToCartSuccessful,
-          message: context.updateCartMessage(entity.title.toUpperCase()),
-          bgColor: UIColors.orange300,
-          prColor: UIColors.orange500,
-        );
-      },
-    ));
+        entity: cart,
+        items: cart.items,
+        onSuccess: () {
+          ToastUtils.show(
+            context,
+            title: context.addToCartSuccessful,
+            message: context.addToCartMessage(entity.title.toUpperCase()),
+            bgColor: UIColors.green300,
+            prColor: UIColors.green500,
+          );
+        },
+        onFailure: () {
+          ToastUtils.show(
+            context,
+            title: context.addToCartSuccessful,
+            message: context.updateCartMessage(entity.title.toUpperCase()),
+            bgColor: UIColors.orange300,
+            prColor: UIColors.orange500,
+          );
+        }));
   }
 
   @override

@@ -6420,6 +6420,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Vui lòng chọn gói trong combo trước`
+  String get pleaseChooseThePackageInTheCombo {
+    return Intl.message(
+      'Vui lòng chọn gói trong combo trước',
+      name: 'pleaseChooseThePackageInTheCombo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chờ thanh toán`
+  String get pendingPayment {
+    return Intl.message(
+      'Chờ thanh toán',
+      name: 'pendingPayment',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

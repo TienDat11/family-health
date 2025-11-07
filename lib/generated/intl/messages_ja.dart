@@ -687,6 +687,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "penaltyAmount": MessageLookupByLibrary.simpleMessage("違約金："),
         "pending": MessageLookupByLibrary.simpleMessage("保留中"),
         "pendingConfirmation": MessageLookupByLibrary.simpleMessage("確認待ち"),
+        "pendingPayment":
+            MessageLookupByLibrary.simpleMessage("Chờ thanh toán"),
         "pendingTransaction":
             MessageLookupByLibrary.simpleMessage("Đang xử lý"),
         "percent": m21,
@@ -712,6 +714,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("IDカードの画像を追加してください。"),
         "pleaseAddSelfImage":
             MessageLookupByLibrary.simpleMessage("本人画像を追加してください。"),
+        "pleaseChooseThePackageInTheCombo":
+            MessageLookupByLibrary.simpleMessage(
+                "Vui lòng chọn gói trong combo trước"),
         "pleaseConfirmEmail":
             MessageLookupByLibrary.simpleMessage("メールを確認してください！"),
         "pleaseEnterCorrectReferralCode":

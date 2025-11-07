@@ -127,6 +127,8 @@ class OrderDetailInformationWidget extends StatelessWidget
       return const SizedBox.shrink();
     }
 
+    final String? rawStatus = entity.statusRaw ?? entity.comboStatusRaw;
+
     return Container(
       color: UIColors.white,
       padding: EdgeInsets.all(UISizes.square.r16),
@@ -185,7 +187,10 @@ class OrderDetailInformationWidget extends StatelessWidget
                   titleSize: UISizes.font.sp14,
                 ),
               ),
-              getOrderStatus(context, entity.status),
+              if (rawStatus != null && rawStatus.isNotEmpty)
+                getOrderStatusRaw(context, rawStatus)
+              else
+                getOrderStatus(context, entity.status),
             ],
           ),
           Row(

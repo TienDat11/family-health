@@ -139,7 +139,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
                                   context,
                                   title: context.copySuccessful,
                                   message:
-                                  "Mã giới thiệu (${accumulate!.referralCode}) đã được sao chép!",
+                                      "Mã giới thiệu (${accumulate!.referralCode}) đã được sao chép!",
                                   bgColor: UIColors.green300,
                                   prColor: UIColors.green500,
                                 );
@@ -224,7 +224,7 @@ class CommonHeader<B extends BaseBloc<BaseEvent, BaseBlocState>>
         clipBehavior: Clip.hardEdge,
         child: BorderImage.network(
           url:
-          "${RemoteConfig().kBaseURL}/${profile?.technicianImages!.first.url}",
+              "${RemoteConfig().kBaseURL}/${profile?.technicianImages!.first.url}",
         ),
       );
     }

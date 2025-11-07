@@ -21,11 +21,16 @@ class ChangeCurrentAddressDialog extends BaseDialog
   ChangeCurrentAddressDialog() {
     _bloc = featureLocator.get<home.HomeBloc>();
     _addressCreatedBloc = featureLocator.get<AddressCreatedBloc>();
-    _streetController = TextEditingController();
+    _streetController = TextEditingController()
+      ..addListener(() {
+        _refresh.value++;
+      });
     _getLocationAddress = featureLocator.get<GetLocationAddressUseCase>();
   }
 
   bool _neq(String? a, String? b) => (a ?? '').trim() != (b ?? '').trim();
+  String _nz(String? s) => (s ?? '').trim();
+  bool _blank(String? s) => _nz(s).isEmpty;
 
   @override
   void onShow() {
@@ -81,12 +86,16 @@ class ChangeCurrentAddressDialog extends BaseDialog
           builder: (context, state) {
             final d = state.defaultAddress;
 
+            // Base (giá trị cũ ban đầu)
             final baseProvince = state.currentProvince ?? d?.province;
             final baseDistrict = state.currentDistrict ?? d?.district;
             final baseWard = state.currentWard ?? d?.ward;
+            final baseStreet = state.currentStreet ?? d?.street ?? '';
 
+            // UI display values + cascade clearing
             final provinceName =
                 _provinceSelected?.name ?? _provinceNameStr ?? baseProvince;
+
             final provinceChanged = _provinceSelected != null ||
                 (_provinceNameStr != null &&
                     _neq(_provinceNameStr, baseProvince));
@@ -104,6 +113,7 @@ class ChangeCurrentAddressDialog extends BaseDialog
                 ? (_wardSelected?.name ?? _wardNameStr)
                 : (_wardSelected?.name ?? _wardNameStr ?? baseWard);
 
+            // Đồng bộ street ban đầu 1 lần
             final streetFromState = state.currentStreet ?? d?.street ?? '';
             if (_streetController.text.isEmpty) {
               _streetController.text = streetFromState;
@@ -111,6 +121,42 @@ class ChangeCurrentAddressDialog extends BaseDialog
 
             _lat ??= state.currentLat;
             _lon ??= state.currentLon;
+
+            // ---- Submit-candidate (giá trị "sẽ gửi") giống _onConfirm ----
+            final candProvince = _nz(
+                _provinceSelected?.name ?? _provinceNameStr ?? baseProvince);
+            final candDistrict = _nz(
+              provinceChanged
+                  ? (_districtSelected?.name ?? _districtNameStr ?? '')
+                  : (_districtSelected?.name ??
+                  _districtNameStr ??
+                  baseDistrict ??
+                  ''),
+            );
+            final candWard = _nz(
+              districtChanged
+                  ? (_wardSelected?.name ?? _wardNameStr ?? '')
+                  : (_wardSelected?.name ?? _wardNameStr ?? baseWard ?? ''),
+            );
+            final candStreet = _nz(
+              _streetController.text.isNotEmpty
+                  ? _streetController.text
+                  : streetFromState,
+            );
+
+            // 1) Đủ 4 field
+            final isFilled = candProvince.isNotEmpty &&
+                candDistrict.isNotEmpty &&
+                candWard.isNotEmpty &&
+                candStreet.isNotEmpty;
+
+            // 2) Có thay đổi ít nhất 1 field
+            final equalsAllOld = candProvince == _nz(baseProvince) &&
+                candDistrict == _nz(baseDistrict) &&
+                candWard == _nz(baseWard) &&
+                candStreet == _nz(baseStreet);
+
+            final isSubmitEnabled = isFilled && !equalsAllOld;
 
             return FlexibleScrollView(
               child: Container(
@@ -137,7 +183,7 @@ class ChangeCurrentAddressDialog extends BaseDialog
                                   context,
                                   selectedName: provinceName,
                                   fullAddressText:
-                                      state.currentAddressText ?? d?.address,
+                                  state.currentAddressText ?? d?.address,
                                 ),
                               ),
                             ],
@@ -160,7 +206,7 @@ class ChangeCurrentAddressDialog extends BaseDialog
                                   context,
                                   selectedName: districtName,
                                   fullAddressText:
-                                      state.currentAddressText ?? d?.address,
+                                  state.currentAddressText ?? d?.address,
                                 ),
                               ),
                             ],
@@ -187,7 +233,7 @@ class ChangeCurrentAddressDialog extends BaseDialog
                                   context,
                                   selectedName: wardName,
                                   fullAddressText:
-                                      state.currentAddressText ?? d?.address,
+                                  state.currentAddressText ?? d?.address,
                                 ),
                               ),
                             ],
@@ -233,7 +279,8 @@ class ChangeCurrentAddressDialog extends BaseDialog
                     ),
                     SizedBox(height: UISizes.square.r28),
                     UIFullFillButton(
-                      onPressed: () => _onConfirm(context),
+                      onPressed:
+                      isSubmitEnabled ? () => _onConfirm(context) : null,
                       isFullWidth: true,
                       backgroundColor: UIColors.primary,
                       child: UIText(
@@ -326,6 +373,7 @@ class ChangeCurrentAddressDialog extends BaseDialog
   @override
   void onProvinceConfirm(ProvinceModel? province) {
     _provinceSelected = province;
+    // Clear District & Ward khi đổi Province
     _provinceNameStr = null;
     _districtSelected = null;
     _districtNameStr = null;
@@ -337,6 +385,7 @@ class ChangeCurrentAddressDialog extends BaseDialog
   @override
   void onDistrictConfirm(DistrictModel? district) {
     _districtSelected = district;
+    // Clear Ward khi đổi District
     _districtNameStr = null;
     _wardSelected = null;
     _wardNameStr = null;

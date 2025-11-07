@@ -679,6 +679,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "penaltyAmount": MessageLookupByLibrary.simpleMessage("위약금: "),
         "pending": MessageLookupByLibrary.simpleMessage("보류 중"),
         "pendingConfirmation": MessageLookupByLibrary.simpleMessage("확인 대기 중"),
+        "pendingPayment":
+            MessageLookupByLibrary.simpleMessage("Chờ thanh toán"),
         "pendingTransaction":
             MessageLookupByLibrary.simpleMessage("Đang xử lý"),
         "percent": m21,
@@ -703,6 +705,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("신분증 사진을 추가해주세요."),
         "pleaseAddSelfImage":
             MessageLookupByLibrary.simpleMessage("본인 사진을 추가해주세요."),
+        "pleaseChooseThePackageInTheCombo":
+            MessageLookupByLibrary.simpleMessage(
+                "Vui lòng chọn gói trong combo trước"),
         "pleaseConfirmEmail":
             MessageLookupByLibrary.simpleMessage("이메일을 확인해주세요!"),
         "pleaseEnterCorrectReferralCode":

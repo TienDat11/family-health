@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/address_model.dart';
 import 'package:glasses/data/models/combo_model.dart';
@@ -11,6 +12,7 @@ import 'package:glasses/data/models/order_technician_model.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/data/models/service_model.dart';
 import 'package:glasses/data/models/service_option_model.dart';
+import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/models/voucher_model.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/lucky_number_entity.dart';
@@ -53,7 +55,6 @@ class OrderModel with _$OrderModel {
     List<ModelOrId<LuckyNumberModel>>? luckyNumbers,
     @JsonKey(name: 'listOrderPackage') List<OrderPackageModel>? orderPackages,
     @JsonKey(name: 'clientCancelOrderId') OrderCancelModel? orderCancel,
-    // --- V2 Combo (flat) optional fields ---
     @JsonKey(name: 'monthComboId') ComboModel? monthCombo,
     @JsonKey(name: 'listOrderComboPackage')
     List<OrderComboPackageModel>? orderComboPackages,
@@ -81,7 +82,6 @@ extension OrderModelExtension on OrderModel {
         }
       }
     }
-
     for (final mc in orderMonthCombos ?? const []) {
       for (final cp in mc.orderComboPackages) {
         for (final s in cp.orderServices ?? const []) {
@@ -94,7 +94,6 @@ extension OrderModelExtension on OrderModel {
         }
       }
     }
-
     return set.toList();
   }
 
@@ -102,8 +101,24 @@ extension OrderModelExtension on OrderModel {
       ? technicians!
       : _collectTechIdsFallback();
 
+  OrderStatus? _tryParseEnum(String? v) {
+    if (v == null) return null;
+    for (final s in OrderStatus.values) {
+      if (s.value == v) return s;
+    }
+    return null;
+  }
+
+  String? _normalizeComboActivationRaw(String? v) {
+    if (v == 'daKichHoat') return 'daKichHoat';
+    if (v == 'choKichHoat') return 'choKichHoat';
+    return null;
+  }
+
   OrderEntity toListEntity() {
-    // COMBO - V1 (legacy) via listOrderMonthCombo
+    final parsedEnum = _tryParseEnum(orderStatus);
+    final rawActivation = _normalizeComboActivationRaw(orderStatus);
+
     if (orderMonthCombos != null && orderMonthCombos!.isNotEmpty) {
       final OrderMonthComboModel comboModel = orderMonthCombos!.first;
       final OrderComboPackageModel? firstComboPackage =
@@ -115,9 +130,7 @@ extension OrderModelExtension on OrderModel {
         title: comboModel.combo.name,
         isPayment: isPayment,
         isCashPayment: isCashPayment,
-        status: orderStatus == null
-            ? OrderStatus.cancelled
-            : OrderStatus.fromValue(orderStatus!),
+        status: parsedEnum ?? OrderStatus.all,
         total: totalMoney,
         deposit: depositMoney,
         technicianAmount: technicianAmount,
@@ -127,21 +140,20 @@ extension OrderModelExtension on OrderModel {
             .map((e) => e.model?.toEntityOrNull())
             .whereType<LuckyNumberEntity>()
             .toList(),
-        cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
+        cancelReason: orderCancel?.reason ?? orderCancel?.description ?? '',
         combo: comboModel.combo.toEntity(),
         comboPackage: firstComboPackage?.comboPackage.toEntity(),
         client: client?.model,
         technicianIds: _techIds,
-        // V1 thường không có counters/expire ở root; để null/fallback
         comboPackages: comboModel.orderComboPackages
             .map((e) => e.comboPackage.toEntity())
             .toList(),
         usageTimeMinutes: comboModel.combo.usageTime,
-        comboStatusRaw: orderStatus,
+        comboStatusRaw: rawActivation,
+        statusRaw: parsedEnum == null ? rawActivation : null,
       );
     }
 
-    // COMBO - V2 (flat) via monthComboId + counters
     final bool hasV2Signals = monthCombo != null ||
         expireDate != null ||
         numberUsage != null ||
@@ -149,16 +161,15 @@ extension OrderModelExtension on OrderModel {
         numberUsageRemaining != null ||
         usageTime != null ||
         (orderComboPackages != null && orderComboPackages!.isNotEmpty);
+
     if (hasV2Signals) {
       return OrderEntity.comboV2(
         id: id,
         orderCode: code,
-        title: (monthCombo?.name ?? Constants.kEmpty),
+        title: monthCombo?.name ?? Constants.kEmpty,
         isPayment: isPayment,
         isCashPayment: isCashPayment,
-        status: orderStatus == null
-            ? OrderStatus.cancelled
-            : OrderStatus.fromValue(orderStatus!),
+        status: parsedEnum ?? OrderStatus.all,
         total: totalMoney,
         deposit: depositMoney,
         technicianAmount: technicianAmount,
@@ -168,7 +179,7 @@ extension OrderModelExtension on OrderModel {
             .map((e) => e.model?.toEntityOrNull())
             .whereType<LuckyNumberEntity>()
             .toList(),
-        cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
+        cancelReason: orderCancel?.reason ?? orderCancel?.description ?? '',
         combo: monthCombo?.toEntity(),
         comboPackage: (orderComboPackages?.isNotEmpty ?? false)
             ? orderComboPackages!.first.comboPackage.toEntity()
@@ -183,20 +194,20 @@ extension OrderModelExtension on OrderModel {
         giveMore: giveMore,
         numberUsageRemaining: numberUsageRemaining,
         usageTimeMinutes: usageTime,
-        comboStatusRaw: orderStatus,
+        comboStatusRaw: rawActivation,
+        statusRaw: parsedEnum == null ? rawActivation : null,
       );
     }
 
-    // PACKAGE
     if (orderPackages != null && orderPackages!.isNotEmpty) {
       final OrderPackageModel orderPackageModel = orderPackages!.first;
+      final parsedPkg = _tryParseEnum(orderStatus);
+
       return OrderEntity.package(
         id: id,
         orderCode: code,
         title: orderPackageModel.package?.name ?? Constants.kEmpty,
-        status: orderStatus == null
-            ? OrderStatus.cancelled
-            : OrderStatus.fromValue(orderStatus!),
+        status: parsedPkg ?? OrderStatus.all,
         orderDate: date ?? DateTime.now(),
         isPayment: isPayment,
         isCashPayment: isCashPayment,
@@ -208,7 +219,7 @@ extension OrderModelExtension on OrderModel {
             .map((e) => e.model?.toEntityOrNull())
             .whereType<LuckyNumberEntity>()
             .toList(),
-        cancelReason: orderCancel?.reason ?? orderCancel?.description ?? "",
+        cancelReason: orderCancel?.reason ?? orderCancel?.description ?? '',
         voucher: orderPackageModel.voucher?.toListEntity(),
         services: orderPackageModel.orderServices?.map((e) {
           return OrderPackageServiceEntity(
@@ -237,8 +248,11 @@ extension OrderModelExtension on OrderModel {
         }).toList(),
         client: client?.model,
         technicianIds: _techIds,
+        statusRaw: parsedPkg == null ? orderStatus : null,
       );
     }
+
+    final parsedFallback = _tryParseEnum(orderStatus);
 
     return OrderEntity.package(
       id: id,
@@ -250,10 +264,11 @@ extension OrderModelExtension on OrderModel {
       orderDate: DateTime.now(),
       isCashPayment: false,
       isPayment: false,
-      status: OrderStatus.cancelled,
+      status: parsedFallback ?? OrderStatus.all,
       services: const [],
-      cancelReason: "",
+      cancelReason: '',
       technicianIds: _techIds,
+      statusRaw: parsedFallback == null ? orderStatus : null,
     );
   }
 }

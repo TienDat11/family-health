@@ -959,4 +959,7 @@ extension AppTexts on BuildContext {
   String get expiryLabel => S.of(this).expiryLabel;
   String remainingAndExpiryLine(int remaining, int total, String date) =>
       S.of(this).remainingAndExpiry(remaining, total, date);
+  String get pleaseChooseThePackageInTheCombo =>
+      S.of(this).pleaseChooseThePackageInTheCombo;
+  String get pendingPayment => S.of(this).pendingPayment;
 }

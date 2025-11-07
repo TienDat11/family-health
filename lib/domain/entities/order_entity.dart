@@ -16,6 +16,7 @@ class OrderEntity {
   final String orderCode;
   final String title;
   final OrderStatus status;
+  final String? statusRaw;
   final UserModel? client;
   final CartType type;
   final DateTime orderDate;
@@ -46,6 +47,7 @@ class OrderEntity {
     required this.orderCode,
     required this.title,
     required this.status,
+    this.statusRaw,
     required this.orderDate,
     required this.isPayment,
     required this.isCashPayment,
@@ -72,12 +74,12 @@ class OrderEntity {
         services = null,
         technicianIds = technicianIds ?? const [];
 
-  // New: Combo V1 (legacy listOrderMonthCombo)
   OrderEntity.comboV1({
     required this.id,
     required this.orderCode,
     required this.title,
     required this.status,
+    this.statusRaw,
     required this.orderDate,
     required this.isPayment,
     required this.isCashPayment,
@@ -104,12 +106,12 @@ class OrderEntity {
         technicianIds = technicianIds ?? const [],
         services = null;
 
-  // New: Combo V2 (flat fields on Order)
   OrderEntity.comboV2({
     required this.id,
     required this.orderCode,
     required this.title,
     required this.status,
+    this.statusRaw,
     required this.orderDate,
     required this.isPayment,
     required this.isCashPayment,
@@ -141,6 +143,7 @@ class OrderEntity {
     required this.orderCode,
     required this.title,
     required this.status,
+    this.statusRaw,
     required this.orderDate,
     required this.isPayment,
     required this.isCashPayment,
@@ -221,7 +224,7 @@ int? _minutesFromAny(dynamic v) {
     if (h != null) return h * 60 + m;
   }
   final onlyMin =
-      RegExp(r'(\d{1,4})\s*(?:p|phút)\b', caseSensitive: false).firstMatch(s0);
+  RegExp(r'(\d{1,4})\s*(?:p|phút)\b', caseSensitive: false).firstMatch(s0);
   if (onlyMin != null) {
     final m = int.tryParse(onlyMin.group(1)!);
     if (m != null) return m;
@@ -334,7 +337,6 @@ extension OrderToTechnician on OrderEntity {
   }
 }
 
-// Helpers for Combo rendering/logic
 extension OrderComboHelpers on OrderEntity {
   int totalUses() {
     final base = numberUsage ?? 0;

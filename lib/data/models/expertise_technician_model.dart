@@ -19,7 +19,7 @@ class ExpertiseTechnicianModel with _$ExpertiseTechnicianModel {
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'technicianId')
     @TechnicianModelOrIdConverter()
-    required ModelOrId<TechnicianModel> technician,
+    required ModelOrId<TechnicianModel>? technician,
     @JsonKey(name: 'createdAt') String? createdAt,
     @JsonKey(name: 'updatedAt') String? updatedAt,
     @JsonKey(name: "listServiceTypeTechnician")
@@ -38,13 +38,14 @@ extension ExpertiseTechnicianModelExtension on ExpertiseTechnicianModel {
       DateTime.parse(updatedAt ?? DateTime.now().toIso8601String());
 
   ExpertiseTechnicianEntity? toEntity() {
-    if (technician.model == null) {
+    final techModel = technician?.model;
+    if (techModel == null) {
       return null;
     }
 
     return ExpertiseTechnicianEntity(
       id: id,
-      technician: technician.model!.toListEntity(),
+      technician: techModel.toListEntity(),
       updatedAt: updatedAtDateTime,
       createdAt: createdAtDateTime,
     );
