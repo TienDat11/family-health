@@ -51,12 +51,15 @@ class TechnicianStatisticsBloc
       if (userId == null || userId.isEmpty) {
         throw Exception('User ID is missing');
       }
-      final now = DateTime.now();
+      final date = event.date ?? DateTime.now();
       final formatter = DateFormat('yyyy-MM-dd');
-      orderStatisticsUseCase.setParams(formatter.format(now));
-      countryStatisticsUseCase.setParams(formatter.format(now));
-      countUserStatisticsUsecase.setParams(userId);
-      countClientUsecase.setParams(userId);
+      final dateStr = formatter.format(date);
+      final params = TechnicianStatisticsParams(userId: userId, date: dateStr);
+      dailyStatisticsUseCase.setParams(params);
+      orderStatisticsUseCase.setParams(params);
+      countryStatisticsUseCase.setParams(params);
+      countUserStatisticsUsecase.setParams(params);
+      countClientUsecase.setParams(params);
       final results = await Future.wait([
         dailyStatisticsUseCase.exec(),
         countUserStatisticsUsecase.exec(),

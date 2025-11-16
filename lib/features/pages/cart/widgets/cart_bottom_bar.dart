@@ -45,7 +45,7 @@ class CartBottomBar extends StatelessWidget {
             color: UIColors.black.withOpacity(0.04),
             blurRadius: UISizes.square.r12,
             offset: const Offset(0, -4),
-          )
+          ),
         ],
       ),
       child: Row(
@@ -144,25 +144,30 @@ class CartBottomBar extends StatelessWidget {
               ],
             ),
           ),
-          UIFullFillButton(
-            onPressed: pay,
-            backgroundColor: UIColors.primary,
-            child: Row(
-              children: [
-                UIText(
-                  title: context.pay,
-                  titleColor: UIColors.white,
-                  fontWeight: FontWeight.w500,
-                  titleSize: UISizes.font.sp13,
+          BlocSelector<CartBloc, CartState, bool>(
+            selector: (state) => state.isPayEnabled,
+            builder: (_, isPayEnabled) {
+              return UIFullFillButton(
+                onPressed: isPayEnabled ? pay : null,
+                backgroundColor: isPayEnabled ? UIColors.primary : UIColors.gray400,
+                child: Row(
+                  children: [
+                    UIText(
+                      title: context.pay,
+                      titleColor: UIColors.white,
+                      fontWeight: FontWeight.w500,
+                      titleSize: UISizes.font.sp13,
+                    ),
+                    SizedBox(width: UISizes.width.w4),
+                    SizedBox(
+                      width: UISizes.square.r20,
+                      height: UISizes.square.r20,
+                      child: SvgPicture.asset(UISvgs.directionRightSvg),
+                    ),
+                  ],
                 ),
-                SizedBox(width: UISizes.width.w4),
-                SizedBox(
-                  width: UISizes.square.r20,
-                  height: UISizes.square.r20,
-                  child: SvgPicture.asset(UISvgs.directionRightSvg),
-                ),
-              ],
-            ),
+              );
+            },
           ),
         ],
       ),

@@ -2840,6 +2840,36 @@ class S {
     );
   }
 
+  /// `Please select 1 technician.`
+  String get pleaseSelectOneTechnician {
+    return Intl.message(
+      'Please select 1 technician.',
+      name: 'pleaseSelectOneTechnician',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select enough {count} technicians.`
+  String pleaseSelectEnoughTechnicians(int count) {
+    return Intl.message(
+      'Please select enough $count technicians.',
+      name: 'pleaseSelectEnoughTechnicians',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Please select enough technicians for each service.`
+  String get pleaseSelectEnoughTechniciansForServices {
+    return Intl.message(
+      'Please select enough technicians for each service.',
+      name: 'pleaseSelectEnoughTechniciansForServices',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Please select all required fields!`
   String get pleaseSelectAllFields {
     return Intl.message(
@@ -6436,6 +6466,216 @@ class S {
     return Intl.message(
       'Chờ thanh toán',
       name: 'pendingPayment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chi tiết khiếu nại`
+  String get complainDetailTitle {
+    return Intl.message(
+      'Chi tiết khiếu nại',
+      name: 'complainDetailTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Không tìm thấy thông tin khiếu nại`
+  String get complainNotFound {
+    return Intl.message(
+      'Không tìm thấy thông tin khiếu nại',
+      name: 'complainNotFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Khiếu nại đã được xử lý`
+  String get complainProcessedMessage {
+    return Intl.message(
+      'Khiếu nại đã được xử lý',
+      name: 'complainProcessedMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Khởi tạo yêu cầu`
+  String get complainRequestInitialized {
+    return Intl.message(
+      'Khởi tạo yêu cầu',
+      name: 'complainRequestInitialized',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hoàn tiền thành công`
+  String get complainRefundCompleted {
+    return Intl.message(
+      'Hoàn tiền thành công',
+      name: 'complainRefundCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chưa hoàn tiền`
+  String get complainRefundNotCompleted {
+    return Intl.message(
+      'Chưa hoàn tiền',
+      name: 'complainRefundNotCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tổng tiền hoàn`
+  String get complainTotalRefundAmount {
+    return Intl.message(
+      'Tổng tiền hoàn',
+      name: 'complainTotalRefundAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lý do`
+  String get complainReason {
+    return Intl.message(
+      'Lý do',
+      name: 'complainReason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mô tả`
+  String get complainDescription {
+    return Intl.message(
+      'Mô tả',
+      name: 'complainDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hình thức trả`
+  String get complainReturnMethod {
+    return Intl.message(
+      'Hình thức trả',
+      name: 'complainReturnMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chi tiết yêu cầu`
+  String get complainRequestDetails {
+    return Intl.message(
+      'Chi tiết yêu cầu',
+      name: 'complainRequestDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phương thức hoàn tiền`
+  String get complainRefundMethod {
+    return Intl.message(
+      'Phương thức hoàn tiền',
+      name: 'complainRefundMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ngày xử lý`
+  String get complainProcessingDate {
+    return Intl.message(
+      'Ngày xử lý',
+      name: 'complainProcessingDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mã đơn hàng`
+  String get complainOrderCode {
+    return Intl.message(
+      'Mã đơn hàng',
+      name: 'complainOrderCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mã giao dịch`
+  String get complainTransactionCode {
+    return Intl.message(
+      'Mã giao dịch',
+      name: 'complainTransactionCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đã sao chép mã khiếu nại`
+  String get complainCopiedCode {
+    return Intl.message(
+      'Đã sao chép mã khiếu nại',
+      name: 'complainCopiedCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `-`
+  String get complainPlaceholderDash {
+    return Intl.message(
+      '-',
+      name: 'complainPlaceholderDash',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Trải nghiệm của bạn`
+  String get yourExperience {
+    return Intl.message(
+      'Trải nghiệm của bạn',
+      name: 'yourExperience',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nhận xét`
+  String get comment {
+    return Intl.message(
+      'Nhận xét',
+      name: 'comment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Đánh giá`
+  String get submitReview {
+    return Intl.message(
+      'Đánh giá',
+      name: 'submitReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vui lòng đánh giá ít nhất 1 mục`
+  String get pleaseRateAtLeastOne {
+    return Intl.message(
+      'Vui lòng đánh giá ít nhất 1 mục',
+      name: 'pleaseRateAtLeastOne',
       desc: '',
       args: [],
     );

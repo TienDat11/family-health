@@ -7,10 +7,10 @@ import 'package:glasses/domain/entities/technician_statistics_count_hour_user_en
 import 'package:glasses/domain/entities/technician_statistics_country_entity.dart';
 
 abstract class TechnicianStatisticsRepository {
-  Future<List<TechnicianDailyStatisticsEntity>> getCustomerStatistics();
+  Future<List<TechnicianDailyStatisticsEntity>> getCustomerStatistics(String date);
   Future<TechnicianStatisticsCountHourUserEntity> getCountHourUser(
-      String userId);
-  Future<TechnicianStatisticsCountClientEntity> getCountClient(String userId);
+      String userId, String date);
+  Future<TechnicianStatisticsCountClientEntity> getCountClient(String userId, String date);
   Future<List<TechnicianDailyStatisticsHourEntity>> getOrderStatistics(
       String? date);
   Future<List<TechnicianStatisticsCountryEntity>> getCountryStatistics(

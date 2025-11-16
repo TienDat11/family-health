@@ -308,37 +308,52 @@ class _DialogBodyState extends State<_DialogBody>
                             bottom: idx == state.orders.length - 1
                                 ? 0
                                 : UISizes.height.h12),
-                        child: TechnicianOrderItem(
-                          entity: techOrder,
-                          expirationTime: expirationTime,
-                          onItemPressed: () {
-                            final root = context.router.root;
-                            Navigator.of(context, rootNavigator: false).pop();
-                            Future.microtask(() {
-                              root.push(TechnicianOrderDetailRoute(
-                                orderId: techOrder.orderId,
-                                technicianOrderId: techOrder.id,
-                              ));
-                            });
-                          },
-                          onExpired: () => _handleOrderAction(context, techOrder.id,
-                              isApiCall: false),
-                          onCancel: () {
-                            TechnicianCancelOngoingOrderDialog(
-                              technicalOrderId: techOrder.id,
-                              orderId: techOrder.orderId,
-                            )
-                              ..initialize(context: context)
-                              ..delegate = this
-                              ..show();
-                          },
-                          onConfirm: () {
-                            widget.orderBloc.add(
-                              OnConfirmOrderRequestEvent(entity: techOrder),
-                            );
-                            _handleOrderAction(context, techOrder.id);
-                          },
-                        ),
+                         child: TechnicianOrderItem(
+                           entity: techOrder,
+                           expirationTime: expirationTime,
+                           orderBloc: widget.orderBloc,
+                           onItemPressed: () {
+                             final root = context.router.root;
+                             Navigator.of(context, rootNavigator: false).pop();
+                             Future.microtask(() {
+                               root.push(TechnicianOrderDetailRoute(
+                                 orderId: techOrder.orderId,
+                                 technicianOrderId: techOrder.id,
+                               ));
+                             });
+                           },
+                           onExpired: () {
+                             // Auto-cancel on expiry
+                             widget.orderBloc.add(OnCancelOrderRequestEvent(
+                               technicianOrderId: techOrder.id,
+                               orderId: techOrder.orderId,
+                               reason: 'expired',
+                               penaltyMoney: 0,
+                               note: 'Auto-cancelled due to expiry',
+                               onSuccess: () {
+                                 _handleOrderAction(context, techOrder.id, isApiCall: false);
+                               },
+                               onFailure: () {
+                                 // Handle failure if needed
+                               },
+                             ));
+                           },
+                           onCancel: () {
+                             TechnicianCancelOngoingOrderDialog(
+                               technicalOrderId: techOrder.id,
+                               orderId: techOrder.orderId,
+                             )
+                               ..initialize(context: context)
+                               ..delegate = this
+                               ..show();
+                           },
+                           onConfirm: () {
+                             widget.orderBloc.add(
+                               OnConfirmOrderRequestEvent(entity: techOrder),
+                             );
+                             _handleOrderAction(context, techOrder.id);
+                           },
+                         ),
                       );
                     }),
                   ),
@@ -415,8 +430,8 @@ class _DialogBodyState extends State<_DialogBody>
     );
   }
 
-  void _handleOrderAction(BuildContext context, String ackId,
-      {bool isApiCall = true}) {
+  Future<void> _handleOrderAction(BuildContext context, String ackId,
+      {bool isApiCall = true}) async {
     if (isApiCall) {
       try {
         RealtimeNotificationService().acknowledgeNotifications([ackId]);
@@ -425,6 +440,12 @@ class _DialogBodyState extends State<_DialogBody>
 
     widget.realtimeBloc.add(RealtimeAcknowledgeEvent(acknowledgedIds: {ackId}));
     _cubit.removeOrder(ackId);
+
+    // Refresh to ensure badge updates
+    try {
+      final updatedOrders = await RealtimeNotificationService().getCreatedNotifications();
+      widget.realtimeBloc.add(RealtimeOrderEvent(newOrders: updatedOrders));
+    } catch (_) {}
   }
 
   @override
@@ -488,6 +509,7 @@ class TechnicianOrderItem extends StatefulWidget {
   final VoidCallback? onConfirm;
   final DateTime? expirationTime;
   final VoidCallback? onExpired;
+  final TechnicianOrderBloc? orderBloc;
 
   const TechnicianOrderItem({
     super.key,
@@ -497,6 +519,7 @@ class TechnicianOrderItem extends StatefulWidget {
     this.onConfirm,
     this.expirationTime,
     this.onExpired,
+    this.orderBloc,
   });
 
   @override
@@ -507,6 +530,7 @@ class _TechnicianOrderItemState extends State<TechnicianOrderItem> {
   Timer? _timer;
   Duration? _remainingTime;
   bool _isExpired = false;
+  bool _expiredCalled = false;
 
   @override
   void initState() {
@@ -517,7 +541,8 @@ class _TechnicianOrderItemState extends State<TechnicianOrderItem> {
         _remainingTime = Duration.zero;
         _isExpired = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) {
+          if (mounted && !_expiredCalled) {
+            _expiredCalled = true;
             widget.onExpired?.call();
           }
         });
@@ -539,7 +564,10 @@ class _TechnicianOrderItemState extends State<TechnicianOrderItem> {
             _isExpired = true;
             _timer?.cancel();
           });
-          widget.onExpired?.call();
+          if (!_expiredCalled) {
+            _expiredCalled = true;
+            widget.onExpired?.call();
+          }
         } else {
           _timer?.cancel();
         }
@@ -632,12 +660,14 @@ class _TechnicianOrderItemState extends State<TechnicianOrderItem> {
                         itemBuilder: (_, jdx) {
                           return Padding(
                             padding: EdgeInsets.all(UISizes.square.r12),
-                            child: UITechnicianOrderPackageItem(
-                              order: widget.entity,
-                              package: service,
-                              option: service.serviceTypes.elementAt(jdx),
-                              address: widget.entity.address,
-                            ),
+                             child: UITechnicianOrderPackageItem(
+                               order: widget.entity,
+                               package: service,
+                               option: service.serviceTypes.elementAt(jdx),
+                               address: widget.entity.address,
+                               expirationTime: widget.expirationTime,
+                               onExpired: widget.onExpired,
+                             ),
                           );
                         },
                         separatorBuilder: (_, __) => Divider(

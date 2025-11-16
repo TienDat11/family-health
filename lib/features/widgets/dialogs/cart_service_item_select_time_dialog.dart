@@ -210,10 +210,8 @@ class CartServiceItemSelectTimeDialog extends BaseDialog {
         return;
       }
       final scheduled = DateTime(d.year, d.month, d.day, h, m);
-      if (scheduled.isBefore(DateTime.now())) {
-        ToastUtils.show(context,
-            message:
-                'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
+      if (scheduled.isBefore(DateTime.now().subtract(Duration(minutes: 5)))) {
+        ToastUtils.show(context, message: context.timeTooFarMessage);
         return;
       }
     }
@@ -499,6 +497,7 @@ class UIServiceUpdateTimeWidget extends StatelessWidget {
       entity: entity,
       idx: 0,
       limited: limited ?? 0,
+      cartEntity: cartEntity,
     )
       ..initialize(context: context)
       ..show();

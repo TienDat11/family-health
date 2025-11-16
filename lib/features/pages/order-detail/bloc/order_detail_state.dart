@@ -3,6 +3,9 @@ part of 'order_detail_bloc.dart';
 class OrderDetailState extends BaseBlocState {
   final OrderEntity? entity;
   final AddressEntity? address;
+  final bool isCombo;
+  final bool loadingPayment;
+  final OrderPaymentEntity? paymentDetail;
   final int totalBeforePrice;
   final int promotionPrice;
   final int surchargePrice;
@@ -16,6 +19,9 @@ class OrderDetailState extends BaseBlocState {
     super.isLoading,
     this.entity,
     this.address,
+    this.isCombo = false,
+    this.loadingPayment = false,
+    this.paymentDetail,
     this.totalBeforePrice = 0,
     this.promotionPrice = 0,
     this.surchargePrice = 0,
@@ -34,6 +40,9 @@ class OrderDetailState extends BaseBlocState {
     String? errorMessage,
     OrderEntity? entity,
     AddressEntity? address,
+    bool? isCombo,
+    bool? loadingPayment,
+    OrderPaymentEntity? paymentDetail,
     int? totalBeforePrice,
     int? promotionPrice,
     int? surchargePrice,
@@ -47,6 +56,9 @@ class OrderDetailState extends BaseBlocState {
       errorMessage: errorMessage ?? this.errorMessage,
       entity: entity ?? this.entity,
       address: address ?? this.address,
+      isCombo: isCombo ?? this.isCombo,
+      loadingPayment: loadingPayment ?? this.loadingPayment,
+      paymentDetail: paymentDetail ?? this.paymentDetail,
       totalBeforePrice: totalBeforePrice ?? this.totalBeforePrice,
       promotionPrice: promotionPrice ?? this.promotionPrice,
       surchargePrice: surchargePrice ?? this.surchargePrice,

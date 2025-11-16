@@ -9,6 +9,7 @@ import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/expertise_technician_distance_entity.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/entities/order_payment_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/domain/entities/order_technician_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
@@ -56,10 +57,13 @@ class OrderDetailBloc extends BaseBloc<OrderDetailEvent, OrderDetailState> {
         isInitialLoading: false,
         entity: result,
         address: resolved ?? result.address,
+        isCombo: result.type == CartType.combo,
+        paymentDetail: result.payment,
+        loadingPayment: false,
       ));
     } catch (e) {
       LogUtils.e(e.toString());
-      emit(state.copyWith(isInitialLoading: false));
+      emit(state.copyWith(isInitialLoading: false, loadingPayment: false));
     }
     LogUtils.methodOut();
   }
@@ -77,10 +81,13 @@ class OrderDetailBloc extends BaseBloc<OrderDetailEvent, OrderDetailState> {
         isLoading: false,
         entity: result,
         address: result.address,
+        isCombo: result.type == CartType.combo,
+        paymentDetail: result.payment,
+        loadingPayment: false,
       ));
     } catch (e) {
       LogUtils.e(e.toString());
-      emit(state.copyWith(isLoading: false));
+      emit(state.copyWith(isLoading: false, loadingPayment: false));
     }
     LogUtils.methodOut();
   }
@@ -193,6 +200,7 @@ class OrderDetailBloc extends BaseBloc<OrderDetailEvent, OrderDetailState> {
     return [
       CartEntity(
         id: combo.id,
+        serviceId: combo.id,
         title: combo.title,
         thumbnail: combo.thumbnail,
         type: CartType.combo,
@@ -288,6 +296,7 @@ class OrderDetailBloc extends BaseBloc<OrderDetailEvent, OrderDetailState> {
     if (items.isEmpty) return null;
     return CartEntity(
       id: packageDetail.id,
+      serviceId: packageDetail.id,
       title: packageDetail.title,
       thumbnail: packageDetail.thumbnail,
       type: CartType.package,

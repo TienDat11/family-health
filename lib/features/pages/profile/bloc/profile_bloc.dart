@@ -114,6 +114,13 @@ class ProfileBloc extends BaseBloc<ProfileEvent, ProfileState> {
       emit(state.loading());
       await clearDeviceId.exec();
       storageRepository.clear();
+      LogUtils.d('AFTER CLEAR: accessToken=${storageRepository.getAccessToken()} '
+          'refreshToken=${storageRepository.getRefreshToken()} '
+          'profileId=${storageRepository.getProfileId()} '
+          'role=${storageRepository.getProfileRole()} '
+          'locale=${storageRepository.getLocale()} '
+          'numOfJobs=${storageRepository.getNumOfJobs()} '
+          'isTechOff=${storageRepository.getIsTechnicianOff()}');
       // await Future.delayed(const Duration(seconds: 3));
       emit(state.unloading());
       event.onLogoutSuccess?.call();

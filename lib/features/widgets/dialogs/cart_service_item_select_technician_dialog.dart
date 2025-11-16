@@ -113,11 +113,13 @@ class CartServiceItemSelectTechnicianDialog extends BaseDialog {
   final CartItemOptionEntity entity;
   final int idx;
   final int limited;
+  final CartEntity cartEntity;
 
   CartServiceItemSelectTechnicianDialog({
     required this.entity,
     required this.idx,
     required this.limited,
+    required this.cartEntity,
   }) {
     controller = TechnicianSelectController();
     _bloc = featureLocator.get<CartServiceItemEditBloc>();
@@ -188,6 +190,7 @@ class CartServiceItemSelectTechnicianDialog extends BaseDialog {
               bloc: _bloc,
               limited: limited,
               controller: controller,
+              cartEntity: cartEntity,
             ),
             Container(
               margin: EdgeInsets.only(top: UISizes.square.r16),
@@ -297,6 +300,7 @@ class UICartServiceTechniciansWidget extends StatefulWidget {
   final int limited;
   final CartServiceItemEditBloc bloc;
   final TechnicianSelectController? controller;
+  final CartEntity cartEntity;
   static const kNumOfTechInFrame = 4;
 
   const UICartServiceTechniciansWidget({
@@ -306,6 +310,7 @@ class UICartServiceTechniciansWidget extends StatefulWidget {
     required this.idx,
     required this.limited,
     this.controller,
+    required this.cartEntity,
   });
 
   @override
@@ -542,25 +547,36 @@ class _UICartServiceTechniciansWidgetState extends State<UICartServiceTechnician
           final date = dMap[0]!;
           final serveTime = "${(hMap[0] ?? 0).toString().padLeft(2, '0')}:${(mMap[0] ?? 0).toString().padLeft(2, '0')}";
 
-          void _tryAddAfterCheck() {
-            if (selectedIds.length >= widget.limited) {
-              if (widget.limited == 1) {
-                final prevKey = selectedIds.first;
-                final prev = _controller.entities.firstWhere(
-                      (e) => _keyOf(e) == prevKey,
-                  orElse: () => _controller.entities.isNotEmpty ? _controller.entities.first : tapped,
-                );
-                LogUtils.d("[TechItem.tap] REPLACE prevKey=$prevKey -> key=$key");
-                _controller.remove(prev);
-                _controller.add(tapped);
-              } else {
-                LogUtils.d("[TechItem.tap] ABORT: limited reached (len=${selectedIds.length})");
-              }
-            } else {
-              LogUtils.d("[TechItem.tap] SELECT key=$key");
-              _controller.add(tapped);
-            }
-          }
+           void _tryAddAfterCheck() {
+             // Check for duplicate technician across other items in cart
+             final isDuplicate = widget.cartEntity.items.any((otherItem) {
+               return otherItem.selectedOptions.any((opt) {
+                 return opt.technicians?.any((tech) => tech.technician.id == tapped.id) ?? false;
+               });
+             });
+             if (isDuplicate) {
+               ToastUtils.show(context, message: "KTV này đã được chọn cho dịch vụ khác trong đơn hàng");
+               return;
+             }
+
+             if (selectedIds.length >= widget.limited) {
+               if (widget.limited == 1) {
+                 final prevKey = selectedIds.first;
+                 final prev = _controller.entities.firstWhere(
+                       (e) => _keyOf(e) == prevKey,
+                   orElse: () => _controller.entities.isNotEmpty ? _controller.entities.first : tapped,
+                 );
+                 LogUtils.d("[TechItem.tap] REPLACE prevKey=$prevKey -> key=$key");
+                 _controller.remove(prev);
+                 _controller.add(tapped);
+               } else {
+                 LogUtils.d("[TechItem.tap] ABORT: limited reached (len=${selectedIds.length})");
+               }
+             } else {
+               LogUtils.d("[TechItem.tap] SELECT key=$key");
+               _controller.add(tapped);
+             }
+           }
           final busyMinutes = widget.entity.title;
           context.read<CartServiceItemEditBloc>().add(
             CheckAvailabilityEvent(

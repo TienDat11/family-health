@@ -27,10 +27,9 @@ class ReviewBloc extends BaseBloc<ReviewEvent, ReviewState> {
   }
 
   FutureOr<void> _onInitialReview(
-      InitialReviewEvent event,
-      Emitter<ReviewState> emit,
-      ) async {
-    LogUtils.methodIn();
+    InitialReviewEvent event,
+    Emitter<ReviewState> emit,
+  ) async {
     try {
       fetchOrderDetail.setParams(event.orderId);
       OrderEntity entity = await fetchOrderDetail.exec();
@@ -39,16 +38,14 @@ class ReviewBloc extends BaseBloc<ReviewEvent, ReviewState> {
         entity: entity,
       ));
     } catch (e) {
-      LogUtils.e(e.toString());
-      emit(state.copyWith(isInitialLoading: false));
+      emit(state.copyWith(isInitialLoading: false, errorMessage: e.toString()));
     }
-    LogUtils.methodOut();
   }
 
   Future<void> _onSubmitReview(
-      SubmitReviewEvent event,
-      Emitter<ReviewState> emit,
-      ) async {
+    SubmitReviewEvent event,
+    Emitter<ReviewState> emit,
+  ) async {
     emit(state.copyWith(
       isSubmitting: true,
       submitError: null,
@@ -57,57 +54,55 @@ class ReviewBloc extends BaseBloc<ReviewEvent, ReviewState> {
       submissionErrors: [],
     ));
 
-    try {
-      final results = await Future.wait(event.ratings.map((rating) async {
-        try {
-          if (state.entity?.id != null) {
-            final params = RatingRequest(
-              star: rating.star,
-              content: rating.content,
-              orderId: state.entity!.id,
-            );
-            ratingUseCase.setParams(params);
-            await ratingUseCase.exec();
-            return true;
-          }
-          return false;
-        } catch (e) {
-          LogUtils.e('Lỗi khi gửi đánh giá ${rating.type}: $e');
-          return false;
-        }
-      }));
-
-      final successfulCount = results.where((result) => result).length;
-      final allSuccess = results.every((result) => result);
-
-      if (allSuccess) {
-        emit(state.copyWith(
-          isSubmitting: false,
-          submitSuccess: true,
-          successfulSubmissions: successfulCount,
-        ));
-      } else {
-        emit(state.copyWith(
-          isSubmitting: false,
-          submitSuccess: false,
-          submitError: 'Một số đánh giá không gửi được',
-          successfulSubmissions: successfulCount,
-          submissionErrors: results
-              .asMap()
-              .entries
-              .where((entry) => !entry.value)
-              .map((entry) => 'Đánh giá ${entry.key + 1}: Thất bại')
-              .toList(),
-        ));
-      }
-    } catch (e) {
-      LogUtils.e('Lỗi tổng quát khi gửi đánh giá: $e');
+    final currentOrder = state.entity;
+    if (currentOrder == null || currentOrder.id == null) {
       emit(state.copyWith(
         isSubmitting: false,
         submitSuccess: false,
-        submitError: 'Không thể gửi đánh giá: ${e.toString()}',
+        submitError: 'Không tìm thấy đơn hàng để gắn đánh giá',
         successfulSubmissions: 0,
-        submissionErrors: ['Lỗi tổng quát: ${e.toString()}'],
+        submissionErrors: ['Order id trống'],
+      ));
+      return;
+    }
+
+    final List<bool> results = [];
+    final List<String> errors = [];
+    for (var i = 0; i < event.ratings.length; i++) {
+      final rating = event.ratings[i];
+      try {
+        final params = RatingRequest(
+          star: rating.star,
+          content: rating.content ?? '',
+          orderId: currentOrder.id!,
+        );
+        ratingUseCase.setParams(params);
+        await ratingUseCase.exec();
+        results.add(true);
+      } catch (e, st) {
+        LogUtils.e('Submit rating #${i + 1} failed');
+        results.add(false);
+        errors.add('Đánh giá ${i + 1}: ${e.toString()}');
+      }
+    }
+
+    final successfulCount = results.where((r) => r).length;
+    final allSuccess = results.isNotEmpty && results.every((r) => r);
+
+    if (allSuccess) {
+      emit(state.copyWith(
+        isSubmitting: false,
+        submitSuccess: true,
+        successfulSubmissions: successfulCount,
+        submissionErrors: [],
+      ));
+    } else {
+      emit(state.copyWith(
+        isSubmitting: false,
+        submitSuccess: false,
+        submitError: 'Một số đánh giá không gửi được',
+        successfulSubmissions: successfulCount,
+        submissionErrors: errors,
       ));
     }
   }

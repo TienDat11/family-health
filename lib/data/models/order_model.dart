@@ -4,6 +4,7 @@ import 'package:glasses/data/models/address_model.dart';
 import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/combo_package_model.dart';
 import 'package:glasses/data/models/lucky_number_model.dart';
+import 'package:glasses/data/models/journey_order_model.dart';
 import 'package:glasses/data/models/order_cancel_model.dart';
 import 'package:glasses/data/models/order_combo_package_model.dart';
 import 'package:glasses/data/models/order_month_combo_model.dart';
@@ -17,9 +18,12 @@ import 'package:glasses/data/models/voucher_model.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/lucky_number_entity.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/entities/order_payment_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
+import 'package:glasses/domain/entities/order_technician_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
+import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/shared/constants/constants.dart';
 
 part 'order_model.freezed.dart';
@@ -58,6 +62,8 @@ class OrderModel with _$OrderModel {
     @JsonKey(name: 'monthComboId') ComboModel? monthCombo,
     @JsonKey(name: 'listOrderComboPackage')
     List<OrderComboPackageModel>? orderComboPackages,
+    @JsonKey(name: 'listJourneyOrder')
+    List<JourneyOrderModel>? listJourneyOrder,
     DateTime? expireDate,
     int? numberUsage,
     int? giveMore,
@@ -118,6 +124,7 @@ extension OrderModelExtension on OrderModel {
   OrderEntity toListEntity() {
     final parsedEnum = _tryParseEnum(orderStatus);
     final rawActivation = _normalizeComboActivationRaw(orderStatus);
+    final OrderPaymentEntity pay = _buildPaymentEntity();
 
     if (orderMonthCombos != null && orderMonthCombos!.isNotEmpty) {
       final OrderMonthComboModel comboModel = orderMonthCombos!.first;
@@ -151,6 +158,10 @@ extension OrderModelExtension on OrderModel {
         usageTimeMinutes: comboModel.combo.usageTime,
         comboStatusRaw: rawActivation,
         statusRaw: parsedEnum == null ? rawActivation : null,
+        payment: pay,
+        journeyOrders: (listJourneyOrder ?? const [])
+            .map((j) => JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
+            .toList(),
       );
     }
 
@@ -196,6 +207,10 @@ extension OrderModelExtension on OrderModel {
         usageTimeMinutes: usageTime,
         comboStatusRaw: rawActivation,
         statusRaw: parsedEnum == null ? rawActivation : null,
+        payment: pay,
+        journeyOrders: (listJourneyOrder ?? const [])
+            .map((j) => JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
+            .toList(),
       );
     }
 
@@ -246,9 +261,13 @@ extension OrderModelExtension on OrderModel {
             }).toList(),
           );
         }).toList(),
+        journeyOrders: (listJourneyOrder ?? const [])
+            .map((j) => JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
+            .toList(),
         client: client?.model,
         technicianIds: _techIds,
         statusRaw: parsedPkg == null ? orderStatus : null,
+        payment: pay,
       );
     }
 
@@ -269,6 +288,67 @@ extension OrderModelExtension on OrderModel {
       cancelReason: '',
       technicianIds: _techIds,
       statusRaw: parsedFallback == null ? orderStatus : null,
+      payment: pay,
+      journeyOrders: (listJourneyOrder ?? const [])
+          .map((j) => JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
+          .toList(),
+    );
+  }
+
+  OrderPaymentEntity _buildPaymentEntity() {
+    int base = 0;
+    int itemDiscount = 0;
+    String? voucherCode;
+
+    if ((orderPackages ?? []).isNotEmpty) {
+      final firstPkg = orderPackages!.first;
+      voucherCode = firstPkg.voucher?.code;
+      for (final s in firstPkg.orderServices ?? const []) {
+        for (final t in s.listOrderServiceType) {
+          final dynamic _priceRaw = t.serviceType?.price ?? 0;
+          final dynamic _percentRaw = t.serviceType?.discount ?? 0;
+          final dynamic _qtyRaw = t.quantity;
+          final int price = _priceRaw is int ? _priceRaw : (_priceRaw as num).toInt();
+          final int percent = _percentRaw is int ? _percentRaw : (_percentRaw as num).toInt();
+          final int qty = _qtyRaw is int ? _qtyRaw : (_qtyRaw as num).toInt();
+          base += price * qty;
+          itemDiscount += ((price * percent) ~/ 100) * qty;
+        }
+      }
+    }
+
+    if (base == 0) {
+      base = totalMoney;
+    }
+
+    final int surchargeTotal =
+    ((totalMoney - (base - itemDiscount)).clamp(0, totalMoney)).toInt();
+
+
+    final List<OrderSurchargeItemEntity> sur = surchargeTotal > 0
+        ? [
+            OrderSurchargeItemEntity(
+              code: 'surchargeTotal',
+              label: 'Phụ thu',
+              amount: surchargeTotal,
+            )
+          ]
+        : const [];
+
+    return OrderPaymentEntity(
+      subtotal: base,
+      discount: itemDiscount,
+      voucherCode: voucherCode,
+      surcharges: sur,
+      shippingFee: null,
+      onSiteFee: null,
+      total: totalMoney,
+      paymentMethod: isCashPayment ? PaymentMethod.cash : null,
+      transactionId: null,
+      isCashPayment: isCashPayment,
+      isPayment: isPayment,
     );
   }
 }
+
+

@@ -134,52 +134,75 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                           ),
                         ),
                       ],
-                      if (profileImage == null) ...[
-                        BlocSelector<ProfileBloc, ProfileState, UserModel?>(
-                          selector: (state) => state.profile,
-                          builder: (_, profile) => Column(
-                            children: [
-                              if (profile?.avatar != null &&
-                                  profile!.avatar!.isNotEmpty) ...[
-                                Container(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                        color: UIColors.primary, width: 2),
-                                  ),
-                                  padding: EdgeInsets.all(UISizes.square.r4),
-                                  child: ClipOval(
-                                    clipBehavior: Clip.hardEdge,
-                                    child: BorderImage.network(
-                                      heightImage: UISizes.square.r88,
-                                      widthImage: UISizes.square.r88,
-                                      url:
-                                          "${RemoteConfig().kBaseURL}/${profile.avatar}",
-                                    ),
-                                  ),
-                                ),
-                              ],
-                              if (profile?.avatar == null ||
-                                  profile!.avatar!.isEmpty) ...[
-                                Container(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                        color: UIColors.primary, width: 2),
-                                  ),
-                                  padding: EdgeInsets.all(UISizes.square.r4),
-                                  child: SizedBox(
-                                    height: UISizes.square.r88,
-                                    width: UISizes.square.r88,
-                                    child:
-                                        SvgPicture.asset(UISvgs.profileOffSvg),
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ],
+                       if (profileImage == null) ...[
+                         BlocSelector<ProfileBloc, ProfileState, UserModel?>(
+                           selector: (state) => state.profile,
+                           builder: (_, profile) => Column(
+                             children: [
+                               if (profile?.avatar != null &&
+                                   profile!.avatar!.isNotEmpty &&
+                                   profile?.role != UserType.technician.value) ...[
+                                 Container(
+                                   decoration: BoxDecoration(
+                                     shape: BoxShape.circle,
+                                     border: Border.all(
+                                         color: UIColors.primary, width: 2),
+                                   ),
+                                   padding: EdgeInsets.all(UISizes.square.r4),
+                                   child: ClipOval(
+                                     clipBehavior: Clip.hardEdge,
+                                     child: BorderImage.network(
+                                       heightImage: UISizes.square.r88,
+                                       widthImage: UISizes.square.r88,
+                                       url:
+                                           "${RemoteConfig().kBaseURL}/${profile.avatar}",
+                                     ),
+                                   ),
+                                 ),
+                               ],
+                               if ((profile?.technicianImages ?? []).isNotEmpty &&
+                                   profile?.role == UserType.technician.value) ...[
+                                 Container(
+                                   decoration: BoxDecoration(
+                                     shape: BoxShape.circle,
+                                     border: Border.all(
+                                         color: UIColors.primary, width: 2),
+                                   ),
+                                   padding: EdgeInsets.all(UISizes.square.r4),
+                                   child: ClipOval(
+                                     clipBehavior: Clip.hardEdge,
+                                     child: BorderImage.network(
+                                       heightImage: UISizes.square.r88,
+                                       widthImage: UISizes.square.r88,
+                                       url:
+                                           "${RemoteConfig().kBaseURL}/${profile?.technicianImages!.first.url}",
+                                     ),
+                                   ),
+                                 ),
+                               ],
+                               if ((profile?.avatar == null ||
+                                       profile!.avatar!.isEmpty ||
+                                       profile?.role == UserType.technician.value) &&
+                                   (profile?.technicianImages ?? []).isEmpty) ...[
+                                 Container(
+                                   decoration: BoxDecoration(
+                                     shape: BoxShape.circle,
+                                     border: Border.all(
+                                         color: UIColors.primary, width: 2),
+                                   ),
+                                   padding: EdgeInsets.all(UISizes.square.r4),
+                                   child: SizedBox(
+                                     height: UISizes.square.r88,
+                                     width: UISizes.square.r88,
+                                     child:
+                                         SvgPicture.asset(UISvgs.profileOffSvg),
+                                   ),
+                                 ),
+                               ],
+                             ],
+                           ),
+                         ),
+                       ],
                       Positioned(
                         right: 0,
                         bottom: 0,

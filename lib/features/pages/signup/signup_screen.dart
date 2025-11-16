@@ -386,13 +386,13 @@ class _SignUpScreenState extends State<SignUpScreen> with SignUpScreenMixin {
 
   @override
   void onRegisterSuccess() {
-    ToastUtils.show(
-      context,
-      title: context.success,
-      message: context.pleaseConfirmEmail,
-      bgColor: UIColors.green300,
-      prColor: UIColors.green500,
-    );
+    // ToastUtils.show(
+    //   context,
+    //   title: context.success,
+    //   message: context.pleaseConfirmEmail,
+    //   bgColor: UIColors.green300,
+    //   prColor: UIColors.green500,
+    // );
     context.router.replaceAll([
       EnterOTPRoute(
         screenType: OTPScreenType.client,

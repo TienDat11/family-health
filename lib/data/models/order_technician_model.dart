@@ -16,8 +16,6 @@ class OrderTechnicianModel with _$OrderTechnicianModel {
     @JsonKey(name: "serveTime") required String? serveTime,
     @JsonKey(name: "estimateTime") required String? estimateTime,
     @JsonKey(name: "technicianId") required TechnicianModel? technician,
-    @JsonKey(name: "list_journey_order")
-    required List<JourneyOrderModel>? listJourneyOrder,
   }) = _OrderTechnicianModel;
 
   factory OrderTechnicianModel.fromJson(Map<String, dynamic> json) =>
@@ -30,10 +28,6 @@ extension OrderTechnicianModelExtension on OrderTechnicianModel {
       id: id,
       estimateTime: estimateTime,
       technician: technician?.toListEntity(),
-      journeyOrders: (listJourneyOrder ?? const [])
-          .map((j) =>
-              JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
-          .toList(),
     );
   }
 }

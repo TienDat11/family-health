@@ -8,6 +8,7 @@ class ReviewScreenLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
+      padding: EdgeInsets.symmetric(vertical: UISizes.square.r16, horizontal: UISizes.square.r16),
       itemBuilder: (_, __) {
         return LoadingSkeleton(
           height: UISizes.height.h204,

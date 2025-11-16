@@ -14,6 +14,7 @@ enum CartType {
 
 class CartEntity {
   final String id;
+  final String serviceId; // Original service id
   final String title;
   final String? thumbnail;
   final CartType type;
@@ -25,6 +26,7 @@ class CartEntity {
 
   CartEntity({
     required this.id,
+    required this.serviceId,
     required this.title,
     this.thumbnail,
     required this.type,
@@ -37,7 +39,7 @@ class CartEntity {
 
   @override
   String toString() {
-    return "{id: $id, type: $type, items: $items}";
+    return "{id: $id, serviceId: $serviceId, type: $type, items: $items}";
   }
 }
 
@@ -175,6 +177,7 @@ extension CartEntityLogExt on CartEntity {
   Map<String, dynamic> toLogMap() {
     return {
       "id": id,
+      "serviceId": serviceId,
       "title": title,
       "thumbnail": thumbnail,
       "type": type.value,
@@ -251,6 +254,7 @@ extension CartItemOptionEntityLogExt on CartItemOptionEntity {
 CartEntity cartFromCombo(ComboEntity combo, PackageComboEntity selected) {
   return CartEntity(
     id: combo.id,
+    serviceId: combo.id,
     title: combo.title,
     thumbnail: combo.thumbnail,
     type: CartType.combo,

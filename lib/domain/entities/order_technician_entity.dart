@@ -4,13 +4,11 @@ class OrderTechnicianEntity {
   final String id;
   final String? estimateTime;
   final TechnicianEntity? technician;
-  final List<JourneyOrderEntity> journeyOrders;
 
   OrderTechnicianEntity({
     required this.id,
     this.estimateTime,
     this.technician,
-    this.journeyOrders = const [],
   });
 }
 

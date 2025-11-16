@@ -8,13 +8,27 @@ class GetTechnicianComplainsUseCase
 
   GetTechnicianComplainsUseCase({required this.repository});
   String? _search;
+  DateTime? _dateRequest;
+  String? _responseStatus;
 
   void setSearch(String? search) {
     _search = search;
   }
 
+  void setFilters({
+    DateTime? dateRequest,
+    String? responseStatus,
+  }) {
+    _dateRequest = dateRequest;
+    _responseStatus = responseStatus;
+  }
+
   @override
   Future<List<TechnicianComplainEntity>> exec() async {
-    return await repository.getTechnicianComplains(_search);
+    return await repository.getTechnicianComplains(
+      _search,
+      dateRequest: _dateRequest,
+      responseStatus: _responseStatus,
+    );
   }
 }

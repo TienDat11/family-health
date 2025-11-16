@@ -114,22 +114,31 @@ class _ReviewScreenContentState extends State<ReviewScreenContent> {
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(vertical: UISizes.square.r16),
-                child: Wrap(
-                  runSpacing: UISizes.square.r16,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    // Services -> mỗi cái là 1 khối riêng
                     ...entity.services!.asMap().entries.map((entry) {
                       int index = entry.key;
                       OrderPackageServiceEntity service = entry.value;
-                      return ReviewItemWidget(
-                        key: serviceKeys[index],
-                        entity: service,
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: UISizes.square.r16),
+                        child: ReviewItemWidget(
+                          key: serviceKeys[index],
+                          entity: service,
+                        ),
                       );
-                    }),
+                    }).toList(),
+                    // Combo (nếu có)
                     if (entity.combo != null)
-                      ReviewComboItemWidget(
-                        key: comboKey,
-                        entity: entity,
+                      Padding(
+                        padding: EdgeInsets.only(bottom: UISizes.square.r16),
+                        child: ReviewComboItemWidget(
+                          key: comboKey,
+                          entity: entity,
+                        ),
                       ),
+                    SizedBox(height: UISizes.square.r8),
                   ],
                 ),
               ),

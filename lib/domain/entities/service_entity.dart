@@ -48,7 +48,7 @@ class ServiceEntity extends CartEntity {
     super.surcharges = const [],
     this.listRatings = const [],
     this.listVouchers = const [],
-  }) : super(type: CartType.package);
+  }) : super(serviceId: id, type: CartType.package);
 
   @override
   String toString() {

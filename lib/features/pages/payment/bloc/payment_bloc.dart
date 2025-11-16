@@ -157,9 +157,14 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         currentLon = res.$2;
       }
       final List<ServiceEntity> services = await Future.wait([
-        ...cartEntities.where((e) => e.type == CartType.package).map((e) {
-          fetchPackageItem.setParams(e.id);
-          return fetchPackageItem.exec();
+        ...cartEntities.where((e) => e.type == CartType.package).map((e) async {
+          try {
+            fetchPackageItem.setParams(e.serviceId);
+            return await fetchPackageItem.exec();
+          } catch (error) {
+            LogUtils.e('Failed to fetch package ${e.serviceId}: $error');
+            return ServiceEntity(id: e.serviceId, title: '', description: '', price: '0', numOfUsed: 0, rating: 0.0, listVouchers: []); // Fallback
+          }
         }),
       ]);
       final Map<String, List<VoucherEntity>> voucherMap = Map.fromEntries(
@@ -224,9 +229,9 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
           }
         }
         promotionPrice += promotionEntityPrice;
-        if (cartVouchers[e.id] != null) {
+        if (cartVouchers[e.serviceId] != null) {
           promotionPrice += (totalEntityBeforePrice - promotionPrice) *
-              (cartVouchers[e.id]!).percent ~/
+              (cartVouchers[e.serviceId]!).percent ~/
               100;
         }
         totalBeforePrice += totalEntityBeforePrice;
@@ -478,18 +483,18 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
             }
           }
 
-          final isNumberLucky =
-              (cartVouchers[cartEntity.id]?.type == 'voucherSoMayMan');
+           final isNumberLucky =
+               (cartVouchers[cartEntity.serviceId]?.type == 'voucherSoMayMan');
 
-          orderPackages.add(
-            OrderPackageParams(
-              packageId: cartEntity.id,
-              voucherId: isNumberLucky ? null : cartVouchers[cartEntity.id]?.id,
-              orderMonthComboId: cartEntity.orderMonthComboId,
-              isNumberLucky: isNumberLucky,
-              orderServices: orderServices,
-            ),
-          );
+           orderPackages.add(
+             OrderPackageParams(
+               packageId: cartEntity.serviceId,
+               voucherId: isNumberLucky ? null : cartVouchers[cartEntity.serviceId]?.id,
+               orderMonthComboId: cartEntity.orderMonthComboId,
+               isNumberLucky: isNumberLucky,
+               orderServices: orderServices,
+             ),
+           );
         } else if (cartEntity.type == CartType.combo) {
           final List<OrderComboPackageParams> orderComboPackages = [];
           for (final item in cartEntity.items) {
@@ -787,6 +792,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       }).toList();
       return CartEntity(
         id: c.id,
+        serviceId: c.serviceId,
         title: c.title,
         thumbnail: c.thumbnail,
         type: c.type,
@@ -871,6 +877,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
       }).toList();
       return CartEntity(
         id: c.id,
+        serviceId: c.serviceId,
         title: c.title,
         thumbnail: c.thumbnail,
         type: c.type,
@@ -954,6 +961,7 @@ extension on PaymentBloc {
       }).toList();
       return CartEntity(
         id: c.id,
+        serviceId: c.serviceId,
         title: c.title,
         thumbnail: c.thumbnail,
         type: c.type,

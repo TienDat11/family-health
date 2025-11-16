@@ -70,52 +70,54 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m22(file) => "${file}%";
 
-  static String m23(file) => "#${file}";
+  static String m23(count) => "Please select enough ${count} technicians.";
 
-  static String m24(file) => "${file}";
+  static String m24(file) => "#${file}";
 
   static String m25(file) => "${file}";
 
-  static String m26(file) => "x${file}";
+  static String m26(file) => "${file}";
 
   static String m27(file) => "x${file}";
 
-  static String m28(file) => "${file}";
+  static String m28(file) => "x${file}";
 
-  static String m29(remaining, total, date) =>
+  static String m29(file) => "${file}";
+
+  static String m30(remaining, total, date) =>
       "Còn lại: *${remaining}/${total}* lần   Thời hạn: *${date}*";
 
-  static String m30(file1, file2) => "${file1}/${file2}";
+  static String m31(file1, file2) => "${file1}/${file2}";
 
-  static String m31(file) => "${file}:";
+  static String m32(file) => "${file}:";
 
-  static String m32(field) => "Sent ${field}";
+  static String m33(field) => "Sent ${field}";
 
-  static String m33(field) => "Sent ${field} hours ago";
+  static String m34(field) => "Sent ${field} hours ago";
 
-  static String m34(field) => "Sent ${field} minutes ago";
+  static String m35(field) => "Sent ${field} minutes ago";
 
-  static String m35(file1, file2) => "${file1} ${file2}";
-
-  static String m36(file) => "${file}:";
+  static String m36(file1, file2) => "${file1} ${file2}";
 
   static String m37(file) => "${file}:";
 
-  static String m38(file) => "Status::: ${file}";
+  static String m38(file) => "${file}:";
 
-  static String m39(count) => "Bạn đang có *${count} đơn hàng* đang chờ!";
+  static String m39(file) => "Status::: ${file}";
 
-  static String m40(file) => "${file} has been updated in the cart.";
+  static String m40(count) => "Bạn đang có *${count} đơn hàng* đang chờ!";
 
-  static String m41(file) => "${file} min/time";
+  static String m41(file) => "${file} has been updated in the cart.";
 
-  static String m42(file) => "${file} minutes/time";
+  static String m42(file) => "${file} min/time";
 
-  static String m43(numOfMoney) => "${numOfMoney} đ";
+  static String m43(file) => "${file} minutes/time";
 
-  static String m44(file) => "${file} - Affordable Package";
+  static String m44(numOfMoney) => "${numOfMoney} đ";
 
-  static String m45(saturday, sunday) => "${saturday}, ${sunday}";
+  static String m45(file) => "${file} - Affordable Package";
+
+  static String m46(saturday, sunday) => "${saturday}, ${sunday}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -273,6 +275,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "collaborator": MessageLookupByLibrary.simpleMessage("Collaborator"),
         "comissionPolicy":
             MessageLookupByLibrary.simpleMessage("Chính sách hoa hồng"),
+        "comment": MessageLookupByLibrary.simpleMessage("Nhận xét"),
         "commissionPolicy":
             MessageLookupByLibrary.simpleMessage("Commission Policy"),
         "commissionReceived75LNR": MessageLookupByLibrary.simpleMessage(
@@ -292,6 +295,37 @@ class MessageLookup extends MessageLookupByLibrary {
         "complain": MessageLookupByLibrary.simpleMessage("Khiếu nại"),
         "complainAboutOrder":
             MessageLookupByLibrary.simpleMessage("Complain About This Order"),
+        "complainCopiedCode":
+            MessageLookupByLibrary.simpleMessage("Đã sao chép mã khiếu nại"),
+        "complainDescription": MessageLookupByLibrary.simpleMessage("Mô tả"),
+        "complainDetailTitle":
+            MessageLookupByLibrary.simpleMessage("Chi tiết khiếu nại"),
+        "complainNotFound": MessageLookupByLibrary.simpleMessage(
+            "Không tìm thấy thông tin khiếu nại"),
+        "complainOrderCode":
+            MessageLookupByLibrary.simpleMessage("Mã đơn hàng"),
+        "complainPlaceholderDash": MessageLookupByLibrary.simpleMessage("-"),
+        "complainProcessedMessage":
+            MessageLookupByLibrary.simpleMessage("Khiếu nại đã được xử lý"),
+        "complainProcessingDate":
+            MessageLookupByLibrary.simpleMessage("Ngày xử lý"),
+        "complainReason": MessageLookupByLibrary.simpleMessage("Lý do"),
+        "complainRefundCompleted":
+            MessageLookupByLibrary.simpleMessage("Hoàn tiền thành công"),
+        "complainRefundMethod":
+            MessageLookupByLibrary.simpleMessage("Phương thức hoàn tiền"),
+        "complainRefundNotCompleted":
+            MessageLookupByLibrary.simpleMessage("Chưa hoàn tiền"),
+        "complainRequestDetails":
+            MessageLookupByLibrary.simpleMessage("Chi tiết yêu cầu"),
+        "complainRequestInitialized":
+            MessageLookupByLibrary.simpleMessage("Khởi tạo yêu cầu"),
+        "complainReturnMethod":
+            MessageLookupByLibrary.simpleMessage("Hình thức trả"),
+        "complainTotalRefundAmount":
+            MessageLookupByLibrary.simpleMessage("Tổng tiền hoàn"),
+        "complainTransactionCode":
+            MessageLookupByLibrary.simpleMessage("Mã giao dịch"),
         "complaintGuide_order_title":
             MessageLookupByLibrary.simpleMessage("Khiếu nại đơn hàng"),
         "complaintGuide_title":
@@ -815,12 +849,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseMakePartialDepositForPreorder":
             MessageLookupByLibrary.simpleMessage(
                 "Please make a partial deposit for the pre-order!"),
+        "pleaseRateAtLeastOne": MessageLookupByLibrary.simpleMessage(
+            "Vui lòng đánh giá ít nhất 1 mục"),
         "pleaseReEnterTheNewPassword": MessageLookupByLibrary.simpleMessage(
             "Please re-enter the new password for your account!"),
         "pleaseSelectAllFields": MessageLookupByLibrary.simpleMessage(
             "Please select all required fields!"),
         "pleaseSelectDistrictOrCounty": MessageLookupByLibrary.simpleMessage(
             "Please select a district/county."),
+        "pleaseSelectEnoughTechnicians": m23,
+        "pleaseSelectEnoughTechniciansForServices":
+            MessageLookupByLibrary.simpleMessage(
+                "Please select enough technicians for each service."),
+        "pleaseSelectOneTechnician":
+            MessageLookupByLibrary.simpleMessage("Please select 1 technician."),
         "pleaseSelectProvinceOrCity": MessageLookupByLibrary.simpleMessage(
             "Please select a province/city."),
         "pleaseSelectService":
@@ -836,12 +878,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "programDuration":
             MessageLookupByLibrary.simpleMessage("Program duration"),
         "promotion": MessageLookupByLibrary.simpleMessage("Promotion"),
-        "promotionCode": m23,
+        "promotionCode": m24,
         "promotionOrDiscountProgram":
             MessageLookupByLibrary.simpleMessage("Promotion/Discount program"),
         "promotionPrice": MessageLookupByLibrary.simpleMessage("Promotion"),
-        "provinceName": m24,
-        "provinceNamed": m25,
+        "provinceName": m25,
+        "provinceNamed": m26,
         "provinceOrCity": MessageLookupByLibrary.simpleMessage("Province/City"),
         "q100000VNDPerKm":
             MessageLookupByLibrary.simpleMessage("*100,000 VND/km*"),
@@ -851,10 +893,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Personal QR Code Management"),
         "qualityOfService":
             MessageLookupByLibrary.simpleMessage("Chất lượng dịch vụ"),
-        "quantity": m26,
-        "quantityFormatted": m27,
+        "quantity": m27,
+        "quantityFormatted": m28,
         "raffleNumber": MessageLookupByLibrary.simpleMessage("Raffle number:"),
-        "rating": m28,
+        "rating": m29,
         "reOrder": MessageLookupByLibrary.simpleMessage("Reorder"),
         "reason": MessageLookupByLibrary.simpleMessage("Vấn đề gặp phải"),
         "reasonDetail":
@@ -890,7 +932,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "registrationSuccessfulPleaseProceedToAccountVerification":
             MessageLookupByLibrary.simpleMessage(
                 "Registration successful, please proceed with account verification."),
-        "remainingAndExpiry": m29,
+        "remainingAndExpiry": m30,
         "remainingLabel": MessageLookupByLibrary.simpleMessage("Còn lại"),
         "remainingTime":
             MessageLookupByLibrary.simpleMessage("Thời gian còn lại"),
@@ -951,17 +993,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectTimeAgain":
             MessageLookupByLibrary.simpleMessage("Chọn lại thời gian"),
         "selected": MessageLookupByLibrary.simpleMessage("Selected"),
-        "selectedCount": m30,
-        "selectedText": m31,
+        "selectedCount": m31,
+        "selectedText": m32,
         "sendYourInformation":
             MessageLookupByLibrary.simpleMessage("Submit information"),
         "sent": MessageLookupByLibrary.simpleMessage("Sent"),
-        "sentDate": m32,
-        "sentHoursAgo": m33,
-        "sentMinutesAgo": m34,
+        "sentDate": m33,
+        "sentHoursAgo": m34,
+        "sentMinutesAgo": m35,
         "serveTime": MessageLookupByLibrary.simpleMessage("Service Hours"),
-        "serveTimeFormatted": m35,
-        "serveTimed": m36,
+        "serveTimeFormatted": m36,
+        "serveTimed": m37,
         "service": MessageLookupByLibrary.simpleMessage("Services"),
         "serviceBookingSuccessfulNotification":
             MessageLookupByLibrary.simpleMessage(
@@ -1007,8 +1049,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "statistics": MessageLookupByLibrary.simpleMessage("Statistics"),
         "status": MessageLookupByLibrary.simpleMessage("Status"),
         "statusL": MessageLookupByLibrary.simpleMessage("Status:"),
-        "statusText": m37,
-        "statusValue": m38,
+        "statusText": m38,
+        "statusValue": m39,
         "step1LoginToFamilyHealthApp": MessageLookupByLibrary.simpleMessage(
             "Bước 1: Đăng nhập vào tài khoản trên ứng dụng Family Health"),
         "step2AccessWalletInPersonalSection":
@@ -1023,6 +1065,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "step6CompleteDepositAndWaitForConfirmation":
             MessageLookupByLibrary.simpleMessage(
                 "Bước 6: Hoàn tất nạp tiền theo hướng dẫn và chờ hệ thống xác nhận giao dịch thành công."),
+        "submitReview": MessageLookupByLibrary.simpleMessage("Đánh giá"),
         "succeed": MessageLookupByLibrary.simpleMessage("Success"),
         "success": MessageLookupByLibrary.simpleMessage("Success!"),
         "successTransaction":
@@ -1061,7 +1104,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "technicianNotSelected":
             MessageLookupByLibrary.simpleMessage("Technician not selected"),
         "technicianNumber": MessageLookupByLibrary.simpleMessage("Technician"),
-        "technicianPendingOrdersBanner": m39,
+        "technicianPendingOrdersBanner": m40,
         "technicianReceived": MessageLookupByLibrary.simpleMessage(
             "Technician Received the Order"),
         "technicianReferralDetails":
@@ -1108,7 +1151,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "turningOn": MessageLookupByLibrary.simpleMessage("Đang bật..."),
         "unprofessional": MessageLookupByLibrary.simpleMessage(
             "Kỹ thuật massage không chuyên nghiệp"),
-        "updateCartMessage": m40,
+        "updateCartMessage": m41,
         "updateInformationFailed":
             MessageLookupByLibrary.simpleMessage("Update information failed"),
         "updateInformationSuccessful": MessageLookupByLibrary.simpleMessage(
@@ -1118,8 +1161,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "upgradeAccount":
             MessageLookupByLibrary.simpleMessage("Upgrade account"),
         "urgent": MessageLookupByLibrary.simpleMessage("Urgent"),
-        "usageTime": m41,
-        "usageTimeFormatted": m42,
+        "usageTime": m42,
+        "usageTimeFormatted": m43,
         "use": MessageLookupByLibrary.simpleMessage("Sử dụng"),
         "useCurrentLocation":
             MessageLookupByLibrary.simpleMessage("Sử dụng vị trí hiện tại"),
@@ -1141,17 +1184,17 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("View order journey"),
         "viewOrders": MessageLookupByLibrary.simpleMessage("Xem đơn hàng"),
         "viewed": MessageLookupByLibrary.simpleMessage("Viewed"),
-        "vnd": m43,
+        "vnd": m44,
         "voucher": MessageLookupByLibrary.simpleMessage("Voucher"),
         "voucherDetails":
             MessageLookupByLibrary.simpleMessage("Voucher details"),
         "voucherManagement": MessageLookupByLibrary.simpleMessage("Voucher"),
-        "voucherText": m44,
+        "voucherText": m45,
         "walletManagement":
             MessageLookupByLibrary.simpleMessage("Wallet management"),
         "wardOrCommune": MessageLookupByLibrary.simpleMessage("Ward/Commune"),
         "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
-        "weekend": m45,
+        "weekend": m46,
         "whoAreYou": MessageLookupByLibrary.simpleMessage("Who are you?"),
         "withdraw": MessageLookupByLibrary.simpleMessage("Thanh toán dịch vụ"),
         "withdrawHistoryTransactions":
@@ -1171,6 +1214,8 @@ class MessageLookup extends MessageLookupByLibrary {
                 "You have successfully paid the deposit for the order."),
         "yourApplicationHasBeenSubmitted": MessageLookupByLibrary.simpleMessage(
             "Your application to become a technician has been submitted. We will notify you once your application is approved."),
+        "yourExperience":
+            MessageLookupByLibrary.simpleMessage("Trải nghiệm của bạn"),
         "yourPersonalInformationHasBeenSavedSuccessfully":
             MessageLookupByLibrary.simpleMessage(
                 "Your personal information has been saved successfully!"),

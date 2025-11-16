@@ -48,7 +48,7 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     final minuteOfOptions = <String, Map<int, int>>{};
     final dateOfOptions = <String, Map<int, DateTime>>{};
     final techOfOptions =
-        <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
+    <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
 
     for (final opt in entity.selectedOptions) {
       final id = opt.id;
@@ -68,8 +68,9 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       dateOfOptions[id] = d;
 
       final t = <int, List<ExpertiseTechnicianDistanceEntity>>{};
-      if ((opt.technicians ?? []).isNotEmpty)
+      if ((opt.technicians ?? []).isNotEmpty) {
         t[0] = List.from(opt.technicians!);
+      }
       techOfOptions[id] = t;
     }
 
@@ -117,15 +118,15 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
         const <ExpertiseTechnicianDistanceEntity>[];
     final mapped = list
         .map((e) => TechnicianEntity(
-              id: e.technician.id,
-              name: e.technician.name,
-              thumbnail: e.technician.thumbnail,
-              expertiseId: e.id,
-              description: e.technician.description,
-              isFavorite: e.technician.isFavorite,
-              images: e.technician.images,
-              averageStar: e.technician.averageStar,
-            ))
+      id: e.technician.id,
+      name: e.technician.name,
+      thumbnail: e.technician.thumbnail,
+      expertiseId: e.id,
+      description: e.technician.description,
+      isFavorite: e.technician.isFavorite,
+      images: e.technician.images,
+      averageStar: e.technician.averageStar,
+    ))
         .toList();
     c.addList(mapped);
     _controllers[pageIdx] = c;
@@ -138,8 +139,9 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     final dm = s.dateOfOptions?[optionId] ?? const {};
     final hm = s.hourOfOptions?[optionId] ?? const {};
     final mm = s.minuteOfOptions?[optionId] ?? const {};
-    if (!(dm.containsKey(0) && hm.containsKey(0) && mm.containsKey(0)))
+    if (!(dm.containsKey(0) && hm.containsKey(0) && mm.containsKey(0))) {
       return flag;
+    }
     final d = dm[0]!;
     final h = hm[0] ?? 0;
     final m = mm[0] ?? 0;
@@ -192,8 +194,9 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     return AppBlocBuilder(
       bloc: _bloc,
       builder: (_, __) {
-        if (_current >= _slots.length)
+        if (_current >= _slots.length) {
           _current = _slots.isEmpty ? 0 : _slots.length - 1;
+        }
         final slot = _slots.isEmpty ? null : _slots[_current];
         final controller = (_slots.isEmpty)
             ? TechnicianSelectController()
@@ -201,7 +204,7 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
 
         final hasTech = _bloc.state.technicians.isNotEmpty;
         final isTechLoading = (_bloc.state.isInitialLoading == true ||
-                _bloc.state.isLoading == true) &&
+            _bloc.state.isLoading == true) &&
             !hasTech;
 
         return FlexibleScrollView(
@@ -230,7 +233,7 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
                 else if (!hasTech)
                   Padding(
                     padding:
-                        EdgeInsets.symmetric(horizontal: UISizes.width.w16),
+                    EdgeInsets.symmetric(horizontal: UISizes.width.w16),
                     child: UIText(
                       title: 'Không tìm thấy KTV gần bạn.',
                       titleColor: UIColors.hint,
@@ -245,6 +248,7 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
                     idx: slot.idx,
                     limited: slot.limited,
                     controller: controller,
+                    cartEntity: cartEntity,
                   ),
               ],
               SizedBox(height: UISizes.height.h16),
@@ -261,7 +265,7 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
                           final isLast = (_current == _slots.length - 1);
                           if (isLast) {
                             final ok =
-                                await _checkAllSelectedAvailability(context);
+                            await _checkAllSelectedAvailability(context);
                             if (!ok) return;
                             _finalizeAndClose(context);
                           } else {
@@ -307,14 +311,14 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
     final d = dm[0]!;
     final h = hm[0] ?? 0;
     final m = mm[0] ?? 0;
-    final useNow = _isUseNowFor(slot.option.id);
     final now = DateTime.now();
     final scheduled = DateTime(d.year, d.month, d.day, h, m);
-    final threshold = useNow ? now.subtract(Constants.kUseNowGrace) : now;
-    if (scheduled.isBefore(threshold)) {
-      ToastUtils.show(context,
-          message:
-              'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
+    final useNow = _isUseNowFor(slot.option.id);
+
+    // ❗ Chỉ bắn timeTooFar khi KHÔNG useNow
+    if (!useNow &&
+        scheduled.isBefore(now.subtract(const Duration(minutes: 5)))) {
+      ToastUtils.show(context, message: context.timeTooFarMessage);
       return false;
     }
 
@@ -345,7 +349,10 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
             .length;
 
     _bloc.add(SelectTechnicianEvent(
-        option: slot.option, idx: slot.idx, entities: mapped));
+      option: slot.option,
+      idx: slot.idx,
+      entities: mapped,
+    ));
 
     try {
       await _bloc.stream.firstWhere((st) {
@@ -401,13 +408,18 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
       final useNow = _isUseNowFor(id);
       final scheduled = DateTime(d.year, d.month, d.day, h, m);
       final now = DateTime.now();
-      final threshold = useNow ? now.subtract(Constants.kUseNowGrace) : now;
-      if (scheduled.isBefore(threshold)) {
-        ToastUtils.show(context,
-            message:
-                'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
+
+      // ❗ Chỉ check "thời gian đã qua" khi KHÔNG useNow
+      if (!useNow &&
+          scheduled.isBefore(now.subtract(const Duration(minutes: 5)))) {
+        ToastUtils.show(
+          context,
+          message:
+          'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.',
+        );
         return false;
       }
+
       final bufferedNow = useNow ? now.add(Constants.kUseNowGrace) : now;
       final sendH = useNow ? bufferedNow.hour : h;
       final sendM = useNow ? bufferedNow.minute : m;
@@ -486,21 +498,21 @@ class CartServiceItemQuickEditDialog extends BaseDialog {
         opt.uuid = const Uuid().v4();
         opt.date = d;
         opt.time =
-            "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+        "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
         opt.numOfOption = 1;
         opt.timeSurcharge = sc;
         opt.distanceSurcharge = 0;
         opt.technicians = (i < distList.length)
             ? [
-                ExpertiseTechnicianDistanceEntity(
-                  id: distList[i].id,
-                  technician: distList[i].technician,
-                  distanceString: distList[i].distanceString,
-                  totalComment: distList[i].totalComment,
-                  updatedAt: distList[i].updatedAt,
-                  createdAt: distList[i].createdAt,
-                )
-              ]
+          ExpertiseTechnicianDistanceEntity(
+            id: distList[i].id,
+            technician: distList[i].technician,
+            distanceString: distList[i].distanceString,
+            totalComment: distList[i].totalComment,
+            updatedAt: distList[i].updatedAt,
+            createdAt: distList[i].createdAt,
+          )
+        ]
             : [];
         out.add(opt);
       }
@@ -553,21 +565,18 @@ class _TechniciansSkeletonGrid extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ảnh
                     LoadingSkeleton(
                       height: imgH,
                       width: itemW - UISizes.square.r16,
                       borderRadius: imgRadius,
                     ),
                     SizedBox(height: gap),
-                    // tên
                     LoadingSkeleton(
                       height: lineH,
                       width: itemW * 0.6,
                       borderRadius: UISizes.square.r6,
                     ),
                     SizedBox(height: gap / 2),
-                    // hàng distance + rating
                     Row(
                       children: [
                         LoadingSkeleton(

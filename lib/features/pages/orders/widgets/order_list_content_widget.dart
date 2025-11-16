@@ -279,6 +279,7 @@ class OrderListContentWidget extends StatelessWidget
 
       final tempCart = CartEntity(
         id: baseCart.id,
+        serviceId: baseCart.serviceId,
         title: baseCart.title,
         thumbnail: baseCart.thumbnail,
         type: CartType.package,
@@ -300,6 +301,7 @@ class OrderListContentWidget extends StatelessWidget
           if (!context.mounted) return;
           final finalCart = CartEntity(
             id: baseCart.id,
+            serviceId: baseCart.serviceId,
             title: baseCart.title,
             thumbnail: baseCart.thumbnail,
             type: CartType.package,

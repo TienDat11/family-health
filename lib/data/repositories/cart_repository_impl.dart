@@ -3,6 +3,7 @@ import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/repositories/cart_repository.dart';
 import 'package:glasses/domain/repositories/storage_repository.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
+import 'package:uuid/uuid.dart';
 
 class CartRepositoryImpl extends CartRepository {
   final DatabaseHelper db;
@@ -19,6 +20,8 @@ class CartRepositoryImpl extends CartRepository {
   Future<void> initialize() async {
     try {
       final uid = storage.getProfileId() ?? '';
+      // Reset database to apply new logic
+      await db.resetDatabase(userId: uid);
       await db.legacyClaimFromOldDefaultDb(userId: uid);
       _entities = await db.getEntities(userId: uid);
     } catch (e) {
@@ -30,16 +33,51 @@ class CartRepositoryImpl extends CartRepository {
   @override
   Future<void> addToCart(CartEntity entity) async {
     LogUtils.methodIn();
-    if (!_entities.map((e) => e.id).contains(entity.id)) {
-      final uid = storage.getProfileId() ?? '';
-      await db.insertCart(entity, userId: uid);
+    final uid = storage.getProfileId() ?? '';
+    final existingIndex = _entities.indexWhere((e) =>
+      e.title == entity.title &&
+      e.items.length == entity.items.length &&
+      e.items.every((item) => entity.items.any((newItem) =>
+        newItem.title == item.title &&
+        newItem.selectedOptions.length == item.selectedOptions.length
+      ))
+    );
+    if (existingIndex != -1) {
+      // Update existing cart and move to top
+      final existing = _entities[existingIndex];
+      final updatedCart = CartEntity(
+        id: existing.id,
+        serviceId: existing.serviceId,
+        title: entity.title,
+        thumbnail: entity.thumbnail,
+        type: entity.type,
+        items: entity.items,
+        surcharges: entity.surcharges,
+        usageTime: entity.usageTime,
+        orderMonthComboId: entity.orderMonthComboId,
+        comboOptionMaxById: entity.comboOptionMaxById,
+      );
+      await db.updateCart(updatedCart, userId: uid);
       _entities = await db.getEntities(userId: uid);
+      // Move to top
+      final updated = _entities.removeAt(_entities.indexWhere((e) => e.id == existing.id));
+      _entities.insert(0, updated);
     } else {
-      final uid = storage.getProfileId() ?? '';
-      await db.deleteCart(entity.id, userId: uid);
-      await db.insertCart(entity, userId: uid);
+      // Create new
+      final newCart = CartEntity(
+        id: const Uuid().v4(),
+        serviceId: entity.serviceId,
+        title: entity.title,
+        thumbnail: entity.thumbnail,
+        type: entity.type,
+        items: entity.items,
+        surcharges: entity.surcharges,
+        usageTime: entity.usageTime,
+        orderMonthComboId: entity.orderMonthComboId,
+        comboOptionMaxById: entity.comboOptionMaxById,
+      );
+      await db.insertCart(newCart, userId: uid);
       _entities = await db.getEntities(userId: uid);
-      throw Exception();
     }
     LogUtils.methodOut();
   }
@@ -74,8 +112,7 @@ class CartRepositoryImpl extends CartRepository {
     LogUtils.methodIn();
     if (_entities.map((e) => e.id).contains(entity.id)) {
       final uid = storage.getProfileId() ?? '';
-      await db.deleteCart(entity.id, userId: uid);
-      await db.insertCart(entity, userId: uid);
+      await db.updateCart(entity, userId: uid);
       _entities = await db.getEntities(userId: uid);
     } else {
       throw Exception();

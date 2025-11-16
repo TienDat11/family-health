@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
-import 'package:glasses/domain/entities/cart_entity.dart'; // <-- thêm dòng này
+import 'package:glasses/domain/entities/order_payment_entity.dart';
+import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -15,11 +17,11 @@ class OrderDetailPaymentDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isInitialLoading = context.select<OrderDetailBloc, bool>(
-      (b) => b.state.isInitialLoading,
+    final isLoading = context.select<OrderDetailBloc, bool>(
+      (b) => b.state.isInitialLoading || b.state.loadingPayment,
     );
 
-    if (isInitialLoading) {
+    if (isLoading) {
       return Container(
         color: UIColors.white,
         padding: EdgeInsets.all(UISizes.square.r16),
@@ -68,33 +70,11 @@ class OrderDetailPaymentDetail extends StatelessWidget {
               children: [
                 Expanded(
                   child: UIText(
-                    title: context.surchargePrice,
-                    titleColor: UIColors.title,
-                    fontWeight: FontWeight.w400,
-                    titleSize: UISizes.font.sp14,
-                  ),
-                ),
-                LoadingSkeleton(
-                  height: UISizes.height.h22,
-                  width: UISizes.width.w80,
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: UIText(
                     title: context.totalPrice,
                     titleColor: UIColors.title,
                     fontWeight: FontWeight.w500,
                     titleSize: UISizes.font.sp16,
                   ),
-                ),
-                UIText(
-                  title: context.vnd("600.000"),
-                  titleColor: UIColors.primaryColor,
-                  fontWeight: FontWeight.w700,
-                  titleSize: UISizes.font.sp18,
                 ),
                 LoadingSkeleton(
                   height: UISizes.height.h28,
@@ -102,7 +82,6 @@ class OrderDetailPaymentDetail extends StatelessWidget {
                 ),
               ],
             ),
-            // skeleton cho pill trạng thái
             Container(
               decoration: BoxDecoration(
                 color: UIColors.green100,
@@ -125,6 +104,9 @@ class OrderDetailPaymentDetail extends StatelessWidget {
     final entity = context.select<OrderDetailBloc, OrderEntity?>(
       (b) => b.state.entity,
     );
+    final payment = context.select<OrderDetailBloc, OrderPaymentEntity?>(
+      (b) => b.state.paymentDetail,
+    );
 
     final isCombo = entity?.type == CartType.combo;
     final isPaid = entity?.isPayment == true;
@@ -144,48 +126,31 @@ class OrderDetailPaymentDetail extends StatelessWidget {
             fontWeight: FontWeight.w600,
             titleColor: UIColors.text,
           ),
-          Row(
-            children: [
-              Expanded(
-                child: UIText(
-                  title: context.servicePrice,
-                  titleColor: UIColors.title,
-                  fontWeight: FontWeight.w400,
-                  titleSize: UISizes.font.sp14,
-                ),
-              ),
-              UIText(
-                title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: entity?.total ?? 0,
-                  discount: 0,
-                )),
-                titleColor: UIColors.text,
-                fontWeight: FontWeight.w600,
-                titleSize: UISizes.font.sp14,
-              ),
-            ],
+
+          _priceRow(
+            context,
+            label: context.servicePrice,
+            amount: payment?.subtotal ?? (entity?.total ?? 0),
           ),
-          Row(
-            children: [
-              Expanded(
-                child: UIText(
-                  title: context.paymentInAdvanceRequired,
-                  titleColor: UIColors.title,
-                  fontWeight: FontWeight.w400,
-                  titleSize: UISizes.font.sp14,
-                ),
-              ),
-              UIText(
-                title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: entity?.deposit ?? 0,
-                  discount: 0,
+
+          if ((payment?.discount ?? 0) > 0)
+            _priceRow(
+              context,
+              label: payment?.voucherCode == null
+                  ? context.promotionPrice
+                  : '${context.promotionPrice} (${payment!.voucherCode})',
+              amount: -(payment?.discount ?? 0),
+              valueColor: UIColors.red500,
+            ),
+
+          if ((payment?.surcharges ?? const []).isNotEmpty)
+            ...payment!.surcharges.map((s) => _priceRow(
+                  context,
+                  label: s.label,
+                  amount: s.amount,
                 )),
-                titleColor: UIColors.text,
-                fontWeight: FontWeight.w600,
-                titleSize: UISizes.font.sp14,
-              ),
-            ],
-          ),
+
+          SizedBox(height: UISizes.height.h8),
           Row(
             children: [
               Expanded(
@@ -198,7 +163,7 @@ class OrderDetailPaymentDetail extends StatelessWidget {
               ),
               UIText(
                 title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: ((entity?.total ?? 0) - (entity?.deposit ?? 0)),
+                  price: payment?.total ?? (entity?.total ?? 0),
                   discount: 0,
                 )),
                 titleColor: UIColors.primaryColor,
@@ -207,11 +172,23 @@ class OrderDetailPaymentDetail extends StatelessWidget {
               ),
             ],
           ),
-          if (isCombo) ...[
-            showPaidPill
-                ? const PaymentDoneWidget()
-                : const PaymentNotYetWidget(),
-          ],
+
+          SizedBox(height: UISizes.height.h8),
+          Wrap(
+            spacing: UISizes.width.w8,
+            runSpacing: UISizes.height.h8,
+            children: [
+              _paymentMethodBadge(
+                context,
+                payment?.paymentMethod,
+                entity?.isCashPayment ?? false,
+              ),
+              if (isCombo)
+                showPaidPill
+                    ? const PaymentDoneWidget()
+                    : const PaymentNotYetWidget(),
+            ],
+          ),
         ],
       ),
     );
@@ -266,4 +243,87 @@ class PaymentDoneWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _priceRow(
+  BuildContext context, {
+  required String label,
+  required int amount,
+  Color? valueColor,
+}) {
+  return Row(
+    children: [
+      Expanded(
+        child: UIText(
+          title: label,
+          titleColor: UIColors.title,
+          fontWeight: FontWeight.w400,
+          titleSize: UISizes.font.sp14,
+        ),
+      ),
+      UIText(
+        title: context.vnd(MoneyUtils.getServiceMoney(price: amount, discount: 0)),
+        titleColor: valueColor ?? UIColors.text,
+        fontWeight: FontWeight.w600,
+        titleSize: UISizes.font.sp14,
+      ),
+    ],
+  );
+}
+
+Widget _paymentMethodBadge(
+  BuildContext context,
+  PaymentMethod? method,
+  bool isCashFlag,
+) {
+  final PaymentMethod resolved = method ?? (isCashFlag ? PaymentMethod.cash : PaymentMethod.familyHealthWallet);
+  String label;
+  Color bg;
+  Color fg;
+  switch (resolved) {
+    case PaymentMethod.cash:
+      label = context.cashPayment;
+      bg = UIColors.green100;
+      fg = UIColors.green500;
+      break;
+    case PaymentMethod.momo:
+      label = 'MoMo';
+      bg = UIColors.red100;
+      fg = UIColors.red500;
+      break;
+    case PaymentMethod.credit:
+      label = context.selectCreditCardType; // closest available text key
+      bg = UIColors.blue100;
+      fg = UIColors.primaryColor;
+      break;
+    case PaymentMethod.techcombank:
+      label = 'Techcombank';
+      bg = UIColors.blue100;
+      fg = UIColors.primaryColor;
+      break;
+    case PaymentMethod.familyHealthWallet:
+    default:
+      label = context.familyHealthWallet;
+      bg = UIColors.yellow100;
+      fg = UIColors.text;
+      break;
+  }
+
+  return Container(
+    decoration: BoxDecoration(
+      color: bg,
+      borderRadius: BorderRadius.circular(UISizes.square.r24),
+    ),
+    padding: EdgeInsets.symmetric(
+      horizontal: UISizes.square.r12,
+      vertical: UISizes.square.r4,
+    ),
+    child: UIText(
+      title: label,
+      titleColor: fg,
+      fontWeight: FontWeight.w400,
+      titleSize: UISizes.font.sp14,
+      fontStyle: FontStyle.italic,
+    ),
+  );
 }

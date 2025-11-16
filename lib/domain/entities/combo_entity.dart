@@ -37,5 +37,5 @@ class ComboEntity extends CartEntity {
     super.surcharges = const [],
     this.listRatings = const [],
     this.comboServices = const [],
-  }) : super(type: CartType.combo);
+  }) : super(serviceId: id, type: CartType.combo);
 }
