@@ -220,6 +220,7 @@ class FetchTechnicianOrderDetailUseCase
   }
 }
 
+
 class FetchOrderDetailUseCase extends UseCaseParams<OrderEntity, String> {
   final OrderRepository repository;
 

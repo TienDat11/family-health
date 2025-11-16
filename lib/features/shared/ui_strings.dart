@@ -330,6 +330,10 @@ extension AppTexts on BuildContext {
 
   String get selectTechnician => S.of(this).selectTechnician;
 
+  String get pleaseSelectOneTechnician => S.of(this).pleaseSelectOneTechnician;
+  String pleaseSelectEnoughTechnicians(int count) => S.of(this).pleaseSelectEnoughTechnicians(count);
+  String get pleaseSelectEnoughTechniciansForServices => S.of(this).pleaseSelectEnoughTechniciansForServices;
+
   String get pleaseSelectAllFields => S.of(this).pleaseSelectAllFields;
 
   String get address35ThaiPhienPhuocNinhHaiChauDaNang =>
@@ -953,6 +957,10 @@ extension AppTexts on BuildContext {
   String get notificationEmptyTitle => S.of(this).notificationEmptyTitle;
   String get notificationEmptySubtitle => S.of(this).notificationEmptySubtitle;
   String get remainingTime => S.of(this).remainingTime;
+  String get yourExperience => S.of(this).yourExperience;
+  String get comment => S.of(this).comment;
+  String get submitReview => S.of(this).submitReview;
+  String get pleaseRateAtLeastOne => S.of(this).pleaseRateAtLeastOne;
   String get use => S.of(this).use;
   String get checking => S.of(this).checking;
   String get remainingLabel => S.of(this).remainingLabel;
@@ -962,4 +970,21 @@ extension AppTexts on BuildContext {
   String get pleaseChooseThePackageInTheCombo =>
       S.of(this).pleaseChooseThePackageInTheCombo;
   String get pendingPayment => S.of(this).pendingPayment;
+  String get complainDetailTitle => S.of(this).complainDetailTitle;
+  String get complainNotFound => S.of(this).complainNotFound;
+  String get complainProcessedMessage => S.of(this).complainProcessedMessage;
+  String get complainRequestInitialized => S.of(this).complainRequestInitialized;
+  String get complainRefundCompleted => S.of(this).complainRefundCompleted;
+  String get complainRefundNotCompleted => S.of(this).complainRefundNotCompleted;
+  String get complainTotalRefundAmount => S.of(this).complainTotalRefundAmount;
+  String get complainReason => S.of(this).complainReason;
+  String get complainDescription => S.of(this).complainDescription;
+  String get complainReturnMethod => S.of(this).complainReturnMethod;
+  String get complainRequestDetails => S.of(this).complainRequestDetails;
+  String get complainRefundMethod => S.of(this).complainRefundMethod;
+  String get complainProcessingDate => S.of(this).complainProcessingDate;
+  String get complainOrderCode => S.of(this).complainOrderCode;
+  String get complainTransactionCode => S.of(this).complainTransactionCode;
+  String get complainCopiedCode => S.of(this).complainCopiedCode;
+  String get complainPlaceholderDash => S.of(this).complainPlaceholderDash;
 }

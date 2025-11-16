@@ -16,6 +16,7 @@ class UseComboMapper {
 
     final baseCart = CartEntity(
       id: combo?.service?.id ?? order.id,
+      serviceId: combo?.service?.id ?? order.id,
       title: combo?.service?.title ?? order.title,
       thumbnail: combo?.service?.thumbnail ?? combo?.thumbnail,
       type: CartType.package,
@@ -50,6 +51,7 @@ class UseComboMapper {
 
     final cart = CartEntity(
       id: svc.packageId ?? baseCart.id,
+      serviceId: baseCart.serviceId,
       title: baseCart.title,
       thumbnail: baseCart.thumbnail,
       type: CartType.package,

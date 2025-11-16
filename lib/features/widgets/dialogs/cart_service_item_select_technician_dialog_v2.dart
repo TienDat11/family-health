@@ -13,7 +13,7 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
   final CartItemEntity entity;
   final CartServiceItemEditBloc bloc;
   final BookingFlowMode flowMode;
-  static const Duration _kUseNowGrace = Duration(minutes: 5);
+  static const Duration _kUseNowGrace = Duration.zero;
   CartServiceItemSelectTechnicianDialogV2({
     required this.cartEntity,
     required this.entity,
@@ -42,15 +42,15 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
         const <ExpertiseTechnicianDistanceEntity>[];
     final mapped = list
         .map((e) => TechnicianEntity(
-              id: e.technician.id,
-              name: e.technician.name,
-              thumbnail: e.technician.thumbnail,
-              expertiseId: e.id,
-              description: e.technician.description,
-              isFavorite: e.technician.isFavorite,
-              images: e.technician.images,
-              averageStar: e.technician.averageStar,
-            ))
+      id: e.technician.id,
+      name: e.technician.name,
+      thumbnail: e.technician.thumbnail,
+      expertiseId: e.id,
+      description: e.technician.description,
+      isFavorite: e.technician.isFavorite,
+      images: e.technician.images,
+      averageStar: e.technician.averageStar,
+    ))
         .toList();
     c.addList(mapped);
     _controllers[pageIdx] = c;
@@ -122,6 +122,7 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
               idx: slot.idx,
               limited: slot.limited,
               controller: controller,
+              cartEntity: cartEntity,
             ),
             SizedBox(height: UISizes.height.h16),
             Padding(
@@ -130,86 +131,88 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
                 children: [
                   Expanded(
                     child: ((_current == _slots.length - 1) &&
-                            flowMode == BookingFlowMode.addToCart)
+                        flowMode == BookingFlowMode.addToCart)
                         ? UIFullFillButton(
-                            onPressed: () async {
-                              final applied = await _applyCurrent(context);
-                              if (!applied) return;
-                              bool enough(CartServiceItemEditState s) {
-                                final selectedOptions = s.selectedOptions ??
-                                    const <CartItemOptionEntity>[];
-                                final techOfOptions = s.techOfOptions ??
-                                    const <String,
-                                        Map<
-                                            int,
-                                            List<
-                                                ExpertiseTechnicianDistanceEntity>>>{};
-                                for (final opt in selectedOptions) {
-                                  final m = techOfOptions[opt.id] ??
-                                      const <int,
-                                          List<
-                                              ExpertiseTechnicianDistanceEntity>>{};
-                                  final total = m.values.fold<int>(0,
-                                      (sum, list) => sum + (list?.length ?? 0));
-                                  if (total != opt.numOfOption) return false;
-                                }
-                                return true;
-                              }
+                      onPressed: () async {
+                        final applied = await _applyCurrent(context);
+                        if (!applied) return;
+                        bool enough(CartServiceItemEditState s) {
+                          final selectedOptions = s.selectedOptions ??
+                              const <CartItemOptionEntity>[];
+                          final techOfOptions = s.techOfOptions ??
+                              const <String,
+                                  Map<
+                                      int,
+                                      List<
+                                          ExpertiseTechnicianDistanceEntity>>>{};
+                          for (final opt in selectedOptions) {
+                            final m = techOfOptions[opt.id] ??
+                                const <int,
+                                    List<
+                                        ExpertiseTechnicianDistanceEntity>>{};
+                            final total = m.values.fold<int>(0,
+                                    (sum, list) => sum + (list?.length ?? 0));
+                            if (total != opt.numOfOption) return false;
+                          }
+                          return true;
+                        }
 
-                              if (!enough(bloc.state)) {
-                                ToastUtils.show(context,
-                                    message:
-                                        'Vui lòng chọn đủ số KTV cho từng dịch vụ.');
-                                return;
-                              }
-                              context.router.popForced('add_to_cart');
-                            },
-                            isFullWidth: true,
-                            backgroundColor: UIColors.primary,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                SizedBox(
-                                  width: UISizes.square.r18,
-                                  height: UISizes.square.r18,
-                                  child: SvgPicture.asset(
-                                    UISvgs.cartSvg,
-                                    color: UIColors.white,
-                                  ),
-                                ),
-                                SizedBox(width: UISizes.width.w8),
-                                UIText(
-                                  title: context.addToCartItem,
-                                  titleColor: UIColors.white,
-                                  fontWeight: FontWeight.w500,
-                                  titleSize: UISizes.font.sp14,
-                                ),
-                              ],
-                            ),
-                          )
-                        : UIFullFillButton(
-                            onPressed: () async {
-                              final isLast = (_current == _slots.length - 1);
-                              final applied = await _applyCurrent(context);
-                              if (!applied) return;
-                              if (isLast) {
-                                await _finish(context);
-                              } else {
-                                _goto(context, _current + 1);
-                              }
-                            },
-                            isFullWidth: true,
-                            backgroundColor: UIColors.primary,
-                            child: UIText(
-                              title: (_current == _slots.length - 1)
-                                  ? context.confirm
-                                  : context.continuation,
-                              titleColor: UIColors.white,
-                              titleSize: UISizes.font.sp14,
-                              fontWeight: FontWeight.w500,
+                        if (!enough(bloc.state)) {
+                          ToastUtils.show(
+                            context,
+                            message: context
+                                .pleaseSelectEnoughTechniciansForServices,
+                          );
+                          return;
+                        }
+                        context.router.popForced('add_to_cart');
+                      },
+                      isFullWidth: true,
+                      backgroundColor: UIColors.primary,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: UISizes.square.r18,
+                            height: UISizes.square.r18,
+                            child: SvgPicture.asset(
+                              UISvgs.cartSvg,
+                              color: UIColors.white,
                             ),
                           ),
+                          SizedBox(width: UISizes.width.w8),
+                          UIText(
+                            title: context.addToCartItem,
+                            titleColor: UIColors.white,
+                            fontWeight: FontWeight.w500,
+                            titleSize: UISizes.font.sp14,
+                          ),
+                        ],
+                      ),
+                    )
+                        : UIFullFillButton(
+                      onPressed: () async {
+                        final isLast = (_current == _slots.length - 1);
+                        final applied = await _applyCurrent(context);
+                        if (!applied) return;
+                        if (isLast) {
+                          await _finish(context);
+                        } else {
+                          _goto(context, _current + 1);
+                        }
+                      },
+                      isFullWidth: true,
+                      backgroundColor: UIColors.primary,
+                      child: UIText(
+                        title: (_current == _slots.length - 1)
+                            ? context.confirm
+                            : context.continuation,
+                        titleColor: UIColors.white,
+                        titleSize: UISizes.font.sp14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -226,9 +229,9 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
   }
 
   List<ExpertiseTechnicianDistanceEntity> _mapSelectedToDistanceEntities(
-    List<TechnicianEntity> selected,
-    List<dynamic> pool,
-  ) {
+      List<TechnicianEntity> selected,
+      List<dynamic> pool,
+      ) {
     final res = <ExpertiseTechnicianDistanceEntity>[];
     for (final t in selected) {
       final key1 = (t.expertiseId ?? '').trim();
@@ -266,8 +269,8 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
       ToastUtils.show(
         context,
         message: (need == 1)
-            ? 'Vui lòng chọn 1 Kỹ thuật viên.'
-            : 'Vui lòng chọn đủ $need Kỹ thuật viên.',
+            ? context.pleaseSelectOneTechnician
+            : context.pleaseSelectEnoughTechnicians(need),
       );
       return false;
     }
@@ -308,7 +311,7 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
         final m = techOfOptions[opt.id] ??
             const <int, List<ExpertiseTechnicianDistanceEntity>>{};
         final total =
-            m.values.fold<int>(0, (sum, list) => sum + (list?.length ?? 0));
+        m.values.fold<int>(0, (sum, list) => sum + (list?.length ?? 0));
         if (total != opt.numOfOption) return false;
       }
       return true;
@@ -328,10 +331,12 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
     for (final opt in selectedOptions) {
       final m = techOfOptions[opt.id] ?? {};
       final total =
-          m.values.fold<int>(0, (sum, list) => sum + (list?.length ?? 0));
+      m.values.fold<int>(0, (sum, list) => sum + (list?.length ?? 0));
       if (total != opt.numOfOption) {
-        ToastUtils.show(context,
-            message: 'Vui lòng chọn đủ số Kỹ thuật viên cho từng dịch vụ.');
+        ToastUtils.show(
+          context,
+          message: context.pleaseSelectEnoughTechniciansForServices,
+        );
         return;
       }
     }
@@ -345,16 +350,34 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
   }
 
   bool _isUseNowFor(String optionId) {
-    final multi = bloc.state.multiTimesOfOptions ?? const <String, bool>{};
-    return multi[optionId] == true;
+    final s = bloc.state;
+    final flag = s.multiTimesOfOptions?[optionId] ?? false;
+    final dm = s.dateOfOptions?[optionId] ?? const {};
+    final hm = s.hourOfOptions?[optionId] ?? const {};
+    final mm = s.minuteOfOptions?[optionId] ?? const {};
+    if (!(dm.containsKey(0) && hm.containsKey(0) && mm.containsKey(0))) {
+      return flag;
+    }
+    final d = dm[0]!;
+    final h = hm[0] ?? 0;
+    final m = mm[0] ?? 0;
+    final scheduled = DateTime(d.year, d.month, d.day, h, m);
+    final now = DateTime.now();
+    final sameDay = scheduled.year == now.year &&
+        scheduled.month == now.month &&
+        scheduled.day == now.day;
+    final diff = scheduled.difference(now).inMinutes.abs();
+    return flag || (sameDay && diff <= 10);
   }
 
   Future<bool> _checkSelectedAvailability(BuildContext context) async {
     final s = bloc.state;
     final selectedOptions = s.selectedOptions ?? const <CartItemOptionEntity>[];
-    final dateOfOptions = s.dateOfOptions ?? const <String, Map<int, DateTime>>{};
+    final dateOfOptions =
+        s.dateOfOptions ?? const <String, Map<int, DateTime>>{};
     final hourOfOptions = s.hourOfOptions ?? const <String, Map<int, int>>{};
-    final minuteOfOptions = s.minuteOfOptions ?? const <String, Map<int, int>>{};
+    final minuteOfOptions =
+        s.minuteOfOptions ?? const <String, Map<int, int>>{};
     final techOfOptions = s.techOfOptions ??
         const <String, Map<int, List<ExpertiseTechnicianDistanceEntity>>>{};
     final checkedCombos = <String>{};
@@ -372,12 +395,16 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
       final m0 = (minuteOfOptions[optionId]?[0] ?? 0);
 
       final now = DateTime.now();
-      final threshold = useNow ? now.subtract(_kUseNowGrace) : now;
       final scheduledCandidate =
-          DateTime(d.year, d.month, d.day, h0, m0);
-      if (scheduledCandidate.isBefore(threshold)) {
-        ToastUtils.show(context, message: context.timeTooFarMessage);
-        return false;
+      DateTime(d.year, d.month, d.day, h0, m0);
+
+      // ❗ Chỉ check "thời gian quá khứ" khi KHÔNG dùng useNow
+      if (!useNow) {
+        final threshold = now.subtract(const Duration(minutes: 5));
+        if (scheduledCandidate.isBefore(threshold)) {
+          ToastUtils.show(context, message: context.timeTooFarMessage);
+          return false;
+        }
       }
 
       final bufferedNow = useNow ? now.add(_kUseNowGrace) : now;
@@ -390,10 +417,11 @@ class CartServiceItemSelectTechnicianDialogV2 extends BaseDialog {
           : DateTime(d.year, d.month, d.day);
       final busyMinutes = selected.title;
 
-      final techMap =
-          techOfOptions[optionId] ?? const <int, List<ExpertiseTechnicianDistanceEntity>>{};
+      final techMap = techOfOptions[optionId] ??
+          const <int, List<ExpertiseTechnicianDistanceEntity>>{};
       for (final entry in techMap.entries) {
-        final techList = entry.value ?? const <ExpertiseTechnicianDistanceEntity>[];
+        final techList =
+            entry.value ?? const <ExpertiseTechnicianDistanceEntity>[];
         for (final tech in techList) {
           final comboKey =
               '${tech.technician.id}|${schedule.millisecondsSinceEpoch}|$serveTime';

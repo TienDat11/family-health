@@ -59,9 +59,10 @@ class _CartScreenState extends State<CartScreen>
                   padding: EdgeInsets.all(UISizes.square.r16),
                   itemBuilder: (_, idx) {
                     final entity = entities.elementAt(idx);
-                    if (entity.type == CartType.combo) {
-                      return UiCartComboItem(
-                        entity: entity,
+                     if (entity.type == CartType.combo) {
+                       return UiCartComboItem(
+                         key: ValueKey(entity.id),
+                         entity: entity,
                         onEditPressed: (item) {
                           onEditPressed.call(entity, item);
                         },
@@ -70,9 +71,10 @@ class _CartScreenState extends State<CartScreen>
                         onDeletePressed: onDeletePressed,
                       );
                     }
-                    if (entity.type == CartType.package) {
-                      return UICartPackageItem(
-                        entity: entity,
+                     if (entity.type == CartType.package) {
+                       return UICartPackageItem(
+                         key: ValueKey(entity.id),
+                         entity: entity,
                         onEditPressed: (item) {
                           onEditPressed.call(entity, item);
                         },
@@ -123,6 +125,37 @@ class _CartScreenState extends State<CartScreen>
       return;
     }
 
+    final selectedOptions = <CartItemOptionEntity>[];
+    for (final e in _bloc.state.entities) {
+      if (e.type == CartType.package) {
+        for (final i in e.items) {
+          selectedOptions.addAll(i.selectedOptions.where((o) => o.isSelected));
+        }
+      } else {
+        for (final i in e.items.where((i) => i.isSelected)) {
+          selectedOptions.addAll(i.selectedOptions.where((o) => o.isSelected));
+        }
+      }
+    }
+    final technicianSlots = <String, List<DateTime>>{};
+    for (final option in selectedOptions) {
+      if (option.technicians != null) {
+        for (final tech in option.technicians!) {
+          final key = '${tech.technician.id}_${option.date}_${option.time}';
+          technicianSlots.putIfAbsent(key, () => []).add(option.date ?? DateTime.now());
+        }
+      }
+    }
+    for (final slots in technicianSlots.values) {
+      if (slots.length > 1) {
+        ToastUtils.show(
+          context,
+          message: "Không thể chọn nhiều dịch vụ với cùng kỹ thuật viên tại cùng thời điểm!",
+        );
+        return;
+      }
+    }
+
     final filtered = <CartEntity>[];
     for (final e in _bloc.state.entities) {
       if (e.type == CartType.package) {
@@ -147,6 +180,7 @@ class _CartScreenState extends State<CartScreen>
         if (newItems.isNotEmpty) {
           filtered.add(CartEntity(
             id: e.id,
+            serviceId: e.serviceId,
             title: e.title,
             thumbnail: e.thumbnail,
             type: e.type,
@@ -162,6 +196,7 @@ class _CartScreenState extends State<CartScreen>
         if (picked.isNotEmpty) {
           filtered.add(CartEntity(
             id: e.id,
+            serviceId: e.serviceId,
             title: e.title,
             thumbnail: e.thumbnail,
             type: e.type,
@@ -180,9 +215,9 @@ class _CartScreenState extends State<CartScreen>
 
   @override
   void onOptionEditPressed(CartEntity cartEntity, CartItemEntity entity) async {
-    // NOTE: CartServiceItemQuickEditDialog was not provided.
-    // Assuming it also needs the CartServiceItemEditBloc.
-    // Please pass `bloc: _cartServiceItemEditBloc` to it.
+    // LƯU Ý: CartServiceItemQuickEditDialog chưa được cung cấp.
+    // Giả sử nó cũng cần CartServiceItemEditBloc.
+    // Vui lòng truyền `bloc: _cartServiceItemEditBloc` cho nó.
     final dlg = CartServiceItemQuickEditDialog(
       cartEntity: cartEntity,
       entity: entity,
@@ -210,7 +245,7 @@ class _CartScreenState extends State<CartScreen>
         cartEntity: cartEntity,
         entity: entity,
         bloc: _cartServiceItemEditBloc,
-        flowMode: BookingFlowMode.purchase, // Or another appropriate mode
+        flowMode: BookingFlowMode.purchase, // Hoặc chế độ phù hợp khác
       )
         ..initialize(context: context)
         ..delegate = this;

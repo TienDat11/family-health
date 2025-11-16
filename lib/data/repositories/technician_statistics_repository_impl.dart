@@ -23,8 +23,8 @@ class TechnicianStatisticsRepositoryImpl
   TechnicianStatisticsRepositoryImpl({required this.client});
 
   @override
-  Future<List<TechnicianDailyStatisticsEntity>> getCustomerStatistics() async {
-    final response = await client.get(ApiEndpoints.technicianStatisticsGender);
+  Future<List<TechnicianDailyStatisticsEntity>> getCustomerStatistics(String date) async {
+    final response = await client.get('${ApiEndpoints.technicianStatisticsGender}?date=$date');
     final statisticsResponse =
         TechnicianDailyStatisticsResponseModel.fromJson(response.data);
     return statisticsResponse.data.map((model) => model.toEntity()).toList();
@@ -32,19 +32,18 @@ class TechnicianStatisticsRepositoryImpl
 
   @override
   Future<TechnicianStatisticsCountHourUserEntity> getCountHourUser(
-      String userId) async {
+      String userId, String date) async {
     final response = await client.get(
-        '${ApiEndpoints.technicianStatisticsCountWorkHour}?userId=$userId');
+        '${ApiEndpoints.technicianStatisticsCountWorkHour}?userId=$userId&date=$date');
     final statisticsResponse =
         TechnicianStatisticsCountHourUserModel.fromJson(response.data);
     return statisticsResponse.toEntity();
   }
 
   @override
-  Future<TechnicianStatisticsCountClientEntity> getCountClient(
-      String userId) async {
-    final response = await client
-        .get('${ApiEndpoints.technicianStatisticsCountClient}?userId=$userId');
+  Future<TechnicianStatisticsCountClientEntity> getCountClient(String userId, String date) async {
+    final response = await client.get(
+        '${ApiEndpoints.technicianStatisticsCountClient}?userId=$userId&date=$date');
     final statisticsResponse =
         TechnicianStatisticsCountClientModel.fromJson(response.data);
     return statisticsResponse.toEntity();

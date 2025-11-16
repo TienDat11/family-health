@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/technician_statistics_country_entity.dart';
 import 'package:glasses/features/feature_locator.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/techpages/statistics/bloc/technician_statistics_bloc.dart';
 import 'package:glasses/features/techpages/statistics/widget/technician_statistics_card.dart';
 import 'package:glasses/features/techpages/statistics/widget/technician_statistics_country_chart.dart';
@@ -12,6 +13,7 @@ import 'package:glasses/features/techpages/statistics/widget/technician_statisti
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/filter_search/filter_search_widget.dart';
 import 'package:glasses/features/widgets/headers/back_title_header.dart';
+import 'package:glasses/features/widgets/textfields/ui_dropdown_calendar_field.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/shared/utils/log_utils.dart';
 
@@ -26,13 +28,15 @@ class TechnicianStatisticScreen extends StatefulWidget {
 
 class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
   late TechnicianStatisticsBloc _bloc;
+  DateTime? _selectedDate;
 
   @override
   void initState() {
     _bloc = featureLocator.get<TechnicianStatisticsBloc>();
+    _selectedDate = DateTime.now();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _bloc.add(FetchTechnicianDailyStatisticsEvent());
+      _bloc.add(FetchTechnicianDailyStatisticsEvent(date: _selectedDate));
     });
   }
 
@@ -64,6 +68,17 @@ class _TechnicianStatisticScreenState extends State<TechnicianStatisticScreen> {
             return ListView(
               padding: EdgeInsets.zero,
               children: [
+                Padding(
+                  padding: EdgeInsets.only(bottom: UISizes.height.h16),
+                  child: UiDropdownCalendarField(
+                    value: _selectedDate,
+                    onChanged: (date) {
+                      setState(() => _selectedDate = date);
+                      _bloc.add(FetchTechnicianDailyStatisticsEvent(date: date));
+                    },
+                    placeholder: context.chooseTime,
+                  ),
+                ),
                 Wrap(
                   spacing: UISizes.width.w14,
                   runSpacing: UISizes.height.h12,

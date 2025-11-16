@@ -241,6 +241,7 @@ class _TechnicianDetailScreenState extends State<TechnicianDetailScreen>
       final cartTimes = CartServiceItemSelectTimeDialogV2(
         cartEntity: CartEntity(
           id: cartEntity.id,
+          serviceId: cartEntity.serviceId,
           title: cartEntity.title,
           thumbnail: cartEntity.thumbnail,
           type: CartType.package,

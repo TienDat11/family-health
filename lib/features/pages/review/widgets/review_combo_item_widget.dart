@@ -1,9 +1,12 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/entities/rating_entity.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
+import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/shared/ui_svgs.dart';
 import 'package:glasses/features/widgets/carts/ui_cart_combo_service_item.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
@@ -53,6 +56,15 @@ class ReviewComboItemWidgetState extends State<ReviewComboItemWidget> {
       padding: EdgeInsets.all(UISizes.square.r16),
       decoration: BoxDecoration(
         color: UIColors.white,
+        borderRadius: BorderRadius.circular(UISizes.square.r12),
+        border: Border.all(color: UIColors.enableBorder),
+        boxShadow: [
+          BoxShadow(
+            color: UIColors.black.withOpacity(0.05),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +75,7 @@ class ReviewComboItemWidgetState extends State<ReviewComboItemWidget> {
           ),
           SizedBox(height: UISizes.height.h12),
           UIText(
-            title: "Trải nghiệm của bạn ",
+            title: context.yourExperience,
             fontWeight: FontWeight.w600,
             titleSize: UISizes.font.sp16,
             titleColor: UIColors.text,
@@ -75,10 +87,16 @@ class ReviewComboItemWidgetState extends State<ReviewComboItemWidget> {
                   (index) {
                 return GestureDetector(
                   onTap: () => setStar(index + 1),
-                  child: SvgPicture.asset(
-                    UISvgs.starSvg,
-                    height: UISizes.square.r24,
-                    width: UISizes.square.r24,
+                  child: Padding(
+                    padding: EdgeInsets.only(right: UISizes.square.r8),
+                    child: SvgPicture.asset(
+                      UISvgs.starSvg,
+                      height: UISizes.square.r24,
+                      width: UISizes.square.r24,
+                      colorFilter: star > index
+                          ? null
+                          : ColorFilter.mode(UIColors.gray200, BlendMode.srcATop),
+                    ),
                   ),
                 );
               },

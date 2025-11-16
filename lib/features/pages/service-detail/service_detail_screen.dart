@@ -264,6 +264,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen>
 
     final CartEntity tempCart = CartEntity(
       id: cartEntity.id,
+      serviceId: cartEntity.serviceId,
       title: cartEntity.title,
       thumbnail: cartEntity.thumbnail,
       type: CartType.package,

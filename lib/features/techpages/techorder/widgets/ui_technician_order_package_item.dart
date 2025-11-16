@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
@@ -16,11 +18,13 @@ import 'package:glasses/shared/constants/constants.dart';
 import 'package:glasses/shared/utils/datetime_utils.dart';
 import 'package:glasses/shared/utils/string_utils.dart';
 
-class UITechnicianOrderPackageItem extends StatelessWidget {
+class UITechnicianOrderPackageItem extends StatefulWidget {
   final TechnicianOrderEntity order;
   final OrderPackageServiceEntity package;
   final OrderServiceTypeEntity option;
   final AddressEntity? address;
+  final DateTime? expirationTime;
+  final VoidCallback? onExpired;
 
   const UITechnicianOrderPackageItem({
     super.key,
@@ -28,7 +32,74 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
     required this.package,
     required this.option,
     this.address,
+    this.expirationTime,
+    this.onExpired,
   });
+
+  @override
+  State<UITechnicianOrderPackageItem> createState() => _UITechnicianOrderPackageItemState();
+}
+
+class _UITechnicianOrderPackageItemState extends State<UITechnicianOrderPackageItem> {
+  Timer? _timer;
+  Duration? _remainingTime;
+  bool _isExpired = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.expirationTime != null) {
+      _remainingTime = widget.expirationTime!.difference(DateTime.now());
+      if (_remainingTime!.isNegative || _remainingTime == Duration.zero) {
+        _remainingTime = Duration.zero;
+        _isExpired = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          widget.onExpired?.call();
+        });
+      } else {
+        _startTimer();
+      }
+    }
+  }
+
+  void _startTimer() {
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      final now = DateTime.now();
+      final newRemaining = widget.expirationTime!.difference(now);
+
+      if (newRemaining.isNegative || newRemaining.inSeconds <= 0) {
+        if (mounted) {
+          setState(() {
+            _remainingTime = Duration.zero;
+            _isExpired = true;
+            _timer?.cancel();
+          });
+          widget.onExpired?.call();
+        } else {
+          _timer?.cancel();
+        }
+      } else {
+        if (mounted) {
+          setState(() {
+            _remainingTime = newRemaining;
+          });
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  String _formatDuration(Duration duration) {
+    String twoDigits(int n) => n.toString().padLeft(2, '0');
+    final minutes = twoDigits(duration.inMinutes.remainder(60));
+    final seconds = twoDigits(duration.inSeconds.remainder(60));
+    return "$minutes:$seconds";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,13 +109,13 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
             Column(
               children: [
                 UIText(
-                  title: buildClientLabelFromCode(order.client),
+                  title: buildClientLabelFromCode(widget.order.client),
                   titleSize: UISizes.font.sp12,
                   fontWeight: FontWeight.w500,
                 ),
                 SizedBox(height: UISizes.height.h8),
                 BorderImage.network(
-                  url: package.service?.thumbnail,
+                  url: widget.package.service?.thumbnail,
                   widthImage: UISizes.square.r100,
                   heightImage: UISizes.square.r100,
                   borderRadius: UISizes.square.r8,
@@ -60,7 +131,7 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     UIText(
-                      title: package.service?.title.toUpperCase() ??
+                      title: widget.package.service?.title.toUpperCase() ??
                           Constants.kEmpty,
                       maxLines: 2,
                       fontWeight: FontWeight.w600,
@@ -75,7 +146,7 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                         Row(
                           children: [
                             UIText(
-                              title: option.serviceOption?.title
+                              title: widget.option.serviceOption?.title
                                       .withMinutesSuffix() ??
                                   Constants.kEmpty,
                               titleColor: UIColors.title,
@@ -84,7 +155,7 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                             ),
                             SizedBox(width: UISizes.square.r8),
                             UIText(
-                              title: context.quantity(option.quantity),
+                              title: context.quantity(widget.option.quantity),
                               titleColor: UIColors.title,
                               titleSize: UISizes.font.sp12,
                               fontWeight: FontWeight.w500,
@@ -92,8 +163,8 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                             SizedBox(width: UISizes.square.r8),
                             UIText(
                               title: context.vnd(MoneyUtils.getServiceMoney(
-                                price: option.serviceOption?.price ?? 0,
-                                discount: option.serviceOption?.discount ?? 0,
+                                price: widget.option.serviceOption?.price ?? 0,
+                                discount: widget.option.serviceOption?.discount ?? 0,
                               )),
                               titleColor: UIColors.primaryColor,
                               titleSize: UISizes.font.sp12,
@@ -105,13 +176,13 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                         UIText(
                           title: context.serveTimeFormatted(
                             DatetimeUtils.serveTime(
-                              schedule: order.schedule,
-                              serveTime: order.serveTime,
+                              schedule: widget.order.schedule,
+                              serveTime: widget.order.serveTime,
                               durationMinutes:
-                                  option.serviceOption?.title.extractNumber() ??
+                                  widget.option.serviceOption?.title.extractNumber() ??
                                       0,
                             ),
-                            DatetimeUtils.toDate(order.schedule),
+                            DatetimeUtils.toDate(widget.order.schedule),
                           ),
                           titleColor: UIColors.title,
                           titleSize: UISizes.font.sp12,
@@ -129,7 +200,7 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                             SizedBox(width: UISizes.width.w4),
                             Expanded(
                               child: UIText(
-                                title: address?.address ?? "",
+                                title: widget.address?.address ?? "",
                                 titleColor: UIColors.title,
                                 titleSize: UISizes.font.sp12,
                                 fontWeight: FontWeight.w500,
@@ -137,6 +208,25 @@ class UITechnicianOrderPackageItem extends StatelessWidget {
                             ),
                           ],
                         ),
+                        if (_remainingTime != null && _remainingTime!.inSeconds > 0) ...[
+                          SizedBox(height: UISizes.height.h4),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              UIText(
+                                title: '${context.remainingTime}: ',
+                                titleColor: UIColors.text,
+                                titleSize: UISizes.font.sp12,
+                              ),
+                              UIText(
+                                title: _formatDuration(_remainingTime!),
+                                titleColor: UIColors.text,
+                                titleSize: UISizes.font.sp12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ],

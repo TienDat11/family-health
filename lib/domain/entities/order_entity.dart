@@ -4,6 +4,8 @@ import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/lucky_number_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
+import 'package:glasses/domain/entities/order_payment_entity.dart';
+import 'package:glasses/domain/entities/order_technician_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
@@ -41,7 +43,8 @@ class OrderEntity {
   final int? numberUsageRemaining;
   final int? giveMore;
   final DateTime? expireDate;
-
+  final OrderPaymentEntity? payment;
+  final List<JourneyOrderEntity> journeyOrders;
   OrderEntity.combo({
     required this.id,
     required this.orderCode,
@@ -70,6 +73,8 @@ class OrderEntity {
     this.numberUsageRemaining,
     this.giveMore,
     this.expireDate,
+    this.payment,
+    this.journeyOrders = const [],
   })  : type = CartType.combo,
         services = null,
         technicianIds = technicianIds ?? const [];
@@ -101,6 +106,8 @@ class OrderEntity {
     this.numberUsageRemaining,
     this.giveMore,
     this.expireDate,
+    this.payment,
+    this.journeyOrders = const [],
   })  : type = CartType.combo,
         comboVariant = OrderComboVariant.v1_legacy,
         technicianIds = technicianIds ?? const [],
@@ -124,7 +131,7 @@ class OrderEntity {
     this.voucher,
     this.cancelReason,
     this.luckyNumbers,
-    this.combo,
+    required this.combo,
     this.comboPackage,
     this.comboPackages,
     this.comboStatusRaw,
@@ -133,6 +140,8 @@ class OrderEntity {
     this.numberUsageRemaining,
     this.giveMore,
     this.expireDate,
+    this.payment,
+    this.journeyOrders = const [],
   })  : type = CartType.combo,
         comboVariant = OrderComboVariant.v2_flat,
         technicianIds = technicianIds ?? const [],
@@ -157,6 +166,8 @@ class OrderEntity {
     this.cancelReason,
     this.luckyNumbers,
     required this.services,
+    this.payment,
+    this.journeyOrders = const [],
   })  : type = CartType.package,
         combo = null,
         comboPackage = null,

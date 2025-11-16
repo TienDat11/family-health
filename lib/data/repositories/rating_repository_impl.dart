@@ -19,13 +19,13 @@ class RatingRepositoryImpl implements RatingRepository {
   @override
   Future<void> submitRating(RatingRequest request) async {
     try {
-      LogUtils.d("API Request: ${request.content}, ${request.orderId}");
       final response = await client.post(
         ApiEndpoints.ratings,
         data: request.toJson(),
       );
-      LogUtils.d("API Response: ${response.data}");
-      RatingModel.fromJson(response.data);
+      // Handle API returning list or map
+      final data = response.data is List ? response.data[0] : response.data;
+      RatingModel.fromJson(data);
     } catch (e) {
       throw Exception('Failed to submit rating: $e');
     }

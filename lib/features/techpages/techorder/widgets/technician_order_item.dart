@@ -139,22 +139,22 @@ class _TechnicianOrderItemState extends State<TechnicianOrderItem>
                             titleSize: UISizes.font.sp16,
                           ),
                         ),
-                        if (widget.expirationTime == null)
-                          GestureDetector(
-                            onTap: onTakeReview,
-                            child: Row(
-                              children: [
-                                UIText(
-                                  title: context.takeReview,
-                                  titleColor: UIColors.white,
-                                  fontWeight: FontWeight.w500,
-                                  titleSize: UISizes.font.sp14,
-                                ),
-                                SizedBox(width: UISizes.square.r8),
-                                SvgPicture.asset(UISvgs.editSvg),
-                              ],
-                            ),
-                          ),
+                        // if (widget.expirationTime == null)
+                        //   GestureDetector(
+                        //     onTap: onTakeReview,
+                        //     child: Row(
+                        //       children: [
+                        //         UIText(
+                        //           title: context.takeReview,
+                        //           titleColor: UIColors.white,
+                        //           fontWeight: FontWeight.w500,
+                        //           titleSize: UISizes.font.sp14,
+                        //         ),
+                        //         SizedBox(width: UISizes.square.r8),
+                        //         SvgPicture.asset(UISvgs.editSvg),
+                        //       ],
+                        //     ),
+                        //   ),
                       ],
                     ),
                   ),

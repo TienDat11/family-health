@@ -195,6 +195,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
 
       return CartEntity(
         id: cart.id,
+        serviceId: cart.serviceId,
         title: cart.title,
         thumbnail: cart.thumbnail,
         type: cart.type,
@@ -313,6 +314,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
 
       final tempCart = CartEntity(
         id: baseCart.id,
+        serviceId: baseCart.serviceId,
         title: baseCart.title,
         thumbnail: baseCart.thumbnail,
         type: CartType.package,
@@ -333,6 +335,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
                 if (!context.mounted) return;
                 final finalCart = CartEntity(
                   id: baseCart.id,
+                  serviceId: baseCart.serviceId,
                   title: baseCart.title,
                   thumbnail: baseCart.thumbnail,
                   type: CartType.package,

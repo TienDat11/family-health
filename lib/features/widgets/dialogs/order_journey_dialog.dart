@@ -29,20 +29,13 @@ class OrderJourneyDialog extends BaseDialog {
       'dangThucHien': null,
       'hoanThanh': null,
     };
-    final svcs = e.services ?? const [];
-    for (final s in svcs) {
-      for (final st in s.serviceTypes) {
-        for (final ot in st.orderTechnicians) {
-          for (final j in ot.journeyOrders) {
-            final k = j.status;
-            if (!map.containsKey(k)) continue;
-            final d = j.date;
-            if (d == null) continue;
-            final cur = map[k];
-            if (cur == null || d.isBefore(cur)) map[k] = d;
-          }
-        }
-      }
+    for (final j in e.journeyOrders) {
+      final k = j.status;
+      if (!map.containsKey(k)) continue;
+      final d = j.date;
+      if (d == null) continue;
+      final cur = map[k];
+      if (cur == null || d.isBefore(cur)) map[k] = d;
     }
     return map;
   }

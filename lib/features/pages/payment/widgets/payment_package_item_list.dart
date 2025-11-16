@@ -181,13 +181,6 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
   bool _hasInvalidTime({required CartItemEntity cartItem}) {
     for (final opt in cartItem.selectedOptions) {
       if (opt.date == null || opt.time == null) return true;
-      if (_isBookingNow(opt)) continue;
-      final parts = opt.time!.split(':');
-      final h = int.tryParse(parts.elementAt(0)) ?? 0;
-      final m = int.tryParse(parts.elementAt(1)) ?? 0;
-      final scheduled =
-          DateTime(opt.date!.year, opt.date!.month, opt.date!.day, h, m);
-      if (scheduled.isBefore(DateTime.now())) return true;
     }
     return false;
   }
@@ -311,16 +304,18 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                           entity: tempItem,
                           initialLat: currentLat,
                           initialLon: currentLon,
-                          onApply: (item, updatedOptions) {
-                            if (updatedOptions.isEmpty) return;
-                            final newOpt = updatedOptions.first;
-                            bloc.add(UpdateCartItemOptionAtIndexEvent(
-                              cartId: entity.id,
-                              itemId: cartItem.id,
-                              optionIndex: optIdx,
-                              option: newOpt,
-                            ));
-                          },
+                           onApply: (item, updatedOptions) {
+                             if (updatedOptions.isEmpty) return;
+                             final newOpt = updatedOptions.first;
+                             // Preserve original technicians to prevent duplicates
+                             newOpt.technicians = opt.technicians;
+                             bloc.add(UpdateCartItemOptionAtIndexEvent(
+                               cartId: entity.id,
+                               itemId: cartItem.id,
+                               optionIndex: optIdx,
+                               option: newOpt,
+                             ));
+                           },
                         )..initialize(context: context))
                             .show();
                       },
@@ -439,6 +434,7 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                         );
                         final tempCart = CartEntity(
                           id: entity.id,
+                          serviceId: entity.serviceId,
                           title: entity.title,
                           thumbnail: entity.thumbnail,
                           type: entity.type,
@@ -475,15 +471,15 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                   itemCount: entity.items.length,
                 ),
                 SizedBox(height: UISizes.square.r12),
-                if (voucherMap[entity.id] == null)
-                  UIOutlinedButton(
-                    onPressed: () {
-                      PaymentVoucherDialog(entity: entity)
-                        ..initialize(context: context)
-                        ..packageVouchers = packageVoucherMap[entity.id] ?? []
-                        ..delegate = this
-                        ..show();
-                    },
+                 if (voucherMap[entity.serviceId] == null)
+                   UIOutlinedButton(
+                     onPressed: () {
+                       PaymentVoucherDialog(entity: entity)
+                         ..initialize(context: context)
+                         ..packageVouchers = packageVoucherMap[entity.serviceId] ?? []
+                         ..delegate = this
+                         ..show();
+                     },
                     style: OutlinedButton.styleFrom(
                       fixedSize: Size(double.infinity, UISizes.height.h40),
                     ).merge(AppButtonStyle.primaryOutlineButtonStyle),
@@ -495,12 +491,12 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                if (voucherMap[entity.id] != null)
-                  PaymentUsedVoucher(
-                    entity: voucherMap[entity.id]!,
-                    onRemove: () =>
-                        bloc.add(RemoveVoucherEvent(entityId: entity.id)),
-                  ),
+                 if (voucherMap[entity.serviceId] != null)
+                   PaymentUsedVoucher(
+                     entity: voucherMap[entity.serviceId]!,
+                     onRemove: () =>
+                         bloc.add(RemoveVoucherEvent(entityId: entity.serviceId)),
+                   ),
               ],
             ),
           );
@@ -524,15 +520,15 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                 cartItem: entity.items.firstOrNull,
               ),
               SizedBox(height: UISizes.square.r12),
-              if (voucherMap[entity.id] == null)
-                UIOutlinedButton(
-                  onPressed: () {
-                    PaymentVoucherDialog(entity: entity)
-                      ..initialize(context: context)
-                      ..packageVouchers = packageVoucherMap[entity.id] ?? []
-                      ..delegate = this
-                      ..show();
-                  },
+               if (voucherMap[entity.serviceId] == null)
+                 UIOutlinedButton(
+                   onPressed: () {
+                     PaymentVoucherDialog(entity: entity)
+                       ..initialize(context: context)
+                       ..packageVouchers = packageVoucherMap[entity.serviceId] ?? []
+                       ..delegate = this
+                       ..show();
+                   },
                   style: OutlinedButton.styleFrom(
                     fixedSize: Size(double.infinity, UISizes.height.h40),
                   ).merge(AppButtonStyle.primaryOutlineButtonStyle),
@@ -544,12 +540,12 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-              if (voucherMap[entity.id] != null)
-                PaymentUsedVoucher(
-                  entity: voucherMap[entity.id]!,
-                  onRemove: () =>
-                      bloc.add(RemoveVoucherEvent(entityId: entity.id)),
-                ),
+               if (voucherMap[entity.serviceId] != null)
+                 PaymentUsedVoucher(
+                   entity: voucherMap[entity.serviceId]!,
+                   onRemove: () =>
+                       bloc.add(RemoveVoucherEvent(entityId: entity.serviceId)),
+                 ),
             ],
           ),
         );
@@ -561,7 +557,7 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
 
   @override
   void onChoose(CartEntity entity, VoucherEntity voucher) {
-    bloc.add(SelectVoucherEvent(entityId: entity.id, voucher: voucher));
+    bloc.add(SelectVoucherEvent(entityId: entity.serviceId, voucher: voucher));
   }
 }
 

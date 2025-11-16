@@ -398,6 +398,7 @@ void setupDomainLocator() {
     );
   });
 
+
   domainLocator.registerFactory<PostCheckoutUseCase>(() {
     return PostCheckoutUseCase(
       repository: dataLocator(),

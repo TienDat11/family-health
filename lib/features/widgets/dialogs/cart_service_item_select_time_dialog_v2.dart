@@ -19,7 +19,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
   final BookingFlowMode flowMode;
   final Future<void> Function()? onAddToCart;
   final VoidCallback? onPurchaseNavigate;
-  static const Duration _kUseNowGrace = Duration(minutes: 5);
+  static const Duration _kUseNowGrace = Duration.zero;
 
   CartServiceItemSelectTimeDialogV2({
     required this.cartEntity,
@@ -130,6 +130,7 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
   void _handleDismiss() {
     if (_didFinalize) return;
   }
+
   @override
   Widget headerBuilder(BuildContext context) {
     return Column(
@@ -262,12 +263,10 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       final h = hm[0] ?? 0;
       final m = mm[0] ?? 0;
       final scheduled = DateTime(d.year, d.month, d.day, h, m);
-      final threshold =
-          useNow ? DateTime.now().subtract(_kUseNowGrace) : DateTime.now();
-      if (scheduled.isBefore(threshold)) {
-        ToastUtils.show(context,
-            message:
-                'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
+      if (!useNow &&
+          scheduled.isBefore(DateTime.now().subtract(Duration(minutes: 5)))) {
+        // CHỈ check quá khứ khi KHÔNG dùng "sử dụng ngay"
+        ToastUtils.show(context, message: context.timeTooFarMessage);
         return;
       }
     }
@@ -343,12 +342,17 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
       final scheduled = DateTime(d.year, d.month, d.day, h0, m0);
       final now = DateTime.now();
 
-      final threshold = useNow ? now.subtract(_kUseNowGrace) : now;
-      if (scheduled.isBefore(threshold)) {
-        ToastUtils.show(context,
+      // ❗ Chỉ validate "thời gian đã qua" khi KHÔNG dùng useNow
+      if (!useNow) {
+        final threshold = now.subtract(const Duration(minutes: 5));
+        if (scheduled.isBefore(threshold)) {
+          ToastUtils.show(
+            context,
             message:
-                'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.');
-        return false;
+            'Thời gian đã qua, vui lòng chọn thời gian trong tương lai.',
+          );
+          return false;
+        }
       }
 
       final DateTime bufferedNow = useNow ? now.add(_kUseNowGrace) : now;
@@ -426,21 +430,21 @@ class CartServiceItemSelectTimeDialogV2 extends BaseDialog {
         opt.uuid = const Uuid().v4();
         opt.date = d;
         opt.time =
-            "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
+        "${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}";
         opt.numOfOption = 1;
         opt.timeSurcharge = sc;
         opt.distanceSurcharge = 0;
         opt.technicians = (i < distList.length)
             ? [
-                ExpertiseTechnicianDistanceEntity(
-                  id: distList[i].id,
-                  technician: distList[i].technician,
-                  distanceString: distList[i].distanceString,
-                  totalComment: distList[i].totalComment,
-                  updatedAt: distList[i].updatedAt,
-                  createdAt: distList[i].createdAt,
-                )
-              ]
+          ExpertiseTechnicianDistanceEntity(
+            id: distList[i].id,
+            technician: distList[i].technician,
+            distanceString: distList[i].distanceString,
+            totalComment: distList[i].totalComment,
+            updatedAt: distList[i].updatedAt,
+            createdAt: distList[i].createdAt,
+          )
+        ]
             : [];
         out.add(opt);
       }
@@ -464,8 +468,8 @@ class UIServiceSelectTimeContentListV2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selectedOptions =
-        context.select<CartServiceItemEditBloc, List<CartItemOptionEntity>?>(
-      (b) => b.state.selectedOptions,
+    context.select<CartServiceItemEditBloc, List<CartItemOptionEntity>?>(
+          (b) => b.state.selectedOptions,
     );
 
     return ListView.separated(
@@ -499,28 +503,28 @@ class UIServiceUpdateTimeWidgetV2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final multiTimeOfOptions =
-        context.select<CartServiceItemEditBloc, Map<String, bool>?>(
-      (b) => b.state.multiTimesOfOptions,
+    context.select<CartServiceItemEditBloc, Map<String, bool>?>(
+          (b) => b.state.multiTimesOfOptions,
     );
 
     final dateOfOptions = context
         .select<CartServiceItemEditBloc, Map<String, Map<int, DateTime>>?>(
-      (b) => b.state.dateOfOptions,
+          (b) => b.state.dateOfOptions,
     );
 
     final hourOfOptions =
-        context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
-      (b) => b.state.hourOfOptions,
+    context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
+          (b) => b.state.hourOfOptions,
     );
 
     final minuteOfOptions =
-        context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
-      (b) => b.state.minuteOfOptions,
+    context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
+          (b) => b.state.minuteOfOptions,
     );
 
     final surchargeOfOptions =
-        context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
-      (b) => b.state.surchargeOfOptions,
+    context.select<CartServiceItemEditBloc, Map<String, Map<int, int>>?>(
+          (b) => b.state.surchargeOfOptions,
     );
 
     final datesOfOption = dateOfOptions?[entity.id] ?? {};
@@ -541,7 +545,8 @@ class UIServiceUpdateTimeWidgetV2 extends StatelessWidget {
                   bloc.add(ToggleMultipleOption(option: entity));
                   if (val) {
                     final now = DateTime.now().add(Constants.kUseNowGrace);
-                    final normalized = DateTime(now.year, now.month, now.day);
+                    final normalized =
+                    DateTime(now.year, now.month, now.day);
                     bloc.add(ChangeBookingDateEvent(
                       datetime: normalized,
                       idx: 0,
@@ -606,7 +611,7 @@ class UIServiceUpdateTimeWidgetV2 extends StatelessWidget {
             SizedBox(height: UISizes.height.h12),
             UIRichText(
               title:
-                  "Bạn đang chọn thời gian ngoài giờ phục vụ. Phí phụ thu thêm: *${MoneyUtils.getServiceMoney(price: surchargeOfOption[0]!, discount: 0)} đ*",
+              "Bạn đang chọn thời gian ngoài giờ phục vụ. Phí phụ thu thêm: *${MoneyUtils.getServiceMoney(price: surchargeOfOption[0]!, discount: 0)} đ*",
               titleSize: UISizes.font.sp12,
               fontWeight: FontWeight.w400,
               titleColor: UIColors.red500,

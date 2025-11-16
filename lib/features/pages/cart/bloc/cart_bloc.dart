@@ -36,6 +36,36 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
     on<DeleteItemFromCartEvent>(_onDeleteItemFromCart);
   }
 
+  bool _checkPayEnabled(List<CartEntity> entities) {
+    final selectedOptions = <CartItemOptionEntity>[];
+    for (final e in entities) {
+      if (e.type == CartType.package) {
+        for (final i in e.items) {
+          selectedOptions.addAll(i.selectedOptions.where((o) => o.isSelected));
+        }
+      } else {
+        for (final i in e.items.where((i) => i.isSelected)) {
+          selectedOptions.addAll(i.selectedOptions.where((o) => o.isSelected));
+        }
+      }
+    }
+    final technicianSlots = <String, List<DateTime>>{};
+    for (final option in selectedOptions) {
+      if (option.technicians != null) {
+        for (final tech in option.technicians!) {
+          final key = '${tech.technician.id}_${option.date}_${option.time}';
+          technicianSlots.putIfAbsent(key, () => []).add(option.date ?? DateTime.now());
+        }
+      }
+    }
+    for (final slots in technicianSlots.values) {
+      if (slots.length > 1) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   Future<void> _onCartInitialize(
     InitializeCartEvent event,
     Emitter<CartState> emit,
@@ -56,7 +86,8 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
         }
       }
     }
-    emit(state.copyWith(entities: entities));
+    entities.sort((a, b) => b.id.compareTo(a.id)); // Sort by id descending, newer first
+    emit(state.copyWith(entities: entities, isPayEnabled: _checkPayEnabled(entities)));
     LogUtils.methodOut();
   }
 
@@ -65,19 +96,12 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
     Emitter<CartState> emit,
   ) async {
     LogUtils.methodIn();
-    try {
-      CartEntity entity = event.entity;
-      entity.items = event.items;
-      addToCart.setParams(entity);
-      List<CartEntity> results = await addToCart.exec();
-      emit(state.copyWith(entities: results));
-      event.onSuccess?.call();
-    } catch (e) {
-      List<CartEntity> results = await cartUseCase.exec();
-      emit(state.copyWith(entities: results));
-      LogUtils.e(e.toString());
-      event.onFailure?.call();
-    }
+    CartEntity entity = event.entity;
+    entity.items = event.items;
+    addToCart.setParams(entity);
+    List<CartEntity> results = await addToCart.exec();
+    emit(state.copyWith(entities: results, isPayEnabled: _checkPayEnabled(results)));
+    event.onSuccess?.call();
     LogUtils.methodOut();
   }
 
@@ -94,7 +118,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
       if (idx != -1) {
         updateCart.setParams(entities[idx]);
         List<CartEntity> results = await updateCart.exec();
-        emit(state.copyWith(entities: results));
+        emit(state.copyWith(entities: results, isPayEnabled: _checkPayEnabled(results)));
       }
     } catch (e) {
       LogUtils.e(e.toString());
@@ -122,7 +146,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
         updateCart.setParams(entities[idx]);
         List<CartEntity> results = await updateCart.exec();
         LogUtils.e("results:::: ${results.toString()}");
-        emit(state.copyWith(entities: results));
+        emit(state.copyWith(entities: results, isPayEnabled: _checkPayEnabled(results)));
       }
     } catch (e) {
       LogUtils.e(e.toString());
@@ -141,7 +165,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
       emit(state.loading());
       List<CartEntity> results = await deleteFromCart.exec();
       LogUtils.d("msg: ${results.length}");
-      emit(state.copyWith(entities: List.unmodifiable(results)));
+      emit(state.copyWith(entities: List.unmodifiable(results), isPayEnabled: _checkPayEnabled(results)));
       event.onSuccess?.call();
     } catch (e) {
       LogUtils.e(e.toString());
@@ -165,7 +189,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
       emit(state.loading());
       List<CartEntity> results = await deleteItemFromCart.exec();
       LogUtils.d("msg: ${results.length}");
-      emit(state.copyWith(entities: List.unmodifiable(results)));
+      emit(state.copyWith(entities: List.unmodifiable(results), isPayEnabled: _checkPayEnabled(results)));
       event.onSuccess?.call();
     } catch (e) {
       LogUtils.e(e.toString());

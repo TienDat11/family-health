@@ -57,11 +57,11 @@ class CartPayloadAdapter {
         };
       }).toList();
 
-      listOrderPackage.add({
-        "packageId": cart.id,
-        "isNumberLucky": isNumberLucky,
-        "listOrderService": listOrderService,
-      });
+       listOrderPackage.add({
+         "packageId": cart.serviceId,
+         "isNumberLucky": isNumberLucky,
+         "listOrderService": listOrderService,
+       });
     }
 
     return {

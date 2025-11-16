@@ -4,11 +4,12 @@ import 'package:glasses/data/requests/statistic_transaction_params.dart';
 import 'package:glasses/domain/entities/statistic_transaction_entity.dart';
 import 'package:glasses/domain/entities/technician_statistics_country_entity.dart';
 import 'package:glasses/domain/repositories/technician_statistics_repository.dart';
+import 'package:glasses/domain/usecases/technician_statistics_count_work_hour_usecases.dart';
 
 class TechnicianStatisticsCountryUsecases
-    extends UseCaseParams<List<TechnicianStatisticsCountryEntity>, String> {
+    extends UseCaseParams<List<TechnicianStatisticsCountryEntity>, TechnicianStatisticsParams> {
   final TechnicianStatisticsRepository repository;
-  String? _params;
+  TechnicianStatisticsParams? _params;
 
   TechnicianStatisticsCountryUsecases({required this.repository});
 
@@ -18,12 +19,12 @@ class TechnicianStatisticsCountryUsecases
       throw Exception('Params not set');
     }
     List<TechnicianStatisticsCountryEntity> data =
-        await repository.getCountryStatistics(_params!);
+        await repository.getCountryStatistics(_params!.date);
     return data;
   }
 
   @override
-  void setParams(String params) {
+  void setParams(TechnicianStatisticsParams params) {
     _params = params;
   }
 }

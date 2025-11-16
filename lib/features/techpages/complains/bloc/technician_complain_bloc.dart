@@ -19,6 +19,7 @@ class TechnicianComplainBloc
     on<OnInitializeTechnicianComplains>(_onInitializeTechnicianComplains);
     on<FetchTechnicianComplains>(_onFetchTechnicianComplains);
     on<TechnicianComplainSearchEvent>(_onTechnicianSearchComplains);
+    on<TechnicianComplainFilterEvent>(_onTechnicianFilterComplains);
   }
 
   Future<void> _onInitializeTechnicianComplains(
@@ -71,6 +72,38 @@ class TechnicianComplainBloc
       isLoading: true,
       hasError: false,
       search: keyword.isEmpty ? null : keyword,
+    ));
+
+    try {
+      final results = await _getTechnicianComplainsUseCase.exec();
+
+      emit(state.copyWith(
+        complains: results,
+        isLoading: false,
+        hasError: false,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        errorMessage: e.toString(),
+        isLoading: false,
+        hasError: true,
+      ));
+    }
+  }
+
+  Future<void> _onTechnicianFilterComplains(
+    TechnicianComplainFilterEvent event,
+    Emitter<TechnicianComplainState> emit,
+  ) async {
+    _getTechnicianComplainsUseCase.setFilters(
+      dateRequest: event.dateRequest,
+      responseStatus: event.responseStatus,
+    );
+    emit(state.copyWith(
+      isLoading: true,
+      hasError: false,
+      dateRequest: event.dateRequest,
+      responseStatus: event.responseStatus,
     ));
 
     try {

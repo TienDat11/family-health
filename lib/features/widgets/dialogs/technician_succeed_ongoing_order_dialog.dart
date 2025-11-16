@@ -51,7 +51,7 @@ class TechnicianSucceedOngoingOrderDialog extends BaseDialog {
                 Flexible(
                   child: UIOutlinedButton(
                     onPressed: () {
-                      context.router.popForced();
+                      context.router.push(const TechnicianHomeRoute());
                     },
                     style: AppButtonStyle.primaryOutlineButtonStyle,
                     isFullWidth: true,

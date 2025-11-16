@@ -46,6 +46,7 @@ class DatabaseHelper {
     await db.execute('''
     CREATE TABLE Cart (
       id TEXT PRIMARY KEY,
+      serviceId TEXT NOT NULL,
       title TEXT NOT NULL,
       thumbnail TEXT,
       usageTime INTEGER,
@@ -224,89 +225,196 @@ class DatabaseHelper {
     _databases.clear();
   }
 
+  Future<void> resetDatabase({required String userId}) async {
+    final dbPath = await getDatabasesPath();
+    final userKey = _sanitizeUserId(userId);
+    final dbFile = join(dbPath, 'cart_$userKey.db');
+    await databaseFactory.deleteDatabase(dbFile);
+    _databases.remove(userKey);
+  }
+
   Future<void> insertCart(CartEntity cart, {required String userId}) async {
     final db = await databaseForUser(userId);
     LogUtils.methodIn();
-    await db.insert(
-      'Cart',
-      {
-        'id': cart.id,
-        'title': cart.title,
-        'thumbnail': cart.thumbnail,
-        'usageTime': cart.usageTime,
-        'type': cart.type.value,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-
-    for (var surcharge in cart.surcharges) {
-      await db.insert(
-        'Surcharge',
+    await db.transaction((txn) async {
+      await txn.insert(
+        'Cart',
         {
-          'id': surcharge.id,
-          'cartId': cart.id,
-          'type': surcharge.type?.value,
-          'f': surcharge.from,
-          't': surcharge.to,
-          'price': surcharge.price,
+          'id': cart.id,
+          'serviceId': cart.serviceId,
+          'title': cart.title,
+          'thumbnail': cart.thumbnail,
+          'usageTime': cart.usageTime,
+          'type': cart.type.value,
         },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
-    }
-
-    for (var item in cart.items) {
-      await db.insert(
-        'CartItem',
-        {
-          'id': item.id,
-          'cartId': cart.id,
-          'thumbnail': item.thumbnail,
-          'title': item.title,
-          'price': item.price,
-          'discount': item.discount,
-          'numberUse': item.numberUse,
-          'giveMore': item.giveMore,
-          'isSelected': item.isSelected ? 1 : 0,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
+        conflictAlgorithm: ConflictAlgorithm.ignore,
       );
 
-      for (CartItemOptionEntity option in item.selectedOptions) {
-        await db.insert(
-          'CartItemOption',
+      for (var surcharge in cart.surcharges) {
+        await txn.insert(
+          'Surcharge',
           {
-            'id': option.id,
-            'uuid': option.uuid,
-            'itemId': item.id,
-            'title': option.title,
-            'price': option.price,
-            'discount': option.discount,
-            'numOfOption': option.numOfOption,
-            'date': option.date?.toIso8601String(),
-            'time': option.time,
-            'timeSurcharge': option.timeSurcharge,
-            'distanceSurcharge': option.distanceSurcharge,
-            'isSelected': option.isSelected ? 1 : 0,
+            'id': surcharge.id,
+            'cartId': cart.id,
+            'type': surcharge.type?.value,
+            'f': surcharge.from,
+            't': surcharge.to,
+            'price': surcharge.price,
           },
-          conflictAlgorithm: ConflictAlgorithm.replace,
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+
+      for (var item in cart.items) {
+        await txn.insert(
+          'CartItem',
+          {
+            'id': item.id,
+            'cartId': cart.id,
+            'thumbnail': item.thumbnail,
+            'title': item.title,
+            'price': item.price,
+            'discount': item.discount,
+            'numberUse': item.numberUse,
+            'giveMore': item.giveMore,
+            'isSelected': item.isSelected ? 1 : 0,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
         );
 
-        if (option.technicians != null && option.technicians!.isNotEmpty) {
-          for (final etd in option.technicians!) {
-            await db.insert(
-              'Technician',
-              {
-                'id': etd.id,
-                'optionUuid': option.uuid,
-                'name': etd.technician.name,
-                'thumbnail': etd.technician.thumbnail,
-              },
-              conflictAlgorithm: ConflictAlgorithm.replace,
-            );
+        for (CartItemOptionEntity option in item.selectedOptions) {
+          await txn.insert(
+            'CartItemOption',
+            {
+              'id': option.id,
+              'uuid': option.uuid,
+              'itemId': item.id,
+              'title': option.title,
+              'price': option.price,
+              'discount': option.discount,
+              'numOfOption': option.numOfOption,
+              'date': option.date?.toIso8601String(),
+              'time': option.time,
+              'timeSurcharge': option.timeSurcharge,
+              'distanceSurcharge': option.distanceSurcharge,
+              'isSelected': option.isSelected ? 1 : 0,
+            },
+            conflictAlgorithm: ConflictAlgorithm.ignore,
+          );
+
+          if (option.technicians != null && option.technicians!.isNotEmpty) {
+            for (final etd in option.technicians!) {
+              await txn.insert(
+                'Technician',
+                {
+                  'id': etd.technician.id,
+                  'optionUuid': option.uuid,
+                  'name': etd.technician.name,
+                  'thumbnail': etd.technician.thumbnail,
+                },
+                conflictAlgorithm: ConflictAlgorithm.ignore,
+              );
+            }
           }
         }
       }
-    }
+    });
+  }
+
+  Future<void> updateCart(CartEntity cart, {required String userId}) async {
+    final db = await databaseForUser(userId);
+    LogUtils.methodIn();
+    await db.transaction((txn) async {
+      await txn.update(
+        'Cart',
+        {
+          'title': cart.title,
+          'thumbnail': cart.thumbnail,
+          'usageTime': cart.usageTime,
+          'type': cart.type.value,
+        },
+        where: 'id = ?',
+        whereArgs: [cart.id],
+      );
+
+      await txn.delete('Surcharge', where: 'cartId = ?', whereArgs: [cart.id]);
+      for (var surcharge in cart.surcharges) {
+        await txn.insert(
+          'Surcharge',
+          {
+            'id': surcharge.id,
+            'cartId': cart.id,
+            'type': surcharge.type?.value,
+            'f': surcharge.from,
+            't': surcharge.to,
+            'price': surcharge.price,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+
+      await txn.delete(
+        'CartItemOption',
+        where: 'itemId IN (SELECT id FROM CartItem WHERE cartId = ?)',
+        whereArgs: [cart.id],
+      );
+      await txn.delete('Technician', where: 'optionUuid IN (SELECT uuid FROM CartItemOption WHERE itemId IN (SELECT id FROM CartItem WHERE cartId = ?))', whereArgs: [cart.id]);
+      await txn.delete('CartItem', where: 'cartId = ?', whereArgs: [cart.id]);
+
+      for (var item in cart.items) {
+        await txn.insert(
+          'CartItem',
+          {
+            'id': item.id,
+            'cartId': cart.id,
+            'thumbnail': item.thumbnail,
+            'title': item.title,
+            'price': item.price,
+            'discount': item.discount,
+            'numberUse': item.numberUse,
+            'giveMore': item.giveMore,
+            'isSelected': item.isSelected ? 1 : 0,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+
+        for (CartItemOptionEntity option in item.selectedOptions) {
+          await txn.insert(
+            'CartItemOption',
+            {
+              'id': option.id,
+              'uuid': option.uuid,
+              'itemId': item.id,
+              'title': option.title,
+              'price': option.price,
+              'discount': option.discount,
+              'numOfOption': option.numOfOption,
+              'date': option.date?.toIso8601String(),
+              'time': option.time,
+              'timeSurcharge': option.timeSurcharge,
+              'distanceSurcharge': option.distanceSurcharge,
+              'isSelected': option.isSelected ? 1 : 0,
+            },
+            conflictAlgorithm: ConflictAlgorithm.ignore,
+          );
+
+          if (option.technicians != null && option.technicians!.isNotEmpty) {
+            for (final etd in option.technicians!) {
+              await txn.insert(
+                'Technician',
+                {
+                  'id': etd.technician.id,
+                  'optionUuid': option.uuid,
+                  'name': etd.technician.name,
+                  'thumbnail': etd.technician.thumbnail,
+                },
+                conflictAlgorithm: ConflictAlgorithm.ignore,
+              );
+            }
+          }
+        }
+      }
+    });
   }
 
   Future<void> deleteCart(String cartId, {required String userId}) async {
@@ -399,6 +507,7 @@ class DatabaseHelper {
     for (var cartMap in cartMaps) {
       final cart = CartEntity(
         id: cartMap['id'] as String,
+        serviceId: cartMap['serviceId'] as String,
         title: cartMap['title'] as String,
         thumbnail: cartMap['thumbnail'] as String?,
         usageTime: cartMap['usageTime'] as int,

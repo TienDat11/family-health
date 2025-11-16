@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:glasses/data/models/user_model.dart';
+import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -27,7 +28,7 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
       (b) => b.state.isInitialLoading,
     );
 
-    String _genderVi(String? gender) {
+    String genderVi(String? gender) {
       final g = (gender ?? '').toLowerCase();
       if (g == 'male') return 'Nam';
       if (g == 'female') return 'Nữ';
@@ -63,10 +64,15 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
       (b) => b.state.client,
     );
 
+    final address = context.select<TechnicianOrderDetailBloc, AddressEntity?>(
+      (b) => b.state.entity?.address,
+    );
     final entity =
         context.select<TechnicianOrderDetailBloc, TechnicianOrderEntity?>(
       (b) => b.state.technicianOrder,
     );
+
+    String addressText = [address?.street, address?.province, address?.district, address?.ward].where((e) => e?.isNotEmpty == true).join(', ');
 
     if (client == null) {
       return const SizedBox.shrink();
@@ -102,7 +108,7 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
           ),
           SizedBox(height: UISizes.square.r12),
           UIText(
-            title: (client.fullName ?? '').toUpperCase(),
+            title: (address?.name ?? '').toUpperCase(),
             titleColor: UIColors.text,
             fontWeight: FontWeight.w600,
             titleSize: UISizes.font.sp14,
@@ -110,7 +116,7 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
           SizedBox(height: UISizes.square.r8),
           UIText(
             title:
-                'Khách ${_genderVi(client.gender)}, ${client.nationality ?? ''}',
+                'Khách ${genderVi(client.gender)}, ${client.nationality ?? ''}',
             titleColor: UIColors.text,
             fontWeight: FontWeight.w400,
             titleSize: UISizes.font.sp14,
@@ -122,10 +128,10 @@ class TechnicianOrderClientInformationWidget extends StatelessWidget {
             fontWeight: FontWeight.w400,
             titleSize: UISizes.font.sp14,
           ),
-          if (!client.address.isNullOrEmpty) ...[
+          if (addressText.isNotEmpty) ...[
             SizedBox(height: UISizes.square.r8),
             UIText(
-              title: client.address ?? "",
+              title: addressText,
               titleColor: UIColors.text,
               fontWeight: FontWeight.w400,
               titleSize: UISizes.font.sp14,
