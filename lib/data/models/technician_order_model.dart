@@ -28,8 +28,8 @@ class TechnicianOrderModel with _$TechnicianOrderModel {
     @JsonKey(name: "orderServiceTypeId") required String? orderServiceTypeId,
     @JsonKey(name: "orderId") required OrderModel order,
     @JsonKey(name: "technicianStatus") required String technicianStatus,
-    @JsonKey(name: "technicianAmount") required int technicianAmount,
-    @JsonKey(name: "serviceAmount") required int serviceAmount,
+    @JsonKey(name: "technicianAmount") int? technicianAmount,
+    @JsonKey(name: "serviceAmount") int? serviceAmount,
     @JsonKey(name: "schedule") required DateTime schedule,
     @JsonKey(name: "serveTime") required String serveTime,
     @JsonKey(name: "technicianId") required TechnicianModel technician,
@@ -49,7 +49,9 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
     if (order.orderMonthCombos != null && order.orderMonthCombos!.isNotEmpty) {
       final OrderMonthComboModel comboModel = order.orderMonthCombos!.first;
       final OrderComboPackageModel? comboPackageModel =
-          comboModel.orderComboPackages.firstOrNull;
+          comboModel.orderComboPackages.isNotEmpty
+              ? comboModel.orderComboPackages.first
+              : null;
 
       return TechnicianOrderEntity.combo(
         id: id,
@@ -62,11 +64,11 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         isPayment: isPayment ?? false,
         isApprovalPayment: isApprovalPayment ?? false,
         status: OrderStatus.ordered,
-        orderDate: order.date ?? DateTime.now(),
+        orderDate: DateTime.tryParse(order.date ?? '') ?? DateTime.now(),
         schedule: schedule,
         serveTime: serveTime,
-        technicianAmount: technicianAmount,
-        serviceAmount: order.totalMoney - (order.depositMoney ?? 0),
+        technicianAmount: technicianAmount ?? 0,
+        serviceAmount: (order.totalMoney ?? 0) - (order.depositMoney ?? 0),
         client: (order.client?.model != null)
             ? order.client?.model!.toEntity()
             : null,
@@ -85,14 +87,14 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         transactionCode: transactionCode,
         title: orderPackage?.package?.name ?? Constants.kEmpty,
         status: OrderStatus.fromValue(technicianStatus),
-        orderDate: order.date ?? DateTime.now(),
+        orderDate: DateTime.tryParse(order.date ?? '') ?? DateTime.now(),
         schedule: schedule,
         serveTime: serveTime,
         isCashPayment: isCashPayment ?? false,
         isPayment: isPayment ?? false,
         isApprovalPayment: isApprovalPayment ?? false,
-        technicianAmount: technicianAmount,
-        serviceAmount: order.totalMoney - (order.depositMoney ?? 0),
+        technicianAmount: technicianAmount ?? 0,
+        serviceAmount: (order.totalMoney ?? 0) - (order.depositMoney ?? 0),
         client: (order.client?.model != null)
             ? order.client?.model!.toEntity()
             : null,
@@ -124,7 +126,6 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
       );
     }
 
-    // error order
     return TechnicianOrderEntity.package(
       id: Constants.kEmpty,
       orderId: Constants.kEmpty,

@@ -18,12 +18,18 @@ class PackageServiceOptionEntity extends CartItemOptionEntity {
 class PackageServiceEntity extends CartItemEntity {
   List<PackageServiceOptionEntity> options;
   final String? packageId;
+  final double? averageStar;
+  final int? numberUsed;
+  final bool? isActivate;
   PackageServiceEntity({
     required super.id,
     super.thumbnail,
     required super.title,
     this.options = const [],
     this.packageId,
+    this.averageStar = 0,
+    this.numberUsed = 0,
+    this.isActivate = false,
   });
 }
 

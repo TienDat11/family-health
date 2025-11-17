@@ -1,3 +1,4 @@
+// lib/data/models/order_package_model.dart
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/order_service_model.dart';
 import 'package:glasses/data/models/package_model.dart';
@@ -13,7 +14,7 @@ class OrderPackageModel with _$OrderPackageModel {
     @JsonKey(name: 'orderId') required String orderId,
     @JsonKey(name: 'packageId') required PackageModel? package,
     @JsonKey(name: 'isNumberLucky') required bool? isNumberLucky,
-    @JsonKey(name: 'voucherId') required VoucherModel? voucher,
+    @JsonKey(name: 'voucherId') VoucherModel? voucher,
     @JsonKey(name: 'listOrderService')
     required List<OrderServiceModel>? orderServices,
   }) = _OrderPackageModel;

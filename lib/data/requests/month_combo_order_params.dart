@@ -61,11 +61,15 @@ class MonthComboOrderParams {
 class MonthComboEntryParams {
   final String monthComboId;
   final String? voucherId;
+  final String serviceId;
+  final String serviceTypeId;
   final List<MonthComboPackageItemParams> listOrderComboPackage;
 
   MonthComboEntryParams({
     required this.monthComboId,
     this.voucherId,
+    required this.serviceId,
+    required this.serviceTypeId,
     required this.listOrderComboPackage,
   });
 
@@ -73,6 +77,8 @@ class MonthComboEntryParams {
     return _cleanMap({
       'monthComboId': monthComboId,
       'voucherId': voucherId,
+      "serviceId": serviceId,
+      "serviceTypeId": serviceTypeId,
       'listOrderComboPackage':
       listOrderComboPackage.map((e) => e.toJson()).toList(),
     });

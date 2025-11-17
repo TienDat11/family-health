@@ -1,4 +1,4 @@
-// combo_model.dart
+// lib/data/models/combo_model.dart
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/datasources/remote/remote_config.dart';
 import 'package:glasses/data/models/combo_package_model.dart';
@@ -23,9 +23,14 @@ class ComboModel with _$ComboModel {
     @JsonKey(name: 'numberUse') required int? numberUse,
     @JsonKey(name: 'usageTime') required int? usageTime,
     @JsonKey(name: 'percent') required int? percent,
+    @JsonKey(name: 'pointChangeVoucher') int? pointChangeVoucher,
     @JsonKey(name: 'isActivate') required bool? isActivate,
     @JsonKey(name: 'area') required String? area,
     @JsonKey(name: 'description') required String? description,
+    @JsonKey(name: 'maxPrice') int? maxPrice,
+    @JsonKey(name: 'averageStar') double? averageStar,
+    @JsonKey(name: 'countRating') int? countRating,
+    @JsonKey(name: 'numberPurchased') int? numberPurchased,
     @JsonKey(name: 'createdAt') required String? createdAt,
     @JsonKey(name: 'updatedAt') required String? updatedAt,
     @JsonKey(name: 'image') required String? image,
@@ -50,12 +55,13 @@ extension ComboModelExtension on ComboModel {
       id: id,
       thumbnail: _getImageUrl(image),
       title: name,
-      price: "0",
+      price: (maxPrice ?? 0).toString(),
       numOfUsed: numberUse ?? 0,
       numOfMinutes: usageTime ?? 0,
       packages: (listComboPackage ?? []).map((e) => e.toEntity()).toList()
         ..sort((a, b) => a.title.compareTo(b.title)),
-      rating: 0,
+      rating: averageStar ?? 0.0,
+      countRating: countRating ?? 0,
     );
   }
 
@@ -68,6 +74,8 @@ extension ComboModelExtension on ComboModel {
         ? serviceEntity!.packages
         : rootServices;
 
+    final allRatings = package?.packageModel?.listRating ?? listRating ?? [];
+
     return ComboEntity(
       id: id,
       thumbnail: _getImageUrl(image),
@@ -75,12 +83,15 @@ extension ComboModelExtension on ComboModel {
       description: description ?? Constants.kEmpty,
       numOfUsed: numberUse ?? 0,
       usageTime: usageTime ?? 0,
-      rating: 0,
+      rating: averageStar ?? 0.0,
+      countRating: countRating ?? 0,
       packages: (listComboPackage ?? []).map((e) => e.toEntity()).toList()
         ..sort((a, b) => a.title.compareTo(b.title)),
       service: serviceEntity,
-      listRatings: (listRating ?? []).map((r) => r.toEntity()).toList(),
+      surcharges: serviceEntity?.surcharges ?? [],
+      listRatings: (allRatings).map((r) => r.toEntity()).toList(),
       comboServices: comboServices,
+      rawPackageId: package?.packageId,
     );
   }
 }

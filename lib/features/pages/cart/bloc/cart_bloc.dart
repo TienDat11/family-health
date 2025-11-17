@@ -86,7 +86,7 @@ class CartBloc extends BaseBloc<CartEvent, CartState> {
         }
       }
     }
-    entities.sort((a, b) => b.id.compareTo(a.id)); // Sort by id descending, newer first
+    entities.sort((a, b) => b.id.compareTo(a.id));
     emit(state.copyWith(entities: entities, isPayEnabled: _checkPayEnabled(entities)));
     LogUtils.methodOut();
   }

@@ -14,7 +14,7 @@ enum CartType {
 
 class CartEntity {
   final String id;
-  final String serviceId; // Original service id
+  final String serviceId;
   final String title;
   final String? thumbnail;
   final CartType type;
@@ -22,6 +22,7 @@ class CartEntity {
   List<SurchargeEntity> surcharges;
   final int usageTime;
   final String? orderMonthComboId;
+  final String? comboPackageId;
   final Map<String, int>? comboOptionMaxById;
 
   CartEntity({
@@ -34,8 +35,37 @@ class CartEntity {
     this.surcharges = const [],
     this.usageTime = 0,
     this.orderMonthComboId,
+    this.comboPackageId,
     this.comboOptionMaxById,
   });
+
+  CartEntity copyWith({
+    String? id,
+    String? serviceId,
+    String? title,
+    String? thumbnail,
+    CartType? type,
+    int? usageTime,
+    List<SurchargeEntity>? surcharges,
+    String? orderMonthComboId,
+    String? comboPackageId,
+    Map<String, int>? comboOptionMaxById,
+    List<CartItemEntity>? items,
+  }) {
+    return CartEntity(
+      id: id ?? this.id,
+      serviceId: serviceId ?? this.serviceId,
+      title: title ?? this.title,
+      thumbnail: thumbnail ?? this.thumbnail,
+      type: type ?? this.type,
+      usageTime: usageTime ?? this.usageTime,
+      surcharges: surcharges ?? this.surcharges,
+      orderMonthComboId: orderMonthComboId ?? this.orderMonthComboId,
+      comboPackageId: comboPackageId ?? this.comboPackageId,
+      comboOptionMaxById: comboOptionMaxById ?? this.comboOptionMaxById,
+      items: items ?? this.items,
+    );
+  }
 
   @override
   String toString() {
@@ -83,7 +113,7 @@ class CartItemEntity {
   int numberUse;
   int giveMore;
   bool isSelected;
-
+  int percent;
   CartItemEntity({
     required this.id,
     this.thumbnail,
@@ -94,6 +124,7 @@ class CartItemEntity {
     this.numberUse = 0,
     this.giveMore = 0,
     this.isSelected = false,
+    this.percent = 0,
   });
 
   @override
@@ -106,7 +137,8 @@ class CartItemOptionEntity {
   final String title;
   final int price;
   final int discount;
-  final String? serviceId; // <- optional, used for payload
+  final String? serviceId;
+  final int? percent;
   int numOfOption;
   DateTime? date;
   String? time;
@@ -127,6 +159,7 @@ class CartItemOptionEntity {
     required this.title,
     required this.price,
     required this.discount,
+    this.percent = 0,
     this.serviceId,
     this.isSelected = false,
     this.numOfOption = 0,
@@ -154,6 +187,7 @@ class CartItemOptionEntity {
       technicians: technicians == null
           ? null
           : List<ExpertiseTechnicianDistanceEntity>.from(technicians!),
+      percent: percent,
     );
   }
 
@@ -251,7 +285,40 @@ extension CartItemOptionEntityLogExt on CartItemOptionEntity {
   }
 }
 
-CartEntity cartFromCombo(ComboEntity combo, PackageComboEntity selected) {
+// CartEntity cartFromCombo(ComboEntity combo, PackageComboEntity selected) {
+//   return CartEntity(
+//     id: combo.id,
+//     serviceId: combo.id,
+//     title: combo.title,
+//     thumbnail: combo.thumbnail,
+//     type: CartType.combo,
+//     usageTime: combo.usageTime,
+//     items: [
+//       CartItemEntity(
+//         id: selected.id,
+//         thumbnail: selected.thumbnail,
+//         title: selected.title,
+//         selectedOptions: const [],
+//         price: selected.price,
+//         discount: selected.discount,
+//         numberUse: selected.numberUse,
+//         giveMore: selected.giveMore,
+//         isSelected: true,
+//       ),
+//     ],
+//   );
+// }
+
+CartEntity cartFromCombo(
+    ComboEntity combo, PackageComboEntity selectedPackage) {
+  final service = selectedPackage.service;
+  final option = selectedPackage.serviceOption;
+
+  if (service == null || option == null) {
+    throw Exception(
+        "Lỗi nghiêm trọng: Combo package ${selectedPackage.id} không chứa service hoặc service type data.");
+  }
+
   return CartEntity(
     id: combo.id,
     serviceId: combo.id,
@@ -259,18 +326,21 @@ CartEntity cartFromCombo(ComboEntity combo, PackageComboEntity selected) {
     thumbnail: combo.thumbnail,
     type: CartType.combo,
     usageTime: combo.usageTime,
+    surcharges: combo.surcharges,
     items: [
-      CartItemEntity(
-        id: selected.id,
-        thumbnail: selected.thumbnail,
-        title: selected.title,
-        selectedOptions: const [],
-        price: selected.price,
-        discount: selected.discount,
-        numberUse: selected.numberUse,
-        giveMore: selected.giveMore,
+      PackageComboEntity(
+        id: selectedPackage.id,
+        title: selectedPackage.title,
+        thumbnail: service.thumbnail,
+        price: selectedPackage.price,
+        discount: selectedPackage.discount,
+        numberUse: selectedPackage.numberUse,
+        giveMore: selectedPackage.giveMore,
         isSelected: true,
-      ),
+        service: service,
+        serviceOption: option,
+      )
     ],
+    orderMonthComboId: combo.id,
   );
 }

@@ -206,6 +206,15 @@ class ChooseComboPackageDialog extends BaseDialog {
     PackageComboEntity? selectedPackage,
   }) {
     final isSelected = selectedPackage?.id == entity.id;
+
+    final service = entity.service;
+    final option = entity.serviceOption;
+
+    final String serviceName = service?.title ?? entity.title;
+    final String optionName = option?.title ?? '';
+
+    final String fullTitle = '$serviceName x ${optionName.withMinutesSuffix()}';
+
     return GestureDetector(
       onTap: () => bloc.add(SelectedPackageEvent(entity: entity)),
       child: Container(
@@ -234,7 +243,7 @@ class ChooseComboPackageDialog extends BaseDialog {
                     child: Align(
                       alignment: Alignment.topLeft,
                       child: UIText(
-                        title: entity.title,
+                        title: fullTitle,
                         titleSize: UISizes.font.sp16,
                         titleColor: UIColors.primary,
                         fontWeight: FontWeight.w600,
@@ -367,8 +376,15 @@ class ChooseComboPackageDialog extends BaseDialog {
 
     double titleMaxHeight = 0;
     for (final p in packages) {
+      final service = p.service;
+      final option = p.serviceOption;
+      final String serviceName = service?.title ?? p.title;
+      final String optionName = option?.title ?? '';
+      final String fullTitle =
+          '$serviceName x ${optionName.withMinutesSuffix()}';
+
       final h = _measureTextHeight(
-          p.title, titleStyle, textScale, titleMaxWidthClamped);
+          fullTitle, titleStyle, textScale, titleMaxWidthClamped);
       if (h > titleMaxHeight) titleMaxHeight = h;
     }
 

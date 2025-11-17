@@ -10,6 +10,7 @@ import 'package:glasses/data/requests/order_params.dart';
 import 'package:glasses/data/responses/month_combo_order_response.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/entities/combo_entity.dart';
 import 'package:glasses/domain/entities/order_created_entity.dart';
 import 'package:glasses/domain/entities/payment_details_confirm_entity.dart';
 import 'package:glasses/domain/entities/service_entity.dart';
@@ -118,6 +119,18 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     final entries = <MonthComboEntryParams>[];
     for (final cart
         in state.cartEntities.where((e) => e.type == CartType.combo)) {
+      final firstItem = cart.items.firstOrNull;
+      final PackageComboEntity? firstPackage =
+          firstItem is PackageComboEntity ? firstItem : null;
+
+      final String? serviceId = firstPackage?.service?.id;
+      final String? serviceTypeId = firstPackage?.serviceOption?.id;
+
+      if (serviceId == null || serviceTypeId == null) {
+        LogUtils.e(
+            "Invalid Combo Cart ${cart.id}: Missing serviceId or serviceTypeId on PackageComboEntity");
+        continue;
+      }
       final pkgs = cart.items.map((it) {
         return MonthComboPackageItemParams(comboPackageId: it.id);
       }).toList();
@@ -127,16 +140,19 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
           monthComboId: monthId,
           voucherId: cartVouchers[cart.id]?.id,
           listOrderComboPackage: pkgs,
+          serviceId: serviceId,
+          serviceTypeId: serviceTypeId,
         ),
       );
     }
     return MonthComboOrderParams(
       clientId: clientId,
       addressId: addressId,
-      userBankId: null,
-      isCashPayment: false,
+      userBankId: null, // Hoặc state.paymentMethod?.bankId nếu có
+      isCashPayment: state.paymentMethod == PaymentMethod.cash, // Sửa lại
       note: note,
       listOrderMonthCombo: entries,
+      onWeb: kIsWeb, // Thêm onWeb
     );
   }
 
@@ -163,7 +179,14 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
             return await fetchPackageItem.exec();
           } catch (error) {
             LogUtils.e('Failed to fetch package ${e.serviceId}: $error');
-            return ServiceEntity(id: e.serviceId, title: '', description: '', price: '0', numOfUsed: 0, rating: 0.0, listVouchers: []); // Fallback
+            return ServiceEntity(
+                id: e.serviceId,
+                title: '',
+                description: '',
+                price: '0',
+                numOfUsed: 0,
+                rating: 0.0,
+                listVouchers: []); // Fallback
           }
         }),
       ]);
@@ -430,7 +453,6 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         final List<OrderServiceParams> orderServices = [];
 
         if (cartEntity.type == CartType.package) {
-          // Gom theo serviceId thực từ option
           for (final item in cartEntity.items) {
             final Map<String, List<OrderServiceTypeParams>> byServiceId = {};
 
@@ -446,7 +468,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
 
               for (final tech in selectedTechs) {
                 final techId = _techId(tech);
-                if (techId.isEmpty) continue; // bỏ phần tử rỗng
+                if (techId.isEmpty) continue;
                 final isNow = _optionIsBookingNow(option);
                 listOrderTechnicians.add(
                   OrderServiceTechnicianParams(
@@ -460,9 +482,15 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
                 );
               }
 
+              final String? comboPkgId =
+                  (cartEntity.orderMonthComboId != null &&
+                          cartEntity.orderMonthComboId!.isNotEmpty)
+                      ? cartEntity.comboPackageId
+                      : null;
+
               final st = OrderServiceTypeParams(
                 serviceTypeId: option.id,
-                comboPackageId: null,
+                comboPackageId: comboPkgId,
                 quantity: option.numOfOption,
                 isAddSurcharge: false,
                 listOrderTechnician: listOrderTechnicians,
@@ -483,18 +511,19 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
             }
           }
 
-           final isNumberLucky =
-               (cartVouchers[cartEntity.serviceId]?.type == 'voucherSoMayMan');
+          final isNumberLucky =
+              (cartVouchers[cartEntity.serviceId]?.type == 'voucherSoMayMan');
 
-           orderPackages.add(
-             OrderPackageParams(
-               packageId: cartEntity.serviceId,
-               voucherId: isNumberLucky ? null : cartVouchers[cartEntity.serviceId]?.id,
-               orderMonthComboId: cartEntity.orderMonthComboId,
-               isNumberLucky: isNumberLucky,
-               orderServices: orderServices,
-             ),
-           );
+          orderPackages.add(
+            OrderPackageParams(
+              packageId: cartEntity.id,
+              voucherId:
+                  isNumberLucky ? null : cartVouchers[cartEntity.serviceId]?.id,
+              orderMonthComboId: cartEntity.orderMonthComboId,
+              isNumberLucky: isNumberLucky,
+              orderServices: orderServices,
+            ),
+          );
         } else if (cartEntity.type == CartType.combo) {
           final List<OrderComboPackageParams> orderComboPackages = [];
           for (final item in cartEntity.items) {
@@ -545,7 +574,6 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
                 }).toList()}");
       }
 
-      // (Optional) Log service mapping
       for (final p in orderPackages) {
         for (final s in p.orderServices) {
           LogUtils.d(
