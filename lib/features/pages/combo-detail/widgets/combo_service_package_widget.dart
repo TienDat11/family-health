@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/features/pages/combo-detail/bloc/combo_detail_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -8,6 +9,7 @@ import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/images/border_image.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 import 'package:glasses/features/widgets/skeletons/loading_skeleton.dart';
+import 'package:glasses/shared/utils/log_utils.dart';
 
 class ComboServicePackageWidget extends StatelessWidget {
   const ComboServicePackageWidget({
@@ -53,7 +55,6 @@ class ComboServicePackageWidget extends StatelessWidget {
           return SizedBox(height: UISizes.height.h8);
         },
         itemBuilder: (_, idx) {
-          // last row item
           if (idx % 2 == 1) {
             return LoadingSkeleton(
               height: UISizes.height.h204,
@@ -61,8 +62,6 @@ class ComboServicePackageWidget extends StatelessWidget {
               borderRadius: UISizes.square.r12,
             );
           }
-
-          // row item
           return Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +97,9 @@ class ComboServicePackageWidget extends StatelessWidget {
       (b) => b.state.selectedPackage,
     );
 
-    if (entity == null || entity.packages.isEmpty) {
+    final List<PackageComboEntity> packages = entity?.packages ?? [];
+
+    if (entity == null || packages.isEmpty) {
       return Container(
         padding: EdgeInsets.symmetric(vertical: UISizes.height.h56),
         alignment: Alignment.center,
@@ -110,7 +111,7 @@ class ComboServicePackageWidget extends StatelessWidget {
       );
     }
 
-    if (entity.packages.isNotEmpty) {
+    if (packages.isNotEmpty) {
       return ListView.separated(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -119,10 +120,9 @@ class ComboServicePackageWidget extends StatelessWidget {
           return SizedBox(height: UISizes.height.h8);
         },
         itemBuilder: (_, idx) {
-          final firstEntity = entity.packages.elementAt(idx * 2);
+          final firstEntity = packages.elementAt(idx * 2);
 
-          // last row item
-          if ((idx * 2 + 1) == entity.packages.length) {
+          if ((idx * 2 + 1) == packages.length) {
             return ComboPackageItem(
               package: firstEntity,
               selectedPackage: selectedPackage,
@@ -130,8 +130,7 @@ class ComboServicePackageWidget extends StatelessWidget {
             );
           }
 
-          final secondEntity = entity.packages.elementAt(idx * 2 + 1);
-          // row item
+          final secondEntity = packages.elementAt(idx * 2 + 1);
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -153,7 +152,7 @@ class ComboServicePackageWidget extends StatelessWidget {
             ],
           );
         },
-        itemCount: entity.packages.length ~/ 2 + (entity.packages.length % 2),
+        itemCount: packages.length ~/ 2 + (packages.length % 2),
       );
     }
 
@@ -182,6 +181,10 @@ class ComboPackageItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final service = package.service;
+    final title = service?.title ?? package.title;
+    final thumbnail = service?.thumbnail ?? package.thumbnail;
+
     return GestureDetector(
       onTap: () {
         onSelected?.call(package);
@@ -207,14 +210,14 @@ class ComboPackageItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             BorderImage.network(
-              url: package.thumbnail,
+              url: thumbnail,
               borderRadius: UISizes.square.r8,
               heightImage: UISizes.square.r154,
               widthImage: double.infinity,
             ),
             SizedBox(height: UISizes.height.h12),
             UIText(
-              title: package.title.toUpperCase(),
+              title: title.toUpperCase(),
               titleColor: UIColors.text,
               fontWeight: FontWeight.w600,
               titleSize: UISizes.font.sp14,

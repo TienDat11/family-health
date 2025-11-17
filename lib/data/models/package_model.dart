@@ -97,8 +97,8 @@ extension PackageModelExtension on PackageModel {
     int minPrice = double.maxFinite.toInt();
     services?.forEach((service) {
       service.listServiceType?.forEach((type) {
-        if (type.price < minPrice) {
-          minPrice = type.price;
+        if ((type.price ?? 0) < minPrice) {
+          minPrice = type.price ?? 0;
         }
       });
     });

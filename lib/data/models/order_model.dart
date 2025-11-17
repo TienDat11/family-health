@@ -30,28 +30,39 @@ part 'order_model.freezed.dart';
 part 'order_model.g.dart';
 
 @freezed
+class OrderDetailInfoModel with _$OrderDetailInfoModel {
+  const factory OrderDetailInfoModel({
+    @JsonKey(name: 'activateTime') String? activateTime,
+    @JsonKey(name: 'orderSuccessTime') String? orderSuccessTime,
+  }) = _OrderDetailInfoModel;
+
+  factory OrderDetailInfoModel.fromJson(Map<String, dynamic> json) =>
+      _$OrderDetailInfoModelFromJson(json);
+}
+
+@freezed
 class OrderModel with _$OrderModel {
   const factory OrderModel({
     @JsonKey(name: '_id') required String id,
     @JsonKey(name: 'code') required String code,
-    required DateTime? date,
-    required String? bonusCode,
-    required String? dateBonus,
-    required int? numberTurnPrize,
-    @JsonKey(name: 'clientId') required UserModelOrId? client,
+    String? date,
+    String? bonusCode,
+    String? dateBonus,
+    int? numberTurnPrize,
+    @JsonKey(name: 'clientId') UserModelOrId? client,
     @JsonKey(name: 'addressId') AddressModelOrId? address,
     @JsonKey(name: 'technicianIds') List<String>? technicians,
     required bool isCashPayment,
     required bool isPayment,
-    required bool? isApprovalPayment,
-    required String? note,
-    required String? orderStatus,
-    required String? typeNewOld,
-    required int totalMoney,
-    required int? depositMoney,
-    required int technicianAmount,
-    required DateTime? createdAt,
-    required DateTime? updatedAt,
+    bool? isApprovalPayment,
+    String? note,
+    String? orderStatus,
+    String? typeNewOld,
+    int? totalMoney,
+    int? depositMoney,
+    num? technicianAmount,
+    String? createdAt,
+    String? updatedAt,
     @JsonKey(name: 'listOrderMonthCombo')
     List<OrderMonthComboModel>? orderMonthCombos,
     @JsonKey(name: 'luckyNumberIds')
@@ -64,11 +75,23 @@ class OrderModel with _$OrderModel {
     List<OrderComboPackageModel>? orderComboPackages,
     @JsonKey(name: 'listJourneyOrder')
     List<JourneyOrderModel>? listJourneyOrder,
-    DateTime? expireDate,
+    String? expireDate,
     int? numberUsage,
     int? giveMore,
     int? numberUsageRemaining,
     int? usageTime,
+    String? clientPhone,
+    @JsonKey(name: 'serviceId') ServiceModel? service,
+    @JsonKey(name: 'serviceTypeId') ServiceOptionModel? serviceType,
+    int? servicePrice,
+    bool? userConfirmPayment,
+    String? paymentContent,
+    int? promotionAmount,
+    int? countService,
+    String? typeOrder,
+    List<String>? listItemSearch,
+    OrderDetailInfoModel? detail,
+    List<dynamic>? histories,
   }) = _OrderModel;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) =>
@@ -129,7 +152,9 @@ extension OrderModelExtension on OrderModel {
     if (orderMonthCombos != null && orderMonthCombos!.isNotEmpty) {
       final OrderMonthComboModel comboModel = orderMonthCombos!.first;
       final OrderComboPackageModel? firstComboPackage =
-          comboModel.orderComboPackages.firstOrNull;
+          comboModel.orderComboPackages.isNotEmpty
+              ? comboModel.orderComboPackages.first
+              : null;
 
       return OrderEntity.comboV1(
         id: id,
@@ -138,10 +163,10 @@ extension OrderModelExtension on OrderModel {
         isPayment: isPayment,
         isCashPayment: isCashPayment,
         status: parsedEnum ?? OrderStatus.all,
-        total: totalMoney,
+        total: totalMoney ?? 0,
         deposit: depositMoney,
-        technicianAmount: technicianAmount,
-        orderDate: date ?? DateTime.now(),
+        technicianAmount: (technicianAmount ?? 0).toInt(),
+        orderDate: DateTime.tryParse(date ?? '') ?? DateTime.now(),
         address: address?.model?.toEntity(),
         luckyNumbers: (luckyNumbers ?? [])
             .map((e) => e.model?.toEntityOrNull())
@@ -160,7 +185,8 @@ extension OrderModelExtension on OrderModel {
         statusRaw: parsedEnum == null ? rawActivation : null,
         payment: pay,
         journeyOrders: (listJourneyOrder ?? const [])
-            .map((j) => JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
+            .map((j) =>
+                JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
             .toList(),
       );
     }
@@ -174,17 +200,23 @@ extension OrderModelExtension on OrderModel {
         (orderComboPackages != null && orderComboPackages!.isNotEmpty);
 
     if (hasV2Signals) {
+      // SỬA: Lấy lại title từ monthCombo (là ComboModel)
+      final title = monthCombo?.name ??
+          (service?.name.isNotEmpty ?? false
+              ? '${service!.name} - ${serviceType?.name ?? ''}'
+              : Constants.kEmpty);
+
       return OrderEntity.comboV2(
         id: id,
         orderCode: code,
-        title: monthCombo?.name ?? Constants.kEmpty,
+        title: title,
         isPayment: isPayment,
         isCashPayment: isCashPayment,
         status: parsedEnum ?? OrderStatus.all,
-        total: totalMoney,
+        total: totalMoney ?? 0,
         deposit: depositMoney,
-        technicianAmount: technicianAmount,
-        orderDate: date ?? DateTime.now(),
+        technicianAmount: (technicianAmount ?? 0).toInt(),
+        orderDate: DateTime.tryParse(date ?? '') ?? DateTime.now(),
         address: address?.model?.toEntity(),
         luckyNumbers: (luckyNumbers ?? [])
             .map((e) => e.model?.toEntityOrNull())
@@ -200,7 +232,7 @@ extension OrderModelExtension on OrderModel {
             .toList(),
         client: client?.model,
         technicianIds: _techIds,
-        expireDate: expireDate,
+        expireDate: DateTime.tryParse(expireDate ?? ''),
         numberUsage: numberUsage,
         giveMore: giveMore,
         numberUsageRemaining: numberUsageRemaining,
@@ -209,8 +241,12 @@ extension OrderModelExtension on OrderModel {
         statusRaw: parsedEnum == null ? rawActivation : null,
         payment: pay,
         journeyOrders: (listJourneyOrder ?? const [])
-            .map((j) => JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
+            .map((j) =>
+                JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
             .toList(),
+        service: service?.toEntity(),
+        serviceOption: serviceType?.toEntity(),
+        activateTime: detail?.activateTime,
       );
     }
 
@@ -223,12 +259,12 @@ extension OrderModelExtension on OrderModel {
         orderCode: code,
         title: orderPackageModel.package?.name ?? Constants.kEmpty,
         status: parsedPkg ?? OrderStatus.all,
-        orderDate: date ?? DateTime.now(),
+        orderDate: DateTime.tryParse(date ?? '') ?? DateTime.now(),
         isPayment: isPayment,
         isCashPayment: isCashPayment,
-        total: totalMoney,
+        total: totalMoney ?? 0,
         deposit: depositMoney,
-        technicianAmount: technicianAmount,
+        technicianAmount: (technicianAmount ?? 0).toInt(),
         address: address?.model?.toEntity(),
         luckyNumbers: (luckyNumbers ?? [])
             .map((e) => e.model?.toEntityOrNull())
@@ -246,7 +282,8 @@ extension OrderModelExtension on OrderModel {
                 serviceOption: e.serviceType?.toEntity(),
                 quantity: e.quantity,
                 schedule: (e.orderTechnicians ?? []).isNotEmpty
-                    ? e.orderTechnicians!.first.schedule
+                    ? DateTime.tryParse(
+                        e.orderTechnicians!.first.schedule?.toString() ?? '')
                     : null,
                 serveTime: (e.orderTechnicians ?? []).isNotEmpty
                     ? e.orderTechnicians!.first.serveTime
@@ -262,7 +299,8 @@ extension OrderModelExtension on OrderModel {
           );
         }).toList(),
         journeyOrders: (listJourneyOrder ?? const [])
-            .map((j) => JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
+            .map((j) =>
+                JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
             .toList(),
         client: client?.model,
         technicianIds: _techIds,
@@ -290,7 +328,8 @@ extension OrderModelExtension on OrderModel {
       statusRaw: parsedFallback == null ? orderStatus : null,
       payment: pay,
       journeyOrders: (listJourneyOrder ?? const [])
-          .map((j) => JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
+          .map((j) =>
+              JourneyOrderEntity(id: j.id, status: j.status, date: j.date))
           .toList(),
     );
   }
@@ -308,8 +347,10 @@ extension OrderModelExtension on OrderModel {
           final dynamic _priceRaw = t.serviceType?.price ?? 0;
           final dynamic _percentRaw = t.serviceType?.discount ?? 0;
           final dynamic _qtyRaw = t.quantity;
-          final int price = _priceRaw is int ? _priceRaw : (_priceRaw as num).toInt();
-          final int percent = _percentRaw is int ? _percentRaw : (_percentRaw as num).toInt();
+          final int price =
+              _priceRaw is int ? _priceRaw : (_priceRaw as num).toInt();
+          final int percent =
+              _percentRaw is int ? _percentRaw : (_percentRaw as num).toInt();
           final int qty = _qtyRaw is int ? _qtyRaw : (_qtyRaw as num).toInt();
           base += price * qty;
           itemDiscount += ((price * percent) ~/ 100) * qty;
@@ -317,13 +358,21 @@ extension OrderModelExtension on OrderModel {
       }
     }
 
-    if (base == 0) {
-      base = totalMoney;
+    if (base == 0 && serviceType != null) {
+      base = serviceType!.price ?? 0;
+      itemDiscount = serviceType!.discount ?? 0;
     }
 
-    final int surchargeTotal =
-    ((totalMoney - (base - itemDiscount)).clamp(0, totalMoney)).toInt();
+    if (base == 0) {
+      base = totalMoney ?? 0;
+    }
 
+    final int promotion = promotionAmount ?? 0;
+
+    final int surchargeTotal =
+        (((totalMoney ?? 0) - (base - itemDiscount - promotion))
+                .clamp(0, totalMoney ?? 0))
+            .toInt();
 
     final List<OrderSurchargeItemEntity> sur = surchargeTotal > 0
         ? [
@@ -337,12 +386,12 @@ extension OrderModelExtension on OrderModel {
 
     return OrderPaymentEntity(
       subtotal: base,
-      discount: itemDiscount,
+      discount: itemDiscount + promotion,
       voucherCode: voucherCode,
       surcharges: sur,
       shippingFee: null,
       onSiteFee: null,
-      total: totalMoney,
+      total: totalMoney ?? 0,
       paymentMethod: isCashPayment ? PaymentMethod.cash : null,
       transactionId: null,
       isCashPayment: isCashPayment,
@@ -350,5 +399,3 @@ extension OrderModelExtension on OrderModel {
     );
   }
 }
-
-

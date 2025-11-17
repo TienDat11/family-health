@@ -6,6 +6,7 @@ import 'package:glasses/domain/entities/lucky_number_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/domain/entities/order_payment_entity.dart';
 import 'package:glasses/domain/entities/order_technician_entity.dart';
+import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
@@ -45,6 +46,12 @@ class OrderEntity {
   final DateTime? expireDate;
   final OrderPaymentEntity? payment;
   final List<JourneyOrderEntity> journeyOrders;
+  final PackageServiceEntity? service;
+  final PackageServiceOptionEntity? serviceOption;
+
+  // SỬA: ĐÃ THÊM TRƯỜNG MỚI
+  final String? activateTime;
+
   OrderEntity.combo({
     required this.id,
     required this.orderCode,
@@ -75,6 +82,10 @@ class OrderEntity {
     this.expireDate,
     this.payment,
     this.journeyOrders = const [],
+    this.service,
+    this.serviceOption,
+    // SỬA: THÊM VÀO CONSTRUCTOR
+    this.activateTime,
   })  : type = CartType.combo,
         services = null,
         technicianIds = technicianIds ?? const [];
@@ -111,7 +122,11 @@ class OrderEntity {
   })  : type = CartType.combo,
         comboVariant = OrderComboVariant.v1_legacy,
         technicianIds = technicianIds ?? const [],
-        services = null;
+        services = null,
+        service = null,
+        serviceOption = null,
+        // SỬA: THÊM VÀO CONSTRUCTOR
+        activateTime = null;
 
   OrderEntity.comboV2({
     required this.id,
@@ -142,6 +157,10 @@ class OrderEntity {
     this.expireDate,
     this.payment,
     this.journeyOrders = const [],
+    this.service,
+    this.serviceOption,
+    // SỬA: THÊM VÀO CONSTRUCTOR
+    this.activateTime,
   })  : type = CartType.combo,
         comboVariant = OrderComboVariant.v2_flat,
         technicianIds = technicianIds ?? const [],
@@ -179,7 +198,11 @@ class OrderEntity {
         numberUsageRemaining = null,
         giveMore = null,
         expireDate = null,
-        technicianIds = technicianIds ?? const [];
+        service = null,
+        serviceOption = null,
+        technicianIds = technicianIds ?? const [],
+        // SỬA: THÊM VÀO CONSTRUCTOR
+        activateTime = null;
 }
 
 String _pad2(int n) => n.toString().padLeft(2, '0');
@@ -235,7 +258,7 @@ int? _minutesFromAny(dynamic v) {
     if (h != null) return h * 60 + m;
   }
   final onlyMin =
-  RegExp(r'(\d{1,4})\s*(?:p|phút)\b', caseSensitive: false).firstMatch(s0);
+      RegExp(r'(\d{1,4})\s*(?:p|phút)\b', caseSensitive: false).firstMatch(s0);
   if (onlyMin != null) {
     final m = int.tryParse(onlyMin.group(1)!);
     if (m != null) return m;

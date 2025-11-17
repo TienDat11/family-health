@@ -40,7 +40,8 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
   static const double _kMaxKm = 10.0;
 
   PaymentBloc get bloc => widget.bloc;
-  CartServiceItemEditBloc get cartServiceItemEditBloc => widget.cartServiceItemEditBloc;
+  CartServiceItemEditBloc get cartServiceItemEditBloc =>
+      widget.cartServiceItemEditBloc;
 
   final Map<String, bool> _availabilityByItemId = {};
   int _availabilityRun = 0;
@@ -304,18 +305,18 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                           entity: tempItem,
                           initialLat: currentLat,
                           initialLon: currentLon,
-                           onApply: (item, updatedOptions) {
-                             if (updatedOptions.isEmpty) return;
-                             final newOpt = updatedOptions.first;
-                             // Preserve original technicians to prevent duplicates
-                             newOpt.technicians = opt.technicians;
-                             bloc.add(UpdateCartItemOptionAtIndexEvent(
-                               cartId: entity.id,
-                               itemId: cartItem.id,
-                               optionIndex: optIdx,
-                               option: newOpt,
-                             ));
-                           },
+                          onApply: (item, updatedOptions) {
+                            if (updatedOptions.isEmpty) return;
+                            final newOpt = updatedOptions.first;
+                            // Preserve original technicians to prevent duplicates
+                            newOpt.technicians = opt.technicians;
+                            bloc.add(UpdateCartItemOptionAtIndexEvent(
+                              cartId: entity.id,
+                              itemId: cartItem.id,
+                              optionIndex: optIdx,
+                              option: newOpt,
+                            ));
+                          },
                         )..initialize(context: context))
                             .show();
                       },
@@ -471,15 +472,16 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                   itemCount: entity.items.length,
                 ),
                 SizedBox(height: UISizes.square.r12),
-                 if (voucherMap[entity.serviceId] == null)
-                   UIOutlinedButton(
-                     onPressed: () {
-                       PaymentVoucherDialog(entity: entity)
-                         ..initialize(context: context)
-                         ..packageVouchers = packageVoucherMap[entity.serviceId] ?? []
-                         ..delegate = this
-                         ..show();
-                     },
+                if (voucherMap[entity.serviceId] == null)
+                  UIOutlinedButton(
+                    onPressed: () {
+                      PaymentVoucherDialog(entity: entity)
+                        ..initialize(context: context)
+                        ..packageVouchers =
+                            packageVoucherMap[entity.serviceId] ?? []
+                        ..delegate = this
+                        ..show();
+                    },
                     style: OutlinedButton.styleFrom(
                       fixedSize: Size(double.infinity, UISizes.height.h40),
                     ).merge(AppButtonStyle.primaryOutlineButtonStyle),
@@ -491,12 +493,12 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                 if (voucherMap[entity.serviceId] != null)
-                   PaymentUsedVoucher(
-                     entity: voucherMap[entity.serviceId]!,
-                     onRemove: () =>
-                         bloc.add(RemoveVoucherEvent(entityId: entity.serviceId)),
-                   ),
+                if (voucherMap[entity.serviceId] != null)
+                  PaymentUsedVoucher(
+                    entity: voucherMap[entity.serviceId]!,
+                    onRemove: () => bloc
+                        .add(RemoveVoucherEvent(entityId: entity.serviceId ?? '')),
+                  ),
               ],
             ),
           );
@@ -520,15 +522,16 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                 cartItem: entity.items.firstOrNull,
               ),
               SizedBox(height: UISizes.square.r12),
-               if (voucherMap[entity.serviceId] == null)
-                 UIOutlinedButton(
-                   onPressed: () {
-                     PaymentVoucherDialog(entity: entity)
-                       ..initialize(context: context)
-                       ..packageVouchers = packageVoucherMap[entity.serviceId] ?? []
-                       ..delegate = this
-                       ..show();
-                   },
+              if (voucherMap[entity.serviceId] == null)
+                UIOutlinedButton(
+                  onPressed: () {
+                    PaymentVoucherDialog(entity: entity)
+                      ..initialize(context: context)
+                      ..packageVouchers =
+                          packageVoucherMap[entity.serviceId] ?? []
+                      ..delegate = this
+                      ..show();
+                  },
                   style: OutlinedButton.styleFrom(
                     fixedSize: Size(double.infinity, UISizes.height.h40),
                   ).merge(AppButtonStyle.primaryOutlineButtonStyle),
@@ -540,12 +543,12 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-               if (voucherMap[entity.serviceId] != null)
-                 PaymentUsedVoucher(
-                   entity: voucherMap[entity.serviceId]!,
-                   onRemove: () =>
-                       bloc.add(RemoveVoucherEvent(entityId: entity.serviceId)),
-                 ),
+              if (voucherMap[entity.serviceId] != null)
+                PaymentUsedVoucher(
+                  entity: voucherMap[entity.serviceId]!,
+                  onRemove: () =>
+                      bloc.add(RemoveVoucherEvent(entityId: entity.serviceId ?? '')),
+                ),
             ],
           ),
         );
@@ -557,7 +560,7 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
 
   @override
   void onChoose(CartEntity entity, VoucherEntity voucher) {
-    bloc.add(SelectVoucherEvent(entityId: entity.serviceId, voucher: voucher));
+    bloc.add(SelectVoucherEvent(entityId: entity.serviceId ?? '', voucher: voucher));
   }
 }
 

@@ -32,6 +32,32 @@ class UIOrderComboItemNew extends StatelessWidget {
     return '$d/$m/$y';
   }
 
+  // SỬA: TẠO HÀM LOGIC TÍNH NGÀY HẾT HẠN
+  DateTime? _getExpiryDate(OrderEntity entity) {
+    // Ưu tiên 1: Lấy `expireDate` (cho combo V1 cũ)
+    if (entity.expireDate != null) {
+      return entity.expireDate;
+    }
+
+    // Ưu tiên 2: Tính toán cho combo V2 mới
+    // Logic: activateTime + usageTimeMinutes
+    final activationTimeString = entity.activateTime;
+    final durationMinutes = entity.usageTimeMinutes;
+
+    // Nếu chưa kích hoạt (activateTime == null) hoặc không có thời hạn (usageTime == null)
+    if (activationTimeString == null || durationMinutes == null) {
+      return null;
+    }
+
+    final activationTime = DateTime.tryParse(activationTimeString);
+    if (activationTime == null) {
+      return null;
+    }
+
+    // Trả về ngày kích hoạt + số phút
+    return activationTime.add(Duration(minutes: durationMinutes));
+  }
+
   String _statusText(String? raw) {
     switch (raw) {
       case 'daKichHoat':
@@ -68,7 +94,8 @@ class UIOrderComboItemNew extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final serviceName = entity.combo?.service?.title ?? '';
+    final serviceName =
+        entity.combo?.service?.title ?? entity.service?.title ?? '';
     final comboTitle = entity.combo?.title ?? entity.title;
     final usageTime = entity.usageTimeMinutes ?? entity.combo?.usageTime ?? 0;
     final totalUses = entity.totalUses();
@@ -77,8 +104,16 @@ class UIOrderComboItemNew extends StatelessWidget {
     final statusText = _statusText(entity.comboStatusRaw);
 
     int? daysDuration;
-    if (entity.expireDate != null && entity.orderDate != null) {
-      final diff = entity.expireDate!.difference(entity.orderDate);
+    // SỬA: Tính toán ngày hết hạn dựa trên logic mới
+    final calculatedExpireDate = _getExpiryDate(entity);
+
+    if (calculatedExpireDate != null && entity.orderDate != null) {
+      // Dùng activateTime (nếu có) hoặc orderDate làm ngày bắt đầu
+      final startTime = (entity.activateTime != null
+              ? DateTime.tryParse(entity.activateTime!)
+              : entity.orderDate) ??
+          entity.orderDate;
+      final diff = calculatedExpireDate.difference(startTime);
       daysDuration = diff.inDays;
     }
 
@@ -120,7 +155,7 @@ class UIOrderComboItemNew extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     BorderImage.network(
-                      url: entity.combo?.thumbnail,
+                      url: entity.combo?.thumbnail ?? entity.service?.thumbnail,
                       widthImage: UISizes.width.w120,
                       heightImage: UISizes.height.h84,
                       borderRadius: UISizes.square.r8,
@@ -226,8 +261,10 @@ class UIOrderComboItemNew extends StatelessWidget {
                       SizedBox(height: UISizes.height.h2),
                       Builder(
                         builder: (context) {
-                          final line = context.remainingAndExpiryLine(remaining,
-                              totalUses, _formatExpire(entity.expireDate));
+                          final formattedExpire =
+                              _formatExpire(calculatedExpireDate);
+                          final line = context.remainingAndExpiryLine(
+                              remaining, totalUses, formattedExpire);
                           return UIRichText(
                             title: line,
                             titleColor: UIColors.title,
