@@ -32,19 +32,14 @@ class UIOrderComboItemNew extends StatelessWidget {
     return '$d/$m/$y';
   }
 
-  // SỬA: TẠO HÀM LOGIC TÍNH NGÀY HẾT HẠN
   DateTime? _getExpiryDate(OrderEntity entity) {
-    // Ưu tiên 1: Lấy `expireDate` (cho combo V1 cũ)
     if (entity.expireDate != null) {
       return entity.expireDate;
     }
 
-    // Ưu tiên 2: Tính toán cho combo V2 mới
-    // Logic: activateTime + usageTimeMinutes
     final activationTimeString = entity.activateTime;
     final durationMinutes = entity.usageTimeMinutes;
 
-    // Nếu chưa kích hoạt (activateTime == null) hoặc không có thời hạn (usageTime == null)
     if (activationTimeString == null || durationMinutes == null) {
       return null;
     }
@@ -104,11 +99,9 @@ class UIOrderComboItemNew extends StatelessWidget {
     final statusText = _statusText(entity.comboStatusRaw);
 
     int? daysDuration;
-    // SỬA: Tính toán ngày hết hạn dựa trên logic mới
     final calculatedExpireDate = _getExpiryDate(entity);
 
     if (calculatedExpireDate != null && entity.orderDate != null) {
-      // Dùng activateTime (nếu có) hoặc orderDate làm ngày bắt đầu
       final startTime = (entity.activateTime != null
               ? DateTime.tryParse(entity.activateTime!)
               : entity.orderDate) ??

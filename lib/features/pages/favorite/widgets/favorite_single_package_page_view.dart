@@ -80,6 +80,8 @@ class FavoriteSinglePackagePageView extends StatelessWidget {
         price: '', // chưa cần giá
         numOfUsed: s.numOfUsed,
         rating: s.rating,
+        percent: 0,
+        discount: 0,
       );
     })
         .toList();

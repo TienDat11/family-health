@@ -25,8 +25,6 @@ class TechnicianOrderEntity {
   final ComboEntity? combo;
   final PackageComboEntity? comboPackage;
   final List<OrderPackageServiceEntity>? services;
-
-  /// money
   final int technicianAmount;
   final int serviceAmount;
 

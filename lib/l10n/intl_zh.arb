@@ -736,5 +736,10 @@
   "yourExperience": "Trải nghiệm của bạn",
   "comment": "Nhận xét",
   "submitReview": "Đánh giá",
-  "pleaseRateAtLeastOne": "Vui lòng đánh giá ít nhất 1 mục"
+  "pleaseRateAtLeastOne": "Vui lòng đánh giá ít nhất 1 mục",
+  "usageHistory": "Lịch sử sử dụng",
+  "noUsageHistory": "Chưa có lịch sử sử dụng",
+  "usageDate": "Ngày sử dụng",
+  "timesUsed": "Lần sử dụng",
+  "serviceUsed": "Dịch vụ sử dụng"
 }

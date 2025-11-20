@@ -3,12 +3,14 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:glasses/data/models/address_model.dart';
 import 'package:glasses/data/models/combo_model.dart';
 import 'package:glasses/data/models/combo_package_model.dart';
-import 'package:glasses/data/models/lucky_number_model.dart';
+import 'package:glasses/data/models/history_model.dart';
 import 'package:glasses/data/models/journey_order_model.dart';
+import 'package:glasses/data/models/lucky_number_model.dart';
 import 'package:glasses/data/models/order_cancel_model.dart';
 import 'package:glasses/data/models/order_combo_package_model.dart';
 import 'package:glasses/data/models/order_month_combo_model.dart';
 import 'package:glasses/data/models/order_package_model.dart';
+import 'package:glasses/data/models/order_service_model.dart';
 import 'package:glasses/data/models/order_technician_model.dart';
 import 'package:glasses/data/models/package_model_converter.dart';
 import 'package:glasses/data/models/service_model.dart';
@@ -16,15 +18,17 @@ import 'package:glasses/data/models/service_option_model.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/models/voucher_model.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
+import 'package:glasses/domain/entities/history_entity.dart'; // Import file mới
 import 'package:glasses/domain/entities/lucky_number_entity.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
-import 'package:glasses/domain/entities/order_payment_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
+import 'package:glasses/domain/entities/order_payment_entity.dart';
 import 'package:glasses/domain/entities/order_technician_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/domain/enums/payment_method.dart';
 import 'package:glasses/shared/constants/constants.dart';
+import 'package:glasses/shared/utils/datetime_utils.dart';
 
 part 'order_model.freezed.dart';
 part 'order_model.g.dart';
@@ -91,7 +95,7 @@ class OrderModel with _$OrderModel {
     String? typeOrder,
     List<String>? listItemSearch,
     OrderDetailInfoModel? detail,
-    List<dynamic>? histories,
+    @JsonKey(name: 'histories') List<HistoryModel>? histories,
   }) = _OrderModel;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) =>
@@ -102,14 +106,7 @@ extension OrderModelExtension on OrderModel {
   List<String> _collectTechIdsFallback() {
     final set = <String>{};
     for (final p in orderPackages ?? const []) {
-      for (final s in p.orderServices ?? const []) {
-        for (final t in s.listOrderServiceType) {
-          for (final ot in t.orderTechnicians ?? const []) {
-            final tid = ot.technician?.id ?? ot.technicianId ?? '';
-            if (tid.isNotEmpty) set.add(tid);
-          }
-        }
-      }
+      _collectTechsFromPackage(p, set);
     }
     for (final mc in orderMonthCombos ?? const []) {
       for (final cp in mc.orderComboPackages) {
@@ -124,6 +121,17 @@ extension OrderModelExtension on OrderModel {
       }
     }
     return set.toList();
+  }
+
+  void _collectTechsFromPackage(OrderPackageModel p, Set<String> set) {
+    for (final s in p.orderServices ?? const []) {
+      for (final t in s.listOrderServiceType) {
+        for (final ot in t.orderTechnicians ?? const []) {
+          final tid = ot.technician?.id ?? ot.technicianId ?? '';
+          if (tid.isNotEmpty) set.add(tid);
+        }
+      }
+    }
   }
 
   List<String> get _techIds => (technicians != null && technicians!.isNotEmpty)
@@ -142,6 +150,74 @@ extension OrderModelExtension on OrderModel {
     if (v == 'daKichHoat') return 'daKichHoat';
     if (v == 'choKichHoat') return 'choKichHoat';
     return null;
+  }
+
+  List<OrderPackageServiceEntity> _mapServices(
+      List<OrderServiceModel>? services) {
+    return (services ?? []).map((e) {
+      return OrderPackageServiceEntity(
+        id: e.id,
+        service: e.service?.toEntity(),
+        serviceTypes: e.listOrderServiceType.map((e) {
+          return OrderServiceTypeEntity(
+            id: e.id,
+            serviceOption: e.serviceType?.toEntity(),
+            quantity: e.quantity,
+            schedule: (e.orderTechnicians ?? []).isNotEmpty
+                ? DateTime.tryParse(
+                    e.orderTechnicians!.first.schedule?.toString() ?? '')
+                : null,
+            serveTime: (e.orderTechnicians ?? []).isNotEmpty
+                ? e.orderTechnicians!.first.serveTime
+                : null,
+            orderTechnicians:
+                (e.orderTechnicians ?? []).map((t) => t.toEntity()).toList(),
+            estimateTime: (e.orderTechnicians ?? []).isNotEmpty
+                ? e.orderTechnicians!.first.estimateTime
+                : null,
+          );
+        }).toList(),
+      );
+    }).toList();
+  }
+
+  HistoryEntity _mapToHistoryEntity(HistoryModel model) {
+    final DateTime start = model.date ?? DateTime.now();
+
+    String? durationName;
+    try {
+      durationName = model.listOrderService?.firstOrNull?.listOrderServiceType
+          .firstOrNull?.serviceType?.name;
+    } catch (_) {}
+
+    final String usageString =
+        DatetimeUtils.formatHistoryUsage(start, durationName);
+
+    return HistoryEntity(
+      id: model.id,
+      packageName: model.packageInfo?.name ?? Constants.kEmpty,
+      packageImage: model.packageInfo?.image ?? '',
+      formattedUsage: usageString,
+      usageNumber: model.usageNumber ?? 0,
+      services: (model.listOrderService ?? []).map((os) {
+        return HistoryServiceEntity(
+          id: os.id,
+          name: os.service?.name ?? Constants.kEmpty,
+          image: os.service?.image ?? '',
+          listServiceType: os.listOrderServiceType.map((ost) {
+            return HistoryServiceTypeEntity(
+              id: ost.id,
+              name: ost.serviceType?.name ?? Constants.kEmpty,
+              quantity: ost.quantity,
+              // 2. Map danh sách kỹ thuật viên (nested object)
+              technicians: (ost.orderTechnicians ?? [])
+                  .map((ot) => ot.toEntity())
+                  .toList(),
+            );
+          }).toList(),
+        );
+      }).toList(),
+    );
   }
 
   OrderEntity toListEntity() {
@@ -165,7 +241,7 @@ extension OrderModelExtension on OrderModel {
         status: parsedEnum ?? OrderStatus.all,
         total: totalMoney ?? 0,
         deposit: depositMoney,
-        technicianAmount: (technicianAmount ?? 0).toInt(),
+        technicianAmount: ((technicianAmount ?? 0) as num).toInt(),
         orderDate: DateTime.tryParse(date ?? '') ?? DateTime.now(),
         address: address?.model?.toEntity(),
         luckyNumbers: (luckyNumbers ?? [])
@@ -200,7 +276,6 @@ extension OrderModelExtension on OrderModel {
         (orderComboPackages != null && orderComboPackages!.isNotEmpty);
 
     if (hasV2Signals) {
-      // SỬA: Lấy lại title từ monthCombo (là ComboModel)
       final title = monthCombo?.name ??
           (service?.name.isNotEmpty ?? false
               ? '${service!.name} - ${serviceType?.name ?? ''}'
@@ -215,7 +290,7 @@ extension OrderModelExtension on OrderModel {
         status: parsedEnum ?? OrderStatus.all,
         total: totalMoney ?? 0,
         deposit: depositMoney,
-        technicianAmount: (technicianAmount ?? 0).toInt(),
+        technicianAmount: ((technicianAmount ?? 0) as num).toInt(),
         orderDate: DateTime.tryParse(date ?? '') ?? DateTime.now(),
         address: address?.model?.toEntity(),
         luckyNumbers: (luckyNumbers ?? [])
@@ -247,6 +322,7 @@ extension OrderModelExtension on OrderModel {
         service: service?.toEntity(),
         serviceOption: serviceType?.toEntity(),
         activateTime: detail?.activateTime,
+        histories: histories?.map((e) => _mapToHistoryEntity(e)).toList(),
       );
     }
 
@@ -264,7 +340,7 @@ extension OrderModelExtension on OrderModel {
         isCashPayment: isCashPayment,
         total: totalMoney ?? 0,
         deposit: depositMoney,
-        technicianAmount: (technicianAmount ?? 0).toInt(),
+        technicianAmount: ((technicianAmount ?? 0) as num).toInt(),
         address: address?.model?.toEntity(),
         luckyNumbers: (luckyNumbers ?? [])
             .map((e) => e.model?.toEntityOrNull())
@@ -272,32 +348,7 @@ extension OrderModelExtension on OrderModel {
             .toList(),
         cancelReason: orderCancel?.reason ?? orderCancel?.description ?? '',
         voucher: orderPackageModel.voucher?.toListEntity(),
-        services: orderPackageModel.orderServices?.map((e) {
-          return OrderPackageServiceEntity(
-            id: e.id,
-            service: e.service?.toEntity(),
-            serviceTypes: e.listOrderServiceType.map((e) {
-              return OrderServiceTypeEntity(
-                id: e.id,
-                serviceOption: e.serviceType?.toEntity(),
-                quantity: e.quantity,
-                schedule: (e.orderTechnicians ?? []).isNotEmpty
-                    ? DateTime.tryParse(
-                        e.orderTechnicians!.first.schedule?.toString() ?? '')
-                    : null,
-                serveTime: (e.orderTechnicians ?? []).isNotEmpty
-                    ? e.orderTechnicians!.first.serveTime
-                    : null,
-                orderTechnicians: (e.orderTechnicians ?? [])
-                    .map((t) => t.toEntity())
-                    .toList(),
-                estimateTime: (e.orderTechnicians ?? []).isNotEmpty
-                    ? e.orderTechnicians!.first.estimateTime
-                    : null,
-              );
-            }).toList(),
-          );
-        }).toList(),
+        services: _mapServices(orderPackageModel.orderServices),
         journeyOrders: (listJourneyOrder ?? const [])
             .map((j) =>
                 JourneyOrderEntity(id: j.id, status: j.status, date: j.date))

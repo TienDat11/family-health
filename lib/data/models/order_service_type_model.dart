@@ -14,6 +14,8 @@ class OrderServiceTypeModel with _$OrderServiceTypeModel {
     @JsonKey(name: "quantity") required int quantity,
     @JsonKey(name: "listOrderTechnician")
     required List<OrderTechnicianModel>? orderTechnicians,
+    @JsonKey(name: "schedule") String? schedule,
+    @JsonKey(name: "serveTime") String? serveTime,
   }) = _OrderServiceTypeModel;
 
   factory OrderServiceTypeModel.fromJson(Map<String, dynamic> json) =>

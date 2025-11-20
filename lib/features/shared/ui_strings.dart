@@ -279,6 +279,8 @@ extension AppTexts on BuildContext {
   String get promotionOrDiscountProgram =>
       S.of(this).promotionOrDiscountProgram;
 
+  String get usageHistory => S.of(this).usageHistory;
+
   String get notAvailable => S.of(this).notAvailable;
 
   String get expectedDrawDate => S.of(this).expectedDrawDate;
@@ -987,4 +989,8 @@ extension AppTexts on BuildContext {
   String get complainTransactionCode => S.of(this).complainTransactionCode;
   String get complainCopiedCode => S.of(this).complainCopiedCode;
   String get complainPlaceholderDash => S.of(this).complainPlaceholderDash;
-}
+  String get noUsageHistory => S.of(this).noUsageHistory;
+  String get usageDate => S.of(this).usageDate;
+  String get timesUsed => S.of(this).timesUsed;
+  String get serviceUsed => S.of(this).serviceUsed;
+  }

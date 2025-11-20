@@ -13,6 +13,7 @@ import 'package:glasses/features/pages/order-detail/widgets/combo_detail_actions
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_actions_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_address_widget.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_information_widget.dart';
+import 'package:glasses/features/pages/order-detail/widgets/order_detail_loading_skeleton.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_package_list.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_payment_detail.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_payment_widget.dart';
@@ -95,44 +96,60 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
         child: BaseView.bloc(
           bloc: _bloc,
           header: BackTitleHeader(title: context.orderDetail),
-          body: RefreshIndicator(
-            onRefresh: _onRefresh,
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: Column(
-                children: [
-                  SizedBox(height: UISizes.height.h16),
-                  OrderDetailInformationWidget(
-                    onViewOrderJourney: onViewOrderJourney,
-                  ),
-                  SizedBox(height: UISizes.height.h16),
-                  const OrderDetailAddressWidget(),
-                  SizedBox(height: UISizes.height.h16),
-                  const OrderDetailPackageList(),
-                  SizedBox(height: UISizes.height.h16),
-                  const OrderDetailPaymentWidget(),
-                  SizedBox(height: UISizes.height.h16),
-                  const OrderDetailPaymentDetail(),
-                  SizedBox(height: UISizes.height.h16),
-                  BlocBuilder<OrderDetailBloc, OrderDetailState>(
-                    builder: (_, state) {
-                      if (state.entity?.type == CartType.combo) {
-                        return const ComboDetailActionsWidget();
-                      }
-                      return OrderDetailActionsWidget(
-                        onComplainPressed: onComplainPressed,
-                        openCancelOrderDialog: openCancelOrderDialog,
-                        onTakeReviewPressed: () {
-                          context.router.push(ReviewRoute(orderId: widget.id));
+          body: BlocBuilder<OrderDetailBloc, OrderDetailState>(
+            builder: (_, state) {
+              if (state.isLoading) {
+                return const OrderDetailLoadingSkeleton();
+              }
+
+              final order = state.entity;
+              if (order == null) {
+                return Center(
+                  child: Text(context.sorryNoMatchingDataAvailable),
+                );
+              }
+
+              return RefreshIndicator(
+                onRefresh: _onRefresh,
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: Column(
+                    children: [
+                      SizedBox(height: UISizes.height.h16),
+                      OrderDetailInformationWidget(
+                        onViewOrderJourney: onViewOrderJourney,
+                      ),
+                      SizedBox(height: UISizes.height.h16),
+                      const OrderDetailAddressWidget(),
+                      SizedBox(height: UISizes.height.h16),
+                      const OrderDetailPackageList(),
+                      SizedBox(height: UISizes.height.h16),
+                      const OrderDetailPaymentWidget(),
+                      SizedBox(height: UISizes.height.h16),
+                      const OrderDetailPaymentDetail(),
+                       SizedBox(height: UISizes.height.h16),
+                       BlocBuilder<OrderDetailBloc, OrderDetailState>(
+                        builder: (_, state) {
+                          if (state.entity?.type == CartType.combo) {
+                            return const ComboDetailActionsWidget();
+                          }
+                          return OrderDetailActionsWidget(
+                            onComplainPressed: onComplainPressed,
+                            openCancelOrderDialog: openCancelOrderDialog,
+                            onTakeReviewPressed: () {
+                              context.router
+                                  .push(ReviewRoute(orderId: widget.id));
+                            },
+                            onReOrderPressed: _onReorderPressed,
+                          );
                         },
-                        onReOrderPressed: _onReorderPressed,
-                      );
-                    },
+                      ),
+                      SizedBox(height: UISizes.height.h16),
+                    ],
                   ),
-                  SizedBox(height: UISizes.height.h16),
-                ],
-              ),
-            ),
+                ),
+              );
+            },
           ),
         ),
       ),

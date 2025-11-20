@@ -616,6 +616,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "newPassword": MessageLookupByLibrary.simpleMessage("新しいパスワード"),
         "noSelfPhoto": MessageLookupByLibrary.simpleMessage(
             "- 仮想や不適切な写真をアップロードしないでください。顔がはっきり写った鮮明でプロフェッショナルな写真を使用してください。"),
+        "noUsageHistory":
+            MessageLookupByLibrary.simpleMessage("Chưa có lịch sử sử dụng"),
         "notAvailable": MessageLookupByLibrary.simpleMessage("利用できません..."),
         "notHaveAddressNPleaseAddNewOne": MessageLookupByLibrary.simpleMessage(
             "住所が追加されていません。\n新しい住所を追加してください！"),
@@ -913,6 +915,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("サービス登録に失敗しました。もう一度お試しください！"),
         "serviceTimeNotCorrect": MessageLookupByLibrary.simpleMessage(
             "Thời gian thực hiện dịch vụ không đúng"),
+        "serviceUsed": MessageLookupByLibrary.simpleMessage("Dịch vụ sử dụng"),
         "serviceUsedTime": MessageLookupByLibrary.simpleMessage("サービス利用時間"),
         "services": MessageLookupByLibrary.simpleMessage("サービス"),
         "servicesInPackage":
@@ -1006,6 +1009,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "timeNotSelected": MessageLookupByLibrary.simpleMessage("時間が選択されていません"),
         "timeTooFarMessage": MessageLookupByLibrary.simpleMessage(
             "Thời gian bạn chọn hiện đang ở quá khứ. Vui lòng chọn thời gian từ tương lai."),
+        "timesUsed": MessageLookupByLibrary.simpleMessage("Lần sử dụng"),
         "topUpNow": MessageLookupByLibrary.simpleMessage("今すぐチャージ！"),
         "totalAmount": MessageLookupByLibrary.simpleMessage("合計金額"),
         "totalNetReceived": MessageLookupByLibrary.simpleMessage("受取総額"),
@@ -1037,6 +1041,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "updateOrderJourney": MessageLookupByLibrary.simpleMessage("注文状況を更新"),
         "upgradeAccount": MessageLookupByLibrary.simpleMessage("アカウントをアップグレード"),
         "urgent": MessageLookupByLibrary.simpleMessage("緊急"),
+        "usageDate": MessageLookupByLibrary.simpleMessage("Ngày sử dụng"),
+        "usageHistory": MessageLookupByLibrary.simpleMessage("Lịch sử sử dụng"),
         "usageTime": m42,
         "usageTimeFormatted": m43,
         "use": MessageLookupByLibrary.simpleMessage("Sử dụng"),
