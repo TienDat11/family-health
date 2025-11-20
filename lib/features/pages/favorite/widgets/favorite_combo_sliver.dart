@@ -98,6 +98,8 @@ class FavoriteComboSliver extends StatelessWidget {
                   : '0',
               numOfUsed: e.monthComboId!.numOfUsed,
               rating: e.monthComboId!.rating,
+              percent: 0,
+              discount: 0,
             ))
         .toList();
   }

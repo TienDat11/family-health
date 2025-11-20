@@ -2,10 +2,12 @@ import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/domain/entities/address_entity.dart';
 import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/domain/entities/combo_entity.dart';
+import 'package:glasses/domain/entities/history_entity.dart';
 import 'package:glasses/domain/entities/lucky_number_entity.dart';
 import 'package:glasses/domain/entities/order_package_service_entity.dart';
 import 'package:glasses/domain/entities/order_payment_entity.dart';
 import 'package:glasses/domain/entities/order_technician_entity.dart';
+import 'package:glasses/domain/entities/package_entity.dart'; // Import PackageEntity
 import 'package:glasses/domain/entities/service_entity.dart';
 import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/domain/entities/voucher_entity.dart';
@@ -49,8 +51,9 @@ class OrderEntity {
   final PackageServiceEntity? service;
   final PackageServiceOptionEntity? serviceOption;
 
-  // SỬA: ĐÃ THÊM TRƯỜNG MỚI
   final String? activateTime;
+
+  final List<HistoryEntity>? histories;
 
   OrderEntity.combo({
     required this.id,
@@ -84,8 +87,8 @@ class OrderEntity {
     this.journeyOrders = const [],
     this.service,
     this.serviceOption,
-    // SỬA: THÊM VÀO CONSTRUCTOR
     this.activateTime,
+    this.histories,
   })  : type = CartType.combo,
         services = null,
         technicianIds = technicianIds ?? const [];
@@ -125,8 +128,9 @@ class OrderEntity {
         services = null,
         service = null,
         serviceOption = null,
-        // SỬA: THÊM VÀO CONSTRUCTOR
-        activateTime = null;
+        activateTime = null,
+        // V1 không có histories
+        histories = null;
 
   OrderEntity.comboV2({
     required this.id,
@@ -159,8 +163,9 @@ class OrderEntity {
     this.journeyOrders = const [],
     this.service,
     this.serviceOption,
-    // SỬA: THÊM VÀO CONSTRUCTOR
     this.activateTime,
+    // Thêm vào constructor V2
+    this.histories,
   })  : type = CartType.combo,
         comboVariant = OrderComboVariant.v2_flat,
         technicianIds = technicianIds ?? const [],
@@ -201,8 +206,9 @@ class OrderEntity {
         service = null,
         serviceOption = null,
         technicianIds = technicianIds ?? const [],
-        // SỬA: THÊM VÀO CONSTRUCTOR
-        activateTime = null;
+        activateTime = null,
+        // Package thường không có histories dạng này
+        histories = null;
 }
 
 String _pad2(int n) => n.toString().padLeft(2, '0');

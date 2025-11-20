@@ -6680,6 +6680,56 @@ class S {
       args: [],
     );
   }
+
+  /// `Lịch sử sử dụng`
+  String get usageHistory {
+    return Intl.message(
+      'Lịch sử sử dụng',
+      name: 'usageHistory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chưa có lịch sử sử dụng`
+  String get noUsageHistory {
+    return Intl.message(
+      'Chưa có lịch sử sử dụng',
+      name: 'noUsageHistory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ngày sử dụng`
+  String get usageDate {
+    return Intl.message(
+      'Ngày sử dụng',
+      name: 'usageDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lần sử dụng`
+  String get timesUsed {
+    return Intl.message(
+      'Lần sử dụng',
+      name: 'timesUsed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dịch vụ sử dụng`
+  String get serviceUsed {
+    return Intl.message(
+      'Dịch vụ sử dụng',
+      name: 'serviceUsed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

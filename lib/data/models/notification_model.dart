@@ -52,7 +52,7 @@ class NotificationsResponse with _$NotificationsResponse {
 }
 
 Object? _createdAtReadValue(Map<dynamic, dynamic> json, String _) =>
-    json['createdAt'];
+    json['date'];
 
 DateTime _dateTimeFromJson(Object? value) {
   if (value is String) {

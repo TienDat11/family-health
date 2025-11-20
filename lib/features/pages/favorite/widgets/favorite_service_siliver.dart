@@ -107,6 +107,8 @@ class FavoriteServiceSliver extends StatelessWidget {
               price: s.price,
               numOfUsed: s.numOfUsed,
               rating: s.rating,
+              percent: 0,
+              discount: 0,
             ))
         .toList();
   }
