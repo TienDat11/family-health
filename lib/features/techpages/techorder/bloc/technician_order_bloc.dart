@@ -54,7 +54,7 @@ class TechnicianOrderBloc
       if (techId.isNullOrEmpty) throw Exception("Profile ID not found");
 
       final status = state.tabSelected;
-      final size = Constants.kSinglePackageLimit;
+      const size = Constants.kSinglePackageLimit;
 
       final params = TechnicianOrderListParams(
         technicianId: techId!,
@@ -92,7 +92,7 @@ class TechnicianOrderBloc
       emit(state.copyWith(
         entities: map[status],
         mapEntities: map,
-        pageByStatus: pageBy,       // lưu nextOffset
+        pageByStatus: pageBy,
         hasMoreByStatus: hasMoreBy,
         anchorByStatus: anchorBy,
         seenIdsByStatus: seenBy,

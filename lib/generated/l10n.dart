@@ -6730,6 +6730,136 @@ class S {
       args: [],
     );
   }
+
+  /// `Expiry: Not Available`
+  String get expireDate {
+    return Intl.message(
+      'Expiry: Not Available',
+      name: 'expireDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Usage validity: {days} days`
+  String expireDateUsage(int days) {
+    return Intl.message(
+      'Usage validity: $days days',
+      name: 'expireDateUsage',
+      desc: 'Expire date usage duration in days',
+      args: [days],
+    );
+  }
+
+  /// `Expiry: Not Available`
+  String get expireDateNone {
+    return Intl.message(
+      'Expiry: Not Available',
+      name: 'expireDateNone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Activated`
+  String get comboStatusActivated {
+    return Intl.message(
+      'Activated',
+      name: 'comboStatusActivated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pending`
+  String get comboStatusPending {
+    return Intl.message(
+      'Pending',
+      name: 'comboStatusPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Declined`
+  String get comboStatusDeclined {
+    return Intl.message(
+      'Declined',
+      name: 'comboStatusDeclined',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Completed`
+  String get comboStatusCompleted {
+    return Intl.message(
+      'Completed',
+      name: 'comboStatusCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancelled`
+  String get comboStatusCancelled {
+    return Intl.message(
+      'Cancelled',
+      name: 'comboStatusCancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{time}p x {times} times used`
+  String usageTimesFormat(int time, int times) {
+    return Intl.message(
+      '${time}p x $times times used',
+      name: 'usageTimesFormat',
+      desc: 'Format for usage time and number of times',
+      args: [time, times],
+    );
+  }
+
+  /// `times`
+  String get timesLabel {
+    return Intl.message(
+      'times',
+      name: 'timesLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gift {count} times`
+  String bonusGiftFormat(int count) {
+    return Intl.message(
+      'Gift $count times',
+      name: 'bonusGiftFormat',
+      desc: 'Format for bonus gift times',
+      args: [count],
+    );
+  }
+
+  /// `{title} x {count} times`
+  String comboTitleFormat(String title, int count) {
+    return Intl.message(
+      '$title x $count times',
+      name: 'comboTitleFormat',
+      desc: 'Format for combo title with count',
+      args: [title, count],
+    );
+  }
+
+  /// `{service} – {title} x {count} times`
+  String comboServiceTitleFormat(String service, String title, int count) {
+    return Intl.message(
+      '$service – $title x $count times',
+      name: 'comboServiceTitleFormat',
+      desc: 'Format for combo title with service and count',
+      args: [service, title, count],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

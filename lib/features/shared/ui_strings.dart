@@ -969,6 +969,22 @@ extension AppTexts on BuildContext {
   String get expiryLabel => S.of(this).expiryLabel;
   String remainingAndExpiryLine(int remaining, int total, String date) =>
       S.of(this).remainingAndExpiry(remaining, total, date);
+  String get expireDate => S.of(this).expireDate;
+  String expireDateUsage(int days) => S.of(this).expireDateUsage(days);
+  String get expireDateNone => S.of(this).expireDateNone;
+  String get comboStatusActivated => S.of(this).comboStatusActivated;
+  String get comboStatusPending => S.of(this).comboStatusPending;
+  String get comboStatusDeclined => S.of(this).comboStatusDeclined;
+  String get comboStatusCompleted => S.of(this).comboStatusCompleted;
+  String get comboStatusCancelled => S.of(this).comboStatusCancelled;
+  String usageTimesFormat(int time, int times) =>
+      S.of(this).usageTimesFormat(time, times);
+  String get timesLabel => S.of(this).timesLabel;
+  String bonusGiftFormat(int count) => S.of(this).bonusGiftFormat(count);
+  String comboTitleFormat(String title, int count) =>
+      S.of(this).comboTitleFormat(title, count);
+  String comboServiceTitleFormat(String service, String title, int count) =>
+      S.of(this).comboServiceTitleFormat(service, title, count);
   String get pleaseChooseThePackageInTheCombo =>
       S.of(this).pleaseChooseThePackageInTheCombo;
   String get pendingPayment => S.of(this).pendingPayment;

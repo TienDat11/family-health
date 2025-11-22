@@ -49,22 +49,21 @@ class UIOrderComboItemNew extends StatelessWidget {
       return null;
     }
 
-    // Trả về ngày kích hoạt + số phút
     return activationTime.add(Duration(minutes: durationMinutes));
   }
 
-  String _statusText(String? raw) {
+  String _statusText(BuildContext context, String? raw) {
     switch (raw) {
       case 'daKichHoat':
-        return 'Đã kích hoạt';
+        return context.comboStatusActivated;
       case 'choKichHoat':
-        return 'Chờ kích hoạt';
+        return context.comboStatusPending;
       case 'tuChoiKichHoat':
-        return 'Từ chối kích hoạt';
+        return context.comboStatusDeclined;
       case 'hoanThanh':
-        return 'Hoàn thành';
+        return context.comboStatusCompleted;
       case 'daHuy':
-        return 'Đã hủy';
+        return context.comboStatusCancelled;
       default:
         return '';
     }
@@ -90,13 +89,14 @@ class UIOrderComboItemNew extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final serviceName =
-        entity.combo?.service?.title ?? entity.service?.title ?? '';
+        entity.service?.title ?? entity.combo?.service?.title ?? '';
     final comboTitle = entity.combo?.title ?? entity.title;
-    final usageTime = entity.usageTimeMinutes ?? entity.combo?.usageTime ?? 0;
+    final raw = entity.serviceOption?.title;
+    final int? usageTime = raw == null ? null : int.tryParse(raw.trim());
     final totalUses = entity.totalUses();
     final remaining = entity.numberUsageRemaining ?? 0;
     final canUse = entity.canUseCombo();
-    final statusText = _statusText(entity.comboStatusRaw);
+    final statusText = _statusText(context, entity.comboStatusRaw);
 
     int? daysDuration;
     final calculatedExpireDate = _getExpiryDate(entity);
@@ -160,8 +160,10 @@ class UIOrderComboItemNew extends StatelessWidget {
                         children: [
                           UIText(
                             title: serviceName.isNotEmpty
-                                ? '$serviceName – $comboTitle x $totalUses lần'
-                                : '$comboTitle x $totalUses lần',
+                                ? context.comboServiceTitleFormat(
+                                    serviceName, comboTitle, totalUses)
+                                : context.comboTitleFormat(
+                                    comboTitle, totalUses),
                             titleColor: UIColors.title,
                             titleSize: UISizes.font.sp14,
                             fontWeight: FontWeight.w600,
@@ -173,7 +175,8 @@ class UIOrderComboItemNew extends StatelessWidget {
                             runSpacing: 0,
                             children: [
                               UIRichText(
-                                title: '${usageTime}p x $totalUses lần sử dụng',
+                                title: context.usageTimesFormat(
+                                    usageTime ?? 0, totalUses),
                                 titleColor: UIColors.text,
                                 titleSize: UISizes.font.sp12,
                                 fontWeight: FontWeight.w400,
@@ -182,7 +185,8 @@ class UIOrderComboItemNew extends StatelessWidget {
                               ),
                               if ((entity.giveMore ?? 0) > 0)
                                 UIRichText(
-                                  title: 'Tặng thêm ${entity.giveMore} lần',
+                                  title: context
+                                      .bonusGiftFormat(entity.giveMore ?? 0),
                                   titleColor: UIColors.primary,
                                   titleSize: UISizes.font.sp12,
                                   fontWeight: FontWeight.w600,
@@ -191,11 +195,21 @@ class UIOrderComboItemNew extends StatelessWidget {
                                 ),
                             ],
                           ),
-                          if (daysDuration != null)
+                          if (calculatedExpireDate != null)
                             Padding(
                               padding: EdgeInsets.only(top: UISizes.height.h4),
                               child: UIText(
-                                title: 'Thời hạn sử dụng: $daysDuration ngày',
+                                title:
+                                    context.expireDateUsage(daysDuration ?? 0),
+                                titleColor: UIColors.text,
+                                titleSize: UISizes.font.sp12,
+                              ),
+                            )
+                          else
+                            Padding(
+                              padding: EdgeInsets.only(top: UISizes.height.h4),
+                              child: UIText(
+                                title: context.expireDateNone,
                                 titleColor: UIColors.text,
                                 titleSize: UISizes.font.sp12,
                               ),
@@ -268,6 +282,16 @@ class UIOrderComboItemNew extends StatelessWidget {
                           );
                         },
                       ),
+                      if (calculatedExpireDate == null)
+                        Padding(
+                          padding: EdgeInsets.only(top: UISizes.height.h6),
+                          child: UIText(
+                            title: context.expireDate,
+                            titleColor: UIColors.red500,
+                            titleSize: UISizes.font.sp12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
                     ],
                   ),
                 ),

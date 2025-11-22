@@ -739,5 +739,6 @@
   "noUsageHistory": "Chưa có lịch sử sử dụng",
   "usageDate": "Ngày sử dụng",
   "timesUsed": "Lần sử dụng",
-  "serviceUsed": "Dịch vụ sử dụng"
-}
+  "serviceUsed": "Dịch vụ sử dụng",
+  "expireDate": "有効期限：利用不可"
+  }

@@ -4,17 +4,17 @@ import 'package:glasses/domain/entities/order_entity.dart';
 import 'package:glasses/domain/enums/order_status.dart';
 import 'package:glasses/features/pages/order-detail/bloc/order_detail_bloc.dart';
 import 'package:glasses/features/pages/order-detail/widgets/order_detail_complain_widget.dart';
+import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
-import 'package:glasses/features/feature_locator.dart';
-import 'package:glasses/features/pages/orders/bloc/order_bloc.dart';
 
 class ComboDetailActionsWidget extends StatelessWidget {
   const ComboDetailActionsWidget({super.key});
 
+  // Logic kiểm tra ngày hết hạn (View Logic)
   bool _notExpiredByDay(DateTime? expireDate) {
     if (expireDate == null) return true;
     final nowLocal = DateTime.now();
@@ -27,21 +27,24 @@ class ComboDetailActionsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isInitialLoading =
-    context.select<OrderDetailBloc, bool>((b) => b.state.isInitialLoading);
+        context.select<OrderDetailBloc, bool>((b) => b.state.isInitialLoading);
     if (isInitialLoading) return const SizedBox.shrink();
-
     final entity =
-    context.select<OrderDetailBloc, OrderEntity?>((b) => b.state.entity);
+        context.select<OrderDetailBloc, OrderEntity?>((b) => b.state.entity);
     if (entity == null) return const SizedBox.shrink();
     final raw = (entity.comboStatusRaw ?? '').trim();
     final isWaitingActivation = raw == 'choKichHoat';
     final isActivated = raw == 'daKichHoat';
+
     final isCancelledRaw = raw == 'daHuy';
     final isCompletedRaw = raw == 'hoanThanh';
     final isCancelledEnum = entity.status == OrderStatus.cancelled;
     final isCompletedEnum = entity.status == OrderStatus.completed;
 
-    if (isCancelledRaw || isCompletedRaw || isCancelledEnum || isCompletedEnum) {
+    if (isCancelledRaw ||
+        isCompletedRaw ||
+        isCancelledEnum ||
+        isCompletedEnum) {
       return Container(
         margin: EdgeInsets.only(
           top: UISizes.square.r12,
@@ -60,7 +63,6 @@ class ComboDetailActionsWidget extends StatelessWidget {
         child: const OrderDetailComplainWidget(onComplain: null),
       );
     }
-
     final hasRemain = (entity.numberUsageRemaining ?? 0) > 0;
     final stillValid = _notExpiredByDay(entity.expireDate);
     final showUseButton = isActivated && hasRemain && stillValid;
@@ -74,12 +76,13 @@ class ComboDetailActionsWidget extends StatelessWidget {
       child: Column(
         children: [
           const OrderDetailComplainWidget(onComplain: null),
-          SizedBox(height: UISizes.square.r12),
-          if (showUseButton)
+          if (showUseButton) ...[
+            SizedBox(height: UISizes.square.r12),
             UIFullFillButton(
               onPressed: () {
-                final orderBloc = featureLocator.get<OrderBloc>();
-                orderBloc.add(UseComboPressed(orderId: entity.id));
+                context
+                    .read<OrderBloc>()
+                    .add(UseComboPressed(orderId: entity.id));
               },
               isFullWidth: true,
               backgroundColor: UIColors.primary,
@@ -89,6 +92,7 @@ class ComboDetailActionsWidget extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
+          ],
         ],
       ),
     );

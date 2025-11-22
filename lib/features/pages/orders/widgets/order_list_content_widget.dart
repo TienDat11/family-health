@@ -63,21 +63,9 @@ class OrderListContentWidget extends StatelessWidget
       listenWhen: (p, n) => p.navTick != n.navTick,
       listener: (ctx, s) {
         print('[OrderListContentWidget] listener fired: navTick=${s.navTick}'
-            ' useComboOrderId=${s.useComboOrderId} error=${s.errorMessage}');
+            ' useComboOrderId=${s.useComboOrderId}');
         print('[OrderListContentWidget] current tab orders len=${s.entities.length}');
 
-        if (s.errorMessage != null) {
-          print('[OrderListContentWidget] showing error toast: ${s.errorMessage}');
-          ToastUtils.show(
-            ctx,
-            title: context.failed,
-            message: s.errorMessage!,
-            bgColor: UIColors.red300,
-            prColor: UIColors.red500,
-          );
-          ctx.read<OrderBloc>().add(ClearOrderMessage());
-          return;
-        }
         if (s.useComboOrderId != null) {
           print('[OrderListContentWidget] has useComboOrderId=${s.useComboOrderId}, try find order in list');
           final orders = s.entities;
