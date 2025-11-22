@@ -29,6 +29,9 @@ class TechnicianOrderModel with _$TechnicianOrderModel {
     @JsonKey(name: "orderId") required OrderModel order,
     @JsonKey(name: "technicianStatus") required String technicianStatus,
     @JsonKey(name: "technicianAmount") int? technicianAmount,
+    @JsonKey(name: "technicianSurchargeByTime") int? technicianSurchargeByTime,
+    @JsonKey(name: "technicianSurchargeByDistance")
+    int? technicianSurchargeByDistance,
     @JsonKey(name: "serviceAmount") int? serviceAmount,
     @JsonKey(name: "schedule") required DateTime schedule,
     @JsonKey(name: "serveTime") required String serveTime,
@@ -75,6 +78,8 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
         address: order.address?.model?.toEntity(),
         combo: comboModel.combo.toEntity(),
         comboPackage: comboPackageModel?.comboPackage.toEntity(),
+        technicianSurchargeByTime: technicianSurchargeByTime ?? 0,
+        technicianSurchargeByDistance: technicianSurchargeByDistance ?? 0,
       );
     }
 
@@ -99,6 +104,8 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
             ? order.client?.model!.toEntity()
             : null,
         address: order.address?.model?.toEntity(),
+        technicianSurchargeByTime: technicianSurchargeByTime ?? 0,
+        technicianSurchargeByDistance: technicianSurchargeByDistance ?? 0,
         services: orderPackage?.orderServices?.map((e) {
           return OrderPackageServiceEntity(
             id: e.id,
@@ -141,6 +148,8 @@ extension TechnicianOrderModelExtension on TechnicianOrderModel {
       isApprovalPayment: false,
       status: OrderStatus.cancelled,
       services: [],
+      technicianSurchargeByTime: 0,
+      technicianSurchargeByDistance: 0,
     );
   }
 }

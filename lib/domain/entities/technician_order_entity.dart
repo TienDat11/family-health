@@ -27,6 +27,8 @@ class TechnicianOrderEntity {
   final List<OrderPackageServiceEntity>? services;
   final int technicianAmount;
   final int serviceAmount;
+  final int technicianSurchargeByDistance;
+  final int technicianSurchargeByTime;
 
   TechnicianOrderEntity.combo({
     required this.id,
@@ -46,6 +48,8 @@ class TechnicianOrderEntity {
     this.address,
     this.technicianAmount = 0,
     this.serviceAmount = 0,
+    this.technicianSurchargeByDistance = 0,
+    this.technicianSurchargeByTime = 0,
     required this.combo,
     required this.comboPackage,
   })  : type = CartType.combo,
@@ -70,6 +74,8 @@ class TechnicianOrderEntity {
     this.technicianAmount = 0,
     this.serviceAmount = 0,
     required this.services,
+    this.technicianSurchargeByDistance = 0,
+    this.technicianSurchargeByTime = 0,
   })  : type = CartType.package,
         combo = null,
         comboPackage = null;

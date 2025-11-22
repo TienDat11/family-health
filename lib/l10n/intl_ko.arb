@@ -741,5 +741,52 @@
   "noUsageHistory": "Chưa có lịch sử sử dụng",
   "usageDate": "Ngày sử dụng",
   "timesUsed": "Lần sử dụng",
-  "serviceUsed": "Dịch vụ sử dụng"
+  "serviceUsed": "Dịch vụ sử dụng",
+  "expireDate": "유효기간: 없음",
+  "expireDateUsage": "사용 기간: {days}일",
+  "@expireDateUsage": {
+    "description": "Expire date usage duration in days",
+    "placeholders": {
+      "days": {"type": "int", "example": "30"}
+    }
+  },
+  "expireDateNone": "유효기간: 없음",
+  "comboStatusActivated": "활성화됨",
+  "comboStatusPending": "대기 중",
+  "comboStatusDeclined": "거부됨",
+  "comboStatusCompleted": "완료됨",
+  "comboStatusCancelled": "취소됨",
+  "usageTimesFormat": "{time}분 x {times}회 사용",
+  "@usageTimesFormat": {
+    "description": "Format for usage time and number of times",
+    "placeholders": {
+      "time": {"type": "int", "example": "30"},
+      "times": {"type": "int", "example": "5"}
+    }
+  },
+  "timesLabel": "회",
+  "bonusGiftFormat": "{count}회 추가 제공",
+  "@bonusGiftFormat": {
+    "description": "Format for bonus gift times",
+    "placeholders": {
+      "count": {"type": "int", "example": "2"}
+    }
+  },
+  "comboTitleFormat": "{title} x {count}회",
+  "@comboTitleFormat": {
+    "description": "Format for combo title with count",
+    "placeholders": {
+      "title": {"type": "String", "example": "Oil Massage"},
+      "count": {"type": "int", "example": "5"}
+    }
+  },
+  "comboServiceTitleFormat": "{service} – {title} x {count}회",
+  "@comboServiceTitleFormat": {
+    "description": "Format for combo title with service and count",
+    "placeholders": {
+      "service": {"type": "String", "example": "Massage"},
+      "title": {"type": "String", "example": "Oil Massage"},
+      "count": {"type": "int", "example": "5"}
+    }
+  }
 }

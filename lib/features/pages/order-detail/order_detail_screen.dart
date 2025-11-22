@@ -66,6 +66,8 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialOrderDetailEvent(id: widget.id));
     });
+    // Lưu ý: Đảm bảo OrderBloc đã được register factory hoặc singleton hợp lý trong feature_locator
+    // Nếu dùng chung instance với màn hình list thì cần cẩn thận state.
     _orderBloc = featureLocator.get<OrderBloc>();
   }
 
@@ -85,11 +87,14 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
             ctx.read<OrderBloc>().add(ClearOrderMessage());
             return;
           }
+          // LOGIC QUAN TRỌNG: Kiểm tra xem sự kiện UseCombo có phải dành cho Order ID hiện tại không
           if (s.useComboOrderId == widget.id) {
+            // Lấy entity chi tiết từ OrderDetailBloc thay vì tìm trong list của OrderBloc
             final order = _bloc.state.entity;
             if (order != null) {
               await _startUseComboFlow(ctx, order);
             }
+            // Reset state điều hướng
             ctx.read<OrderBloc>().add(ConsumeUseComboNav());
           }
         },
@@ -127,8 +132,8 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
                       const OrderDetailPaymentWidget(),
                       SizedBox(height: UISizes.height.h16),
                       const OrderDetailPaymentDetail(),
-                       SizedBox(height: UISizes.height.h16),
-                       BlocBuilder<OrderDetailBloc, OrderDetailState>(
+                      SizedBox(height: UISizes.height.h16),
+                      BlocBuilder<OrderDetailBloc, OrderDetailState>(
                         builder: (_, state) {
                           if (state.entity?.type == CartType.combo) {
                             return const ComboDetailActionsWidget();
@@ -156,6 +161,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     );
   }
 
+  // ... (Các method _onRefresh, onComplainPressed, _onReorderPressed giữ nguyên)
   Future<void> _onRefresh() async {
     _bloc.add(RefreshOrderDetailEvent(id: widget.id));
     await _bloc.stream.skip(1).firstWhere((state) => !state.isLoading);
@@ -187,6 +193,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     );
   }
 
+  // ... (Method _sanitizeCartsForReorder giữ nguyên)
   List<CartEntity> _sanitizeCartsForReorder(List<CartEntity> carts) {
     return carts.map((cart) {
       final newItems = cart.items.map((item) {
@@ -223,6 +230,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     }).toList();
   }
 
+  // ... (Các method implementation của Interface và Delegate giữ nguyên)
   @override
   void onViewOrderJourney() {
     final entity = _bloc.state.entity;
@@ -281,6 +289,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     context.router.push(OrderDetailRoute(id: orderId));
   }
 
+  // ... (Logic _startUseComboFlow giữ nguyên vì đã đúng)
   Future<void> _startUseComboFlow(
       BuildContext context, OrderEntity order) async {
     final mapped = UseComboMapper.fromOrder(order);

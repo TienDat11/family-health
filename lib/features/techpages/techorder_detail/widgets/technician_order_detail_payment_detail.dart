@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glasses/domain/entities/order_entity.dart';
+import 'package:glasses/domain/entities/technician_order_entity.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
@@ -124,13 +125,20 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
       (b) => b.state.entity,
     );
 
+    final technicianOrder =
+        context.select<TechnicianOrderDetailBloc, TechnicianOrderEntity?>(
+      (b) => b.state.technicianOrder,
+    );
     if (entity == null) {
       return const SizedBox.shrink();
     }
+    if (technicianOrder == null) {
+      return const SizedBox.shrink();
+    }
 
-    final int surchargeTotal =
-        (entity.payment?.surcharges ?? const [])
-            .fold(0, (sum, e) => sum + e.amount);
+    final int technicianSurchargeTotal =
+        (technicianOrder.technicianSurchargeByDistance +
+            technicianOrder.technicianSurchargeByTime);
 
     return Container(
       color: UIColors.white,
@@ -198,7 +206,7 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
               ),
               UIText(
                 title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: surchargeTotal,
+                  price: technicianSurchargeTotal,
                   discount: 0,
                 )),
                 titleColor: UIColors.text,
@@ -211,7 +219,7 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
             children: [
               Expanded(
                 child: UIText(
-                  title: context.totalNetReceived ,
+                  title: context.totalNetReceived,
                   titleColor: UIColors.title,
                   fontWeight: FontWeight.w500,
                   titleSize: UISizes.font.sp16,
@@ -219,7 +227,8 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
               ),
               UIText(
                 title: context.vnd(MoneyUtils.getServiceMoney(
-                  price: entity.technicianAmount ?? 0,
+                  price:
+                      (entity.technicianAmount ?? 0) - technicianSurchargeTotal,
                   discount: 0,
                 )),
                 titleColor: UIColors.primaryColor,
@@ -229,7 +238,7 @@ class TechnicianOrderDetailPaymentDetail extends StatelessWidget {
             ],
           ),
           UIText(
-            title: context.fundsTransferAfterOrderCompletion, 
+            title: context.fundsTransferAfterOrderCompletion,
             titleColor: UIColors.text,
             fontWeight: FontWeight.w400,
             titleSize: UISizes.font.sp12,

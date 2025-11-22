@@ -25,7 +25,8 @@ class UIOrderComboContentItem extends StatelessWidget {
     final fullTitle =
         serviceName.isNotEmpty ? '$serviceName – $comboTitle' : comboTitle;
 
-    final usageTime = entity.usageTimeMinutes ?? entity.combo?.usageTime ?? 0;
+    final raw = entity.serviceOption?.title;
+    final int? usageTime = raw == null ? null : int.tryParse(raw.trim());
     final totalUses = entity.totalUses();
     final giveMore = entity.giveMore ?? 0;
     final originalUses = entity.numberUsage ?? 0;
@@ -61,7 +62,7 @@ class UIOrderComboContentItem extends StatelessWidget {
                   runSpacing: 0,
                   children: [
                     UIRichText(
-                      title: '${comboTitle}p x $originalUses lần sử dụng',
+                      title: '${usageTime}p x $originalUses lần sử dụng',
                       titleColor: UIColors.text,
                       titleSize: UISizes.font.sp12,
                       fontWeight: FontWeight.w400,
