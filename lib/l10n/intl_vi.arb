@@ -513,7 +513,7 @@
   "accumulate4DiscountsGet5thFree": "Tích trữ 4 lần khuyến mãi sẽ được MIỄN PHÍ gói dịch vụ cho lần sử dụng thứ 5.",
   "exampleProgressiveDiscounts": "Ví dụ: Lần 1 bạn không dùng khuyến mãi 10% trên giá gói. Lần tiếp theo bạn sẽ được khuyến mãi 20%, tương tự 30%, 40% cho các lần tiếp theo. Lần thứ 5 được Miễn phí gói dịch vụ.",
   "pleaseLoginForBetterService": "Vui lòng đăng nhập để sử dụng dịch vụ tốt hơn",
-  "entityRating": "{file} (320)",
+    "entityRating": "{rating} ({count})",
   "serveTimed": "{file}:",
   "packageTitle": "{file}:",
   "numOfOption": "x{field}",
@@ -556,7 +556,7 @@
   "payContent": "Nội dung CK",
   "scanQRCodeMessage": "Quét mã QR để thanh toán đơn hàng",
   "scanQRCodeToPayMessage": "Sau khi đã chuyển khoản thành công, vui lòng bấm Xác nhận đã chuyển khoản. Hệ thống sẽ kiểm tra và xác nhận giao dịch của bạn!",
-  "confirmScanQRToPay": "Xác nhận đã chuyển khoản",
+  "confirmScanQRToPay": "Xác nhận đã CK",
   "saveQRCode": "Lưu mã QR",
   "nearby": "Gần bạn",
   "allHistoryTransactions": "Tất cả",
@@ -788,5 +788,6 @@
         "title": {"type": "String", "example": "Oil Massage"},
         "count": {"type": "int", "example": "5"}
       }
-    }
+    },
+    "saveQRImageSuccess": "Đã lưu mã QR vào thư viện ảnh!"
 }

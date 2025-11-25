@@ -79,7 +79,9 @@ class ComboDetailBloc extends BaseBloc<ComboDetailEvent, ComboDetailState> {
         isFavoritedInBackend: isFavoritedInBackend,
         favouriteId: favouriteId,
       ));
-    } catch (e) {}
+    } catch (e) {
+      emit(state.copyWith(isInitialLoading: false));
+    }
   }
 
   FutureOr<void> _onSelectedPackage(

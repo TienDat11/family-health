@@ -308,7 +308,6 @@ class _PaymentPackageItemListState extends State<PaymentPackageItemList>
                           onApply: (item, updatedOptions) {
                             if (updatedOptions.isEmpty) return;
                             final newOpt = updatedOptions.first;
-                            // Preserve original technicians to prevent duplicates
                             newOpt.technicians = opt.technicians;
                             bloc.add(UpdateCartItemOptionAtIndexEvent(
                               cartId: entity.id,

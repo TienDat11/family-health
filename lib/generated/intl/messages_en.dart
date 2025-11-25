@@ -40,7 +40,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m7(file) => "_entities.length: ${file}";
 
-  static String m8(file) => "${file} (320)";
+  static String m8(rating, count) => "${rating} (${count})";
 
   static String m9(field) => "Please enter ${field}.";
 
@@ -980,6 +980,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "save": MessageLookupByLibrary.simpleMessage("Save"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("Save Edit"),
         "saveQRCode": MessageLookupByLibrary.simpleMessage("Save QR Code"),
+        "saveQRImageSuccess": MessageLookupByLibrary.simpleMessage(
+            "Đã lưu mã QR vào thư viện ảnh!"),
         "saved": MessageLookupByLibrary.simpleMessage("Saved"),
         "savedService": MessageLookupByLibrary.simpleMessage("Saved service"),
         "savedStaff": MessageLookupByLibrary.simpleMessage("Saved staff"),

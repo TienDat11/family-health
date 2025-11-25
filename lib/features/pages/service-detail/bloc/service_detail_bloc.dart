@@ -102,7 +102,9 @@ class ServiceDetailBloc
         favouriteId: favouriteId,
         addresses: addresses,
       ));
-    } catch (_) {}
+    } catch (_) {
+      emit(state.copyWith(isInitialLoading: false));
+    }
   }
 
   void _onSelectedPackage(

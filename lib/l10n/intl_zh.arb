@@ -513,7 +513,7 @@
   "accumulate4DiscountsGet5thFree": "累计 4 次折扣，第 5 次服务免费。",
   "exampleProgressiveDiscounts": "示例：如果您首次未使用 10% 折扣，则下次可享受 20% 折扣，依次递增至 30%、40%，第 5 次则免费。",
   "pleaseLoginForBetterService": "请登录以获得更好的服务",
-  "entityRating": "{file} (320)",
+  "entityRating": "{rating} ({count})",
   "serveTimed": "{file}：",
   "packageTitle": "{file}：",
   "numOfOption": "x{field}",
@@ -788,5 +788,6 @@
       "title": {"type": "String", "example": "Oil Massage"},
       "count": {"type": "int", "example": "5"}
     }
-  }
+  },
+  "saveQRImageSuccess": "Đã lưu mã QR vào thư viện ảnh!"
 }

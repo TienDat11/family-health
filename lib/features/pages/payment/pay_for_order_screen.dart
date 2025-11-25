@@ -2,7 +2,9 @@ import 'dart:async';
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gal/gal.dart';
 import 'package:glasses/data/models/user_model.dart';
 import 'package:glasses/data/responses/month_combo_order_response.dart';
 import 'package:glasses/domain/entities/order_created_entity.dart';
@@ -16,6 +18,7 @@ import 'package:glasses/features/shared/ui_colors.dart';
 import 'package:glasses/features/shared/ui_images.dart';
 import 'package:glasses/features/shared/ui_sizes.dart';
 import 'package:glasses/features/shared/ui_strings.dart';
+import 'package:glasses/features/widgets/buttons/app_button_style.dart';
 import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/common/base_view.dart';
 import 'package:glasses/features/widgets/headers/title_header.dart';
@@ -105,10 +108,41 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
     return "$m:${s.toString().padLeft(2, '0')}";
   }
 
+  Future<void> _saveQrToGallery() async {
+    try {
+      bool hasAccess = await Gal.hasAccess();
+      if (!hasAccess) {
+        await Gal.requestAccess();
+      }
+
+      final ByteData bytes = await rootBundle.load(UIImages.paymentQR);
+      final Uint8List list = bytes.buffer.asUint8List();
+
+      await Gal.putImageBytes(list,
+          name: "payment_qr_${DateTime.now().millisecondsSinceEpoch}");
+
+      if (mounted) {
+        ToastUtils.show(
+          context,
+          title: context.succeed,
+          message: context.saveQRImageSuccess,
+          bgColor: UIColors.green300,
+          prColor: UIColors.green500,
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ToastUtils.show(
+          context,
+          message: "Lỗi khi lưu ảnh: $e",
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final amount = widget.entity.totalMoneyAllOrder -
-        widget.entity.totalPromotionAmountAllOrder;
+    final amount = widget.entity.totalMoneyAllOrder;
     final paymentContent = widget.entity.paymentContent ?? '';
 
     return BaseView.bloc(
@@ -275,7 +309,22 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                   ),
                   child: Row(
                     children: [
-                      Flexible(
+                      Expanded(
+                        child: UIOutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            fixedSize: Size(double.infinity, UISizes.height.h40),
+                          ).merge(AppButtonStyle.primaryOutlineButtonStyle),
+                          onPressed: _saveQrToGallery,
+                          child: UIText(
+                            title: context.saveQRCode,
+                            titleColor: UIColors.primary,
+                            fontWeight: FontWeight.w600,
+                            titleSize: UISizes.font.sp14,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: UISizes.width.w16),
+                      Expanded(
                         child: UIFullFillButton(
                           onPressed: () {
                             final clientId = profile?.id ?? '';
@@ -322,6 +371,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                             title: context.confirmScanQRToPay,
                             titleColor: UIColors.white,
                             fontWeight: FontWeight.w500,
+                            titleSize: UISizes.font.sp14,
                           ),
                         ),
                       ),

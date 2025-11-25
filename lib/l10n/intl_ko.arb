@@ -513,7 +513,7 @@
   "accumulate4DiscountsGet5thFree": "할인을 4번 누적하면 5번째 서비스가 무료입니다.",
   "exampleProgressiveDiscounts": "예: 첫 번째 사용 시 10% 할인을 사용하지 않으면, 다음 사용 시 20%, 그다음 30%, 40%까지 증가하며, 5번째 사용 시 무료가 됩니다.",
   "pleaseLoginForBetterService": "더 나은 서비스를 위해 로그인하세요",
-  "entityRating": "{file} (320)",
+  "entityRating": "{rating} ({count})",
   "serveTimed": "{file}:",
   "packageTitle": "{file}:",
   "numOfOption": "x{field}",
@@ -788,5 +788,6 @@
       "title": {"type": "String", "example": "Oil Massage"},
       "count": {"type": "int", "example": "5"}
     }
-  }
+  },
+  "saveQRImageSuccess": "Đã lưu mã QR vào thư viện ảnh!"
 }

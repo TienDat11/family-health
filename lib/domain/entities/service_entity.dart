@@ -37,6 +37,7 @@ class ServiceEntity extends CartEntity {
   final String description;
   final int numOfUsed;
   final double rating;
+  final int countRating;
   final String price;
   final List<PackageServiceEntity> packages;
   final List<RatingEntity>? listRatings;
@@ -50,6 +51,7 @@ class ServiceEntity extends CartEntity {
     required this.price,
     required this.numOfUsed,
     required this.rating,
+    this.countRating = 0,
     this.packages = const [],
     super.surcharges = const [],
     this.listRatings = const [],

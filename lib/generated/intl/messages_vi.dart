@@ -40,7 +40,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m7(file) => "_entities.length: ${file}";
 
-  static String m8(file) => "${file} (320)";
+  static String m8(rating, count) => "${rating} (${count})";
 
   static String m9(field) => "Vui lòng nhập ${field}.";
 
@@ -405,7 +405,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmRemoveSavedService": MessageLookupByLibrary.simpleMessage(
             "Bạn có chắc chắn muốn bỏ lưu dịch vụ này khỏi mục đã lưu?"),
         "confirmScanQRToPay":
-            MessageLookupByLibrary.simpleMessage("Xác nhận đã chuyển khoản"),
+            MessageLookupByLibrary.simpleMessage("Xác nhận đã CK"),
         "confirmationCompleted":
             MessageLookupByLibrary.simpleMessage("Xác nhận hoàn thành!"),
         "contactInformation":
@@ -981,6 +981,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "save": MessageLookupByLibrary.simpleMessage("Lưu"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("Lưu chỉnh sửa"),
         "saveQRCode": MessageLookupByLibrary.simpleMessage("Lưu mã QR"),
+        "saveQRImageSuccess": MessageLookupByLibrary.simpleMessage(
+            "Đã lưu mã QR vào thư viện ảnh!"),
         "saved": MessageLookupByLibrary.simpleMessage("Đã lưu"),
         "savedService": MessageLookupByLibrary.simpleMessage("Dịch vụ đã lưu"),
         "savedStaff": MessageLookupByLibrary.simpleMessage("Nhân viên đã lưu"),

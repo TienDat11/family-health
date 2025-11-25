@@ -18,8 +18,11 @@ class LocationServices {
   LocationServices._internal();
   factory LocationServices() => _instance;
 
-  static const double _defaultLat = 16.065734;
-  static const double _defaultLon = 108.16955;
+  // Vietnam bounds for validation (optional)
+  static const double _minLatVietnam = 8.5;
+  static const double _maxLatVietnam = 23.4;
+  static const double _minLonVietnam = 102.1;
+  static const double _maxLonVietnam = 109.5;
 
   String? _address;
   Position? _lastPosition;
@@ -33,9 +36,8 @@ class LocationServices {
     final original = input.trim();
     LogUtils.d('[FG] input="$original"');
     if (original.isEmpty) {
-      const fb = GeoPointEntity(latitude: _defaultLat, longitude: _defaultLon);
-      LogUtils.d('[FG] empty -> fallback ${fb.latitude},${fb.longitude}');
-      return fb;
+      LogUtils.d('[FG] empty input -> return null');
+      return null;
     }
 
     final parsed = _tryParseLatLon(original);
@@ -89,30 +91,53 @@ class LocationServices {
     }
 
     hit ??= await _provinceOnlyCenter(pa);
-    hit ??= const GeoPointEntity(latitude: _defaultLat, longitude: _defaultLon);
 
-    _forwardCache[key] = hit;
-    LogUtils.d('[FG] result ${hit.latitude},${hit.longitude}');
+    if (hit != null) {
+      _forwardCache[key] = hit;
+      LogUtils.d('[FG] result ${hit.latitude},${hit.longitude}');
+    } else {
+      LogUtils.d('[FG] no valid location found for "$original"');
+    }
     return hit;
   }
 
   GeoPointEntity? _tryParseLatLon(String s) {
-    final cleaned = s.replaceAll(';', ' ').replaceAll(',', ' ');
-    final parts =
-        cleaned.split(RegExp(r'\s+')).where((e) => e.isNotEmpty).toList();
-    if (parts.length == 2) {
+    // Support multiple delimiters: space, comma, semicolon, pipe
+    var cleaned = s.trim();
+    
+    // Replace common delimiters with space
+    cleaned = cleaned
+        .replaceAll(RegExp(r'[,;|\-]'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    
+    final parts = cleaned.split(' ').where((e) => e.isNotEmpty).toList();
+    
+    if (parts.length >= 2) {
       final lat = double.tryParse(parts[0]);
       final lon = double.tryParse(parts[1]);
+      
+      // Validate standard lat/lon ranges
       if (lat != null &&
           lon != null &&
           lat >= -90 &&
           lat <= 90 &&
           lon >= -180 &&
           lon <= 180) {
+        
+        LogUtils.d('[FG] parsed coords lat=$lat, lon=$lon');
         return GeoPointEntity(latitude: lat, longitude: lon);
       }
     }
     return null;
+  }
+  
+  /// Validates if coordinates are within Vietnam bounds
+  bool _isInVietnam(double lat, double lon) {
+    return lat >= _minLatVietnam &&
+        lat <= _maxLatVietnam &&
+        lon >= _minLonVietnam &&
+        lon <= _maxLonVietnam;
   }
 
   Future<GeoPointEntity?> _geocodeAndValidate(

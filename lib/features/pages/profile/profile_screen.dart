@@ -306,12 +306,12 @@ class _ProfileScreenState extends State<ProfileScreen>
                 onPressed: logout,
                 hasBottomBorder: true,
               ),
-              UINavigationLabel(
-                icon: UISvgs.deleteSvg,
-                title: context.leaveGroup,
-                onPressed: withdraw,
-                hasBottomBorder: false,
-              ),
+              // UINavigationLabel(
+              //   icon: UISvgs.deleteSvg,
+              //   title: context.leaveGroup,
+              //   onPressed: withdraw,
+              //   hasBottomBorder: false,
+              // ),
             ],
           ),
         );
