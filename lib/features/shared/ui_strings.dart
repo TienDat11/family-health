@@ -333,8 +333,10 @@ extension AppTexts on BuildContext {
   String get selectTechnician => S.of(this).selectTechnician;
 
   String get pleaseSelectOneTechnician => S.of(this).pleaseSelectOneTechnician;
-  String pleaseSelectEnoughTechnicians(int count) => S.of(this).pleaseSelectEnoughTechnicians(count);
-  String get pleaseSelectEnoughTechniciansForServices => S.of(this).pleaseSelectEnoughTechniciansForServices;
+  String pleaseSelectEnoughTechnicians(int count) =>
+      S.of(this).pleaseSelectEnoughTechnicians(count);
+  String get pleaseSelectEnoughTechniciansForServices =>
+      S.of(this).pleaseSelectEnoughTechniciansForServices;
 
   String get pleaseSelectAllFields => S.of(this).pleaseSelectAllFields;
 
@@ -730,7 +732,7 @@ extension AppTexts on BuildContext {
   String get pleaseLoginForBetterService =>
       S.of(this).pleaseLoginForBetterService;
 
-  String entityRating(double file) => S.of(this).entityRating(file);
+  String entityRating(double rating, int countRating) => S.of(this).entityRating(rating, countRating);
   String serveTimed(String file) => S.of(this).serveTimed(file);
   String packageTitle(String file) => S.of(this).packageTitle(file);
   String numOfOption(int file) => S.of(this).numOfOption(file);
@@ -991,9 +993,11 @@ extension AppTexts on BuildContext {
   String get complainDetailTitle => S.of(this).complainDetailTitle;
   String get complainNotFound => S.of(this).complainNotFound;
   String get complainProcessedMessage => S.of(this).complainProcessedMessage;
-  String get complainRequestInitialized => S.of(this).complainRequestInitialized;
+  String get complainRequestInitialized =>
+      S.of(this).complainRequestInitialized;
   String get complainRefundCompleted => S.of(this).complainRefundCompleted;
-  String get complainRefundNotCompleted => S.of(this).complainRefundNotCompleted;
+  String get complainRefundNotCompleted =>
+      S.of(this).complainRefundNotCompleted;
   String get complainTotalRefundAmount => S.of(this).complainTotalRefundAmount;
   String get complainReason => S.of(this).complainReason;
   String get complainDescription => S.of(this).complainDescription;
@@ -1009,4 +1013,5 @@ extension AppTexts on BuildContext {
   String get usageDate => S.of(this).usageDate;
   String get timesUsed => S.of(this).timesUsed;
   String get serviceUsed => S.of(this).serviceUsed;
-  }
+  String get saveQRImageSuccess => S.of(this).saveQRImageSuccess;
+}

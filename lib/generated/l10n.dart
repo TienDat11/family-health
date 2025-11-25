@@ -4620,13 +4620,13 @@ class S {
     );
   }
 
-  /// `{file} (320)`
-  String entityRating(Object file) {
+  /// `{rating} ({count})`
+  String entityRating(Object rating, Object count) {
     return Intl.message(
-      '$file (320)',
+      '$rating ($count)',
       name: 'entityRating',
       desc: '',
-      args: [file],
+      args: [rating, count],
     );
   }
 
@@ -6858,6 +6858,16 @@ class S {
       name: 'comboServiceTitleFormat',
       desc: 'Format for combo title with service and count',
       args: [service, title, count],
+    );
+  }
+
+  /// `Đã lưu mã QR vào thư viện ảnh!`
+  String get saveQRImageSuccess {
+    return Intl.message(
+      'Đã lưu mã QR vào thư viện ảnh!',
+      name: 'saveQRImageSuccess',
+      desc: '',
+      args: [],
     );
   }
 }

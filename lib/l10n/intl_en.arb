@@ -514,7 +514,7 @@
   "accumulate4DiscountsGet5thFree": "Accumulate 4 discounts to get the 5th service for FREE.",
   "exampleProgressiveDiscounts": "Example: If you don't use the 10% discount on the first time, you will get a 20% discount the next time, then 30%, 40%, and finally the 5th time will be free.",
   "pleaseLoginForBetterService": "Please log in for better service",
-  "entityRating": "{file} (320)",
+  "entityRating": "{rating} ({count})",
   "serveTimed": "{file}:",
   "packageTitle": "{file}:",
   "numOfOption": "x{field}",
@@ -788,5 +788,6 @@
       "title": {"type": "String", "example": "Oil Massage"},
       "count": {"type": "int", "example": "5"}
     }
-  }
+  },
+  "saveQRImageSuccess": "Đã lưu mã QR vào thư viện ảnh!"
 }

@@ -39,7 +39,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m7(file) => "_entities.length: ${file}";
 
-  static String m8(file) => "${file} (320)";
+  static String m8(rating, count) => "${rating} (${count})";
 
   static String m9(field) => "${field}을(를) 입력해주세요.";
 
@@ -872,6 +872,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "save": MessageLookupByLibrary.simpleMessage("저장"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("수정 저장"),
         "saveQRCode": MessageLookupByLibrary.simpleMessage("QR 코드 저장"),
+        "saveQRImageSuccess": MessageLookupByLibrary.simpleMessage(
+            "Đã lưu mã QR vào thư viện ảnh!"),
         "saved": MessageLookupByLibrary.simpleMessage("저장됨"),
         "savedService": MessageLookupByLibrary.simpleMessage("저장된 서비스"),
         "savedStaff": MessageLookupByLibrary.simpleMessage("저장된 직원"),

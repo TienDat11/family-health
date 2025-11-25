@@ -36,20 +36,7 @@ class UIOrderComboItemNew extends StatelessWidget {
     if (entity.expireDate != null) {
       return entity.expireDate;
     }
-
-    final activationTimeString = entity.activateTime;
-    final durationMinutes = entity.usageTimeMinutes;
-
-    if (activationTimeString == null || durationMinutes == null) {
-      return null;
-    }
-
-    final activationTime = DateTime.tryParse(activationTimeString);
-    if (activationTime == null) {
-      return null;
-    }
-
-    return activationTime.add(Duration(minutes: durationMinutes));
+    return null;
   }
 
   String _statusText(BuildContext context, String? raw) {
@@ -160,8 +147,8 @@ class UIOrderComboItemNew extends StatelessWidget {
                         children: [
                           UIText(
                             title: serviceName.isNotEmpty
-                                ? context.comboServiceTitleFormat(
-                                    serviceName, comboTitle, totalUses)
+                                ? context.comboServiceTitleFormat(serviceName,
+                                    comboTitle, entity.numberUsage ?? 0)
                                 : context.comboTitleFormat(
                                     comboTitle, totalUses),
                             titleColor: UIColors.title,
@@ -176,7 +163,7 @@ class UIOrderComboItemNew extends StatelessWidget {
                             children: [
                               UIRichText(
                                 title: context.usageTimesFormat(
-                                    usageTime ?? 0, totalUses),
+                                    usageTime ?? 0, entity.numberUsage ?? 0),
                                 titleColor: UIColors.text,
                                 titleSize: UISizes.font.sp12,
                                 fontWeight: FontWeight.w400,

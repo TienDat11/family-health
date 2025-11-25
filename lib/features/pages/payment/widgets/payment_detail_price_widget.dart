@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glasses/domain/entities/cart_entity.dart';
 import 'package:glasses/features/pages/payment/bloc/payment_bloc.dart';
 import 'package:glasses/features/shared/money_utils.dart';
 import 'package:glasses/features/shared/ui_colors.dart';
@@ -146,18 +147,29 @@ class PaymentDetailPriceWidget extends StatelessWidget {
                   titleSize: UISizes.font.sp14,
                 ),
               ),
-              BlocSelector<PaymentBloc, PaymentState, bool>(
-                selector: (state) => state.isInitialLoading,
-                builder: (_, isInitialLoading) {
-                  if (isInitialLoading) {
+              BlocSelector<PaymentBloc, PaymentState,
+                  ({bool isLoading, CartType type, int deposit, int total})>(
+                // Sử dụng Record để selector lấy nhiều trường cùng lúc, hạn chế rebuild không cần thiết
+                selector: (state) => (
+                  isLoading: state.isInitialLoading,
+                  type: state.type,
+                  deposit: state.depositPrice,
+                  total: state.totalPrice,
+                ),
+                builder: (_, data) {
+                  if (data.isLoading) {
                     return LoadingSkeleton(
                       height: UISizes.height.h20,
                       width: UISizes.width.w80,
                     );
                   }
+
+                  final int priceDisplay =
+                      data.type == CartType.combo ? data.total : data.deposit;
+
                   return UIText(
                     title: context.vnd(MoneyUtils.getServiceMoney(
-                      price: depositPrice,
+                      price: priceDisplay,
                       discount: 0,
                     )),
                     titleColor: UIColors.text,

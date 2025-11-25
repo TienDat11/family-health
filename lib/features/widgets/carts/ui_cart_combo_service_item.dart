@@ -31,16 +31,19 @@ class UiCartComboServiceItem extends StatelessWidget {
 
     final String serviceName = service?.title ?? cartItem?.title ?? '';
     final String optionName = option?.title ?? '';
+    final String packageName = packageCombo?.title ?? '';
 
-    final String titleLine1 = (serviceName.isNotEmpty && optionName.isNotEmpty)
-        ? '$serviceName x ${optionName.withMinutesSuffix()}'
+    final String titleLine1 = (serviceName.isNotEmpty &&
+            optionName.isNotEmpty &&
+            packageName.isNotEmpty)
+        ? '$packageName - $serviceName x ${optionName.withMinutesSuffix()}'
         : serviceName;
 
     final String titleLine2 =
         "${cartItem?.numberUse} ${(cartItem?.giveMore != null && cartItem?.giveMore != 0) ? '+ ${cartItem?.giveMore}' : ''} lần sử dụng";
 
     final String fullTitle = '$titleLine1\n$titleLine2';
-
+    final int usageTimeDisplay = int.tryParse(optionName) ?? entity.usageTime;
     return Row(
       children: [
         BorderImage.network(
@@ -59,7 +62,7 @@ class UiCartComboServiceItem extends StatelessWidget {
               children: [
                 UIText(
                   title: fullTitle,
-                  maxLines: 2,
+                  maxLines: 4,
                   fontWeight: FontWeight.w600,
                   titleSize: UISizes.font.sp14,
                   titleColor: UIColors.text,
@@ -67,7 +70,7 @@ class UiCartComboServiceItem extends StatelessWidget {
                 ),
                 SizedBox(height: UISizes.height.h4),
                 UIText(
-                  title: context.usageTime(entity.usageTime),
+                  title: context.usageTime(usageTimeDisplay),
                   titleColor: UIColors.title,
                   titleSize: UISizes.font.sp12,
                   fontWeight: FontWeight.w500,

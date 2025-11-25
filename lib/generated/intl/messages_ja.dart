@@ -33,7 +33,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m7(file) => "_entities.length: ${file}";
 
-  static String m8(file) => "${file} (320)";
+  static String m8(rating, count) => "${rating} (${count})";
 
   static String m9(field) => "入力してください ${field}。";
 
@@ -859,6 +859,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "save": MessageLookupByLibrary.simpleMessage("保存"),
         "saveEdit": MessageLookupByLibrary.simpleMessage("編集を保存"),
         "saveQRCode": MessageLookupByLibrary.simpleMessage("QRコードを保存"),
+        "saveQRImageSuccess": MessageLookupByLibrary.simpleMessage(
+            "Đã lưu mã QR vào thư viện ảnh!"),
         "saved": MessageLookupByLibrary.simpleMessage("保存済み"),
         "savedService": MessageLookupByLibrary.simpleMessage("保存されたサービス"),
         "savedStaff": MessageLookupByLibrary.simpleMessage("保存されたスタッフ"),

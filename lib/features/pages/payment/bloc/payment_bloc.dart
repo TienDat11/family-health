@@ -148,11 +148,11 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     return MonthComboOrderParams(
       clientId: clientId,
       addressId: addressId,
-      userBankId: null, // Hoặc state.paymentMethod?.bankId nếu có
-      isCashPayment: state.paymentMethod == PaymentMethod.cash, // Sửa lại
+      userBankId: null,
+      isCashPayment: state.paymentMethod == PaymentMethod.cash,
       note: note,
       listOrderMonthCombo: entries,
-      onWeb: kIsWeb, // Thêm onWeb
+      onWeb: kIsWeb,
     );
   }
 
@@ -186,7 +186,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
                 price: '0',
                 numOfUsed: 0,
                 rating: 0.0,
-                listVouchers: []); // Fallback
+                listVouchers: []);
           }
         }),
       ]);
@@ -699,6 +699,7 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
     Emitter<PaymentState> emit,
   ) async {
     try {
+      emit(state.loading());
       confirmPayment.setParams(
         ConfirmComboPaymentParams(
           clientId: event.clientId,
@@ -706,9 +707,11 @@ class PaymentBloc extends BaseBloc<PaymentEvent, PaymentState> {
         ),
       );
       await confirmPayment.exec();
+      emit(state.unloading());
       event.onSuccess?.call();
     } catch (e) {
       LogUtils.e("Xác nhận thanh toán thất bại: ${e.toString()}");
+      emit(state.unloading());
       event.onFailure?.call();
     }
   }
