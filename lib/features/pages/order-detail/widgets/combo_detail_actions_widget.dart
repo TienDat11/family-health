@@ -12,9 +12,13 @@ import 'package:glasses/features/widgets/buttons/buttons.dart';
 import 'package:glasses/features/widgets/labels/ui_text.dart';
 
 class ComboDetailActionsWidget extends StatelessWidget {
-  const ComboDetailActionsWidget({super.key});
+  final VoidCallback? onComplainPressed;
 
-  // Logic kiểm tra ngày hết hạn (View Logic)
+  const ComboDetailActionsWidget({
+    super.key,
+    this.onComplainPressed,
+  });
+
   bool _notExpiredByDay(DateTime? expireDate) {
     if (expireDate == null) return true;
     final nowLocal = DateTime.now();
@@ -33,6 +37,8 @@ class ComboDetailActionsWidget extends StatelessWidget {
         context.select<OrderDetailBloc, OrderEntity?>((b) => b.state.entity);
     if (entity == null) return const SizedBox.shrink();
     final raw = (entity.comboStatusRaw ?? '').trim();
+
+    final isRejected = raw == 'tuChoiKichHoat';
     final isWaitingActivation = raw == 'choKichHoat';
     final isActivated = raw == 'daKichHoat';
 
@@ -41,42 +47,42 @@ class ComboDetailActionsWidget extends StatelessWidget {
     final isCancelledEnum = entity.status == OrderStatus.cancelled;
     final isCompletedEnum = entity.status == OrderStatus.completed;
 
-    if (isCancelledRaw ||
-        isCompletedRaw ||
-        isCancelledEnum ||
-        isCompletedEnum) {
+    final bool hideComplain =
+        isCancelledRaw || isCompletedRaw || isCancelledEnum || isCompletedEnum;
+
+    if (hideComplain) {
       return Container(
         margin: EdgeInsets.only(
           top: UISizes.square.r12,
           bottom: MediaQuery.of(context).padding.bottom,
         ),
-        child: const OrderDetailComplainWidget(onComplain: null),
+        child: OrderDetailComplainWidget(onComplain: onComplainPressed),
       );
     }
 
-    if (isWaitingActivation) {
-      return Container(
-        margin: EdgeInsets.only(
-          top: UISizes.square.r12,
-          bottom: MediaQuery.of(context).padding.bottom,
-        ),
-        child: const OrderDetailComplainWidget(onComplain: null),
-      );
-    }
     final hasRemain = (entity.numberUsageRemaining ?? 0) > 0;
     final stillValid = _notExpiredByDay(entity.expireDate);
     final showUseButton = isActivated && hasRemain && stillValid;
+    if (isWaitingActivation || isRejected) {
+      return Container(
+        margin: EdgeInsets.only(
+          top: UISizes.square.r12,
+          bottom: MediaQuery.of(context).padding.bottom,
+        ),
+        child: OrderDetailComplainWidget(onComplain: onComplainPressed),
+      );
+    }
 
-    return Container(
-      margin: EdgeInsets.only(
-        top: UISizes.square.r12,
-        bottom: MediaQuery.of(context).padding.bottom,
-      ),
-      padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
-      child: Column(
-        children: [
-          const OrderDetailComplainWidget(onComplain: null),
-          if (showUseButton) ...[
+    if (showUseButton) {
+      return Container(
+        margin: EdgeInsets.only(
+          top: UISizes.square.r12,
+          bottom: MediaQuery.of(context).padding.bottom,
+        ),
+        padding: EdgeInsets.symmetric(horizontal: UISizes.square.r16),
+        child: Column(
+          children: [
+            OrderDetailComplainWidget(onComplain: onComplainPressed),
             SizedBox(height: UISizes.square.r12),
             UIFullFillButton(
               onPressed: () {
@@ -93,8 +99,16 @@ class ComboDetailActionsWidget extends StatelessWidget {
               ),
             ),
           ],
-        ],
+        ),
+      );
+    }
+
+    return Container(
+      margin: EdgeInsets.only(
+        top: UISizes.square.r12,
+        bottom: MediaQuery.of(context).padding.bottom,
       ),
+      child: OrderDetailComplainWidget(onComplain: onComplainPressed),
     );
   }
 }

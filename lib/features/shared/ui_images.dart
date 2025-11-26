@@ -59,4 +59,5 @@ class UIImages {
   static const String tivi = "assets/images/tivi.png";
   static const String oops = "assets/images/oops.png";
   static const String ring = "assets/images/ring.png";
+  static const String qrImage = "assets/images/qr-images.jpg";
 }

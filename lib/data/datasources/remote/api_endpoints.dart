@@ -112,4 +112,5 @@ class ApiEndpoints {
   static const String orderMonthCombo = '/orders/month-combo';
   static const String paymentOrderCombo = "/orders/payment-order-combo";
   static const String validateOrderCombo = "/orders/validate-order-combo";
+  static const String showQrBank = '/banks/show-qr-bank?isAccountPaymentDefault=true&isPaymentDisplay=true';
 }

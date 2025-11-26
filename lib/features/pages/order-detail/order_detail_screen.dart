@@ -66,8 +66,6 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.add(InitialOrderDetailEvent(id: widget.id));
     });
-    // Lưu ý: Đảm bảo OrderBloc đã được register factory hoặc singleton hợp lý trong feature_locator
-    // Nếu dùng chung instance với màn hình list thì cần cẩn thận state.
     _orderBloc = featureLocator.get<OrderBloc>();
   }
 
@@ -87,14 +85,11 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
             ctx.read<OrderBloc>().add(ClearOrderMessage());
             return;
           }
-          // LOGIC QUAN TRỌNG: Kiểm tra xem sự kiện UseCombo có phải dành cho Order ID hiện tại không
           if (s.useComboOrderId == widget.id) {
-            // Lấy entity chi tiết từ OrderDetailBloc thay vì tìm trong list của OrderBloc
             final order = _bloc.state.entity;
             if (order != null) {
               await _startUseComboFlow(ctx, order);
             }
-            // Reset state điều hướng
             ctx.read<OrderBloc>().add(ConsumeUseComboNav());
           }
         },
@@ -136,7 +131,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
                       BlocBuilder<OrderDetailBloc, OrderDetailState>(
                         builder: (_, state) {
                           if (state.entity?.type == CartType.combo) {
-                            return const ComboDetailActionsWidget();
+                            return ComboDetailActionsWidget(
+                              onComplainPressed: onComplainPressed,
+                            );
                           }
                           return OrderDetailActionsWidget(
                             onComplainPressed: onComplainPressed,
@@ -230,7 +227,6 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     }).toList();
   }
 
-  // ... (Các method implementation của Interface và Delegate giữ nguyên)
   @override
   void onViewOrderJourney() {
     final entity = _bloc.state.entity;
