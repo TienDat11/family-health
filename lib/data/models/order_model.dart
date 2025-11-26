@@ -149,6 +149,7 @@ extension OrderModelExtension on OrderModel {
   String? _normalizeComboActivationRaw(String? v) {
     if (v == 'daKichHoat') return 'daKichHoat';
     if (v == 'choKichHoat') return 'choKichHoat';
+    if (v == 'tuChoiKichHoat') return 'tuChoiKichHoat';
     return null;
   }
 

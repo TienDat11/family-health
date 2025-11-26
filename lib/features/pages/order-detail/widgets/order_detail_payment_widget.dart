@@ -90,14 +90,14 @@ class OrderDetailPaymentWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   UIText(
-                    title: "************226",
+                    title: "************769",
                     titleColor: UIColors.text,
                     fontWeight: FontWeight.w600,
                     titleSize: UISizes.font.sp14,
                   ),
                   SizedBox(height: UISizes.square.r8),
                   UIText(
-                    title: "Thu Duyên Nguyễn",
+                    title: "CONG TY CO PHAN NAM TONG GROUP",
                     titleColor: UIColors.text,
                     fontWeight: FontWeight.w400,
                     titleSize: UISizes.font.sp14,

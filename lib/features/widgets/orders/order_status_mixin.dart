@@ -126,6 +126,13 @@ mixin OrderStatusMixin {
           fontWeight: FontWeight.w600,
           titleSize: UISizes.font.sp14,
         );
+      case 'tuChoiKichHoat':
+        return UIText(
+          title: 'Từ chối kích hoạt',
+          titleColor: UIColors.red500,
+          fontWeight: FontWeight.w600,
+          titleSize: UISizes.font.sp14,
+        );
       default:
         return UIText(
           title: context.statusValue(v),

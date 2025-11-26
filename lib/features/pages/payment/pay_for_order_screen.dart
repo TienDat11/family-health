@@ -48,10 +48,7 @@ class OwnerPaymentAccount {
 }
 
 class _PayForOrderScreenState extends State<PayForOrderScreen> {
-  OwnerPaymentAccount? vi;
-  OwnerPaymentAccount? ko;
-  OwnerPaymentAccount? en;
-  late OwnerPaymentAccount? current;
+  late OwnerPaymentAccount current;
   UserModel? profile;
 
   static const int countdownDuration = 30 * 60;
@@ -64,25 +61,14 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
     _bloc = featureLocator.get<PaymentBloc>();
     super.initState();
     profile = featureLocator.get<HomeBloc>().state.profile;
-    if (profile?.nationality == "vi") {
-      vi = OwnerPaymentAccount(
-          stk: "468486868",
-          bank: "MB Bank",
-          owner: "CONG TY TNHH MTV NAM TONG LUXURY");
-      current = vi;
-    } else if (profile?.nationality == "ko") {
-      ko = OwnerPaymentAccount(
-          stk: "5374302964616",
-          bank: "MB Bank",
-          owner: "CONG TY TNHH MTV NAM TONG LUXURY");
-      current = ko;
-    } else {
-      en = OwnerPaymentAccount(
-          stk: "6362867610970",
-          bank: "MB Bank",
-          owner: "CONG TY TNHH MTV NAM TONG LUXURY");
-      current = en;
-    }
+
+    // Hardcode thông tin tài khoản cho mọi quốc gia
+    current = OwnerPaymentAccount(
+      stk: "799471769",
+      bank: "MB Bank",
+      owner: "CONG TY CO PHAN NAM TONG GROUP",
+    );
+
     startCountdown();
   }
 
@@ -157,14 +143,14 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
             child: Column(
               children: [
                 SizedBox(height: UISizes.height.h16),
-                if (current == vi) ...[
-                  SizedBox(
-                    height: UISizes.square.r260,
-                    width: UISizes.square.r260,
-                    child: Image.asset(UIImages.paymentQR),
-                  ),
-                  SizedBox(height: UISizes.height.h12),
-                ],
+                // Hiển thị QR cho tất cả mọi người
+                SizedBox(
+                  height: UISizes.square.r260,
+                  width: UISizes.square.r260,
+                  child: Image.asset(UIImages
+                      .paymentQR), // Sử dụng paymentQR thay vì qrImage nếu cần khớp logic save
+                ),
+                SizedBox(height: UISizes.height.h12),
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -194,7 +180,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                     const Spacer(),
                     SizedBox(width: UISizes.width.w16),
                     UIText(
-                      title: current?.stk ?? '',
+                      title: current.stk,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.text,
@@ -213,7 +199,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                     const Spacer(),
                     SizedBox(width: UISizes.width.w16),
                     UIText(
-                      title: current?.bank ?? '',
+                      title: current.bank,
                       titleSize: UISizes.font.sp14,
                       fontWeight: FontWeight.w600,
                       titleColor: UIColors.text,
@@ -233,7 +219,7 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                     SizedBox(width: UISizes.width.w16),
                     Expanded(
                       child: UIText(
-                        title: current?.owner ?? '',
+                        title: current.owner,
                         titleSize: UISizes.font.sp14,
                         fontWeight: FontWeight.w600,
                         titleColor: UIColors.text,
@@ -312,7 +298,8 @@ class _PayForOrderScreenState extends State<PayForOrderScreen> {
                       Expanded(
                         child: UIOutlinedButton(
                           style: OutlinedButton.styleFrom(
-                            fixedSize: Size(double.infinity, UISizes.height.h40),
+                            fixedSize:
+                                Size(double.infinity, UISizes.height.h40),
                           ).merge(AppButtonStyle.primaryOutlineButtonStyle),
                           onPressed: _saveQrToGallery,
                           child: UIText(
