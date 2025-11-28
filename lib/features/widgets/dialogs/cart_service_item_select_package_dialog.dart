@@ -25,7 +25,8 @@ class CartServiceItemSelectPackageDialog extends BaseDialog {
     this.maxByOptionId,
     this.prebuiltPackageService,
   }) : _bloc = bloc {
-    _bloc.add(OnInitializeEvent(packageServiceId: entity.id, prebuilt: prebuiltPackageService));
+    _bloc.add(OnInitializeEvent(
+        packageServiceId: entity.id, prebuilt: prebuiltPackageService));
   }
 
   final bool limitToOne;
@@ -357,7 +358,6 @@ class UsingServiceOptionsWidget extends StatelessWidget {
                     numOfOption: v,
                     onDecrease: onDecrease,
                     onIncrease: onIncrease,
-                    // Use max cap from combo per option if provided; fallback to dialog-level cap
                     maxQuantity: (maxByOptionId?[option.id] ?? maxQuantity),
                   );
                 },
@@ -405,26 +405,34 @@ class UsedTimeServiceItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool reachedMax =
         allowQuantityAdjust && maxQuantity > 0 && numOfOption >= maxQuantity;
-    final Color minusIconColor = limitToOne
-        ? ((allowQuantityAdjust && isSelected && numOfOption > 1) ||
-                (!allowQuantityAdjust && isSelected && numOfOption > 0)
-            ? UIColors.primary
-            : UIColors.gray500)
-        : ((isSelected && numOfOption > 0)
-            ? UIColors.primary
-            : UIColors.gray500);
 
-    final Color plusIconColor = limitToOne
-        ? (allowQuantityAdjust
-            ? (isSelected && !reachedMax ? UIColors.primary : UIColors.gray500)
-            : UIColors.gray400)
-        : (isSelected
-            ? (!reachedMax ? UIColors.primary : UIColors.gray500)
-            : UIColors.gray500);
+    final Color minusIconColor;
+    if (!allowQuantityAdjust) {
+      minusIconColor = UIColors.gray500;
+    } else {
+      if (limitToOne) {
+        minusIconColor = (isSelected && numOfOption > 1)
+            ? UIColors.primary
+            : UIColors.gray500;
+      } else {
+        minusIconColor = (isSelected && numOfOption > 0)
+            ? UIColors.primary
+            : UIColors.gray500;
+      }
+    }
+
+    final Color plusIconColor;
+    if (!allowQuantityAdjust) {
+      plusIconColor = UIColors.gray500;
+    } else {
+      plusIconColor =
+          (isSelected && !reachedMax) ? UIColors.primary : UIColors.gray500;
+    }
 
     return GestureDetector(
       onTap: () {
         if (isSelected) {
+          if (limitToOne && !allowQuantityAdjust) return;
           onUnselected?.call(entity);
         } else {
           onSelected?.call(entity);
@@ -489,13 +497,9 @@ class UsedTimeServiceItem extends StatelessWidget {
             Row(children: [
               UIIconButton(
                 onPressed: () {
+                  if (!allowQuantityAdjust) return;
                   if (!isSelected) return;
                   if (limitToOne) {
-                    if (!allowQuantityAdjust) {
-                      onDecrease?.call(entity, 0);
-                      onUnselected?.call(entity);
-                      return;
-                    }
                     if (numOfOption <= 1) return;
                     onDecrease?.call(entity, numOfOption - 1);
                     return;
@@ -522,17 +526,15 @@ class UsedTimeServiceItem extends StatelessWidget {
               ),
               UIIconButton(
                 onPressed: () {
+                  if (!allowQuantityAdjust) return;
                   if (!isSelected) return;
                   if (limitToOne) {
-                    if (!allowQuantityAdjust && numOfOption >= 1) return;
-                    if (allowQuantityAdjust &&
-                        maxQuantity > 0 &&
-                        numOfOption >= maxQuantity) return;
-                    final next = allowQuantityAdjust ? numOfOption + 1 : 1;
+                    if (maxQuantity > 0 && numOfOption >= maxQuantity) return;
+                    final next = numOfOption + 1;
                     onIncrease?.call(entity, next);
                     return;
                   }
-                  if (allowQuantityAdjust && maxQuantity > 0 && numOfOption >= maxQuantity) {
+                  if (maxQuantity > 0 && numOfOption >= maxQuantity) {
                     return;
                   }
                   onIncrease?.call(entity, numOfOption + 1);

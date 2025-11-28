@@ -158,7 +158,6 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     );
   }
 
-  // ... (Các method _onRefresh, onComplainPressed, _onReorderPressed giữ nguyên)
   Future<void> _onRefresh() async {
     _bloc.add(RefreshOrderDetailEvent(id: widget.id));
     await _bloc.stream.skip(1).firstWhere((state) => !state.isLoading);
@@ -190,7 +189,6 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     );
   }
 
-  // ... (Method _sanitizeCartsForReorder giữ nguyên)
   List<CartEntity> _sanitizeCartsForReorder(List<CartEntity> carts) {
     return carts.map((cart) {
       final newItems = cart.items.map((item) {
@@ -285,7 +283,6 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
     context.router.push(OrderDetailRoute(id: orderId));
   }
 
-  // ... (Logic _startUseComboFlow giữ nguyên vì đã đúng)
   Future<void> _startUseComboFlow(
       BuildContext context, OrderEntity order) async {
     final mapped = UseComboMapper.fromOrder(order);
@@ -312,7 +309,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen>
         entity: item,
         bloc: editBloc,
         limitToOne: true,
-        allowQuantityAdjust: true,
+        allowQuantityAdjust: false,
         prebuiltPackageService: prebuilt,
         maxByOptionId: maxByOptionId,
       )
