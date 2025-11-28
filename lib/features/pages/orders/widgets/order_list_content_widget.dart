@@ -241,7 +241,7 @@ class OrderListContentWidget extends StatelessWidget
         entity: item,
         bloc: editBloc,
         limitToOne: true,
-        allowQuantityAdjust: true,
+        allowQuantityAdjust: false,
         prebuiltPackageService: prebuilt,
         maxByOptionId: maxByOptionId,
       )
